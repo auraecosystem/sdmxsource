@@ -44,22 +44,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The case cade list.
         /// </summary>
-        private readonly IList<string> caseCadeList;
+        private readonly IList<string> _caseCadeList;
 
         /// <summary>
         ///     The id.
         /// </summary>
-        private readonly string id;
+        private readonly string _id;
 
         /// <summary>
         ///     The itime range.
         /// </summary>
-        private readonly ITimeRange timeRange;
+        private readonly ITimeRange _timeRange;
 
         /// <summary>
         ///     The values.
         /// </summary>
-        private readonly List<string> values;
+        private readonly List<string> _values;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyValuesCore" /> class.
@@ -78,22 +78,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("mutable");
             }
 
-            this.values = new List<string>();
-            this.caseCadeList = new List<string>();
-            this.id = mutable.Id;
-            this.values.AddRange(mutable.KeyValues);
+            this._values = new List<string>();
+            this._caseCadeList = new List<string>();
+            this._id = mutable.Id;
+            this._values.AddRange(mutable.KeyValues);
 
-            foreach (string value in this.values)
+            foreach (string value in this._values)
             {
                 if (mutable.IsCascadeValue(value))
                 {
-                    this.caseCadeList.Add(value);
+                    this._caseCadeList.Add(value);
                 }
             }
 
             if (mutable.TimeRange != null)
             {
-                this.timeRange = new TimeRangeCore(mutable.TimeRange, this);
+                this._timeRange = new TimeRangeCore(mutable.TimeRange, this);
             }
 
             Validate();
@@ -120,26 +120,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("keyValueType");
             }
-            this.values = new List<string>();
-            this.caseCadeList = new List<string>();
+            this._values = new List<string>();
+            this._caseCadeList = new List<string>();
 
-            this.id = keyValueType.id;
+            this._id = keyValueType.id;
 
             if (keyValueType.Value != null)
             {
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
-                    this.values.Add(dataKeyType.TypedValue);
+                    this._values.Add(dataKeyType.TypedValue);
                     if (dataKeyType.cascadeValues)
                     {
-                        this.caseCadeList.Add(dataKeyType.TypedValue);
+                        this._caseCadeList.Add(dataKeyType.TypedValue);
                     }
                 }
             }
 
             if (keyValueType.TimeRange != null)
             {
-                this.timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
+                this._timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
             }
 
             Validate();
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(caseCadeList);
+                return new List<string>(this._caseCadeList);
             }
         }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.id;
+                return this._id;
             }
         }
 
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.timeRange;
+                return this._timeRange;
             }
         }
 
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<string>(this.values);
+                return new List<string>(this._values);
             }
         }
 
@@ -212,12 +212,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IKeyValues)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.values, that.Values))
+                if (!ObjectUtil.EquivalentCollection(this._values, that.Values))
                 {
                     return false;
                 }
 
-                foreach (string currentValue in this.values)
+                foreach (string currentValue in this._values)
                 {
                     if (that.IsCascadeValue(currentValue) != this.IsCascadeValue(currentValue))
                     {
@@ -225,12 +225,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     }
                 }
 
-                if (!ObjectUtil.Equivalent(this.id, that.Id))
+                if (!ObjectUtil.Equivalent(this._id, that.Id))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.timeRange, that.TimeRange, includeFinalProperties))
+                if (!this.Equivalent(this._timeRange, that.TimeRange, includeFinalProperties))
                 {
                     return false;
                 }
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public virtual bool IsCascadeValue(string value)
         {
-            return this.caseCadeList.Contains(value);
+            return this._caseCadeList.Contains(value);
         }
 
         /// <summary>
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.timeRange, composites);
+            this.AddToCompositeSet(this._timeRange, composites);
             return composites;
         }
 
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">KeyValues requires an id</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(id))
+            if (!ObjectUtil.ValidString(this._id))
             {
                 throw new SdmxSemmanticException("KeyValues requires an id");
             }

@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The source ref.
         /// </summary>
-        private ICrossReference sourceRef;
+        private ICrossReference _sourceRef;
 
         /// <summary>
         ///     The target ref.
         /// </summary>
-        private ICrossReference targetRef;
+        private ICrossReference _targetRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SchemeMapCore" /> class.
@@ -71,12 +71,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             if (itemMutableObject.SourceRef != null)
             {
-                this.sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
+                this._sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             if (itemMutableObject.TargetRef != null)
             {
-                this.targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
+                this._targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
         }
 
@@ -157,12 +157,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.sourceRef;
+                return this._sourceRef;
             }
 
             set
             {
-                this.sourceRef = value;
+                this._sourceRef = value;
             }
         }
 
@@ -173,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.targetRef;
+                return this._targetRef;
             }
 
             set
             {
-                this.targetRef = value;
+                this._targetRef = value;
             }
         }
 
@@ -202,12 +202,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ISchemeMapObject)sdmxObject;
-                if (ObjectUtil.Equivalent(this.sourceRef, that.SourceRef))
+                if (ObjectUtil.Equivalent(this._sourceRef, that.SourceRef))
                 {
                     return false;
                 }
 
-                if (ObjectUtil.Equivalent(this.targetRef, that.TargetRef))
+                if (ObjectUtil.Equivalent(this._targetRef, that.TargetRef))
                 {
                     return false;
                 }

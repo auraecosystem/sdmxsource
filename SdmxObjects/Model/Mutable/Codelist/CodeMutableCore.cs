@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The parent code.
         /// </summary>
-        private string parentCode;
+        private string _parentCode;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodeMutableCore" /> class.
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         public CodeMutableCore(ICode objTarget)
             : base(objTarget)
         {
-            this.parentCode = objTarget.ParentCode;
+            this._parentCode = objTarget.ParentCode;
         }
 
         /// <summary>
@@ -93,12 +93,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this.parentCode;
+                return this._parentCode;
             }
 
             set
             {
-                this.parentCode = value;
+                this._parentCode = value;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                     throw new SdmxSemmanticException("Expected 'Ref' as a child node of Parent");
                 }
 
-                this.parentCode = reader.GetAttributeValue("id", true);
+                this._parentCode = reader.GetAttributeValue("id", true);
                 return true;
             }
 

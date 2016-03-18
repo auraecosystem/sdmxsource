@@ -56,12 +56,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> description;
+        private readonly IList<ITextTypeWrapper> _description;
 
         /// <summary>
         ///     The name.
         /// </summary>
-        private IList<ITextTypeWrapper> name;
+        private IList<ITextTypeWrapper> _name;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableCore" /> class.
@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal NameableCore([ValidatedNotNull]INameableObject agencyScheme)
             : base(agencyScheme)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = agencyScheme.Names;
+            this._name = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
+            this._name = agencyScheme.Names;
             this.ValidateNameableAttributes();
         }
 
@@ -99,8 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
+            this._name = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
 
             if (itemMutableObject.Names != null)
             {
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
                     {
-                        this.name.Add(new TextTypeWrapperImpl(mutable, this));
+                        this._name.Add(new TextTypeWrapperImpl(mutable, this));
                     }
                 }
             }
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable0.Value))
                     {
-                        this.description.Add(new TextTypeWrapperImpl(mutable0, this));
+                        this._description.Add(new TextTypeWrapperImpl(mutable0, this));
                     }
                 }
             }
@@ -168,10 +168,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected NameableCore([ValidatedNotNull]NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
-            this.description = TextTypeUtil.WrapTextTypeV21(createdFrom.Description, this);
+            this._name = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
+            this._description = TextTypeUtil.WrapTextTypeV21(createdFrom.Description, this);
             this.ValidateNameableAttributes();
         }
 
@@ -213,10 +213,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(structureType, id, uri, annotationsType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV2(name0, this);
-            this.description = TextTypeUtil.WrapTextTypeV2(description1, this);
+            this._name = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV2(name0, this);
+            this._description = TextTypeUtil.WrapTextTypeV2(description1, this);
             this.ValidateNameableAttributes();
         }
 
@@ -257,10 +257,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(structureType, id, uri, annotationsType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV1(name0, this);
-            this.description = TextTypeUtil.WrapTextTypeV1(description1, this);
+            this._name = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV1(name0, this);
+            this._description = TextTypeUtil.WrapTextTypeV1(description1, this);
             this.ValidateNameableAttributes();
         }
 
@@ -272,8 +272,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 IList<ITextTypeWrapper> returnList = base.AllTextTypes;
-                this.name.AddAll(returnList);
-                this.description.AddAll(returnList);
+                this._name.AddAll(returnList);
+                this._description.AddAll(returnList);
                 return returnList;
             }
         }
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 // HACK This does not work properly
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this.description);
+                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this._description);
                 return (ttw == null) ? null : ttw.Value;
             }
         }
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<ITextTypeWrapper>(this.description);
+                return new List<ITextTypeWrapper>(this._description);
             }
         }
 
@@ -310,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 // HACK This does not work properly
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this.name);
+                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this._name);
                 return (ttw == null) ? null : ttw.Value;
             }
         }
@@ -322,12 +322,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new ReadOnlyCollection<ITextTypeWrapper>(this.name);
+                return new ReadOnlyCollection<ITextTypeWrapper>(this._name);
             }
 
             set
             {
-                this.name = value;
+                this._name = value;
             }
         }
 
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         /// <param name="includeFinalProperties">
         ///     Set to true to compare final properties.
-        ///     These are <see cref="name" />, <see cref="description" />. Otherwise those are ignored.
+        ///     These are <see cref="_name" />, <see cref="_description" />. Otherwise those are ignored.
         /// </param>
         /// <returns>
         ///     True if the <paramref name="nameableObject" /> deep equals this instance; otherwise false
@@ -353,12 +353,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (includeFinalProperties)
             {
-                if (!this.Equivalent(this.name, nameableObject.Names, includeFinalProperties))
+                if (!this.Equivalent(this._name, nameableObject.Names, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.description, nameableObject.Descriptions, includeFinalProperties))
+                if (!this.Equivalent(this._description, nameableObject.Descriptions, includeFinalProperties))
                 {
                     return false;
                 }
@@ -376,8 +376,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(name, composites);
-            this.AddToCompositeSet(description, composites);
+            this.AddToCompositeSet(this._name, composites);
+            this.AddToCompositeSet(this._description, composites);
             return composites;
         }
 
@@ -390,7 +390,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (this.StructureType.EnumType != SdmxStructureEnumType.Subscription
                 && this.StructureType.EnumType != SdmxStructureEnumType.Registration)
             {
-                if (this.name == null || this.name.Count == 0)
+                if (this._name == null || this._name.Count == 0)
                 {
                     _log.WarnFormat("No names found for structure '{0}' with id '{1}'", this.StructureType, this.Id);
                     throw new SdmxSemmanticException(
@@ -398,8 +398,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         this.StructureType + "  " + this.Id);
                 }
 
-                ValidationUtil.ValidateTextType(this.name, null);
-                ValidationUtil.ValidateTextType(this.description, null);
+                ValidationUtil.ValidateTextType(this._name, null);
+                ValidationUtil.ValidateTextType(this._description, null);
             }
         }
 

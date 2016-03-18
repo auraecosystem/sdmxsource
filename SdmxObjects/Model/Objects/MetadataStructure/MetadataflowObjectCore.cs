@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The metadata structure ref.
         /// </summary>
-        private readonly ICrossReference metadataStructureRef;
+        private readonly ICrossReference _metadataStructureRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataflowObjectCore" /> class.
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataFlow from Mutable Object");
             if (itemMutableObject.MetadataStructureRef != null)
             {
-                this.metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
+                this._metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
             }
 
             if (Log.IsDebugEnabled)
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (dataStructureReferenceType != null)
                 {
-                    this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                    this._metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
                 }
             }
 
@@ -144,11 +144,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 MetadataStructureRefType xref = metadataflow.MetadataStructureRef;
                 if (xref.URN != null)
                 {
-                    this.metadataStructureRef = new CrossReferenceImpl(this, xref.URN);
+                    this._metadataStructureRef = new CrossReferenceImpl(this, xref.URN);
                 }
                 else
                 {
-                    this.metadataStructureRef = new CrossReferenceImpl(
+                    this._metadataStructureRef = new CrossReferenceImpl(
                         this, 
                         xref.MetadataStructureAgencyID, 
                         xref.MetadataStructureID, 
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.metadataStructureRef;
+                return this._metadataStructureRef;
             }
         }
 
@@ -229,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataFlow)sdmxObject;
-                if (!this.Equivalent(this.metadataStructureRef, that.MetadataStructureRef))
+                if (!this.Equivalent(this._metadataStructureRef, that.MetadataStructureRef))
                 {
                     return false;
                 }

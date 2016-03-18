@@ -44,22 +44,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The value mappings.
         /// </summary>
-        private readonly IDictionaryOfSets<string, string> valueMappings;
+        private readonly IDictionaryOfSets<string, string> _valueMappings;
 
         /// <summary>
         ///     The codelist map.
         /// </summary>
-        private IStructureReference codelistMap;
+        private IStructureReference _codelistMap;
 
         /// <summary>
         ///     The to text format.
         /// </summary>
-        private ITextFormatMutableObject toTextFormat;
+        private ITextFormatMutableObject _toTextFormat;
 
         /// <summary>
         ///     The to value type.
         /// </summary>
-        private ToValue toValueType;
+        private ToValue _toValueType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationMapRefMutableCore" /> class.
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RepresentationMapRefMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap))
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
+            this._valueMappings = new DictionaryOfSets<string, string>();
         }
 
         /// <summary>
@@ -79,19 +79,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RepresentationMapRefMutableCore(IRepresentationMapRef representationMapRef)
             : base(representationMapRef)
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
+            this._valueMappings = new DictionaryOfSets<string, string>();
             if (representationMapRef.CodelistMap != null)
             {
-                this.codelistMap = representationMapRef.CodelistMap.CreateMutableInstance();
+                this._codelistMap = representationMapRef.CodelistMap.CreateMutableInstance();
             }
 
             if (representationMapRef.ToTextFormat != null)
             {
-                this.toTextFormat = new TextFormatMutableCore(representationMapRef.ToTextFormat);
+                this._toTextFormat = new TextFormatMutableCore(representationMapRef.ToTextFormat);
             }
 
-            this.toValueType = representationMapRef.ToValueType;
-            this.valueMappings = representationMapRef.ValueMappings;
+            this._toValueType = representationMapRef.ToValueType;
+            this._valueMappings = representationMapRef.ValueMappings;
         }
 
         /// <summary>
@@ -101,12 +101,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.codelistMap;
+                return this._codelistMap;
             }
 
             set
             {
-                this.codelistMap = value;
+                this._codelistMap = value;
             }
         }
 
@@ -117,12 +117,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.toTextFormat;
+                return this._toTextFormat;
             }
 
             set
             {
-                this.toTextFormat = value;
+                this._toTextFormat = value;
             }
         }
 
@@ -133,12 +133,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.toValueType;
+                return this._toValueType;
             }
 
             set
             {
-                this.toValueType = value;
+                this._toValueType = value;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.valueMappings;
+                return this._valueMappings;
             }
         }
 
@@ -160,11 +160,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="componentValue">The component value.</param>
         public virtual void AddMapping(string componentId, string componentValue)
         {
-            ISet<string> mappings = valueMappings[componentId];
+            ISet<string> mappings = this._valueMappings[componentId];
             if (mappings == null)
             {
                 mappings = new HashSet<string>();
-                valueMappings.Add(componentId, mappings);
+                this._valueMappings.Add(componentId, mappings);
             }
 
             mappings.Add(componentValue);

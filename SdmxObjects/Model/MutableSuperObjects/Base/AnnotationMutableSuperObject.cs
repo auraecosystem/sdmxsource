@@ -40,7 +40,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// <summary>
         ///     The texts
         /// </summary>
-        private List<ITextTypeWrapperMutableObject> texts;
+        private List<ITextTypeWrapperMutableObject> _texts;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableSuperObject" /> class.

@@ -42,13 +42,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The dataset references
         /// </summary>
-        private readonly IList<IDataSetReferenceMutableObject> datasetReferences =
+        private readonly IList<IDataSetReferenceMutableObject> _datasetReferences =
             new List<IDataSetReferenceMutableObject>();
 
         /// <summary>
         ///     The object references
         /// </summary>
-        private readonly IList<IStructureReference> objectReferences = new List<IStructureReference>();
+        private readonly IList<IStructureReference> _objectReferences = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetKeyValuesMutableObjectCore" /> class.
@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             foreach (ICrossReference crossRef in createdFrom.ObjectReferences)
             {
-                this.objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
+                this._objectReferences.Add(new StructureReferenceImpl(crossRef.TargetUrn));
             }
 
             foreach (IDataSetReference dsref in createdFrom.DatasetReferences)
             {
-                this.datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
+                this._datasetReferences.Add(new DataSetReferenceMutableObjectCore(dsref));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return datasetReferences;
+                return this._datasetReferences;
             }
         }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.objectReferences;
+                return this._objectReferences;
             }
         }
 
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="reference">The reference.</param>
         public void AddDatasetReference(IDataSetReferenceMutableObject reference)
         {
-            this.datasetReferences.Add(reference);
+            this._datasetReferences.Add(reference);
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="sref">The reference.</param>
         public void AddObjectReference(IStructureReference sref)
         {
-            this.objectReferences.Add(sref);
+            this._objectReferences.Add(sref);
         }
     }
 }

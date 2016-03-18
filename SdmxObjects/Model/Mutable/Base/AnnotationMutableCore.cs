@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The url.
         /// </summary>
-        private Uri uri;
+        private Uri _uri;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableCore" /> class.
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._type = annotation.Type;
             if (annotation.Uri != null)
             {
-                this.uri = annotation.Uri;
+                this._uri = annotation.Uri;
             }
 
             if (annotation.Text != null)
@@ -192,12 +192,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.uri;
+                return this._uri;
             }
 
             set
             {
-                this.uri = value;
+                this._uri = value;
             }
         }
 
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (reader.CurrentElement.Equals("AnnotationURL"))
             {
-                this.uri = new Uri(reader.CurrentElementValue);
+                this._uri = new Uri(reader.CurrentElementValue);
                 return true;
             }
 

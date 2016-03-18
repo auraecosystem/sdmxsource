@@ -46,22 +46,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The condition.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> condition;
+        private readonly IList<ITextTypeWrapper> _condition;
 
         /// <summary>
         ///     The local id.
         /// </summary>
-        private readonly string localId;
+        private readonly string _localId;
 
         /// <summary>
         ///     The target step.
         /// </summary>
-        private readonly string targetStep;
+        private readonly string _targetStep;
 
         /// <summary>
         ///     The process step.
         /// </summary>
-        private IProcessStepObject processStep; // Referenced from targetStep
+        private IProcessStepObject _processStep; // Referenced from targetStep
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TransitionCore" /> class.
@@ -75,20 +75,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public TransitionCore(ITransitionMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
         {
-            this.condition = new List<ITextTypeWrapper>();
-            this.targetStep = itemMutableObject.TargetStep;
+            this._condition = new List<ITextTypeWrapper>();
+            this._targetStep = itemMutableObject.TargetStep;
             if (itemMutableObject.Conditions != null)
             {
                 foreach (ITextTypeWrapperMutableObject textTypeWrapperMutableObject in itemMutableObject.Conditions)
                 {
                     if (!string.IsNullOrWhiteSpace(textTypeWrapperMutableObject.Value))
                     {
-                        this.condition.Add(new TextTypeWrapperImpl(textTypeWrapperMutableObject, this));
+                        this._condition.Add(new TextTypeWrapperImpl(textTypeWrapperMutableObject, this));
                     }
                 }
             }
 
-            this.localId = itemMutableObject.LocalId;
+            this._localId = itemMutableObject.LocalId;
             this.Validate();
         }
 
@@ -108,18 +108,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public TransitionCore(TransitionType transition, ISdmxStructure parent)
             : base(transition, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition), parent)
         {
-            this.condition = new List<ITextTypeWrapper>();
+            this._condition = new List<ITextTypeWrapper>();
             if (transition.TargetStep != null)
             {
-                this.targetStep = RefUtil.CreateLocalIdReference(transition.TargetStep);
+                this._targetStep = RefUtil.CreateLocalIdReference(transition.TargetStep);
             }
 
             if (transition.Condition != null)
             {
-                this.condition = TextTypeUtil.WrapTextTypeV21(transition.Condition, this);
+                this._condition = TextTypeUtil.WrapTextTypeV21(transition.Condition, this);
             }
 
-            this.localId = transition.localID;
+            this._localId = transition.localID;
             this.Validate();
         }
 
@@ -146,11 +146,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 throw new ArgumentNullException("trans");
             }
-            this.condition = new List<ITextTypeWrapper>();
-            this.targetStep = trans.TargetStep;
+            this._condition = new List<ITextTypeWrapper>();
+            this._targetStep = trans.TargetStep;
             if (trans.Condition != null)
             {
-                this.condition.Add(new TextTypeWrapperImpl(trans.Condition, this));
+                this._condition.Add(new TextTypeWrapperImpl(trans.Condition, this));
             }
         }
 
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             get
             {
                 IList<ITextTypeWrapper> returnList = base.AllTextTypes;
-                this.condition.AddAll(returnList);
+                this._condition.AddAll(returnList);
                 return returnList;
             }
         }
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<ITextTypeWrapper>(this.condition);
+                return new List<ITextTypeWrapper>(this._condition);
             }
         }
 
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.localId;
+                return this._localId;
             }
         }
 
@@ -196,12 +196,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                if (this.targetStep != null && this.processStep == null)
+                if (this._targetStep != null && this._processStep == null)
                 {
                     this.VerifyProcessSteps();
                 }
 
-                return this.processStep;
+                return this._processStep;
             }
         }
 
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ITransition)sdmxObject;
-                if (!this.Equivalent(this.condition, that.Condition, includeFinalProperties))
+                if (!this.Equivalent(this._condition, that.Condition, includeFinalProperties))
                 {
                     return false;
                 }
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
                 {
                     return false;
                 }
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected internal void VerifyProcessSteps()
         {
             var parentProcess = (IProcessObject)this.MaintainableParent;
-            this.SetTargetStep(parentProcess.ProcessSteps, this.targetStep.Split('.'), 0);
+            this.SetTargetStep(parentProcess.ProcessSteps, this._targetStep.Split('.'), 0);
         }
 
         /// <summary>
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.condition, composites);
+            this.AddToCompositeSet(this._condition, composites);
             return composites;
         }
 
@@ -306,13 +306,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                         return;
                     }
 
-                    this.processStep = currentProcessStep;
+                    this._processStep = currentProcessStep;
                     return;
                 }
             }
 
             throw new SdmxSemmanticException(
-                "Can not resolve reference to ProcessStep with reference '" + this.targetStep + "'");
+                "Can not resolve reference to ProcessStep with reference '" + this._targetStep + "'");
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.targetStep))
+            if (string.IsNullOrWhiteSpace(this._targetStep))
             {
                 throw new SdmxSemmanticException("Transition is missing mandatory 'Target Step'");
             }

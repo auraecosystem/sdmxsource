@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The dimensions.
         /// </summary>
-        private IList<IDimensionMutableObject> dimensions;
+        private IList<IDimensionMutableObject> _dimensions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionListMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionListMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor))
         {
-            this.dimensions = new List<IDimensionMutableObject>();
+            this._dimensions = new List<IDimensionMutableObject>();
         }
 
         /// <summary>
@@ -60,12 +60,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public DimensionListMutableCore(IDimensionList objTarget)
             : base(objTarget)
         {
-            this.dimensions = new List<IDimensionMutableObject>();
+            this._dimensions = new List<IDimensionMutableObject>();
             if (objTarget.Dimensions != null)
             {
                 foreach (IDimension currentDimension in objTarget.Dimensions)
                 {
-                    this.dimensions.Add(new DimensionMutableCore(currentDimension));
+                    this._dimensions.Add(new DimensionMutableCore(currentDimension));
                 }
             }
         }
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this.dimensions;
+                return this._dimensions;
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </param>
         public void AddDimension(IDimensionMutableObject dimension)
         {
-            if (this.dimensions == null)
+            if (this._dimensions == null)
             {
-                this.dimensions = new List<IDimensionMutableObject>();
+                this._dimensions = new List<IDimensionMutableObject>();
             }
 
-            this.dimensions.Add(dimension);
+            this._dimensions.Add(dimension);
         }
     }
 }

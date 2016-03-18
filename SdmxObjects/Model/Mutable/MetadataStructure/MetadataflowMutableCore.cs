@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The metadata structure ref.
         /// </summary>
-        private IStructureReference metadataStructureRef;
+        private IStructureReference _metadataStructureRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataflowMutableCore" /> class.
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             if (objTarget.MetadataStructureRef != null)
             {
-                this.metadataStructureRef = objTarget.MetadataStructureRef.CreateMutableInstance();
+                this._metadataStructureRef = objTarget.MetadataStructureRef.CreateMutableInstance();
             }
         }
 
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.metadataStructureRef;
+                return this._metadataStructureRef;
             }
 
             set
             {
-                this.metadataStructureRef = value;
+                this._metadataStructureRef = value;
             }
         }
     }

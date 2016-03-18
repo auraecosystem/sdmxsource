@@ -53,12 +53,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The metadata target
         /// </summary>
-        private readonly string metadataTarget;
+        private readonly string _metadataTarget;
 
         /// <summary>
         ///     The report
         /// </summary>
-        private readonly string report;
+        private readonly string _report;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataTargetRegionMutableObjectCore" /> class.
@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             : base(createdFrom)
         {
             this._include = createdFrom.IsInclude;
-            this.report = createdFrom.Report;
-            this.metadataTarget = createdFrom.MetadataTarget;
+            this._report = createdFrom.Report;
+            this._metadataTarget = createdFrom.MetadataTarget;
             foreach (IMetadataTargetKeyValues currentKv in createdFrom.Key)
             {
                 this._key.Add(new MetadataTargetKeyValuesMutableObjectCore(currentKv));
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return metadataTarget;
+                return this._metadataTarget;
             }
         }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return report;
+                return this._report;
             }
         }
 

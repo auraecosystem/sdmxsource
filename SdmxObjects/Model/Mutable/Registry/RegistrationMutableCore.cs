@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The _index time series.
         /// </summary>
-        private TertiaryBool indexTimeseries;
+        private TertiaryBool _indexTimeseries;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RegistrationMutableCore" /> class.
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public RegistrationMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration))
         {
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public RegistrationMutableCore(IRegistrationObject registration)
             : base(registration)
         {
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 this._provisionAgreementRef = registration.ProvisionAgreementRef.CreateMutableInstance();
             }
 
-            this.indexTimeseries = registration.IndexTimeseries;
+            this._indexTimeseries = registration.IndexTimeseries;
             this._indexDataset = registration.IndexDataset;
             this._indexAttributes = registration.IndexAttribtues;
             this._indexReportingPeriod = registration.IndexReportingPeriod;
@@ -222,12 +222,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.indexTimeseries;
+                return this._indexTimeseries;
             }
 
             set
             {
-                this.indexTimeseries = value;
+                this._indexTimeseries = value;
             }
         }
 

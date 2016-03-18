@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
+        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (IAnnotationMutableObject currentAnnotation in mutableObject.Annotations)
                 {
-                    this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         foreach (AnnotationType currentAnnotation in annotationType)
                         {
-                            this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                            this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                         }
                     }
                 }
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
-                    this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
-                    this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
+                    this._annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
                 }
             }
         }
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return new List<IAnnotation>(this.annotations);
+                return new List<IAnnotation>(this._annotations);
             }
         }
 
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public ISet<IAnnotation> GetAnnotationsByTitle(string title)
         {
             ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
-            foreach (IAnnotation currentAnnotation in annotations)
+            foreach (IAnnotation currentAnnotation in this._annotations)
             {
                 if (currentAnnotation.Title != null && currentAnnotation.Title.Equals(title))
                 {
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public ISet<IAnnotation> GetAnnotationsByType(string type)
         {
             ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
-            foreach (IAnnotation currentAnnotation in annotations)
+            foreach (IAnnotation currentAnnotation in this._annotations)
             {
                 if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
                 {
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (includeFinalProperties)
             {
                 IList<IAnnotation> thatAnnotations = annotableObject.Annotations;
-                if (!this.Equivalent(thatAnnotations, this.annotations, includeFinalProperties))
+                if (!this.Equivalent(thatAnnotations, this._annotations, includeFinalProperties))
                 {
                     return false;
                 }
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(annotations, composites);
+            this.AddToCompositeSet(this._annotations, composites);
             return composites;
         }
     }

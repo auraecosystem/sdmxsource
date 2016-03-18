@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The parent code.
         /// </summary>
-        private readonly string parentCode;
+        private readonly string _parentCode;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodeCore" /> class.
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodeCore(ICodelistObject parent, ICodeMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
+            this._parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode)
                                   ? null
                                   : itemMutableObject.ParentCode;
         }
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(code, _codeType, parent)
         {
             var parentItem = code.GetTypedParent<LocalCodeReferenceType>();
-            this.parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
+            this._parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             // <str:Code value="aCode" parentCode="">
             // This can cause issues when manipulating the beans, so police the input by not setting the 
             // parentCode if it is an empty string.
-            this.parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
+            this._parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -157,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.parentCode;
+                return this._parentCode;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICode)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.parentCode, that.ParentCode))
+                if (!ObjectUtil.Equivalent(this._parentCode, that.ParentCode))
                 {
                     return false;
                 }

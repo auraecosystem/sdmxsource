@@ -56,7 +56,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The identifier
         /// </summary>
-        private readonly string id;
+        private readonly string _id;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GroupSuperObject" /> class.
@@ -80,7 +80,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 _dimensionMap.Add(conceptId, dim);
             }
 
-            id = group.Id;
+            this._id = group.Id;
         }
 
         /// <summary>
@@ -115,7 +115,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return id;
+                return this._id;
             }
         }
 

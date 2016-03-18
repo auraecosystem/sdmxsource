@@ -45,12 +45,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The iheader.
         /// </summary>
-        private readonly IHeader header;
+        private readonly IHeader _header;
 
         /// <summary>
         ///     The metadata sets.
         /// </summary>
-        private readonly IList<IMetadataSet> metadataSets;
+        private readonly IList<IMetadataSet> _metadataSets;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataObjectCore" /> class.
@@ -66,13 +66,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("metadata");
             }
-            this.metadataSets = new List<IMetadataSet>();
+            this._metadataSets = new List<IMetadataSet>();
 
-            this.header = new HeaderImpl(metadata.Content.Header);
+            this._header = new HeaderImpl(metadata.Content.Header);
 
             foreach (MetadataSetType metadataset in metadata.Content.DataSet)
             {
-                this.metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
+                this._metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
             }
         }
 
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             if (metadataSets != null)
             {
-                this.metadataSets.AddAll(metadataSets);
+                this._metadataSets.AddAll(metadataSets);
             }
         }
 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this.header;
+                return this._header;
             }
         }
 
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this.metadataSets;
+                return this._metadataSets;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             if (sdmxObject.StructureType == this.StructureType)
             {
                 IMetadata that = (IMetadata)sdmxObject;
-                if (!this.Equivalent(this.metadataSets, that.MetadataSet, includeFinalProperties))
+                if (!this.Equivalent(this._metadataSets, that.MetadataSet, includeFinalProperties))
                 {
                     return false;
                 }
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(metadataSets, composites);
+            this.AddToCompositeSet(this._metadataSets, composites);
             return composites;
         }
 

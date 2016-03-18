@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The report structures.
         /// </summary>
-        private readonly IList<IReportStructureMutableObject> reportStructures;
+        private readonly IList<IReportStructureMutableObject> _reportStructures;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionMutableCore" /> class.
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             : base(objTarget)
         {
             this._metadataTargets = new List<IMetadataTargetMutableObject>();
-            this.reportStructures = new List<IReportStructureMutableObject>();
+            this._reportStructures = new List<IReportStructureMutableObject>();
             if (objTarget.MetadataTargets != null)
             {
                 foreach (IMetadataTarget currentMt in objTarget.MetadataTargets)
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             {
                 foreach (IReportStructure currentReportStructure in objTarget.ReportStructures)
                 {
-                    this.reportStructures.Add(new ReportStructureMutableCore(currentReportStructure));
+                    this._reportStructures.Add(new ReportStructureMutableCore(currentReportStructure));
                 }
             }
         }
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
         {
             this._metadataTargets = new List<IMetadataTargetMutableObject>();
-            this.reportStructures = new List<IReportStructureMutableObject>();
+            this._reportStructures = new List<IReportStructureMutableObject>();
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.reportStructures;
+                return this._reportStructures;
             }
         }
     }

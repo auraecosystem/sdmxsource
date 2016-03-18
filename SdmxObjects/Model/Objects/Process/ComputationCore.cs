@@ -48,27 +48,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> description;
+        private readonly IList<ITextTypeWrapper> _description;
 
         /// <summary>
         ///     The local id.
         /// </summary>
-        private readonly string localId;
+        private readonly string _localId;
 
         /// <summary>
         ///     The software language.
         /// </summary>
-        private readonly string softwareLanguage;
+        private readonly string _softwareLanguage;
 
         /// <summary>
         ///     The software package.
         /// </summary>
-        private readonly string softwarePackage;
+        private readonly string _softwarePackage;
 
         /// <summary>
         ///     The software version.
         /// </summary>
-        private readonly string softwareVersion;
+        private readonly string _softwareVersion;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComputationCore" /> class.
@@ -91,18 +91,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this.description = new List<ITextTypeWrapper>();
-            this.localId = mutableObject.LocalId;
-            this.softwareLanguage = mutableObject.SoftwareLanguage;
-            this.softwarePackage = mutableObject.SoftwarePackage;
-            this.softwareVersion = mutableObject.SoftwareVersion;
+            this._description = new List<ITextTypeWrapper>();
+            this._localId = mutableObject.LocalId;
+            this._softwareLanguage = mutableObject.SoftwareLanguage;
+            this._softwarePackage = mutableObject.SoftwarePackage;
+            this._softwareVersion = mutableObject.SoftwareVersion;
             if (mutableObject.Descriptions != null)
             {
-                foreach (ITextTypeWrapperMutableObject currentTT in mutableObject.Descriptions)
+                foreach (ITextTypeWrapperMutableObject currentTt in mutableObject.Descriptions)
                 {
-                    if (!string.IsNullOrWhiteSpace(currentTT.Value))
+                    if (!string.IsNullOrWhiteSpace(currentTt.Value))
                     {
-                        this.description.Add(new TextTypeWrapperImpl(currentTT, this));
+                        this._description.Add(new TextTypeWrapperImpl(currentTt, this));
                     }
                 }
             }
@@ -146,12 +146,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("xmlType");
             }
 
-            this.description = new List<ITextTypeWrapper>();
-            this.localId = xmlType.localID;
-            this.softwareLanguage = xmlType.softwareLanguage;
-            this.softwarePackage = xmlType.softwarePackage;
-            this.softwareVersion = xmlType.softwareVersion;
-            this.description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
+            this._description = new List<ITextTypeWrapper>();
+            this._localId = xmlType.localID;
+            this._softwareLanguage = xmlType.softwareLanguage;
+            this._softwarePackage = xmlType.softwarePackage;
+            this._softwareVersion = xmlType.softwareVersion;
+            this._description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
             try
             {
                 this.Validate();
@@ -191,10 +191,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("process");
             }
 
-            this.description = new List<ITextTypeWrapper>();
+            this._description = new List<ITextTypeWrapper>();
             if (process.Computation != null)
             {
-                this.description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
+                this._description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
             }
 
             try
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<ITextTypeWrapper>(this.description);
+                return new List<ITextTypeWrapper>(this._description);
             }
         }
 
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.localId;
+                return this._localId;
             }
         }
 
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.softwareLanguage;
+                return this._softwareLanguage;
             }
         }
 
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.softwarePackage;
+                return this._softwarePackage;
             }
         }
 
@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.softwareVersion;
+                return this._softwareVersion;
             }
         }
 
@@ -290,27 +290,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComputationObject)sdmxObject;
-                if (!this.Equivalent(this.description, that.Description, includeFinalProperties))
+                if (!this.Equivalent(this._description, that.Description, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwarePackage, that.SoftwarePackage))
+                if (!ObjectUtil.Equivalent(this._softwarePackage, that.SoftwarePackage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwareLanguage, that.SoftwareLanguage))
+                if (!ObjectUtil.Equivalent(this._softwareLanguage, that.SoftwareLanguage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwareVersion, that.SoftwareVersion))
+                if (!ObjectUtil.Equivalent(this._softwareVersion, that.SoftwareVersion))
                 {
                     return false;
                 }
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.description, composites);
+            this.AddToCompositeSet(this._description, composites);
             return composites;
         }
 
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.description == null)
+            if (this._description == null)
             {
                 throw new SdmxSemmanticException("Computation missing mandatory field 'description'");
             }

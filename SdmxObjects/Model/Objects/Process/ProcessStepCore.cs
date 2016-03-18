@@ -52,27 +52,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The computation.
         /// </summary>
-        private readonly IComputationObject computation;
+        private readonly IComputationObject _computation;
 
         /// <summary>
         ///     The input.
         /// </summary>
-        private readonly IList<IInputOutputObject> input;
+        private readonly IList<IInputOutputObject> _input;
 
         /// <summary>
         ///     The output.
         /// </summary>
-        private readonly IList<IInputOutputObject> output;
+        private readonly IList<IInputOutputObject> _output;
 
         /// <summary>
         ///     The process steps.
         /// </summary>
-        private readonly IList<IProcessStepObject> processSteps;
+        private readonly IList<IProcessStepObject> _processSteps;
 
         /// <summary>
         ///     The transitions.
         /// </summary>
-        private readonly IList<ITransition> transitions;
+        private readonly IList<ITransition> _transitions;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessStepCore" /> class.
@@ -89,15 +89,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public ProcessStepCore(IIdentifiableObject parent, IProcessStepMutableObject processStepMutableObject)
             : base(processStepMutableObject, parent)
         {
-            this.input = new List<IInputOutputObject>();
-            this.output = new List<IInputOutputObject>();
-            this.transitions = new List<ITransition>();
-            this.processSteps = new List<IProcessStepObject>();
+            this._input = new List<IInputOutputObject>();
+            this._output = new List<IInputOutputObject>();
+            this._transitions = new List<ITransition>();
+            this._processSteps = new List<IProcessStepObject>();
             if (processStepMutableObject.Input != null)
             {
                 foreach (IInputOutputMutableObject currentIo in processStepMutableObject.Input)
                 {
-                    this.input.Add(new InputOutputCore(this, currentIo));
+                    this._input.Add(new InputOutputCore(this, currentIo));
                 }
             }
 
@@ -105,20 +105,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 foreach (IInputOutputMutableObject currentIo0 in processStepMutableObject.Output)
                 {
-                    this.output.Add(new InputOutputCore(this, currentIo0));
+                    this._output.Add(new InputOutputCore(this, currentIo0));
                 }
             }
 
             if (processStepMutableObject.Computation != null)
             {
-                this.computation = new ComputationCore(this, processStepMutableObject.Computation);
+                this._computation = new ComputationCore(this, processStepMutableObject.Computation);
             }
 
             if (processStepMutableObject.Transitions != null)
             {
                 foreach (ITransitionMutableObject mutable in processStepMutableObject.Transitions)
                 {
-                    this.transitions.Add(new TransitionCore(mutable, this));
+                    this._transitions.Add(new TransitionCore(mutable, this));
                 }
             }
 
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 foreach (IProcessStepMutableObject mutable1 in processStepMutableObject.ProcessSteps)
                 {
-                    this.processSteps.Add(new ProcessStepCore(this, mutable1));
+                    this._processSteps.Add(new ProcessStepCore(this, mutable1));
                 }
             }
 
@@ -159,16 +159,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public ProcessStepCore(INameableObject parent, ProcessStepType process)
             : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), parent)
         {
-            this.input = new List<IInputOutputObject>();
-            this.output = new List<IInputOutputObject>();
-            this.transitions = new List<ITransition>();
-            this.processSteps = new List<IProcessStepObject>();
+            this._input = new List<IInputOutputObject>();
+            this._output = new List<IInputOutputObject>();
+            this._transitions = new List<ITransition>();
+            this._processSteps = new List<IProcessStepObject>();
 
             if (process.Input != null)
             {
                 foreach (InputOutputType currentIo in process.Input)
                 {
-                    this.input.Add(new InputOutputCore(this, currentIo));
+                    this._input.Add(new InputOutputCore(this, currentIo));
                 }
             }
 
@@ -176,20 +176,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 foreach (InputOutputType currentIo0 in process.Output)
                 {
-                    this.output.Add(new InputOutputCore(this, currentIo0));
+                    this._output.Add(new InputOutputCore(this, currentIo0));
                 }
             }
 
             if (process.Computation != null)
             {
-                this.computation = new ComputationCore(this, process.Computation);
+                this._computation = new ComputationCore(this, process.Computation);
             }
 
             if (process.ProcessStep != null)
             {
                 foreach (ProcessStepType processStep in process.ProcessStep)
                 {
-                    this.processSteps.Add(new ProcessStepCore(this, processStep));
+                    this._processSteps.Add(new ProcessStepCore(this, processStep));
                 }
             }
 
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 foreach (TransitionType trans in process.Transition)
                 {
                     ITransition transitionCore = new TransitionCore(trans, this);
-                    this.transitions.Add(transitionCore);
+                    this._transitions.Add(transitionCore);
                 }
             }
 
@@ -244,10 +244,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 throw new ArgumentNullException("process");
             }
-            this.input = new List<IInputOutputObject>();
-            this.output = new List<IInputOutputObject>();
-            this.transitions = new List<ITransition>();
-            this.processSteps = new List<IProcessStepObject>();
+            this._input = new List<IInputOutputObject>();
+            this._output = new List<IInputOutputObject>();
+            this._transitions = new List<ITransition>();
+            this._processSteps = new List<IProcessStepObject>();
 
             if (process.Input != null)
             {
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (process.Computation != null)
             {
-                this.computation = new ComputationCore(this, process);
+                this._computation = new ComputationCore(this, process);
             }
 
             if (process.ProcessStep != null)
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 foreach (
                     Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType processStep in process.ProcessStep)
                 {
-                    this.processSteps.Add(new ProcessStepCore(this, processStep));
+                    this._processSteps.Add(new ProcessStepCore(this, processStep));
                 }
             }
 
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TransitionType trans in process.Transition)
                 {
                     ITransition transitionCore = new TransitionCore(trans, this);
-                    this.transitions.Add(transitionCore);
+                    this._transitions.Add(transitionCore);
                 }
             }
 
@@ -300,9 +300,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             get
             {
                 IList<ITextTypeWrapper> allTextTypes = base.AllTextTypes;
-                if (this.computation != null)
+                if (this._computation != null)
                 {
-                    this.computation.Description.AddAll(allTextTypes);
+                    this._computation.Description.AddAll(allTextTypes);
                 }
 
                 return allTextTypes;
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.computation;
+                return this._computation;
             }
         }
 
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<IInputOutputObject>(this.input);
+                return new List<IInputOutputObject>(this._input);
             }
         }
 
@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<IInputOutputObject>(this.output);
+                return new List<IInputOutputObject>(this._output);
             }
         }
 
@@ -349,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<IProcessStepObject>(this.processSteps);
+                return new List<IProcessStepObject>(this._processSteps);
             }
         }
 
@@ -360,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return new List<ITransition>(this.transitions);
+                return new List<ITransition>(this._transitions);
             }
         }
 
@@ -384,27 +384,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProcessStepObject)sdmxObject;
-                if (!this.Equivalent(this.input, that.Input, includeFinalProperties))
+                if (!this.Equivalent(this._input, that.Input, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.output, that.Output, includeFinalProperties))
+                if (!this.Equivalent(this._output, that.Output, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.transitions, that.Transitions, includeFinalProperties))
+                if (!this.Equivalent(this._transitions, that.Transitions, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.processSteps, that.ProcessSteps, includeFinalProperties))
+                if (!this.Equivalent(this._processSteps, that.ProcessSteps, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.computation, that.Computation, includeFinalProperties))
+                if (!this.Equivalent(this._computation, that.Computation, includeFinalProperties))
                 {
                     return false;
                 }
@@ -424,11 +424,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.input, composites);
-            this.AddToCompositeSet(this.output, composites);
-            this.AddToCompositeSet(this.transitions, composites);
-            this.AddToCompositeSet(this.processSteps, composites);
-            this.AddToCompositeSet(this.computation, composites);
+            this.AddToCompositeSet(this._input, composites);
+            this.AddToCompositeSet(this._output, composites);
+            this.AddToCompositeSet(this._transitions, composites);
+            this.AddToCompositeSet(this._processSteps, composites);
+            this.AddToCompositeSet(this._computation, composites);
             return composites;
         }
 

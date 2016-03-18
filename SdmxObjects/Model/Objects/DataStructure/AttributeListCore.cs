@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IAttributeObject> attributes;
+        private readonly IList<IAttributeObject> _attributes;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeListCore" /> class.
@@ -68,12 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this.attributes = new List<IAttributeObject>();
+            this._attributes = new List<IAttributeObject>();
             if (itemMutableObject.Attributes != null)
             {
                 foreach (IAttributeMutableObject currentAttribute in itemMutableObject.Attributes)
                 {
-                    this.attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
             }
         }
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attributeList");
             }
 
-            this.attributes = new List<IAttributeObject>();
+            this._attributes = new List<IAttributeObject>();
             if (attributeList.Attribute != null)
             {
                 foreach (Attribute currentAttribute in attributeList.Attribute)
                 {
-                    this.attributes.Add(new AttributeObjectCore(currentAttribute.Content, this));
+                    this._attributes.Add(new AttributeObjectCore(currentAttribute.Content, this));
                 }
             }
         }
@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this.attributes = new List<IAttributeObject>();
+            this._attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {
                 foreach (AttributeType currentAttribute in keyFamily.Components.Attribute)
                 {
-                    this.attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
             }
         }
@@ -178,13 +178,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("keyFamily");
             }
 
-            this.attributes = new List<IAttributeObject>();
+            this._attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttributeType currentAttribute in
                     keyFamily.Components.Attribute)
                 {
-                    this.attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
             }
         }
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<IAttributeObject>(this.attributes);
+                return new List<IAttributeObject>(this._attributes);
             }
         }
 
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeList)sdmxObject;
-                if (!this.Equivalent(this.attributes, that.Attributes, includeFinalProperties))
+                if (!this.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
                 {
                     return false;
                 }
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.attributes, composites);
+            this.AddToCompositeSet(this._attributes, composites);
             return composites;
         }
     }

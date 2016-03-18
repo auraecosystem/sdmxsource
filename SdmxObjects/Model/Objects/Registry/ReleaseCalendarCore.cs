@@ -43,17 +43,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The offset.
         /// </summary>
-        private readonly string offset;
+        private readonly string _offset;
 
         /// <summary>
         ///     The periodicity.
         /// </summary>
-        private readonly string periodicity;
+        private readonly string _periodicity;
 
         /// <summary>
         ///     The tolerance.
         /// </summary>
-        private readonly string tolerance;
+        private readonly string _tolerance;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReleaseCalendarCore" /> class.
@@ -69,9 +69,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (mutable != null)
             {
-                this.offset = mutable.Offset;
-                this.periodicity = mutable.Periodicity;
-                this.tolerance = mutable.Tolerance;
+                this._offset = mutable.Offset;
+                this._periodicity = mutable.Periodicity;
+                this._tolerance = mutable.Tolerance;
             }
         }
 
@@ -97,9 +97,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("releaseCalendarType");
             }
 
-            this.offset = releaseCalendarType.Offset;
-            this.periodicity = releaseCalendarType.Periodicity;
-            this.tolerance = releaseCalendarType.Tolerance;
+            this._offset = releaseCalendarType.Offset;
+            this._periodicity = releaseCalendarType.Periodicity;
+            this._tolerance = releaseCalendarType.Tolerance;
         }
 
         /// <summary>
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.offset;
+                return this._offset;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.periodicity;
+                return this._periodicity;
             }
         }
 
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.tolerance;
+                return this._tolerance;
             }
         }
 
@@ -164,17 +164,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReleaseCalendar)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.offset, that.Offset))
+                if (!ObjectUtil.Equivalent(this._offset, that.Offset))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.periodicity, that.Periodicity))
+                if (!ObjectUtil.Equivalent(this._periodicity, that.Periodicity))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.tolerance, that.Tolerance))
+                if (!ObjectUtil.Equivalent(this._tolerance, that.Tolerance))
                 {
                     return false;
                 }

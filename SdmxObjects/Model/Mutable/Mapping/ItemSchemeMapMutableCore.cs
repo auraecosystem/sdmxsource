@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The items.
         /// </summary>
-        private readonly IList<IItemMapMutableObject> items;
+        private readonly IList<IItemMapMutableObject> _items;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeMapMutableCore" /> class.
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         protected ItemSchemeMapMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
-            this.items = new List<IItemMapMutableObject>();
+            this._items = new List<IItemMapMutableObject>();
         }
 
         /// <summary>
@@ -67,12 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
                 throw new ArgumentNullException("objTarget");
             }
 
-            this.items = new List<IItemMapMutableObject>();
+            this._items = new List<IItemMapMutableObject>();
             if (objTarget.Items != null)
             {
                 foreach (IItemMap item in objTarget.Items)
                 {
-                    this.items.Add(new ItemMapMutableCore(item));
+                    this._items.Add(new ItemMapMutableCore(item));
                 }
             }
         }
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.items;
+                return this._items;
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// </param>
         public void AddItem(IItemMapMutableObject item)
         {
-            this.items.Add(item);
+            this._items.Add(item);
         }
     }
 }

@@ -83,10 +83,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             if (builtFrom.Reports != null)
             {
-                foreach (IMetadataReport currentMR in builtFrom.Reports)
+                foreach (IMetadataReport currentMr in builtFrom.Reports)
                 {
-                    IReportStructure rs = GetReportStructure(currentMR, _metadataStructure.ReportStructures);
-                    _reports.Add(new MetadataReportSuperObject(rs, currentMR, retrievalManager));
+                    IReportStructure rs = GetReportStructure(currentMr, _metadataStructure.ReportStructures);
+                    _reports.Add(new MetadataReportSuperObject(rs, currentMr, retrievalManager));
                 }
             }
         }
@@ -242,21 +242,21 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     Gets the report structure.
         /// </summary>
-        /// <param name="currentMR">The current report.</param>
+        /// <param name="currentMr">The current report.</param>
         /// <param name="reportStructures">The report structures.</param>
         /// <returns>The report structure</returns>
         /// <exception cref="SdmxSemmanticException">Can not find reference to report structure with id  + currentMR.id</exception>
-        private IReportStructure GetReportStructure(IMetadataReport currentMR, IList<IReportStructure> reportStructures)
+        private IReportStructure GetReportStructure(IMetadataReport currentMr, IList<IReportStructure> reportStructures)
         {
-            foreach (IReportStructure currentRS in reportStructures)
+            foreach (IReportStructure currentRs in reportStructures)
             {
-                if (currentRS.Id.Equals(currentMR.Id))
+                if (currentRs.Id.Equals(currentMr.Id))
                 {
-                    return currentRS;
+                    return currentRs;
                 }
             }
 
-            throw new SdmxSemmanticException("Can not find reference to report structure with id " + currentMR.Id);
+            throw new SdmxSemmanticException("Can not find reference to report structure with id " + currentMr.Id);
         }
     }
 }

@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The uri.
         /// </summary>
-        private Uri uri;
+        private Uri _uri;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
@@ -342,20 +342,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.uri;
+                return this._uri;
             }
 
             private set
             {
                 if (value == null)
                 {
-                    this.uri = null;
+                    this._uri = null;
                     return;
                 }
 
                 try
                 {
-                    this.uri = value;
+                    this._uri = value;
                 }
                 catch (SdmxException ex)
                 {
@@ -440,7 +440,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 hashCode = (hashCode * 397) ^ (_title != null ? _title.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (_type != null ? _type.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (uri != null ? uri.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this._uri != null ? this._uri.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -486,7 +486,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!Equals(this.uri, annotation.Uri))
+                if (!Equals(this._uri, annotation.Uri))
                 {
                     return false;
                 }

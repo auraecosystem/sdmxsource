@@ -45,17 +45,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The map concept ref.
         /// </summary>
-        private readonly string mapConceptRef;
+        private readonly string _mapConceptRef;
 
         /// <summary>
         ///     The map target concept ref.
         /// </summary>
-        private readonly string mapTargetConceptRef;
+        private readonly string _mapTargetConceptRef;
 
         /// <summary>
         ///     The rep map ref.
         /// </summary>
-        private readonly IRepresentationMapRef repMapRef;
+        private readonly IRepresentationMapRef _repMapRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentMapCore" /> class.
@@ -79,17 +79,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (compMap.MapConceptRef != null)
             {
-                this.mapConceptRef = compMap.MapConceptRef;
+                this._mapConceptRef = compMap.MapConceptRef;
             }
 
             if (compMap.MapTargetConceptRef != null)
             {
-                this.mapTargetConceptRef = compMap.MapTargetConceptRef;
+                this._mapTargetConceptRef = compMap.MapTargetConceptRef;
             }
 
             if (compMap.RepMapRef != null)
             {
-                this.repMapRef = new RepresentationMapRefCore(compMap.RepMapRef, this);
+                this._repMapRef = new RepresentationMapRefCore(compMap.RepMapRef, this);
             }
 
             try
@@ -126,11 +126,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("compMap");
             }
 
-            this.mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
-            this.mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
+            this._mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
+            this._mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
             if (compMap.RepresentationMapping != null)
             {
-                this.repMapRef = new RepresentationMapRefCore(compMap.RepresentationMapping, this);
+                this._repMapRef = new RepresentationMapRefCore(compMap.RepresentationMapping, this);
             }
 
             try
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.mapConceptRef;
+                return this._mapConceptRef;
             }
         }
 
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.mapTargetConceptRef;
+                return this._mapTargetConceptRef;
             }
         }
 
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.repMapRef;
+                return this._repMapRef;
             }
         }
 
@@ -245,17 +245,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComponentMapObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.mapConceptRef, that.MapConceptRef))
+                if (!ObjectUtil.Equivalent(this._mapConceptRef, that.MapConceptRef))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.mapTargetConceptRef, that.MapTargetConceptRef))
+                if (!ObjectUtil.Equivalent(this._mapTargetConceptRef, that.MapTargetConceptRef))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.repMapRef, that.RepMapRef, includeFinalProperties))
+                if (!this.Equivalent(this._repMapRef, that.RepMapRef, includeFinalProperties))
                 {
                     return false;
                 }
@@ -275,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.repMapRef, composites);
+            this.AddToCompositeSet(this._repMapRef, composites);
             return composites;
         }
 
@@ -285,12 +285,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidObject(this.mapConceptRef))
+            if (!ObjectUtil.ValidObject(this._mapConceptRef))
             {
                 throw new SdmxSemmanticException("Component Map missing source component");
             }
 
-            if (!ObjectUtil.ValidObject(this.mapTargetConceptRef))
+            if (!ObjectUtil.ValidObject(this._mapTargetConceptRef))
             {
                 throw new SdmxSemmanticException("Component Map missing target component");
             }

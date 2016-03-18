@@ -68,20 +68,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportedAttributeSuperObject" /> class.
         /// </summary>
-        /// <param name="correspondingMA">The corresponding ma.</param>
+        /// <param name="correspondingMa">The corresponding ma.</param>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
         /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
         public ReportedAttributeSuperObject(
-            IMetadataAttributeObject correspondingMA, 
+            IMetadataAttributeObject correspondingMa, 
             IReportedAttributeObject builtFrom, 
             IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            if (correspondingMA == null)
+            if (correspondingMa == null)
             {
-                throw new ArgumentNullException("correspondingMA");
+                throw new ArgumentNullException("correspondingMa");
             }
 
             if (retrievalManager == null)
@@ -90,22 +90,22 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             }
 
             this._builtFrom = builtFrom;
-            _concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMA.ConceptRef);
-            if (correspondingMA.HasCodedRepresentation())
+            _concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMa.ConceptRef);
+            if (correspondingMa.HasCodedRepresentation())
             {
                 _codelist =
                     retrievalManager.GetIdentifiableObject<ICodelistObject>(
-                        correspondingMA.Representation.Representation);
+                        correspondingMa.Representation.Representation);
             }
 
             if (builtFrom.ReportedAttributes != null)
             {
-                foreach (IReportedAttributeObject currentRA in builtFrom.ReportedAttributes)
+                foreach (IReportedAttributeObject currentRa in builtFrom.ReportedAttributes)
                 {
                     IMetadataAttributeObject mabean = GetMetadataAttributeForReportedAttribute(
-                        currentRA, 
-                        correspondingMA.MetadataAttributes);
-                    _reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRA, retrievalManager));
+                        currentRa, 
+                        correspondingMa.MetadataAttributes);
+                    _reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRa, retrievalManager));
                 }
             }
         }

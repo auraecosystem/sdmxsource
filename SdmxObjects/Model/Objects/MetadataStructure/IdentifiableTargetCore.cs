@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The referenced structure type.
         /// </summary>
-        private SdmxStructureType referencedStructureType;
+        private SdmxStructureType _referencedStructureType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="IdentifiableTargetCore" /> class.
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
             : base(itemMutableObject, parent, false)
         {
-            this.referencedStructureType = itemMutableObject.ReferencedStructureType;
+            this._referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
             {
                 this.Validate();
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 parent, 
                 false)
         {
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
+            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
             try
             {
                 this.Validate();
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.referencedStructureType;
+                return this._referencedStructureType;
             }
         }
 
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IIdentifiableTarget)sdmxObject;
-                if (this.referencedStructureType != that.ReferencedStructureType)
+                if (this._referencedStructureType != that.ReferencedStructureType)
                 {
                     return false;
                 }
@@ -164,8 +164,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private void Validate()
         {
             // Sanity Check, make sure we can build both ways
-            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
+            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this._referencedStructureType);
+            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
 
             if (this.LocalRepresentation == null)
             {
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 }
             }
 
-            if (this.referencedStructureType == null)
+            if (this._referencedStructureType == null)
             {
                 throw new SdmxSemmanticException(
                     "Identifiable target is missing Target CategorisationStructure Type (objectType)");

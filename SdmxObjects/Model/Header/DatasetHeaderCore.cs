@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///     The reporting year start date.
         /// </summary>
-        private string reportingYearStartDate; // TODO WE NEED A MONTH DAY TYPE
+        private string _reportingYearStartDate; // TODO WE NEED A MONTH DAY TYPE
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DatasetHeaderCore" /> class.
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._action = action;
             this._publicationYear = publicationYear;
             this._publicationPeriod = publicationPeriod;
-            this.reportingYearStartDate = reportingYearStartDate;
+            this._reportingYearStartDate = reportingYearStartDate;
         }
 
         /// <summary>

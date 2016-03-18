@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The items.
         /// </summary>
-        private readonly IList<TItem> items = new List<TItem>();
+        private readonly IList<TItem> _items = new List<TItem>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("createdFrom");
             }
-            this.items = new List<TItem>();
+            this._items = new List<TItem>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.items = new List<TItem>();
+            this._items = new List<TItem>();
         }
 
         /// <summary>
@@ -248,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 isExternalReference,
                 annotationsType)
         {
-            this.items = new List<TItem>();
+            this._items = new List<TItem>();
         }
 
 
@@ -259,12 +259,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (this.items == null)
+                if (this._items == null)
                 {
                     return new List<TItem>();
                 }
 
-                return new List<TItem>(this.items);
+                return new List<TItem>(this._items);
             }
         }
 
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         protected void AddInternalItem(TItem item)
         {
-            this.items.Add(item);
+            this._items.Add(item);
         }
 
         /// <summary>
@@ -382,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(items, composites);
+            this.AddToCompositeSet(this._items, composites);
             return composites;
         }
     }

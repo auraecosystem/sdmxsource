@@ -39,17 +39,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The map concept ref.
         /// </summary>
-        private string mapConceptRef;
+        private string _mapConceptRef;
 
         /// <summary>
         ///     The map target concept ref.
         /// </summary>
-        private string mapTargetConceptRef;
+        private string _mapTargetConceptRef;
 
         /// <summary>
         ///     The rep map ref.
         /// </summary>
-        private IRepresentationMapRefMutableObject repMapRef;
+        private IRepresentationMapRefMutableObject _repMapRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentMapMutableCore" /> class.
@@ -70,17 +70,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             if (compMap.MapConceptRef != null)
             {
-                this.mapConceptRef = compMap.MapConceptRef;
+                this._mapConceptRef = compMap.MapConceptRef;
             }
 
             if (compMap.MapTargetConceptRef != null)
             {
-                this.mapTargetConceptRef = compMap.MapTargetConceptRef;
+                this._mapTargetConceptRef = compMap.MapTargetConceptRef;
             }
 
             if (compMap.RepMapRef != null)
             {
-                this.repMapRef = new RepresentationMapRefMutableCore(compMap.RepMapRef);
+                this._repMapRef = new RepresentationMapRefMutableCore(compMap.RepMapRef);
             }
         }
 
@@ -91,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.mapConceptRef;
+                return this._mapConceptRef;
             }
 
             set
             {
-                this.mapConceptRef = value;
+                this._mapConceptRef = value;
             }
         }
 
@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.mapTargetConceptRef;
+                return this._mapTargetConceptRef;
             }
 
             set
             {
-                this.mapTargetConceptRef = value;
+                this._mapTargetConceptRef = value;
             }
         }
 
@@ -123,12 +123,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.repMapRef;
+                return this._repMapRef;
             }
 
             set
             {
-                this.repMapRef = value;
+                this._repMapRef = value;
             }
         }
     }

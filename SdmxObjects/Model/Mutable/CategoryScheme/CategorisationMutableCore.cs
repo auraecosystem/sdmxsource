@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///     The icategory ref.
         /// </summary>
-        private IStructureReference categoryRef;
+        private IStructureReference _categoryRef;
 
         /// <summary>
         ///     The structure reference.
         /// </summary>
-        private IStructureReference structureReference;
+        private IStructureReference _structureReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorisationMutableCore" /> class.
@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
 
             if (objTarget.CategoryReference != null)
             {
-                this.categoryRef = objTarget.CategoryReference.CreateMutableInstance();
+                this._categoryRef = objTarget.CategoryReference.CreateMutableInstance();
             }
 
             if (objTarget.StructureReference != null)
             {
-                this.structureReference = objTarget.StructureReference.CreateMutableInstance();
+                this._structureReference = objTarget.StructureReference.CreateMutableInstance();
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this.categoryRef;
+                return this._categoryRef;
             }
 
             set
             {
-                this.categoryRef = value;
+                this._categoryRef = value;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         {
             get
             {
-                return this.structureReference;
+                return this._structureReference;
             }
 
             set
             {
-                this.structureReference = value;
+                this._structureReference = value;
             }
         }
     }

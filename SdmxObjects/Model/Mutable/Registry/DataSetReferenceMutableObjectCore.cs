@@ -38,12 +38,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The data provider reference
         /// </summary>
-        private IStructureReference dataProviderRef;
+        private IStructureReference _dataProviderRef;
 
         /// <summary>
         ///     The dataset identifier
         /// </summary>
-        private string datasetId;
+        private string _datasetId;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore" /> class.
@@ -62,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (createdFrom.DataProviderReference != null)
             {
-                this.dataProviderRef = new StructureReferenceImpl(createdFrom.DataProviderReference.TargetUrn);
+                this._dataProviderRef = new StructureReferenceImpl(createdFrom.DataProviderReference.TargetUrn);
             }
 
-            this.datasetId = createdFrom.DatasetId;
+            this._datasetId = createdFrom.DatasetId;
         }
 
         /// <summary>
@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return dataProviderRef;
+                return this._dataProviderRef;
             }
 
             set
             {
-                dataProviderRef = value;
+                this._dataProviderRef = value;
             }
         }
 
@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return datasetId;
+                return this._datasetId;
             }
 
             set
             {
-                datasetId = value;
+                this._datasetId = value;
             }
         }
     }

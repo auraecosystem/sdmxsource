@@ -38,12 +38,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The locale.
         /// </summary>
-        private string locale;
+        private string _locale;
 
         /// <summary>
         ///     The valueren.
         /// </summary>
-        private string valueren;
+        private string _valueren;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TextTypeWrapperMutableCore" /> class.
@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextTypeWrapperMutableCore(string locale, string value)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType))
         {
-            this.locale = locale;
-            this.valueren = value;
+            this._locale = locale;
+            this._valueren = value;
         }
 
         /// <summary>
@@ -74,8 +74,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public TextTypeWrapperMutableCore(ITextTypeWrapper textType)
             : base(textType)
         {
-            this.locale = textType.Locale;
-            this.valueren = textType.Value;
+            this._locale = textType.Locale;
+            this._valueren = textType.Value;
         }
 
         /// <summary>
@@ -85,12 +85,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.locale;
+                return this._locale;
             }
 
             set
             {
-                this.locale = value;
+                this._locale = value;
             }
         }
 
@@ -101,12 +101,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.valueren;
+                return this._valueren;
             }
 
             set
             {
-                this.valueren = value;
+                this._valueren = value;
             }
         }
     }

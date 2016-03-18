@@ -46,48 +46,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     The _annotations.
         /// </summary>
-        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
+        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     The attribute map.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> attributeMap =
+        private readonly IDictionary<string, IKeyValue> _attributeMap =
             new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The attributes.
         /// </summary>
-        private readonly IList<IKeyValue> attributes = new List<IKeyValue>();
+        private readonly IList<IKeyValue> _attributes = new List<IKeyValue>();
 
         /// <summary>
         ///     The cross section value.
         /// </summary>
-        private readonly IKeyValue crossSectionValue;
+        private readonly IKeyValue _crossSectionValue;
 
         /// <summary>
         ///     The is cross section.
         /// </summary>
-        private readonly bool isCrossSection;
+        private readonly bool _isCrossSection;
 
         /// <summary>
         ///     The obs time.
         /// </summary>
-        private readonly string obsTime;
+        private readonly string _obsTime;
 
         /// <summary>
         ///     The obs value.
         /// </summary>
-        private readonly string obsValue;
+        private readonly string _obsValue;
 
         /// <summary>
         ///     The date.
         /// </summary>
-        private DateTime? date;
+        private DateTime? _date;
 
         /// <summary>
         ///     The time format.
         /// </summary>
-        private TimeFormat timeFormat;
+        private TimeFormat _timeFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
@@ -108,8 +108,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             params IAnnotation[] annotations)
         {
             this._seriesKey = seriesKey;
-            this.obsValue = obsValue;
-            this.obsTime = obsTime;
+            this._obsValue = obsValue;
+            this._obsTime = obsTime;
 
             if (seriesKey == null)
             {
@@ -118,11 +118,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
             if (attributes != null)
             {
-                this.attributes = new List<IKeyValue>(attributes);
+                this._attributes = new List<IKeyValue>(attributes);
 
                 foreach (IKeyValue currentKv in attributes)
                 {
-                    this.attributeMap.Add(currentKv.Concept, currentKv);
+                    this._attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
 
@@ -130,12 +130,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 foreach (IAnnotation currentAnnotation in annotations)
                 {
-                    this.annotations.Add(currentAnnotation);
+                    this._annotations.Add(currentAnnotation);
                 }
             }
 
-            this.crossSectionValue = crossSectionValue;
-            this.isCrossSection = crossSectionValue != null;
+            this._crossSectionValue = crossSectionValue;
+            this._isCrossSection = crossSectionValue != null;
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             IList<IKeyValue> attributes, 
             params IAnnotation[] annotations)
         {
-            this.obsValue = obsValue;
+            this._obsValue = obsValue;
             this._seriesKey = seriesKey;
 
             if (seriesKey == null)
@@ -182,13 +182,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     + seriesKey.CrossSectionConcept);
             }
 
-            this.obsTime = obsTime;
+            this._obsTime = obsTime;
             if (attributes != null)
             {
-                this.attributes = new List<IKeyValue>(attributes);
+                this._attributes = new List<IKeyValue>(attributes);
                 foreach (IKeyValue currentKv in attributes)
                 {
-                    this.attributeMap.Add(currentKv.Concept, currentKv);
+                    this._attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
 
@@ -196,11 +196,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 foreach (IAnnotation currentAnnotation in annotations)
                 {
-                    this.annotations.Add(currentAnnotation);
+                    this._annotations.Add(currentAnnotation);
                 }
             }
 
-            this.isCrossSection = false;
+            this._isCrossSection = false;
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IAnnotation>(this.annotations);
+                return new List<IAnnotation>(this._annotations);
             }
         }
 
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IKeyValue>(this.attributes);
+                return new List<IKeyValue>(this._attributes);
             }
         }
 
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this.isCrossSection;
+                return this._isCrossSection;
             }
         }
 
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this.crossSectionValue;
+                return this._crossSectionValue;
             }
         }
 
@@ -254,12 +254,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                if (this.obsTime == null)
+                if (this._obsTime == null)
                 {
                     return null;
                 }
 
-                return this.date ?? (this.date = DateUtil.FormatDate(this.obsTime, true)); // TODO: Copy paste
+                return this._date ?? (this._date = DateUtil.FormatDate(this._obsTime, true)); // TODO: Copy paste
             }
         }
 
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this.obsValue;
+                return this._obsValue;
             }
         }
 
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return this.obsTime;
+                return this._obsTime;
             }
         }
 
@@ -292,12 +292,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                if (this.obsTime == null)
+                if (this._obsTime == null)
                 {
                     return default(TimeFormat) /* was: null */;
                 }
 
-                return this.timeFormat ?? (this.timeFormat = DateUtil.GetTimeFormatOfDate(this.obsTime));
+                return this._timeFormat ?? (this._timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime));
             }
         }
 
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 return 1;
             }
 
-            if (this.obsTime == null)
+            if (this._obsTime == null)
             {
                 if (other.ObsTime == null)
                 {
@@ -343,9 +343,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 return 1;
             }
 
-            if (this.obsTime.Length == other.ObsTime.Length)
+            if (this._obsTime.Length == other.ObsTime.Length)
             {
-                return string.CompareOrdinal(this.obsTime, other.ObsTime);
+                return string.CompareOrdinal(this._obsTime, other.ObsTime);
             }
 
             DateTime? obsAsTimeDate = this.ObsAsTimeDate;
@@ -390,7 +390,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual IKeyValue GetAttribute(string concept)
         {
-            return this.attributeMap[concept];
+            return this._attributeMap[concept];
         }
 
         /// <summary>
@@ -413,19 +413,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             var sb = new StringBuilder();
             string concat = string.Empty;
 
-            foreach (IKeyValue kv in this.attributes)
+            foreach (IKeyValue kv in this._attributes)
             {
                 sb.Append(concat + kv.Concept + ":" + kv.Code);
                 concat = ",";
             }
 
-            if (this.isCrossSection)
+            if (this._isCrossSection)
             {
-                return "Obs " + this.crossSectionValue.Concept + ":" + this.crossSectionValue.Code + " = "
-                       + this.obsValue + " - Attributes : " + sb;
+                return "Obs " + this._crossSectionValue.Concept + ":" + this._crossSectionValue.Code + " = "
+                       + this._obsValue + " - Attributes : " + sb;
             }
 
-            return "Obs " + this.obsTime + " = " + this.obsValue + " - Attributes : " + sb;
+            return "Obs " + this._obsTime + " = " + this._obsValue + " - Attributes : " + sb;
         }
     }
 }

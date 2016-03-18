@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The code.
         /// </summary>
-        private readonly string code;
+        private readonly string _code;
 
         /// <summary>
         ///     The measure dimension.
         /// </summary>
-        private readonly string measureDimension;
+        private readonly string _measureDimension;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CrossSectionalMeasureCore" /> class.
@@ -67,8 +67,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             ICrossSectionalDataStructureObject parent)
             : base(itemMutableObject, parent)
         {
-            this.measureDimension = itemMutableObject.MeasureDimension;
-            this.code = itemMutableObject.Code;
+            this._measureDimension = itemMutableObject.MeasureDimension;
+            this._code = itemMutableObject.Code;
             try
             {
                 this.Validate();
@@ -115,8 +115,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 createdFrom.PassNoNull("createdFrom").conceptRef, 
                 parent)
         {
-            this.measureDimension = createdFrom.measureDimension;
-            this.code = createdFrom.code;
+            this._measureDimension = createdFrom.measureDimension;
+            this._code = createdFrom.code;
             try
             {
                 this.Validate();
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.code;
+                return this._code;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.measureDimension;
+                return this._measureDimension;
             }
         }
 
@@ -190,22 +190,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.measureDimension == null)
+            if (this._measureDimension == null)
             {
                 throw new SdmxSemmanticException(
                     "Cross Sectional Measure Dimensions missing mandatory Measure Dimensions reference");
             }
 
-            if (this.code == null)
+            if (this._code == null)
             {
                 throw new SdmxSemmanticException("Cross Sectional Measure Dimensions missing mandatory Code reference");
             }
 
-            if (((ICrossSectionalDataStructureObject)this.MaintainableParent).GetDimension(this.measureDimension)
+            if (((ICrossSectionalDataStructureObject)this.MaintainableParent).GetDimension(this._measureDimension)
                 == null)
             {
                 throw new SdmxSemmanticException(
-                    "Cross Sectional Measure Dimensions references non-existent dimension " + this.measureDimension);
+                    "Cross Sectional Measure Dimensions references non-existent dimension " + this._measureDimension);
             }
         }
 

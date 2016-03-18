@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The source id.
         /// </summary>
-        private string sourceId;
+        private string _sourceId;
 
         /// <summary>
         ///     The target id.
         /// </summary>
-        private string targetId;
+        private string _targetId;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemMapMutableCore" /> class.
@@ -74,12 +74,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.sourceId;
+                return this._sourceId;
             }
 
             set
             {
-                this.sourceId = value;
+                this._sourceId = value;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.targetId;
+                return this._targetId;
             }
 
             set
             {
-                this.targetId = value;
+                this._targetId = value;
             }
         }
     }

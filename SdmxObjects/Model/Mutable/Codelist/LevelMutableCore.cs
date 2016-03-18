@@ -40,12 +40,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///     The child level.
         /// </summary>
-        private ILevelMutableObject childLevel;
+        private ILevelMutableObject _childLevel;
 
         /// <summary>
         ///     The coding format.
         /// </summary>
-        private ITextFormatMutableObject codingFormat;
+        private ITextFormatMutableObject _codingFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="LevelMutableCore" /> class.
@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             if (level.HasChild())
             {
-                this.childLevel = new LevelMutableCore(level.ChildLevel);
+                this._childLevel = new LevelMutableCore(level.ChildLevel);
             }
 
             if (level.CodingFormat != null)
             {
-                this.codingFormat = new TextFormatMutableCore(level.CodingFormat);
+                this._codingFormat = new TextFormatMutableCore(level.CodingFormat);
             }
         }
 
@@ -82,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this.childLevel;
+                return this._childLevel;
             }
 
             set
             {
-                this.childLevel = value;
+                this._childLevel = value;
             }
         }
 
@@ -98,12 +98,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         {
             get
             {
-                return this.codingFormat;
+                return this._codingFormat;
             }
 
             set
             {
-                this.codingFormat = value;
+                this._codingFormat = value;
             }
         }
     }

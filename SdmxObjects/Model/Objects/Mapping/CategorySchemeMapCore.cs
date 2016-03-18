@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The category maps.
         /// </summary>
-        private readonly IList<ICategoryMap> categoryMaps;
+        private readonly IList<ICategoryMap> _categoryMaps;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorySchemeMapCore" /> class.
@@ -71,15 +71,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this.categoryMaps = new List<ICategoryMap>();
+            this._categoryMaps = new List<ICategoryMap>();
             if (itemMutableObject.CategoryMaps != null)
             {
-                this.categoryMaps = new List<ICategoryMap>();
+                this._categoryMaps = new List<ICategoryMap>();
 
                 foreach (ICategoryMapMutableObject catMap in itemMutableObject.CategoryMaps)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("catMapType");
             }
 
-            this.categoryMaps = new List<ICategoryMap>();
+            this._categoryMaps = new List<ICategoryMap>();
 
             this.SourceRef = RefUtil.CreateReference(this, catMapType.GetTypedSource<CategorySchemeReferenceType>());
             this.TargetRef = RefUtil.CreateReference(this, catMapType.GetTypedTarget<CategorySchemeReferenceType>());
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (CategoryMap catMap in catMapType.ItemAssociation)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap.Content, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 catMapType.PassNoNull("catMapType").Annotations, 
                 parent)
         {
-            this.categoryMaps = new List<ICategoryMap>();
+            this._categoryMaps = new List<ICategoryMap>();
 
             if (catMapType.CategorySchemeRef != null)
             {
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (CategoryMapType catMap in catMapType.CategoryMap)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<ICategoryMap>(this.categoryMaps);
+                return new List<ICategoryMap>(this._categoryMaps);
             }
         }
 
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorySchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps, includeFinalProperties))
+                if (!this.Equivalent(this._categoryMaps, that.CategoryMaps, includeFinalProperties))
                 {
                     return false;
                 }
@@ -290,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     "TargetCategorySchemeRef");
             }
 
-            if (this.categoryMaps == null)
+            if (this._categoryMaps == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
@@ -308,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.categoryMaps, composites);
+            this.AddToCompositeSet(this._categoryMaps, composites);
             return composites;
         }
 

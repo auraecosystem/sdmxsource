@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The referenced structure type.
         /// </summary>
-        private SdmxStructureType referencedStructureType;
+        private SdmxStructureType _referencedStructureType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="IdentifiableTargetMutableCore" /> class.
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public IdentifiableTargetMutableCore(IIdentifiableTarget objTarget)
             : base(objTarget)
         {
-            this.referencedStructureType = objTarget.ReferencedStructureType;
+            this._referencedStructureType = objTarget.ReferencedStructureType;
         }
 
         /// <summary>
@@ -68,12 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.referencedStructureType;
+                return this._referencedStructureType;
             }
 
             set
             {
-                this.referencedStructureType = value;
+                this._referencedStructureType = value;
             }
         }
     }

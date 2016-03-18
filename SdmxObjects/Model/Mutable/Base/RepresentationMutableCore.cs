@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The representation ref.
         /// </summary>
-        private IStructureReference representationRef;
+        private IStructureReference _representationRef;
 
         /// <summary>
         ///     The text format.
         /// </summary>
-        private ITextFormatMutableObject textFormat;
+        private ITextFormatMutableObject _textFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationMutableCore" /> class.
@@ -65,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (representation.TextFormat != null)
             {
-                this.textFormat = new TextFormatMutableCore(representation.TextFormat);
+                this._textFormat = new TextFormatMutableCore(representation.TextFormat);
             }
 
             if (representation.Representation != null)
             {
-                this.representationRef = representation.Representation.CreateMutableInstance();
+                this._representationRef = representation.Representation.CreateMutableInstance();
             }
         }
 
@@ -81,12 +81,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.representationRef;
+                return this._representationRef;
             }
 
             set
             {
-                this.representationRef = value;
+                this._representationRef = value;
             }
         }
 
@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.textFormat;
+                return this._textFormat;
             }
 
             set
             {
-                this.textFormat = value;
+                this._textFormat = value;
             }
         }
     }

@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The text type.
         /// </summary>
-        private readonly TextType textType;
+        private readonly TextType _textType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataSetTargetCore" /> class.
@@ -64,10 +64,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public DataSetTargetCore(IDataSetTargetMutableObject itemMutableObject, IMetadataTarget parent)
             : base(itemMutableObject, parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
+            this._textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
-                this.textType = itemMutableObject.TextType;
+                this._textType = itemMutableObject.TextType;
             }
             catch (SdmxSemmanticException ex)
             {
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal DataSetTargetCore(DataSetTargetType datasetTargetTargetType, IMetadataTarget parent)
             : base(datasetTargetTargetType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetTarget), parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
+            this._textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
                 this.Validate();
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
         }
 

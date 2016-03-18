@@ -41,12 +41,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         /// <summary>
         ///     The concepts
         /// </summary>
-        private readonly ISet<IConceptSuperObject> concepts;
+        private readonly ISet<IConceptSuperObject> _concepts;
 
         /// <summary>
         ///     The concept scheme bean
         /// </summary>
-        private readonly IConceptSchemeObject conceptSchemeBean;
+        private readonly IConceptSchemeObject _conceptSchemeBean;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSchemeSuperObject" /> class.
@@ -70,8 +70,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                 throw new ArgumentNullException("representations");
             }
 
-            conceptSchemeBean = conceptSchemeType;
-            concepts = new HashSet<IConceptSuperObject>();
+            this._conceptSchemeBean = conceptSchemeType;
+            this._concepts = new HashSet<IConceptSuperObject>();
             if (conceptSchemeType.Items != null)
             {
                 foreach (IConceptObject currentConcept in conceptSchemeType.Items)
@@ -79,7 +79,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                     ICodelistSuperObject codelistSuperObject;
                     representations.TryGetValue(currentConcept, out codelistSuperObject);
                     IConceptSuperObject concept = new ConceptSuperObject(currentConcept, codelistSuperObject);
-                    concepts.Add(concept);
+                    this._concepts.Add(concept);
                 }
             }
         }
@@ -94,7 +94,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return conceptSchemeBean;
+                return this._conceptSchemeBean;
             }
         }
 
@@ -109,8 +109,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(conceptSchemeBean);
-                foreach (IConceptSuperObject concept in concepts)
+                returnSet.Add(this._conceptSchemeBean);
+                foreach (IConceptSuperObject concept in this._concepts)
                 {
                     foreach (IMaintainableObject obconcept in concept.CompositeObjects)
                     {
@@ -132,7 +132,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return new HashSet<IConceptSuperObject>(concepts);
+                return new HashSet<IConceptSuperObject>(this._concepts);
             }
         }
     }

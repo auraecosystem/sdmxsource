@@ -1152,7 +1152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private void IValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
+        private void ValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
         {
             string conceptId = component.Id;
             if (conceptIds.Contains(conceptId))
@@ -1265,7 +1265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 dimPos.Add(dimension.Position);
                 string conceptId = dimension.Id;
-                this.IValidateUniqueComponent(conceptIds, dimension);
+                this.ValidateUniqueComponent(conceptIds, dimension);
                 dimensionMap.Add(conceptId, dimension);
             }
         }
@@ -1357,7 +1357,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (this.PrimaryMeasure != null)
             {
-                this.IValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
+                this.ValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
             }
             else if (!this.IsExternalReference.IsTrue)
             {
@@ -1376,7 +1376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             foreach (IAttributeObject current in this.Attributes)
             {
-                this.IValidateUniqueComponent(conceptIds, current);
+                this.ValidateUniqueComponent(conceptIds, current);
                 if (current.AttachmentLevel == AttributeAttachmentLevel.Group)
                 {
                     if (current.AttachmentGroup == null)

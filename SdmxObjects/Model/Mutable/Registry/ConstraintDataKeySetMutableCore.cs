@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The constrained keys.
         /// </summary>
-        private IList<IConstrainedDataKeyMutableObject> constrainedKeys;
+        private IList<IConstrainedDataKeyMutableObject> _constrainedKeys;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstraintDataKeySetMutableCore" /> class.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstraintDataKeySetMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset))
         {
-            this.constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -70,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 throw new ArgumentNullException("immutable");
             }
 
-            this.constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+            this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
 
             foreach (IConstrainedDataKey each in immutable.ConstrainedDataKeys)
             {
-                this.constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
+                this._constrainedKeys.Add(new ConstrainedDataKeyMutableCore(each));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.constrainedKeys;
+                return this._constrainedKeys;
             }
         }
 
@@ -99,10 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (key == null)
             {
-                this.constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
+                this._constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
             }
 
-            this.constrainedKeys.Add(key);
+            this._constrainedKeys.Add(key);
         }
     }
 }

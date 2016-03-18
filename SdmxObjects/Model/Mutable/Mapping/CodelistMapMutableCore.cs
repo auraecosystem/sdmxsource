@@ -38,12 +38,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The src alias.
         /// </summary>
-        private string srcAlias;
+        private string _srcAlias;
 
         /// <summary>
         ///     The target alias.
         /// </summary>
-        private string targetAlias;
+        private string _targetAlias;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistMapMutableCore" /> class.
@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.srcAlias;
+                return this._srcAlias;
             }
 
             set
             {
-                this.srcAlias = value;
+                this._srcAlias = value;
             }
         }
 
@@ -89,12 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.targetAlias;
+                return this._targetAlias;
             }
 
             set
             {
-                this.targetAlias = value;
+                this._targetAlias = value;
             }
         }
     }

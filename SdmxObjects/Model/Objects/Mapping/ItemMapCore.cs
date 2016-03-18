@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The source id.
         /// </summary>
-        private string sourceId;
+        private string _sourceId;
 
         /// <summary>
         ///     The target id.
         /// </summary>
-        private string targetId;
+        private string _targetId;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemMapCore" /> class.
@@ -62,8 +62,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(IItemMapMutableObject itemMapMutableObject, ISdmxStructure parent)
             : base(itemMapMutableObject, parent)
         {
-            this.sourceId = itemMapMutableObject.SourceId;
-            this.targetId = itemMapMutableObject.TargetId;
+            this._sourceId = itemMapMutableObject.SourceId;
+            this._targetId = itemMapMutableObject.TargetId;
             this.Validate();
         }
 
@@ -86,8 +86,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(string id, string target, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ItemMap), parent)
         {
-            this.sourceId = id;
-            this.targetId = target;
+            this._sourceId = id;
+            this._targetId = target;
             this.Validate();
         }
 
@@ -113,8 +113,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ItemMapCore(string alias, string id, string target, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ItemMap), parent)
         {
-            this.sourceId = id;
-            this.targetId = target;
+            this._sourceId = id;
+            this._targetId = target;
             this.Validate();
         }
 
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.sourceId;
+                return this._sourceId;
             }
         }
 
@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.targetId;
+                return this._targetId;
             }
         }
 
@@ -160,12 +160,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IItemMap)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.sourceId, that.SourceId))
+                if (!ObjectUtil.Equivalent(this._sourceId, that.SourceId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.targetId, that.TargetId))
+                if (!ObjectUtil.Equivalent(this._targetId, that.TargetId))
                 {
                     return false;
                 }
@@ -182,18 +182,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.sourceId))
+            if (string.IsNullOrWhiteSpace(this._sourceId))
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Source Id");
             }
 
-            if (string.IsNullOrWhiteSpace(this.targetId))
+            if (string.IsNullOrWhiteSpace(this._targetId))
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Target Id");
             }
 
-            this.sourceId = ValidationUtil.CleanAndValidateId(this.sourceId, true);
-            this.targetId = ValidationUtil.CleanAndValidateId(this.targetId, true);
+            this._sourceId = ValidationUtil.CleanAndValidateId(this._sourceId, true);
+            this._targetId = ValidationUtil.CleanAndValidateId(this._targetId, true);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

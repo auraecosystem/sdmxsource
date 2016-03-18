@@ -47,17 +47,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The end time.
         /// </summary>
-        private readonly ISdmxDate endTime;
+        private readonly ISdmxDate _endTime;
 
         /// <summary>
         ///     The start time.
         /// </summary>
-        private readonly ISdmxDate startTime;
+        private readonly ISdmxDate _startTime;
 
         /// <summary>
         ///     The text type.
         /// </summary>
-        private readonly TextType textType;
+        private readonly TextType _textType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportPeriodTargetCore" /> class.
@@ -74,20 +74,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public ReportPeriodTargetCore(IIdentifiableObject parent, IReportPeriodTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            this._textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
             if (itemMutableObject.StartTime != null)
             {
-                this.startTime = new SdmxDateCore(itemMutableObject.StartTime, TimeFormatEnumType.DateTime);
+                this._startTime = new SdmxDateCore(itemMutableObject.StartTime, TimeFormatEnumType.DateTime);
             }
 
             if (itemMutableObject.EndTime != null)
             {
-                this.endTime = new SdmxDateCore(itemMutableObject.EndTime, TimeFormatEnumType.DateTime);
+                this._endTime = new SdmxDateCore(itemMutableObject.EndTime, TimeFormatEnumType.DateTime);
             }
 
             if (itemMutableObject.TextType != null)
             {
-                this.textType = itemMutableObject.TextType;
+                this._textType = itemMutableObject.TextType;
             }
 
             try
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportPeriodTarget), 
                 parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            this._textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
             if (reportPeriodTargetType.LocalRepresentation != null)
             {
                 RepresentationType repType = reportPeriodTargetType.LocalRepresentation;
@@ -130,17 +130,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (repType.TextFormat.startTime != null)
                     {
-                        this.startTime = new SdmxDateCore(repType.TextFormat.startTime.ToString());
+                        this._startTime = new SdmxDateCore(repType.TextFormat.startTime.ToString());
                     }
 
                     if (repType.TextFormat.endTime != null)
                     {
-                        this.endTime = new SdmxDateCore(repType.TextFormat.endTime.ToString());
+                        this._endTime = new SdmxDateCore(repType.TextFormat.endTime.ToString());
                     }
 
                     if (repType.TextFormat.textType != null)
                     {
-                        this.textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
+                        this._textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
                     }
                 }
             }
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.endTime;
+                return this._endTime;
             }
         }
 
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.startTime;
+                return this._startTime;
             }
         }
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
         }
 
@@ -214,12 +214,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportPeriodTarget)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.startTime, that.StartTime))
+                if (!ObjectUtil.Equivalent(this._startTime, that.StartTime))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.endTime, that.EndTime))
+                if (!ObjectUtil.Equivalent(this._endTime, that.EndTime))
                 {
                     return false;
                 }
@@ -237,9 +237,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private void Validate()
         {
             this.Id = ReportPeriodTarget.FixedId;
-            if (this.startTime != null && this.endTime != null)
+            if (this._startTime != null && this._endTime != null)
             {
-                if (this.startTime.IsLater(this.endTime))
+                if (this._startTime.IsLater(this._endTime))
                 {
                     throw new SdmxSemmanticException("Report Period Target - start time can not be later then end time");
                 }

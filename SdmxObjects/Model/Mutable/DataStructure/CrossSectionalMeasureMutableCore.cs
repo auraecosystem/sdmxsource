@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The code.
         /// </summary>
-        private string code;
+        private string _code;
 
         /// <summary>
         ///     The measure dimension.
         /// </summary>
-        private string measureDimension;
+        private string _measureDimension;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CrossSectionalMeasureMutableCore" /> class.
@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public CrossSectionalMeasureMutableCore(ICrossSectionalMeasure objTarget)
             : base(objTarget)
         {
-            this.measureDimension = objTarget.MeasureDimension;
-            this.code = objTarget.Code;
+            this._measureDimension = objTarget.MeasureDimension;
+            this._code = objTarget.Code;
         }
 
         /// <summary>
@@ -74,12 +74,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this.code;
+                return this._code;
             }
 
             set
             {
-                this.code = value;
+                this._code = value;
             }
         }
 
@@ -90,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this.measureDimension;
+                return this._measureDimension;
             }
 
             set
             {
-                this.measureDimension = value;
+                this._measureDimension = value;
             }
         }
     }

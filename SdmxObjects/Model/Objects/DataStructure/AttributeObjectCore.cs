@@ -54,32 +54,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The assignment status.
         /// </summary>
-        private readonly string assignmentStatus;
+        private readonly string _assignmentStatus;
 
         /// <summary>
         ///     The attachment group.
         /// </summary>
-        private readonly string attachmentGroup;
+        private readonly string _attachmentGroup;
 
         /// <summary>
         ///     The concept roles.
         /// </summary>
-        private readonly IList<ICrossReference> conceptRoles;
+        private readonly IList<ICrossReference> _conceptRoles;
 
         /// <summary>
         ///     The dimension reference.
         /// </summary>
-        private readonly IList<string> dimensionReferences;
+        private readonly IList<string> _dimensionReferences;
 
         /// <summary>
         ///     The attachment level.
         /// </summary>
-        private AttributeAttachmentLevel attachmentLevel;
+        private AttributeAttachmentLevel _attachmentLevel;
 
         /// <summary>
         ///     The primary measure reference.
         /// </summary>
-        private string primaryMeasureReference;
+        private string _primaryMeasureReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
@@ -102,27 +102,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attribute");
             }
 
-            this.dimensionReferences = new List<string>();
-            this.conceptRoles = new List<ICrossReference>();
+            this._dimensionReferences = new List<string>();
+            this._conceptRoles = new List<ICrossReference>();
             try
             {
-                this.attachmentLevel = attribute.AttachmentLevel;
-                this.assignmentStatus = attribute.AssignmentStatus;
-                this.attachmentGroup = attribute.AttachmentGroup;
+                this._attachmentLevel = attribute.AttachmentLevel;
+                this._assignmentStatus = attribute.AssignmentStatus;
+                this._attachmentGroup = attribute.AttachmentGroup;
                 if (attribute.DimensionReferences != null)
                 {
-                    this.dimensionReferences = new List<string>(attribute.DimensionReferences);
+                    this._dimensionReferences = new List<string>(attribute.DimensionReferences);
                 }
 
                 if (attribute.ConceptRoles != null)
                 {
                     foreach (IStructureReference currentConceptRole in attribute.ConceptRoles)
                     {
-                        this.conceptRoles.Add(new CrossReferenceImpl(this, currentConceptRole));
+                        this._conceptRoles.Add(new CrossReferenceImpl(this, currentConceptRole));
                     }
                 }
 
-                this.primaryMeasureReference = attribute.PrimaryMeasureReference;
+                this._primaryMeasureReference = attribute.PrimaryMeasureReference;
                 this.ValidateAttributeAttributes();
             }
             catch (Exception th)
@@ -156,37 +156,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attribute");
             }
 
-            this.dimensionReferences = new List<string>();
-            this.conceptRoles = new List<ICrossReference>();
+            this._dimensionReferences = new List<string>();
+            this._conceptRoles = new List<ICrossReference>();
             if (attribute.AttributeRelationship != null)
             {
                 AttributeRelationshipType attRelationShip = attribute.AttributeRelationship;
                 if (attRelationShip.Group != null)
                 {
                     // FUNC - this can also be attached to a dimension list
-                    this.attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.Group);
-                    this.attachmentLevel = AttributeAttachmentLevel.Group;
+                    this._attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.Group);
+                    this._attachmentLevel = AttributeAttachmentLevel.Group;
                 }
                 else if (ObjectUtil.ValidCollection(attRelationShip.Dimension))
                 {
                     // DEFAULT TO DIMENSION GROUP
-                    this.attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
+                    this._attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
 
                     foreach (LocalDimensionReferenceType dim in attRelationShip.Dimension)
                     {
-                        this.dimensionReferences.Add(RefUtil.CreateLocalIdReference(dim));
+                        this._dimensionReferences.Add(RefUtil.CreateLocalIdReference(dim));
                     }
 
                     var parentDsd = (IDataStructureObject)this.MaintainableParent;
 
                     foreach (IDimension currentDimension in parentDsd.GetDimensions())
                     {
-                        if (this.dimensionReferences.Contains(currentDimension.Id))
+                        if (this._dimensionReferences.Contains(currentDimension.Id))
                         {
                             if (currentDimension.TimeDimension)
                             {
                                 // REFERENCING THE TIME DIMENSION THEREFOR OBSERVATION LEVEL
-                                this.attachmentLevel = AttributeAttachmentLevel.Observation;
+                                this._attachmentLevel = AttributeAttachmentLevel.Observation;
                                 break;
                             }
                         }
@@ -194,27 +194,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (ObjectUtil.ValidCollection(attRelationShip.AttachmentGroup))
                     {
-                        this.attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
-                        this.attachmentLevel = AttributeAttachmentLevel.Group;
+                        this._attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
+                        this._attachmentLevel = AttributeAttachmentLevel.Group;
                     }
                 }
                 else if (attRelationShip.PrimaryMeasure != null)
                 {
-                    this.primaryMeasureReference = RefUtil.CreateLocalIdReference(attRelationShip.PrimaryMeasure);
-                    this.attachmentLevel = AttributeAttachmentLevel.Observation;
+                    this._primaryMeasureReference = RefUtil.CreateLocalIdReference(attRelationShip.PrimaryMeasure);
+                    this._attachmentLevel = AttributeAttachmentLevel.Observation;
                 }
                 else
                 {
-                    this.attachmentLevel = AttributeAttachmentLevel.DataSet;
+                    this._attachmentLevel = AttributeAttachmentLevel.DataSet;
                 }
             }
 
-            this.assignmentStatus = attribute.assignmentStatus;
+            this._assignmentStatus = attribute.assignmentStatus;
             if (attribute.ConceptRole != null)
             {
                 foreach (ConceptReferenceType conceptRef in attribute.ConceptRole)
                 {
-                    this.conceptRoles.Add(RefUtil.CreateReference(this, conceptRef));
+                    this._conceptRoles.Add(RefUtil.CreateReference(this, conceptRef));
                 }
             }
 
@@ -271,8 +271,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attribute");
             }
 
-            this.dimensionReferences = new List<string>();
-            this.conceptRoles = new List<ICrossReference>();
+            this._dimensionReferences = new List<string>();
+            this._conceptRoles = new List<ICrossReference>();
 
             if (attribute.AttachmentGroup != null)
             {
@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (attribute.AttachmentGroup.Count == 1)
                 {
-                    this.attachmentGroup = attribute.AttachmentGroup[0];
+                    this._attachmentGroup = attribute.AttachmentGroup[0];
                 }
             }
 
@@ -302,7 +302,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     break;
                 case AttachmentLevelTypeConstants.Observation:
                     attachmentLevel0 = AttributeAttachmentLevel.Observation;
-                    this.primaryMeasureReference = parentDsd.PrimaryMeasure.Id;
+                    this._primaryMeasureReference = parentDsd.PrimaryMeasure.Id;
                     break;
                 case AttachmentLevelTypeConstants.Series:
                     attachmentLevel0 = AttributeAttachmentLevel.DimensionGroup;
@@ -312,9 +312,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                                 SdmxStructureEnumType.Dimension, 
                                 SdmxStructureEnumType.MeasureDimension))
                         {
-                            if (!this.dimensionReferences.Contains(currentDimension.Id))
+                            if (!this._dimensionReferences.Contains(currentDimension.Id))
                             {
-                                this.dimensionReferences.Add(currentDimension.Id);
+                                this._dimensionReferences.Add(currentDimension.Id);
                             }
                         }
                     }
@@ -326,8 +326,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         "Attachment:" + attribute.attachmentLevel);
             }
 
-            this.attachmentLevel = attachmentLevel0;
-            this.assignmentStatus = attribute.assignmentStatus;
+            this._attachmentLevel = attachmentLevel0;
+            this._assignmentStatus = attribute.assignmentStatus;
 
             try
             {
@@ -370,8 +370,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 attribute.PassNoNull("attribute").concept, 
                 parent)
         {
-            this.dimensionReferences = new List<string>();
-            this.conceptRoles = new List<ICrossReference>();
+            this._dimensionReferences = new List<string>();
+            this._conceptRoles = new List<ICrossReference>();
 
             if (attribute.AttachmentGroup != null)
             {
@@ -384,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (attribute.AttachmentGroup.Count == 1)
                 {
-                    this.attachmentGroup = attribute.AttachmentGroup[0];
+                    this._attachmentGroup = attribute.AttachmentGroup[0];
                 }
             }
 
@@ -401,7 +401,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     break;
                 case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttachmentLevelTypeConstants.Observation:
                     attachmentLevel0 = AttributeAttachmentLevel.Observation;
-                    this.primaryMeasureReference = parentDsd.PrimaryMeasure.Id;
+                    this._primaryMeasureReference = parentDsd.PrimaryMeasure.Id;
                     break;
                 case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttachmentLevelTypeConstants.Series:
                     attachmentLevel0 = AttributeAttachmentLevel.DimensionGroup;
@@ -409,9 +409,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         foreach (IDimension currentDimension in parentDsd.GetDimensions(SdmxStructureEnumType.Dimension)
                             )
                         {
-                            if (!this.dimensionReferences.Contains(currentDimension.Id))
+                            if (!this._dimensionReferences.Contains(currentDimension.Id))
                             {
-                                this.dimensionReferences.Add(currentDimension.Id);
+                                this._dimensionReferences.Add(currentDimension.Id);
                             }
                         }
                     }
@@ -423,8 +423,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         "Attachment:" + attribute.attachmentLevel);
             }
 
-            this.attachmentLevel = attachmentLevel0;
-            this.assignmentStatus = attribute.assignmentStatus;
+            this._attachmentLevel = attachmentLevel0;
+            this._assignmentStatus = attribute.assignmentStatus;
 
             try
             {
@@ -443,7 +443,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.assignmentStatus;
+                return this._assignmentStatus;
             }
         }
 
@@ -458,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.attachmentGroup;
+                return this._attachmentGroup;
             }
         }
 
@@ -469,7 +469,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.attachmentLevel;
+                return this._attachmentLevel;
             }
         }
 
@@ -480,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<ICrossReference>(this.conceptRoles);
+                return new List<ICrossReference>(this._conceptRoles);
             }
         }
 
@@ -491,7 +491,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.dimensionReferences;
+                return this._dimensionReferences;
             }
         }
 
@@ -502,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.assignmentStatus.Equals("Mandatory");
+                return this._assignmentStatus.Equals("Mandatory");
             }
         }
 
@@ -513,7 +513,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.primaryMeasureReference;
+                return this._primaryMeasureReference;
             }
         }
 
@@ -548,32 +548,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.attachmentLevel, that.AttachmentLevel))
+                if (!ObjectUtil.Equivalent(this._attachmentLevel, that.AttachmentLevel))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.assignmentStatus, that.AssignmentStatus))
+                if (!ObjectUtil.Equivalent(this._assignmentStatus, that.AssignmentStatus))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.attachmentGroup, that.AttachmentGroup))
+                if (!ObjectUtil.Equivalent(this._attachmentGroup, that.AttachmentGroup))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.dimensionReferences, that.DimensionReferences))
+                if (!ObjectUtil.EquivalentCollection(this._dimensionReferences, that.DimensionReferences))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.conceptRoles, that.ConceptRoles))
+                if (!ObjectUtil.EquivalentCollection(this._conceptRoles, that.ConceptRoles))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.primaryMeasureReference, that.PrimaryMeasureReference))
+                if (!ObjectUtil.Equivalent(this._primaryMeasureReference, that.PrimaryMeasureReference))
                 {
                     return false;
                 }
@@ -606,7 +606,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateAttributeAttributes()
         {
-            if (this.attachmentLevel == AttributeAttachmentLevel.Null)
+            if (this._attachmentLevel == AttributeAttachmentLevel.Null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredAttribute, 
@@ -614,12 +614,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     "attachmentLevel");
             }
 
-            if (this.attachmentLevel == AttributeAttachmentLevel.Observation)
+            if (this._attachmentLevel == AttributeAttachmentLevel.Observation)
             {
-                if (!ObjectUtil.ValidCollection(this.dimensionReferences))
+                if (!ObjectUtil.ValidCollection(this._dimensionReferences))
                 {
                     // Ensure that the primary measure reference is set if the dimension references are empty
-                    this.primaryMeasureReference = PrimaryMeasure.FixedId;
+                    this._primaryMeasureReference = PrimaryMeasure.FixedId;
                 }
                 else
                 {
@@ -628,21 +628,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (timeDimension == null)
                     {
                         // This is not an observation attributeObject as it does not include the time dimension
-                        this.attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
+                        this._attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
                     }
                     else
                     {
                         string timeDimensionId = timeDimension.Id;
-                        if (!this.dimensionReferences.Contains(timeDimensionId))
+                        if (!this._dimensionReferences.Contains(timeDimensionId))
                         {
                             // This is not an observation attributeObject as it does not include the time dimension
-                            this.attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
+                            this._attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
                         }
                     }
                 }
             }
 
-            if (this.assignmentStatus == null)
+            if (this._assignmentStatus == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredAttribute, 
@@ -651,34 +651,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             // TODO: Check err messages
-            if (string.IsNullOrWhiteSpace(this.attachmentGroup)
-                && this.attachmentLevel == AttributeAttachmentLevel.Group)
+            if (string.IsNullOrWhiteSpace(this._attachmentGroup)
+                && this._attachmentLevel == AttributeAttachmentLevel.Group)
             {
                 throw new SdmxSemmanticException(
                     "Attribute has specified attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
                     + this.Id);
             }
 
-            if (!string.IsNullOrWhiteSpace(this.attachmentGroup)
-                && this.attachmentLevel != AttributeAttachmentLevel.Group)
+            if (!string.IsNullOrWhiteSpace(this._attachmentGroup)
+                && this._attachmentLevel != AttributeAttachmentLevel.Group)
             {
                 throw new SdmxSemmanticException(
-                    "Attribute specifies an attachment group of '" + this.attachmentGroup
-                    + "', but the the attachement level is not set to GROUP, it is set to  '" + this.attachmentLevel
-                    + "'.  Either remove the attributeObject's reference to the '" + this.attachmentGroup
+                    "Attribute specifies an attachment group of '" + this._attachmentGroup
+                    + "', but the the attachement level is not set to GROUP, it is set to  '" + this._attachmentLevel
+                    + "'.  Either remove the attributeObject's reference to the '" + this._attachmentGroup
                     + "' or change the attributeObject's attachment level to GROUP");
             }
 
-            if (this.attachmentLevel == AttributeAttachmentLevel.DimensionGroup)
+            if (this._attachmentLevel == AttributeAttachmentLevel.DimensionGroup)
             {
-                if (!ObjectUtil.ValidCollection(this.dimensionReferences))
+                if (!ObjectUtil.ValidCollection(this._dimensionReferences))
                 {
                     throw new SdmxSemmanticException(
                         "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");
                 }
             }
 
-            foreach (ICrossReference conceptRole in conceptRoles)
+            foreach (ICrossReference conceptRole in this._conceptRoles)
             {
                 if (conceptRole.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
                 {

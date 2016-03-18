@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     All elements
         /// </summary>
-        public static readonly string ALL = "all";
+        public static readonly string All = "all";
 
         /// <summary>
         ///     The query list
@@ -356,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException("flowRef");
             }
 
-            if (!flowRef.Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (!flowRef.Equals(All, StringComparison.OrdinalIgnoreCase))
             {
                 this._flowRef = ParseFlowRef(flowRef);
             }
@@ -528,17 +528,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
 
-            if (split.Length > 2 && split[2].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 2 && split[2].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
                 split[2] = null;
             }
 
-            if (split.Length > 1 && split[1].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 1 && split[1].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
                 split[1] = null;
             }
 
-            if (split.Length > 0 && split[0].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 0 && split[0].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
                 split[0] = null;
             }
@@ -681,7 +681,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (querystring.Count < 3)
             {
-                this.SetKey(ALL);
+                this.SetKey(All);
             }
             else
             {
@@ -736,7 +736,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="value">The value.</param>
         private void SetKey(string value)
         {
-            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase))
             {
                 // NOTE in .NET Split does not accept regex like in Java.
                 string[] split = value.Split('.');
@@ -783,7 +783,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="value">The value.</param>
         private void SetProvider(string value)
         {
-            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
+            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
             {
                 this._providerRef = ParseProviderRef(value);
             }

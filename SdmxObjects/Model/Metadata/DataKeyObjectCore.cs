@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The included.
         /// </summary>
-        private readonly bool included;
+        private readonly bool _included;
 
         /// <summary>
         ///     The key value.
         /// </summary>
-        private readonly IKeyValue keyValue;
+        private readonly IKeyValue _keyValue;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataKeyObjectCore" /> class.
@@ -68,8 +68,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
-            this.included = type.include;
-            this.keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
+            this._included = type.include;
+            this._keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
         }
 
         /// <summary>
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this.included;
+                return this._included;
             }
         }
 
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this.keyValue;
+                return this._keyValue;
             }
         }
 
@@ -112,12 +112,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             if (sdmxObject.StructureType == this.StructureType)
             {
                 IDataKey that = (IDataKey)sdmxObject;
-                if (this.included != that.Included)
+                if (this._included != that.Included)
                 {
                     return false;
                 }
 
-                if (!Equals(this.keyValue, that.KeyValue))
+                if (!Equals(this._keyValue, that.KeyValue))
                 {
                     return false;
                 }

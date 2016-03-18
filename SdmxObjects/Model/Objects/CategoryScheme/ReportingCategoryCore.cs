@@ -54,17 +54,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The provisioning metadata.
         /// </summary>
-        private readonly IList<ICrossReference> provisioningMetadata;
+        private readonly IList<ICrossReference> _provisioningMetadata;
 
         /// <summary>
         ///     The reporting categories.
         /// </summary>
-        private readonly IList<IReportingCategoryObject> reportingCategories;
+        private readonly IList<IReportingCategoryObject> _reportingCategories;
 
         /// <summary>
         ///     The structural metadata.
         /// </summary>
-        private readonly IList<ICrossReference> structuralMetadata;
+        private readonly IList<ICrossReference> _structuralMetadata;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportingCategoryCore" /> class.
@@ -81,15 +81,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public ReportingCategoryCore(IIdentifiableObject parent, IReportingCategoryMutableObject reportingCategory)
             : base(reportingCategory, parent)
         {
-            this.structuralMetadata = new List<ICrossReference>();
-            this.provisioningMetadata = new List<ICrossReference>();
-            this.reportingCategories = new List<IReportingCategoryObject>();
+            this._structuralMetadata = new List<ICrossReference>();
+            this._provisioningMetadata = new List<ICrossReference>();
+            this._reportingCategories = new List<IReportingCategoryObject>();
 
             if (reportingCategory.ProvisioningMetadata != null)
             {
                 foreach (IStructureReference structureReference in reportingCategory.ProvisioningMetadata)
                 {
-                    this.provisioningMetadata.Add(new CrossReferenceImpl(this, structureReference));
+                    this._provisioningMetadata.Add(new CrossReferenceImpl(this, structureReference));
                 }
             }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (IStructureReference structureReference in reportingCategory.StructuralMetadata)
                 {
-                    this.structuralMetadata.Add(new CrossReferenceImpl(this, structureReference));
+                    this._structuralMetadata.Add(new CrossReferenceImpl(this, structureReference));
                 }
             }
 
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (IReportingCategoryMutableObject reportingCategoryMutableObject in reportingCategory.Items)
                 {
-                    this.reportingCategories.Add(new ReportingCategoryCore(this, reportingCategoryMutableObject));
+                    this._reportingCategories.Add(new ReportingCategoryCore(this, reportingCategoryMutableObject));
                 }
             }
 
@@ -142,15 +142,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public ReportingCategoryCore(IIdentifiableObject parent, ReportingCategoryType category)
             : base(category, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory), parent)
         {
-            this.structuralMetadata = new List<ICrossReference>();
-            this.provisioningMetadata = new List<ICrossReference>();
-            this.reportingCategories = new List<IReportingCategoryObject>();
+            this._structuralMetadata = new List<ICrossReference>();
+            this._provisioningMetadata = new List<ICrossReference>();
+            this._reportingCategories = new List<IReportingCategoryObject>();
 
             if (category.ProvisioningMetadata != null)
             {
                 foreach (StructureUsageReferenceType structureUsageReferenceType in category.ProvisioningMetadata)
                 {
-                    this.provisioningMetadata.Add(RefUtil.CreateReference(this, structureUsageReferenceType));
+                    this._provisioningMetadata.Add(RefUtil.CreateReference(this, structureUsageReferenceType));
                 }
             }
 
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (StructureReferenceType structureReferenceType in category.StructuralMetadata)
                 {
-                    this.structuralMetadata.Add(RefUtil.CreateReference(this, structureReferenceType));
+                    this._structuralMetadata.Add(RefUtil.CreateReference(this, structureReferenceType));
                 }
             }
 
@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (ReportingCategory childCategory in category.Item)
                 {
-                    this.reportingCategories.Add(new ReportingCategoryCore(this, childCategory.Content));
+                    this._reportingCategories.Add(new ReportingCategoryCore(this, childCategory.Content));
                 }
             }
 
@@ -211,9 +211,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 category.PassNoNull("category").Annotations, 
                 parent)
         {
-            this.structuralMetadata = new List<ICrossReference>();
-            this.provisioningMetadata = new List<ICrossReference>();
-            this.reportingCategories = new List<IReportingCategoryObject>();
+            this._structuralMetadata = new List<ICrossReference>();
+            this._provisioningMetadata = new List<ICrossReference>();
+            this._reportingCategories = new List<IReportingCategoryObject>();
 
             if (category.DataflowRef != null)
             {
@@ -221,11 +221,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     if (dataflowRefType.URN != null)
                     {
-                        this.provisioningMetadata.Add(new CrossReferenceImpl(this, dataflowRefType.URN));
+                        this._provisioningMetadata.Add(new CrossReferenceImpl(this, dataflowRefType.URN));
                     }
                     else
                     {
-                        this.provisioningMetadata.Add(
+                        this._provisioningMetadata.Add(
                             new CrossReferenceImpl(
                                 this, 
                                 dataflowRefType.AgencyID, 
@@ -242,11 +242,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     if (mdfRef.URN != null)
                     {
-                        this.provisioningMetadata.Add(new CrossReferenceImpl(this, mdfRef.URN));
+                        this._provisioningMetadata.Add(new CrossReferenceImpl(this, mdfRef.URN));
                     }
                     else
                     {
-                        this.provisioningMetadata.Add(
+                        this._provisioningMetadata.Add(
                             new CrossReferenceImpl(
                                 this, 
                                 mdfRef.AgencyID, 
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 foreach (CategoryType childCategory in category.Category)
                 {
-                    this.reportingCategories.Add(new ReportingCategoryCore(this, childCategory));
+                    this._reportingCategories.Add(new ReportingCategoryCore(this, childCategory));
                 }
             }
 
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return new List<IReportingCategoryObject>(this.reportingCategories);
+                return new List<IReportingCategoryObject>(this._reportingCategories);
             }
         }
 
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return new List<ICrossReference>(this.provisioningMetadata);
+                return new List<ICrossReference>(this._provisioningMetadata);
             }
         }
 
@@ -308,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return new List<ICrossReference>(this.structuralMetadata);
+                return new List<ICrossReference>(this._structuralMetadata);
             }
         }
 
@@ -343,17 +343,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportingCategoryObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.structuralMetadata, that.StructuralMetadata))
+                if (!ObjectUtil.Equivalent(this._structuralMetadata, that.StructuralMetadata))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.provisioningMetadata, that.ProvisioningMetadata))
+                if (!ObjectUtil.Equivalent(this._provisioningMetadata, that.ProvisioningMetadata))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.reportingCategories, that.Items, includeFinalProperties))
+                if (!this.Equivalent(this._reportingCategories, that.Items, includeFinalProperties))
                 {
                     return false;
                 }
@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(reportingCategories, composites);
+            this.AddToCompositeSet(this._reportingCategories, composites);
             return composites;
         }
 
@@ -383,15 +383,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (ObjectUtil.ValidCollection(this.provisioningMetadata)
-                && ObjectUtil.ValidCollection(this.structuralMetadata))
+            if (ObjectUtil.ValidCollection(this._provisioningMetadata)
+                && ObjectUtil.ValidCollection(this._structuralMetadata))
             {
                 throw new SdmxSemmanticException(
                     "Reporting Category can not have both structural metadata and provisioning metadata");
             }
 
             // Validate StructuralMetadata is either pointing to a DSD or MSD, and only contains the same type
-            foreach (ICrossReference crossReference in this.structuralMetadata)
+            foreach (ICrossReference crossReference in this._structuralMetadata)
             {
                 if (crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dsd
                     && crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dsd)
@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 }
             }
 
-            foreach (ICrossReference crossReference in this.provisioningMetadata)
+            foreach (ICrossReference crossReference in this._provisioningMetadata)
             {
                 if (crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dataflow
                     && crossReference.TargetReference.EnumType != SdmxStructureEnumType.MetadataFlow)

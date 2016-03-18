@@ -41,27 +41,27 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     The dimension bean
         /// </summary>
-        private readonly IDimension dimensionBean;
+        private readonly IDimension _dimensionBean;
 
         /// <summary>
         ///     The hierarchical code list
         /// </summary>
-        private readonly ISet<IHierarchicalCodelistSuperObject> hcls;
+        private readonly ISet<IHierarchicalCodelistSuperObject> _hcls;
 
         /// <summary>
         ///     The is frequeny dimension
         /// </summary>
-        private readonly bool isFrequenyDimension;
+        private readonly bool _isFrequenyDimension;
 
         /// <summary>
         ///     The is measure dimension
         /// </summary>
-        private readonly bool isMeasureDimension;
+        private readonly bool _isMeasureDimension;
 
         /// <summary>
         ///     The is time dimension
         /// </summary>
-        private readonly bool isTimeDimension;
+        private readonly bool _isTimeDimension;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionSuperObject" /> class.
@@ -72,7 +72,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         public DimensionSuperObject(IDimension dimension, ICodelistSuperObject codelist, IConceptSuperObject concept)
             : this(dimension, codelist, concept, null)
         {
-            dimensionBean = dimension;
+            this._dimensionBean = dimension;
         }
 
         /// <summary>
@@ -90,15 +90,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             ISet<IHierarchicalCodelistSuperObject> hcls)
             : base(dimension, codelist, concept)
         {
-            dimensionBean = dimension;
-            isFrequenyDimension = dimension.FrequencyDimension;
-            isMeasureDimension = dimension.MeasureDimension;
-            isTimeDimension = dimension.TimeDimension;
+            this._dimensionBean = dimension;
+            this._isFrequenyDimension = dimension.FrequencyDimension;
+            this._isMeasureDimension = dimension.MeasureDimension;
+            this._isTimeDimension = dimension.TimeDimension;
 
-            this.hcls = hcls;
+            this._hcls = hcls;
             if (hcls == null)
             {
-                this.hcls = new HashSet<IHierarchicalCodelistSuperObject>();
+                this._hcls = new HashSet<IHierarchicalCodelistSuperObject>();
             }
 
             if (concept == null)
@@ -120,7 +120,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return dimensionBean;
+                return this._dimensionBean;
             }
         }
 
@@ -134,7 +134,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return isFrequenyDimension;
+                return this._isFrequenyDimension;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return isFrequenyDimension;
+                return this._isFrequenyDimension;
             }
         }
 
@@ -159,7 +159,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new HashSet<IHierarchicalCodelistSuperObject>(hcls);
+                return new HashSet<IHierarchicalCodelistSuperObject>(this._hcls);
             }
         }
 
@@ -170,7 +170,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return this.isMeasureDimension;
+                return this._isMeasureDimension;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return isTimeDimension;
+                return this._isTimeDimension;
             }
         }
     }

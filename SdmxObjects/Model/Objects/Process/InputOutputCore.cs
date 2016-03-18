@@ -46,12 +46,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///     The local id.
         /// </summary>
-        private readonly string localId;
+        private readonly string _localId;
 
         /// <summary>
         ///     The structure reference.
         /// </summary>
-        private readonly ICrossReference structureReference;
+        private readonly ICrossReference _structureReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="InputOutputCore" /> class.
@@ -71,10 +71,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("mutableObject");
             }
 
-            this.localId = mutableObject.LocalId;
+            this._localId = mutableObject.LocalId;
             if (mutableObject.StructureReference != null)
             {
-                this.structureReference = new CrossReferenceImpl(this, mutableObject.StructureReference);
+                this._structureReference = new CrossReferenceImpl(this, mutableObject.StructureReference);
             }
 
             this.Validate();
@@ -102,10 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ArgumentNullException("xmlType");
             }
 
-            this.localId = xmlType.localID;
+            this._localId = xmlType.localID;
             if (xmlType.ObjectReference != null)
             {
-                this.structureReference = RefUtil.CreateReference(this, xmlType.ObjectReference);
+                this._structureReference = RefUtil.CreateReference(this, xmlType.ObjectReference);
             }
 
             this.Validate();
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.localId;
+                return this._localId;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             get
             {
-                return this.structureReference;
+                return this._structureReference;
             }
         }
 
@@ -153,12 +153,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IInputOutputObject)sdmxObject;
-                if (!this.Equivalent(this.structureReference, that.StructureReference))
+                if (!this.Equivalent(this._structureReference, that.StructureReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
                 {
                     return false;
                 }
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.structureReference == null)
+            if (this._structureReference == null)
             {
                 throw new SdmxSemmanticException("Input / Output sdmxObject, requires an Object Reference");
             }

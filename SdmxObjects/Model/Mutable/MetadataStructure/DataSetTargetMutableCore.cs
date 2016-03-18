@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The text type.
         /// </summary>
-        private TextType textType;
+        private TextType _textType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataSetTargetMutableCore" /> class.
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public DataSetTargetMutableCore(IDataSetTarget objTarget)
             : base(objTarget)
         {
-            this.textType = objTarget.TextType;
+            this._textType = objTarget.TextType;
         }
 
         /// <summary>
@@ -68,12 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
 
             set
             {
-                this.textType = value;
+                this._textType = value;
             }
         }
     }

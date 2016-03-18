@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///     The id.
         /// </summary>
-        private readonly string id;
+        private readonly string _id;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataReportObjectCore" /> class.
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("report");
             }
             this._reportedAttributes = new List<IReportedAttributeObject>();
-            this.id = report.id;
+            this._id = report.id;
             if (report.Target != null)
             {
                 this._target = new TargetObjectCore(this, report.Target);
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return this.id;
+                return this._id;
             }
         }
 
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             if (sdmxObject.StructureType == this.StructureType)
             {
                 IMetadataReport that = (IMetadataReport)sdmxObject;
-                if (!string.Equals(this.id, that.Id))
+                if (!string.Equals(this._id, that.Id))
                 {
                     return false;
                 }
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.id))
+            if (string.IsNullOrWhiteSpace(this._id))
             {
                 throw new SdmxSemmanticException("Metadata Report must have an Id");
             }

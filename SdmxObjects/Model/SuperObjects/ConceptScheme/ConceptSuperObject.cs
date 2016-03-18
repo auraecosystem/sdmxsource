@@ -42,12 +42,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         /// <summary>
         ///     The representation
         /// </summary>
-        private readonly ICodelistSuperObject representation;
+        private readonly ICodelistSuperObject _representation;
 
         /// <summary>
         ///     The text format
         /// </summary>
-        private readonly ITextFormat textFormat;
+        private readonly ITextFormat _textFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSuperObject" /> class.
@@ -57,10 +57,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         public ConceptSuperObject(IConceptObject concept, ICodelistSuperObject representation)
             : base(concept)
         {
-            this.representation = representation;
+            this._representation = representation;
             if (concept.CoreRepresentation != null)
             {
-                textFormat = concept.CoreRepresentation.TextFormat;
+                this._textFormat = concept.CoreRepresentation.TextFormat;
             }
 
             builtFrom = concept;
@@ -87,7 +87,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return representation;
+                return this._representation;
             }
         }
 
@@ -98,7 +98,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return representation != null;
+                return this._representation != null;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return textFormat;
+                return this._textFormat;
             }
         }
     }

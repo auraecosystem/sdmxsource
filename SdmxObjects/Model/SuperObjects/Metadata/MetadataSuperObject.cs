@@ -55,9 +55,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             : base(builtFrom)
         {
             this._builtFrom = builtFrom;
-            foreach (IMetadataSet currentMS in builtFrom.MetadataSet)
+            foreach (IMetadataSet currentMs in builtFrom.MetadataSet)
             {
-                _metadataSet.Add(new MetadataSetSuperObject(currentMS, retrievalManager));
+                _metadataSet.Add(new MetadataSetSuperObject(currentMs, retrievalManager));
             }
         }
 

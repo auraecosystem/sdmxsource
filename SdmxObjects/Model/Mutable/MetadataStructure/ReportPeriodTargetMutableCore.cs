@@ -39,17 +39,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///     The end time.
         /// </summary>
-        private DateTime? endTime;
+        private DateTime? _endTime;
 
         /// <summary>
         ///     The start time.
         /// </summary>
-        private DateTime? startTime;
+        private DateTime? _startTime;
 
         /// <summary>
         ///     The text type.
         /// </summary>
-        private TextType textType;
+        private TextType _textType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportPeriodTargetMutableCore" /> class.
@@ -60,15 +60,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public ReportPeriodTargetMutableCore(IReportPeriodTarget objTarget)
             : base(objTarget)
         {
-            this.textType = objTarget.TextType;
+            this._textType = objTarget.TextType;
             if (objTarget.StartTime != null)
             {
-                this.startTime = objTarget.StartTime.Date;
+                this._startTime = objTarget.StartTime.Date;
             }
 
             if (objTarget.EndTime != null)
             {
-                this.startTime = objTarget.EndTime.Date;
+                this._startTime = objTarget.EndTime.Date;
             }
         }
 
@@ -87,12 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.endTime;
+                return this._endTime;
             }
 
             set
             {
-                this.endTime = value;
+                this._endTime = value;
             }
         }
 
@@ -103,12 +103,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.startTime;
+                return this._startTime;
             }
 
             set
             {
-                this.startTime = value;
+                this._startTime = value;
             }
         }
 
@@ -119,12 +119,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
 
             set
             {
-                this.textType = value;
+                this._textType = value;
             }
         }
     }

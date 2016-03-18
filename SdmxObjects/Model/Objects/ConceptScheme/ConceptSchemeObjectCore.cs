@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The item by identifier
         /// </summary>
         [NonSerialized]
-        private IDictionary<string, IConceptObject> itemById = new Dictionary<string, IConceptObject>();
+        private IDictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
@@ -493,16 +493,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </returns>
         public IConceptObject GetItemById(string id)
         {
-            if (itemById == null || itemById.Count == 0)
+            if (this._itemById == null || this._itemById.Count == 0)
             {
-                itemById = new Dictionary<string, IConceptObject>();
+                this._itemById = new Dictionary<string, IConceptObject>();
                 foreach (IConceptObject currentConcept in this.Items)
                 {
-                    itemById.Add(currentConcept.Id, currentConcept);
+                    this._itemById.Add(currentConcept.Id, currentConcept);
                 }
             }
 
-            return itemById[id];
+            return this._itemById[id];
         }
 
         /// <summary>
@@ -549,7 +549,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        private IConceptObject IGetConcept(IList<IConceptObject> concepts, string id)
+        private IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
         {
             foreach (IConceptObject current in concepts)
             {
@@ -634,7 +634,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     {
                         if (!string.IsNullOrWhiteSpace(concept.ParentConcept))
                         {
-                            IConceptObject parent = this.IGetConcept(this.Items, concept.ParentConcept);
+                            IConceptObject parent = this.GetConcept(this.Items, concept.ParentConcept);
                             ISet<IConceptObject> children;
                             if (parentChildMap.ContainsKey(parent))
                             {

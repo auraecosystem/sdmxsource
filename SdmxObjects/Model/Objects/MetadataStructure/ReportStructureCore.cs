@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The metadata attributes.
         /// </summary>
-        private readonly IList<IMetadataAttributeObject> metadataAttributes;
+        private readonly IList<IMetadataAttributeObject> _metadataAttributes;
 
         /// <summary>
         ///     The target metadatas.
         /// </summary>
-        private readonly IList<string> targetMetadatas;
+        private readonly IList<string> _targetMetadatas;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportStructureCore" /> class.
@@ -75,21 +75,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public ReportStructureCore(IMetadataStructureDefinitionObject parent, IReportStructureMutableObject rs)
             : base(rs, parent)
         {
-            this.metadataAttributes = new List<IMetadataAttributeObject>();
-            this.targetMetadatas = new List<string>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
+            this._targetMetadatas = new List<string>();
             try
             {
                 if (rs.MetadataAttributes != null)
                 {
                     foreach (IMetadataAttributeMutableObject currentMa in rs.MetadataAttributes)
                     {
-                        this.metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
+                        this._metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                     }
                 }
 
                 if (rs.TargetMetadatas != null)
                 {
-                    this.targetMetadatas = new List<string>(rs.TargetMetadatas);
+                    this._targetMetadatas = new List<string>(rs.TargetMetadatas);
                 }
             }
             catch (Exception th)
@@ -129,20 +129,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public ReportStructureCore(IMetadataStructureDefinitionObject parent, ReportStructureType rs)
             : base(rs, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure), parent)
         {
-            this.metadataAttributes = new List<IMetadataAttributeObject>();
-            this.targetMetadatas = new List<string>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
+            this._targetMetadatas = new List<string>();
             try
             {
                 foreach (MetadataAttribute currentMa in rs.Component)
                 {
-                    this.metadataAttributes.Add(new MetadataAttributeObjectCore(currentMa.Content, this));
+                    this._metadataAttributes.Add(new MetadataAttributeObjectCore(currentMa.Content, this));
                 }
 
                 if (rs.MetadataTarget != null)
                 {
                     foreach (LocalMetadataTargetReferenceType localReference in rs.MetadataTarget)
                     {
-                        this.targetMetadatas.Add(RefUtil.CreateLocalIdReference(localReference));
+                        this._targetMetadatas.Add(RefUtil.CreateLocalIdReference(localReference));
                     }
                 }
             }
@@ -194,18 +194,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new ArgumentNullException("rs");
             }
-            this.metadataAttributes = new List<IMetadataAttributeObject>();
-            this.targetMetadatas = new List<string>();
+            this._metadataAttributes = new List<IMetadataAttributeObject>();
+            this._targetMetadatas = new List<string>();
             try
             {
                 foreach (MetadataAttributeType currentMa in rs.MetadataAttribute)
                 {
-                    this.metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
+                    this._metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                 }
 
                 if (!string.IsNullOrWhiteSpace(rs.target))
                 {
-                    this.targetMetadatas.Add(rs.target);
+                    this._targetMetadatas.Add(rs.target);
                 }
             }
             catch (Exception th)
@@ -230,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return new List<IMetadataAttributeObject>(this.metadataAttributes);
+                return new List<IMetadataAttributeObject>(this._metadataAttributes);
             }
         }
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return new List<string>(this.targetMetadatas);
+                return new List<string>(this._targetMetadatas);
             }
         }
 
@@ -271,12 +271,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportStructure)sdmxObject;
-                if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes, includeFinalProperties))
+                if (!this.Equivalent(this._metadataAttributes, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.targetMetadatas, that.TargetMetadatas))
+                if (!ObjectUtil.EquivalentCollection(this._targetMetadatas, that.TargetMetadatas))
                 {
                     return false;
                 }
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.metadataAttributes, composites);
+            this.AddToCompositeSet(this._metadataAttributes, composites);
             return composites;
         }
 
@@ -306,13 +306,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidCollection(this.metadataAttributes))
+            if (!ObjectUtil.ValidCollection(this._metadataAttributes))
             {
                 throw new SdmxSemmanticException(
                     "Report CategorisationStructure requires at least one Metadata Attribute");
             }
 
-            if (!ObjectUtil.ValidCollection(this.targetMetadatas))
+            if (!ObjectUtil.ValidCollection(this._targetMetadatas))
             {
                 throw new SdmxSemmanticException("Report CategorisationStructure requires at least one Metadata Target");
             }

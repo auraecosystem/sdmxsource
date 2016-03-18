@@ -45,17 +45,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The is html text.
         /// </summary>
-        private readonly bool isHtmlText;
+        private readonly bool _isHtmlText;
 
         /// <summary>
         ///     The locale.
         /// </summary>
-        private string locale;
+        private string _locale;
 
         /// <summary>
         ///     The valueren.
         /// </summary>
-        private string valueren;
+        private string _valueren;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // XPathNavigator cursor = textType.;
             this.Locale = textType.lang;
             this.Value = textType.Untyped.Value; // ??? cursor?
-            this.isHtmlText = true;
+            this._isHtmlText = true;
             this.Validate();
         }
 
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.isHtmlText;
+                return this._isHtmlText;
             }
         }
 
@@ -269,19 +269,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.locale;
+                return this._locale;
             }
 
             set
             {
-                if (!ObjectUtil.ValidString(locale))
+                if (!ObjectUtil.ValidString(this._locale))
                 {
-                    locale = "en";
+                    this._locale = "en";
                 }
 
                 // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
-                locale = locale.Replace("_", "-");
-                this.locale = value;
+                this._locale = this._locale.Replace("_", "-");
+                this._locale = value;
             }
         }
 
@@ -292,14 +292,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.valueren;
+                return this._valueren;
             }
 
             set
             {
                 if (value != null)
                 {
-                    this.valueren = value.Trim();
+                    this._valueren = value.Trim();
                 }
             }
         }
@@ -324,17 +324,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ITextTypeWrapper)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.locale, that.Locale))
+                if (!ObjectUtil.Equivalent(this._locale, that.Locale))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.valueren, that.Value))
+                if (!ObjectUtil.Equivalent(this._valueren, that.Value))
                 {
                     return false;
                 }
 
-                if (this.isHtmlText != that.Html)
+                if (this._isHtmlText != that.Html)
                 {
                     return false;
                 }
@@ -380,18 +380,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.locale))
+            if (string.IsNullOrWhiteSpace(this._locale))
             {
                 // Default to english
-                this.locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
+                this._locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
             }
 
-            if (!ParseLocale(locale))
+            if (!ParseLocale(this._locale))
             {
-                throw new SdmxSemmanticException("Illegal Locale: " + locale);
+                throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
             }
 
-            if (string.IsNullOrWhiteSpace(this.valueren))
+            if (string.IsNullOrWhiteSpace(this._valueren))
             {
                 throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }

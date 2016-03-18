@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///     The child level.
         /// </summary>
-        private readonly ILevelObject childLevel;
+        private readonly ILevelObject _childLevel;
 
         /// <summary>
         ///     The itext format.
         /// </summary>
-        private readonly ITextFormat textFormat;
+        private readonly ITextFormat _textFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="LevelCore" /> class.
@@ -63,12 +63,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             if (levelMutable.CodingFormat != null)
             {
-                this.textFormat = new TextFormatObjectCore(levelMutable.CodingFormat, this);
+                this._textFormat = new TextFormatObjectCore(levelMutable.CodingFormat, this);
             }
 
             if (levelMutable.ChildLevel != null)
             {
-                this.childLevel = new LevelCore(this, levelMutable.ChildLevel);
+                this._childLevel = new LevelCore(this, levelMutable.ChildLevel);
             }
         }
 
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             LevelType level = GetLevel(levels, pos);
             if (level.CodingType != null)
             {
-                this.textFormat = new TextFormatObjectCore(level.CodingType, this);
+                this._textFormat = new TextFormatObjectCore(level.CodingType, this);
             }
 
             if (levels.Count > pos + 1)
             {
-                this.childLevel = new LevelCore(this, levels, ++pos);
+                this._childLevel = new LevelCore(this, levels, ++pos);
             }
         }
 
@@ -127,12 +127,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             if (level.CodingFormat != null)
             {
-                this.textFormat = new TextFormatObjectCore(level.CodingFormat, this);
+                this._textFormat = new TextFormatObjectCore(level.CodingFormat, this);
             }
 
             if (level.Level != null)
             {
-                this.childLevel = new LevelCore(this, level.Level);
+                this._childLevel = new LevelCore(this, level.Level);
             }
         }
 
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.childLevel;
+                return this._childLevel;
             }
         }
 
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.textFormat;
+                return this._textFormat;
             }
         }
 
@@ -178,12 +178,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ILevelObject)sdmxObject;
-                if (!this.Equivalent(this.childLevel, that.ChildLevel, includeFinalProperties))
+                if (!this.Equivalent(this._childLevel, that.ChildLevel, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.textFormat, that.CodingFormat, includeFinalProperties))
+                if (!this.Equivalent(this._textFormat, that.CodingFormat, includeFinalProperties))
                 {
                     return false;
                 }
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasChild()
         {
-            return this.childLevel != null;
+            return this._childLevel != null;
         }
 
         /// <summary>
@@ -212,8 +212,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.childLevel, composites);
-            this.AddToCompositeSet(this.textFormat, composites);
+            this.AddToCompositeSet(this._childLevel, composites);
+            this.AddToCompositeSet(this._textFormat, composites);
             return composites;
         }
 

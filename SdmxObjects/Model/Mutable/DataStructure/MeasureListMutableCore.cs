@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The iprimary measure mutable.
         /// </summary>
-        private IPrimaryMeasureMutableObject primaryMeasureMutableObject;
+        private IPrimaryMeasureMutableObject _primaryMeasureMutableObject;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             if (objTarget.PrimaryMeasure != null)
             {
-                this.primaryMeasureMutableObject = new PrimaryMeasureMutableCore(objTarget.PrimaryMeasure);
+                this._primaryMeasureMutableObject = new PrimaryMeasureMutableCore(objTarget.PrimaryMeasure);
             }
         }
 
@@ -71,12 +71,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return this.primaryMeasureMutableObject;
+                return this._primaryMeasureMutableObject;
             }
 
             set
             {
-                this.primaryMeasureMutableObject = value;
+                this._primaryMeasureMutableObject = value;
             }
         }
     }

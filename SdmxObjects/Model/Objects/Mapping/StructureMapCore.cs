@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The components.
         /// </summary>
-        private readonly IList<IComponentMapObject> components;
+        private readonly IList<IComponentMapObject> _components;
 
         /// <summary>
         ///     The extension.
         /// </summary>
-        private readonly bool extension;
+        private readonly bool _extension;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureMapCore" /> class.
@@ -72,13 +72,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public StructureMapCore(IStructureMapMutableObject structMapType, IStructureSetObject parent)
             : base(structMapType, parent)
         {
-            this.components = new List<IComponentMapObject>();
-            this.extension = structMapType.Extension;
+            this._components = new List<IComponentMapObject>();
+            this._extension = structMapType.Extension;
             if (structMapType.Components != null)
             {
                 foreach (IComponentMapMutableObject mutable in structMapType.Components)
                 {
-                    this.components.Add(new ComponentMapCore(mutable, this));
+                    this._components.Add(new ComponentMapCore(mutable, this));
                 }
             }
 
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public StructureMapCore(StructureMapType structMapType, IStructureSetObject parent)
             : base(structMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap), parent)
         {
-            this.components = new List<IComponentMapObject>();
+            this._components = new List<IComponentMapObject>();
             this.SourceRef = RefUtil.CreateReference(this, structMapType.Source);
             this.TargetRef = RefUtil.CreateReference(this, structMapType.Target);
             IList<ComponentMapType> componentMapType = structMapType.ComponentMapTypes;
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ComponentMapType compMap in componentMapType)
                 {
-                    this.components.Add(new ComponentMapCore(compMap, this));
+                    this._components.Add(new ComponentMapCore(compMap, this));
                 }
             }
 
@@ -162,9 +162,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 structMapType.PassNoNull("structMapType").Annotations, 
                 parent)
         {
-            this.components = new List<IComponentMapObject>();
+            this._components = new List<IComponentMapObject>();
 
-            this.extension = structMapType.isExtension.Value;
+            this._extension = structMapType.isExtension.Value;
             KeyFamilyRefType keyFamilyRef = structMapType.KeyFamilyRef;
 
             if (keyFamilyRef != null)
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     structMapType.ComponentMap)
                 {
                     var componentMapCore = new ComponentMapCore(compMap, this);
-                    this.components.Add(componentMapCore);
+                    this._components.Add(componentMapCore);
                 }
             }
 
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<IComponentMapObject>(this.components);
+                return new List<IComponentMapObject>(this._components);
             }
         }
 
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.extension;
+                return this._extension;
             }
         }
 
@@ -321,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IStructureMapObject)sdmxObject;
-                if (!this.Equivalent(this.components, that.Components, includeFinalProperties))
+                if (!this.Equivalent(this._components, that.Components, includeFinalProperties))
                 {
                     return false;
                 }
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.components, composites);
+            this.AddToCompositeSet(this._components, composites);
             return composites;
         }
 

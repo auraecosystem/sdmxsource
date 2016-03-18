@@ -39,17 +39,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The offset.
         /// </summary>
-        private string offset;
+        private string _offset;
 
         /// <summary>
         ///     The periodicity.
         /// </summary>
-        private string periodicity;
+        private string _periodicity;
 
         /// <summary>
         ///     The tolerance.
         /// </summary>
-        private string tolerance;
+        private string _tolerance;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReleaseCalendarMutableCore" /> class.
@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ReleaseCalendarMutableCore(IReleaseCalendar immutable)
             : base(immutable)
         {
-            this.periodicity = immutable.Periodicity;
-            this.offset = immutable.Offset;
-            this.tolerance = immutable.Tolerance;
+            this._periodicity = immutable.Periodicity;
+            this._offset = immutable.Offset;
+            this._tolerance = immutable.Tolerance;
         }
 
         /// <summary>
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.offset;
+                return this._offset;
             }
 
             set
             {
-                this.offset = value;
+                this._offset = value;
             }
         }
 
@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.periodicity;
+                return this._periodicity;
             }
 
             set
             {
-                this.periodicity = value;
+                this._periodicity = value;
             }
         }
 
@@ -116,12 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.tolerance;
+                return this._tolerance;
             }
 
             set
             {
-                this.tolerance = value;
+                this._tolerance = value;
             }
         }
     }

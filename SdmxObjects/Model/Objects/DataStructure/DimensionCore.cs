@@ -66,27 +66,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The concept role.
         /// </summary>
-        private readonly IList<ICrossReference> conceptRole;
+        private readonly IList<ICrossReference> _conceptRole;
 
         /// <summary>
         ///     The freq dimension.
         /// </summary>
-        private readonly bool freqDimension;
+        private readonly bool _freqDimension;
 
         /// <summary>
         ///     The measure dimension.
         /// </summary>
-        private readonly bool measureDimension;
+        private readonly bool _measureDimension;
 
         /// <summary>
         ///     The position.
         /// </summary>
-        private readonly int position;
+        private readonly int _position;
 
         /// <summary>
         ///     The time dimension.
         /// </summary>
-        private readonly bool timeDimension;
+        private readonly bool _timeDimension;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
@@ -106,17 +106,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(IDimensionMutableObject itemMutableObject, int position0, IDimensionList parent)
             : base(itemMutableObject, parent)
         {
-            this.conceptRole = new List<ICrossReference>();
+            this._conceptRole = new List<ICrossReference>();
             try
             {
-                this.position = position0;
-                this.measureDimension = itemMutableObject.MeasureDimension;
-                this.timeDimension = itemMutableObject.TimeDimension;
+                this._position = position0;
+                this._measureDimension = itemMutableObject.MeasureDimension;
+                this._timeDimension = itemMutableObject.TimeDimension;
                 if (itemMutableObject.ConceptRole != null)
                 {
                     foreach (IStructureReference currentConceptRole in itemMutableObject.ConceptRole)
                     {
-                        this.conceptRole.Add(new CrossReferenceImpl(this, currentConceptRole));
+                        this._conceptRole.Add(new CrossReferenceImpl(this, currentConceptRole));
                     }
                 }
 
@@ -147,21 +147,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(DimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), parent)
         {
-            this.conceptRole = new List<ICrossReference>();
+            this._conceptRole = new List<ICrossReference>();
             if (dimension.position.HasValue)
             {
-                this.position = dimension.position.Value;
+                this._position = dimension.position.Value;
             }
             else
             {
-                this.position = position0;
+                this._position = position0;
             }
 
             if (ObjectUtil.ValidCollection(dimension.ConceptRole))
             {
                 foreach (ConceptReferenceType conceptReference in dimension.ConceptRole)
                 {
-                    this.conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
+                    this._conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
                 }
             }
 
@@ -187,15 +187,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension), 
                 parent)
         {
-            this.conceptRole = new List<ICrossReference>();
-            this.measureDimension = true;
-            this.position = dimension.position.HasValue ? dimension.position.Value : position0;
+            this._conceptRole = new List<ICrossReference>();
+            this._measureDimension = true;
+            this._position = dimension.position.HasValue ? dimension.position.Value : position0;
 
             if (ObjectUtil.ValidCollection(dimension.ConceptRole))
             {
                 foreach (ConceptReferenceType conceptReference in dimension.ConceptRole)
                 {
-                    this.conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
+                    this._conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
                 }
             }
 
@@ -217,22 +217,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(TimeDimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension), parent)
         {
-            this.conceptRole = new List<ICrossReference>();
-            this.timeDimension = true;
+            this._conceptRole = new List<ICrossReference>();
+            this._timeDimension = true;
             if (dimension.position.HasValue)
             {
-                this.position = dimension.position.Value;
+                this._position = dimension.position.Value;
             }
             else
             {
-                this.position = position0;
+                this._position = position0;
             }
 
             if (ObjectUtil.ValidCollection(dimension.ConceptRole))
             {
                 foreach (ConceptReferenceType conceptReference in dimension.ConceptRole)
                 {
-                    this.conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
+                    this._conceptRole.Add(RefUtil.CreateReference(this, conceptReference));
                 }
             }
 
@@ -279,14 +279,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("parent");
             }
 
-            this.conceptRole = new List<ICrossReference>();
+            this._conceptRole = new List<ICrossReference>();
             if (parent.MaintainableParent is ICrossSectionalDataStructureObject)
             {
-                this.measureDimension = dimension.isMeasureDimension;
+                this._measureDimension = dimension.isMeasureDimension;
             }
 
-            this.position = position0;
-            this.freqDimension = dimension.isFrequencyDimension;
+            this._position = position0;
+            this._freqDimension = dimension.isFrequencyDimension;
             this.ValidateDimension();
         }
 
@@ -321,9 +321,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").conceptRef, 
                 parent)
         {
-            this.conceptRole = new List<ICrossReference>();
-            this.timeDimension = true;
-            this.position = position0;
+            this._conceptRole = new List<ICrossReference>();
+            this._timeDimension = true;
+            this._position = position0;
             this.ValidateDimension();
         }
 
@@ -355,9 +355,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").concept, 
                 parent)
         {
-            this.conceptRole = new List<ICrossReference>();
-            this.measureDimension = false;
-            this.position = position0;
+            this._conceptRole = new List<ICrossReference>();
+            this._measureDimension = false;
+            this._position = position0;
         }
 
         /// <summary>
@@ -384,9 +384,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").concept, 
                 parent)
         {
-            this.conceptRole = new List<ICrossReference>();
-            this.timeDimension = true;
-            this.position = position0;
+            this._conceptRole = new List<ICrossReference>();
+            this._timeDimension = true;
+            this._position = position0;
             this.ValidateDimension();
         }
 
@@ -397,7 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return new List<ICrossReference>(this.conceptRole);
+                return new List<ICrossReference>(this._conceptRole);
             }
         }
 
@@ -408,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this.freqDimension)
+                if (this._freqDimension)
                 {
                     return true;
                 }
@@ -424,7 +424,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.measureDimension;
+                return this._measureDimension;
             }
         }
 
@@ -435,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.position;
+                return this._position;
             }
         }
 
@@ -446,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.timeDimension;
+                return this._timeDimension;
             }
         }
 
@@ -503,12 +503,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimension)sdmxObject;
-                if (this.measureDimension != that.MeasureDimension)
+                if (this._measureDimension != that.MeasureDimension)
                 {
                     return false;
                 }
 
-                if (this.timeDimension != that.TimeDimension)
+                if (this._timeDimension != that.TimeDimension)
                 {
                     return false;
                 }
@@ -518,7 +518,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.conceptRole, that.ConceptRole))
+                if (!ObjectUtil.EquivalentCollection(this._conceptRole, that.ConceptRole))
                 {
                     return false;
                 }
@@ -633,7 +633,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void ValidateDimension()
         {
             // FUNC 2.1 validate only the allowed text format attributes have been set
-            if (this.timeDimension)
+            if (this._timeDimension)
             {
                 this.Id = DimensionObject.TimeDimensionFixedId;
                 if (this.HasCodedRepresentation())
@@ -678,7 +678,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (this.measureDimension)
+            if (this._measureDimension)
             {
                 this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
 
@@ -703,7 +703,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (this.measureDimension && this.timeDimension)
+            if (this._measureDimension && this._timeDimension)
             {
                 throw new SdmxSemmanticException("Dimensions can not be both a measure dimension and a time dimension");
             }

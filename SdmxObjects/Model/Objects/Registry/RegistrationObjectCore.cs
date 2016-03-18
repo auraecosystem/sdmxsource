@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The _index time series.
         /// </summary>
-        private readonly TertiaryBool indexTimeseries;
+        private readonly TertiaryBool _indexTimeseries;
 
         /// <summary>
         ///     The _last updated.
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             : base(registrationMutable)
         {
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (registrationMutable.IndexTimeseries != null)
             {
-                this.indexTimeseries = registrationMutable.IndexTimeseries;
+                this._indexTimeseries = registrationMutable.IndexTimeseries;
             }
 
             if (registrationMutable.DataSource != null)
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("registrationType");
             }
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (registrationType.indexTimeSeries)
             {
-                this.indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
+                this._indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
             }
 
             this.Validate();
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("registrationType");
             }
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -371,7 +371,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 null)
         {
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -451,7 +451,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 return this._indexAttribtues.IsTrue || this._indexDataset.IsTrue || this._indexReportingPeriod.IsTrue
-                       || this.indexTimeseries.IsTrue;
+                       || this._indexTimeseries.IsTrue;
             }
         }
 
@@ -473,7 +473,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.indexTimeseries;
+                return this._indexTimeseries;
             }
         }
 

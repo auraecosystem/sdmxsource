@@ -49,12 +49,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The src alias.
         /// </summary>
-        private readonly string srcAlias;
+        private readonly string _srcAlias;
 
         /// <summary>
         ///     The target alias.
         /// </summary>
-        private readonly string targetAlias;
+        private readonly string _targetAlias;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistMapCore" /> class.
@@ -71,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public CodelistMapCore(ICodelistMapMutableObject itemMutableObject, IStructureSetObject parent)
             : base(itemMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
         {
-            this.srcAlias = itemMutableObject.SrcAlias;
-            this.targetAlias = itemMutableObject.TargetAlias;
+            this._srcAlias = itemMutableObject.SrcAlias;
+            this._targetAlias = itemMutableObject.TargetAlias;
 
             if (itemMutableObject.TargetRef != null)
             {
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.srcAlias;
+                return this._srcAlias;
             }
         }
 
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.targetAlias;
+                return this._targetAlias;
             }
         }
 
@@ -351,12 +351,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICodelistMapObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.srcAlias, that.SrcAlias))
+                if (!ObjectUtil.Equivalent(this._srcAlias, that.SrcAlias))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.srcAlias, that.TargetAlias))
+                if (!ObjectUtil.Equivalent(this._srcAlias, that.TargetAlias))
                 {
                     return false;
                 }

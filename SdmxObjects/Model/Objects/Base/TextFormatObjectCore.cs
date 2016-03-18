@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(TextFormatObjectCore));
+        private static readonly ILog _log = LogManager.GetLogger(typeof(TextFormatObjectCore));
 
         /// <summary>
         ///     The _decimals.
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The _is multi lingual.
         /// </summary>
-        private readonly TertiaryBool multilingual;
+        private readonly TertiaryBool _multilingual;
 
         /// <summary>
         ///     The _min length.
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(textFormatMutable, parent)
         {
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._textType = textFormatMutable.TextType;
             if (textFormatMutable.Sequence != null)
             {
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textFormatType");
             }
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormatType.textType != null)
             {
                 this._textType = TextTypeUtil.GetTextType(textFormatType.textType);
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (textFormatType.isMultiLingual)
             {
-                this.multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
+                this._multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
             }
 
             if (textFormatType.isSequence != null && textFormatType.isSequence.Value)
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("textFormat");
             }
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormat.textType != null)
             {
                 string textType = textFormat.textType;
@@ -529,7 +529,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.multilingual;
+                return this._multilingual;
             }
         }
 
@@ -633,7 +633,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.multilingual, that.Multilingual))
+                if (!ObjectUtil.Equivalent(this._multilingual, that.Multilingual))
                 {
                     return false;
                 }
@@ -725,7 +725,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._minLength == 0)
                 {
-                    LOG.Warn("Text format of 0 converted to 1");
+                    _log.Warn("Text format of 0 converted to 1");
                     this._minLength = 1;
                 }
                 else if (this._minLength < 0)

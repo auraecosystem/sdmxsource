@@ -45,10 +45,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///     The constraint object core.
     /// </summary>
     /// <typeparam name="T"> Generic type param of type IMaintainableObject </typeparam>
-    /// <typeparam name="K"> Generic type param of type IMaintainableMutableObject </typeparam>
+    /// <typeparam name="TK"> Generic type param of type IMaintainableMutableObject </typeparam>
     [Serializable]
-    public abstract class ConstraintObjectCore<T, K> : MaintainableObjectCore<T, K>, IConstraintObject
-        where T : IMaintainableObject where K : IMaintainableMutableObject
+    public abstract class ConstraintObjectCore<T, TK> : MaintainableObjectCore<T, TK>, IConstraintObject
+        where T : IMaintainableObject where TK : IMaintainableMutableObject
     {
         /// <summary>
         ///     The _constraint attachment.

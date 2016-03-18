@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The key family ref.
         /// </summary>
-        private readonly ICrossReference keyFamilyRef;
+        private readonly ICrossReference _keyFamilyRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             Log.Debug("Building IDataflowObject from Mutable Object");
             if (itemMutableObject.DataStructureRef != null)
             {
-                this.keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
+                this._keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
 
             try
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             var dataStructureReferenceType = dataflow.GetStructure<DataStructureReferenceType>();
             if (dataStructureReferenceType != null)
             {
-                this.keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                this._keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
             }
 
             try
@@ -161,11 +161,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 KeyFamilyRefType familyRef = dataflow.KeyFamilyRef;
                 if (familyRef.URN != null)
                 {
-                    this.keyFamilyRef = new CrossReferenceImpl(this, familyRef.URN);
+                    this._keyFamilyRef = new CrossReferenceImpl(this, familyRef.URN);
                 }
                 else
                 {
-                    this.keyFamilyRef = new CrossReferenceImpl(
+                    this._keyFamilyRef = new CrossReferenceImpl(
                         this, 
                         familyRef.KeyFamilyAgencyID, 
                         familyRef.KeyFamilyID, 
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<ICrossReference> returnList = new List<ICrossReference>();
-                if (keyFamilyRef != null)
+                if (this._keyFamilyRef != null)
                 {
                     returnList.Add(this.DataStructureRef);
                 }
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this.keyFamilyRef;
+                return this._keyFamilyRef;
             }
         }
 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataflowObject)sdmxObject;
-                if (!this.Equivalent(this.keyFamilyRef, that.DataStructureRef))
+                if (!this.Equivalent(this._keyFamilyRef, that.DataStructureRef))
                 {
                     return false;
                 }
@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             //// back port from 0.9.18
             if (!this.IsExternalReference.IsTrue)
             {
-                if (keyFamilyRef == null)
+                if (this._keyFamilyRef == null)
                 {
                     throw new SdmxSemmanticException("Dataflow must reference a Data Structure Definition");
                 }

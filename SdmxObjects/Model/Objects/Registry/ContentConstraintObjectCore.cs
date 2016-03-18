@@ -62,27 +62,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The is defining actual data present.
         /// </summary>
-        private readonly bool isIsDefiningActualDataPresent; // Default Value
+        private readonly bool _isIsDefiningActualDataPresent; // Default Value
 
         /// <summary>
         ///     The ireference period.
         /// </summary>
-        private readonly IReferencePeriod referencePeriod;
+        private readonly IReferencePeriod _referencePeriod;
 
         /// <summary>
         ///     The irelease calendar.
         /// </summary>
-        private readonly IReleaseCalendar releaseCalendar;
+        private readonly IReleaseCalendar _releaseCalendar;
 
         /// <summary>
         ///     The excluded cube region.
         /// </summary>
-        private ICubeRegion excludedCubeRegion;
+        private ICubeRegion _excludedCubeRegion;
 
         /// <summary>
         ///     The included cube region.
         /// </summary>
-        private ICubeRegion includedCubeRegion;
+        private ICubeRegion _includedCubeRegion;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ContentConstraintObjectCore" /> class.
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ContentConstraintObjectCore(IContentConstraintObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this.isIsDefiningActualDataPresent = true;
+            this._isIsDefiningActualDataPresent = true;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -118,29 +118,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ContentConstraintObjectCore(IContentConstraintMutableObject mutable)
             : base(mutable)
         {
-            this.isIsDefiningActualDataPresent = true;
+            this._isIsDefiningActualDataPresent = true;
             if (mutable.IncludedCubeRegion != null
                 && (ObjectUtil.ValidCollection(mutable.IncludedCubeRegion.KeyValues)
                     || ObjectUtil.ValidCollection(mutable.IncludedCubeRegion.AttributeValues)))
             {
-                this.includedCubeRegion = new CubeRegionCore(mutable.IncludedCubeRegion, this);
+                this._includedCubeRegion = new CubeRegionCore(mutable.IncludedCubeRegion, this);
             }
 
             if (mutable.ExcludedCubeRegion != null
                 && (ObjectUtil.ValidCollection(mutable.ExcludedCubeRegion.KeyValues)
                     || ObjectUtil.ValidCollection(mutable.ExcludedCubeRegion.AttributeValues)))
             {
-                this.excludedCubeRegion = new CubeRegionCore(mutable.ExcludedCubeRegion, this);
+                this._excludedCubeRegion = new CubeRegionCore(mutable.ExcludedCubeRegion, this);
             }
 
             if (mutable.ReferencePeriod != null)
             {
-                this.referencePeriod = new ReferencePeriodCore(mutable.ReferencePeriod, this);
+                this._referencePeriod = new ReferencePeriodCore(mutable.ReferencePeriod, this);
             }
 
             if (mutable.ReleaseCalendar != null)
             {
-                this.releaseCalendar = new ReleaseCalendarCore(mutable.ReleaseCalendar, this);
+                this._releaseCalendar = new ReleaseCalendarCore(mutable.ReleaseCalendar, this);
             }
 
             if (mutable.MetadataTargetRegion != null)
@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._metadataTargetRegionBean = new MetadataTargetRegionCore(mutable.MetadataTargetRegion, this);
             }
 
-            this.isIsDefiningActualDataPresent = mutable.IsDefiningActualDataPresent;
+            this._isIsDefiningActualDataPresent = mutable.IsDefiningActualDataPresent;
 
             try
             {
@@ -183,10 +183,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint), 
                 type.PassNoNull("type").GetConstraintAttachmentType<ContentConstraintAttachmentType>())
         {
-            this.isIsDefiningActualDataPresent = true;
+            this._isIsDefiningActualDataPresent = true;
             if (type.type != null)
             {
-                this.isIsDefiningActualDataPresent = type.type == ContentConstraintTypeCodeTypeConstants.Actual;
+                this._isIsDefiningActualDataPresent = type.type == ContentConstraintTypeCodeTypeConstants.Actual;
             }
 
             if (ObjectUtil.ValidCollection(type.MetadataKeySet))
@@ -212,12 +212,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (type.ReferencePeriod != null)
             {
-                this.referencePeriod = new ReferencePeriodCore(type.ReferencePeriod, this);
+                this._referencePeriod = new ReferencePeriodCore(type.ReferencePeriod, this);
             }
 
             if (type.ReleaseCalendar != null)
             {
-                this.releaseCalendar = new ReleaseCalendarCore(type.ReleaseCalendar, this);
+                this._releaseCalendar = new ReleaseCalendarCore(type.ReleaseCalendar, this);
             }
 
             try
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.excludedCubeRegion;
+                return this._excludedCubeRegion;
             }
         }
 
@@ -248,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.includedCubeRegion;
+                return this._includedCubeRegion;
             }
         }
 
@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.isIsDefiningActualDataPresent;
+                return this._isIsDefiningActualDataPresent;
             }
         }
 
@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.referencePeriod;
+                return this._referencePeriod;
             }
         }
 
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.releaseCalendar;
+                return this._releaseCalendar;
             }
         }
 
@@ -337,17 +337,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                if (!this.Equivalent(this.referencePeriod, that.ReferencePeriod, includeFinalProperties))
+                if (!this.Equivalent(this._referencePeriod, that.ReferencePeriod, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.releaseCalendar, that.ReleaseCalendar, includeFinalProperties))
+                if (!this.Equivalent(this._releaseCalendar, that.ReleaseCalendar, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (this.isIsDefiningActualDataPresent != that.IsDefiningActualDataPresent)
+                if (this._isIsDefiningActualDataPresent != that.IsDefiningActualDataPresent)
                 {
                     return false;
                 }
@@ -384,10 +384,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.includedCubeRegion, composites);
-            this.AddToCompositeSet(this.excludedCubeRegion, composites);
-            this.AddToCompositeSet(this.referencePeriod, composites);
-            this.AddToCompositeSet(this.releaseCalendar, composites);
+            this.AddToCompositeSet(this._includedCubeRegion, composites);
+            this.AddToCompositeSet(this._excludedCubeRegion, composites);
+            this.AddToCompositeSet(this._referencePeriod, composites);
+            this.AddToCompositeSet(this._releaseCalendar, composites);
             this.AddToCompositeSet(this._metadataTargetRegionBean, composites);
             return composites;
         }
@@ -497,11 +497,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             ICubeRegionMutableObject mutable = null;
             if (mergeIncluded)
             {
-                mutable = new CubeRegionMutableCore(this.includedCubeRegion);
+                mutable = new CubeRegionMutableCore(this._includedCubeRegion);
             }
             else
             {
-                mutable = new CubeRegionMutableCore(this.excludedCubeRegion);
+                mutable = new CubeRegionMutableCore(this._excludedCubeRegion);
             }
 
             this.MergeKeyValues(mutable.KeyValues, toMerge.KeyValues);
@@ -509,11 +509,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (mergeIncluded)
             {
-                this.includedCubeRegion = new CubeRegionCore(mutable, this);
+                this._includedCubeRegion = new CubeRegionCore(mutable, this);
             }
             else
             {
-                this.excludedCubeRegion = new CubeRegionCore(mutable, this);
+                this._excludedCubeRegion = new CubeRegionCore(mutable, this);
             }
         }
 
@@ -598,9 +598,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (!isExcluded)
             {
-                if (this.includedCubeRegion == null)
+                if (this._includedCubeRegion == null)
                 {
-                    this.includedCubeRegion = currentCubeRegion;
+                    this._includedCubeRegion = currentCubeRegion;
                 }
                 else
                 {
@@ -609,9 +609,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             else
             {
-                if (this.excludedCubeRegion == null)
+                if (this._excludedCubeRegion == null)
                 {
-                    this.excludedCubeRegion = currentCubeRegion;
+                    this._excludedCubeRegion = currentCubeRegion;
                 }
                 else
                 {
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     foreach (IKeyValue kv in cdkb.KeyValues)
                     {
-                        if (ContainsKey(excludedCubeRegion, kv))
+                        if (ContainsKey(this._excludedCubeRegion, kv))
                         {
                             throw new SdmxSemmanticException(
                                 "Constraint is in conflict with itself.  Included series key contains component '"

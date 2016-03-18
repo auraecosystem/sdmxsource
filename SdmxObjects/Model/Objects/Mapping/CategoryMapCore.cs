@@ -46,17 +46,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The alias.
         /// </summary>
-        private readonly string alias;
+        private readonly string _alias;
 
         /// <summary>
         ///     The source id.
         /// </summary>
-        private readonly IList<string> sourceId;
+        private readonly IList<string> _sourceId;
 
         /// <summary>
         ///     The target id.
         /// </summary>
-        private readonly IList<string> targetId;
+        private readonly IList<string> _targetId;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryMapCore" /> class.
@@ -70,17 +70,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal CategoryMapCore(ICategoryMapMutableObject categoryMapMutable, ISdmxStructure parent)
             : base(categoryMapMutable, parent)
         {
-            this.sourceId = new List<string>();
-            this.targetId = new List<string>();
-            this.alias = categoryMapMutable.Alias;
+            this._sourceId = new List<string>();
+            this._targetId = new List<string>();
+            this._alias = categoryMapMutable.Alias;
             if (categoryMapMutable.SourceId != null)
             {
-                this.sourceId = new List<string>(categoryMapMutable.SourceId);
+                this._sourceId = new List<string>(categoryMapMutable.SourceId);
             }
 
             if (categoryMapMutable.TargetId != null)
             {
-                this.targetId = new List<string>(categoryMapMutable.TargetId);
+                this._targetId = new List<string>(categoryMapMutable.TargetId);
             }
 
             this.Validate();
@@ -102,8 +102,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal CategoryMapCore(CategoryMapType catType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
-            this.sourceId = new List<string>();
-            this.targetId = new List<string>();
+            this._sourceId = new List<string>();
+            this._targetId = new List<string>();
 
             // FUNC 2.1 - this referernce is wrong as it only allows for a single id
             this.Validate();
@@ -132,11 +132,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("catType");
             }
 
-            this.sourceId = new List<string>();
-            this.targetId = new List<string>();
-            this.alias = catType.categoryAlias;
-            PopulateCategoryIdList(this.sourceId, catType.CategoryID);
-            PopulateCategoryIdList(this.targetId, catType.TargetCategoryID);
+            this._sourceId = new List<string>();
+            this._targetId = new List<string>();
+            this._alias = catType.categoryAlias;
+            PopulateCategoryIdList(this._sourceId, catType.CategoryID);
+            PopulateCategoryIdList(this._targetId, catType.TargetCategoryID);
             this.Validate();
         }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return this.alias;
+                return this._alias;
             }
         }
 
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<string>(this.sourceId);
+                return new List<string>(this._sourceId);
             }
         }
 
@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             get
             {
-                return new List<string>(this.targetId);
+                return new List<string>(this._targetId);
             }
         }
 
@@ -193,17 +193,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategoryMap)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.sourceId, that.SourceId))
+                if (!ObjectUtil.EquivalentCollection(this._sourceId, that.SourceId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.targetId, that.TargetId))
+                if (!ObjectUtil.EquivalentCollection(this._targetId, that.TargetId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.alias, that.Alias))
+                if (!ObjectUtil.Equivalent(this._alias, that.Alias))
                 {
                     return false;
                 }
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
-            if (this.sourceId == null)
+            if (this._sourceId == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 
@@ -228,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     "CategoryID");
             }
 
-            if (this.targetId == null)
+            if (this._targetId == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, 

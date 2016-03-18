@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The key values.
         /// </summary>
-        private readonly IList<IKeyValue> keyValues;
+        private readonly IList<IKeyValue> _keyValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConstrainedDataKeyMutableCore" /> class.
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstrainedDataKeyMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey))
         {
-            this.keyValues = new List<IKeyValue>();
+            this._keyValues = new List<IKeyValue>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -67,11 +67,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public ConstrainedDataKeyMutableCore(IConstrainedDataKey immutable)
             : base(immutable)
         {
-            this.keyValues = new List<IKeyValue>();
+            this._keyValues = new List<IKeyValue>();
 
             foreach (IKeyValue each in immutable.KeyValues)
             {
-                this.keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
+                this._keyValues.Add(new KeyValueImpl(each.Code, each.Concept));
             }
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return new ReadOnlyCollection<IKeyValue>(this.keyValues);
+                return new ReadOnlyCollection<IKeyValue>(this._keyValues);
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (keyvalue != null)
             {
-                this.keyValues.Add(keyvalue);
+                this._keyValues.Add(keyvalue);
             }
         }
     }

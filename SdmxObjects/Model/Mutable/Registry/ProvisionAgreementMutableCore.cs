@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The dataprovider ref.
         /// </summary>
-        private IStructureReference dataproviderRef;
+        private IStructureReference _dataproviderRef;
 
         /// <summary>
         ///     The structure useage.
         /// </summary>
-        private IStructureReference structureUseage;
+        private IStructureReference _structureUseage;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProvisionAgreementMutableCore" /> class.
@@ -68,12 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             if (objTarget.StructureUseage != null)
             {
-                this.structureUseage = objTarget.StructureUseage.CreateMutableInstance();
+                this._structureUseage = objTarget.StructureUseage.CreateMutableInstance();
             }
 
             if (objTarget.DataproviderRef != null)
             {
-                this.dataproviderRef = objTarget.DataproviderRef.CreateMutableInstance();
+                this._dataproviderRef = objTarget.DataproviderRef.CreateMutableInstance();
             }
         }
 
@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.dataproviderRef;
+                return this._dataproviderRef;
             }
 
             set
             {
-                this.dataproviderRef = value;
+                this._dataproviderRef = value;
             }
         }
 
@@ -111,12 +111,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return this.structureUseage;
+                return this._structureUseage;
             }
 
             set
             {
-                this.structureUseage = value;
+                this._structureUseage = value;
             }
         }
     }

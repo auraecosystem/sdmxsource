@@ -57,17 +57,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///     The category reference.
         /// </summary>
-        private readonly ICrossReference categoryReference;
+        private readonly ICrossReference _categoryReference;
 
         /// <summary>
         ///     The structure reference.
         /// </summary>
-        private readonly ICrossReference structureReference;
+        private readonly ICrossReference _structureReference;
 
         /// <summary>
         ///     The name
         /// </summary>
-        private IList<ITextTypeWrapper> name;
+        private IList<ITextTypeWrapper> _name;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
@@ -88,12 +88,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 if (itemMutableObject.CategoryReference != null)
                 {
-                    this.categoryReference = new CrossReferenceImpl(this, itemMutableObject.CategoryReference);
+                    this._categoryReference = new CrossReferenceImpl(this, itemMutableObject.CategoryReference);
                 }
 
                 if (itemMutableObject.StructureReference != null)
                 {
-                    this.structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
+                    this._structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
                 }
             }
             catch (SdmxSemmanticException ex)
@@ -132,8 +132,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategorisationObjectCore(CategorisationType cs)
             : base(cs, _sdmxStructure)
         {
-            this.structureReference = RefUtil.CreateReference(this, cs.Source);
-            this.categoryReference = RefUtil.CreateReference(this, cs.Target);
+            this._structureReference = RefUtil.CreateReference(this, cs.Source);
+            this._categoryReference = RefUtil.CreateReference(this, cs.Target);
         }
 
         /// <summary>
@@ -173,14 +173,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.name = category.Names;
+                this._name = category.Names;
                 if (mdf.URN != null)
                 {
-                    this.structureReference = new CrossReferenceImpl(this, mdf.URN);
+                    this._structureReference = new CrossReferenceImpl(this, mdf.URN);
                 }
                 else
                 {
-                    this.structureReference = new CrossReferenceImpl(
+                    this._structureReference = new CrossReferenceImpl(
                         this, 
                         mdf.AgencyID, 
                         mdf.MetadataflowID, 
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                 }
 
-                this.categoryReference = new CrossReferenceImpl(this, category.Urn);
+                this._categoryReference = new CrossReferenceImpl(this, category.Urn);
                 this.GenerateId();
             }
             catch (SdmxSemmanticException ex)
@@ -252,11 +252,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 this.Names = category.Names;
                 if (df.URN != null)
                 {
-                    this.structureReference = new CrossReferenceImpl(this, df.URN);
+                    this._structureReference = new CrossReferenceImpl(this, df.URN);
                 }
                 else
                 {
-                    this.structureReference = new CrossReferenceImpl(
+                    this._structureReference = new CrossReferenceImpl(
                         this, 
                         df.AgencyID, 
                         df.DataflowID, 
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                 }
 
-                this.categoryReference = new CrossReferenceImpl(this, category.Urn);
+                this._categoryReference = new CrossReferenceImpl(this, category.Urn);
                 this.GenerateId();
             }
             catch (SdmxSemmanticException ex)
@@ -323,8 +323,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             try
             {
                 this.Names = referencedFrom.Names;
-                this.structureReference = new CrossReferenceImpl(this, referencedFrom.Urn);
-                this.categoryReference = RefUtil.CreateCategoryRef(this, currentRef);
+                this._structureReference = new CrossReferenceImpl(this, referencedFrom.Urn);
+                this._categoryReference = RefUtil.CreateCategoryRef(this, currentRef);
                 this.GenerateId();
             }
             catch (SdmxSemmanticException ex)
@@ -374,7 +374,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return this.categoryReference;
+                return this._categoryReference;
             }
         }
 
@@ -396,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             get
             {
-                return this.structureReference;
+                return this._structureReference;
             }
         }
 
@@ -431,12 +431,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorisationObject)sdmxObject;
-                if (!this.Equivalent(this.categoryReference, that.CategoryReference))
+                if (!this.Equivalent(this._categoryReference, that.CategoryReference))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.structureReference, that.StructureReference))
+                if (!this.Equivalent(this._structureReference, that.StructureReference))
                 {
                     return false;
                 }
@@ -491,8 +491,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             this.Id = string.Format(
                 CultureInfo.InvariantCulture, 
                 "{0}_{1}", 
-                this.categoryReference.GetHashCode(), 
-                this.structureReference.GetHashCode());
+                this._categoryReference.GetHashCode(), 
+                this._structureReference.GetHashCode());
         }
 
         /// <summary>
@@ -503,7 +503,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             if (!IsExternalReference.IsTrue)
             {
-                if (this.structureReference == null)
+                if (this._structureReference == null)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, 
@@ -511,7 +511,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         "StructureReference");
                 }
 
-                if (this.categoryReference == null)
+                if (this._categoryReference == null)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, 

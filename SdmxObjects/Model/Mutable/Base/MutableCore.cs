@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The structure type.
         /// </summary>
-        private SdmxStructureType structureType;
+        private SdmxStructureType _structureType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableCore" /> class.
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         protected internal MutableCore(SdmxStructureType structureType0)
         {
-            this.structureType = structureType0;
+            this._structureType = structureType0;
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            this.structureType = createdFrom.StructureType;
+            this._structureType = createdFrom.StructureType;
         }
 
         /// <summary>
@@ -76,12 +76,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.structureType;
+                return this._structureType;
             }
 
             set
             {
-                this.structureType = value;
+                this._structureType = value;
             }
         }
 

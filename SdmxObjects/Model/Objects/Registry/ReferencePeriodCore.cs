@@ -45,12 +45,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The end time.
         /// </summary>
-        private readonly ISdmxDate endTime;
+        private readonly ISdmxDate _endTime;
 
         /// <summary>
         ///     The start time.
         /// </summary>
-        private readonly ISdmxDate startTime;
+        private readonly ISdmxDate _startTime;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReferencePeriodCore" /> class.
@@ -75,20 +75,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             // These items are mandatory and thus should exist
             if (mutable.StartTime != null)
             {
-                this.startTime = new SdmxDateCore(mutable.StartTime, TimeFormatEnumType.DateTime);
+                this._startTime = new SdmxDateCore(mutable.StartTime, TimeFormatEnumType.DateTime);
             }
 
             if (mutable.EndTime != null)
             {
-                this.endTime = new SdmxDateCore(mutable.EndTime, TimeFormatEnumType.DateTime);
+                this._endTime = new SdmxDateCore(mutable.EndTime, TimeFormatEnumType.DateTime);
             }
 
-            if (this.startTime == null)
+            if (this._startTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
-            if (this.endTime == null)
+            if (this._endTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - end time can not be null");
             }
@@ -118,14 +118,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("refPeriodType");
             }
-            this.startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
-            this.endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
-            if (this.startTime == null)
+            this._startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
+            this._endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
+            if (this._startTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
-            if (this.endTime == null)
+            if (this._endTime == null)
             {
                 throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.endTime;
+                return this._endTime;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return this.startTime;
+                return this._startTime;
             }
         }
 
@@ -182,12 +182,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReferencePeriod)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.startTime, that.StartTime))
+                if (!ObjectUtil.Equivalent(this._startTime, that.StartTime))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.endTime, that.EndTime))
+                if (!ObjectUtil.Equivalent(this._endTime, that.EndTime))
                 {
                     return false;
                 }
