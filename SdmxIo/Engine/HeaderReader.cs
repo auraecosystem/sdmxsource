@@ -25,7 +25,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
     using System.Xml;
 
@@ -85,31 +84,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     Parses from the XmlReader the Header element and the included elements and creates
         ///     from them a IHeader object. When the Header end element is reached it will return.
         /// </summary>
-        /// <param name="textReader">
-        ///     The XmlReader to read the header from.
-        /// </param>
-        /// <returns>
-        ///     The IHeader object containing the information read from the XmlReader
-        /// </returns>
-        /// <remarks>
-        ///     This is the standalone version of <see cref="Read(XmlReader)" />. It should not be called after reading the
-        ///     MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root element
-        /// </remarks>
-        public IHeader Read(TextReader textReader)
-        {
-            using (XmlReader xreader = this.CreateXmlReader(textReader))
-            {
-                xreader.MoveToContent();
-                this.Read(xreader);
-            }
-
-            return this._headerObject;
-        }
-
-        /// <summary>
-        ///     Parses from the XmlReader the Header element and the included elements and creates
-        ///     from them a IHeader object. When the Header end element is reached it will return.
-        /// </summary>
         /// <param name="reader">
         ///     The XmlReader to read the header from.
         /// </param>
@@ -120,6 +94,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     It needs to be called after reading the MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root
         ///     element
         /// </remarks>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public IHeader Read(XmlReader reader)
         {
             if (reader == null)
@@ -474,9 +450,15 @@ namespace Estat.Sri.SdmxParseBase.Engine
             public string DatasetId { get; set; }
 
             /// <summary>
-            ///     Gets or sets the embargo date.
+            ///     Gets the embargo date.
             /// </summary>
-            public DateTime? EmbargoDate { get; set; }
+            public DateTime? EmbargoDate
+            {
+                get
+                {
+                    return null;
+                }
+            }
 
             /// <summary>
             ///     Gets or sets the extracted.
@@ -501,8 +483,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     var receivers = (from party in this._receiver
                                      let mutable = party as PartyMutable
                                      select mutable != null ? mutable.ImmutableInstance : party).ToArray();
-                    var sender = this.Sender is PartyMutable
-                                     ? ((PartyMutable)this.Sender).ImmutableInstance
+                    var partyMutable = this.Sender as PartyMutable;
+                    var sender = partyMutable != null
+                                     ? partyMutable.ImmutableInstance
                                      : this.Sender;
                     return new HeaderImpl(
                         this._additionalAttributes, 
@@ -574,17 +557,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 get
                 {
                     return this._source;
-                }
-            }
-
-            /// <summary>
-            ///     Gets the structures.
-            /// </summary>
-            public IList<IDatasetStructureReference> Structures
-            {
-                get
-                {
-                    return this._structureReferences;
                 }
             }
 
@@ -762,11 +734,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
             private string _id;
 
             /// <summary>
-            ///     The _time zone.
-            /// </summary>
-            private string _timeZone;
-
-            /// <summary>
             ///     Gets the contacts.
             /// </summary>
             public IList<IContact> Contacts
@@ -803,7 +770,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 get
                 {
-                    return new PartyCore(this._name, this._id, this._contacts, this._timeZone);
+                    return new PartyCore(this._name, this._id, this._contacts, null);
                 }
             }
 
@@ -819,18 +786,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            ///     Gets or sets the time zone.
+            ///     Gets the time zone.
             /// </summary>
             public string TimeZone
             {
                 get
                 {
-                    return this._timeZone;
-                }
-
-                set
-                {
-                    this._timeZone = value;
+                    return null;
                 }
             }
 

@@ -25,15 +25,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
 {
     using System;
     using System.Collections.Generic;
-    using System.Collections.ObjectModel;
     using System.IO;
     using System.Xml;
-    using System.Xml.Schema;
 
     using Estat.Sri.SdmxParseBase.Model;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
 
     /// <summary>
@@ -51,18 +48,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     The stack of elements to parsed, used by xml parser.
         /// </summary>
         private readonly Stack<object> _elements = new Stack<object>();
-
-        /// <summary>
-        ///     The list of <see cref="ElementTypeSwitch.CaseInfo" /> with methods and types that handle elements without text
-        /// </summary>
-        private readonly Collection<ElementTypeSwitch.CaseInfo> _handleElementRules =
-            new Collection<ElementTypeSwitch.CaseInfo>();
-
-        /// <summary>
-        ///     The list of <see cref="ElementTypeSwitch.CaseInfo" /> with methods and types that handle elements with text
-        /// </summary>
-        private readonly Collection<ElementTypeSwitch.CaseInfo> _handleTextRules =
-            new Collection<ElementTypeSwitch.CaseInfo>();
 
         /// <summary>
         ///     The <c>xsd</c> schemas used by sdmx
@@ -191,50 +176,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        ///     Handle validation errors
-        /// </summary>
-        /// <param name="sender">
-        ///     The source
-        /// </param>
-        /// <param name="e">
-        ///     The <see cref="ValidationEventArgs" />
-        /// </param>
-        public static void SettingsValidationEventHandler(object sender, ValidationEventArgs e)
-        {
-            throw new SdmxSyntaxException(e.Exception, ExceptionCode.XmlParseException, e.Message, e.Severity);
-        }
-
-        /// <summary>
-        ///     Add element handler, <paramref name="handleTextMethod" /> for specific type. The order each handler is added is
-        ///     important
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The parent type
-        /// </typeparam>
-        /// <param name="handleTextMethod">
-        ///     Text handling method
-        /// </param>
-        protected void AddHandleElement<T>(HandleComplexElement<T> handleTextMethod)
-        {
-            this._handleElementRules.Add(ElementTypeSwitch.Case(handleTextMethod));
-        }
-
-        /// <summary>
-        ///     Add element text handler, <paramref name="handleTextMethod" /> for specific type. The order each handler is added
-        ///     is important
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The parent type
-        /// </typeparam>
-        /// <param name="handleTextMethod">
-        ///     Text handling method
-        /// </param>
-        protected void AddHandleText<T>(HandleText<T> handleTextMethod)
-        {
-            this._handleTextRules.Add(ElementTypeSwitch.Case(handleTextMethod));
-        }
-
-        /// <summary>
         ///     Create an <see cref="XmlReader" /> object with <see cref="_settings" /> and the specified
         ///     <paramref name="textReader" />
         /// </summary>
@@ -250,44 +191,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        ///     Execute the element handler for the <paramref name="parent" /> <see cref="Type" /> with the
-        ///     <paramref name="localName" />
-        ///     . The handlers are added using the <see cref="AddHandleElement{T}" />
-        /// </summary>
-        /// <param name="parent">
-        ///     The parent object. The handler that will be executed depends on it's type
-        /// </param>
-        /// <param name="localName">
-        ///     The local name string as an object
-        /// </param>
-        /// <returns>
-        ///     The execute handle element.
-        /// </returns>
-        protected object ExecuteHandleElement(object parent, object localName)
-        {
-            return ElementTypeSwitch.Do<object>(parent, localName, this._handleElementRules);
-        }
-
-        /// <summary>
-        ///     Execute the text handler for the <paramref name="parent" /> <see cref="Type" /> with the
-        ///     <paramref name="localName" /> . The handlers are added using the
-        ///     <see cref="AddHandleText{T}" />
-        /// </summary>
-        /// <param name="parent">
-        ///     The parent object. The handler that will be executed depends on it's type
-        /// </param>
-        /// <param name="localName">
-        ///     The local name string as an object
-        /// </param>
-        /// <returns>
-        ///     <c>true</c> if matching type existed and executed. Else <c>false</c>
-        /// </returns>
-        protected bool ExecuteHandleText(object parent, object localName)
-        {
-            return ElementTypeSwitch.Do<bool>(parent, localName, this._handleTextRules);
-        }
-
-        /// <summary>
         ///     Read the header and return the <see cref="IHeader" />
         /// </summary>
         /// <param name="reader">
@@ -300,108 +203,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             var headerReader = new HeaderReader(this.Namespaces, this.TargetSchema);
             return headerReader.Read(reader);
-        }
-
-        /// <summary>
-        ///     TypeSwitch from
-        ///     <see
-        ///         href="http://stackoverflow.com/questions/298976/c-is-there-a-better-alternative-than-this-to-switch-on-type/299120#299120">
-        ///         HERE
-        ///     </see>
-        ///     Modified to use
-        ///     <see cref="HandleText{T}" />
-        /// </summary>
-        protected static class ElementTypeSwitch
-        {
-            /// <summary>
-            ///     A case statement
-            /// </summary>
-            /// <typeparam name="T">
-            ///     The target type
-            /// </typeparam>
-            /// <param name="action">
-            ///     The action to take
-            /// </param>
-            /// <returns>
-            ///     A <see cref="CaseInfo" /> object
-            /// </returns>
-            internal static CaseInfo Case<T>(HandleText<T> action)
-            {
-                return new CaseInfo
-                           {
-                               ElementHandler = (x, y) =>
-                                   {
-                                       action((T)x, y);
-                                       return true;
-                                   }, 
-                               Target = typeof(T)
-                           };
-            }
-
-            /// <summary>
-            ///     A case statement
-            /// </summary>
-            /// <typeparam name="T">
-            ///     The target type
-            /// </typeparam>
-            /// <param name="action">
-            ///     The action to take
-            /// </param>
-            /// <returns>
-            ///     A <see cref="CaseInfo" /> object
-            /// </returns>
-            internal static CaseInfo Case<T>(HandleComplexElement<T> action)
-            {
-                return new CaseInfo { ElementHandler = (x, y) => action((T)x, y), Target = typeof(T) };
-            }
-
-            /// <summary>
-            ///     Do the type switch
-            /// </summary>
-            /// <typeparam name="T">
-            ///     The type of the <paramref name="parent" />
-            /// </typeparam>
-            /// <param name="parent">
-            ///     The source object
-            /// </param>
-            /// <param name="localName">
-            ///     The element local name
-            /// </param>
-            /// <param name="cases">
-            ///     The list of cases
-            /// </param>
-            /// <returns>
-            ///     True if it succeeds
-            /// </returns>
-            internal static T Do<T>(object parent, object localName, IEnumerable<CaseInfo> cases)
-            {
-                Type type = parent.GetType();
-                foreach (CaseInfo entry in cases)
-                {
-                    if (entry != null && entry.Target.IsAssignableFrom(type))
-                    {
-                        return (T)entry.ElementHandler(parent, localName);
-                    }
-                }
-
-                return default(T);
-            }
-
-            /// <summary>
-            ///     Case statement information
-            /// </summary>
-            internal class CaseInfo
-            {
-                /// <summary>
-                ///     Gets or sets the <see cref="HandleComplexElement{T}" /> to execute
-                /// </summary>
-                public HandleComplexElement<object> ElementHandler { get; set; }
-
-                /// <summary>
-                ///     Gets or sets the target type
-                /// </summary>
-                public Type Target { get; set; }
-            }
         }
     }
 }

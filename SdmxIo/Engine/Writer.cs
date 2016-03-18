@@ -192,8 +192,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         protected static string GetRef(IMaintainableObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             // TODO this also used in StartDataSet 
             return string.Format(
                 CultureInfo.InvariantCulture, 
@@ -201,23 +207,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 dataStructureObject.AgencyId, 
                 dataStructureObject.Id, 
                 dataStructureObject.Version.Replace('.', '_'));
-        }
-
-        /// <summary>
-        ///     Write the element if it's value is not empty or null
-        /// </summary>
-        /// <param name="elementName">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="value">
-        ///     The elements text
-        /// </param>
-        protected void TryToWriteElement(ElementNameTable elementName, DateTime? value)
-        {
-            if (value.HasValue)
-            {
-                this.WriteElement(NamespacePrefixPair.Empty, elementName, DateUtil.FormatDate(value.Value));
-            }
         }
 
         /// <summary>
@@ -283,20 +272,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <summary>
         ///     Write the element if it's value is not empty or null
         /// </summary>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="value">
-        ///     The elements text
-        /// </param>
-        protected void TryToWriteElement(ElementNameTable element, string value)
-        {
-            this.TryToWriteElement(NamespacePrefixPair.Empty, element, value);
-        }
-
-        /// <summary>
-        ///     Write the element if it's value is not empty or null
-        /// </summary>
         /// <param name="prefix">
         ///     The namespace prefix
         /// </param>
@@ -357,23 +332,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <summary>
         ///     Write the element with it's <c>xs:boolean</c> value if it is true
         /// </summary>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="value">
-        ///     The elements text
-        /// </param>
-        protected void TryToWriteElement(ElementNameTable element, bool value)
-        {
-            if (value)
-            {
-                this.WriteElement(NamespacePrefixPair.Empty, element, true);
-            }
-        }
-
-        /// <summary>
-        ///     Write the element with it's <c>xs:boolean</c> value if it is true
-        /// </summary>
         /// <param name="prefix">
         ///     The namespace prefix
         /// </param>
@@ -384,26 +342,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     The elements text
         /// </param>
         protected void TryToWriteElement(NamespacePrefixPair prefix, ElementNameTable element, bool value)
-        {
-            if (value)
-            {
-                this.WriteElement(prefix, element, true);
-            }
-        }
-
-        /// <summary>
-        ///     Write the element with it's <c>xs:boolean</c> value if it is true
-        /// </summary>
-        /// <param name="prefix">
-        ///     The namespace prefix
-        /// </param>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="value">
-        ///     The elements text
-        /// </param>
-        protected void TryToWriteElement(string prefix, ElementNameTable element, bool value)
         {
             if (value)
             {
@@ -825,7 +763,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 foreach (IAnnotation annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    if (this.IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }
@@ -861,7 +799,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                if (IsTwoPointOne)
+                if (this.IsTwoPointOne)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
                 }
@@ -873,7 +811,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 foreach (var annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    if (this.IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }
@@ -964,8 +902,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="value">
         ///     Attribute value
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefixPair"/> is <see langword="null" />.</exception>
         protected void WriteAttributeString(NamespacePrefixPair namespacePrefixPair, string name, string value)
         {
+            if (namespacePrefixPair == null)
+            {
+                throw new ArgumentNullException("namespacePrefixPair");
+            }
+
+            if (name == null)
+            {
+                throw new ArgumentNullException("name");
+            }
+
             this._writer.WriteAttributeString(namespacePrefixPair.Prefix, name, namespacePrefixPair.NS, value);
         }
 
@@ -1004,23 +953,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         protected void WriteAttributeString(string prefix, string name, string value)
         {
             this._writer.WriteAttributeString(prefix, name, null, value);
-        }
-
-        /// <summary>
-        ///     Write an attribute with the specified name and value
-        /// </summary>
-        /// <param name="prefix">
-        ///     The XML prefix
-        /// </param>
-        /// <param name="name">
-        ///     Attribute name
-        /// </param>
-        /// <param name="value">
-        ///     Attribute value
-        /// </param>
-        protected void WriteAttributeString(string prefix, string name, Uri value)
-        {
-            this._writer.WriteAttributeString(prefix, name, null, value.ToString());
         }
 
         /// <summary>
@@ -1086,8 +1018,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="value">
         ///     The elements text
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefix"/> is <see langword="null" />.</exception>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, string element, bool value)
         {
+            if (namespacePrefix == null)
+            {
+                throw new ArgumentNullException("namespacePrefix");
+            }
+
             this._writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 element, 
@@ -1107,8 +1045,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="value">
         ///     The elements text
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefix"/> is <see langword="null" />.</exception>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, string element, int value)
         {
+            if (namespacePrefix == null)
+            {
+                throw new ArgumentNullException("namespacePrefix");
+            }
+
             this._writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 element, 
@@ -1128,8 +1072,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="value">
         ///     The elements text
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefix"/> is <see langword="null" />.</exception>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, string element, string value)
         {
+            if (namespacePrefix == null)
+            {
+                throw new ArgumentNullException("namespacePrefix");
+            }
+
             this._writer.WriteElementString(namespacePrefix.Prefix, element, namespacePrefix.NS, value);
         }
 
@@ -1145,34 +1095,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="value">
         ///     The elements text
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefix"/> is <see langword="null" />.</exception>
         protected void WriteElement(NamespacePrefixPair namespacePrefix, ElementNameTable element, string value)
         {
+            if (namespacePrefix == null)
+            {
+                throw new ArgumentNullException("namespacePrefix");
+            }
+
             this._writer.WriteElementString(
                 namespacePrefix.Prefix, 
                 NameTableCache.GetElementName(element), 
                 namespacePrefix.NS, 
                 value);
-        }
-
-        /// <summary>
-        ///     Write the element with it's <c>xs:boolean</c> value
-        /// </summary>
-        /// <param name="prefix">
-        ///     The namespace prefix
-        /// </param>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="value">
-        ///     The elements text
-        /// </param>
-        protected void WriteElement(string prefix, ElementNameTable element, bool value)
-        {
-            this._writer.WriteElementString(
-                prefix, 
-                NameTableCache.GetElementName(element), 
-                null, 
-                XmlConvert.ToString(value));
         }
 
         /// <summary>
@@ -1257,8 +1192,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="ns">
         ///     The namespace with prefix
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="ns"/> is <see langword="null" />.</exception>
         protected void WriteNamespaceDecl(NamespacePrefixPair ns)
         {
+            if (ns == null)
+            {
+                throw new ArgumentNullException("ns");
+            }
+
             this.WriteAttributeString(XmlConstants.Xmlns, ns.Prefix, ns.NS);
         }
 
@@ -1287,8 +1228,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="element">
         ///     The <see cref="ElementNameTable" /> element name
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="ns"/> is <see langword="null" />.</exception>
         protected void WriteStartElement(NamespacePrefixPair ns, string element)
         {
+            if (ns == null)
+            {
+                throw new ArgumentNullException("ns");
+            }
+
             this._writer.WriteStartElement(ns.Prefix, element, ns.NS);
         }
 
@@ -1314,116 +1261,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="element">
         ///     The <see cref="ElementNameTable" /> element name
         /// </param>
-        protected void WriteStartElement(string element)
-        {
-            this._writer.WriteStartElement(element);
-        }
-
-        /// <summary>
-        ///     Write a Start Element to the given XmlTextWriter using the given prefix and the <see cref="ElementNameTable" />
-        ///     name
-        /// </summary>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
         protected void WriteStartElement(ElementNameTable element)
         {
             this._writer.WriteStartElement(NameTableCache.GetElementName(element));
-        }
-
-        /// <summary>
-        ///     Write a Start Element to the given XmlTextWriter using the given prefix and the <see cref="ElementNameTable" />
-        ///     name
-        /// </summary>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="ns">
-        ///     The namespace
-        /// </param>
-        protected void WriteStartElement(string element, string ns)
-        {
-            this._writer.WriteStartElement(element, ns);
-        }
-
-        /// <summary>
-        ///     Write a Start Element to the given XmlTextWriter using the given prefix and the <see cref="ElementNameTable" />
-        ///     name
-        /// </summary>
-        /// <param name="element">
-        ///     The <see cref="ElementNameTable" /> element name
-        /// </param>
-        /// <param name="ns">
-        ///     The namespace
-        /// </param>
-        protected void WriteStartElement(ElementNameTable element, string ns)
-        {
-            this._writer.WriteStartElement(NameTableCache.GetElementName(element), ns);
-        }
-
-        /// <summary>
-        ///     This is an internal method that is used to write a <see cref="ITextTypeWrapper" />
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the <see cref="ITextTypeWrapper" /> is not null or empty
-        /// </summary>
-        /// <param name="textObject">
-        ///     The <see cref="ITextTypeWrapper" /> object containing the data to be written
-        /// </param>
-        /// <param name="name">
-        ///     The name of the xml element
-        /// </param>
-        protected void WriteTextType(ITextTypeWrapper textObject, ElementNameTable name)
-        {
-            this.WriteTextType(NamespacePrefixPair.Empty, textObject, name);
-        }
-
-        /// <summary>
-        ///     This is an internal method that is used to write the <paramref name="textObject" />
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the text inside <paramref name="textObject" /> is not null or empty
-        /// </summary>
-        /// <param name="namespacePrefix">
-        ///     The namespace prefix pair
-        /// </param>
-        /// <param name="textObject">
-        ///     The <see cref="KeyValuePair{TKey,TValue}" /> object containing the data to be written, where key is the locale and
-        ///     value the text value
-        /// </param>
-        /// <param name="name">
-        ///     The name of the xml element
-        /// </param>
-        protected void WriteTextType(
-            NamespacePrefixPair namespacePrefix, 
-            IDictionary<string, string> textObject, 
-            ElementNameTable name)
-        {
-            foreach (KeyValuePair<string, string> valuePair in textObject)
-            {
-                this.WriteTextType(namespacePrefix, valuePair, name);
-            }
-        }
-
-        /// <summary>
-        ///     This is an internal method that is used to write the <paramref name="textObject" />
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the text inside <paramref name="textObject" /> is not null or empty
-        /// </summary>
-        /// <param name="namespacePrefix">
-        ///     The namespace Prefix.
-        /// </param>
-        /// <param name="textObject">
-        ///     The <see cref="KeyValuePair{TKey,TValue}" /> object containing the data to be written, where key is the locale and
-        ///     value the text value
-        /// </param>
-        /// <param name="name">
-        ///     The name of the xml element
-        /// </param>
-        protected void WriteTextType(
-            NamespacePrefixPair namespacePrefix, 
-            KeyValuePair<string, string> textObject, 
-            ElementNameTable name)
-        {
-            this.WriteTextType(namespacePrefix, name, textObject.Value, textObject.Key);
         }
 
         /// <summary>
@@ -1459,11 +1299,17 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="name">
         ///     The name of the xml element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textObject"/> is <see langword="null" />.</exception>
         protected void WriteTextType(
             NamespacePrefixPair namespacePrefix, 
             ITextTypeWrapper textObject, 
             ElementNameTable name)
         {
+            if (textObject == null)
+            {
+                throw new ArgumentNullException("textObject");
+            }
+
             string value = textObject.Value;
             string locale = textObject.Locale;
             this.WriteTextType(namespacePrefix, name, value, locale);
@@ -1483,35 +1329,20 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="name">
         ///     The name of the xml element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textObject"/> is <see langword="null" />.</exception>
         protected void WriteTextType(
             NamespacePrefixPair namespacePrefix, 
             ITextTypeWrapperMutableObject textObject, 
             ElementNameTable name)
         {
+            if (textObject == null)
+            {
+                throw new ArgumentNullException("textObject");
+            }
+
             string value = textObject.Value;
             string locale = textObject.Locale;
             this.WriteTextType(namespacePrefix, name, value, locale);
-        }
-
-        /// <summary>
-        ///     This is an internal method that is used to write a <see cref="ITextTypeWrapper" />
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the <see cref="ITextTypeWrapper.Value" /> is not null or empty
-        /// </summary>
-        /// <param name="prefix">
-        ///     The namespace prefix that should be used
-        /// </param>
-        /// <param name="textObject">
-        ///     The <see cref="ITextTypeWrapper" /> object containing the data to be written
-        /// </param>
-        /// <param name="name">
-        ///     The name of the xml element
-        /// </param>
-        protected void WriteTextType(string prefix, ITextTypeWrapper textObject, ElementNameTable name)
-        {
-            string value = textObject.Value;
-            string locale = textObject.Locale;
-            this.WriteTextType(new NamespacePrefixPair(prefix), name, value, locale);
         }
 
         /// <summary>
@@ -1532,12 +1363,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="locale">
         ///     The locale.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="namespacePrefix"/> is <see langword="null" />.</exception>
         protected void WriteTextType(
             NamespacePrefixPair namespacePrefix, 
             ElementNameTable name, 
             string value, 
             string locale)
         {
+            if (namespacePrefix == null)
+            {
+                throw new ArgumentNullException("namespacePrefix");
+            }
+
             if (!string.IsNullOrEmpty(value))
             {
                 this._writer.WriteStartElement(

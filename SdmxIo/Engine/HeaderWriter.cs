@@ -129,6 +129,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="dataStructureObjects">
         ///     The data Structure Objects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObjects"/> is <see langword="null" />.</exception>
         public void WriteHeader(
             IHeader header, 
             string dimensionAtObservation, 
@@ -145,6 +146,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
                              : new HeaderImpl(
                                    string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), 
                                    DefaultSenderId);
+            }
+
+            if (dataStructureObjects == null)
+            {
+                throw new ArgumentNullException("dataStructureObjects");
             }
 
             // start header

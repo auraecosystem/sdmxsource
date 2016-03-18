@@ -90,29 +90,6 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        ///     Merge two arrays of type <typeparamref name="T" />
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type
-        /// </typeparam>
-        /// <param name="arrayOne">
-        ///     The first array
-        /// </param>
-        /// <param name="arrayTwo">
-        ///     The second array
-        /// </param>
-        /// <returns>
-        ///     a new array [ <paramref name="arrayOne" /> , <paramref name="arrayTwo" /> ]
-        /// </returns>
-        public static T[] MergeArray<T>(T[] arrayOne, T[] arrayTwo)
-        {
-            var allCelss = new T[arrayTwo.Length + arrayOne.Length];
-            Array.Copy(arrayTwo, 0, allCelss, 0, arrayTwo.Length);
-            Array.Copy(arrayOne, 0, allCelss, arrayTwo.Length, arrayOne.Length);
-            return allCelss;
-        }
-
-        /// <summary>
         ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
         ///     given property.
         /// </summary>
@@ -166,9 +143,15 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static T TrySetEnumFromAttribute<T>(IDictionary<string, string> attributes, string attribute, T property)
             where T : struct
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             Type ttype = typeof(T);
             if (!ttype.IsEnum)
             {
@@ -201,11 +184,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static string TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             string attribute, 
             string property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string ret;
             if (!attributes.TryGetValue(attribute, out ret))
             {
@@ -231,8 +220,14 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static Uri TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, Uri property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string ret;
             Uri uri;
             if (!attributes.TryGetValue(attribute, out ret) || !Uri.TryCreate(ret, UriKind.RelativeOrAbsolute, out uri))
@@ -259,11 +254,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static TertiaryBool TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             string attribute, 
             TertiaryBool property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string xmlBoolVal;
             if (attributes.TryGetValue(attribute, out xmlBoolVal))
             {
@@ -289,8 +290,14 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static bool TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, bool property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string xmlBoolVal;
             if (attributes.TryGetValue(attribute, out xmlBoolVal))
             {
@@ -412,11 +419,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static long? TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             AttributeNameTable attribute, 
             long? property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string name = NameTableCache.GetAttributeName(attribute);
             string xmlIntVal;
             long value;
@@ -444,11 +457,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static decimal? TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             AttributeNameTable attribute, 
             decimal? property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string name = NameTableCache.GetAttributeName(attribute);
             string xmlIntVal;
             decimal value;
@@ -572,8 +591,14 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static int TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, int property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string xmlIntVal;
             int n;
             if (attributes.TryGetValue(attribute, out xmlIntVal) && int.TryParse(xmlIntVal, out n))
@@ -600,11 +625,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static DateTime TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             string attribute, 
             DateTime property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string xmlIntVal;
             DateTime n;
             if (attributes.TryGetValue(attribute, out xmlIntVal) && DateTime.TryParse(xmlIntVal, out n))
@@ -631,11 +662,16 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static DateTime? TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             string attribute, 
             DateTime? property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
             string xmlIntVal;
             DateTime n;
             if (attributes.TryGetValue(attribute, out xmlIntVal) && DateTime.TryParse(xmlIntVal, out n))
@@ -662,11 +698,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The value of the attribute if any, else the value of the property
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         public static double TrySetFromAttribute(
             IDictionary<string, string> attributes, 
             string attribute, 
             double property)
         {
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string xmlDoubleVal;
             double d;
 

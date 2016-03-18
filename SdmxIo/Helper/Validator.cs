@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxParseBase.Helper
 {
+    using System;
     using System.Globalization;
 
     using Estat.Sri.SdmxParseBase.Properties;
@@ -47,8 +48,13 @@ namespace Estat.Sri.SdmxParseBase.Helper
         /// <returns>
         ///     The error messages in case of invalid DSD or an empty string in case a valid DSD
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public static string ValidateForCompact(IDataStructureObject keyFamily)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
             string text = string.Empty;
             bool isFrequency = false;
 
