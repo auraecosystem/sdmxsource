@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException("queryString");
             }
 
-            if (queryString.StartsWith("/"))
+            if (queryString.StartsWith("/", StringComparison.Ordinal))
             {
                 queryString = queryString.Substring(1);
             }

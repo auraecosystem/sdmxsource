@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <value>
         ///     The type of the target.
         /// </value>
-        /// <exception cref="Exception">Reference value is not referencing anything</exception>
+        /// <exception cref="InvalidOperationException" accessor="get">Reference value is not referencing anything</exception>
         public TargetType TargetType
         {
             get
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 }
 
                 // THIS POINT SHOULD NEVER BE REACHED AND PICKED UP BY THE VALIDATE METHOD
-                throw new Exception("Reference value is not referencing anything");
+                throw new InvalidOperationException("Reference value is not referencing anything");
             }
         }
 

@@ -377,6 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Gets the id.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1065:DoNotRaiseExceptionsInUnexpectedLocations",Justification = "It is OK. We are copying SdmxSource.Java behaviour.")]
         public override string Id
         {
             get

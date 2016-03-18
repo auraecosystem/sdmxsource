@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -719,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._firstNObs = int.Parse(value);
+                this._firstNObs = int.Parse(value, CultureInfo.InvariantCulture);
             }
             catch (FormatException e)
             {
@@ -766,7 +767,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._lastNObs = int.Parse(value);
+                this._lastNObs = int.Parse(value, CultureInfo.InvariantCulture);
             }
             catch (FormatException e)
             {

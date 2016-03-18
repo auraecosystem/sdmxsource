@@ -118,17 +118,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         ///     If more then one value exists then calling this method will result in a exception.
         ///     Check that hasMultipleValues() returns false before calling this method
         /// </summary>
-        /// <exception cref="ArgumentException">More than one value exists for this selection</exception>
+        /// <exception cref="InvalidOperationException">More than one value exists for this selection</exception>
         public IComplexComponentValue Value
         {
             get
             {
-                if (this._values.Count > 1)
-                {
-                    throw new ArgumentException("More than one value exists for this selection");
-                }
-
-                return this._values.ToArray()[0];
+                return this._values.SingleOrDefault();
             }
         }
 

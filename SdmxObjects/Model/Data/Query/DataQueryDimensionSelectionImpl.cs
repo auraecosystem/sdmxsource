@@ -135,18 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     Gets the value.
         /// </summary>
-        /// ///
-        /// <exception cref="ArgumentException">Throws ArgumentException.</exception>
+        /// <exception cref="InvalidOperationException">More than one value. Use <see cref="Values"/> instead.</exception>
         public virtual string Value
         {
             get
             {
-                if (this._values.Count > 1)
-                {
-                    throw new ArgumentException("More then one value exists for this selection");
-                }
-
-                return this._values.ToArray()[0];
+                return this._values.SingleOrDefault();
             }
         }
 

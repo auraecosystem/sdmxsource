@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
     using System;
+    using System.Globalization;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -259,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (parser.GetAttribute("publicationYear") != null)
             {
-                this._publicationYear = int.Parse(parser.GetAttribute("publicationYear"));
+                this._publicationYear = int.Parse(parser.GetAttribute("publicationYear"), NumberStyles.Integer, CultureInfo.InvariantCulture);
             }
 
             if (parser.GetAttribute("reportingBeginDate") != null)

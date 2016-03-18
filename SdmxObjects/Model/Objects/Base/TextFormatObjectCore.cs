@@ -723,32 +723,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (this._minLength != null)
             {
-                if (Convert.ToInt32(this._minLength) == 0)
+                if (this._minLength == 0)
                 {
                     LOG.Warn("Text format of 0 converted to 1");
                     this._minLength = 1;
                 }
-                else if (Convert.ToInt32(this._minLength) < 0)
+                else if (this._minLength < 0)
                 {
                     throw new SdmxSemmanticException(
                         "Invalid Text Format, min length must be a positive integer - got "
-                        + Convert.ToInt32(this._minLength));
+                        + this._minLength);
                 }
             }
 
-            if (this._maxLength != null)
+            if (this._maxLength <= 0)
             {
-                if (Convert.ToInt32(this._maxLength) <= 0)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, max length must be a positive integer - got "
-                        + Convert.ToInt32(this._maxLength));
-                }
+                throw new SdmxSemmanticException(
+                    "Invalid Text Format, max length must be a positive integer - got "
+                    + this._maxLength);
             }
 
             if (this._minLength != null && this._maxLength != null)
             {
-                if (this._minLength.Value.CompareTo(this._maxLength) > 0)
+                if (this._minLength.Value > this._maxLength.Value)
                 {
                     throw new SdmxSemmanticException(
                         "Invalid Text Format, min length can not be greater then max length");
@@ -757,20 +754,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (this._minValue != null && this._maxValue != null)
             {
-                if (this._minValue.Value.CompareTo(this._maxValue) > 0)
+                if (this._minValue.Value > this._maxValue)
                 {
                     throw new SdmxSemmanticException("Invalid Text Format, min value can not be greater then max value");
                 }
             }
 
-            if (this._decimals != null)
+            if (this._decimals <= 0)
             {
-                if (Convert.ToInt32(this._decimals) <= 0)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, decimals must be a positive integer - got "
-                        + Convert.ToInt32(this._decimals));
-                }
+                throw new SdmxSemmanticException(
+                    "Invalid Text Format, decimals must be a positive integer - got "
+                    + this._decimals);
             }
 
             if (this._startTime != null && this._endTime != null)

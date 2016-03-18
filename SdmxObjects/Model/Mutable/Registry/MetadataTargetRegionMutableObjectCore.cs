@@ -38,17 +38,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///     The attributes
         /// </summary>
-        private readonly IList<IKeyValuesMutable> attributes = new List<IKeyValuesMutable>();
+        private readonly IList<IKeyValuesMutable> _attributes = new List<IKeyValuesMutable>();
 
         /// <summary>
         ///     The include
         /// </summary>
-        private readonly bool include;
+        private readonly bool _include;
 
         /// <summary>
         ///     The key
         /// </summary>
-        private readonly IList<IMetadataTargetKeyValuesMutable> key = new List<IMetadataTargetKeyValuesMutable>();
+        private readonly IList<IMetadataTargetKeyValuesMutable> _key = new List<IMetadataTargetKeyValuesMutable>();
 
         /// <summary>
         ///     The metadata target
@@ -75,17 +75,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public MetadataTargetRegionMutableObjectCore(IMetadataTargetRegion createdFrom)
             : base(createdFrom)
         {
-            this.include = createdFrom.IsInclude;
+            this._include = createdFrom.IsInclude;
             this.report = createdFrom.Report;
             this.metadataTarget = createdFrom.MetadataTarget;
             foreach (IMetadataTargetKeyValues currentKv in createdFrom.Key)
             {
-                key.Add(new MetadataTargetKeyValuesMutableObjectCore(currentKv));
+                this._key.Add(new MetadataTargetKeyValuesMutableObjectCore(currentKv));
             }
 
             foreach (IKeyValues currentKv in createdFrom.Attributes)
             {
-                attributes.Add(new KeyValuesMutableImpl(currentKv));
+                this._attributes.Add(new KeyValuesMutableImpl(currentKv));
             }
         }
 
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return attributes;
+                return this._attributes;
             }
         }
 
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return include;
+                return this._include;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return key;
+                return this._key;
             }
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="attribute">The attribute.</param>
         public void AddAttribute(IKeyValuesMutable attribute)
         {
-            this.attributes.Add(attribute);
+            this._attributes.Add(attribute);
         }
 
         /// <summary>
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="key">The key.</param>
         public void AddKey(IMetadataTargetKeyValuesMutable key)
         {
-            this.key.Add(key);
+            this._key.Add(key);
         }
     }
 }
