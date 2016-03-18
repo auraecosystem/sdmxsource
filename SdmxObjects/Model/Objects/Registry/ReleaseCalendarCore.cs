@@ -88,9 +88,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="releaseCalendarType"/> is <see langword="null" />.</exception>
         public ReleaseCalendarCore(ReleaseCalendarType releaseCalendarType, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReleaseCalendar), parent)
         {
+            if (releaseCalendarType == null)
+            {
+                throw new ArgumentNullException("releaseCalendarType");
+            }
+
             this.offset = releaseCalendarType.Offset;
             this.periodicity = releaseCalendarType.Periodicity;
             this.tolerance = releaseCalendarType.Tolerance;

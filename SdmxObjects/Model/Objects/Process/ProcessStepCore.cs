@@ -228,19 +228,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
         public ProcessStepCore(
             INameableObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType process)
-            : base(
-                process, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), 
-                process.id, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), 
+                process.PassNoNull("process").id, 
                 default(Uri), 
-                process.Name, 
-                process.Description, 
-                process.Annotations, 
+                process.PassNoNull("process").Name, 
+                process.PassNoNull("process").Description, 
+                process.PassNoNull("process").Annotations, 
                 parent)
         {
+            if (process == null)
+            {
+                throw new ArgumentNullException("process");
+            }
             this.input = new List<IInputOutputObject>();
             this.output = new List<IInputOutputObject>();
             this.transitions = new List<ITransition>();

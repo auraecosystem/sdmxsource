@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
@@ -144,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         protected ItemSchemeMapCore(
-            IXmlSerializable createdFrom, 
+            [ValidatedNotNull]IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
             Uri uri, 

@@ -31,6 +31,8 @@ namespace Org.Sdmxsource.Util.Extensions
 {
     using System;
 
+    using Org.Sdmxsource.Util.Attributes;
+
     /// <summary>
     /// Extension methods for checking null
     /// </summary>
@@ -44,11 +46,11 @@ namespace Org.Sdmxsource.Util.Extensions
         /// <param name="parameterName">Name of the parameter.</param>
         /// <returns>The <see cref="parameterToCheck"/></returns>
         /// <exception cref="ArgumentNullException"><paramref name="parameterToCheck"/> is <see langword="null" />.</exception>
-        public static T PassNoNull<T>(this T parameterToCheck, string parameterName) where T : class
+        public static T PassNoNull<T>([ValidatedNotNull]this T parameterToCheck, string parameterName) where T : class
         {
             if (parameterToCheck == null)
             {
-                throw new ArgumentNullException("parameterName");
+                throw new ArgumentNullException(parameterName);
             }
 
             return parameterToCheck;

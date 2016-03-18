@@ -68,9 +68,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         /// <param name="parent"> The parent. </param>
         /// <param name="report"> The dataStructureObject. </param>
+        /// <exception cref="ArgumentNullException"><paramref name="report"/> is <see langword="null" />.</exception>
         public MetadataReportObjectCore(IMetadataSet parent, ReportType report)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReport), parent)
         {
+            if (report == null)
+            {
+                throw new ArgumentNullException("report");
+            }
             this._reportedAttributes = new List<IReportedAttributeObject>();
             this.id = report.id;
             if (report.Target != null)

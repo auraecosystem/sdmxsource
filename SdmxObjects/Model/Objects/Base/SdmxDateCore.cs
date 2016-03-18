@@ -206,8 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public virtual bool IsLater(ISdmxDate sdmxDate)
         {
             DateTime? dateTime = this.Date;
-            return sdmxDate.Date != null
-                   && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Value.Ticks / 10000));
+            return sdmxDate != null && sdmxDate.Date != null && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Value.Ticks / 10000));
         }
     }
 }

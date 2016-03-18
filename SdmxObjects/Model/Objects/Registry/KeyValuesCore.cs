@@ -73,6 +73,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public KeyValuesCore(IKeyValuesMutable mutable, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             this.values = new List<string>();
             this.caseCadeList = new List<string>();
             this.id = mutable.Id;
@@ -107,9 +112,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyValueType"/> is <see langword="null" />.</exception>
         public KeyValuesCore(ComponentValueSetType keyValueType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
+            if (keyValueType == null)
+            {
+                throw new ArgumentNullException("keyValueType");
+            }
             this.values = new List<string>();
             this.caseCadeList = new List<string>();
 

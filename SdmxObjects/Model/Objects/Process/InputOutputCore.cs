@@ -62,9 +62,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="mutableObject">
         ///     The mutable object.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutableObject"/> is <see langword="null" />.</exception>
         public InputOutputCore(IIdentifiableObject parent, IInputOutputMutableObject mutableObject)
             : base(mutableObject, parent)
         {
+            if (mutableObject == null)
+            {
+                throw new ArgumentNullException("mutableObject");
+            }
+
             this.localId = mutableObject.LocalId;
             if (mutableObject.StructureReference != null)
             {
@@ -87,9 +93,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="xmlType">
         ///     The xml type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="xmlType"/> is <see langword="null" />.</exception>
         public InputOutputCore(IIdentifiableObject parent, InputOutputType xmlType)
             : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.InputOutput), parent)
         {
+            if (xmlType == null)
+            {
+                throw new ArgumentNullException("xmlType");
+            }
+
             this.localId = xmlType.localID;
             if (xmlType.ObjectReference != null)
             {

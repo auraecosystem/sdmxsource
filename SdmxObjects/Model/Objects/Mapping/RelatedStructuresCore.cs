@@ -126,9 +126,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="relStrucTypeList"/> is <see langword="null" />.</exception>
         public RelatedStructuresCore(IList<StructureOrUsageReferenceType> relStrucTypeList, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
         {
+            if (relStrucTypeList == null)
+            {
+                throw new ArgumentNullException("relStrucTypeList");
+            }
             this._keyFamilyRef = new List<ICrossReference>();
             this._metadataStructureRef = new List<ICrossReference>();
             this._conceptSchemeRef = new List<ICrossReference>();
@@ -179,9 +184,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="relStrucType"/> is <see langword="null" />.</exception>
         public RelatedStructuresCore(RelatedStructuresType relStrucType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
         {
+            if (relStrucType == null)
+            {
+                throw new ArgumentNullException("relStrucType");
+            }
             this._keyFamilyRef = new List<ICrossReference>();
             this._metadataStructureRef = new List<ICrossReference>();
             this._conceptSchemeRef = new List<ICrossReference>();

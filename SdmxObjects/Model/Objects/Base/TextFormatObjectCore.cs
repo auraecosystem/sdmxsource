@@ -184,9 +184,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textFormatType"/> is <see langword="null" />.</exception>
         public TextFormatObjectCore(TextFormatType textFormatType, ISdmxObject parent)
             : base(_textFormatType, parent)
         {
+            if (textFormatType == null)
+            {
+                throw new ArgumentNullException("textFormatType");
+            }
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormatType.textType != null)
@@ -280,11 +285,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textFormat"/> is <see langword="null" />.</exception>
         public TextFormatObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TextFormatType textFormat, 
             ISdmxObject parent)
             : base(_textFormatType, parent)
         {
+            if (textFormat == null)
+            {
+                throw new ArgumentNullException("textFormat");
+            }
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormat.textType != null)

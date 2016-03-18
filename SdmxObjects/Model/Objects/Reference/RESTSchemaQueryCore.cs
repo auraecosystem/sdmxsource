@@ -128,8 +128,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="restString">REst Uri</param>
         /// <param name="queryParameters">The query parameters.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="restString"/> is <see langword="null" />.</exception>
         public RESTSchemaQueryCore(string restString, IDictionary<string, string> queryParameters)
         {
+            if (restString == null)
+            {
+                throw new ArgumentNullException("restString");
+            }
+
             // Construct a String[] for the queryString
             string queryString = restString.Substring(restString.IndexOf("schema/", StringComparison.OrdinalIgnoreCase));
             string[] queryStringArr = queryString.Split('/');

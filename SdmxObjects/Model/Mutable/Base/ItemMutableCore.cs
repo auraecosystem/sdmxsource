@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The item mutable core.
@@ -52,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The obj target.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
-        protected ItemMutableCore(IItemObject objTarget)
+        protected ItemMutableCore([ValidatedNotNull]IItemObject objTarget)
             : base(objTarget)
         {
             if (objTarget == null)

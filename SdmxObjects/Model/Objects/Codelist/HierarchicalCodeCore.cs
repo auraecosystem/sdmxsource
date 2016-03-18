@@ -107,6 +107,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, IHierarchy parent)
             : base(GenerateId(codeRefMutableObject, parent), parent)
         {
+            if (codeRefMutableObject == null)
+            {
+                throw new ArgumentNullException("codeRefMutableObject");
+            }
+
             this._codeRefs = new List<IHierarchicalCode>();
             try
             {
@@ -124,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     o => o.CodeRefs, 
                     (o, code) => new HierarchicalCodeCore(o, code));
             }
-            catch (Exception th)
+            catch (SdmxException th)
             {
                 throw new SdmxSemmanticException("IsError creating structure: " + this, th);
             }
@@ -235,12 +240,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="codeRef"/> is <see langword="null" />.</exception>
         public HierarchicalCodeCore(CodeRefType codeRef, IHierarchy parent)
             : base(
                 GenerateId(codeRef, parent), 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode), 
                 parent)
         {
+            if (codeRef == null)
+            {
+                throw new ArgumentNullException("codeRef");
+            }
+
             this._codeRefs = new List<IHierarchicalCode>();
             if (codeRef.URN != null)
             {
@@ -730,6 +741,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         private static ICodeRefMutableObject GenerateId(ICodeRefMutableObject codeRef, ISdmxObject parent)
         {
+            if (codeRef == null)
+            {
+                throw new ArgumentNullException("codeRef");
+            }
+
             if (!string.IsNullOrWhiteSpace(codeRef.Id))
             {
                 return codeRef;

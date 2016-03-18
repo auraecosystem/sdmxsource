@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The identifiable mutable core.
@@ -69,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The obj target.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
-        protected IdentifiableMutableCore(IIdentifiableObject objTarget)
+        protected IdentifiableMutableCore([ValidatedNotNull]IIdentifiableObject objTarget)
             : base(objTarget)
         {
             if (objTarget == null)
@@ -142,6 +143,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         protected internal void BuildIdentifiableAttributes(ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             this._id = reader.GetAttributeValue("id", true);
             string attributeValue = reader.GetAttributeValue("uri", false);
             if (attributeValue != null)

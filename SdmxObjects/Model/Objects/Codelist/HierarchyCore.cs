@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using HierarchyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchyType;
     using LevelType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.LevelType;
@@ -187,14 +188,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchyCore(
             IHierarchicalCodelistObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchyType hierarchy)
-            : base(
-                hierarchy, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), 
-                hierarchy.id, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), 
+                hierarchy.PassNoNull("hierarchy").id, 
                 null, 
-                hierarchy.Name, 
-                hierarchy.Description, 
-                hierarchy.Annotations, 
+                hierarchy.PassNoNull("hierarchy").Name, 
+                hierarchy.PassNoNull("hierarchy").Description, 
+                hierarchy.PassNoNull("hierarchy").Annotations, 
                 parent)
         {
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE

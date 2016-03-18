@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         protected internal ComponentCore(
-            ComponentType createdFrom, 
+            [ValidatedNotNull]ComponentType createdFrom, 
             RepresentationType representation, 
             SdmxStructureType structureType, 
             IIdentifiableObject parent)
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             string conceptAgency, 
             string conceptId, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, conceptId, null, annotationType, parent)
+            : base(structureType, conceptId, null, annotationType, parent)
         {
             if (createdFrom == null)
             {
@@ -334,13 +334,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         protected internal ComponentCore(
-            IXmlSerializable createdFrom, 
+            [ValidatedNotNull]IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
             string codelistId, 
             string conceptId, 
             ISdmxStructure parent)
-            : base(createdFrom, structureType, conceptId, null, annotationType, parent)
+            : base(structureType, conceptId, null, annotationType, parent)
         {
             if (createdFrom == null)
             {

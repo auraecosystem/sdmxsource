@@ -134,8 +134,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxSemmanticException">
         ///     Incomplete assignment in data query!
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reststring"/> is <see langword="null" />.</exception>
         public RESTDataQueryCore(string reststring, IDictionary<string, string> queryParameters)
         {
+            if (reststring == null)
+            {
+                throw new ArgumentNullException("reststring");
+            }
+
             this._queryList = new List<ISet<string>>();
             int dataIndex = reststring.IndexOf("data/", StringComparison.Ordinal);
             if (dataIndex < 0)
@@ -341,8 +347,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of reference arguments (, separated) for reference:
         ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="flowRef"/> is <see langword="null" />.</exception>
         public void SetFlowRef(string flowRef)
         {
+            if (flowRef == null)
+            {
+                throw new ArgumentNullException("flowRef");
+            }
+
             if (!flowRef.Equals(ALL, StringComparison.OrdinalIgnoreCase))
             {
                 this._flowRef = ParseFlowRef(flowRef);

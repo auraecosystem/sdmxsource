@@ -43,6 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The dimension core.
@@ -182,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(MeasureDimensionType dimension, IDimensionList parent, int position0)
             : base(
                 dimension, 
-                dimension.GetTypedLocalRepresentation<MeasureDimensionRepresentationType>(), 
+                dimension.PassNoNull("dimension.").GetTypedLocalRepresentation<MeasureDimensionRepresentationType>(), 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension), 
                 parent)
         {
@@ -261,18 +262,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 dimension, 
                 GetDimensionType(dimension), 
-                dimension.Annotations, 
-                dimension.TextFormat, 
-                dimension.codelistAgency, 
-                dimension.codelist, 
-                dimension.codelistVersion, 
-                dimension.conceptSchemeAgency, 
-                dimension.conceptSchemeRef, 
+                dimension.PassNoNull("dimension.").Annotations, 
+                dimension.PassNoNull("dimension.").TextFormat, 
+                dimension.PassNoNull("dimension.").codelistAgency, 
+                dimension.PassNoNull("dimension.").codelist, 
+                dimension.PassNoNull("dimension.").codelistVersion, 
+                dimension.PassNoNull("dimension.").conceptSchemeAgency, 
+                dimension.PassNoNull("dimension.").conceptSchemeRef, 
                 GetConceptSchemeVersion(dimension), 
-                dimension.conceptAgency, 
-                dimension.conceptRef, 
+                dimension.PassNoNull("dimension.").conceptAgency, 
+                dimension.PassNoNull("dimension.").conceptRef, 
                 parent)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             this.conceptRole = new List<ICrossReference>();
             if (parent.MaintainableParent is ICrossSectionalDataStructureObject)
             {
@@ -303,16 +309,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 dimension, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension), 
-                dimension.Annotations, 
-                dimension.TextFormat, 
-                dimension.codelistAgency, 
-                dimension.codelist, 
-                dimension.codelistVersion, 
-                dimension.conceptSchemeAgency, 
-                dimension.conceptSchemeRef, 
+                dimension.PassNoNull("dimension").Annotations, 
+                dimension.PassNoNull("dimension").TextFormat, 
+                dimension.PassNoNull("dimension").codelistAgency, 
+                dimension.PassNoNull("dimension").codelist, 
+                dimension.PassNoNull("dimension").codelistVersion, 
+                dimension.PassNoNull("dimension").conceptSchemeAgency, 
+                dimension.PassNoNull("dimension").conceptSchemeRef, 
                 GetConceptSchemeVersion(dimension), 
-                dimension.conceptAgency, 
-                dimension.conceptRef, 
+                dimension.PassNoNull("dimension").conceptAgency, 
+                dimension.PassNoNull("dimension").conceptRef, 
                 parent)
         {
             this.conceptRole = new List<ICrossReference>();
@@ -344,9 +350,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 dimension, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), 
-                dimension.Annotations, 
-                dimension.codelist, 
-                dimension.concept, 
+                dimension.PassNoNull("dimension").Annotations, 
+                dimension.PassNoNull("dimension").codelist, 
+                dimension.PassNoNull("dimension").concept, 
                 parent)
         {
             this.conceptRole = new List<ICrossReference>();
@@ -373,9 +379,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 dimension, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), 
-                dimension.Annotations, 
-                dimension.codelist, 
-                dimension.concept, 
+                dimension.PassNoNull("dimension").Annotations, 
+                dimension.PassNoNull("dimension").codelist, 
+                dimension.PassNoNull("dimension").concept, 
                 parent)
         {
             this.conceptRole = new List<ICrossReference>();
@@ -456,8 +462,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null" />.</exception>
         public virtual int CompareTo(IDimension other)
         {
+            if (other == null)
+            {
+                throw new ArgumentNullException("other");
+            }
+
             if (other.Position == this.Position)
             {
                 if (!other.Equals(this))

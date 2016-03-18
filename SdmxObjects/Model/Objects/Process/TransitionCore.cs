@@ -136,11 +136,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="trans"/> is <see langword="null" />.</exception>
         public TransitionCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TransitionType trans, 
             ISdmxStructure parent)
             : base(GenerateId(), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition), parent)
         {
+            if (trans == null)
+            {
+                throw new ArgumentNullException("trans");
+            }
             this.condition = new List<ITextTypeWrapper>();
             this.targetStep = trans.TargetStep;
             if (trans.Condition != null)

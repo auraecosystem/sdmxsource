@@ -78,9 +78,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="immutable">
         ///     The immutable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="immutable"/> is <see langword="null" />.</exception>
         public TimeRangeMutableCore(ITimeRange immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
         {
+            if (immutable == null)
+            {
+                throw new ArgumentNullException("immutable");
+            }
+
             if (immutable.StartDate != null)
             {
                 this.startDate = immutable.StartDate.Date;
@@ -106,9 +112,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="type">
         ///     The type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public TimeRangeMutableCore(TimeRangeValueType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
             if (type.AfterPeriod != null)
             {
                 this._isIsRange = false;

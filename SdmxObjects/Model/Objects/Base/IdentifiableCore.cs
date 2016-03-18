@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
-    using System.Xml.Serialization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -69,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="agencyScheme">
         ///     The agencySchemeMutable.
         /// </param>
-        protected internal IdentifiableCore(IIdentifiableObject agencyScheme)
+        protected internal IdentifiableCore([ValidatedNotNull]IIdentifiableObject agencyScheme)
             : base(agencyScheme)
         {
             this._id = agencyScheme.Id;
@@ -151,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
-        protected IdentifiableCore(IdentifiableType createdFrom, SdmxStructureType structureType, ISdmxStructure parent)
+        protected IdentifiableCore([ValidatedNotNull]IdentifiableType createdFrom, SdmxStructureType structureType, ISdmxStructure parent)
             : base(createdFrom, structureType, parent)
         {
             if (createdFrom == null)
@@ -171,9 +170,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -189,9 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected IdentifiableCore(
-            IXmlSerializable createdFrom, 
-            SdmxStructureType structureType, 
+        protected IdentifiableCore(SdmxStructureType structureType, 
             string id0, 
             Uri uri1, 
             AnnotationsType annotationsType, 
@@ -210,9 +204,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -228,9 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected IdentifiableCore(
-            IXmlSerializable createdFrom, 
-            SdmxStructureType structureType, 
+        protected IdentifiableCore(SdmxStructureType structureType, 
             string id0, 
             Uri uri1, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 

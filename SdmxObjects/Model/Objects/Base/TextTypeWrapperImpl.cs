@@ -111,9 +111,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -128,9 +134,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Name textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -145,9 +156,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Description textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -162,9 +179,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(XHTMLType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             // XPathNavigator cursor = textType.;
             this.Locale = textType.lang;
             this.Value = textType.Untyped.Value; // ??? cursor?
@@ -185,9 +208,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -206,9 +234,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();

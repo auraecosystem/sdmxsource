@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -198,12 +200,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="string" /> .
         /// </returns>
-        /// ///
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public static string GetSdmxObjectIdType(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.Agency:
@@ -302,8 +309,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </summary>
         /// <param name="structureType">Type of the structure.</param>
         /// <returns>The SDMX v2.0 representation scheme type.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public static string GetSdmxRepresentationSchemeType(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
@@ -352,12 +365,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="string" /> .
         /// </returns>
-        /// ///
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public static string GetSdmxRepresentationTypeV20(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
@@ -380,8 +397,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="xref"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     Throws Unsupported Exception.
+        /// </exception>
         public static SdmxStructureType GetSdmxStructureType(MaintainableReferenceBaseType xref)
         {
+            if (xref == null)
+            {
+                throw new ArgumentNullException("xref");
+            }
             return GetSdmxStructureType(xref.GetTypedRef<MaintainableRefBaseType>().@class);
         }
 

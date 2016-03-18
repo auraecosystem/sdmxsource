@@ -23,8 +23,10 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
 {
+    using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
@@ -40,9 +42,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// </summary>
         /// <param name="inputOutputBean">The input output bean.</param>
         /// <param name="structure">The structure.</param>
+        /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="inputOutputBean"/> is <see langword="null" />.</exception>
         public InputOutputSuperObject(IInputOutputObject inputOutputBean, IIdentifiableObject structure)
             : base(inputOutputBean)
         {
+            if (inputOutputBean == null)
+            {
+                throw new ArgumentNullException("inputOutputBean");
+            }
+
             BuiltFrom = inputOutputBean;
             LocalId = inputOutputBean.LocalId;
             Structure = structure;

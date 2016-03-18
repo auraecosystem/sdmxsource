@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
 
@@ -118,22 +119,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="metadataflow">
         ///     The sdmxObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="metadataflow"/> is <see langword="null" />.</exception>
         public MetadataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataflowType metadataflow)
-            : base(
-                metadataflow, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), 
-                metadataflow.validTo, 
-                metadataflow.validFrom, 
-                metadataflow.version, 
-                CreateTertiary(metadataflow.isFinal), 
-                metadataflow.agencyID, 
-                metadataflow.id, 
-                metadataflow.uri, 
-                metadataflow.Name, 
-                metadataflow.Description, 
-                CreateTertiary(metadataflow.isExternalReference), 
-                metadataflow.Annotations)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow),
+                metadataflow.PassNoNull("metadataflow").validTo,
+                metadataflow.PassNoNull("metadataflow").validFrom, 
+                metadataflow.PassNoNull("metadataflow").version, 
+                CreateTertiary(metadataflow.PassNoNull("metadataflow").isFinal), 
+                metadataflow.PassNoNull("metadataflow").agencyID, 
+                metadataflow.PassNoNull("metadataflow").id, 
+                metadataflow.PassNoNull("metadataflow").uri, 
+                metadataflow.PassNoNull("metadataflow").Name, 
+                metadataflow.PassNoNull("metadataflow").Description, 
+                CreateTertiary(metadataflow.PassNoNull("metadataflow").isExternalReference), 
+                metadataflow.PassNoNull("metadataflow").Annotations)
         {
+            if (metadataflow == null)
+            {
+                throw new ArgumentNullException("metadataflow");
+            }
             Log.Debug("Building IMetadataFlow from 2.0 SDMX");
             if (metadataflow.MetadataStructureRef != null)
             {
@@ -222,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataFlow)sdmxObject;
                 if (!this.Equivalent(this.metadataStructureRef, that.MetadataStructureRef))

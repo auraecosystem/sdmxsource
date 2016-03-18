@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -67,9 +68,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
         public ReferenceValueSuperObject(IReferenceValue builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
             this._builtFrom = builtFrom;
             if (builtFrom.IdentifiableReference != null)
             {

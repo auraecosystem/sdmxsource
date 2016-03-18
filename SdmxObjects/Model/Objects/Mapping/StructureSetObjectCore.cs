@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The structure set object core.
@@ -286,22 +287,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureSet"/> is <see langword="null" />.</exception>
         public StructureSetObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.StructureSetType structureSet)
-            : base(
-                structureSet, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
-                structureSet.validTo, 
-                structureSet.validFrom, 
-                structureSet.version, 
-                CreateTertiary(structureSet.isFinal), 
-                structureSet.agencyID, 
-                structureSet.id, 
-                structureSet.uri, 
-                structureSet.Name, 
-                structureSet.Description, 
-                CreateTertiary(structureSet.isExternalReference), 
-                structureSet.Annotations)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
+                structureSet.PassNoNull("structureSet").validTo, 
+                structureSet.PassNoNull("structureSet").validFrom, 
+                structureSet.PassNoNull("structureSet").version, 
+                CreateTertiary(structureSet.PassNoNull("structureSet").isFinal), 
+                structureSet.PassNoNull("structureSet").agencyID, 
+                structureSet.PassNoNull("structureSet").id, 
+                structureSet.PassNoNull("structureSet").uri, 
+                structureSet.PassNoNull("structureSet").Name, 
+                structureSet.PassNoNull("structureSet").Description, 
+                CreateTertiary(structureSet.PassNoNull("structureSet").isExternalReference), 
+                structureSet.PassNoNull("structureSet").Annotations)
         {
+            if (structureSet == null)
+            {
+                throw new ArgumentNullException("structureSet");
+            }
             this.structureMapList = new List<IStructureMapObject>();
             this.codelistMapList = new List<ICodelistMapObject>();
             this.categorySchemeMapList = new List<ICategorySchemeMapObject>();

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -63,12 +64,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="rs">The rs.</param>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="rs"/> is <see langword="null" />.</exception>
         public MetadataReportSuperObject(
             IReportStructure rs, 
             IMetadataReport builtFrom, 
             IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
+            if (rs == null)
+            {
+                throw new ArgumentNullException("rs");
+            }
             this._builtFrom = builtFrom;
             _target = new TargetSuperObject(builtFrom.Target, retrievalManager);
             foreach (IReportedAttributeObject currentRa in builtFrom.ReportedAttributes)

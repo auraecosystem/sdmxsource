@@ -25,7 +25,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
-    using System.Xml.Serialization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -110,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Throws Validate exception.
         /// </exception>
         protected internal MaintainableObjectCore(
-            IMaintainableObject agencyScheme, 
+            [ValidatedNotNull]IMaintainableObject agencyScheme, 
             Uri actualLocation, 
             bool isServiceUrl)
             : base(agencyScheme)
@@ -285,9 +284,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="MaintainableObjectCore{T,TK}" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -325,7 +321,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The annotations type.
         /// </param>
         protected internal MaintainableObjectCore(
-            IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             object endDate0, 
             object startDate1, 
@@ -338,7 +333,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description, 
             TertiaryBool isExternalReference, 
             AnnotationsType annotationsType)
-            : base(createdFrom, structureType, id, uri, name, description, annotationsType, null)
+            : base(structureType, id, uri, name, description, annotationsType, null)
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -381,9 +376,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="MaintainableObjectCore{T,TK}" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -409,23 +401,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The annotations type.
         /// </param>
         protected internal MaintainableObjectCore(
-            IXmlSerializable createdFrom, 
-            SdmxStructureType structureType, 
-            string version0, 
+            SdmxStructureType structureType,
+            string version0,
             string agencyId1, 
             string id, 
             Uri uri, 
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name, 
             TertiaryBool isExternalReference2, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
-            : base(createdFrom, structureType, id, uri, name, null, annotationsType, null)
+            : base(structureType, id, uri, name, null, annotationsType, null)
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = agencyId1;
             this._version = version0;
             this._isExternalReference = isExternalReference2;
-            if (this._isExternalReference.EnumType == TertiaryBoolEnumType.True)
+            if (this._isExternalReference == TertiaryBoolEnumType.True)
             {
                 this.StructureUrl = uri;
             }
@@ -653,8 +644,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     The <see cref="int" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null" />.</exception>
         public virtual int CompareTo(IMaintainableObject other)
         {
+            if (other == null)
+            {
+                throw new ArgumentNullException("other");
+            }
+
             return VersionableUtil.IsHigherVersion(this._version, other.Version) ? +1 : -1;
         }
 

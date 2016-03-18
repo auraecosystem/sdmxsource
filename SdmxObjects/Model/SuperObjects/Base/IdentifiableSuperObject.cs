@@ -71,9 +71,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public override bool Equals(object obj)
         {
-            if (obj.GetType() == typeof(IIdentifiableSuperObject))
+            var o = obj as IIdentifiableSuperObject;
+            if (o != null)
             {
-                var that = (IIdentifiableSuperObject)obj;
+                var that = o;
                 return this.Urn.Equals(that.Urn);
             }
 

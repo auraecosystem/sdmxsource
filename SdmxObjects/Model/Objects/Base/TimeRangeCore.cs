@@ -73,9 +73,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public TimeRangeCore(ITimeRangeMutableObject mutable, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
             if (mutable.StartDate != null)
             {
                 this._startDate = new SdmxDateCore(mutable.StartDate, TimeFormatEnumType.DateTime);
@@ -104,9 +109,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public TimeRangeCore(TimeRangeValueType type, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             if (type.AfterPeriod != null)
             {
                 this._isRange = false;

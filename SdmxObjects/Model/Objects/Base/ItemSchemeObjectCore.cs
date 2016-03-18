@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
@@ -77,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="actualLocation">The actual location.</param>
         /// <param name="isServiceUrl">The is service url.</param>
         protected internal ItemSchemeObjectCore(
-            IItemSchemeObject<TItem> agencyScheme, 
+           [ValidatedNotNull]IItemSchemeObject<TItem> agencyScheme, 
             Uri actualLocation, 
             bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -150,9 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description, 
             TertiaryBool isExternalReference, 
             AnnotationsType annotationsType)
-            : base(
-                createdFrom, 
-                structureType, 
+            : base(structureType, 
                 endDate, 
                 startDate, 
                 version, 
@@ -198,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name, 
             TertiaryBool isExternalReference, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
-            : base(createdFrom, structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
+            : base(structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
         {
             if (createdFrom == null)
             {
@@ -236,9 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description,
             TertiaryBool isExternalReference,
             AnnotationsType annotationsType)
-            : base(
-                null,
-                structureType,
+            : base(structureType,
                 endDate,
                 startDate,
                 version,

@@ -26,7 +26,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
-    using System.Xml.Serialization;
 
     using log4net;
 
@@ -70,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="agencyScheme">
         ///     The itemMutableObject.
         /// </param>
-        protected internal NameableCore(INameableObject agencyScheme)
+        protected internal NameableCore([ValidatedNotNull]INameableObject agencyScheme)
             : base(agencyScheme)
         {
             this.name = new List<ITextTypeWrapper>();
@@ -166,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected NameableCore(NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+        protected NameableCore([ValidatedNotNull]NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
             this.name = new List<ITextTypeWrapper>();
@@ -183,9 +182,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -208,7 +204,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         protected NameableCore(
-            IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
             Uri uri, 
@@ -216,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description1, 
             AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, annotationsType, parent)
+            : base(structureType, id, uri, annotationsType, parent)
         {
             this.name = new List<ITextTypeWrapper>();
             this.description = new List<ITextTypeWrapper>();
@@ -232,9 +227,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
@@ -256,16 +248,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected NameableCore(
-            IXmlSerializable createdFrom, 
-            SdmxStructureType structureType, 
+        protected NameableCore(SdmxStructureType structureType, 
             string id, 
             Uri uri, 
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name0, 
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> description1, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, annotationsType, parent)
+            : base(structureType, id, uri, annotationsType, parent)
         {
             this.name = new List<ITextTypeWrapper>();
             this.description = new List<ITextTypeWrapper>();

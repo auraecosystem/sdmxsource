@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
@@ -65,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        internal SchemeMapCore(ISchemeMapMutableObject itemMutableObject, IIdentifiableObject parent)
+        internal SchemeMapCore([ValidatedNotNull]ISchemeMapMutableObject itemMutableObject, IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
             if (itemMutableObject.SourceRef != null)
@@ -95,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        internal SchemeMapCore(NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+        internal SchemeMapCore([ValidatedNotNull]NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
         }
@@ -133,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         internal SchemeMapCore(
-            IXmlSerializable createdFrom, 
+            [ValidatedNotNull]IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
             Uri uri, 
@@ -141,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             IList<TextType> description, 
             AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
+            : base(structureType, id, uri, name, description, annotationsType, parent)
         {
             if (createdFrom == null)
             {

@@ -148,9 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The subscription.
         /// </param>
         public SubscriptionObjectCore(SubscriptionType subscription)
-            : base(
-                subscription, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription), 
                 null, 
                 null, 
                 MaintainableObject.DefaultVersion, 
@@ -163,6 +161,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 null, 
                 null)
         {
+            if (subscription == null)
+            {
+                throw new ArgumentNullException("subscription");
+            }
             this._mailTo = new List<string>();
             this._httpPostTo = new List<string>();
             this._references = new List<IStructureReference>();

@@ -31,6 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -62,7 +63,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <exception cref="ArgumentNullException"><paramref name="conceptSuperBean"/> is <see langword="null" />.</exception>
         /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
         protected ComponentSuperObject(
-            IComponent componentBean, 
+            [ValidatedNotNull]IComponent componentBean, 
             ICodelistSuperObject codelistBean, 
             IConceptSuperObject conceptSuperBean)
             : base(componentBean)

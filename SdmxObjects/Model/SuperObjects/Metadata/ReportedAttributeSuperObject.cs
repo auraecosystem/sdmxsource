@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -70,12 +71,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <param name="correspondingMA">The corresponding ma.</param>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
         public ReportedAttributeSuperObject(
             IMetadataAttributeObject correspondingMA, 
             IReportedAttributeObject builtFrom, 
             IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
+            if (correspondingMA == null)
+            {
+                throw new ArgumentNullException("correspondingMA");
+            }
+
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
+
             this._builtFrom = builtFrom;
             _concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMA.ConceptRef);
             if (correspondingMA.HasCodedRepresentation())

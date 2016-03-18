@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The mutable core.
@@ -58,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="createdFrom">
         ///     The created from.
         /// </param>
-        protected internal MutableCore(ISdmxObject createdFrom)
+        protected internal MutableCore([ValidatedNotNull]ISdmxObject createdFrom)
         {
             if (createdFrom == null)
             {

@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The sdmx object structure core.
@@ -68,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="agencyScheme">
         ///     The agencyScheme.
         /// </param>
-        protected internal SdmxStructureCore(ISdmxStructure agencyScheme)
+        protected internal SdmxStructureCore([ValidatedNotNull]ISdmxStructure agencyScheme)
             : base(agencyScheme)
         {
             this.StructureType = agencyScheme.StructureType;

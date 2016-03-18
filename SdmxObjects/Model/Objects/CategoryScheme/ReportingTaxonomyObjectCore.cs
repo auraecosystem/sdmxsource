@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
 
@@ -170,17 +171,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             : base(
                 reportingTaxonomy, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy), 
-                reportingTaxonomy.validTo, 
-                reportingTaxonomy.validFrom, 
-                reportingTaxonomy.version, 
-                CreateTertiary(reportingTaxonomy.isFinal), 
-                reportingTaxonomy.agencyID, 
-                reportingTaxonomy.id, 
-                reportingTaxonomy.uri, 
-                reportingTaxonomy.Name, 
-                reportingTaxonomy.Description, 
-                CreateTertiary(reportingTaxonomy.isExternalReference), 
-                reportingTaxonomy.Annotations)
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").validTo, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").validFrom, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").version, 
+                CreateTertiary(reportingTaxonomy.PassNoNull("reportingTaxonomy").isFinal), 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").agencyID, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").id, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").uri, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").Name, 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").Description, 
+                CreateTertiary(reportingTaxonomy.PassNoNull("reportingTaxonomy").isExternalReference), 
+                reportingTaxonomy.PassNoNull("reportingTaxonomy").Annotations)
         {
             LOG.Debug("Building IReportingTaxonomyObject from 2.0 SDMX");
             try

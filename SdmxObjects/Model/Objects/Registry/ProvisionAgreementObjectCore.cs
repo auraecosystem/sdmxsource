@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
     using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
@@ -187,23 +188,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="provisionAgreementType"/> is <see langword="null" />.</exception>
         public ProvisionAgreementObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.ProvisionAgreementType provisionAgreementType)
-            : base(
-                provisionAgreementType, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
-                provisionAgreementType.validTo, 
-                provisionAgreementType.validFrom, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
+                provisionAgreementType.PassNoNull("provisionAgreementType").validTo, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").validFrom, 
                 null, 
                 null, 
                 null, 
-                provisionAgreementType.id, 
-                provisionAgreementType.uri, 
-                provisionAgreementType.Name, 
-                provisionAgreementType.Description, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").id, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").uri, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").Name, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").Description, 
                 null, 
-                provisionAgreementType.Annotations)
+                provisionAgreementType.PassNoNull("provisionAgreementType").Annotations)
         {
+            if (provisionAgreementType == null)
+            {
+                throw new ArgumentNullException("provisionAgreementType");
+            }
             LOG.Debug("Building IProvisionAgreementObject from 2.0 SDMX");
             try
             {

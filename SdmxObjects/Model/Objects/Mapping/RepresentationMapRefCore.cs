@@ -83,9 +83,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="representationMapType"/> is <see langword="null" />.</exception>
         public RepresentationMapRefCore(RepresentationMapType representationMapType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
+            if (representationMapType == null)
+            {
+                throw new ArgumentNullException("representationMapType");
+            }
             this.valueMappings = new DictionaryOfSets<string, string>();
 
             if (representationMapType.CodelistMap != null)
@@ -205,9 +210,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="representationMapRefType"/> is <see langword="null" />.</exception>
         public RepresentationMapRefCore(RepresentationMapRefType representationMapRefType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
+            if (representationMapRefType == null)
+            {
+                throw new ArgumentNullException("representationMapRefType");
+            }
             this.valueMappings = new DictionaryOfSets<string, string>();
 
             this.codelistMap = new CrossReferenceImpl(

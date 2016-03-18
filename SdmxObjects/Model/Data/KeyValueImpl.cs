@@ -24,8 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
-    using System.IO;
-    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
 
@@ -90,23 +88,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///     The read external.
-        /// </summary>
-        /// <param name="formatter">
-        ///     The formatter.
-        /// </param>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="KeyValueImpl" /> .
-        /// </returns>
-        public static KeyValueImpl ReadExternal(IFormatter formatter, Stream stream)
-        {
-            return (KeyValueImpl)formatter.Deserialize(stream);
-        }
-
-        /// <summary>
         ///     The compare to.
         /// </summary>
         /// <param name="other">
@@ -117,6 +98,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual int CompareTo(IKeyValue other)
         {
+            if (other == null)
+            {
+                return 1;
+            }
+
             if (this._concept.Equals(other.Concept))
             {
                 return string.CompareOrdinal(this._code, other.Code);
@@ -162,50 +148,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             return this._concept + ":" + this._code;
         }
-
-        /// <summary>
-        ///     The write external.
-        /// </summary>
-        /// <param name="formatter">
-        ///     The formatter.
-        /// </param>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        public void WriteExternal(IFormatter formatter, Stream stream)
-        {
-            formatter.Serialize(stream, this);
-        }
-
-        /*    public virtual void WriteExternal(ObjectOutput xout) {
-            xout.WriteObject(_concept);
-            xout.WriteObject(_code);
-        }
-    
-        public virtual void ReadExternal(ObjectInput ins0) {
-            _concept = (string) ins0.ReadObject();
-            _code = (string) ins0.ReadObject();
-        }*/
-
-        ////public XmlSchema GetSchema()
-        ////{
-        ////    return null;
-        ////}
-
-        ////public void ReadXml(XmlReader reader)
-        ////{
-        ////    _concept = reader.ReadContentAsString();
-        ////    _code = reader.ReadContentAsString();
-        ////}
-
-        ////public void WriteXml(XmlWriter writer)
-
-        ////{
-        ///// According to the http://msdn.microsoft.com/en-us/library/system.serializableattribute(v=vs.100).aspx
-        ///// ALL we need to do is use the SerializableAttribute which we do. TODO test
-        ///// IXmlSerializable //$$$ Externalizable 
-        ////    throw new NotImplementedException("Not yet implemented");
-        ////    //// TODO $$$ writer.Wqqqq
-        ////}
     }
 }

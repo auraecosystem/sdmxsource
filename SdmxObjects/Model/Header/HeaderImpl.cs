@@ -348,8 +348,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="headerType">
         ///     The header type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="headerType"/> is <see langword="null" />.</exception>
         public HeaderImpl(GenericMetadataHeaderType headerType)
         {
+            if (headerType == null)
+            {
+                throw new ArgumentNullException("headerType");
+            }
+
             this._additionalAttributes = new Dictionary<string, string>();
             this._name = new List<ITextTypeWrapper>();
             this._source = new List<ITextTypeWrapper>();
@@ -456,8 +462,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="headerType">
         ///     The header type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="headerType"/> is <see langword="null" />.</exception>
         public HeaderImpl(BaseHeaderType headerType)
         {
+            if (headerType == null)
+            {
+                throw new ArgumentNullException("headerType");
+            }
+
             this._additionalAttributes = new Dictionary<string, string>();
             this._name = new List<ITextTypeWrapper>();
             this._source = new List<ITextTypeWrapper>();
@@ -567,8 +579,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="headerType">
         ///     The header type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="headerType"/> is <see langword="null" />.</exception>
         public HeaderImpl(HeaderType headerType)
         {
+            if (headerType == null)
+            {
+                throw new ArgumentNullException("headerType");
+            }
+
             this._additionalAttributes = new Dictionary<string, string>();
             this._name = new List<ITextTypeWrapper>();
             this._source = new List<ITextTypeWrapper>();
@@ -668,8 +686,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="headerType">
         ///     The header type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="headerType"/> is <see langword="null" />.</exception>
         public HeaderImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.HeaderType headerType)
         {
+            if (headerType == null)
+            {
+                throw new ArgumentNullException("headerType");
+            }
+
             this._additionalAttributes = new Dictionary<string, string>();
             this._name = new List<ITextTypeWrapper>();
             this._source = new List<ITextTypeWrapper>();

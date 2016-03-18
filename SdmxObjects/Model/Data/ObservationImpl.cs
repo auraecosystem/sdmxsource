@@ -323,6 +323,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual int CompareTo(IObservation other)
         {
+            if (other == null)
+            {
+                return 1;
+            }
+
             if (this.obsTime == null)
             {
                 if (other.ObsTime == null)
@@ -361,6 +366,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public override bool Equals(object obj)
         {
+            if (ReferenceEquals(obj, this))
+            {
+                return true;
+            }
+
+            if (obj == null)
+            {
+                return false;
+            }
+
             return obj.ToString().Equals(this.ToString());
         }
 

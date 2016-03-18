@@ -85,9 +85,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         /// <param name="parent"> The parent. </param>
         /// <param name="type"> The type. </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public ReferenceValueObjectCore(ITarget parent, ReferenceValueType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReferenceValue), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
             this.dataKeys = new List<IDataKey>();
             this.id = type.id;
             if (type.ConstraintContentReference != null)

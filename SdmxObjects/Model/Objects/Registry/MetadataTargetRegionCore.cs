@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -117,6 +118,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetRegionCore(MetadataTargetRegionType type, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTargetRegion), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
             _key = new List<IMetadataTargetKeyValues>();
             _attributes = new List<IKeyValues>();
 

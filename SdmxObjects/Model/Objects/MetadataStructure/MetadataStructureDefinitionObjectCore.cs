@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using ReportStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ReportStructureType;
 
@@ -210,20 +211,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///     Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureDefinitionType metadataStructureDefinition)
-            : base(
-                metadataStructureDefinition, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
-                metadataStructureDefinition.validTo, 
-                metadataStructureDefinition.validFrom, 
-                metadataStructureDefinition.version, 
-                CreateTertiary(metadataStructureDefinition.isFinal), 
-                metadataStructureDefinition.agencyID, 
-                metadataStructureDefinition.id, 
-                metadataStructureDefinition.uri, 
-                metadataStructureDefinition.Name, 
-                metadataStructureDefinition.Description, 
-                CreateTertiary(metadataStructureDefinition.isExternalReference), 
-                metadataStructureDefinition.Annotations)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").validTo, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").validFrom, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").version, 
+                CreateTertiary(metadataStructureDefinition.PassNoNull("metadataStructureDefinition").isFinal), 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").agencyID, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").id, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").uri, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").Name, 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").Description, 
+                CreateTertiary(metadataStructureDefinition.PassNoNull("metadataStructureDefinition").isExternalReference), 
+                metadataStructureDefinition.PassNoNull("metadataStructureDefinition").Annotations)
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
@@ -367,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataStructureDefinitionObject)sdmxObject;
                 if (!this.Equivalent(this.reportStructures, that.ReportStructures, includeFinalProperties))

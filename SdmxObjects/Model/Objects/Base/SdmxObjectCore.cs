@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
 
@@ -87,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        protected internal SdmxObjectCore(ISdmxObject agencyScheme)
+        protected internal SdmxObjectCore([ValidatedNotNull]ISdmxObject agencyScheme)
         {
             if (agencyScheme == null)
             {
@@ -250,8 +251,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     The <see cref="ISet{T}" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public virtual ISet<T> GetComposites<T>(Type type)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
             if (this._parent != null)
             {
@@ -332,6 +339,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2, bool includeFinalProperties)
             where T : ISdmxObject
         {
+            if (ReferenceEquals(list1, list2))
+            {
+                return true;
+            }
+
+            if (list1 == null || list2 == null)
+            {
+                return false;
+            }
+
             if (list1.Count != list2.Count)
             {
                 return false;
@@ -413,8 +430,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <typeparam name="T">Generic type</typeparam>
         /// <param name="comp">The comp.</param>
         /// <param name="compositesSet">The composites set.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="comp"/> is <see langword="null" />.</exception>
         protected void AddToCompositeSet<T>(ICollection<T> comp, ISet<ISdmxObject> compositesSet) where T : ISdmxObject
         {
+            if (comp == null)
+            {
+                throw new ArgumentNullException("comp");
+            }
+
             foreach (T composite in comp)
             {
                 this.AddToCompositeSet(composite, compositesSet);
@@ -426,16 +449,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="composite">The composite.</param>
         /// <param name="composites">The composites.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="composites"/> is <see langword="null" />.</exception>
         protected void AddToCompositeSet(ISdmxObject composite, ISet<ISdmxObject> composites)
         {
+            if (composites == null)
+            {
+                throw new ArgumentNullException("composites");
+            }
+
             if (composite != null)
             {
                 composites.Add(composite);
-            }
-
-            // Add Bean's Composites
-            if (composite != null)
-            {
                 ISet<ISdmxObject> getComposites = composite.Composites;
                 if (getComposites != null)
                 {
@@ -452,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>True if equals</returns>
         protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties)
         {
-            if (bean.StructureType == this.StructureType)
+            if (bean != null && bean.StructureType == this.StructureType)
             {
                 return true;
             }

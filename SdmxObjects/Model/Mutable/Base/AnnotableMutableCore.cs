@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The annotable mutable core.
@@ -61,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The obj target.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
-        protected AnnotableMutableCore(IAnnotableObject objTarget)
+        protected AnnotableMutableCore([ValidatedNotNull]IAnnotableObject objTarget)
             : base(objTarget)
         {
             if (objTarget == null)

@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationsType;
 
@@ -52,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="agencyScheme"> The agencyScheme. </param>
-        protected internal AnnotableCore(IAnnotableObject agencyScheme)
+        protected internal AnnotableCore([ValidatedNotNull]IAnnotableObject agencyScheme)
             : base(agencyScheme)
         {
         }

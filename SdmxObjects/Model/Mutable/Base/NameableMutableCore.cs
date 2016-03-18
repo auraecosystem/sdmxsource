@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
-        protected NameableMutableCore(INameableObject objTarget)
+        protected NameableMutableCore([ValidatedNotNull]INameableObject objTarget)
             : base(objTarget)
         {
             if (objTarget.Name != null)

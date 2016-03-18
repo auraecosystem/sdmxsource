@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The process object core.
@@ -167,22 +168,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
         public ProcessObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessType process)
-            : base(
-                process, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
-                process.validTo, 
-                process.validFrom, 
-                process.version, 
-                CreateTertiary(process.isFinal), 
-                process.agencyID, 
-                process.id, 
-                process.uri, 
-                process.Name, 
-                process.Description, 
-                CreateTertiary(process.isExternalReference), 
-                process.Annotations)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
+                process.PassNoNull("process").validTo, 
+                process.PassNoNull("process").validFrom, 
+                process.PassNoNull("process").version, 
+                CreateTertiary(process.PassNoNull("process").isFinal), 
+                process.PassNoNull("process").agencyID, 
+                process.PassNoNull("process").id, 
+                process.PassNoNull("process").uri, 
+                process.PassNoNull("process").Name, 
+                process.PassNoNull("process").Description, 
+                CreateTertiary(process.PassNoNull("process").isExternalReference), 
+                process.PassNoNull("process").Annotations)
         {
+            if (process == null)
+            {
+                throw new ArgumentNullException("process");
+            }
             this._processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from 2.0 SDMX");
             try

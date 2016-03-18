@@ -116,6 +116,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         public MetadataSetObjectCore(IMetadata parent, MetadataSetType createdFrom)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (createdFrom == null)
             {
                 throw new ArgumentNullException("createdFrom");
@@ -440,9 +445,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </returns>
         public override bool Equals(object obj)
         {
-            if (obj is IMetadataSet)
+            var set = obj as IMetadataSet;
+            if (set != null)
             {
-                IMetadataSet that = (IMetadataSet)obj;
+                IMetadataSet that = set;
                 return that.DeepEquals(this, true);
             }
 
@@ -495,6 +501,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <returns>True if equals.</returns>
         protected bool Equals(MetadataSetObjectCore other)
         {
+            if (other == null)
+            {
+                return false;
+            }
+
             return string.Equals(this._setId, other._setId)
                    && Equals(this._dataProviderReference, other._dataProviderReference)
                    && Equals(this._publicationPeriod, other._publicationPeriod)

@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Util.Attributes
     /// Attribute class for Visual Studio Code analysis and FxCop ValidatedNotNullAttribute. This class cannot be inherited.
     /// </summary>
     /// <seealso cref="System.Attribute" />
+    [AttributeUsage(AttributeTargets.Parameter)]
     public sealed class ValidatedNotNullAttribute : Attribute
     {
     }

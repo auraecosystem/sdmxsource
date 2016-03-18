@@ -145,12 +145,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws SdmxSemmanticException.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public DimensionListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
             : base(
                 DimensionList.FixedId, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), 
                 parent)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
             this.dimensions = new List<IDimension>();
             int pos = 1;
             ComponentsType components = keyFamily.Components;
@@ -195,6 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public DimensionListCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType keyFamily, 
             IMaintainableObject parent)
@@ -203,6 +209,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), 
                 parent)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
+
             this.dimensions = new List<IDimension>();
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamily.Components;
             int pos = 1;

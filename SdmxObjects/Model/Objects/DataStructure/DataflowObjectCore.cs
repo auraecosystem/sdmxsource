@@ -137,9 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="dataflow"/> is <see langword="null" />.</exception>
         public DataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DataflowType dataflow)
-            : base(
-                dataflow, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
                 dataflow.PassNoNull("dataflow").validTo, 
                 dataflow.PassNoNull("dataflow").validFrom, 
                 dataflow.PassNoNull("dataflow").version, 

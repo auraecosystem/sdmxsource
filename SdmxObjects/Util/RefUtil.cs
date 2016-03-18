@@ -767,9 +767,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="IStructureReference" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="xref"/> is <see langword="null" />.</exception>
         public static IStructureReference CreateCategoryRef(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryRefType xref)
         {
+            if (xref == null)
+            {
+                throw new ArgumentNullException("xref");
+            }
             if (xref.URN != null)
             {
                 return new StructureReferenceImpl(xref.URN);
@@ -807,10 +812,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="ICrossReference" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="xref"/> is <see langword="null" />.</exception>
         public static ICrossReference CreateCategoryRef(
             ISdmxObject referencedFrom, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryRefType xref)
         {
+            if (xref == null)
+            {
+                throw new ArgumentNullException("xref");
+            }
             if (xref.URN != null)
             {
                 return new CrossReferenceImpl(referencedFrom, xref.URN);
@@ -1040,8 +1050,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="objectReference"/> is <see langword="null" />.</exception>
         public static IStructureReference CreateReference(ReferenceType objectReference)
         {
+            if (objectReference == null)
+            {
+                throw new ArgumentNullException("objectReference");
+            }
             if (objectReference.URN != null && objectReference.URN.Count > 0)
             {
                 return new StructureReferenceImpl(objectReference.URN[0]);

@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The hierarchical codelist object core.
@@ -211,21 +212,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </exception>
         public HierarchicalCodelistObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistType hierarchicalCodelist)
-            : base(
-                hierarchicalCodelist, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
-                hierarchicalCodelist.validTo, 
-                hierarchicalCodelist.validFrom, 
-                hierarchicalCodelist.version, 
-                CreateTertiary(hierarchicalCodelist.isFinal), 
-                hierarchicalCodelist.agencyID, 
-                hierarchicalCodelist.id, 
-                hierarchicalCodelist.uri, 
-                hierarchicalCodelist.Name, 
-                hierarchicalCodelist.Description, 
-                CreateTertiary(hierarchicalCodelist.isExternalReference), 
-                hierarchicalCodelist.Annotations)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").validTo, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").validFrom, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").version, 
+                CreateTertiary(hierarchicalCodelist.PassNoNull("hierarchicalCodelist").isFinal), 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").agencyID, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").id, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").uri, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").Name, 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").Description, 
+                CreateTertiary(hierarchicalCodelist.PassNoNull("hierarchicalCodelist").isExternalReference), 
+                hierarchicalCodelist.PassNoNull("hierarchicalCodelist").Annotations)
         {
+            if (hierarchicalCodelist == null)
+            {
+                throw new ArgumentNullException("hierarchicalCodelist");
+            }
+
             this._hierarchies = new List<IHierarchy>();
             this._codelistRef = new List<ICodelistRef>();
             try

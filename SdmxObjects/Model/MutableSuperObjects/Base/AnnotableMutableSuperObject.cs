@@ -29,6 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The AnnotableMutableSuperObject class
@@ -62,7 +63,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         /// <param name="superBean">The super bean.</param>
         /// <exception cref="ArgumentNullException"><paramref name="superBean"/> is <see langword="null" />.</exception>
-        protected AnnotableMutableSuperObject(IAnnotableObject superBean)
+        protected AnnotableMutableSuperObject([ValidatedNotNull]IAnnotableObject superBean)
         {
             if (superBean == null)
             {

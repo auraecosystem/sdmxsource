@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using UsageStatusTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.UsageStatusTypeConstants;
 
@@ -202,16 +203,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             : base(
                 metadataAttribute, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute), 
-                metadataAttribute.Annotations, 
-                metadataAttribute.TextFormat, 
-                metadataAttribute.representationSchemeAgency, 
-                metadataAttribute.representationScheme, 
-                metadataAttribute.RepresentationSchemeVersionEstat, 
-                metadataAttribute.conceptSchemeAgency, 
-                metadataAttribute.conceptSchemeRef, 
+                metadataAttribute.PassNoNull("metadataAttribute").Annotations, 
+                metadataAttribute.PassNoNull("metadataAttribute").TextFormat, 
+                metadataAttribute.PassNoNull("metadataAttribute").representationSchemeAgency, 
+                metadataAttribute.PassNoNull("metadataAttribute").representationScheme, 
+                metadataAttribute.PassNoNull("metadataAttribute").RepresentationSchemeVersionEstat, 
+                metadataAttribute.PassNoNull("metadataAttribute").conceptSchemeAgency, 
+                metadataAttribute.PassNoNull("metadataAttribute").conceptSchemeRef, 
                 GetConceptSchemeVersion(metadataAttribute), 
-                metadataAttribute.conceptAgency, 
-                metadataAttribute.conceptRef, 
+                metadataAttribute.PassNoNull("metadataAttribute").conceptAgency, 
+                metadataAttribute.PassNoNull("metadataAttribute").conceptRef, 
                 parent)
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
@@ -314,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataAttributeObject)sdmxObject;
                 if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes, includeFinalProperties))

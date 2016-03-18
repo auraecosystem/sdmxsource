@@ -247,9 +247,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType"/> is <see langword="null" />.</exception>
         public DataStructureObjectCore(KeyFamilyType keyFamilyType)
             : base(
-                keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
                 keyFamilyType.PassNoNull("keyFamilyType").validTo, 
                 keyFamilyType.PassNoNull("keyFamilyType").validFrom, 
@@ -263,6 +263,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 CreateTertiary(keyFamilyType.PassNoNull("keyFamilyType").isExternalReference), 
                 keyFamilyType.PassNoNull("keyFamilyType").Annotations)
         {
+            if (keyFamilyType == null)
+            {
+                throw new ArgumentNullException("keyFamilyType");
+            }
+
             this._groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from 2.0 SDMX");
             ComponentsType components = keyFamilyType.Components;
@@ -330,9 +335,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType"/> is <see langword="null" />.</exception>
         public DataStructureObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType keyFamilyType)
             : base(
-                keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
                 keyFamilyType.PassNoNull("keyFamilyType").version, 
                 keyFamilyType.PassNoNull("keyFamilyType").agency, 
@@ -342,6 +347,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 null, 
                 keyFamilyType.PassNoNull("keyFamilyType").Annotations)
         {
+            if (keyFamilyType == null)
+            {
+                throw new ArgumentNullException("keyFamilyType");
+            }
+
             this._groups = new List<IGroup>();
             _log.Debug("Building DataStructureObject from 1.0 SDMX");
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamilyType.Components;

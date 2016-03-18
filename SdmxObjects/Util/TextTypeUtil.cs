@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
+    using System;
     using System.Collections.Generic;
     using System.Threading;
 
@@ -198,9 +199,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The <see cref="TextType" /> array.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="text"/> is <see langword="null" />.</exception>
         public static Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType[] UnwrapTextType(
             IList<ITextTypeWrapper> text)
         {
+            if (text == null)
+            {
+                throw new ArgumentNullException("text");
+            }
             var textType = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType[text.Count];
             for (int i = 0; i < text.Count; i++)
             {

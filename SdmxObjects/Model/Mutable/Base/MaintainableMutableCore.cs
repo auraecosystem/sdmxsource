@@ -321,8 +321,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>
         ///     The <see cref="int" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public int CompareTo(IMaintainableObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             return VersionableUtil.IsHigherVersion(this._version, maintainableObject.Version) ? -1 : +1;
         }
 

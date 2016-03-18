@@ -64,9 +64,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public ReferencePeriodCore(IReferencePeriodMutableObject mutable, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReferencePeriod), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
             // These items are mandatory and thus should exist
             if (mutable.StartTime != null)
             {
@@ -105,9 +110,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="refPeriodType"/> is <see langword="null" />.</exception>
         public ReferencePeriodCore(ReferencePeriodType refPeriodType, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReferencePeriod), parent)
         {
+            if (refPeriodType == null)
+            {
+                throw new ArgumentNullException("refPeriodType");
+            }
             this.startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
             this.endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
             if (this.startTime == null)

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -97,6 +98,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <param name="dimensions">The dimensions.</param>
         /// <param name="attributes">The attributes.</param>
         /// <param name="primaryMeasure">The primary measure.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="dimensions"/> is <see langword="null" />.</exception>
         public DataStructureSuperObject(
             IDataStructureObject dataStructure, 
             IList<IDimensionSuperObject> dimensions, 
@@ -104,6 +106,21 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             IPrimaryMeasureSuperObject primaryMeasure)
             : base(dataStructure)
         {
+            if (dimensions == null)
+            {
+                throw new ArgumentNullException("dimensions");
+            }
+
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
+            if (primaryMeasure == null)
+            {
+                throw new ArgumentNullException("primaryMeasure");
+            }
+
             _keyFamily = dataStructure;
             _dimensions = dimensions;
             _attributes = attributes;

@@ -33,6 +33,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.OrganisationMap;
     using OrganisationMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationMapType;
@@ -135,16 +137,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///     Throws Validate exception.
         /// </exception>
         public OrganisationSchemeMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeMapType orgObject, 
+            [ValidatedNotNull]Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeMapType orgObject, 
             IStructureSetObject parent)
             : base(
                 orgObject, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), 
-                orgObject.id, 
+                orgObject.PassNoNull("orgObject").id, 
                 null, 
-                orgObject.Name, 
-                orgObject.Description, 
-                orgObject.Annotations, 
+                orgObject.PassNoNull("orgObject").Name, 
+                orgObject.PassNoNull("orgObject").Description, 
+                orgObject.PassNoNull("orgObject").Annotations, 
                 parent)
         {
             if (orgObject.OrganisationSchemeRef != null)

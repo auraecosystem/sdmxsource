@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using ComponentMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ComponentMapType;
     using StructureMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.StructureMapType;
@@ -154,11 +155,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             : base(
                 structMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap), 
-                structMapType.id, 
+                structMapType.PassNoNull("structMapType").id, 
                 null, 
-                structMapType.Name, 
-                structMapType.Description, 
-                structMapType.Annotations, 
+                structMapType.PassNoNull("structMapType").Name, 
+                structMapType.PassNoNull("structMapType").Description, 
+                structMapType.PassNoNull("structMapType").Annotations, 
                 parent)
         {
             this.components = new List<IComponentMapObject>();

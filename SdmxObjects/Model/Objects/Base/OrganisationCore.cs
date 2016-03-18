@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     using ContactType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ContactType;
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
@@ -55,9 +56,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="organisationMutableObject">The organisation mutable object.</param>
         /// <param name="parent">The parent.</param>
-        public OrganisationCore(IOrganisationMutableObject organisationMutableObject, IItemSchemeObject<TItem> parent)
+        public OrganisationCore([ValidatedNotNull]IOrganisationMutableObject organisationMutableObject, IItemSchemeObject<TItem> parent)
             : base(organisationMutableObject, parent)
         {
+            if (organisationMutableObject == null)
+            {
+                throw new ArgumentNullException("organisationMutableObject");
+            }
+
             foreach (IContactMutableObject currentContact in organisationMutableObject.Contacts)
             {
                 this.contacts.Add(new ContactCore(currentContact, this));
@@ -70,9 +76,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="type">The type.</param>
         /// <param name="structureType">Type of the structure.</param>
         /// <param name="parent">The parent.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public OrganisationCore(OrganisationType type, SdmxStructureType structureType, IItemSchemeObject<TItem> parent)
             : base(type, structureType, parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ContactType contact in type.Contact)
             {
                 this.contacts.Add(new ContactCore(contact, this));
@@ -150,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>The internal equal</returns>
         public bool DeepEqualsInternal(IOrganisation organisation, bool includeFinalProperties)
         {
-            if (!this.Equivalent(this.contacts, organisation.Contacts, includeFinalProperties))
+            if (organisation == null || !this.Equivalent(this.contacts, organisation.Contacts, includeFinalProperties))
             {
                 return false;
             }

@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The group core.
@@ -127,15 +128,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
         public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType group, ISdmxStructure parent)
-            : base(
-                group, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                group.id, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
+                group.PassNoNull("group").id, 
                 null, 
-                group.Annotations, 
+                group.PassNoNull("group").Annotations, 
                 parent)
         {
+            if (@group == null)
+            {
+                throw new ArgumentNullException("group");
+            }
+
             this.dimensionRef = new List<string>();
 
             /*
@@ -162,15 +167,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
         public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType group, ISdmxStructure parent)
-            : base(
-                group, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                group.id, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
+                group.PassNoNull("group").id, 
                 null, 
-                group.Annotations, 
+                group.PassNoNull("group").Annotations, 
                 parent)
         {
+            if (@group == null)
+            {
+                throw new ArgumentNullException("group");
+            }
+
             this.dimensionRef = new List<string>();
             if (group.DimensionRef != null)
             {

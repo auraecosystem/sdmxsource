@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using MetadataAttribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataAttribute;
     using MetadataAttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataAttributeType;
@@ -179,17 +180,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="rs"/> is <see langword="null" />.</exception>
         public ReportStructureCore(
             IMetadataStructureDefinitionObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ReportStructureType rs)
-            : base(
-                rs, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure), 
-                rs.id, 
-                rs.uri, 
-                rs.Annotations, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure), 
+                rs.PassNoNull("rs").id, 
+                rs.PassNoNull("rs").uri, 
+                rs.PassNoNull("rs").Annotations, 
                 parent)
         {
+            if (rs == null)
+            {
+                throw new ArgumentNullException("rs");
+            }
             this.metadataAttributes = new List<IMetadataAttributeObject>();
             this.targetMetadatas = new List<string>();
             try
@@ -264,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportStructure)sdmxObject;
                 if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes, includeFinalProperties))

@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
     using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DataflowRefType;
@@ -203,11 +204,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             : base(
                 category, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory), 
-                category.id, 
-                category.uri, 
-                category.Name, 
-                category.Description, 
-                category.Annotations, 
+                category.PassNoNull("category").id, 
+                category.PassNoNull("category").uri, 
+                category.PassNoNull("category").Name, 
+                category.PassNoNull("category").Description, 
+                category.PassNoNull("category").Annotations, 
                 parent)
         {
             this.structuralMetadata = new List<ICrossReference>();

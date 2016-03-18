@@ -65,8 +65,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="structureReference">
         ///     The structure reference.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public RESTStructureQueryCore(IStructureReference structureReference)
         {
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
             this._structureReference = structureReference;
             if (structureReference.Version != null)
             {
@@ -134,8 +140,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="queryParameters">
         ///     The parameters.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="queryString"/> is <see langword="null" />.</exception>
         public RESTStructureQueryCore(string queryString, IDictionary<string, string> queryParameters)
         {
+            if (queryString == null)
+            {
+                throw new ArgumentNullException("queryString");
+            }
+
             if (queryString.StartsWith("/"))
             {
                 queryString = queryString.Substring(1);

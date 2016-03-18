@@ -79,9 +79,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="immutable">
         ///     The immutable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="immutable"/> is <see langword="null" />.</exception>
         public KeyValuesMutableImpl(IKeyValues immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
+            if (immutable == null)
+            {
+                throw new ArgumentNullException("immutable");
+            }
             this.values = new List<string>(immutable.Values);
             this.cascadeList = new List<string>();
             this.id = immutable.Id;
@@ -106,9 +111,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="keyValueType">
         ///     The key value type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyValueType"/> is <see langword="null" />.</exception>
         public KeyValuesMutableImpl(ComponentValueSetType keyValueType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
+            if (keyValueType == null)
+            {
+                throw new ArgumentNullException("keyValueType");
+            }
             this.values = new List<string>();
             this.cascadeList = new List<string>();
 

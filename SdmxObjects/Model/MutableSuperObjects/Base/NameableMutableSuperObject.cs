@@ -31,6 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     NameableMutableSuperObject class
@@ -84,9 +85,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="NameableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public NameableMutableSuperObject(INameableObject identifiable)
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        public NameableMutableSuperObject([ValidatedNotNull]INameableObject identifiable)
             : base(identifiable)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
             if (identifiable.Description != null)
             {
                 Descriptions = new List<ITextTypeWrapperMutableObject>();

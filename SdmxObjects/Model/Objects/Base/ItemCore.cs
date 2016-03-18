@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
@@ -51,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
-        protected ItemCore(IItemMutableObject itemMutableObject, IIdentifiableObject parent)
+        protected ItemCore([ValidatedNotNull]IItemMutableObject itemMutableObject, IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
             if (itemMutableObject == null)
@@ -134,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description, 
             AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
+            : base(structureType, id, uri, name, description, annotationsType, parent)
         {
             if (createdFrom == null)
             {
@@ -183,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> description, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
+            : base(structureType, id, uri, name, description, annotationsType, parent)
         {
             if (createdFrom == null)
             {

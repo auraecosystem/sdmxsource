@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///     The text type.
         /// </summary>
-        private readonly TextType textType;
+        private readonly TextType _textType;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyDescriptorValuesTargetCore" /> class.
@@ -64,10 +64,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             IKeyDescriptorValuesTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.KeyValues);
+            this._textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             try
             {
-                this.textType = itemMutableObject.TextType;
+                this._textType = itemMutableObject.TextType;
             }
             catch (SdmxSemmanticException ex)
             {
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal KeyDescriptorValuesTargetCore(KeyDescriptorValuesTargetType target, IMetadataTarget parent)
             : base(target, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptorValuesTarget), parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.KeyValues);
+            this._textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             if (target.LocalRepresentation != null)
             {
                 RepresentationType repType = target.LocalRepresentation;
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (repType.TextFormat.textType != null)
                     {
-                        this.textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
+                        this._textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
                     }
                 }
             }
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
         }
 
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 return this.DeepEqualsInternal((IKeyDescriptorValuesTarget)sdmxObject, includeFinalProperties);
             }

@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using PrimaryMeasure = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.PrimaryMeasure;
 
@@ -100,16 +101,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 primaryMeasure, 
                 _primaryMeasureType, 
-                primaryMeasure.Annotations, 
-                primaryMeasure.TextFormat, 
-                primaryMeasure.codelistAgency, 
-                primaryMeasure.codelist, 
-                primaryMeasure.codelistVersion, 
-                primaryMeasure.conceptSchemeAgency, 
-                primaryMeasure.conceptSchemeRef, 
+                primaryMeasure.PassNoNull("primaryMeasure").Annotations, 
+                primaryMeasure.PassNoNull("primaryMeasure").TextFormat, 
+                primaryMeasure.PassNoNull("primaryMeasure").codelistAgency, 
+                primaryMeasure.PassNoNull("primaryMeasure").codelist, 
+                primaryMeasure.PassNoNull("primaryMeasure").codelistVersion, 
+                primaryMeasure.PassNoNull("primaryMeasure").conceptSchemeAgency, 
+                primaryMeasure.PassNoNull("primaryMeasure").conceptSchemeRef, 
                 GetConceptSchemeVersion(primaryMeasure), 
-                primaryMeasure.codelistAgency, 
-                primaryMeasure.conceptRef, 
+                primaryMeasure.PassNoNull("primaryMeasure").codelistAgency, 
+                primaryMeasure.PassNoNull("primaryMeasure").conceptRef, 
                 parent)
         {
             this.Validate();
@@ -131,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public PrimaryMeasureCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType primaryMeasure, 
             IMeasureList parent)
-            : base(primaryMeasure, _primaryMeasureType, primaryMeasure.Annotations, null, primaryMeasure.concept, parent
+            : base(primaryMeasure, _primaryMeasureType, primaryMeasure.PassNoNull("primaryMeasure").Annotations, null, primaryMeasure.PassNoNull("primaryMeasure").concept, parent
                 )
         {
             this.Validate();

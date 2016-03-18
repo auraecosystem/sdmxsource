@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     #endregion
 
@@ -47,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     Initializes a new instance of the <see cref="OrganisationMutableObjectCore" /> class.
         /// </summary>
         /// <param name="organisation">The organisation.</param>
-        protected OrganisationMutableObjectCore(IOrganisation organisation)
+        protected OrganisationMutableObjectCore([ValidatedNotNull]IOrganisation organisation)
             : base(organisation)
         {
             foreach (IContact contact in organisation.Contacts)

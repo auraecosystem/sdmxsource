@@ -58,9 +58,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <param name="metadata">
         ///     The metadata.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="metadata"/> is <see langword="null" />.</exception>
         public MetadataObjectCore(GenericMetadata metadata)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataDocument), null)
         {
+            if (metadata == null)
+            {
+                throw new ArgumentNullException("metadata");
+            }
             this.metadataSets = new List<IMetadataSet>();
 
             this.header = new HeaderImpl(metadata.Content.Header);

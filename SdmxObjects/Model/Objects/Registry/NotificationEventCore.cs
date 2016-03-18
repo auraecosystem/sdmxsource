@@ -83,6 +83,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </param>
         public NotificationEventCore(NotifyRegistryEventType notification)
         {
+            if (notification == null)
+            {
+                throw new ArgumentNullException("notification");
+            }
             this._eventTime = notification.EventTime; // TODO: True param DateUtil
             this._objectUrn = notification.ObjectURN;
             this._subscriptionUrn = notification.SubscriptionURN;
@@ -250,6 +254,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public NotificationEventCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.NotifyRegistryEventType notification)
         {
+            if (notification == null)
+            {
+                throw new ArgumentNullException("notification");
+            }
             this._eventTime = notification.EventTime;
             this._objectUrn = notification.ObjectURN;
             this._subscriptionUrn = notification.SubscriptionURN;

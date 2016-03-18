@@ -71,9 +71,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="representationMutableObject"/> is <see langword="null" />.</exception>
         public RepresentationCore(IRepresentationMutableObject representationMutableObject, IIdentifiableObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.LocalRepresentation), parent)
         {
+            if (representationMutableObject == null)
+            {
+                throw new ArgumentNullException("representationMutableObject");
+            }
+
             if (representationMutableObject.TextFormat != null)
             {
                 this.textFormat = new TextFormatObjectCore(representationMutableObject.TextFormat, this);
@@ -100,9 +106,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="conceptRepresentation"/> is <see langword="null" />.</exception>
         public RepresentationCore(ConceptRepresentation conceptRepresentation, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
         {
+            if (conceptRepresentation == null)
+            {
+                throw new ArgumentNullException("conceptRepresentation");
+            }
             if (conceptRepresentation.TextFormat != null)
             {
                 this.textFormat = new TextFormatObjectCore(conceptRepresentation.TextFormat, this);
@@ -129,9 +140,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="representationType"/> is <see langword="null" />.</exception>
         public RepresentationCore(RepresentationType representationType, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
         {
+            if (representationType == null)
+            {
+                throw new ArgumentNullException("representationType");
+            }
             if (representationType.TextFormat != null)
             {
                 this.textFormat = new TextFormatObjectCore(representationType.TextFormat, this);
@@ -181,6 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         public RepresentationCore(
             TextFormatType textFormat0, 
             string codelistAgency, 
@@ -192,6 +209,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (textFormat0 != null)
             {
                 this.textFormat = new TextFormatObjectCore(textFormat0, this);
+            }
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
             }
 
             if (ObjectUtil.ValidOneString(codelistAgency, codelistId, codelistVersion))
@@ -241,6 +262,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal RepresentationCore(string codelistId, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (!string.IsNullOrWhiteSpace(codelistId))
             {
                 this.representation = new CrossReferenceImpl(

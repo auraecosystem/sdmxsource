@@ -179,10 +179,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="registrationType">
         ///     The registration type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="registrationType"/> is <see langword="null" />.</exception>
         public RegistrationObjectCore(RegistrationType registrationType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -195,6 +194,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (registrationType == null)
+            {
+                throw new ArgumentNullException("registrationType");
+            }
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
             this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -277,9 +280,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     Throws Unsupported Exception.
         /// </exception>
         public RegistrationObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.RegistrationType registrationType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -292,6 +293,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (registrationType == null)
+            {
+                throw new ArgumentNullException("registrationType");
+            }
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
             this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -352,9 +357,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The datasource type.
         /// </param>
         public RegistrationObjectCore(ProvisionAgreementRefType provRef, DatasourceType datasourceType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 

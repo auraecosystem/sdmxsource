@@ -70,9 +70,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <param name="type">
         ///     The type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public ReportedAttributeObjectObjectCore(ISdmxObject parent, ReportedAttributeType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReportAttribute), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
             this.metadataText = new List<ITextTypeWrapper>();
             this.reportedAttribute = new List<IReportedAttributeObject>();
             this.id = type.id;

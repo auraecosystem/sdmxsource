@@ -41,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The metadata target core.
@@ -222,14 +223,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal MetadataTargetCore(
             FullTargetIdentifierType fullTarget, 
             IMetadataStructureDefinitionObject parent)
-            : base(
-                fullTarget, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
-                fullTarget.id, 
-                fullTarget.uri, 
-                fullTarget.Annotations, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
+                fullTarget.PassNoNull("fullTarget").id, 
+                fullTarget.PassNoNull("fullTarget").uri, 
+                fullTarget.PassNoNull("fullTarget").Annotations, 
                 parent)
         {
+            if (fullTarget == null)
+            {
+                throw new ArgumentNullException("fullTarget");
+            }
             if (fullTarget.IdentifierComponent != null)
             {
                 foreach (var currentIdentifier in fullTarget.IdentifierComponent)
@@ -302,14 +305,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             PartialTargetIdentifierType partialTarget, 
             IMetadataTarget fullTarget, 
             MetadataStructureDefinitionObjectCore parent)
-            : base(
-                partialTarget, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
-                partialTarget.id, 
-                partialTarget.uri, 
-                partialTarget.Annotations, 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
+                partialTarget.PassNoNull("partialTarget").id, 
+                partialTarget.PassNoNull("partialTarget").uri, 
+                partialTarget.PassNoNull("partialTarget").Annotations, 
                 parent)
         {
+            if (partialTarget == null)
+            {
+                throw new ArgumentNullException("partialTarget");
+            }
+            if (fullTarget == null)
+            {
+                throw new ArgumentNullException("fullTarget");
+            }
             if (partialTarget.IdentifierComponentRef != null)
             {
                 foreach (var identifierRef in partialTarget.IdentifierComponentRef)
@@ -399,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataTarget)sdmxObject;
                 if (!this.Equivalent(this.constraintContentTarget, that.ConstraintContentTarget, includeFinalProperties))

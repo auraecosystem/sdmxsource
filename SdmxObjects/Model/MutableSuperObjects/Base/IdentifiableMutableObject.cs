@@ -25,9 +25,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
     using System;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The IdentifiableMutableObject class
@@ -55,9 +57,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="IdentifiableMutableObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public IdentifiableMutableObject(IIdentifiableObject identifiable)
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        public IdentifiableMutableObject([ValidatedNotNull]IIdentifiableObject identifiable)
             : base(identifiable)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
             Id = identifiable.Id;
             Urn = identifiable.Urn;
         }
@@ -88,9 +95,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </returns>
         public override bool Equals(object obj)
         {
-            if (obj.GetType() == typeof(IdentifiableMutableObject))
+            if (ReferenceEquals(obj, this))
             {
-                var that = (IdentifiableMutableObject)obj;
+                return true;
+            }
+
+            var o = obj as IdentifiableMutableObject;
+            if (o != null)
+            {
+                var that = o;
                 if (Urn == null || that.Urn == null)
                 {
                     return false;

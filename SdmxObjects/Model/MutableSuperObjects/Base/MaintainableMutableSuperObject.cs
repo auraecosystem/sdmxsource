@@ -28,6 +28,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     MaintainableMutableSuperObject class
@@ -56,7 +57,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="MaintainableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="maintainable">The maintainable.</param>
-        protected MaintainableMutableSuperObject(IMaintainableObject maintainable)
+        protected MaintainableMutableSuperObject([ValidatedNotNull]IMaintainableObject maintainable)
             : base(maintainable)
         {
             this.AgencyId = maintainable.AgencyId;

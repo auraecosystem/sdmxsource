@@ -113,9 +113,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="partyType">
         ///     The party type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
         public PartyCore(PartyType partyType)
             : this()
         {
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
             this.id = partyType.id;
 
             if (ObjectUtil.ValidCollection(partyType.Name))
@@ -143,9 +148,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="senderType">
         ///     The sender type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="senderType"/> is <see langword="null" />.</exception>
         public PartyCore(SenderType senderType)
             : this()
         {
+            if (senderType == null)
+            {
+                throw new ArgumentNullException("senderType");
+            }
             this.id = senderType.id;
 
             if (ObjectUtil.ValidCollection(senderType.Name))
@@ -178,9 +188,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="partyType">
         ///     The party type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
         public PartyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.PartyType partyType)
             : this()
         {
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
             this.id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
@@ -211,9 +226,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="partyType">
         ///     The party type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
         public PartyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.PartyType partyType)
             : this()
         {
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
             this.id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
