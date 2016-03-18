@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     /// <summary>
     ///     Base interface for both standard and complex data queries
     /// </summary>
-    public interface IBaseDataQuery : IDisposable
+    public interface IBaseDataQuery
     {
         /// <summary>
         ///     Gets the Dataflow that the query is returning data for.

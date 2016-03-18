@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     ///     Equate to:
     ///     (FREQ = A OR B) AND (COUNTRY = UK)
     /// </summary>
-    public interface IComplexDataQuerySelectionGroup : IDisposable
+    public interface IComplexDataQuerySelectionGroup
     {
         /// <summary>
         ///     Gets the "date from" in this selection group.

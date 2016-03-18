@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// <summary>
     ///     Defines a schema query that contains information defined by the REST API
     /// </summary>
-    public interface IRestSchemaQuery : IDisposable
+    public interface IRestSchemaQuery
     {
         /// <summary>
         ///     Gets the dimension at observation

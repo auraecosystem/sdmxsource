@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     ///     It represents a single component (dimension or attribute),
     ///     with one or more code selections for it along with an operator.
     /// </summary>
-    public interface IComplexDataQuerySelection : IDisposable
+    public interface IComplexDataQuerySelection
     {
         /// <summary>
         ///     Gets the component Id that the code selection(s) are for.  The component Id is either a reference to a
