@@ -386,6 +386,7 @@ namespace Estat.Sri.TabularWriters.Engine
         ///     A <see cref="IDbCommand" /> using the specified <paramref name="sql" /> from <see cref="_connection" /> with
         ///     <see cref="_transaction" />
         /// </returns>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Security", "CA2100:Review SQL queries for security vulnerabilities",  Justification = "Parameterized or DDL used")]
         private IDbCommand CreateCommand(string sql)
         {
             if (this._transaction == null)
