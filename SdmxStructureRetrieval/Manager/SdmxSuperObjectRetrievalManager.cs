@@ -265,13 +265,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     .Provisions;
         }
 
-        /**
-	 * Returns a set of super beans that match the structure reference.
-	 * @param sRef
-	 * @param resolveCrossReferences
-	 * @return
-	 */
-
         /// <summary>
         ///     Gets the super beans.
         /// </summary>
@@ -285,8 +278,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             if (_superBeanBuilder == null)
             {
-                throw new Exception(
-                    "SuperBeansBuilder not set, SdmxSuperBeanRetrievalManagerImpl is @Configurable please ensure AspectJ weaving is enabled");
+                throw new InvalidOperationException(
+                    "SdmxObjectBuilder not set at the constructor");
             }
 
             var sdmxBeans = _beanRetrievalManager.GetSdmxObjects(sRef, ResolveCrossReferences.ResolveExcludeAgencies);

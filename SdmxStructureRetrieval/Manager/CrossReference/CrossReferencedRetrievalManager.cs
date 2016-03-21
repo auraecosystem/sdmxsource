@@ -101,11 +101,17 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
         /// <returns>
         ///     The MaintainableObjects
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
         public ISet<IMaintainableObject> GetCrossReferencedStructures(
             IIdentifiableObject identifiable, 
             bool returnStub, 
             params SdmxStructureType[] structures)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
             ISet<IMaintainableObject> returnList = new HashSet<IMaintainableObject>();
             IDictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject> map =
                 new DictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject>();

@@ -104,8 +104,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IAgency" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="id"/> is <see langword="null" />.</exception>
         public virtual IAgency GetAgency(string id)
         {
+            if (id == null)
+            {
+                throw new ArgumentNullException("id");
+            }
+
             string agencyId = id;
             string agencyParentId = AgencyScheme.DefaultScheme;
             int lastDotIdx = id.LastIndexOf('.');
@@ -221,8 +227,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IIdentifiableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="crossReference"/> is <see langword="null" />.</exception>
         public IIdentifiableObject GetIdentifiableObject(IStructureReference crossReference)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
             IMaintainableObject maintainable = this.RetrievalManager.GetMaintainableObject(crossReference);
             if (maintainable == null)
             {
@@ -268,8 +280,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     Returns a set of identifiable objects that match the structure reference, which may be a full or partial
         ///     reference to a maintainable or identifiable
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
         {
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
             var maintainableObjects =
                 this.RetrievalManager.GetMaintainableObjects<T>(
                     structureReference.MaintainableStructureEnumType.MaintainableInterface, 

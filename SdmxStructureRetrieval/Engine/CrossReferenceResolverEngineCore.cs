@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///     Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
         /// </summary>
         public CrossReferenceResolverEngineCore()
-            : this(null, null)
+            : this((IMaintainableCrossReferenceRetrieverEngine)null)
         {
         }
 
@@ -100,11 +100,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
+        /// Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
         /// </summary>
-        /// <param name="structureRetrievalManager"> The structure retrieval manager. </param>
+        /// <param name="maintainableCrossReferenceRetrieverEngine">The maintainable cross reference retriever engine.</param>
         public CrossReferenceResolverEngineCore(
-            IIdentifiableRetrievalManager structureRetrievalManager, 
             IMaintainableCrossReferenceRetrieverEngine maintainableCrossReferenceRetrieverEngine)
         {
             this._maintainableCrossReferenceRetrieverEngine = maintainableCrossReferenceRetrieverEngine;
@@ -118,15 +117,21 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///     the agency
         /// </summary>
         /// <param name="sdmxObjects"> The included <c>SDMX</c> objects </param>
-        /// <param name="retrievalManager"> The <see cref="ISdmxObjectRetrievalManager" /> </param>
+        /// <param name="identifiableRetrievalManager"> The <see cref="IIdentifiableRetrievalManager" /> </param>
         /// <returns>
         ///     The included <paramref name="sdmxObjects" /> , returns a map of agency URN to maintainable Bean that
         ///     references the agency
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public virtual IDictionary<string, ISet<IMaintainableObject>> GetMissingAgencies(
             ISdmxObjects sdmxObjects, 
             IIdentifiableRetrievalManager identifiableRetrievalManager)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             ISet<string> agencyIds = new HashSet<string>();
 
             /* foreach */
@@ -215,11 +220,20 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="crossReference"> The cross reference instance </param>
         /// <param name="structRetrievalManager"> The structure Retrieval Manager. </param>
         /// <returns> a reference from <paramref name="crossReference" /> </returns>
+        /// <exception cref="SdmxReferenceException">
+        ///     <see cref="ExceptionCode.ReferenceErrorUnresolvable" />
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="crossReference"/> is <see langword="null" />.</exception>
         public virtual IIdentifiableObject ResolveCrossReference(
             ICrossReference crossReference, 
             IIdentifiableRetrievalManager structRetrievalManager)
         {
-            if (crossReference.TargetReference.EnumType == SdmxStructureEnumType.Agency)
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
+            if (crossReference.TargetReference == SdmxStructureEnumType.Agency)
             {
                 return this.ResolveAgency(crossReference.ChildReference.Id, structRetrievalManager);
             }
@@ -254,10 +268,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="provision"> - the provision to resolve the references for </param>
         /// <param name="structRetrievalManager"> - must not be null as this will be used to resolve the references </param>
         /// <returns> a set of structures that are directly referenced from this provision </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="provision"/> is <see langword="null" />.</exception>
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IProvisionAgreementObject provision, 
             IIdentifiableRetrievalManager structRetrievalManager)
         {
+            if (provision == null)
+            {
+                throw new ArgumentNullException("provision");
+            }
+
             if (structRetrievalManager == null)
             {
                 throw new ArgumentNullException("structRetrievalManager", "StructureRetrievalManager can not be null");
@@ -305,10 +325,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///     linked to a provision
         /// </param>
         /// <returns> a set of IdentifiableBeans that are directly referenced from this registration </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="registation"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentException">ProvisionRetrievalManager can not be null</exception>
+        /// <exception cref="CrossReferenceException">Could not find a provision agreement.</exception>
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IRegistrationObject registation, 
             IProvisionRetrievalManager provRetrievalManager)
         {
+            if (registation == null)
+            {
+                throw new ArgumentNullException("registation");
+            }
+
             ISet<IIdentifiableObject> returnSet = new HashSet<IIdentifiableObject>();
 
             if (registation.ProvisionAgreementRef != null)

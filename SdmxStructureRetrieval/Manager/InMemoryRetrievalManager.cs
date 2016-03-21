@@ -152,6 +152,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="crossReferenceRetrievalManager">
         ///     The cross Reference Retrieval Manager.
         /// </param>
+        /// <exception cref="SdmxSyntaxException">
+        ///     - If the structure message is syntactically invalid
+        /// </exception>
+        /// <exception cref="CrossReferenceException">
+        ///     - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
         public InMemoryRetrievalManager(
             IReadableDataLocation seed, 
             IStructureParsingManager structureParsingManager, 
@@ -165,7 +174,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             if (seed != null)
             {
-                this._sdmxObjects = structureParsingManager.ParseStructures(seed).GetStructureObjects(false);
+                if (structureParsingManager != null)
+                {
+                    this._sdmxObjects = structureParsingManager.ParseStructures(seed).GetStructureObjects(false);
+                }
             }
         }
 
@@ -208,8 +220,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="maintainable">
         ///     The maintainable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public void DeleteStructure(IMaintainableObject maintainable)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             _log.Info("deleteStructure:" + maintainable.Urn);
             this._sdmxObjects.RemoveMaintainable(maintainable);
         }
@@ -220,8 +238,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="beans0">
         ///     The beans 0.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="beans0"/> is <see langword="null" />.</exception>
         public virtual void DeleteStructures(ISdmxObjects beans0)
         {
+            if (beans0 == null)
+            {
+                throw new ArgumentNullException("beans0");
+            }
+
             _log.Info("deleteStructure:" + beans0);
 
             foreach (IMaintainableObject currentMaint in beans0.GetAllMaintainables())
@@ -1951,8 +1975,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="maintainable">
         ///     The maintainable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public void SaveStructure(IMaintainableObject maintainable)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             _log.Info("saveStructure:" + maintainable.Urn);
             this._sdmxObjects.AddIdentifiable(maintainable);
         }

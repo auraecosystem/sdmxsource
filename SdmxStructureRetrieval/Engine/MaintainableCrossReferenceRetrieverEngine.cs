@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -70,10 +71,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <returns>
         ///     The cross references set.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public ISet<ICrossReference> GetCrossReferences(
             ISdmxObjectRetrievalManager retrievalManager, 
             IMaintainableObject maintainable)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             switch (maintainable.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.ContentConstraint:

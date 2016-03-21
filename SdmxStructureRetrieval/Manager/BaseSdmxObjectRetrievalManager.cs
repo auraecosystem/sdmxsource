@@ -225,6 +225,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
             if (this.Proxy != null)
@@ -253,6 +254,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -279,6 +281,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<ICategorisationObject> GetCategorisationObjects(
             IMaintainableRefObject xref, 
             bool returnStub)
@@ -309,6 +312,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -340,6 +344,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<ICodelistObject> GetCodelistObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -371,6 +376,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -402,6 +408,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IContentConstraintObject> GetContentConstraints(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -428,6 +435,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(
             IMaintainableRefObject xref, 
             bool returnStub)
@@ -458,6 +466,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IDataflowObject> GetDataflowObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -484,6 +493,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(
             IMaintainableRefObject xref, 
             bool returnStub)
@@ -514,6 +524,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IDataStructureObject> GetDataStructureObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -545,6 +556,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     Set of sdmxObjects that match the search criteria
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported, proxy is null.</exception>
         public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -559,22 +571,25 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
         ///     IMaintainableRefObject.
-        ///     <p />
+        ///     <p/>
         ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
+        /// <typeparam name="T">
+        /// The maintainable type.
+        /// </typeparam>
         /// <param name="maintainableReference">
-        ///     The reference object that must match on the returned structure. If version information is missing, then latest
+        /// The reference object that must match on the returned structure. If version information is missing, then latest
         ///     version is assumed
         /// </param>
         /// <returns>
-        ///     The <see cref="IMaintainableObject" /> .
+        /// The <see cref="IMaintainableObject"/> .
         /// </returns>
         public virtual T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference)
             where T : IMaintainableObject
         {
-            return GetMaintainableObject<T>(maintainableReference, false, false);
+            return this.GetMaintainableObject<T>(maintainableReference, false, false);
         }
 
         /// <summary>
@@ -590,7 +605,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
         {
-            return GetMaintainableObject(structureReference, false, false);
+            return this.GetMaintainableObject(structureReference, false, false);
         }
 
         /// <summary>
@@ -770,6 +785,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="maintainableReference"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch statement.")]
         public virtual ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
@@ -891,14 +907,19 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return this.HandleReturnDetails(returnStub, returnSet);
         }
 
-
         /// <summary>
         ///     Get all the maintainable that match the <paramref name="restquery" />
         /// </summary>
         /// <param name="restquery">The REST structure query.</param>
         /// <returns>the maintainable that match the <paramref name="restquery" /></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="restquery"/> is <see langword="null" />.</exception>
         public virtual ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
+            if (restquery == null)
+            {
+                throw new ArgumentNullException("restquery");
+            }
+
             _log.Info("Query for maintainables: " + restquery);
 
             bool isAllStubs = restquery.StructureQueryMetadata.StructureQueryDetail
@@ -1242,10 +1263,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     Returns a <see cref="ISdmxObjects" /> container containing all the Maintainable Objects that match the query
         ///     parameters as defined by the <paramref name="structureReference" />.
         /// </returns>
+        /// <exception cref="SdmxSyntaxException">Unknown Maintainable Type</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">Unknown condition encountered.</exception>
         public virtual ISdmxObjects GetSdmxObjects(
             IStructureReference structureReference, 
             ResolveCrossReferences resolveCrossReferences)
         {
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
             ISet<IMaintainableObject> maintainables =
                 this.GetMaintainablesOfType<IMaintainableObject>(
                     SdmxStructureType.ParseClass(structureReference.MaintainableStructureEnumType.MaintainableInterface), 
@@ -1424,26 +1453,29 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type xType that match the reference parameters in the
+        /// Gets a set of all MaintainableObjects of type xType that match the reference parameters in the
         ///     IMaintainableRefObject argument.
         ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
+        /// <typeparam name="T"> The maintainable type
+        /// </typeparam>
         /// <param name="xType">
-        ///     Contains sdmx structure enum type
+        /// Contains sdmx structure type
         /// </param>
         /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
+        /// Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
         /// </param>
         /// <param name="returnStub">
-        ///     If true then a stub object will be returned
+        /// If true then a stub object will be returned
         /// </param>
         /// ///
         /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
+        /// If true then the latest version is returned, regardless of whether version information is supplied
         /// </param>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch statement.")]
         private ISet<T> GetMaintainablesOfType<T>(
             SdmxStructureEnumType xType, 
             IMaintainableRefObject maintainableReference, 
@@ -1602,7 +1634,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, xType);
             }
 
-            if (returnStub && _serviceRetrievalManager != null)
+            return this.HandleReturnDetail(returnStub, returnSet);
+        }
+
+        private ISet<T> HandleReturnDetail<T>(bool returnStub, ISet<T> returnSet) where T : IMaintainableObject
+        {
+            if (returnStub && this._serviceRetrievalManager != null)
             {
                 ISet<T> stubSet = new HashSet<T>();
                 foreach (T returnItm in returnSet)
@@ -1613,7 +1650,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     }
                     else
                     {
-                        stubSet.Add((T)_serviceRetrievalManager.CreateStub(returnItm));
+                        stubSet.Add((T)this._serviceRetrievalManager.CreateStub(returnItm));
                     }
                 }
 
