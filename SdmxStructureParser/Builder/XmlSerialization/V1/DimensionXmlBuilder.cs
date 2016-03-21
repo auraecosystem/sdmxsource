@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
@@ -52,8 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// <returns>
         ///     The <see cref="DimensionType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual DimensionType Build(IDimension buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new DimensionType();
 
             if (this.HasAnnotations(buildFrom))

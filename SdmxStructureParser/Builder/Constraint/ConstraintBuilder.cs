@@ -76,6 +76,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         /// <returns>
         ///     The <see cref="IContentConstraintObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataReaderEngine"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset</exception>
         public virtual IContentConstraintObject BuildConstraint(
             IDataReaderEngine dataReaderEngine, 
             IStructureReference attachment, 
@@ -87,6 +89,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             bool definingDataPresent, 
             IMaintainableRefObject refParameters)
         {
+            if (dataReaderEngine == null)
+            {
+                throw new ArgumentNullException("dataReaderEngine");
+            }
+
+            if (refParameters == null)
+            {
+                throw new ArgumentNullException("refParameters");
+            }
+
             dataReaderEngine.Reset();
 
             // TODO Should it check if there is more then one dataset in the datasource

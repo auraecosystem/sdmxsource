@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -42,8 +44,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="CodelistRefType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual CodelistRefType Build(ICodelistRef buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new CodelistRefType();
             if (buildFrom.CodelistReference != null)
             {

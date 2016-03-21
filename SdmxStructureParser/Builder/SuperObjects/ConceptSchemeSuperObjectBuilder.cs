@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -69,11 +70,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="existingBeans">The existing beans.</param>
         /// <returns></returns>
         /// <exception cref="CrossReferenceException"></exception>
-        public IConceptSchemeSuperObject Build(
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IConceptSchemeSuperObject Build(
             IConceptSchemeObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -91,13 +98,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperBean(codelistRef);
                     if (codelistSuperBean == null)
                     {
-                        var codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
-                        codelistSuperBean = _codelistSuperBeanBuilder.Build(codelist);
-                        existingBeans.AddCodelist(codelistSuperBean);
+                        if (retrievalManager != null)
+                        {
+                            var codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
+                            codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelist);
+                        }
+
                         if (codelistSuperBean == null)
                         {
                             throw new CrossReferenceException(conceptObject.CoreRepresentation.Representation);
                         }
+
+                        existingBeans.AddCodelist(codelistSuperBean);
                     }
 
                     codelistMap.Add(conceptObject, codelistSuperBean);

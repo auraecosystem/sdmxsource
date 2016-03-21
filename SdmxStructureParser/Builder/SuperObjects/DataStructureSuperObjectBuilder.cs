@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -77,15 +78,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
-        /**
-	 * Build the DataStructure from an KeyFamilyType XML Bean
-	 * @param KeyFamilyType the bean to build the DataStructure from
-	 */
-        public IDataStructureSuperObject Build(
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The <see cref="IDataStructureSuperObject"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IDataStructureSuperObject Build(
             IDataStructureObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();

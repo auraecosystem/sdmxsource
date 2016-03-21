@@ -73,12 +73,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             XTypedElement error;
             int statusCode;
-            if (ex.GetType() == typeof(SdmxException))
+            var exception = ex as SdmxException;
+            if (exception != null)
             {
-                SdmxException sdmxEx = (SdmxException)ex;
+                SdmxException sdmxEx = exception;
                 statusCode = sdmxEx.HttpRestErrorCode;
                 error = this._errorResponseBuilder.BuildErrorResponse(
-                    ex, 
+                    exception, 
                     sdmxEx.SdmxErrorCode.ClientErrorCode.ToString(CultureInfo.InvariantCulture));
             }
             else

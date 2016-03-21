@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
@@ -51,11 +52,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <returns>
         ///     The <see cref="IConceptSchemeObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IConceptSchemeObject UpdateReferences(
             IConceptSchemeObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             IConceptSchemeMutableObject conceptScheme = maintainable.MutableInstance;
             if (!conceptScheme.Id.Equals(ConceptSchemeObject.DefaultSchemeId))
             {

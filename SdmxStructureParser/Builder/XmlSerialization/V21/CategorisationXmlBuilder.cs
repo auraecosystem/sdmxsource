@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
@@ -43,8 +45,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="CategorisationType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual CategorisationType Build(ICategorisationObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var returnType = new CategorisationType();
 
             this.AssembleMaintainable(returnType, buildFrom);

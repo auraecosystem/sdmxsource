@@ -32,16 +32,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     StructureBuilder
+    ///     This class provides access to the structuralMetadataManager allowing classes extending this class
     /// </summary>
-    /// <typeparam name="TK">The type of the k.</typeparam>
-    /// <typeparam name="TV">The type of the v.</typeparam>
+    /// <typeparam name="TK">The type of the destination structure super object.</typeparam>
+    /// <typeparam name="TV">The type of the corresponding source plain object .</typeparam>
     public abstract class StructureBuilder<TK, TV> : ISuperObjectBuilder<TK, TV>
         where TK : ISuperObject where TV : ISdmxObject
     {
-        public TK Build(TV buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, ISuperObjects exitingObjects)
-        {
-            throw new NotImplementedException();
-        }
+        /// <summary>
+        /// Build a super object from a SdmxObject and a corresponding SdmxObjectRetrievalManager (optional) to resolve any
+        /// cross referenced artifacts
+        /// </summary>
+        /// <param name="buildFrom">- the SdmxObject to build from</param>
+        /// <param name="objectRetrievalManager">- to resolve any cross referenced artifacts declared by V - the buildFrom argument</param>
+        /// <param name="exitingObjects">- can be null if none already exit</param>
+        /// <returns>K - the Sdmx super object representation of the SdmxObject argument</returns>
+        public abstract TK Build(TV buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, ISuperObjects exitingObjects);
     }
 }

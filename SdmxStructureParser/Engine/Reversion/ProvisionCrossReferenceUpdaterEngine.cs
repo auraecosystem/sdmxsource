@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -49,11 +50,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <returns>
         ///     The <see cref="IProvisionAgreementObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IProvisionAgreementObject UpdateReferences(
             IProvisionAgreementObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
             IProvisionAgreementMutableObject provision = maintainable.MutableInstance;
             provision.Version = newVersionNumber;
 

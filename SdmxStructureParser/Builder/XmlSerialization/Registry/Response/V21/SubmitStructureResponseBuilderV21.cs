@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
             this.AddSubmissionResult(returnType, errorBean, exception);

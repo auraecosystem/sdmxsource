@@ -62,8 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="AnnotationsType" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="annotable"/> is <see langword="null" />.</exception>
         internal AnnotationsType GetAnnotationsType(IAnnotableObject annotable)
         {
+            if (annotable == null)
+            {
+                throw new ArgumentNullException("annotable");
+            }
+
             IList<IAnnotation> currentAnnotationBeans = annotable.Annotations;
             if (!ObjectUtil.ValidCollection(currentAnnotationBeans))
             {
@@ -169,8 +175,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     True if <paramref name="annotable" /> has annotations; otherwise false
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="annotable"/> is <see langword="null" />.</exception>
         internal bool HasAnnotations(IAnnotableObject annotable)
         {
+            if (annotable == null)
+            {
+                throw new ArgumentNullException("annotable");
+            }
+
             IList<IAnnotation> annotations = annotable.Annotations;
             if (ObjectUtil.ValidCollection(annotations))
             {
@@ -437,8 +449,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="value">
         ///     The value.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null" />.</exception>
         protected void SetDefaultText(TextType value)
         {
+            if (value == null)
+            {
+                throw new ArgumentNullException("value");
+            }
+
             value.lang = DefaultLang;
             value.TypedValue = DefaultTextValue;
         }

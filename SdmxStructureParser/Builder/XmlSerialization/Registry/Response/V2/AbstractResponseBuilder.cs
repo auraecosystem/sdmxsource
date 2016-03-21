@@ -45,8 +45,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="datasourceType">
         ///     The data source LINQ2XSD object.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasourceBean"/> is <see langword="null" />.</exception>
         public void AddDatasource(IDataSource datasourceBean, DatasourceType datasourceType)
         {
+            if (datasourceBean == null)
+            {
+                throw new ArgumentNullException("datasourceBean");
+            }
+
+            if (datasourceType == null)
+            {
+                throw new ArgumentNullException("datasourceType");
+            }
+
             if (datasourceBean.SimpleDatasource)
             {
                 if (datasourceBean.DataUrl != null)
@@ -81,8 +92,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="ex">
         ///     The exception
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="statusMessage"/> is <see langword="null" />.</exception>
         public void AddStatus(StatusMessageType statusMessage, Exception ex)
         {
+            if (statusMessage == null)
+            {
+                throw new ArgumentNullException("statusMessage");
+            }
+
             if (ex == null)
             {
                 statusMessage.status = StatusTypeConstants.Success;

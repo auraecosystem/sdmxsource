@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var returnType = new SubmitSubscriptionsResponseType();
             regInterface.SubmitSubscriptionsResponse = returnType;
             var subscriptionStatus = new SubscriptionStatusType();
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
 
             /* foreach */
             foreach (ISubscriptionObject currentNotification in notifications)

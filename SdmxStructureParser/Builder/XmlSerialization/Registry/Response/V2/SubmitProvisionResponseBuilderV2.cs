@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitProvisioningResponseType();
             regInterface.SubmitProvisioningResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
             var statusType = new ProvisioningStatusType();
             returnType.ProvisioningStatus.Add(statusType);
             var statusMessage = new StatusMessageType();
@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitProvisioningResponseType();
             regInterface.SubmitProvisioningResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             /* foreach */
             foreach (IProvisionAgreementObject provisionAgreement in response)

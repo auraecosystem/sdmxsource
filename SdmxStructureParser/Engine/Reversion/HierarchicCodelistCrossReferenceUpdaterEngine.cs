@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -43,11 +44,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">The update references.</param>
         /// <param name="newVersionNumber">The new version number.</param>
         /// <returns>The <see cref="IHierarchicalCodelistObject" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IHierarchicalCodelistObject UpdateReferences(
             IHierarchicalCodelistObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
             IHierarchicalCodelistMutableObject codelistMutableObject = maintainable.MutableInstance;
             codelistMutableObject.Version = newVersionNumber;
 

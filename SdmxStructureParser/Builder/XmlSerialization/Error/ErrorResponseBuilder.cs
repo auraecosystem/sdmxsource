@@ -72,9 +72,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
                     text.TypedValue = exception.Message;
                 }
 
-                if (exception.GetType() == typeof(SchemaValidationException))
+                var validationException = exception as SchemaValidationException;
+                if (validationException != null)
                 {
-                    ProcessSchemaValidationError(errorMessage, (SchemaValidationException)exception);
+                    ProcessSchemaValidationError(errorMessage, validationException);
                 }
                 else
                 {
@@ -102,15 +103,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
             TextType text = new TextType();
             errorMessage.Text.Add(text);
 
-            if (th.Message == null)
+            if (string.IsNullOrWhiteSpace(th.Message))
             {
-                if (th.GetBaseException() != null)
+                if (th.InnerException != null)
                 {
                     text.TypedValue = th.GetBaseException().Message;
                 }
                 else
                 {
-                    if (th.GetType() == typeof(NullReferenceException))
+                    if (th is NullReferenceException)
                     {
                         text.TypedValue = "Null Reference Exception";
                     }

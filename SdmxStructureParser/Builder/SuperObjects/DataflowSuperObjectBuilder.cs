@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -68,11 +70,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="existingBeans">The existing beans.</param>
         /// <returns></returns>
         /// <exception cref="CrossReferenceException"></exception>
-        public IDataflowSuperObject Build(
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IDataflowSuperObject Build(
             IDataflowObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -89,7 +97,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             if (kfSuperBean == null)
             {
                 _log.Debug("No existing dsd super bean found, build new");
-                var keyFamily = retrievalManager.GetIdentifiableObject<IDataStructureObject>(dsdRef);
+                IDataStructureObject keyFamily = null;
+                if (retrievalManager != null)
+                {
+                    keyFamily = retrievalManager.GetIdentifiableObject<IDataStructureObject>(dsdRef);
+                }
+
                 if (keyFamily != null)
                 {
                     kfSuperBean = _dataStructureSuperObjectBuilder.Build(keyFamily, retrievalManager, existingBeans);

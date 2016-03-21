@@ -46,10 +46,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleFrom"/> is <see langword="null" />.</exception>
         public virtual void Assemble(Organisation assembleInto, IOrganisation assembleFrom)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             foreach (IContact currentContact in assembleFrom.Contacts)
             {
                 var contact = new ContactType();

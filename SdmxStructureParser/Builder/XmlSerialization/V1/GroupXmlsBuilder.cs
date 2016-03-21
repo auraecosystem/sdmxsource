@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -54,8 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// <returns>
         ///     The <see cref="GroupType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual GroupType Build(IGroup buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new GroupType();
             string str0 = buildFrom.Id;
             if (!string.IsNullOrWhiteSpace(str0))

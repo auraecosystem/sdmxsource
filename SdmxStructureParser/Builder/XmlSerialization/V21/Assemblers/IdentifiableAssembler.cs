@@ -23,9 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The identifiable bean assembler.
@@ -41,8 +44,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
-        public void AssembleIdentifiable(IdentifiableType assembleInto, IIdentifiableObject assembleFrom)
+        /// <exception cref="ArgumentNullException"><paramref name="assembleFrom"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
+        public void AssembleIdentifiable([ValidatedNotNull]IdentifiableType assembleInto, [ValidatedNotNull] IIdentifiableObject assembleFrom)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             if (this.HasAnnotations(assembleFrom))
             {
                 assembleInto.Annotations = new Annotations(this.GetAnnotationsType(assembleFrom));

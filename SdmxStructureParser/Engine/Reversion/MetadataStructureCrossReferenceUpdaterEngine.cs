@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
@@ -50,11 +51,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <returns>
         ///     The <see cref="IMetadataStructureDefinitionObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IMetadataStructureDefinitionObject UpdateReferences(
             IMetadataStructureDefinitionObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
             IMetadataStructureDefinitionMutableObject msdMutable = maintainable.MutableInstance;
             msdMutable.Version = newVersionNumber;
 

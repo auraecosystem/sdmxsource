@@ -70,10 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="categoryBeans">
         ///     category sdmxObjects to process
         /// </param>
-        protected internal void ProcessCategory(
-            ISdmxObjects beans, 
-            IList<CategoryType> categoryTypes, 
-            IList<ICategoryObject> categoryBeans)
+        protected internal void ProcessCategory(ISdmxObjects beans, IList<CategoryType> categoryTypes, IList<ICategoryObject> categoryBeans)
         {
             if (categoryTypes == null)
             {
@@ -104,10 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     // TODO this check doesn't exist in Java 0.9.4
                     if (processingCatBean != null)
                     {
-                        stack.Push(
-                            new KeyValuePair<IList<CategoryType>, IList<ICategoryObject>>(
-                                cat.Category, 
-                                processingCatBean.Items));
+                        stack.Push(new KeyValuePair<IList<CategoryType>, IList<ICategoryObject>>(cat.Category, processingCatBean.Items));
                         this.ProcessCategory(beans, cat, processingCatBean);
                     }
                 }
@@ -126,45 +120,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="categoryBean">
         ///     The category Bean.
         /// </param>
-        protected internal void ProcessCategory(
-            ISdmxObjects beans, 
-            CategoryType categoryType, 
-            ICategoryObject categoryBean)
+        protected internal void ProcessCategory(ISdmxObjects beans, CategoryType categoryType, ICategoryObject categoryBean)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
+            if (categoryType == null)
+            {
+                throw new ArgumentNullException("categoryType");
+            }
+
             if (categoryType.DataflowRef != null)
             {
                 foreach (DataflowRefType dataflowRefType in categoryType.DataflowRef)
                 {
-                    // use mutable for now until the following issue is fixed. 
-                    // http://www.metadatatechnology.com/mantis/view.php?id=1341
-                    ICategorisationMutableObject mutable = new CategorisationMutableCore();
-                    mutable.AgencyId = categoryBean.MaintainableParent.AgencyId;
-
-                    mutable.CategoryReference = categoryBean.AsReference;
-
-                    // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
-                    foreach (ITextTypeWrapper name in categoryBean.Names)
-                    {
-                        mutable.Names.Add(new TextTypeWrapperMutableCore(name));
-                    }
-
-                    mutable.StructureReference = dataflowRefType.URN != null
-                                                     ? new StructureReferenceImpl(dataflowRefType.URN)
-                                                     : new StructureReferenceImpl(
-                                                           dataflowRefType.AgencyID, 
-                                                           dataflowRefType.DataflowID, 
-                                                           dataflowRefType.Version, 
-                                                           SdmxStructureEnumType.Dataflow);
-                    mutable.Id = string.Format(
-                        CultureInfo.InvariantCulture, 
-                        "{0}_{1}", 
-                        mutable.CategoryReference.GetHashCode(), 
-                        mutable.StructureReference.GetHashCode());
-
-                    // TODO use MT fix in java when is done. Mantis ticket:
-                    // http://www.metadatatechnology.com/mantis/view.php?id=1341
-                    // sdmxObjects.AddCategorisation(new CategorisationObjectCore(categoryBean, dataflowRefType));
-                    beans.AddCategorisation(new CategorisationObjectCore(mutable));
+                    HandleDataflowCategorisation(beans, categoryBean, dataflowRefType);
                 }
             }
 
@@ -203,14 +175,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             this.ProcessCategory(beans, currentType.Category, categorySchemeObject.Items);
                         }
                     }
-                    catch (Exception th)
+                    catch (SdmxException th)
                     {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -257,11 +224,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 }
 
                                 mutable.StructureReference = currentDataflow.AsReference;
-                                mutable.Id = string.Format(
-                                    CultureInfo.InvariantCulture, 
-                                    "{0}_{1}", 
-                                    mutable.CategoryReference.GetHashCode(), 
-                                    mutable.StructureReference.GetHashCode());
+                                mutable.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", mutable.CategoryReference.GetHashCode(), mutable.StructureReference.GetHashCode());
 
                                 // TODO use MT fix in java when is done. Mantis ticket:
                                 // http://www.metadatatechnology.com/mantis/view.php?id=1341
@@ -271,14 +234,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             }
                         }
                     }
-                    catch (Exception th)
+                    catch (SdmxException th)
                     {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -313,56 +271,38 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             /* foreach */
                             foreach (CategoryRefType cateogryRefType in currentType.CategoryRef)
                             {
-                                beans.AddCategorisation(
-                                    new CategorisationObjectCore(currentMetadataflow, cateogryRefType));
+                                beans.AddCategorisation(new CategorisationObjectCore(currentMetadataflow, cateogryRefType));
                             }
                         }
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
         }
 
         /// <summary>
-        ///     Process the  metadata structure definitions.
+        /// Process the  metadata structure definitions.
         /// </summary>
-        /// <param name="metadataStructureDefinitionsType">
-        ///     The metadata structure definitions type.
-        /// </param>
-        /// <exception cref="UnsupportedException">
-        ///     Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
-        /// </exception>
-        protected internal void ProcessMetadataStructureDefinitions(
-            MetadataStructureDefinitionsType metadataStructureDefinitionsType, 
-            ISdmxObjects beans, 
-            ISet<Uri> urns)
+        /// <param name="metadataStructureDefinitionsType">The metadata structure definitions type.</param>
+        /// <param name="beans">The beans.</param>
+        /// <param name="urns">The urns.</param>
+        protected internal void ProcessMetadataStructureDefinitions(MetadataStructureDefinitionsType metadataStructureDefinitionsType, ISdmxObjects beans, ISet<Uri> urns)
         {
-            if (metadataStructureDefinitionsType != null
-                && metadataStructureDefinitionsType.MetadataStructureDefinition != null)
+            if (metadataStructureDefinitionsType != null && metadataStructureDefinitionsType.MetadataStructureDefinition != null)
             {
                 foreach (MetadataStructureDefinitionType currentType in
                     metadataStructureDefinitionsType.MetadataStructureDefinition)
                 {
                     try
                     {
-                        AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
+                        this.AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
                     }
-                    catch (Exception ex)
+                    catch (SdmxException ex)
                     {
-                        throw new MaintainableObjectException(
-                            ex, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(ex, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -394,14 +334,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                     }
-                    catch (Exception th)
+                    catch (SdmxException th)
                     {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -435,20 +370,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType0));
                 }
-                catch (Exception th1)
+                catch (SdmxException th1)
                 {
-                    throw new MaintainableObjectException(
-                        th1, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                        currentType0.agencyID, 
-                        currentType0.id, 
-                        currentType0.version);
+                    throw new MaintainableObjectException(th1, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), currentType0.agencyID, currentType0.id, currentType0.version);
                 }
             }
 
             // CONCEPTS
-            IDictionary<string, IList<ConceptType>> conceptAgencyMap =
-                new Dictionary<string, IList<ConceptType>>(StringComparer.Ordinal);
+            IDictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>(StringComparer.Ordinal);
             {
                 /* foreach */
                 foreach (ConceptType currentType2 in structures.Concept)
@@ -469,12 +398,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 try
                 {
-                    this.AddIfNotDuplicateURN(
-                        beans, 
-                        urns, 
-                        new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
+                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
                 }
-                catch (Exception th3)
+                catch (SdmxException th3)
                 {
                     throw new MaintainableObjectException(
                         th3, 
@@ -501,10 +427,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="MaintainableObjectException">
         ///     Duplicate URN
         /// </exception>
-        protected void ProcessHierarchicalCodelists(
-            HierarchicalCodelistsType hierarchicalCodelistsType, 
-            ISdmxObjects beans, 
-            ISet<Uri> urns)
+        protected void ProcessHierarchicalCodelists(HierarchicalCodelistsType hierarchicalCodelistsType, ISdmxObjects beans, ISet<Uri> urns)
         {
             if (hierarchicalCodelistsType != null && hierarchicalCodelistsType.HierarchicalCodelist != null)
             {
@@ -515,7 +438,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType4));
                     }
-                    catch (Exception th5)
+                    catch (SdmxException th5)
                     {
                         throw new MaintainableObjectException(
                             th5, 
@@ -556,8 +479,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         //// Please do not change unless you are sure.
                         if (CrossSectionalUtil.IsCrossSectional(currentType))
                         {
-                            ICrossSectionalDataStructureObject xsdBean =
-                                new CrossSectionalDataStructureObjectCore(currentType);
+                            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
                             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
                             if (currentType.Components.CrossSectionalMeasure.Count > 0)
                             {
@@ -565,12 +487,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 ICrossSectionalMeasureMutableObject xsMutable = mutable.CrossSectionalMeasures[0];
                                 IStructureReference conceptRef = xsMutable.ConceptRef;
 
-                                IDictionary<string, IStructureReference> mapping =
-                                    mutable.MeasureDimensionCodelistMapping;
-                                IStructureReference cocneptSchemeRef =
-                                    new StructureReferenceImpl(
-                                        conceptRef.MaintainableReference, 
-                                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                                IDictionary<string, IStructureReference> mapping = mutable.MeasureDimensionCodelistMapping;
+                                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(conceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
 
                                 /* foreach */
                                 foreach (IDimensionMutableObject dim in mutable.Dimensions)
@@ -594,14 +512,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
                         }
                     }
-                    catch (Exception th7)
+                    catch (SdmxException th7)
                     {
-                        throw new MaintainableObjectException(
-                            th7, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th7, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -622,10 +535,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="MaintainableObjectException">
         ///     Duplicate URN
         /// </exception>
-        protected void ProcessOrganisationSchemes(
-            OrganisationSchemesType organisationSchemesType, 
-            ISdmxObjects beans, 
-            ISet<Uri> urns)
+        /// <exception cref="SdmxSemmanticException">Invalid Organisation Scheme.</exception>
+        protected void ProcessOrganisationSchemes(OrganisationSchemesType organisationSchemesType, ISdmxObjects beans, ISet<Uri> urns)
         {
             if (organisationSchemesType != null)
             {
@@ -684,13 +595,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
 
                     // If the organisation scheme contains no elements, then this is an error
-                    if (currentType10.Agencies.Count == 0 && currentType10.DataConsumers.Count == 0
-                        && currentType10.DataProviders.Count == 0)
+                    if (currentType10.Agencies.Count == 0 && currentType10.DataConsumers.Count == 0 && currentType10.DataProviders.Count == 0)
                     {
-                        throw new SdmxSemmanticException(
-                            ExceptionCode.StructureInvalidOrganisationSchemeNoContent, 
-                            currentType10.agencyID, 
-                            currentType10.id);
+                        throw new SdmxSemmanticException(ExceptionCode.StructureInvalidOrganisationSchemeNoContent, currentType10.agencyID, currentType10.id);
                     }
                 }
             }
@@ -722,14 +629,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType14));
                     }
-                    catch (Exception th15)
+                    catch (SdmxSemmanticException th15)
                     {
-                        throw new MaintainableObjectException(
-                            th15, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
-                            currentType14.agencyID, 
-                            currentType14.id, 
-                            currentType14.version);
+                        throw new MaintainableObjectException(th15, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), currentType14.agencyID, currentType14.id, currentType14.version);
                     }
                 }
             }
@@ -750,10 +652,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="MaintainableObjectException">
         ///     Duplicate URN
         /// </exception>
-        protected void ProcessReportingTaxonomies(
-            ReportingTaxonomiesType reportingTaxonomiesType, 
-            ISdmxObjects beans, 
-            ISet<Uri> urns)
+        protected void ProcessReportingTaxonomies(ReportingTaxonomiesType reportingTaxonomiesType, ISdmxObjects beans, ISet<Uri> urns)
         {
             if (reportingTaxonomiesType != null && reportingTaxonomiesType.ReportingTaxonomy != null)
             {
@@ -764,7 +663,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType16));
                     }
-                    catch (Exception th17)
+                    catch (SdmxException th17)
                     {
                         throw new MaintainableObjectException(
                             th17, 
@@ -803,17 +702,44 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType18));
                     }
-                    catch (Exception th19)
+                    catch (SdmxException th19)
                     {
-                        throw new MaintainableObjectException(
-                            th19, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
-                            currentType18.agencyID, 
-                            currentType18.id, 
-                            currentType18.version);
+                        throw new MaintainableObjectException(th19, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), currentType18.agencyID, currentType18.id, currentType18.version);
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Handles the dataflow categorisation.
+        /// </summary>
+        /// <param name="beans">The beans.</param>
+        /// <param name="categoryBean">The category bean.</param>
+        /// <param name="dataflowRefType">Type of the dataflow reference.</param>
+        private static void HandleDataflowCategorisation(ISdmxObjects beans, ICategoryObject categoryBean, DataflowRefType dataflowRefType)
+        {
+            // use mutable for now until the following issue is fixed. 
+            // http://www.metadatatechnology.com/mantis/view.php?id=1341
+            ICategorisationMutableObject mutable = new CategorisationMutableCore();
+            mutable.AgencyId = categoryBean.MaintainableParent.AgencyId;
+
+            mutable.CategoryReference = categoryBean.AsReference;
+
+            // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
+            foreach (ITextTypeWrapper name in categoryBean.Names)
+            {
+                mutable.Names.Add(new TextTypeWrapperMutableCore(name));
+            }
+
+            mutable.StructureReference = dataflowRefType.URN != null
+                                             ? new StructureReferenceImpl(dataflowRefType.URN)
+                                             : new StructureReferenceImpl(dataflowRefType.AgencyID, dataflowRefType.DataflowID, dataflowRefType.Version, SdmxStructureEnumType.Dataflow);
+            mutable.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", mutable.CategoryReference.GetHashCode(), mutable.StructureReference.GetHashCode());
+
+            // TODO use MT fix in java when is done. Mantis ticket:
+            // http://www.metadatatechnology.com/mantis/view.php?id=1341
+            // sdmxObjects.AddCategorisation(new CategorisationObjectCore(categoryBean, dataflowRefType));
+            beans.AddCategorisation(new CategorisationObjectCore(mutable));
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////

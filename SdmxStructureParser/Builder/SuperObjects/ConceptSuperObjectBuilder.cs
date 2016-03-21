@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -41,9 +43,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     /// </summary>
     public class ConceptSuperObjectBuilder : StructureBuilder<IConceptSuperObject, IConceptObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(ConceptSuperObjectBuilder));
 
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
         /// <summary>
@@ -52,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public ConceptSuperObjectBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -63,11 +70,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
-        public IConceptSuperObject Build(
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The <see cref="IConceptSuperObject"/>.</returns>
+        /// <exception cref="CrossReferenceException">Could not find artefact.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom" /> is <see langword="null" />.</exception>
+        public override IConceptSuperObject Build(
             IConceptObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -86,7 +107,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 if (codelistSuperBean == null)
                 {
                     _log.Debug("no existing super bean found build new : " + codelistRef);
-                    var codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
+                    ICodelistObject codelist = null;
+                    if (retrievalManager != null)
+                    {
+                        codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
+                    }
 
                     if (codelist == null)
                     {

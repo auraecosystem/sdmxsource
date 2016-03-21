@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -34,20 +35,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public abstract class ComponentCrossReferenceUpdater : RepresentationCrossReferenceUpdater
     {
         /// <summary>
-        ///     The update component referneces.
+        /// Updates the component references.
         /// </summary>
-        /// <typeparam name="T">
-        /// </typeparam>
-        /// <param name="components">
-        ///     The components.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
+        /// <typeparam name="T">The component mutable object type</typeparam>
+        /// <param name="components">The components.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="components"/> is <see langword="null" />.</exception>
         public void UpdateComponentReferneces<T>(
             IEnumerable<T> components, 
             IDictionary<IStructureReference, IStructureReference> updateReferences) where T : IComponentMutableObject
         {
+            if (components == null)
+            {
+                throw new ArgumentNullException("components");
+            }
+
             foreach (T currentComponent in components)
             {
                 UpdateComponentReferneces(currentComponent, updateReferences);
@@ -55,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         }
 
         /// <summary>
-        ///     The update component referneces.
+        ///     The update component references.
         /// </summary>
         /// <param name="component">
         ///     The component.
@@ -63,10 +65,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="component"/> is <see langword="null" />.</exception>
         public void UpdateComponentReferneces(
             IComponentMutableObject component, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
+            if (component == null)
+            {
+                throw new ArgumentNullException("component");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
             // Update the concept reference
             IStructureReference mapTo = updateReferences[component.ConceptRef];
             if (mapTo != null)

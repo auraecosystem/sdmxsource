@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -115,11 +117,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             return null;
         }
 
+        /// <summary>
+        /// Gets the concept.
+        /// </summary>
+        /// <param name="componentBean">The component bean.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The <see cref="IConceptSuperObject"/></returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="componentBean"/> or <paramref name="retrievalManager"/> is null.</exception>
+        /// <exception cref="CrossReferenceException">Could not find concept bean to build concept super bean from</exception>
         internal IConceptSuperObject GetConcept(
             IComponent componentBean, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (componentBean == null)
+            {
+                throw new ArgumentNullException("componentBean");
+            }
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();

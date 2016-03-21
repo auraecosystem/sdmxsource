@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     The v 2 helper.
     /// </summary>
-    public class V2Helper
+    public static class V2Helper
     {
         /// <summary>
         ///     The ref.
@@ -39,14 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private static int refNumber = 1;
 
         /// <summary>
-        ///     Sets the header.
+        /// Sets the header.
         /// </summary>
-        public static RegistryInterfaceType Header
+        /// <param name="value">The value.</param>
+        public static void SetHeader(RegistryInterfaceType value)
         {
-            set
-            {
-                SetHeader(value, null);
-            }
+            SetHeader(value, null);
         }
 
         /// <summary>
@@ -58,8 +56,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="sdmxObjects">
         ///     The beans.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="regInterface"/> is <see langword="null" />.</exception>
         public static void SetHeader(RegistryInterfaceType regInterface, ISdmxObjects sdmxObjects)
         {
+            if (regInterface == null)
+            {
+                throw new ArgumentNullException("regInterface");
+            }
+
             var header = new HeaderType();
             regInterface.Header = header;
             SetHeader(header, sdmxObjects);
@@ -74,8 +78,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="sdmxObjects">
         ///     The beans.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="header"/> is <see langword="null" />.</exception>
         public static void SetHeader(HeaderType header, ISdmxObjects sdmxObjects)
         {
+            if (header == null)
+            {
+                throw new ArgumentNullException("header");
+            }
+
             header.ID = "IDREF" + refNumber;
             refNumber++;
             header.Test = false;

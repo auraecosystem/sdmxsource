@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The abstract item scheme map codelistRef assembler.
@@ -43,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
-        public void AssembleSchemeMap(ItemSchemeMapType assembleInto, IItemSchemeMapObject assembleFrom)
+        public void AssembleSchemeMap([ValidatedNotNull]ItemSchemeMapType assembleInto, [ValidatedNotNull]IItemSchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
             this.AssembleMap(assembleInto, assembleFrom);

@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -42,8 +44,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleFrom"/> is <see langword="null" />.</exception>
         public virtual void Assemble(IncludedCodelistReferenceType assembleInto, ICodelistRef assembleFrom)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             // Populate it from inherited super
             ICrossReference codelistReference = assembleFrom.CodelistReference;
             if (codelistReference != null)

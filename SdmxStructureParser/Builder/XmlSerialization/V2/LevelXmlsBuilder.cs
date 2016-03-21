@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -44,8 +45,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="buildFrom">
         ///     The build from.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public void BuildList(HierarchyType hierarchyType, ILevelObject buildFrom)
         {
+            if (hierarchyType == null)
+            {
+                throw new ArgumentNullException("hierarchyType");
+            }
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             int order = 1;
             do
             {

@@ -23,9 +23,12 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The component assembler.
@@ -53,8 +56,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="buildFrom">
         ///     The build from.
         /// </param>
-        public void AssembleComponent(ComponentType builtObj, IComponent buildFrom)
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public void AssembleComponent([ValidatedNotNull]ComponentType builtObj, [ValidatedNotNull]IComponent buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             this.AssembleIdentifiable(builtObj, buildFrom);
             if (buildFrom.ConceptRef != null)
             {

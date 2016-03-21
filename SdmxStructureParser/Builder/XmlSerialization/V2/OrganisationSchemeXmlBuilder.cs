@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -50,8 +51,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="OrganisationSchemeType" /> from <paramref name="dataProviderSchemeBean" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataProviderSchemeBean"/> is <see langword="null" />.</exception>
         public OrganisationSchemeType Build(IDataProviderScheme dataProviderSchemeBean)
         {
+            if (dataProviderSchemeBean == null)
+            {
+                throw new ArgumentNullException("dataProviderSchemeBean");
+            }
+
             OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataProviderSchemeBean);
             if (dataProviderSchemeBean.Items.Count > 0)
             {
@@ -149,6 +156,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         private OrganisationSchemeType GetOrganisationSchemeType(IMaintainableObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new OrganisationSchemeType();
 
             string value = buildFrom.AgencyId;

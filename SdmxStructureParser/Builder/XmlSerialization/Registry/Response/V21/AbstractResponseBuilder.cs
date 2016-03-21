@@ -57,8 +57,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="datasourceType">
         ///     The <see cref="DataSourceType" />
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasourceBean"/> is <see langword="null" />.</exception>
         public void AddDatasource(IDataSource datasourceBean, DataSourceType datasourceType)
         {
+            if (datasourceBean == null)
+            {
+                throw new ArgumentNullException("datasourceBean");
+            }
+
+            if (datasourceType == null)
+            {
+                throw new ArgumentNullException("datasourceType");
+            }
+
             if (datasourceBean.SimpleDatasource)
             {
                 datasourceType.SimpleDataSource.Add(datasourceBean.DataUrl);
@@ -91,8 +102,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="exception">
         ///     The exception.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="statusMessage"/> is <see langword="null" />.</exception>
         public void AddStatus(StatusMessageType statusMessage, Exception exception)
         {
+            if (statusMessage == null)
+            {
+                throw new ArgumentNullException("statusMessage");
+            }
+
             // FUNC 2.1 Where is the status attribute?
             if (exception == null)
             {

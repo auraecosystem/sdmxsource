@@ -56,32 +56,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         private static readonly ResolutionSettings _retriervalSettings =
             new ResolutionSettings(ResolveExternalSetting.DoNotResolve, ResolveCrossReferences.DoNotResolve, 0);
 
-        private IReadableDataLocationFactory _readableDataLocationFactory;
+        /// <summary>
+        /// The _readable data location factory
+        /// </summary>
+        private readonly IReadableDataLocationFactory _readableDataLocationFactory;
 
         /// <summary>
         ///     The structure parsing manager.
         /// </summary>
-        private IStructureParsingManager _structureParsingManager;
+        private readonly IStructureParsingManager _structureParsingManager;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ExternalReferenceManager"/> class.
         /// </summary>
-        public IReadableDataLocationFactory ReadableDataLocationFactory
+        /// <param name="readableDataLocationFactory">The readable data location factory.</param>
+        /// <param name="structureParsingManager">The structure parsing manager.</param>
+        public ExternalReferenceManager(IReadableDataLocationFactory readableDataLocationFactory, IStructureParsingManager structureParsingManager)
         {
-            set
-            {
-                this._readableDataLocationFactory = value;
-            }
-        }
-
-        /// <summary>
-        ///     Sets the structure parsing manager.
-        /// </summary>
-        public IStructureParsingManager StructureParsingManager
-        {
-            set
-            {
-                this._structureParsingManager = value;
-            }
+            this._readableDataLocationFactory = readableDataLocationFactory;
+            this._structureParsingManager = structureParsingManager;
         }
 
         /// <summary>

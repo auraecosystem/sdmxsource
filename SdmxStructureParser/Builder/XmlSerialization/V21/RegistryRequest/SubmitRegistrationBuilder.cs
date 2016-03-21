@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
         {
             var registryInterface = new RegistryInterface();
             RegistryInterfaceType interfaceType = registryInterface.Content;
-            V21Helper.Header = interfaceType;
+            V21Helper.SetHeader(interfaceType);
             var submitRegistrationRequest = new SubmitRegistrationsRequestType();
             interfaceType.SubmitRegistrationsRequest = submitRegistrationRequest;
 

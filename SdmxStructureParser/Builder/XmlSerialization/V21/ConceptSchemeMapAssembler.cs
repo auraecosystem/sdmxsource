@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -69,6 +71,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </returns>
         protected internal override LocalItemRefBaseType CreateItemRef(LocalItemReferenceType itemReferenceType)
         {
+            if (itemReferenceType == null)
+            {
+                throw new ArgumentNullException("itemReferenceType");
+            }
+
             var refBase = new LocalConceptRefType();
             itemReferenceType.SetTypedRef(refBase);
             return refBase;
@@ -85,6 +92,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </returns>
         protected internal override ItemAssociationType CreateNewMap(ItemSchemeMapType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var conceptMap = new ConceptMap();
             assembleInto.ItemAssociation.Add(conceptMap);
             return conceptMap.Content;
@@ -102,6 +114,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         protected internal override LocalItemReferenceType CreateSourceItemReference(
             ItemAssociationType itemAssociation)
         {
+            if (itemAssociation == null)
+            {
+                throw new ArgumentNullException("itemAssociation");
+            }
+
             var referenceType = new LocalConceptReferenceType();
             itemAssociation.Source = referenceType;
             return referenceType;
@@ -119,6 +136,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         protected internal override LocalItemReferenceType CreateTargetItemReference(
             ItemAssociationType itemAssociation)
         {
+            if (itemAssociation == null)
+            {
+                throw new ArgumentNullException("itemAssociation");
+            }
+
             var referenceType = new LocalConceptReferenceType();
             itemAssociation.Target = referenceType;
             return referenceType;
@@ -144,8 +166,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeRefBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeRefBaseType CreateRef(ItemSchemeReferenceBaseType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var refBase = new ConceptSchemeRefType();
             assembleInto.SetTypedRef(refBase);
             return refBase;
@@ -160,8 +188,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeReferenceBaseType CreateSourceReference(ItemSchemeMapType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var referenceType = new ConceptSchemeReferenceType();
             assembleInto.Source = referenceType;
             return referenceType;
@@ -176,8 +210,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeReferenceBaseType CreateTargetReference(ItemSchemeMapType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var referenceType = new ConceptSchemeReferenceType();
             assembleInto.Target = referenceType;
             return referenceType;

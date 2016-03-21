@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
             if (!ObjectUtil.ValidCollection(registrations))

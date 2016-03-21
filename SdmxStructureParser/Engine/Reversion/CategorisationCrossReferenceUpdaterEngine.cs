@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
@@ -49,11 +50,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <returns>
         ///     The <see cref="ICategorisationObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public ICategorisationObject UpdateReferences(
             ICategorisationObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
             ICategorisationMutableObject categorisationMutable = maintainable.MutableInstance;
 
             IStructureReference target = updateReferences[categorisationMutable.CategoryReference];

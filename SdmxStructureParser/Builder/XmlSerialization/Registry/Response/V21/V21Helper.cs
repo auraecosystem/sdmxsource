@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     v the 21 helper.
     /// </summary>
-    public class V21Helper
+    public static class V21Helper
     {
         /// <summary>
         ///     The ref.
@@ -40,14 +40,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private static int refNumber = 1;
 
         /// <summary>
-        ///     Sets the header.
+        /// Sets the header.
         /// </summary>
-        public static RegistryInterfaceType Header
+        /// <param name="value">The value.</param>
+        public static void SetHeader(RegistryInterfaceType value)
         {
-            set
-            {
-                SetHeader(value, null, null);
-            }
+            SetHeader(value, null, null);
         }
 
         /// <summary>

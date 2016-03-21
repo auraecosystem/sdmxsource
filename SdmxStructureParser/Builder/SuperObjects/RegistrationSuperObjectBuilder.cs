@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -33,11 +35,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     RegistrationSuperObjectBuilder
+    ///     Registration SuperObject Builder
     /// </summary>
     public class RegistrationSuperObjectBuilder : StructureBuilder<IRegistrationSuperObject, IRegistrationObject>
     {
-        // @Autowired 
+        /// <summary>
+        /// The _provision super object builder
+        /// </summary>
         private readonly ProvisionSuperObjectBuilder _provisionSuperObjectBuilder;
 
         /// <summary>
@@ -57,20 +61,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
-        // @Override
         /// <summary>
-        ///     Builds the specified build from.
+        /// Builds the specified build from.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException"></exception>
-        public IRegistrationSuperObject Build(
+        /// <returns>The <see cref="IRegistrationSuperObject" /></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IRegistrationSuperObject Build(
             IRegistrationObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -85,13 +92,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             if (provisionSuperBean == null)
             {
-                var provision = retrievalManager.GetIdentifiableObject<IProvisionAgreementObject>(provRef);
+                IProvisionAgreementObject provision = null;
+                if (retrievalManager != null)
+                {
+                    provision = retrievalManager.GetIdentifiableObject<IProvisionAgreementObject>(provRef);
+                }
+
                 if (provision == null)
                 {
                     throw new CrossReferenceException(buildFrom.ProvisionAgreementRef);
                 }
 
-                provisionSuperBean = _provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
+                    provisionSuperBean = this._provisionSuperObjectBuilder.Build(provision, retrievalManager, existingBeans);
                 existingBeans.AddProvision(provisionSuperBean);
             }
 

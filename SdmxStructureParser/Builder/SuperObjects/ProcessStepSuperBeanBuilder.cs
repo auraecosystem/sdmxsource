@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
     using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -61,10 +62,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <returns></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public IProcessStepSuperObject Build(
             IProcessStepObject buildFrom, 
             IIdentifiableRetrievalManager retrievalManager)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var input =
                 buildFrom.Input.Select(
                     inputOutputObject => _inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))

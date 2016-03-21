@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     public class PrimaryMeasureSuperObjectBuilder :
         ComponentSuperObjectBuilder<IPrimaryMeasureSuperObject, IPrimaryMeasure>
     {
-        public IPrimaryMeasureSuperObject Build(
+        public override IPrimaryMeasureSuperObject Build(
             IPrimaryMeasure buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)

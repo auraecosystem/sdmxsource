@@ -23,8 +23,10 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Security;
     using System.Xml;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
@@ -58,15 +60,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         /// <returns>
         ///     list of <typeparamref name="T" /> from <paramref name="buildFrom" />
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxSemmanticException">
         ///     <paramref name="buildFrom" />
         ///     Not XML or parsing error
         /// </exception>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         ///     Unsupported SDMX version
         /// </exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="OutOfMemoryException">There is insufficient memory to allocate a buffer for the returned string. </exception>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
         public virtual IList<T> Build(IReadableDataLocation buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             // 2. Validate the response is XML 
             if (!XmlUtil.IsXML(buildFrom))
             {

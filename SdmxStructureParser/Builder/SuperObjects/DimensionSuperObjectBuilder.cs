@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
@@ -35,11 +37,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     /// </summary>
     public class DimensionSuperObjectBuilder : ComponentSuperObjectBuilder<IDimensionSuperObject, IDimension>
     {
-        public IDimensionSuperObject Build(
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IDimensionSuperObject Build(
             IDimension buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();

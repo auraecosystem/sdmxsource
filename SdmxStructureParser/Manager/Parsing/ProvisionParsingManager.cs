@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Xml;
@@ -72,8 +73,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The Provisions from <paramref name="dataLocation" />
         /// </returns>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
+        /// </exception>
         public virtual IList<IProvisionAgreementObject> ParseXML(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
             SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
             XMLParser.ValidateXml(dataLocation, schemaVersion);
             Stream stream = dataLocation.InputStream;

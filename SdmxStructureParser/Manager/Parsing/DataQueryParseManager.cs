@@ -26,7 +26,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Security;
     using System.Text.RegularExpressions;
+    using System.Xml;
 
     using log4net;
 
@@ -83,10 +85,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
         }
 
+        /// <summary>
+        /// Builds the complex data query.
+        /// </summary>
+        /// <param name="dataQueryLocation">The data query location.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
+        /// <returns>The <see cref="IList{IComplexDataQuery}"/></returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="dataQueryLocation"/>   is null.</exception>
+        /// <exception cref="System.ArgumentException">
+        /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
+        /// or
+        /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">buildComplexDataQuery in version  + schemaVersion</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML.</exception>
         public IList<IComplexDataQuery> BuildComplexDataQuery(
             IReadableDataLocation dataQueryLocation, 
             ISdmxObjectRetrievalManager beanRetrievalManager)
         {
+            if (dataQueryLocation == null)
+            {
+                throw new ArgumentNullException("dataQueryLocation");
+            }
+
             _log.Debug("DataParseManagerImpl.buildComplexDataQuery");
 
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
@@ -185,10 +208,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     a <see cref="IDataQuery" /> list
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataQueryLocation"/> is <see langword="null" />.</exception>
         public IList<IDataQuery> BuildDataQuery(
             ISdmxXmlStream dataQueryLocation, 
             ISdmxObjectRetrievalManager beanRetrievalManager)
         {
+            if (dataQueryLocation == null)
+            {
+                throw new ArgumentNullException("dataQueryLocation");
+            }
+
             if (!dataQueryLocation.HasReader)
             {
                 throw new ArgumentException("ISdmxXmlStream doesnt have a Reader", "dataQueryLocation");
@@ -227,10 +256,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The <see cref="IDataQuery" /> from <paramref name="query" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="query"/> is <see langword="null" />.</exception>
         public virtual IDataQuery ParseRestQuery(string query, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
+            if (query == null)
+            {
+                throw new ArgumentNullException("query");
+            }
+
             // NOTE fixed MT bug Data -> data
-            if (!query.ToLower().StartsWith("data/"))
+            if (!query.StartsWith("data/", StringComparison.OrdinalIgnoreCase))
             {
                 throw new SdmxSemmanticException("Expecting REST Query for Data to start with 'Data/'");
             }

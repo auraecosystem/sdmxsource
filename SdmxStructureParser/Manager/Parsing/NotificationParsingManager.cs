@@ -77,8 +77,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The <see cref="INotificationEvent" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
         public virtual INotificationEvent CreateNotificationEvent(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
             INotificationEvent notificationEvent;
 

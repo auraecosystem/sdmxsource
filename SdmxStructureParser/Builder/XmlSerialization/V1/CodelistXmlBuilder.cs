@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -60,8 +61,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// <returns>
         ///     The <see cref="CodeListType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual CodeListType Build(ICodelistObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new CodeListType();
             string str0 = buildFrom.AgencyId;
             if (!string.IsNullOrWhiteSpace(str0))

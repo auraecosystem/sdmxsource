@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     The v 1 helper.
     /// </summary>
-    public class V1Helper
+    public static class V1Helper
     {
         /// <summary>
         ///     The reference.

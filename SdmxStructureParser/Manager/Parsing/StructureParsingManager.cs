@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The external reference manager.
         /// </summary>
-        private readonly IExternalReferenceManager _externalReferenceManager = new ExternalReferenceManager();
+        private readonly IExternalReferenceManager _externalReferenceManager;
 
         /// <summary>
         ///     The structure parser factory
@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
         /// </summary>
         public StructureParsingManager()
-            : this(null)
+            : this((IStructureParserFactory[])null)
         {
         }
 
@@ -110,6 +110,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory);
             }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
+        /// </summary>
+        /// <param name="externalReferenceManager">The <see cref="IExternalReferenceManager"/></param>
+        /// <param name="structureParserFactory">
+        ///     The structure writer factory. If set to null the default factory will be used:
+        ///     <see cref="SdmxStructureParserFactory" />
+        /// </param>
+        public StructureParsingManager(IExternalReferenceManager externalReferenceManager, params IStructureParserFactory[] structureParserFactory) : this(structureParserFactory)
+        {
+            this._externalReferenceManager = externalReferenceManager;
         }
 
         /// <summary>

@@ -47,8 +47,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="Error" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="exception"/> is <see langword="null" />.</exception>
         public Error BuildErrorResponse(Exception exception)
         {
+            if (exception == null)
+            {
+                throw new ArgumentNullException("exception");
+            }
+
             var errorDoc = new Error();
             ErrorType error = errorDoc.Content;
 
@@ -87,8 +93,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="Error" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="errorCode"/> is <see langword="null" />.</exception>
         public Error BuildErrorResponse(SdmxErrorCode errorCode)
         {
+            if (errorCode == null)
+            {
+                throw new ArgumentNullException("errorCode");
+            }
+
             var errorDoc = new Error();
             ErrorType error = errorDoc.Content;
 

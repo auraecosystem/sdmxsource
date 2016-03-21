@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryStructureResponseType();
             regInterface.QueryStructureResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;

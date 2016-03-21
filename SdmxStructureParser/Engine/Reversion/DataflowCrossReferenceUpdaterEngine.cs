@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -35,25 +36,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public class DataflowCrossReferenceUpdaterEngine : IDataflowCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        /// Updates the references.
         /// </summary>
-        /// <param name="maintainable">
-        ///     The maintainable.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        ///     The new version number.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IDataflowObject" />.
-        /// </returns>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IDataflowObject" />.</returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="maintainable"/> or <paramref name="updateReferences"/> is null.</exception>
         public IDataflowObject UpdateReferences(
             IDataflowObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
             IDataflowMutableObject df = maintainable.MutableInstance;
             df.Version = newVersionNumber;
 

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -50,11 +51,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <returns>
         ///     The <see cref="IDataStructureObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IDataStructureObject UpdateReferences(
             IDataStructureObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             IDataStructureMutableObject dsd = maintainable.MutableInstance;
             dsd.Version = newVersionNumber;
 

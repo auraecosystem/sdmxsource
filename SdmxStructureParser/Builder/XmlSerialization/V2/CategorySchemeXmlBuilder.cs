@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -52,8 +53,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="CategorySchemeType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public CategorySchemeType Build(ICategorySchemeObject buildFrom, ISet<ICategorisationObject> categorisations)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new CategorySchemeType();
             string value = buildFrom.AgencyId;
             if (!string.IsNullOrWhiteSpace(value))

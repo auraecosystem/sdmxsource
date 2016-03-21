@@ -30,24 +30,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     AttributeSuperObjectBuilder
+    ///     Attribute Super Object Builder
     /// </summary>
     public class AttributeSuperObjectBuilder : ComponentSuperObjectBuilder<IAttributeSuperObject, IAttributeObject>
     {
         /// <summary>
-        ///     Builds the specified build from.
+        /// Builds the specified build from.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        public IAttributeSuperObject Build(
+        /// <returns>The <see cref="IAttributeSuperObject"/>.</returns>
+        public override IAttributeSuperObject Build(
             IAttributeObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
-            var codelistBean = GetCodelist(buildFrom, retrievalManager, existingBeans);
-            var conceptSuperBean = GetConcept(buildFrom, retrievalManager, existingBeans);
+            var codelistBean = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var conceptSuperBean = this.GetConcept(buildFrom, retrievalManager, existingBeans);
             return new AttributeSuperObject(buildFrom, codelistBean, conceptSuperBean);
         }
     }

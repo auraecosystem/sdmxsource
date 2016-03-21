@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The abstract scheme map bean assembler.
@@ -41,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
-        public void AssembleMap(ItemSchemeMapType assembleInto, ISchemeMapObject assembleFrom)
+        public void AssembleMap([ValidatedNotNull]ItemSchemeMapType assembleInto, [ValidatedNotNull]ISchemeMapObject assembleFrom)
         {
             // Populate it from inherited super
             this.AssembleNameable(assembleInto, assembleFrom);

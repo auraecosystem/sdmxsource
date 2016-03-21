@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
@@ -75,8 +77,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeRefBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeRefBaseType CreateRef(ItemSchemeReferenceBaseType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
             var refType = new CodelistRefType();
             assembleInto.SetTypedRef(refType);
             return refType;
@@ -91,8 +98,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeReferenceBaseType CreateSourceReference(ItemSchemeMapType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var source = new CodelistReferenceType();
             assembleInto.Source = source;
 
@@ -108,8 +121,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         protected override ItemSchemeReferenceBaseType CreateTargetReference(ItemSchemeMapType assembleInto)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
             var targetReference = new CodelistReferenceType();
             assembleInto.Target = targetReference;
 

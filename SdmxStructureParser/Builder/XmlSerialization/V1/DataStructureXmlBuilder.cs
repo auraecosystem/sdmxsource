@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -74,16 +75,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         }
 
         /// <summary>
-        ///     The build.
+        /// Builds an object of type <see cref="KeyFamilyType" />
         /// </summary>
-        /// <param name="buildFrom">
-        ///     The build from.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="KeyFamilyType" />.
-        /// </returns>
+        /// <param name="buildFrom">The build from.</param>
+        /// <returns>The <see cref="KeyFamilyType" />.</returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="buildFrom"/> is null.</exception>
         public virtual KeyFamilyType Build(IDataStructureObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new KeyFamilyType();
             string str0 = buildFrom.AgencyId;
             if (!string.IsNullOrWhiteSpace(str0))

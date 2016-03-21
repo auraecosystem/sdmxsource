@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
@@ -52,8 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// <returns>
         ///     The <see cref="PrimaryMeasureType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual PrimaryMeasureType Build(IPrimaryMeasure buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new PrimaryMeasureType();
 
             if (this.HasAnnotations(buildFrom))

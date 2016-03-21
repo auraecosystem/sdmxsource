@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             var queryResult = new QueryResultType();
             returnType.QueryResult.Add(queryResult);
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             if (!ObjectUtil.ValidCollection(registrations))
             {

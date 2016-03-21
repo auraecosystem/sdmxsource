@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -98,11 +99,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                 retrievalManager);
         }
 
+        /// <summary>
+        /// Updates the references of the given maintainable and reversions the maintainable structure
+        /// </summary>
+        /// <param name="maintianable">The maintianable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IMaintainableObject" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintianable" /> is <see langword="null" />.</exception>
         public IMaintainableObject UdpateReferences(
             IMaintainableObject maintianable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
+            if (maintianable == null)
+            {
+                throw new ArgumentNullException("maintianable");
+            }
             switch (maintianable.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.AttachmentConstraint:

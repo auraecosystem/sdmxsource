@@ -52,6 +52,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </param>
         protected internal void AddIfNotDuplicateURN(ISdmxObjects beans, ISet<Uri> urns, IIdentifiableObject bean)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
+            if (urns == null)
+            {
+                throw new ArgumentNullException("urns");
+            }
+
+            if (bean == null)
+            {
+                throw new ArgumentNullException("bean");
+            }
+
             if (!urns.Add(bean.Urn))
             {
                 throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, bean.Urn);

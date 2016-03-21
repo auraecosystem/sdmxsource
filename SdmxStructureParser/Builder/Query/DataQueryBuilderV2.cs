@@ -56,10 +56,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     The data query from the specified <paramref name="queryType" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="queryType"/> is <see langword="null" />.</exception>
         public IList<IDataQuery> BuildDataQuery(
             QueryType queryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)
         {
+            if (queryType == null)
+            {
+                throw new ArgumentNullException("queryType");
+            }
+
             IList<IDataQuery> returnList = new List<IDataQuery>();
 
             foreach (DataWhereType dataWhere in queryType.DataWhere)

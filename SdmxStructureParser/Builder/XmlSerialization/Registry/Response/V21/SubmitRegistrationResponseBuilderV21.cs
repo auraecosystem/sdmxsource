@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitRegistrationsResponseType();
             regInterface.SubmitRegistrationsResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
             this.AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitRegistrationsResponseType();
             regInterface.SubmitRegistrationsResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
 
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {

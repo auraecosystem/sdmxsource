@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -73,11 +75,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <returns></returns>
         /// <exception cref="CrossReferenceException">
         /// </exception>
-        public IProvisionAgreementSuperObject Build(
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        public override IProvisionAgreementSuperObject Build(
             IProvisionAgreementObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -94,7 +101,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             if (dataflowSuperBean == null)
             {
                 _log.Debug("Dataflow ref super bean not found, build new: " + dataflowRef);
-                var dataflow = retrievalManager.GetIdentifiableObject<IDataflowObject>(dataflowRef);
+                IDataflowObject dataflow = null;
+
+                if (retrievalManager != null)
+                {
+                    dataflow = retrievalManager.GetIdentifiableObject<IDataflowObject>(dataflowRef);
+                }
+
                 if (dataflow == null)
                 {
                     throw new CrossReferenceException(buildFrom.StructureUseage);

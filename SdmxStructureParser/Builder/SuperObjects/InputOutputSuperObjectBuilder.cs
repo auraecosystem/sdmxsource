@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
@@ -34,10 +36,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     /// </summary>
     public class InputOutputSuperObjectBuilder
     {
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public IInputOutputSuperObject Build(
             IInputOutputObject buildFrom, 
             IIdentifiableRetrievalManager retrievalManager)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
             var resolver = new CrossReferenceResolverEngineCore();
             var ibean = resolver.ResolveCrossReference(buildFrom.StructureReference, retrievalManager);
             return new InputOutputSuperObject(buildFrom, ibean);

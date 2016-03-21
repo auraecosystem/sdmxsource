@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 {
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The maintainable bean assembler.
@@ -40,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="buildFrom">
         ///     The build from.
         /// </param>
-        public void AssembleMaintainable(MaintainableType builtObj, IMaintainableObject buildFrom)
+        public void AssembleMaintainable([ValidatedNotNull]MaintainableType builtObj, [ValidatedNotNull] IMaintainableObject buildFrom)
         {
             // Populate it from inherited super
             this.AssembleNameable(builtObj, buildFrom);

@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
         {
             var rid = new RegistryInterface();
             RegistryInterfaceType rit = rid.Content;
-            V21Helper.Header = rit;
+            V21Helper.SetHeader(rit);
             var structureRequestType = new SubmitStructureRequestType();
             rit.SubmitStructureRequest = structureRequestType;
             switch (action.EnumType)

@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The nameable bean assembler.
@@ -43,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
-        public void AssembleNameable(NameableType assembleInto, INameableObject assembleFrom)
+        public void AssembleNameable([ValidatedNotNull]NameableType assembleInto, [ValidatedNotNull]INameableObject assembleFrom)
         {
             this.AssembleIdentifiable(assembleInto, assembleFrom);
             IList<ITextTypeWrapper> names = assembleFrom.Names;

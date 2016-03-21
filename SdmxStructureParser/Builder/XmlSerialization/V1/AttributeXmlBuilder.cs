@@ -63,8 +63,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// <exception cref="ArgumentException">
         ///     Unknown assignment status
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual AttributeType Build(IAttributeObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+            
             var builtObj = new AttributeType();
             if (this.HasAnnotations(buildFrom))
             {

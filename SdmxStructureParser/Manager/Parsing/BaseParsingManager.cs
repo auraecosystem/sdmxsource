@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -123,8 +125,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The <see cref="SdmxSchemaEnumType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
         protected virtual SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             SdmxSchemaEnumType schemaVersion = this._sdmxSchema == SdmxSchemaEnumType.Null
                                                    ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
                                                    : this._sdmxSchema;

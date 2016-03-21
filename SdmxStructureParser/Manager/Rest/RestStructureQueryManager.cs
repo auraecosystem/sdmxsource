@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
 {
+    using System;
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
@@ -42,35 +43,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         /// <summary>
         ///     The sdmx objects retrieval manager.
         /// </summary>
-        private ISdmxObjectRetrievalManager _beanRetrievalManager;
+        private readonly ISdmxObjectRetrievalManager _beanRetrievalManager;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RestStructureQueryManager" /> class.
+        /// Initializes a new instance of the <see cref="RestStructureQueryManager" /> class.
         /// </summary>
-        /// <param name="structureWritingManager">
-        ///     The structure writer manager.
-        /// </param>
-        /// ///
-        /// <param name="structureSearchManager">
-        ///     The structure search manager.
-        /// </param>
+        /// <param name="structureWritingManager">The structure writer manager.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="structureWritingManager"/> is <see langword="null" />.</exception>
         public RestStructureQueryManager(
             IStructureWriterManager structureWritingManager, 
             ISdmxObjectRetrievalManager beanRetrievalManager)
         {
-            _structureWritingManager = structureWritingManager;
-            _beanRetrievalManager = beanRetrievalManager;
-        }
-
-        // <summary>
-        // sets the sdmxobjects retrieval manager
-        // </summary>
-        public ISdmxObjectRetrievalManager BeanRetrievalManager
-        {
-            set
+            if (structureWritingManager == null)
             {
-                _beanRetrievalManager = value;
+                throw new ArgumentNullException("structureWritingManager");
             }
+            if (beanRetrievalManager == null)
+            {
+                throw new ArgumentNullException("beanRetrievalManager");
+            }
+
+            this._structureWritingManager = structureWritingManager;
+            this._beanRetrievalManager = beanRetrievalManager;
         }
 
         /// <summary>

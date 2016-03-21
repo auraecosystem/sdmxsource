@@ -51,8 +51,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     list of structure references
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="queryStructureRequests"/> is <see langword="null" />.</exception>
         public IList<IStructureReference> Build(QueryStructureRequestType queryStructureRequests)
         {
+            if (queryStructureRequests == null)
+            {
+                throw new ArgumentNullException("queryStructureRequests");
+            }
+
             IList<IStructureReference> reutrnList = new List<IStructureReference>();
 
             /* foreach */
@@ -414,8 +420,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         ///     provision agreement reference bean of query reference, which ever of provision agreement, dataflow, data provider
         ///     or metadataflow is given, in that order.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="queryRegistrationRequestType"/> is <see langword="null" />.</exception>
         public IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType)
         {
+            if (queryRegistrationRequestType == null)
+            {
+                throw new ArgumentNullException("queryRegistrationRequestType");
+            }
+
             DataflowRefType dataflowRef = queryRegistrationRequestType.DataflowRef;
             DataProviderRefType dataProviderRef = queryRegistrationRequestType.DataProviderRef;
             MetadataflowRefType metadataflowRef = queryRegistrationRequestType.MetadataflowRef;
