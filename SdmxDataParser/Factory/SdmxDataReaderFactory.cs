@@ -24,6 +24,8 @@
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
+    using System.Security;
+    using System.Xml;
 
     using log4net;
 
@@ -38,7 +40,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
-    using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
 
@@ -67,6 +68,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         /// </summary>
         /// <param name="dataInformationManager">The data information manager.</param>
         /// <param name="ediParseManager">The edi parse manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataInformationManager"/> is <see langword="null" />.</exception>
         public SdmxDataReaderFactory(IDataInformationManager dataInformationManager, IEdiParseManager ediParseManager)
         {
             if (dataInformationManager == null)
@@ -86,6 +88,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         /// <param name="dataflow">The dataflow (optional). Provides further information about the data.</param>
         /// <returns>The <see cref="IDataReaderEngine" />; otherwise null if the <paramref name="sourceData" /> cannot be read.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="sourceData" /> is null -or- <paramref name="dsd" /> is null</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="SdmxNotImplementedException">Not supported. Reading from CrossSectional Data for non cross-sectional dsd.</exception>
         public IDataReaderEngine GetDataReaderEngine(
             IReadableDataLocation sourceData, 
             IDataStructureObject dsd, 
@@ -108,7 +112,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             {
                 messageType = SdmxMessageUtil.GetMessageType(sourceData);
             }
-            catch (Exception e)
+            catch (SdmxSyntaxException e)
+            {
+                _log.Error("While trying to get the message type.", e);
+                return null;
+            }
+            catch (XmlException e)
             {
                 _log.Error("While trying to get the message type.", e);
                 return null;
@@ -168,15 +177,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             IReadableDataLocation sourceData, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
+
             //// TODO check with MT why the two methods are so different.
-            IDataFormat dataFormat = null;
+            IDataFormat dataFormat;
             try
             {
                 dataFormat = this._dataInformationManager.GetDataType(sourceData);
             }
-            catch (Exception e)
+            catch (SdmxException e)
             {
-                _log.Error("While trying to get the data format", e);
+                _log.Error("While trying to get the message type.", e);
+                return null;
+            }
+            catch (XmlException e)
+            {
+                _log.Error("While trying to get the message type.", e);
+                return null;
             }
 
             if (dataFormat != null && dataFormat.SdmxDataFormat != null)
@@ -228,16 +253,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     {
                         return this._dataInformationManager.GetDataType(sourceData);
                     }
-                    catch (Exception e)
+                    catch (SdmxException e)
                     {
-                        _log.Error("While trying to get the data format", e);
+                        _log.Error("While trying to get the message type.", e);
+                        return null;
                     }
-
-                    break;
-                default:
-                    throw new ArgumentException(
-                        Resources.ExceptionCannotProccessMessage + MessageType.GetFromEnum(messageType).NodeName, 
-                        "sourceData");
+                    catch (XmlException e)
+                    {
+                        _log.Error("While trying to get the message type.", e);
+                        return null;
+                    }
             }
 
             return null;

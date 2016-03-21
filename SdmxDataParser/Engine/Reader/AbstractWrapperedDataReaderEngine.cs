@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     Acts a a direct wrapper on top of a <see cref="IDataReaderEngine" />.  The intention is to override this class if
@@ -48,7 +49,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     Initializes a new instance of the <see cref="AbstractWrapperedDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataReaderEngine">The data reader engine.</param>
-        public AbstractWrapperedDataReaderEngine(IDataReaderEngine dataReaderEngine)
+        /// <exception cref="ArgumentNullException"><paramref name="dataReaderEngine"/> is <see langword="null" />.</exception>
+        public AbstractWrapperedDataReaderEngine([ValidatedNotNull]IDataReaderEngine dataReaderEngine)
         {
             if (dataReaderEngine == null)
             {
@@ -256,9 +258,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
-        public virtual void Dispose()
+        public void Dispose()
         {
-            this._dataReaderEngine.Dispose();
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
         }
 
         /// <summary>
@@ -299,6 +302,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         public virtual void Reset()
         {
             this._dataReaderEngine.Reset();
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool disposed)
+        {
+            this._dataReaderEngine.Dispose();
+            if (disposed)
+            {
+                // do nothing
+            }
         }
     }
 }

@@ -38,6 +38,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes XML files.
@@ -121,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The schema.
         /// </param>
         protected DataStreamWriterBase(XmlWriter writer, SdmxSchema schema)
-            : this(writer, CreateDataNamespaces(schema.EnumType), schema)
+            : this(writer, CreateDataNamespaces(schema), schema)
         {
         }
 
@@ -137,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="schema">
         ///     The schema.
         /// </param>
-        protected DataStreamWriterBase(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+        protected DataStreamWriterBase([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces, [ValidatedNotNull]SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
             Validate(namespaces);
@@ -592,7 +594,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected void WriteMessageTag()
         {
-            this.WriteMessageTag(this.MessageElement, this.Namespaces);
+            this.WriteMessageTag(this.MessageElement);
         }
 
         /// <summary>
@@ -602,11 +604,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="element">
         ///     The first element tag name
         /// </param>
-        /// <param name="namespaces">
-        ///     The namespaces used by sdmx that are
-        ///     appended by this method as attributes of the *Data tag
-        /// </param>
-        protected void WriteMessageTag(string element, SdmxNamespaces namespaces)
+        /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null" />.</exception>
+        protected void WriteMessageTag(string element)
         {
             if (element == null)
             {

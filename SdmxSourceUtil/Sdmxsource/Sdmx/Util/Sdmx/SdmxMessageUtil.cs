@@ -213,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
         /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
         /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
-        /// <exception cref="ArgumentException">No root node found</exception>
+        /// <exception cref="SdmxSyntaxException">No root node found</exception>
         public static MessageEnumType GetMessageType(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -235,13 +235,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                         if (reader.NodeType == XmlNodeType.Element)
                         {
                             string rootNode = reader.LocalName;
-                            return MessageType.ParseString(rootNode).EnumType;
+                            try
+                            {
+                                return MessageType.ParseString(rootNode).EnumType;
+                            }
+                            catch (ArgumentException argumentException)
+                            {
+                                throw new SdmxSyntaxException(argumentException, ExceptionCode.ParseErrorNotSdmx);
+                            }
                         }
                     }
                 }
             }
 
-            throw new ArgumentException("No root node found");
+            // TODO should return a value indicating that this is not a recognized format. Which is not exceptional.
+            throw new SdmxSyntaxException("No root node found");
         }
 
         /// <summary>

@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The <see cref="MessageType" /> .
         /// </returns>
         /// <exception cref="ArgumentException">
-        ///     Throws ArgumentException.
+        ///     Not a SDMX Message
         /// </exception>
         public static MessageType ParseString(string messageType)
         {

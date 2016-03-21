@@ -32,6 +32,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The reader.
@@ -63,7 +64,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="schema">
         ///     The schema.
         /// </param>
-        protected Reader(SdmxNamespaces namespaces, SdmxSchema schema)
+        protected Reader(SdmxNamespaces namespaces, [ValidatedNotNull]SdmxSchema schema)
             : base(namespaces, schema)
         {
         }
@@ -105,7 +106,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="settings">
         ///     The settings.
         /// </param>
-        protected Reader(SdmxNamespaces namespaces, SdmxSchema schema, XmlReaderSettings settings)
+        protected Reader(SdmxNamespaces namespaces, [ValidatedNotNull] SdmxSchema schema, XmlReaderSettings settings)
             : base(namespaces, schema)
         {
             this._settings = settings;

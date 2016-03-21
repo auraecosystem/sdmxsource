@@ -54,8 +54,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The group attribute concepts.
         /// </summary>
-        private readonly IDictionary<string, ISet<string>> _groupAttributeConcepts =
-            new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+        private readonly IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attributes.
@@ -65,8 +64,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _attributes on dataset node.
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode =
-            new Dictionary<string, string>(StringComparer.Ordinal);
+        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attribute values.
@@ -93,8 +91,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _group concepts.
         /// </summary>
-        private IDictionary<string, List<string>> _groupConcepts =
-            new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        private IDictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _groups
@@ -164,10 +161,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public CompactDataReaderEngine(
-            IReadableDataLocation dataLocation, 
-            IDataflowObject defaultDataflow, 
-            IDataStructureObject defaultDsd)
+        public CompactDataReaderEngine(IReadableDataLocation dataLocation, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
             : this(dataLocation, null, defaultDataflow, defaultDsd)
         {
         }
@@ -195,11 +189,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public CompactDataReaderEngine(
-            IReadableDataLocation dataLocation, 
-            ISdmxObjectRetrievalManager objectRetrieval, 
-            IDataflowObject defaultDataflow, 
-            IDataStructureObject defaultDsd)
+        public CompactDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
@@ -235,11 +225,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public override IDataReaderEngine CreateCopy()
         {
-            return new CompactDataReaderEngine(
-                this.DataLocation, 
-                this.ObjectRetrieval, 
-                this.DefaultDataflow, 
-                this.DefaultDsd);
+            return new CompactDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.DefaultDataflow, this.DefaultDsd);
         }
 
         /// <summary>
@@ -254,6 +240,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <exception cref="SdmxSyntaxException">
         ///     Unexpected Node in XML: + nodeName
         /// </exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         protected override bool Next(bool includeObs)
         {
             while (this.Parser.Read())
@@ -294,8 +281,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                             if (ElementNameTable.Obs.Is(nodeName))
                             {
-                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
-                                    || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                                 {
                                     if (includeObs)
                                     {
@@ -324,8 +310,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     case XmlNodeType.EndElement:
                         {
                             string nodeName = this.Parser.LocalName;
-                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName)
-                                || this._groups.Contains(nodeName))
+                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || this._groups.Contains(nodeName))
                             {
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
                             }
@@ -346,6 +331,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns>
         ///     The <see cref="IKeyable" />.
         /// </returns>
+        /// <exception cref="SdmxSemmanticException">Invalid group.</exception>
         protected override IKeyable ProcessGroupNode()
         {
             // clear values
@@ -382,26 +368,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             List<string> conceptList;
             if (!this._groupConcepts.TryGetValue(this.GroupId, out conceptList))
             {
-                throw new SdmxSemmanticException(
-                    string.Format(
-                        CultureInfo.InvariantCulture, 
-                        "Data Structure '{0}' does not contain group '{1}'", 
-                        this.CurrentDsdInternal, 
-                        this.GroupId));
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", this.CurrentDsdInternal, this.GroupId));
             }
 
             foreach (var groupConcept in conceptList)
             {
                 string conceptValue;
-                if (!this._keyValues.TryGetValue(groupConcept, out conceptValue)
-                    && !this._rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
+                if (!this._keyValues.TryGetValue(groupConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
                 {
-                    throw new SdmxSemmanticException(
-                        string.Format(
-                            CultureInfo.InvariantCulture, 
-                            "No value found in data for group '{0}' and concept '{1}'.  ", 
-                            this.GroupId, 
-                            groupConcept));
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "No value found in data for group '{0}' and concept '{1}'.  ", this.GroupId, groupConcept));
                 }
 
                 var kv = new KeyValueImpl(conceptValue, groupConcept);
@@ -414,9 +389,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             catch (SdmxSemmanticException e)
             {
-                throw new SdmxSemmanticException(
-                    string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing group attributes for group '{0}' ", this.GroupId), 
-                    e);
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing group attributes for group '{0}' ", this.GroupId), e);
             }
 
             this._keyValues.Clear();
@@ -434,6 +407,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns>
         ///     The <see cref="IObservation" />.
         /// </returns>
+        /// <exception cref="SdmxSemmanticException">Error while processing observation</exception>
         protected override IObservation ProcessObsNode(XmlReader parser)
         {
             this.ClearObsInformation();
@@ -446,19 +420,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     return new ObservationImpl(this.CurrentKeyValue, this._obsTime, this._obsValue, this._attributes);
                 }
 
-                return new ObservationImpl(
-                    this.CurrentKeyValue, 
-                    this.CurrentKeyValue.ObsTime, 
-                    this._obsValue, 
-                    this._attributes, 
-                    this._crossSection);
+                return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, this._obsValue, this._attributes, this._crossSection);
             }
-            catch (Exception e)
+            catch (ArgumentException e)
             {
                 if (this.CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(
-                        string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue));
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), e);
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
@@ -476,6 +444,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns>
         ///     The <see cref="IKeyable" />.
         /// </returns>
+        /// <exception cref="SdmxException">Error while processing series attributes</exception>
         protected override IKeyable ProcessSeriesNode()
         {
             // clear values
@@ -507,8 +476,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     // This attribute was not found as a series level attribute, it could still be an observation level attribute
                     // But this is only allowed if we are processing this series node as a FLAT obs node which is both an obs and key
                     // In which case this attributeName could be an observation attribute, the primary measure, or the time concept
-                    if (!this._observationAttributes.Contains(attributeId)
-                        && !attributeId.Equals(this._primaryMeasureConcept) && !attributeId.Equals(this._timeConcept))
+                    if (!this._observationAttributes.Contains(attributeId) && !attributeId.Equals(this._primaryMeasureConcept) && !attributeId.Equals(this._timeConcept))
                     {
                         unknownConcepts.Add(attributeId);
                     }
@@ -519,41 +487,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            var key = new List<IKeyValue>();
-            foreach (var dimensionConcept in this._dimensionConcepts)
-            {
-                string conceptValue;
-                if (!this._keyValues.TryGetValue(dimensionConcept, out conceptValue)
-                    && !this._rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
-                {
-                    if (this.DatasetHeader.Action != DatasetActionEnumType.Delete)
-                    {
-                        if (this.IsTimeSeries || !this.CrossSectionConcept.Equals(dimensionConcept))
-                        {
-                            throw new SdmxSemmanticException(
-                                string.Format(System.Globalization.CultureInfo.InvariantCulture, "Missing series key value for concept: {0}", dimensionConcept));
-                        }
-                    }
-                }
-                else
-                {
-                    IKeyValue kv = new KeyValueImpl(conceptValue, dimensionConcept);
-                    key.Add(kv);
-                }
-            }
+            var key = this.BuildKey();
 
-            if (unknownConcepts.Count > 0)
-            {
-                // NOTE this is a simplified version of the corresponding Java code. 
-                string series = string.Join(", ", key.Select(kv => kv.Code));
-                string unknownConcept = string.Join(", ", unknownConcepts);
-                throw new SdmxSemmanticException(
-                    string.Format(
-                        CultureInfo.InvariantCulture, 
-                        "Unknown concept(s) '{0}' reported for series : {1}", 
-                        unknownConcept, 
-                        series));
-            }
+            ValidateConcepts(unknownConcepts, key);
 
             var attributes = new List<IKeyValue>();
             try
@@ -565,55 +501,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 throw new SdmxException("Error while processing series attributes", e);
             }
 
-            // Clear values
-            this._keyValues.Clear();
-            this._attributeValues.Clear();
-
-            if (this.IsTimeSeries)
-            {
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series)
-                {
-                    // NOTE Java has a try catch because it needs change the exception to a runtime exception. In .NET we should not do this because 
-                    // all exceptions in C# are run time exceptions. Doing it makes it harder to diagnose problems. 
-                    while (this.RunAheadParser.Read())
-                    {
-                        var nodeType = this.RunAheadParser.NodeType;
-                        string localName = this.RunAheadParser.LocalName;
-                        if (nodeType == XmlNodeType.Element)
-                        {
-                            if (ElementNameTable.Obs.Is(localName))
-                            {
-                                this.ProcessObservation(this.RunAheadParser);
-                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
-                                break;
-                            }
-                        }
-                        else if (nodeType == XmlNodeType.EndElement)
-                        {
-                            if (ElementNameTable.Series.Is(localName))
-                            {
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
-            }
-            else
-            {
-                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat, timeValue);
-            }
-
-            if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
-            {
-                this.CurrentObs = this.ProcessObsNode(this.Parser);
-
-                // unused variable in java 1.1.4. Possibly a bug in Java SdmxSource 1.1.4?
-                timeFormat = this.CurrentObs.ObsTimeFormat;
-            }
-
-            this._attributeValues.Clear();
+            this.BuildCurrentKeyObsFromSeries(timeFormat, key, attributes, timeValue);
             return this.CurrentKeyValue;
         }
 
@@ -686,11 +574,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             if (currentDsd.TimeDimension == null)
             {
-                throw new SdmxNotImplementedException(
-                    string.Format(
-                        CultureInfo.InvariantCulture, 
-                        "The DSD: {0} has no time dimension. This is unsupported!", 
-                        currentDsd.Id));
+                throw new SdmxNotImplementedException(string.Format(CultureInfo.InvariantCulture, "The DSD: {0} has no time dimension. This is unsupported!", currentDsd.Id));
             }
 
             this._timeConcept = currentDsd.TimeDimension.Id;
@@ -700,10 +584,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string groupId = dsdGroup.Id;
                 this._groups.Add(groupId);
 
-                ISet<string> groupAttributes =
-                    new HashSet<string>(
-                        currentDsd.GetGroupAttributes(groupId, true).Select(o => o.Id), 
-                        StringComparer.Ordinal);
+                ISet<string> groupAttributes = new HashSet<string>(currentDsd.GetGroupAttributes(groupId, true).Select(o => o.Id), StringComparer.Ordinal);
                 this._groupAttributeConcepts.Add(groupId, groupAttributes);
 
                 var groups = new List<string>();
@@ -727,6 +608,118 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 groups.Add(dimensionId);
             }
+        }
+
+        /// <summary>
+        /// Validates the concepts.
+        /// </summary>
+        /// <param name="unknownConcepts">The unknown concepts.</param>
+        /// <param name="key">The key.</param>
+        /// <exception cref="SdmxSemmanticException">Unknown Concepts found</exception>
+        private static void ValidateConcepts(ICollection<string> unknownConcepts, List<IKeyValue> key)
+        {
+            if (unknownConcepts.Count > 0)
+            {
+                // NOTE this is a simplified version of the corresponding Java code. 
+                string series = string.Join(", ", key.Select(kv => kv.Code));
+                string unknownConcept = string.Join(", ", unknownConcepts);
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Unknown concept(s) '{0}' reported for series : {1}", unknownConcept, series));
+            }
+        }
+
+        /// <summary>
+        /// Builds the current key observation from series.
+        /// </summary>
+        /// <param name="timeFormat">The time format.</param>
+        /// <param name="key">The key.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <param name="timeValue">The time value.</param>
+        private void BuildCurrentKeyObsFromSeries(TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes, string timeValue)
+        {
+            // Clear values
+            this._keyValues.Clear();
+            this._attributeValues.Clear();
+
+            if (this.IsTimeSeries)
+            {
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series)
+                {
+                    // NOTE Java has a try catch because it needs change the exception to a runtime exception. In .NET we should not do this because 
+                    // all exceptions in C# are run time exceptions. Doing it makes it harder to diagnose problems. 
+                    while (this.RunAheadParser.Read())
+                    {
+                        var nodeType = this.RunAheadParser.NodeType;
+                        string localName = this.RunAheadParser.LocalName;
+                        if (nodeType == XmlNodeType.Element)
+                        {
+                            if (ElementNameTable.Obs.Is(localName))
+                            {
+                                this.ProcessObservation(this.RunAheadParser);
+                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                                break;
+                            }
+                        }
+                        else if (nodeType == XmlNodeType.EndElement)
+                        {
+                            if (ElementNameTable.Series.Is(localName))
+                            {
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
+            }
+            else
+            {
+                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat, timeValue);
+            }
+
+            if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+            {
+                this.CurrentObs = this.ProcessObsNode(this.Parser);
+
+                // unused variable in java 1.1.4. Possibly a bug in Java SdmxSource 1.1.4?
+                timeFormat = this.CurrentObs.ObsTimeFormat;
+                if (timeFormat == null)
+                {
+                    
+                }
+            }
+
+            this._attributeValues.Clear();
+        }
+
+        /// <summary>
+        /// Builds the key.
+        /// </summary>
+        /// <returns>The list of key.</returns>
+        /// <exception cref="SdmxSemmanticException">Missing series key value for concept.</exception>
+        private List<IKeyValue> BuildKey()
+        {
+            var key = new List<IKeyValue>();
+            foreach (var dimensionConcept in this._dimensionConcepts)
+            {
+                string conceptValue;
+                if (!this._keyValues.TryGetValue(dimensionConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
+                {
+                    if (this.DatasetHeader.Action != DatasetActionEnumType.Delete)
+                    {
+                        if (this.IsTimeSeries || !this.CrossSectionConcept.Equals(dimensionConcept))
+                        {
+                            throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Missing series key value for concept: {0}", dimensionConcept));
+                        }
+                    }
+                }
+                else
+                {
+                    IKeyValue kv = new KeyValueImpl(conceptValue, dimensionConcept);
+                    key.Add(kv);
+                }
+            }
+
+            return key;
         }
 
         /// <summary>
@@ -786,9 +779,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             foreach (var attributeConcept in attributeConcepts)
             {
                 string conceptValue;
-                if ((this._attributeValues.TryGetValue(attributeConcept, out conceptValue)
-                     || this._rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue))
-                    && conceptValue != null)
+                if ((this._attributeValues.TryGetValue(attributeConcept, out conceptValue) || this._rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue)) && conceptValue != null)
                 {
                     IKeyValue kv = new KeyValueImpl(conceptValue, attributeConcept);
                     attributes.Add(kv);
@@ -800,9 +791,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attribute = this._attributeValues.Keys.FirstOrDefault(s => !attributeConcepts.Contains(s));
                 if (attribute != null)
                 {
-                    throw new SdmxSemmanticException(
-                        "Unknown attribute '" + attribute
-                        + "' reported in the data.  This attribute is not defined by the data structure definition");
+                    throw new SdmxSemmanticException("Unknown attribute '" + attribute + "' reported in the data.  This attribute is not defined by the data structure definition");
                 }
             }
         }
@@ -823,7 +812,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 // WARN different behavior than in Java
                 this.Parser.MoveToAttribute(i);
-                this._attributesOnDatasetNode.Add(GetComponentId(this.Parser.LocalName), this.Parser.Value);
+                this._attributesOnDatasetNode.Add(this.GetComponentId(this.Parser.LocalName), this.Parser.Value);
             }
         }
 
@@ -876,6 +865,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     throw new SdmxSemmanticException(
                         string.Format(
+                            CultureInfo.InvariantCulture, 
                             "Error while processing observation for series '{0}' , missing required concept '{1}'", 
                             this.CurrentKeyValue, 
                             this.CrossSectionConcept));
@@ -885,9 +875,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 if (this.CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(
-                        string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), 
-                        e);
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), e);
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);

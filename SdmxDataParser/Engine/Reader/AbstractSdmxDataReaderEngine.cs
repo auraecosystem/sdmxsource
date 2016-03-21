@@ -42,6 +42,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The abstract SDMX data reader engine.
@@ -665,7 +666,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="currentDsd">
         ///     The current DSD.
         /// </param>
-        protected override void SetCurrentDsd(IDataStructureObject currentDsd)
+        protected override void SetCurrentDsd([ValidatedNotNull]IDataStructureObject currentDsd)
         {
             base.SetCurrentDsd(currentDsd);
             foreach (var component in currentDsd.Components)

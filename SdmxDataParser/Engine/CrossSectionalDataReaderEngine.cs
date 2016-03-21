@@ -351,11 +351,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     Index starts at -1, (no datasets have been read)
         /// </summary>
         /// <value> </value>
+        /// <exception cref="NotSupportedException" accessor="get">Not implemented</exception>
         public int DatasetPosition
         {
             get
             {
-                throw new NotImplementedException();
+                throw new NotSupportedException("Not implemented");
             }
         }
 
@@ -393,11 +394,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     <p />
         ///     Index starts at -1 - (no Keys have been Read)
         /// </summary>
+        /// <exception cref="NotSupportedException" accessor="get">Not implemented.</exception>
         public int KeyablePosition
         {
             get
             {
-                throw new NotImplementedException();
+                throw new NotSupportedException("Not implemented");
             }
         }
 
@@ -411,7 +413,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new NotImplementedException();
+                throw new NotSupportedException("Not implemented");
             }
         }
 
@@ -471,6 +473,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public void Dispose()
         {
             this.Dispose(true);
+            GC.SuppressFinalize(this);
         }
 
         /// <summary>
@@ -524,6 +527,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
         ///     back to -1)
         /// </summary>
+        /// <exception cref="XmlException">XML Parsing error.</exception>
         public void Reset()
         {
             try
@@ -541,7 +545,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             catch (XmlException e)
             {
                 _log.Error("While reseting the reader and processing the header", e);
-                this.Close();
                 throw;
             }
         }
@@ -710,8 +713,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="currentDsd">
         ///     The current DSD.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="currentDsd"/> is <see langword="null" />.</exception>
         protected void SetCurrentDsd(ICrossSectionalDataStructureObject currentDsd)
         {
+            if (currentDsd == null)
+            {
+                throw new ArgumentNullException("currentDsd");
+            }
+
             this._currentDsd = currentDsd;
             foreach (var component in currentDsd.Components)
             {

@@ -640,18 +640,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="returnStub">
         ///     If true then a stub object will be returned
         /// </param>
-        /// ///
         /// <param name="returnLatest">
         ///     If true then the latest version is returned, regardless of whether version information is supplied
         /// </param>
         /// <returns>
         ///     The <see cref="IMaintainableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableReference"/> is <see langword="null" />.</exception>
         public virtual T GetMaintainableObject<T>(
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
             bool returnLatest) where T : IMaintainableObject
         {
+            if (maintainableReference == null)
+            {
+                throw new ArgumentNullException("maintainableReference");
+            }
             if (!returnLatest)
             {
                 returnLatest = !ObjectUtil.ValidObject(maintainableReference.Version);
@@ -759,18 +763,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="returnStub">
         ///     If true then a stub object will be returned
         /// </param>
-        /// ///
         /// <param name="returnLatest">
         ///     If true then the latest version is returned, regardless of whether version information is supplied
         /// </param>
         /// <returns>
         ///     The set of <see cref="IMaintainableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableReference"/> is <see langword="null" />.</exception>
         public virtual ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
             bool returnLatest) where T : IMaintainableObject
         {
+            if (maintainableReference == null)
+            {
+                throw new ArgumentNullException("maintainableReference");
+            }
             ISet<T> returnSet;
 
             if (returnLatest)
@@ -880,26 +888,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, sRef.TargetReference);
             }
 
-            if (returnStub && _serviceRetrievalManager != null)
-            {
-                ISet<T> stubSet = new HashSet<T>();
-                foreach (T returnItm in returnSet)
-                {
-                    if (returnItm.IsExternalReference.IsTrue)
-                    {
-                        stubSet.Add(returnItm);
-                    }
-                    else
-                    {
-                        stubSet.Add((T)_serviceRetrievalManager.CreateStub(returnItm));
-                    }
-                }
-
-                returnSet = stubSet;
-            }
-
-            return returnSet;
+            return this.HandleReturnDetails(returnStub, returnSet);
         }
+
 
         /// <summary>
         ///     Get all the maintainable that match the <paramref name="restquery" />
@@ -928,31 +919,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             IMaintainableRefObject xref = restquery.StructureReference.ChangeStarsToNull().MaintainableReference;
 
-            ISet<IMaintainableObject> queryResultMaintainables;
-
-            if (type.EnumType == SdmxStructureEnumType.Any)
-            {
-                queryResultMaintainables = GetAllMaintainables(xref, isLatest, retrieveStubs);
-            }
-            else if (type.EnumType == SdmxStructureEnumType.OrganisationScheme)
-            {
-                ISdmxObjects beans = new SdmxObjectsImpl();
-                beans.AddIdentifiables(this.GetMaintainableObjects<IAgencyScheme>(xref, retrieveStubs, isLatest));
-                beans.AddIdentifiables(this.GetMaintainableObjects<IDataProviderScheme>(xref, retrieveStubs, isLatest));
-                beans.AddIdentifiables(
-                    this.GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, retrieveStubs, isLatest));
-                beans.AddIdentifiables(this.GetMaintainableObjects<IDataConsumerScheme>(xref, retrieveStubs, isLatest));
-                queryResultMaintainables = beans.GetAllMaintainables();
-            }
-            else
-            {
-                queryResultMaintainables =
-                    GetMaintainablesOfType<IMaintainableObject>(
-                        SdmxStructureType.ParseClass(type.MaintainableInterface), 
-                        xref, 
-                        retrieveStubs, 
-                        isLatest);
-            }
+            var queryResultMaintainables = this.GetQueryResultMaintainables(type, xref, isLatest, retrieveStubs);
 
             ISet<IMaintainableObject> resolvedStubs = new HashSet<IMaintainableObject>();
             if (this.ExternalReferenceRetrievalManager != null && !isAllStubs)
@@ -1047,6 +1014,30 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             _log.Info("Result Size : " + referencedBeans.GetAllMaintainables().Count);
             return referencedBeans;
+        }
+
+        private ISet<IMaintainableObject> GetQueryResultMaintainables(SdmxStructureType type, IMaintainableRefObject xref, bool isLatest, bool retrieveStubs)
+        {
+            ISet<IMaintainableObject> queryResultMaintainables;
+
+            if (type.EnumType == SdmxStructureEnumType.Any)
+            {
+                queryResultMaintainables = this.GetAllMaintainables(xref, isLatest, retrieveStubs);
+            }
+            else if (type.EnumType == SdmxStructureEnumType.OrganisationScheme)
+            {
+                ISdmxObjects beans = new SdmxObjectsImpl();
+                beans.AddIdentifiables(this.GetMaintainableObjects<IAgencyScheme>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IDataProviderScheme>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IDataConsumerScheme>(xref, retrieveStubs, isLatest));
+                queryResultMaintainables = beans.GetAllMaintainables();
+            }
+            else
+            {
+                queryResultMaintainables = this.GetMaintainablesOfType<IMaintainableObject>(SdmxStructureType.ParseClass(type.MaintainableInterface), xref, retrieveStubs, isLatest);
+            }
+            return queryResultMaintainables;
         }
 
         /// <summary>
@@ -1400,6 +1391,36 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             throw new SdmxException(
                 "Did not expect more then 1 structure from query, got " + set.Count + " structures.");
+        }
+
+        /// <summary>
+        /// Handles the return details.
+        /// </summary>
+        /// <typeparam name="T">The maintainable type</typeparam>
+        /// <param name="returnStub">if set to <c>true</c> return stub artefacts.</param>
+        /// <param name="returnSet">The return set.</param>
+        /// <returns>The <see cref="ISet{T}"/>.</returns>
+        private ISet<T> HandleReturnDetails<T>(bool returnStub, ISet<T> returnSet) where T : IMaintainableObject
+        {
+            if (returnStub && this._serviceRetrievalManager != null)
+            {
+                ISet<T> stubSet = new HashSet<T>();
+                foreach (T returnItm in returnSet)
+                {
+                    if (returnItm.IsExternalReference.IsTrue)
+                    {
+                        stubSet.Add(returnItm);
+                    }
+                    else
+                    {
+                        stubSet.Add((T)this._serviceRetrievalManager.CreateStub(returnItm));
+                    }
+                }
+
+                returnSet = stubSet;
+            }
+
+            return returnSet;
         }
 
         /// <summary>

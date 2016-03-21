@@ -42,8 +42,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <returns>
         ///     The reported dates
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataReaderEngine"/> is <see langword="null" />.</exception>
         public IDictionary<TimeFormat, IList<string>> GetAllReportedDates(IDataReaderEngine dataReaderEngine)
         {
+            if (dataReaderEngine == null)
+            {
+                throw new ArgumentNullException("dataReaderEngine");
+            }
+
             dataReaderEngine.Reset();
             var processedDates = new HashSet<string>(StringComparer.Ordinal);
 

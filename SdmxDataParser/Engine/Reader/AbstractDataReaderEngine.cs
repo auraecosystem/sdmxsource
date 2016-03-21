@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -834,8 +835,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="currentDsd">
         ///     The current DSD.
         /// </param>
-        protected virtual void SetCurrentDsd(IDataStructureObject currentDsd)
+        /// <exception cref="ArgumentNullException"><paramref name="currentDsd"/> is <see langword="null" />.</exception>
+        protected virtual void SetCurrentDsd([ValidatedNotNull]IDataStructureObject currentDsd)
         {
+            if (currentDsd == null)
+            {
+                throw new ArgumentNullException("currentDsd");
+            }
+
             this._currentDsd = currentDsd;
 
             // If the current dataset header does not reference a DSD then amend it

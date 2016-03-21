@@ -265,6 +265,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <exception cref="System.ArgumentException">
         ///     DataSet does not contain a Header
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. SDMX Headers can be very complex")]
         private static IHeader ProcessHeader(XmlReader parser, IDataStructureObject defaultDataStructureObject)
         {
             var additionalAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -369,49 +370,88 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                                 dsdId = text;
                                 break;
                             case ElementNameTable.Header:
-                                if (!string.IsNullOrWhiteSpace(dsdId))
-                                {
-                                    if (defaultDataStructureObject != null
-                                        && dsdId.Equals(defaultDataStructureObject.Id))
-                                    {
-                                        structure.Add(
-                                            new DatasetStructureReferenceCore(defaultDataStructureObject.AsReference));
-                                    }
-                                    else
-                                    {
-                                        structure.Add(
-                                            new DatasetStructureReferenceCore(
-                                                new StructureReferenceImpl(
-                                                    dsdAgency, 
-                                                    dsdId, 
-                                                    null, 
-                                                    SdmxStructureEnumType.Dsd)));
-                                    }
-                                }
-
-                                return new HeaderImpl(
-                                    additionalAttributes, 
-                                    structure, 
-                                    dataProviderReference, 
-                                    datasetAction, 
-                                    id, 
-                                    datasetId, 
-                                    embargoDate, 
-                                    extracted, 
-                                    prepared, 
-                                    reportingBegin, 
-                                    reportingEnd, 
-                                    name, 
-                                    source, 
-                                    receiver, 
-                                    sender, 
-                                    test);
+                                return BuildHeader(defaultDataStructureObject, dsdId, structure, dsdAgency, additionalAttributes, dataProviderReference, datasetAction, id, datasetId, embargoDate, extracted, prepared, reportingBegin, reportingEnd, name, source, receiver, sender, test);
                         }
                     }
                 }
             }
 
             throw new ArgumentException("DataSet does not contain a Header");
+        }
+
+        /// <summary>
+        /// Builds the header.
+        /// </summary>
+        /// <param name="defaultDataStructureObject">The default data structure object.</param>
+        /// <param name="dsdId">The DSD identifier.</param>
+        /// <param name="structure">The structure.</param>
+        /// <param name="dsdAgency">The DSD agency.</param>
+        /// <param name="additionalAttributes">The additional attributes.</param>
+        /// <param name="dataProviderReference">The data provider reference.</param>
+        /// <param name="datasetAction">The dataset action.</param>
+        /// <param name="id">The identifier.</param>
+        /// <param name="datasetId">The dataset identifier.</param>
+        /// <param name="embargoDate">The embargo date.</param>
+        /// <param name="extracted">The extracted.</param>
+        /// <param name="prepared">The prepared.</param>
+        /// <param name="reportingBegin">The reporting begin.</param>
+        /// <param name="reportingEnd">The reporting end.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="source">The source.</param>
+        /// <param name="receiver">The receiver.</param>
+        /// <param name="sender">The sender.</param>
+        /// <param name="test">if set to <c>true</c> [test].</param>
+        /// <returns>The <see cref="IHeader"/>.</returns>
+        private static IHeader BuildHeader(
+            IDataStructureObject defaultDataStructureObject,
+            string dsdId,
+            IList<IDatasetStructureReference> structure,
+            string dsdAgency,
+            IDictionary<string, string> additionalAttributes,
+            IStructureReference dataProviderReference,
+            DatasetAction datasetAction,
+            string id,
+            string datasetId,
+            DateTime? embargoDate,
+            DateTime? extracted,
+            DateTime? prepared,
+            DateTime? reportingBegin,
+            DateTime? reportingEnd,
+            IList<ITextTypeWrapper> name,
+            IList<ITextTypeWrapper> source,
+            IList<IParty> receiver,
+            IParty sender,
+            bool test)
+        {
+            if (!string.IsNullOrWhiteSpace(dsdId))
+            {
+                if (defaultDataStructureObject != null && dsdId.Equals(defaultDataStructureObject.Id))
+                {
+                    structure.Add(new DatasetStructureReferenceCore(defaultDataStructureObject.AsReference));
+                }
+                else
+                {
+                    structure.Add(new DatasetStructureReferenceCore(new StructureReferenceImpl(dsdAgency, dsdId, null, SdmxStructureEnumType.Dsd)));
+                }
+            }
+
+            return new HeaderImpl(
+                additionalAttributes,
+                structure,
+                dataProviderReference,
+                datasetAction,
+                id,
+                datasetId,
+                embargoDate,
+                extracted,
+                prepared,
+                reportingBegin,
+                reportingEnd,
+                name,
+                source,
+                receiver,
+                sender,
+                test);
         }
 
         /// <summary>

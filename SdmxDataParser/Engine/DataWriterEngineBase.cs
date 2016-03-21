@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     using System;
+    using System.Collections.Generic;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Helper;
@@ -38,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The data writer engine base.
@@ -106,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <value>
         ///     The footer message.
         /// </value>
-        protected IFooterMessage[] FooterMessage
+        protected IList<IFooterMessage> FooterMessage
         {
             get
             {
@@ -376,7 +378,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             TimeFormat sdmxSwTimeFormat, 
             params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
         /// <summary>
@@ -432,9 +434,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The write footer.
         /// </summary>
         /// <param name="footer">The footer.</param>
-        protected void WriteFooter(params IFooterMessage[] footer)
+        protected void WriteFooter(IList<IFooterMessage> footer)
         {
-            if (footer != null && footer.Length > 0 && this.IsTwoPointOne)
+            if (ObjectUtil.ValidCollection(footer) && this.IsTwoPointOne)
             {
                 this.WriteStartElement(
                     new NamespacePrefixPair(

@@ -30,6 +30,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The writer/reader base.
@@ -63,7 +64,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <exception cref="ArgumentNullException">
         ///     <paramref name="schema" /> is null
         /// </exception>
-        protected IoBase(SdmxNamespaces namespaces, SdmxSchema schema)
+        protected IoBase(SdmxNamespaces namespaces, [ValidatedNotNull]SdmxSchema schema)
         {
             if (schema == null)
             {

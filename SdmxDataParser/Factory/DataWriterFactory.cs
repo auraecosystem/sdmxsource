@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
+    using System;
     using System.IO;
 
     using Estat.Sri.SdmxEdiDataWriter.Engine;
@@ -52,6 +53,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         /// </returns>
         public IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outStream)
         {
+            if (dataFormat == null)
+            {
+                throw new ArgumentNullException("dataFormat");
+            }
             if (dataFormat.SdmxDataFormat != null)
             {
                 switch (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType)

@@ -40,7 +40,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     /// </summary>
     public class InMemorySdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager
     {
-        protected ISuperObjects _superObjects;
+        /// <summary>
+        /// The _super objects
+        /// </summary>
+        private readonly ISuperObjects _superObjects;
 
         /**
 	    * Minimal constructor

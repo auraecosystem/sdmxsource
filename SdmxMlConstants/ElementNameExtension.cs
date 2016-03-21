@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxXmlConstants
 {
+    using System;
     using System.Xml;
 
     /// <summary>
@@ -70,8 +71,14 @@ namespace Estat.Sri.SdmxXmlConstants
         /// <returns>
         ///     The attribute value if it exists; otherwise null.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public static string GetAttribute(this XmlReader reader, AttributeNameTable attribute)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             return reader.GetAttribute(attribute.FastToString());
         }
 

@@ -23,8 +23,10 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Security;
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
@@ -133,6 +135,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <returns>
         ///     The data type for the sourceData
         /// </returns>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SdmxSyntaxException">No root node found</exception>
+        /// <exception cref="SdmxNoResultsException">No results exception</exception>
+        /// <exception cref="SdmxNotImplementedException">Not implemented exception</exception>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        /// <exception cref="SdmxUnauthorisedException">Unauthorized exception</exception>
+        /// <exception cref="SdmxServiceUnavailableException">service unavailable exeption</exception>
+        /// <exception cref="SdmxResponseSizeExceedsLimitException">Response Size Exceeds Limit Exception</exception>
+        /// <exception cref="SdmxResponseTooLargeException">Response Too Large Exception</exception>
+        /// <exception cref="SdmxInternalServerException">Internal Server Exception</exception>
+        /// <exception cref="SdmxException">General exception</exception>
         public IDataFormat GetDataType(IReadableDataLocation sourceData)
         {
             MessageEnumType messageEnumType = SdmxMessageUtil.GetMessageType(sourceData);
@@ -153,79 +167,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             switch (sdmxVersion)
             {
                 case SdmxSchemaEnumType.VersionOne:
-                    switch (messageEnumType)
+                    var dataType = this.ProcessV10(sourceData, messageEnumType);
+                    if (dataType != null)
                     {
-                        case MessageEnumType.GenericData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic10));
-                        case MessageEnumType.UtilityData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Utility10));
-                        case MessageEnumType.CompactData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact10));
-                        case MessageEnumType.CrossSectionalData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional10));
-                        case MessageEnumType.MessageGroup:
-                            BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
-                            switch (dataFormat)
-                            {
-                                case BaseDataFormatEnumType.Compact:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Compact));
-                                case BaseDataFormatEnumType.Generic:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Generic));
-                                case BaseDataFormatEnumType.Utility:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Utility));
-                            }
-
-                            throw new SdmxSyntaxException("Unknown Message Group Format");
+                        return dataType;
                     }
 
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
-                    switch (messageEnumType)
+                    var sdmxDataFormatCore = this.ProcessV20(sourceData, messageEnumType);
+                    if (sdmxDataFormatCore != null)
                     {
-                        case MessageEnumType.GenericData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic20));
-                        case MessageEnumType.UtilityData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Utility20));
-                        case MessageEnumType.CompactData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact20));
-                        case MessageEnumType.CrossSectionalData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional20));
-                        case MessageEnumType.MessageGroup:
-                            BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
-                            switch (dataFormat)
-                            {
-                                case BaseDataFormatEnumType.Compact:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Compact));
-                                case BaseDataFormatEnumType.Generic:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Generic));
-                                case BaseDataFormatEnumType.Utility:
-                                    return
-                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Utility));
-                            }
-
-                            throw new SdmxSyntaxException("Unknown Message Group Format");
+                        return sdmxDataFormatCore;
                     }
 
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    switch (messageEnumType)
+                    var dataFormat = ProcessV21(messageEnumType);
+                    if (dataFormat != null)
                     {
-                        case MessageEnumType.GenericData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21));
-                        case MessageEnumType.CompactData:
-                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
+                        return dataFormat;
                     }
 
                     break;
                 default:
-                    throw new SdmxSyntaxException(
-                        ExceptionCode.XmlParseException, 
-                        "Can not determine data type unknown namespaces defined");
+                    throw new SdmxSyntaxException(ExceptionCode.XmlParseException, "Can not determine data type unknown namespaces defined");
             }
 
             string rootNode = XmlUtil.GetRootNode(sourceData);
@@ -266,12 +232,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <returns>
         ///     The target namespace of the dataset
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSyntaxException">
+        ///     Could not find element DataSet
+        /// </exception>
         public string GetTargetNamepace(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             using (var stream = sourceData.InputStream)
             {
                 return this.JumpToNode(stream, ElementNameTable.DataSet, null, true).NamespaceURI;
             }
+        }
+
+        /// <summary>
+        /// Processes the V21.
+        /// </summary>
+        /// <param name="messageEnumType">Type of the message.</param>
+        /// <returns>The <see cref="IDataFormat"/>.</returns>
+        private static IDataFormat ProcessV21(MessageEnumType messageEnumType)
+        {
+            switch (messageEnumType)
+            {
+                case MessageEnumType.GenericData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21));
+                case MessageEnumType.CompactData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -298,21 +291,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                                 if (ElementNameTable.DataSet.Is(rootNode))
                                 {
                                     string namespaceUri = parser.NamespaceURI;
-                                    if (SdmxConstants.GenericNs10.Equals(namespaceUri)
-                                        || SdmxConstants.GenericNs20.Equals(namespaceUri))
+                                    if (SdmxConstants.GenericNs10.Equals(namespaceUri) || SdmxConstants.GenericNs20.Equals(namespaceUri))
                                     {
                                         return BaseDataFormatEnumType.Generic;
                                     }
 
-                                    if (SdmxConstants.UtilityNs10.Equals(namespaceUri)
-                                        || SdmxConstants.UtilityNs20.Equals(namespaceUri))
+                                    if (SdmxConstants.UtilityNs10.Equals(namespaceUri) || SdmxConstants.UtilityNs20.Equals(namespaceUri))
                                     {
                                         return BaseDataFormatEnumType.Utility;
                                     }
 
-                                    if (SdmxConstants.CompactNs10.Equals(namespaceUri)
-                                        || SdmxConstants.CompactNs20.Equals(namespaceUri)
-                                        || namespaceUri.StartsWith("urn"))
+                                    if (SdmxConstants.CompactNs10.Equals(namespaceUri) || SdmxConstants.CompactNs20.Equals(namespaceUri) || namespaceUri.StartsWith("urn", StringComparison.Ordinal))
                                     {
                                         return BaseDataFormatEnumType.Compact;
                                     }
@@ -348,11 +337,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <exception cref="SdmxSyntaxException">
         ///     Could not find element:  + findNodeName
         /// </exception>
-        private XmlReader JumpToNode(
-            Stream stream, 
-            ElementNameTable findNodeName, 
-            string doNotProcessPastNodeName, 
-            bool throwException)
+        private XmlReader JumpToNode(Stream stream, ElementNameTable findNodeName, string doNotProcessPastNodeName, bool throwException)
         {
             using (var parser = this._xmlReaderBuilder.Build(stream))
             {
@@ -364,6 +349,80 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Processes the V10.
+        /// </summary>
+        /// <param name="sourceData">The source data.</param>
+        /// <param name="messageEnumType">Type of the message</param>
+        /// <returns>The <see cref="IDataFormat"/>.</returns>
+        /// <exception cref="SdmxSyntaxException">Unknown Message Group Format</exception>
+        private IDataFormat ProcessV10(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
+        {
+            switch (messageEnumType)
+            {
+                case MessageEnumType.GenericData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic10));
+                case MessageEnumType.UtilityData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Utility10));
+                case MessageEnumType.CompactData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact10));
+                case MessageEnumType.CrossSectionalData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional10));
+                case MessageEnumType.MessageGroup:
+                    BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
+                    switch (dataFormat)
+                    {
+                        case BaseDataFormatEnumType.Compact:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Compact));
+                        case BaseDataFormatEnumType.Generic:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Generic));
+                        case BaseDataFormatEnumType.Utility:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Utility));
+                    }
+
+                    throw new SdmxSyntaxException("Unknown Message Group Format");
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Processes the V20.
+        /// </summary>
+        /// <param name="sourceData">The source data.</param>
+        /// <param name="messageEnumType">Type of the message.</param>
+        /// <returns>The <see cref="IDataFormat"/>.</returns>
+        /// <exception cref="SdmxSyntaxException">Unknown Message Group Format</exception>
+        private IDataFormat ProcessV20(IReadableDataLocation sourceData, MessageEnumType messageEnumType)
+        {
+            switch (messageEnumType)
+            {
+                case MessageEnumType.GenericData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic20));
+                case MessageEnumType.UtilityData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Utility20));
+                case MessageEnumType.CompactData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact20));
+                case MessageEnumType.CrossSectionalData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional20));
+                case MessageEnumType.MessageGroup:
+                    BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
+                    switch (dataFormat)
+                    {
+                        case BaseDataFormatEnumType.Compact:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Compact));
+                        case BaseDataFormatEnumType.Generic:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Generic));
+                        case BaseDataFormatEnumType.Utility:
+                            return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Utility));
+                    }
+
+                    throw new SdmxSyntaxException("Unknown Message Group Format");
+            }
+
+            return null;
         }
     }
 }

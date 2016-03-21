@@ -31,6 +31,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The structure writer base v 2.
@@ -76,7 +77,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="namespaces">
         ///     The namespaces
         /// </param>
-        protected StructureWriterBaseV2(XmlWriter writer, SdmxNamespaces namespaces)
+        protected StructureWriterBaseV2([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, _versionTwo, namespaces)
         {
             this._defaultNs = this.Namespaces.Structure;

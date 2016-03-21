@@ -38,6 +38,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The base class for all SDMX-ML writers.
@@ -77,7 +78,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     -or-
         ///     <paramref name="schema" /> is null
         /// </exception>
-        protected Writer(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+        protected Writer([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces, [ValidatedNotNull]SdmxSchema schema)
             : base(namespaces, schema)
         {
             if (writer == null)
@@ -106,7 +107,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="namespaces">
         ///     The list of namespaces used by the message
         /// </param>
-        protected Writer(XmlWriter writer, SdmxSchema targetSchema, SdmxNamespaces namespaces)
+        protected Writer([ValidatedNotNull]XmlWriter writer, [ValidatedNotNull]SdmxSchema targetSchema, SdmxNamespaces namespaces)
             : this(writer, namespaces, targetSchema)
         {
         }

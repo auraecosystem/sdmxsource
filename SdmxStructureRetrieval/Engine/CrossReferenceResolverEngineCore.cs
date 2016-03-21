@@ -157,9 +157,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                                 continue;
                             }
                         }
-                        catch (Exception th)
+                        catch (SdmxReferenceException th)
                         {
-                            Console.Error.WriteLine(th.StackTrace);
+                            this._log.Error(th.Message, th);
                         }
                     }
 

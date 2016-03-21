@@ -2715,6 +2715,7 @@ namespace Estat.Sri.SdmxXmlConstants
     /// <summary>
     /// <c>SDMX</c> v1.0, v2.0 and v2.1 distinct set of attribute names
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1008:EnumsShouldHaveZeroValue", Justification = "Auto-generated")]
     public enum AttributeNameTable
     {
         

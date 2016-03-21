@@ -40,6 +40,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     This class is used by all the other message writers classes to write the Sdmx Header
@@ -71,7 +72,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="schema">
         ///     The schema.
         /// </param>
-        public HeaderWriter(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+        public HeaderWriter([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces, [ValidatedNotNull] SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
         }
@@ -84,9 +85,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="schema">The schema.</param>
         /// <param name="retrievalManager">The header retrieval manager.</param>
         public HeaderWriter(
-            XmlWriter writer, 
-            SdmxNamespaces namespaces, 
-            SdmxSchema schema, 
+            [ValidatedNotNull]XmlWriter writer, 
+            SdmxNamespaces namespaces,
+            [ValidatedNotNull]SdmxSchema schema, 
             IHeaderRetrievalManager retrievalManager)
             : base(writer, namespaces, schema)
         {

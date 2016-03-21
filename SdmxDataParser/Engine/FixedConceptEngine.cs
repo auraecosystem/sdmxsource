@@ -45,8 +45,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <returns>
         ///     The list of key values
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dre"/> is <see langword="null" />.</exception>
         public IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes)
         {
+            if (dre == null)
+            {
+                throw new ArgumentNullException("dre");
+            }
+
             dre.Reset();
             var conceptMap = new Dictionary<string, string>(StringComparer.Ordinal);
             var skipConcepts = new HashSet<string>(StringComparer.Ordinal);

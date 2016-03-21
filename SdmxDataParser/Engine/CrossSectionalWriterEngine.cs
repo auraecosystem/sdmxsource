@@ -143,10 +143,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="useEstatUrn">
         ///     The use ESTAT URN format.
         /// </param>
+        /// <exception cref="ArgumentException">Not compatible sdmx version.</exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion, bool useEstatUrn)
             : base(writer, sdmxVersion)
         {
-            if (sdmxVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (sdmxVersion != SdmxSchemaEnumType.VersionTwo && sdmxVersion != SdmxSchemaEnumType.VersionOne)
             {
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxVersion");
             }
@@ -166,12 +167,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="sdmxSchema">
         ///     The SDMX version.
         /// </param>
-        /// <exception cref="ArgumentNullException">
-        ///     <paramref name="namespaces" /> is null
-        /// </exception>
+        /// <exception cref="ArgumentException"><paramref name="sdmxSchema"/> not compatible.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxSchema"/> is <see langword="null" />.</exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema sdmxSchema)
             : base(writer, namespaces, sdmxSchema)
         {
+            if (sdmxSchema == null)
+            {
+                throw new ArgumentNullException("sdmxSchema");
+            }
+
             if (sdmxSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxSchema");

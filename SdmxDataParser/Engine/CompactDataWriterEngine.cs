@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     Any additional annotations that are attached to the observation, can be null if no
         ///     annotations exist
         /// </param>
-        /// <exception cref="System.ArgumentNullException">
+        /// <exception cref="System.ArgumentException">
         ///     Can not write observation, as no observation concept id was given, and this is writing a flat dataset.  +
         ///     Please use the method:
         ///     <c>
@@ -432,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this.IsFlat)
             {
-                throw new ArgumentNullException(
+                throw new ArgumentException(
                     "Can not write observation, as no observation concept id was given, and this is writing a flat dataset. "
                     + "Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
             }
