@@ -22,7 +22,9 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
 using System.Reflection;
+using System.Resources;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
@@ -55,3 +57,5 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("0.7.3")]
 [assembly: AssemblyFileVersion("0.7.3")]
+[assembly: CLSCompliant(true)]
+[assembly: NeutralResourcesLanguage("en")]

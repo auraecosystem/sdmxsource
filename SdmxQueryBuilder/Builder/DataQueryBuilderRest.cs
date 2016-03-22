@@ -66,20 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             sb.Append("data/");
 
-            if (dataQuery.Dataflow != null)
-            {
-                IDataflowObject dataflow = dataQuery.Dataflow;
-                sb.Append(dataflow.AgencyId);
-                sb.Append(",");
-                sb.Append(dataflow.Id);
-                sb.Append(",");
-                sb.Append(dataflow.Version);
-                sb.Append("/");
-            }
-            else
-            {
-                throw new ArgumentNullException("dataQuery");
-            }
+            AppendDataflow(dataQuery, sb);
 
             IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
 
@@ -111,28 +98,77 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             }
             else
             {
-                string concatPeriod = string.Empty;
-
-                foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
-                {
-                    sb.Append(concatPeriod);
-                    string conceptId = dim.Id;
-                    if (selections.ContainsKey(conceptId))
-                    {
-                        string concatPlus = string.Empty;
-
-                        foreach (string currentSelection in selections[conceptId])
-                        {
-                            sb.Append(concatPlus);
-                            sb.Append(currentSelection);
-                            concatPlus = "+";
-                        }
-                    }
-
-                    concatPeriod = ".";
-                }
+                AppendDimensions(keyFamily, sb, selections);
             }
 
+            AppendProvider(dataQuery, sb);
+
+            this.AppendParameter(dataQuery, sb, dateFrom, dateTo);
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Appends the dimensions.
+        /// </summary>
+        /// <param name="keyFamily">The key family.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <param name="selections">The selections.</param>
+        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, IDictionary<string, ISet<string>> selections)
+        {
+            string concatPeriod = string.Empty;
+
+            foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
+            {
+                sb.Append(concatPeriod);
+                string conceptId = dim.Id;
+                if (selections.ContainsKey(conceptId))
+                {
+                    string concatPlus = string.Empty;
+
+                    foreach (string currentSelection in selections[conceptId])
+                    {
+                        sb.Append(concatPlus);
+                        sb.Append(currentSelection);
+                        concatPlus = "+";
+                    }
+                }
+
+                concatPeriod = ".";
+            }
+        }
+
+        /// <summary>
+        /// Appends the dataflow.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="dataQuery"/>   is null.</exception>
+        private static void AppendDataflow(IBaseDataQuery dataQuery, StringBuilder sb)
+        {
+            if (dataQuery.Dataflow != null)
+            {
+                IDataflowObject dataflow = dataQuery.Dataflow;
+                sb.Append(dataflow.AgencyId);
+                sb.Append(",");
+                sb.Append(dataflow.Id);
+                sb.Append(",");
+                sb.Append(dataflow.Version);
+                sb.Append("/");
+            }
+            else
+            {
+                throw new ArgumentNullException("dataQuery");
+            }
+        }
+
+        /// <summary>
+        /// Appends the provider.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        private static void AppendProvider(IBaseDataQuery dataQuery, StringBuilder sb)
+        {
             string providerAgency = null;
             string providerId = null;
 
@@ -175,11 +211,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 sb.Append("/ALL/");
             }
+        }
 
+        /// <summary>
+        /// Appends the parameters to <paramref name="sb"/>.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateTo">The date to.</param>
+        private void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
+        {
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
-                this.AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
+                this.AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
 
@@ -197,31 +243,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             if (dateFrom != null)
             {
-                this.AppendParam(
-                    firstAppend, 
-                    "startPeriod", 
-                    DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), 
-                    sb);
+                this.AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dateTo != null)
             {
-                this.AppendParam(
-                    firstAppend, 
-                    "endPeriod", 
-                    DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), 
-                    sb);
+                this.AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DimensionAtObservation != null)
             {
                 this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
-                firstAppend = false;
             }
-
-            return sb.ToString();
         }
 
         /// <summary>
