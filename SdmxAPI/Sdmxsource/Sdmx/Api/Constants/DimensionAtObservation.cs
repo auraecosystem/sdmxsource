@@ -46,8 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// <summary>
     ///     The dimension at observation class
     /// </summary>
-    /// <seealso
-    ///     cref="Org.Sdmxsource.Sdmx.Api.Constants.BaseConstantType{Org.Sdmxsource.Sdmx.Api.Constants.DimensionAtObservationEnumType}" />
+    /// <seealso cref="DimensionAtObservationEnumType" />
     public sealed class DimensionAtObservation : BaseConstantType<DimensionAtObservationEnumType>
     {
         /// <summary>

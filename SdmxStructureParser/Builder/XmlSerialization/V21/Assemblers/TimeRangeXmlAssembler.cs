@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -41,8 +43,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <param name="assembleFrom">
         ///     The assemble from.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleFrom"/> is <see langword="null" />.</exception>
         public virtual void Assemble(TimeRangeValueType assembleInto, ITimeRange assembleFrom)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             if (assembleFrom.Range)
             {
                 SetDate(

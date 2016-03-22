@@ -82,7 +82,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
 
-        private readonly SuperObjectsBuilder superBeansBuilder = new SuperObjectsBuilder();
+        /// <summary>
+        /// The super beans builder
+        /// </summary>
+        private readonly SuperObjectsBuilder _superBeansBuilder = new SuperObjectsBuilder();
 
         /// <summary>
         ///     The all sdmxObjects.
@@ -99,6 +102,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private ISdmxObjects _sdmxObjects;
 
+        /// <summary>
+        /// The _super objects
+        /// </summary>
         private ISuperObjects _superObjects;
 
         /// <summary>
@@ -131,12 +137,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <param name="resolutionDepth4">
         ///     The resolution Depth.
         /// </param>
-        public StructureWorkspace(
-            ISdmxObjects sdmxObjects, 
-            IIdentifiableRetrievalManager retrievalManager, 
-            bool retrieveCrossReferences, 
-            bool retrieveAgencies, 
-            int resolutionDepth4)
+        /// <exception cref="ArgumentException">Cannot instantiate a StructureWorkspace with beans as a null reference.</exception>
+        public StructureWorkspace(ISdmxObjects sdmxObjects, IIdentifiableRetrievalManager retrievalManager, bool retrieveCrossReferences, bool retrieveAgencies, int resolutionDepth4)
         {
             if (sdmxObjects == null)
             {
@@ -161,9 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <param name="crossReferencedBeans1">
         ///     The cross Referenced Objects .
         /// </param>
-        private StructureWorkspace(
-            ISdmxObjects sdmxObjects, 
-            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedBeans1)
+        private StructureWorkspace(ISdmxObjects sdmxObjects, IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedBeans1)
         {
             if (sdmxObjects == null)
             {
@@ -202,19 +202,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         ///     Gets the super sdmxObjects.
         /// </summary>
-        /// <exception cref="NotImplementedException">
-        ///     SuperObjects/SuperObjects are not supported in this implementation
-        /// </exception>
         public virtual ISuperObjects SuperObjects
         {
             get
             {
-                if (_superObjects == null)
+                if (this._superObjects == null)
                 {
-                    _superObjects = superBeansBuilder.Build(_allSdmxObjects);
+                    this._superObjects = this._superBeansBuilder.Build(this._allSdmxObjects);
                 }
 
-                return _superObjects;
+                return this._superObjects;
             }
         }
 
@@ -246,27 +243,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <returns>
         ///     The <see cref="IStructureWorkspace" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="query"/> is <see langword="null" />.</exception>
         public virtual IStructureWorkspace GetSubsetWorkspace(params IStructureReference[] query)
         {
+            if (query == null)
+            {
+                throw new ArgumentNullException("query");
+            }
+
             ISet<IMaintainableObject> maintainablesSubset = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedSubset =
-                new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
+            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedSubset = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
 
             for (int i = 0; i < query.Length; i++)
             {
                 IStructureReference currentQuery = query[i];
-                ISet<IMaintainableObject> maintainableForStructure =
-                    this._sdmxObjects.GetMaintainables(currentQuery.MaintainableStructureEnumType.EnumType);
-                ISet<IMaintainableObject> maintainableMatches =
-                    MaintainableUtil<IMaintainableObject>.FindMatches(maintainableForStructure, currentQuery);
+                ISet<IMaintainableObject> maintainableForStructure = this._sdmxObjects.GetMaintainables(currentQuery.MaintainableStructureEnumType.EnumType);
+                ISet<IMaintainableObject> maintainableMatches = MaintainableUtil<IMaintainableObject>.FindMatches(maintainableForStructure, currentQuery);
                 maintainablesSubset.AddAll(maintainableMatches);
 
                 /* foreach */
                 foreach (IMaintainableObject currentMatch in maintainableMatches)
                 {
-                    ISet<IIdentifiableObject> identifiables = (this._crossReferencedObjects == null)
-                                                                  ? (new HashSet<IIdentifiableObject>())
-                                                                  : this._crossReferencedObjects[currentMatch];
+                    ISet<IIdentifiableObject> identifiables = (this._crossReferencedObjects == null) ? (new HashSet<IIdentifiableObject>()) : this._crossReferencedObjects[currentMatch];
                     if (identifiables != null)
                     {
                         crossReferencedSubset.Add(currentMatch, identifiables);
@@ -284,19 +282,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <param name="workspace">
         ///     The workspace.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="workspace"/> is <see langword="null" />.</exception>
         public virtual void MergeWorkspace(IStructureWorkspace workspace)
         {
+            if (workspace == null)
+            {
+                throw new ArgumentNullException("workspace");
+            }
+
             this._allSdmxObjects = new SdmxObjectsImpl(this._allSdmxObjects, workspace.GetStructureObjects(true));
             this._sdmxObjects = new SdmxObjectsImpl(this._sdmxObjects, workspace.GetStructureObjects(false));
-            _superObjects = null;
-            IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> localCrossReferencedBeans =
-                workspace.CrossReferences;
+            this._superObjects = null;
+            IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> localCrossReferencedBeans = workspace.CrossReferences;
             if (localCrossReferencedBeans != null)
             {
-                /* foreach */
-                foreach (
-                    KeyValuePair<IIdentifiableObject, ISet<IIdentifiableObject>> currentKey in localCrossReferencedBeans
-                    )
+                foreach (var currentKey in localCrossReferencedBeans)
                 {
                     ISet<IIdentifiableObject> currentSet;
                     if (!this._crossReferencedObjects.TryGetValue(currentKey.Key, out currentSet))
@@ -322,8 +322,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <param name="includeCrossReferences">
         ///     The include cross references.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public virtual void WriteStructures(SdmxSchema structureType, Stream outputStream, bool includeCrossReferences)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
+            if (outputStream == null)
+            {
+                throw new ArgumentNullException("outputStream");
+            }
+
             var outputFormat = StructureOutputFormatEnumType.Null /* was: null */;
             switch (structureType.EnumType)
             {
@@ -347,17 +358,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             StructureOutputFormat output = StructureOutputFormat.GetFromEnum(outputFormat);
             if (includeCrossReferences)
             {
-                this._structureWritingManager.WriteStructures(
-                    this._allSdmxObjects, 
-                    new SdmxStructureFormat(output), 
-                    outputStream);
+                this._structureWritingManager.WriteStructures(this._allSdmxObjects, new SdmxStructureFormat(output), outputStream);
             }
             else
             {
-                this._structureWritingManager.WriteStructures(
-                    this._sdmxObjects, 
-                    new SdmxStructureFormat(output), 
-                    outputStream);
+                this._structureWritingManager.WriteStructures(this._sdmxObjects, new SdmxStructureFormat(output), outputStream);
             }
         }
 
@@ -366,19 +371,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private void Init()
         {
-            if (superBeansBuilder == null)
-            {
-                throw new Exception("Required dependancy 'superBeansBuilder' is null");
-            }
-
             if (this._retrieveCrossRefefences)
             {
                 ICrossReferenceResolverEngine crossRefResolver = new CrossReferenceResolverEngineCore();
-                this._crossReferencedObjects = crossRefResolver.ResolveReferences(
-                    this._sdmxObjects, 
-                    this._retrieveAgencies, 
-                    this._resolutionDepth, 
-                    this._retrievalManager);
+                this._crossReferencedObjects = crossRefResolver.ResolveReferences(this._sdmxObjects, this._retrieveAgencies, this._resolutionDepth, this._retrievalManager);
             }
 
             this._allSdmxObjects = new SdmxObjectsImpl(this._sdmxObjects);

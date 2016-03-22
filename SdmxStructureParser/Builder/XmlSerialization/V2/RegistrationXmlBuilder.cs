@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -67,8 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="RegistrationType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public RegistrationType Build(IRegistrationObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new RegistrationType();
             if (buildFrom.LastUpdated != null)
             {

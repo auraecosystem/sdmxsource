@@ -56,6 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     /// <summary>
     ///     The sdmx beans v 21 builder.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big number of SDMX v2.1 artefacts")]
     public class SdmxObjectsV21Builder : AbstractSdmxObjectsBuilder
     {
         /// <summary>
@@ -67,8 +68,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     The <see cref="ISdmxObjects" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="rid"/> is <see langword="null" />.</exception>
         public ISdmxObjects Build(RegistryInterface rid)
         {
+            if (rid == null)
+            {
+                throw new ArgumentNullException("rid");
+            }
+
             RegistryInterfaceType rit = rid.Content;
             if (rit.SubmitStructureRequest != null)
             {
@@ -107,8 +114,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     The <see cref="ISdmxObjects" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structuresDoc"/> is <see langword="null" />.</exception>
         public ISdmxObjects Build(Structure structuresDoc)
         {
+            if (structuresDoc == null)
+            {
+                throw new ArgumentNullException("structuresDoc");
+            }
+
             StructureType structures = structuresDoc.Content;
             if (structures != null && structures.Structures != null)
             {
@@ -133,17 +146,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        ///     Build SDMX objects from v2.1 structures
+        /// Build SDMX objects from v2.1 structures
         /// </summary>
-        /// <param name="structures">
-        ///     The structures
-        /// </param>
-        /// <param name="header">
-        ///     The header.
-        /// </param>
-        /// <returns>
-        ///     beans container of all beans built
-        /// </returns>
+        /// <param name="structures">The structures</param>
+        /// <param name="header">The header.</param>
+        /// <param name="action">The action.</param>
+        /// <returns>the container of all beans built</returns>
         private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
         {
             var beans = new SdmxObjectsImpl(header, action);

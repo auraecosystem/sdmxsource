@@ -136,6 +136,50 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
+        /// Sets the data sources.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private static void SetDataSources(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
+            if (bean.DataSources != null)
+            {
+                /* foreach */
+                foreach (IDataSource ds in bean.DataSources)
+                {
+                    if (ds.SimpleDatasource)
+                    {
+                        if (ds.DataUrl != null)
+                        {
+                            type.SimpleDataSource.Add(ds.DataUrl);
+                        }
+                    }
+                    else
+                    {
+                        var dataSourceType = new QueryableDataSourceType();
+                        type.QueryableDataSource.Add(dataSourceType);
+                        if (ds.DataUrl != null)
+                        {
+                            dataSourceType.DataURL = ds.DataUrl;
+                        }
+
+                        dataSourceType.isRESTDatasource = ds.RESTDatasource;
+                        dataSourceType.isWebServiceDatasource = ds.WebServiceDatasource;
+                        if (ds.WadlUrl != null)
+                        {
+                            dataSourceType.WADLURL = ds.WadlUrl;
+                        }
+
+                        if (ds.WsdlUrl != null)
+                        {
+                            dataSourceType.WSDLURL = ds.WsdlUrl;
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         ///     Adds constraint attachment.
         /// </summary>
         /// <param name="type">
@@ -228,65 +272,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private void BuildConstraintAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
         {
-            if (bean.DataOrMetadataSetReference != null)
-            {
-                var refType = new SetReferenceType();
-                if (bean.DataOrMetadataSetReference.IsDataSetReference)
-                {
-                    type.DataSet.Add(refType);
-                }
-                else
-                {
-                    type.MetadataSet.Add(refType);
-                }
+            this.SetDataOrMetadataReference(type, bean);
 
-                refType.ID = bean.DataOrMetadataSetReference.SetId;
-                refType.DataProvider = new DataProviderReferenceType();
-                var dataProviderRefType = new DataProviderRefType();
-                refType.DataProvider.SetTypedRef(dataProviderRefType);
-                this.SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
-            }
+            SetDataSources(type, bean);
 
-            if (bean.DataSources != null)
-            {
-                /* foreach */
-                foreach (IDataSource ds in bean.DataSources)
-                {
-                    if (ds.SimpleDatasource)
-                    {
-                        if (ds.DataUrl != null)
-                        {
-                            type.SimpleDataSource.Add(ds.DataUrl);
-                        }
-                    }
-                    else
-                    {
-                        var dataSourceType = new QueryableDataSourceType();
-                        type.QueryableDataSource.Add(dataSourceType);
-                        if (ds.DataUrl != null)
-                        {
-                            dataSourceType.DataURL = ds.DataUrl;
-                        }
+            this.SetAttachment(type, bean);
+        }
 
-                        dataSourceType.isRESTDatasource = ds.RESTDatasource;
-                        dataSourceType.isWebServiceDatasource = ds.WebServiceDatasource;
-                        if (ds.WadlUrl != null)
-                        {
-                            dataSourceType.WADLURL = ds.WadlUrl;
-                        }
-
-                        if (ds.WsdlUrl != null)
-                        {
-                            dataSourceType.WSDLURL = ds.WsdlUrl;
-                        }
-                    }
-                }
-            }
-
+        /// <summary>
+        /// Sets the attachment.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private void SetAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
             ICrossReference attachment = null;
             var attached = SdmxStructureEnumType.Null;
 
-            /* foreach */
             foreach (ICrossReference currentRef in bean.StructureReference)
             {
                 switch (currentRef.TargetReference.EnumType)
@@ -310,8 +312,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     case SdmxStructureEnumType.Msd:
                         break;
                     case SdmxStructureEnumType.Dataflow:
-                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider
-                            || attached == SdmxStructureEnumType.Dsd)
+                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider || attached == SdmxStructureEnumType.Dsd)
                         {
                             attached = currentRef.TargetReference.EnumType;
                             attachment = currentRef;
@@ -334,7 +335,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         continue;
                 }
 
-                AddAttachment(type, attached, attachment);
+                this.AddAttachment(type, attached, attachment);
+            }
+        }
+
+        /// <summary>
+        /// Sets the data or metadata reference.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private void SetDataOrMetadataReference(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
+            if (bean.DataOrMetadataSetReference != null)
+            {
+                var refType = new SetReferenceType();
+                if (bean.DataOrMetadataSetReference.IsDataSetReference)
+                {
+                    type.DataSet.Add(refType);
+                }
+                else
+                {
+                    type.MetadataSet.Add(refType);
+                }
+
+                refType.ID = bean.DataOrMetadataSetReference.SetId;
+                refType.DataProvider = new DataProviderReferenceType();
+                var dataProviderRefType = new DataProviderRefType();
+                refType.DataProvider.SetTypedRef(dataProviderRefType);
+                this.SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
             }
         }
     }

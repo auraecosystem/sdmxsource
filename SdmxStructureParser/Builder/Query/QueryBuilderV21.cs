@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
@@ -60,6 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     /// <summary>
     ///     The query bean builder v 21.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", 
+        Justification = "It is OK. SDMX v2.0 uses different types for each artefact reference and we want to stay as close to the Java design.")]
     public class QueryBuilderV21
     {
         /// <summary>
@@ -71,15 +74,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     provision references
         /// </returns>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
         public IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType)
         {
             if (queryRegistrationRequestType != null)
             {
                 if (queryRegistrationRequestType.All != null)
                 {
-                    return
-                        new StructureReferenceImpl(
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
+                    return new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
                 }
 
                 DataflowReferenceType dataflowRef = queryRegistrationRequestType.Dataflow;
@@ -111,8 +115,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return null;
         }
 
+        /// <summary>
+        /// Builds the specified dataflow query MSG.
+        /// </summary>
+        /// <param name="dataflowQueryMsg">The dataflow query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="dataflowQueryMsg"/>   is null.</exception>
         public IComplexStructureQuery Build(DataflowQueryType dataflowQueryMsg)
         {
+            if (dataflowQueryMsg == null)
+            {
+                throw new ArgumentNullException("dataflowQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.DataflowQueryType query = dataflowQueryMsg.SdmxQuery;
 
             // process details
@@ -120,14 +135,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified metadataflow query MSG.
+        /// </summary>
+        /// <param name="metadataflowQueryMsg">The metadataflow query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="metadataflowQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMsg)
         {
+            if (metadataflowQueryMsg == null)
+            {
+                throw new ArgumentNullException("metadataflowQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.MetadataflowQueryType query = metadataflowQueryMsg.SdmxQuery;
 
             // process details
@@ -135,14 +159,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified data structure query MSG.
+        /// </summary>
+        /// <param name="dataStructureQueryMsg">The data structure query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMsg)
         {
+            if (dataStructureQueryMsg == null)
+            {
+                throw new ArgumentNullException("dataStructureQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.DataStructureQueryType query = dataStructureQueryMsg.SdmxQuery;
 
             // process details
@@ -150,30 +183,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified metadata structure query MSG.
+        /// </summary>
+        /// <param name="metadataStructureQueryMsg">The metadata structure query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="metadataStructureQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMsg)
         {
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.MetadataStructureQueryType query =
-                metadataStructureQueryMsg.SdmxQuery;
+            if (metadataStructureQueryMsg == null)
+            {
+                throw new ArgumentNullException("metadataStructureQueryMsg");
+            }
+
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.MetadataStructureQueryType query = metadataStructureQueryMsg.SdmxQuery;
 
             // process details
             StructureReturnDetailsType returnDetails = query.ReturnDetails;
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified category scheme query MSG.
+        /// </summary>
+        /// <param name="categorySchemeQueryMsg">The category scheme query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="categorySchemeQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMsg)
         {
+            if (categorySchemeQueryMsg == null)
+            {
+                throw new ArgumentNullException("categorySchemeQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CategorySchemeQueryType query = categorySchemeQueryMsg.SdmxQuery;
 
             // process details
@@ -193,20 +243,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = BuildIdentifiableReference(
-                    itemWhereList[0].Content, 
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category));
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified concept scheme query MSG.
+        /// </summary>
+        /// <param name="conceptSchemeQueryMsg">The concept scheme query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="conceptSchemeQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMsg)
         {
+            if (conceptSchemeQueryMsg == null)
+            {
+                throw new ArgumentNullException("conceptSchemeQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ConceptSchemeQueryType query = conceptSchemeQueryMsg.SdmxQuery;
 
             // process details
@@ -226,25 +283,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = BuildIdentifiableReference(
-                    itemWhereList[0].Content, 
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a Codelist query 2.1 message
-         * @param codelistQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified codelist query MSG.
+        /// </summary>
+        /// <param name="codelistQueryMsg">The codelist query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="codelistQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(CodelistQueryType codelistQueryMsg)
         {
+            if (codelistQueryMsg == null)
+            {
+                throw new ArgumentNullException("codelistQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CodelistQueryType query = codelistQueryMsg.SdmxQuery;
 
             // process details
@@ -264,46 +323,60 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = BuildIdentifiableReference(
-                    itemWhereList[0].Content, 
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code));
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified hierarchical codelist query MSG.
+        /// </summary>
+        /// <param name="hierarchicalCodelistQueryMsg">The hierarchical codelist query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="hierarchicalCodelistQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMsg)
         {
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.HierarchicalCodelistQueryType query =
-                hierarchicalCodelistQueryMsg.SdmxQuery;
+            if (hierarchicalCodelistQueryMsg == null)
+            {
+                throw new ArgumentNullException("hierarchicalCodelistQueryMsg");
+            }
+
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.HierarchicalCodelistQueryType query = hierarchicalCodelistQueryMsg.SdmxQuery;
 
             // process details
             StructureReturnDetailsType returnDetails = query.ReturnDetails;
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified organisation scheme query MSG.
+        /// </summary>
+        /// <param name="organisationSchemeQueryMsg">The organisation scheme query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="organisationSchemeQueryMsg"/> is null.</exception>
+        /// <exception cref="System.ArgumentException">An organisation scheme type expected instead of:  + orgSchemeType</exception>
         public IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMsg)
         {
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.OrganisationSchemeQueryType query =
-                organisationSchemeQueryMsg.SdmxQuery;
+            if (organisationSchemeQueryMsg == null)
+            {
+                throw new ArgumentNullException("organisationSchemeQueryMsg");
+            }
+
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.OrganisationSchemeQueryType query = organisationSchemeQueryMsg.SdmxQuery;
 
             // process details
             StructureReturnDetailsType returnDetails = query.ReturnDetails;
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process OrganisationScheme specific clauses.
-            OrganisationSchemeWhereType organisationSchemeWhere =
-                (OrganisationSchemeWhereType)query.StructuralMetadataWhere.Content; // .getOrganisationSchemeWhere();
+            OrganisationSchemeWhereType organisationSchemeWhere = (OrganisationSchemeWhereType)query.StructuralMetadataWhere.Content; // .getOrganisationSchemeWhere();
             string orgSchemeStr = organisationSchemeWhere.type;
             SdmxStructureEnumType orgSchemeType;
             if (orgSchemeStr.Equals("OrganisationScheme"))
@@ -346,28 +419,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = BuildIdentifiableReference(itemWhereList[0].Content, orgType);
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, orgType);
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified reporting taxonomy query MSG.
+        /// </summary>
+        /// <param name="reportingTaxonomyQueryMsg">The reporting taxonomy query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="reportingTaxonomyQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMsg)
         {
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ReportingTaxonomyQueryType query =
-                reportingTaxonomyQueryMsg.SdmxQuery;
+            if (reportingTaxonomyQueryMsg == null)
+            {
+                throw new ArgumentNullException("reportingTaxonomyQueryMsg");
+            }
+
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ReportingTaxonomyQueryType query = reportingTaxonomyQueryMsg.SdmxQuery;
 
             // process details
             StructureReturnDetailsType returnDetails = query.ReturnDetails;
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process codelist specific clauses.
-            ReportingTaxonomyWhereType reportingTaxonomyWhere =
-                (ReportingTaxonomyWhereType)query.StructuralMetadataWhere.Content; // .getReportingTaxonomyWhere();
+            ReportingTaxonomyWhereType reportingTaxonomyWhere = (ReportingTaxonomyWhereType)query.StructuralMetadataWhere.Content; // .getReportingTaxonomyWhere();
             IList<ItemWhere> itemWhereList = reportingTaxonomyWhere.ItemWhere;
             IComplexIdentifiableReferenceObject childRef = null;
             if (itemWhereList != null && itemWhereList.Count > 0)
@@ -377,20 +457,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     // TODO warning or error that is not supported?????
                 }
 
-                childRef = BuildIdentifiableReference(
-                    itemWhereList[0].Content, 
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory));
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified structure set query MSG.
+        /// </summary>
+        /// <param name="structureSetQueryMsg">The structure set query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureSetQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMsg)
         {
+            if (structureSetQueryMsg == null)
+            {
+                throw new ArgumentNullException("structureSetQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.StructureSetQueryType query = structureSetQueryMsg.SdmxQuery;
 
             // process details
@@ -398,14 +485,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified process query MSG.
+        /// </summary>
+        /// <param name="processQueryMsg">The process query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="processQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(ProcessQueryType processQueryMsg)
         {
+            if (processQueryMsg == null)
+            {
+                throw new ArgumentNullException("processQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ProcessQueryType query = processQueryMsg.SdmxQuery;
 
             // process details
@@ -413,14 +509,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified categorisation query MSG.
+        /// </summary>
+        /// <param name="categorisationQueryMsg">The categorisation query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="categorisationQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMsg)
         {
+            if (categorisationQueryMsg == null)
+            {
+                throw new ArgumentNullException("categorisationQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CategorisationQueryType query = categorisationQueryMsg.SdmxQuery;
 
             // process details
@@ -428,30 +533,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified provision agreement query MSG.
+        /// </summary>
+        /// <param name="provisionAgreementQueryMsg">The provision agreement query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="provisionAgreementQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMsg)
         {
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ProvisionAgreementQueryType query =
-                provisionAgreementQueryMsg.SdmxQuery;
+            if (provisionAgreementQueryMsg == null)
+            {
+                throw new ArgumentNullException("provisionAgreementQueryMsg");
+            }
+
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ProvisionAgreementQueryType query = provisionAgreementQueryMsg.SdmxQuery;
 
             // process details
             StructureReturnDetailsType returnDetails = query.ReturnDetails;
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified constraint query MSG.
+        /// </summary>
+        /// <param name="constraintQueryMsg">The constraint query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="constraintQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(ConstraintQueryType constraintQueryMsg)
         {
+            if (constraintQueryMsg == null)
+            {
+                throw new ArgumentNullException("constraintQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ConstraintQueryType query = constraintQueryMsg.SdmxQuery;
 
             // process details
@@ -459,14 +581,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified structures query MSG.
+        /// </summary>
+        /// <param name="structuresQueryMsg">The structures query MSG.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structuresQueryMsg"/> is <see langword="null" />.</exception>
         public IComplexStructureQuery Build(StructuresQueryType structuresQueryMsg)
         {
+            if (structuresQueryMsg == null)
+            {
+                throw new ArgumentNullException("structuresQueryMsg");
+            }
+
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.StructuresQueryType query = structuresQueryMsg.SdmxQuery;
 
             // process details
@@ -474,18 +605,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexStructureQueryMetadata queryMetadata = BuildQueryDetails(returnDetails);
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(
-                query.StructuralMetadataWhere.Content, 
-                null);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, null);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
-        /**
-         * Builds annotation reference from XML beans values.
-         * @param annotationWhereType
-         * @return null if annotationWhereType is null
-         */
-        private IComplexAnnotationReference BuildAnnotationReference(AnnotationWhereType annotationWhereType)
+        /// <summary>
+        /// Builds the annotation reference.
+        /// </summary>
+        /// <param name="annotationWhereType">Type of the annotation where.</param>
+        /// <returns>The <see cref="IComplexAnnotationReference"/></returns>
+        private static IComplexAnnotationReference BuildAnnotationReference(AnnotationWhereType annotationWhereType)
         {
             if (annotationWhereType == null)
             {
@@ -516,72 +645,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexAnnotationReferenceCore(typeRef, titleRef, textRef);
         }
 
-        /**
-	     * builds an identifiable reference from XML bean values.
-	     * @param itemWhereType 
-	     * @param itemType the type of the item
-	     * @return null if the itemWhereType is null
-	     */
-        private IComplexIdentifiableReferenceObject BuildIdentifiableReference(
-            ItemWhereType itemWhereType, 
-            SdmxStructureType itemType)
-        {
-            if (itemWhereType == null)
-            {
-                return null;
-            }
-
-            QueryIDType idType = itemWhereType.ID;
-            IComplexTextReference id = null;
-            if (idType != null)
-            {
-                id = BuildTextReference(null, idType.@operator.ToString(), idType.ToString());
-            }
-
-            IComplexAnnotationReference annotationRef = BuildAnnotationReference(itemWhereType.Annotation);
-
-            QueryTextType nameType = itemWhereType.Name;
-            IComplexTextReference nameRef = null;
-            if (nameType != null)
-            {
-                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.ToString());
-            }
-
-            QueryTextType descriptionType = itemWhereType.Description;
-            IComplexTextReference descriptionRef = null;
-            if (descriptionType != null)
-            {
-                descriptionRef = BuildTextReference(
-                    descriptionType.lang, 
-                    descriptionType.@operator.ToString(), 
-                    descriptionType.ToString());
-            }
-
-            IComplexIdentifiableReferenceObject childRef = null;
-            IList<ItemWhere> itemWhereList = itemWhereType.ItemWhere;
-            if (itemWhereList != null && (itemWhereList.Count > 0))
-            {
-                // this should be the case only for the Categories, ReportingTaxonomies.
-                if (itemWhereList.Count > 1)
-                {
-                    // TODO warning or error that is not supported?????
-                }
-
-                childRef = BuildIdentifiableReference(itemWhereList[0].Content, itemType);
-            }
-
-            return new ComplexIdentifiableReferenceCore(id, itemType, annotationRef, nameRef, descriptionRef, childRef);
-        }
-
-        /**
-         * builds a complex structure reference from XML beans values.
-         * @param maintainableWhere
-         * @param childRef if items in the where clauses (for ItemSchemes) otherwise null
-         * @return
-         */
-        private IComplexStructureReferenceObject BuildMaintainableWhere(
-            MaintainableWhereType maintainableWhere, 
-            IComplexIdentifiableReferenceObject childRef)
+        /// <summary>
+        /// Builds the maintainable where.
+        /// </summary>
+        /// <param name="maintainableWhere">The maintainable where.</param>
+        /// <param name="childRef">The child reference.</param>
+        /// <returns>The <see cref="IComplexStructureReferenceObject"/></returns>
+        private static IComplexStructureReferenceObject BuildMaintainableWhere(MaintainableWhereType maintainableWhere, IComplexIdentifiableReferenceObject childRef)
         {
             QueryNestedIDType agencyIDType = maintainableWhere.AgencyID;
             IComplexTextReference agencyId = null;
@@ -597,11 +667,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 id = BuildTextReference(null, queryIDType.@operator.ToString(), queryIDType.TypedValue);
             }
 
-            IComplexVersionReference versionRef =
-                BuildVersionReference(
-                    maintainableWhere.Version != null ? maintainableWhere.Version.ToString() : null, 
-                    maintainableWhere.VersionFrom, 
-                    maintainableWhere.VersionTo);
+            IComplexVersionReference versionRef = BuildVersionReference(
+                maintainableWhere.Version != null ? maintainableWhere.Version.ToString() : null, 
+                maintainableWhere.VersionFrom, 
+                maintainableWhere.VersionTo);
 
             SdmxStructureType structureType;
             if (maintainableWhere.type.Equals("OrganisationScheme"))
@@ -635,29 +704,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference descriptionRef = null;
             if (descriptionType != null)
             {
-                descriptionRef = BuildTextReference(
-                    descriptionType.lang, 
-                    descriptionType.@operator.ToString(), 
-                    descriptionType.TypedValue);
+                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.TypedValue);
             }
 
-            return new ComplexStructureReferenceCore(
-                agencyId, 
-                id, 
-                versionRef, 
-                structureType, 
-                annotationRef, 
-                nameRef, 
-                descriptionRef, 
-                childRef);
+            return new ComplexStructureReferenceCore(agencyId, id, versionRef, structureType, annotationRef, nameRef, descriptionRef, childRef);
         }
 
-        /**
-         * Builds {@link IComplexStructureQueryMetadata} from the return detail part of the query message
-         * @param returnDetails
-         * @return
-         */
-        private IComplexStructureQueryMetadata BuildQueryDetails(StructureReturnDetailsType returnDetails)
+        /// <summary>
+        /// Builds the query details.
+        /// </summary>
+        /// <param name="returnDetails">The return details.</param>
+        /// <returns>The <see cref="IComplexStructureQueryMetadata"/></returns>
+        private static IComplexStructureQueryMetadata BuildQueryDetails(StructureReturnDetailsType returnDetails)
         {
             bool returnMatchedartefact = returnDetails.returnMatchedArtefact;
 
@@ -672,12 +730,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
             else
             {
-                referencesQueryDetail =
-                    ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
+                referencesQueryDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
             }
 
-            StructureReferenceDetail referenceDetail =
-                StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Null);
+            StructureReferenceDetail referenceDetail = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Null);
             List<SdmxStructureType> referenceSpecificStructures = null;
 
             if (references.All != null)
@@ -714,33 +770,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                 // domNode = specificObjects.getDomNode();
                 IEnumerable<XNode> childNodes = specificObjects.Untyped.DescendantNodes();
-                foreach (XElement item in childNodes)
+                foreach (var node in childNodes)
                 {
-                    var tagName = item.Name.LocalName;
-                    if (!string.IsNullOrWhiteSpace(tagName))
+                    var item = node as XElement;
+                    if (item != null)
                     {
-                        referenceSpecificStructures.Add(SdmxStructureType.ParseClass(tagName));
+                        var tagName = item.Name.LocalName;
+                        if (!string.IsNullOrWhiteSpace(tagName))
+                        {
+                            referenceSpecificStructures.Add(SdmxStructureType.ParseClass(tagName));
+                        }
                     }
                 }
             }
 
-            return new ComplexStructureQueryMetadataCore(
-                returnMatchedartefact, 
-                queryDetail, 
-                referencesQueryDetail, 
-                referenceDetail, 
-                referenceSpecificStructures);
+            return new ComplexStructureQueryMetadataCore(returnMatchedartefact, queryDetail, referencesQueryDetail, referenceDetail, referenceSpecificStructures);
         }
 
-        /**
-         * build the text reference from values acquired from XML beans.
-         * Check if empty or unset to check default values according to XSD.
-         * @param lang
-         * @param operator
-         * @param value
-         * @return the complex text reference for the given values.
-         */
-        private IComplexTextReference BuildTextReference(string lang, string sOperator, string value)
+        /// <summary>
+        /// Builds the text reference.
+        /// </summary>
+        /// <param name="lang">The language.</param>
+        /// <param name="textOperator">The s operator.</param>
+        /// <param name="value">The value.</param>
+        /// <returns>The <see cref="IComplexTextReference"/></returns>
+        private static IComplexTextReference BuildTextReference(string lang, string textOperator, string value)
         {
             string emptyCheckedLang = "en";
             if (lang != null && lang.Trim().Length > 1)
@@ -749,20 +803,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             TextSearch defaultCheckedOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-            if (sOperator != null && sOperator.Trim().Length > 1)
+            if (textOperator != null && textOperator.Trim().Length > 1)
             {
-                defaultCheckedOperator = TextSearch.ParseString(sOperator);
+                defaultCheckedOperator = TextSearch.ParseString(textOperator);
             }
 
             return new ComplexTextReferenceCore(emptyCheckedLang, defaultCheckedOperator, value);
         }
 
-        /**
-         * Builds a time range from time range value from XML
-         * @param timeRangeValueType
-         * @return
-         */
-        private ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
+        /// <summary>
+        /// Builds the time range.
+        /// </summary>
+        /// <param name="timeRangeValueType">Type of the time range value.</param>
+        /// <returns>The <see cref="ITimeRange"/></returns>
+        private static ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
         {
             if (timeRangeValueType == null)
             {
@@ -803,17 +857,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new TimeRangeCore(range, startDate, endDate, startInclusive, endInclusive);
         }
 
-        /**
-         * builds the version reference from the XML beans values
-         * @param version
-         * @param versionFromType
-         * @param versionToType
-         * @return
-         */
-        private IComplexVersionReference BuildVersionReference(
-            string version, 
-            TimeRangeValueType versionFromType, 
-            TimeRangeValueType versionToType)
+        /// <summary>
+        /// Builds the version reference.
+        /// </summary>
+        /// <param name="version">The version.</param>
+        /// <param name="versionFromType">Type of the version from.</param>
+        /// <param name="versionToType">Type of the version to.</param>
+        /// <returns>The <see cref="IComplexVersionReference"/></returns>
+        private static IComplexVersionReference BuildVersionReference(string version, TimeRangeValueType versionFromType, TimeRangeValueType versionToType)
         {
             TertiaryBool returnLatest = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             string emptyCheckedString = null;
@@ -822,7 +873,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 if (version.Equals("*"))
                 {
                     returnLatest = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
-                    emptyCheckedString = null;
                 }
                 else
                 {
@@ -835,6 +885,58 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             ITimeRange validTo = BuildTimeRange(versionToType);
 
             return new ComplexVersionReferenceCore(returnLatest, emptyCheckedString, validFrom, validTo);
+        }
+
+        /// <summary>
+        /// Builds the identifiable reference.
+        /// </summary>
+        /// <param name="itemWhereType">Type of the item where.</param>
+        /// <param name="itemType">Type of the item.</param>
+        /// <returns>The <see cref="IComplexIdentifiableReferenceObject"/></returns>
+        private IComplexIdentifiableReferenceObject BuildIdentifiableReference(ItemWhereType itemWhereType, SdmxStructureType itemType)
+        {
+            if (itemWhereType == null)
+            {
+                return null;
+            }
+
+            QueryIDType idType = itemWhereType.ID;
+            IComplexTextReference id = null;
+            if (idType != null)
+            {
+                id = BuildTextReference(null, idType.@operator.ToString(), idType.ToString());
+            }
+
+            IComplexAnnotationReference annotationRef = BuildAnnotationReference(itemWhereType.Annotation);
+
+            QueryTextType nameType = itemWhereType.Name;
+            IComplexTextReference nameRef = null;
+            if (nameType != null)
+            {
+                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.ToString());
+            }
+
+            QueryTextType descriptionType = itemWhereType.Description;
+            IComplexTextReference descriptionRef = null;
+            if (descriptionType != null)
+            {
+                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.ToString());
+            }
+
+            IComplexIdentifiableReferenceObject childRef = null;
+            IList<ItemWhere> itemWhereList = itemWhereType.ItemWhere;
+            if (itemWhereList != null && (itemWhereList.Count > 0))
+            {
+                // this should be the case only for the Categories, ReportingTaxonomies.
+                if (itemWhereList.Count > 1)
+                {
+                    // TODO warning or error that is not supported?????
+                }
+
+                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, itemType);
+            }
+
+            return new ComplexIdentifiableReferenceCore(id, itemType, annotationRef, nameRef, descriptionRef, childRef);
         }
     }
 }

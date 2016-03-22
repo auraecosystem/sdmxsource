@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Response
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -51,8 +52,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
         /// <returns>
         ///     The list of <see cref="ISubmitStructureResponse" /> from <paramref name="registryInterface" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="registryInterface"/> is <see langword="null" />.</exception>
         public IList<ISubmitStructureResponse> Build(RegistryInterface registryInterface)
         {
+            if (registryInterface == null)
+            {
+                throw new ArgumentNullException("registryInterface");
+            }
+
             // TODO REFACTOR - THIS IS VERY SIMILAR TO SUBMIT SUBSCRIPTION RESPONSE
             IList<ISubmitStructureResponse> returnList = new List<ISubmitStructureResponse>();
 

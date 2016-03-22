@@ -89,75 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new KeyFamilyType();
-            string str2 = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(str2))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
-
-            string str3 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(str3))
-            {
-                builtObj.id = buildFrom.Id;
-            }
-
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-
-            builtObj.urn = buildFrom.Urn;
-
-            string str0 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(str0))
-            {
-                builtObj.version = buildFrom.Version;
-            }
-
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
-
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
-
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
-            }
-
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
             ComponentsType componentsType = new ComponentsType();
             if (buildFrom.PrimaryMeasure != null)
@@ -165,110 +97,52 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.Components = componentsType;
             }
 
-            IList<IComponent> crossSectionalAttachDataSet = new List<IComponent>();
-            IList<IComponent> crossSectionalAttachGroup = new List<IComponent>();
-            IList<IComponent> crossSectionalAttachSection = new List<IComponent>();
-            IList<IComponent> crossSectionalAttachObservation = new List<IComponent>();
+            List<IComponent> crossSectionalAttachDataSet = new List<IComponent>();
+            List<IComponent> crossSectionalAttachGroup = new List<IComponent>();
+            List<IComponent> crossSectionalAttachSection = new List<IComponent>();
+            List<IComponent> crossSectionalAttachObservation = new List<IComponent>();
 
-            var crossSectionalDataStructureObject = buildFrom as ICrossSectionalDataStructureObject;
-            if (crossSectionalDataStructureObject != null)
-            {
-                crossSectionalAttachDataSet = crossSectionalDataStructureObject.GetCrossSectionalAttachDataSet(false);
-                crossSectionalAttachGroup = crossSectionalDataStructureObject.GetCrossSectionalAttachGroup(false);
-                crossSectionalAttachSection = crossSectionalDataStructureObject.GetCrossSectionalAttachSection(false);
-                crossSectionalAttachObservation = crossSectionalDataStructureObject.GetCrossSectionalAttachObservation();
-
-                /* foreach */
-                foreach (
-                    ICrossSectionalMeasure currentMeasure in crossSectionalDataStructureObject.CrossSectionalMeasures)
-                {
-                    componentsType.CrossSectionalMeasure.Add(this._crossSectionalXmlBuilder.Build(currentMeasure));
-                }
-            }
+            var crossSectionalDataStructureObject = this.PopulateCrossSectionalInfo(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
             IList<IDimension> currentDims = buildFrom.GetDimensions(
                 SdmxStructureEnumType.Dimension, 
                 SdmxStructureEnumType.MeasureDimension);
-            if (ObjectUtil.ValidCollection(currentDims))
-            {
-                /* foreach */
-                foreach (IDimension currentDim in currentDims)
-                {
-                    DimensionType newDimension = this._dimensionXmlBuilder.Build(currentDim);
-                    if (crossSectionalDataStructureObject != null && currentDim.MeasureDimension)
-                    {
-                        ICrossReference xsRef =
-                            crossSectionalDataStructureObject.GetCodelistForMeasureDimension(currentDim.Id);
-                        newDimension.codelist = xsRef.MaintainableReference.MaintainableId;
-                        newDimension.codelistAgency = xsRef.MaintainableReference.AgencyId;
-                        newDimension.codelistVersion = xsRef.MaintainableReference.Version;
-                    }
+            this.HandleDimensions(currentDims, crossSectionalDataStructureObject, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
-                    if (crossSectionalAttachDataSet.Contains(currentDim))
-                    {
-                        newDimension.crossSectionalAttachDataSet = true;
-                    }
-
-                    if (crossSectionalAttachGroup.Contains(currentDim))
-                    {
-                        newDimension.crossSectionalAttachGroup = true;
-                    }
-
-                    if (crossSectionalAttachSection.Contains(currentDim))
-                    {
-                        newDimension.crossSectionalAttachSection = true;
-                    }
-
-                    if (crossSectionalAttachObservation.Contains(currentDim))
-                    {
-                        newDimension.crossSectionalAttachObservation = true;
-                    }
-
-                    componentsType.Dimension.Add(newDimension);
-                }
-            }
-
-            if (buildFrom.TimeDimension != null)
-            {
-                TimeDimensionType newDimension0 = this._timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
-                if (crossSectionalAttachDataSet.Contains(buildFrom.TimeDimension))
-                {
-                    newDimension0.crossSectionalAttachDataSet = true;
-                }
-
-                if (crossSectionalAttachGroup.Contains(buildFrom.TimeDimension))
-                {
-                    newDimension0.crossSectionalAttachGroup = true;
-                }
-
-                if (crossSectionalAttachSection.Contains(buildFrom.TimeDimension))
-                {
-                    newDimension0.crossSectionalAttachSection = true;
-                }
-
-                if (crossSectionalAttachObservation.Contains(buildFrom.TimeDimension))
-                {
-                    newDimension0.crossSectionalAttachObservation = true;
-                }
-
-                componentsType.TimeDimension = newDimension0;
-            }
+            this.HandleTimeDimension(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, componentsType);
 
             IList<IGroup> currentGroups = buildFrom.Groups;
-            if (ObjectUtil.ValidCollection(currentGroups))
-            {
-                /* foreach */
-                foreach (IGroup currentGroup in currentGroups)
-                {
-                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
-                }
-            }
+            this.HandleGroups(currentGroups, componentsType);
 
             if (buildFrom.PrimaryMeasure != null)
             {
                 componentsType.PrimaryMeasure = this._primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
             }
 
+            this.HandleAttributes(buildFrom, crossSectionalAttachDataSet, crossSectionalAttachGroup, crossSectionalAttachSection, crossSectionalAttachObservation, crossSectionalDataStructureObject, componentsType);
+
+            return builtObj;
+        }
+
+        /// <summary>
+        /// Handles the attributes.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="crossSectionalAttachDataSet">The cross sectional attach data set.</param>
+        /// <param name="crossSectionalAttachGroup">The cross sectional attach group.</param>
+        /// <param name="crossSectionalAttachSection">The cross sectional attach section.</param>
+        /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleAttributes(
+            IDataStructureObject buildFrom,
+            ICollection<IComponent> crossSectionalAttachDataSet,
+            ICollection<IComponent> crossSectionalAttachGroup,
+            ICollection<IComponent> crossSectionalAttachSection,
+            ICollection<IComponent> crossSectionalAttachObservation,
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject,
+            ComponentsType componentsType)
+        {
             IList<IAttributeObject> currentAttrs = buildFrom.Attributes;
             if (ObjectUtil.ValidCollection(currentAttrs))
             {
@@ -283,8 +157,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                         IList<string> dimensionReferences = currentAttr.DimensionReferences;
                         foreach (IGroup grp in buildFrom.Groups)
                         {
-                            if (grp.DimensionRefs.ContainsAll(dimensionReferences)
-                                && dimensionReferences.ContainsAll(grp.DimensionRefs))
+                            if (grp.DimensionRefs.ContainsAll(dimensionReferences) && dimensionReferences.ContainsAll(grp.DimensionRefs))
                             {
                                 newAttribute.attachmentLevel = AttachmentLevelTypeConstants.Group;
                                 newAttribute.AttachmentGroup.Add(grp.Id);
@@ -326,8 +199,159 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     componentsType.Attribute.Add(newAttribute);
                 }
             }
+        }
 
-            return builtObj;
+        /// <summary>
+        /// Handles the groups.
+        /// </summary>
+        /// <param name="currentGroups">The current groups.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleGroups(ICollection<IGroup> currentGroups, ComponentsType componentsType)
+        {
+            if (ObjectUtil.ValidCollection(currentGroups))
+            {
+                foreach (IGroup currentGroup in currentGroups)
+                {
+                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Handles the time dimension.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="crossSectionalAttachDataSet">The cross sectional attach data set.</param>
+        /// <param name="crossSectionalAttachGroup">The cross sectional attach group.</param>
+        /// <param name="crossSectionalAttachSection">The cross sectional attach section.</param>
+        /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleTimeDimension(
+            IDataStructureObject buildFrom,
+            ICollection<IComponent> crossSectionalAttachDataSet,
+            ICollection<IComponent> crossSectionalAttachGroup,
+            ICollection<IComponent> crossSectionalAttachSection,
+            ICollection<IComponent> crossSectionalAttachObservation,
+            ComponentsType componentsType)
+        {
+            if (buildFrom.TimeDimension != null)
+            {
+                TimeDimensionType newDimension0 = this._timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
+                if (crossSectionalAttachDataSet.Contains(buildFrom.TimeDimension))
+                {
+                    newDimension0.crossSectionalAttachDataSet = true;
+                }
+
+                if (crossSectionalAttachGroup.Contains(buildFrom.TimeDimension))
+                {
+                    newDimension0.crossSectionalAttachGroup = true;
+                }
+
+                if (crossSectionalAttachSection.Contains(buildFrom.TimeDimension))
+                {
+                    newDimension0.crossSectionalAttachSection = true;
+                }
+
+                if (crossSectionalAttachObservation.Contains(buildFrom.TimeDimension))
+                {
+                    newDimension0.crossSectionalAttachObservation = true;
+                }
+
+                componentsType.TimeDimension = newDimension0;
+            }
+        }
+
+        /// <summary>
+        /// Handles the dimensions.
+        /// </summary>
+        /// <param name="currentDims">The current dims.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
+        /// <param name="crossSectionalAttachDataSet">The cross sectional attach data set.</param>
+        /// <param name="crossSectionalAttachGroup">The cross sectional attach group.</param>
+        /// <param name="crossSectionalAttachSection">The cross sectional attach section.</param>
+        /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleDimensions(
+            ICollection<IDimension> currentDims,
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject,
+            ICollection<IComponent> crossSectionalAttachDataSet,
+            ICollection<IComponent> crossSectionalAttachGroup,
+            ICollection<IComponent> crossSectionalAttachSection,
+            ICollection<IComponent> crossSectionalAttachObservation,
+            ComponentsType componentsType)
+        {
+            if (ObjectUtil.ValidCollection(currentDims))
+            {
+                /* foreach */
+                foreach (IDimension currentDim in currentDims)
+                {
+                    DimensionType newDimension = this._dimensionXmlBuilder.Build(currentDim);
+                    if (crossSectionalDataStructureObject != null && currentDim.MeasureDimension)
+                    {
+                        ICrossReference xsRef = crossSectionalDataStructureObject.GetCodelistForMeasureDimension(currentDim.Id);
+                        newDimension.codelist = xsRef.MaintainableReference.MaintainableId;
+                        newDimension.codelistAgency = xsRef.MaintainableReference.AgencyId;
+                        newDimension.codelistVersion = xsRef.MaintainableReference.Version;
+                    }
+
+                    if (crossSectionalAttachDataSet.Contains(currentDim))
+                    {
+                        newDimension.crossSectionalAttachDataSet = true;
+                    }
+
+                    if (crossSectionalAttachGroup.Contains(currentDim))
+                    {
+                        newDimension.crossSectionalAttachGroup = true;
+                    }
+
+                    if (crossSectionalAttachSection.Contains(currentDim))
+                    {
+                        newDimension.crossSectionalAttachSection = true;
+                    }
+
+                    if (crossSectionalAttachObservation.Contains(currentDim))
+                    {
+                        newDimension.crossSectionalAttachObservation = true;
+                    }
+
+                    componentsType.Dimension.Add(newDimension);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Populates the cross sectional information.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="crossSectionalAttachDataSet">The cross sectional attach data set.</param>
+        /// <param name="crossSectionalAttachGroup">The cross sectional attach group.</param>
+        /// <param name="crossSectionalAttachSection">The cross sectional attach section.</param>
+        /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        /// <returns>The <see cref="ICrossSectionalDataStructureObject"/></returns>
+        private ICrossSectionalDataStructureObject PopulateCrossSectionalInfo(
+            IIdentifiableObject buildFrom,
+            List<IComponent> crossSectionalAttachDataSet,
+            List<IComponent> crossSectionalAttachGroup,
+            List<IComponent> crossSectionalAttachSection,
+            List<IComponent> crossSectionalAttachObservation,
+            ComponentsType componentsType)
+        {
+            var crossSectionalDataStructureObject = buildFrom as ICrossSectionalDataStructureObject;
+            if (crossSectionalDataStructureObject != null)
+            {
+                crossSectionalAttachDataSet.AddRange(crossSectionalDataStructureObject.GetCrossSectionalAttachDataSet(false));
+                crossSectionalAttachGroup.AddRange(crossSectionalDataStructureObject.GetCrossSectionalAttachGroup(false));
+                crossSectionalAttachSection.AddRange(crossSectionalDataStructureObject.GetCrossSectionalAttachSection(false));
+                crossSectionalAttachObservation.AddRange(crossSectionalDataStructureObject.GetCrossSectionalAttachObservation());
+
+                foreach (ICrossSectionalMeasure currentMeasure in crossSectionalDataStructureObject.CrossSectionalMeasures)
+                {
+                    componentsType.CrossSectionalMeasure.Add(this._crossSectionalXmlBuilder.Build(currentMeasure));
+                }
+            }
+
+            return crossSectionalDataStructureObject;
         }
     }
 }

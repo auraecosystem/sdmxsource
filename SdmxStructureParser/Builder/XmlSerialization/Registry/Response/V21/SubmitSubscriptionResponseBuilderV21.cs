@@ -78,8 +78,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="notifications"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildSuccessResponse(ICollection<ISubscriptionObject> notifications)
         {
+            if (notifications == null)
+            {
+                throw new ArgumentNullException("notifications");
+            }
+
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
             V21Helper.SetHeader(regInterface);

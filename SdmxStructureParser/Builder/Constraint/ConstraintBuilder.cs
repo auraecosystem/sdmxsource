@@ -101,34 +101,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
 
             dataReaderEngine.Reset();
 
-            // TODO Should it check if there is more then one dataset in the datasource
-            if (!dataReaderEngine.MoveNextDataset())
-            {
-                throw new SdmxSemmanticException(
-                    "Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset");
-            }
+            MoveNextDataset(dataReaderEngine);
 
-            if (!indexAttributes && !indexDataset && !indexReportingPeriod && !indexTimeSeries)
+            if (HasIndex(indexAttributes, indexDataset, indexReportingPeriod, indexTimeSeries))
             {
                 return null;
             }
 
             IDatasetHeader header = dataReaderEngine.CurrentDatasetHeader;
-            if (indexTimeSeries && !header.Timeseries)
-            {
-                throw new SdmxSemmanticException(
-                    "Can not index time series for registered datasource, the data retrieved from the datasource is not time series");
-            }
+            ValidateTimeIndex(indexTimeSeries, header);
 
             // Create mutable Maintainable
-            IContentConstraintMutableObject mutableBean = new ContentConstraintMutableCore();
-            mutableBean.AgencyId = refParameters.AgencyId;
-            mutableBean.Id = refParameters.MaintainableId;
-            mutableBean.Version = refParameters.Version;
-            mutableBean.AddName("en", "Generated Constraint");
-            mutableBean.AddDescription("en", "Constraint built from dataset");
-            mutableBean.IsDefiningActualDataPresent = true;
-            mutableBean.ConstraintAttachment = BuildAttachement(attachment);
+            var mutableBean = BuildContentConstraintMutableObject(attachment, refParameters);
 
             IConstraintDataKeySetMutableObject dataKeySet = null;
 
@@ -206,6 +190,93 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                 }
             }
 
+            CreateIndex(indexAttributes, indexDataset, mutableBean, attributeMap, cubeRegionMap);
+
+            if (indexReportingPeriod && reportFrom != null)
+            {
+                IReferencePeriodMutableObject refPeriodMutable = new ReferencePeriodMutableCore();
+                refPeriodMutable.EndTime = reportTo.Value;
+                refPeriodMutable.StartTime = reportFrom.Value;
+                mutableBean.ReferencePeriod = refPeriodMutable;
+            }
+
+            return mutableBean.ImmutableInstance;
+        }
+
+        /// <summary>
+        /// Builds the content constraint mutable object.
+        /// </summary>
+        /// <param name="attachment">The attachment.</param>
+        /// <param name="refParameters">The reference parameters.</param>
+        /// <returns>The <see cref="IContentConstraintMutableObject"/></returns>
+        private static IContentConstraintMutableObject BuildContentConstraintMutableObject(IStructureReference attachment, IMaintainableRefObject refParameters)
+        {
+            IContentConstraintMutableObject mutableBean = new ContentConstraintMutableCore();
+            mutableBean.AgencyId = refParameters.AgencyId;
+            mutableBean.Id = refParameters.MaintainableId;
+            mutableBean.Version = refParameters.Version;
+            mutableBean.AddName("en", "Generated Constraint");
+            mutableBean.AddDescription("en", "Constraint built from dataset");
+            mutableBean.IsDefiningActualDataPresent = true;
+            mutableBean.ConstraintAttachment = BuildAttachement(attachment);
+            return mutableBean;
+        }
+
+        /// <summary>
+        /// Validates the index of the time.
+        /// </summary>
+        /// <param name="indexTimeSeries">if set to <c>true</c> [index time series].</param>
+        /// <param name="header">The header.</param>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered data source, the data retrieved from the data source is not time series</exception>
+        private static void ValidateTimeIndex(bool indexTimeSeries, IDatasetHeader header)
+        {
+            if (indexTimeSeries && !header.Timeseries)
+            {
+                throw new SdmxSemmanticException("Can not index time series for registered datasource, the data retrieved from the datasource is not time series");
+            }
+        }
+
+        /// <summary>
+        /// Determines whether the specified index attributes has index.
+        /// </summary>
+        /// <param name="indexAttributes">if set to <c>true</c> [index attributes].</param>
+        /// <param name="indexDataset">if set to <c>true</c> [index dataset].</param>
+        /// <param name="indexReportingPeriod">if set to <c>true</c> [index reporting period].</param>
+        /// <param name="indexTimeSeries">if set to <c>true</c> [index time series].</param>
+        /// <returns><c>true</c> if the specified index attributes has index; otherwise, <c>false</c>.</returns>
+        private static bool HasIndex(bool indexAttributes, bool indexDataset, bool indexReportingPeriod, bool indexTimeSeries)
+        {
+            if (!indexAttributes && !indexDataset && !indexReportingPeriod && !indexTimeSeries)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Moves the next dataset.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine.</param>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered data source, the data retrieved from the data source does not contain a dataset</exception>
+        private static void MoveNextDataset(IDataReaderEngine dataReaderEngine)
+        {
+            // TODO Should it check if there is more then one dataset in the datasource
+            if (!dataReaderEngine.MoveNextDataset())
+            {
+                throw new SdmxSemmanticException("Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset");
+            }
+        }
+
+        /// <summary>
+        /// Creates the index.
+        /// </summary>
+        /// <param name="indexAttributes">if set to <c>true</c> [index attributes].</param>
+        /// <param name="indexDataset">if set to <c>true</c> [index dataset].</param>
+        /// <param name="mutableBean">The mutable bean.</param>
+        /// <param name="attributeMap">The attribute map.</param>
+        /// <param name="cubeRegionMap">The cube region map.</param>
+        private static void CreateIndex(bool indexAttributes, bool indexDataset, IContentConstraintMutableObject mutableBean, IDictionary<string, ISet<string>> attributeMap, IDictionary<string, ISet<string>> cubeRegionMap)
+        {
             if (indexAttributes || indexDataset)
             {
                 ICubeRegionMutableObject cubeRegionMutableBean = new CubeRegionMutableCore();
@@ -220,16 +291,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                     CreateKeyValues(cubeRegionMap, cubeRegionMutableBean.KeyValues);
                 }
             }
-
-            if (indexReportingPeriod && reportFrom != null && reportTo.HasValue)
-            {
-                IReferencePeriodMutableObject refPeriodMutable = new ReferencePeriodMutableCore();
-                refPeriodMutable.EndTime = reportTo.Value;
-                refPeriodMutable.StartTime = reportFrom.Value;
-                mutableBean.ReferencePeriod = refPeriodMutable;
-            }
-
-            return mutableBean.ImmutableInstance;
         }
 
         /// <summary>

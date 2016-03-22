@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
@@ -44,16 +46,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         }
 
         /// <summary>
-        ///     The build.
+        /// Builds an object of type <typeparamref name="TK" />
         /// </summary>
-        /// <param name="buildFrom">
-        ///     The build from.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="TimeDimensionType" />.
-        /// </returns>
+        /// <param name="buildFrom">The build from.</param>
+        /// <returns>The <see cref="TimeDimensionType" />.</returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="buildFrom"/>   is null.</exception>
         public virtual TimeDimensionType Build(IDimension buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new TimeDimensionType();
 
             if (buildFrom.HasCodedRepresentation())

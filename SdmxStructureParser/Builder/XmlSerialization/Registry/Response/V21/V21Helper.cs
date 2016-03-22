@@ -60,8 +60,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="receivers">
         ///     The receivers.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="regInterface"/> is <see langword="null" />.</exception>
         public static void SetHeader(RegistryInterfaceType regInterface, ISdmxObjects beans, params string[] receivers)
         {
+            if (regInterface == null)
+            {
+                throw new ArgumentNullException("regInterface");
+            }
+
             var header = new BasicHeaderType();
             regInterface.Header = header;
             SetHeader(header, beans, receivers);
@@ -79,8 +85,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="receivers">
         ///     The receivers.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="header"/> is <see langword="null" />.</exception>
         public static void SetHeader(BaseHeaderType header, ISdmxObjects beans, params string[] receivers)
         {
+            if (header == null)
+            {
+                throw new ArgumentNullException("header");
+            
+            }
             header.ID = "IDREF" + refNumber;
             refNumber++;
             header.Test = false;

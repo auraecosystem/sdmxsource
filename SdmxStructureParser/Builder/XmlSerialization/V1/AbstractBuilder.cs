@@ -180,115 +180,92 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
             if (textFormat.TextType != null)
             {
-                switch (textFormat.TextType.EnumType)
-                {
-                    case TextEnumType.BigInteger:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.Boolean:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type BOOLEAN to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Count:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type COUNT to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Date:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type DATE to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.DateTime:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type DATE TIME to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Day:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type DAY to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Decimal:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.Double:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.Duration:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type DURATION to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.ExclusiveValueRange:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type EXCLUSIVE VALUE RANGE to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Float:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.InclusiveValueRange:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type INCLUSIVE VALUE RANGE to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Incremental:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type INCREMENTAL to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Long:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.Month:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type MONTH to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.MonthDay:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type MONTH DAY to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.ObservationalTimePeriod:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type OBSERVATIONAL TIME PERIOD to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Short:
-                        textFormatType.TextType = TextTypeConstants.Num;
-                        break;
-                    case TextEnumType.String:
-                        textFormatType.TextType = TextTypeConstants.Alpha;
-                        break;
-                    case TextEnumType.Time:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type TIME to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Timespan:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type TIMESPAN to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Uri:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type URI to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.Year:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type YEAR to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                    case TextEnumType.YearMonth:
-                        LoggingUtil.Warn(
-                            log, 
-                            "can not map text type YEAR MONTH to SDMX version 1.0 schema instance, property ignored ");
-                        break;
-                }
+                SetTextType(textFormatType, textFormat);
+            }
+        }
+
+        /// <summary>
+        /// Sets the type of the text.
+        /// </summary>
+        /// <param name="textFormatType">Type of the text format.</param>
+        /// <param name="textFormat">The text format.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch statement.")]
+        private static void SetTextType(TextFormatType textFormatType, ITextFormat textFormat)
+        {
+            switch (textFormat.TextType.EnumType)
+            {
+                case TextEnumType.BigInteger:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.Boolean:
+                    LoggingUtil.Warn(log, "can not map text type BOOLEAN to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Count:
+                    LoggingUtil.Warn(log, "can not map text type COUNT to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Date:
+                    LoggingUtil.Warn(log, "can not map text type DATE to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.DateTime:
+                    LoggingUtil.Warn(log, "can not map text type DATE TIME to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Day:
+                    LoggingUtil.Warn(log, "can not map text type DAY to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Decimal:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.Double:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.Duration:
+                    LoggingUtil.Warn(log, "can not map text type DURATION to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.ExclusiveValueRange:
+                    LoggingUtil.Warn(log, "can not map text type EXCLUSIVE VALUE RANGE to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Float:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.InclusiveValueRange:
+                    LoggingUtil.Warn(log, "can not map text type INCLUSIVE VALUE RANGE to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Incremental:
+                    LoggingUtil.Warn(log, "can not map text type INCREMENTAL to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Long:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.Month:
+                    LoggingUtil.Warn(log, "can not map text type MONTH to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.MonthDay:
+                    LoggingUtil.Warn(log, "can not map text type MONTH DAY to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.ObservationalTimePeriod:
+                    LoggingUtil.Warn(log, "can not map text type OBSERVATIONAL TIME PERIOD to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Short:
+                    textFormatType.TextType = TextTypeConstants.Num;
+                    break;
+                case TextEnumType.String:
+                    textFormatType.TextType = TextTypeConstants.Alpha;
+                    break;
+                case TextEnumType.Time:
+                    LoggingUtil.Warn(log, "can not map text type TIME to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Timespan:
+                    LoggingUtil.Warn(log, "can not map text type TIMESPAN to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Uri:
+                    LoggingUtil.Warn(log, "can not map text type URI to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.Year:
+                    LoggingUtil.Warn(log, "can not map text type YEAR to SDMX version 1.0 schema instance, property ignored ");
+                    break;
+                case TextEnumType.YearMonth:
+                    LoggingUtil.Warn(log, "can not map text type YEAR MONTH to SDMX version 1.0 schema instance, property ignored ");
+                    break;
             }
         }
     }

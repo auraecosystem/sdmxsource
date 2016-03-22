@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -140,11 +141,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The <see cref="IStructureWorkspace" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="settings"/> is <see langword="null" />.</exception>
         public virtual IStructureWorkspace BuildWorkspace(
             ISdmxObjects sdmxObjects, 
             ResolutionSettings settings, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (settings == null)
+            {
+                throw new ArgumentNullException("settings");
+            }
+            
             if (settings.ResolveExternalReferences)
             {
                 this._externalReferenceManager.ResolveExternalReferences(

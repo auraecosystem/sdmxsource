@@ -59,78 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new MetadataflowType();
-            string value = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
-
-            string value1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(value1))
-            {
-                builtObj.id = buildFrom.Id;
-            }
-
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.ServiceUrl;
-            }
-
-            if (ObjectUtil.ValidString(buildFrom.Urn))
-            {
-                builtObj.urn = buildFrom.Urn;
-            }
-
-            string value2 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(value2))
-            {
-                builtObj.version = buildFrom.Version;
-            }
-
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
-
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
-
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
-            }
-
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
             if (ObjectUtil.ValidCollection(categorisations))
             {

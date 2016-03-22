@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -49,11 +50,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     an <see cref="ISdmxObjects" /> object from the specified <paramref name="registryInterface" />
         /// </returns>
-        /// <exception cref="BuilderException">
-        ///     - If anything goes wrong during the build process
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="registryInterface"/> is <see langword="null" />.</exception>
         public virtual ISdmxObjects Build(RegistryInterface registryInterface)
         {
+            if (registryInterface == null)
+            {
+                throw new ArgumentNullException("registryInterface");
+            }
+
             RegistryInterfaceType rit = registryInterface.Content;
             ISdmxObjects beans = new SdmxObjectsImpl(new HeaderImpl(rit.Header));
             if (rit.SubmitStructureRequest != null)
@@ -84,11 +88,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     an <see cref="ISdmxObjects" /> object from the specified <paramref name="structures" />
         /// </returns>
-        /// <exception cref="BuilderException">
-        ///     - If anything goes wrong during the build process
+        /// <exception cref="MaintainableObjectException">
+        ///     Duplicate URN
         /// </exception>
+        /// <exception cref="SdmxSemmanticException">Invalid Organisation Scheme.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structures"/> is <see langword="null" />.</exception>
         public ISdmxObjects Build(StructureType structures, ISdmxObjects beans)
         {
+            if (structures == null)
+            {
+                throw new ArgumentNullException("structures");
+            }
+
             var urns = new HashSet<Uri>();
 
             // CATEGORY SCHEMES

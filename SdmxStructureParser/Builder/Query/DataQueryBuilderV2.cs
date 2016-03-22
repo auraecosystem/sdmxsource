@@ -390,47 +390,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         throw new SdmxNotImplementedException("DataWhere.And followed by AND is not supported");
                     }
 
-                    if (andType.Dimension != null)
-                    {
-                        /* foreach */
-                        foreach (DimensionType currentDimension in andType.Dimension)
-                        {
-                            /* foreach */
-                            foreach (IDataQuerySelection selection in selections)
-                            {
-                                // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                                if (selection.ComponentId.Equals(currentDimension.id))
-                                {
-                                    throw new SdmxSemmanticException(
-                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, 
-                                        currentDimension.id);
-                                }
-                            }
+                    HandleDimension(andType, selections);
 
-                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
-                        }
-                    }
-
-                    if (andType.Attribute != null)
-                    {
-                        /* foreach */
-                        foreach (AttributeType currentDimension in andType.Attribute)
-                        {
-                            /* foreach */
-                            foreach (IDataQuerySelection selection in selections)
-                            {
-                                // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                                if (selection.ComponentId.Equals(currentDimension.id))
-                                {
-                                    throw new SdmxSemmanticException(
-                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, 
-                                        currentDimension.id);
-                                }
-                            }
-
-                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
-                        }
-                    }
+                    HandleAttribute(andType, selections);
 
                     if (andType.Time != null)
                     {
@@ -449,60 +411,144 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         }
                     }
 
-                    if (ObjectUtil.ValidCollection(andType.AgencyID))
-                    {
-                        if (andType.AgencyID.Count > 1)
-                        {
-                            throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndAgencyId);
-                        }
+                    this.HandleAgencyID(andType);
 
-                        if (this._agencyId != null && !andType.AgencyID[0].Equals(this._agencyId))
-                        {
-                            throw new SdmxSemmanticException(
-                                "Multiple agency Ids not supported on DataWhere - got '" + this._agencyId + "' and '"
-                                + andType.AgencyID[0] + "'");
-                        }
+                    this.HandleDsd(andType);
 
-                        this._agencyId = andType.AgencyID[0];
-                    }
-
-                    if (ObjectUtil.ValidCollection(andType.KeyFamily))
-                    {
-                        if (andType.KeyFamily.Count > 1)
-                        {
-                            throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndKeyfamily);
-                        }
-
-                        if (this._keyFamilyId != null && !andType.KeyFamily[0].Equals(this._keyFamilyId))
-                        {
-                            throw new SdmxSemmanticException(
-                                "Multiple Data Structure Ids not supported on DataWhere - got '" + this._keyFamilyId
-                                + "' and '" + andType.KeyFamily[0] + "'");
-                        }
-
-                        this._keyFamilyId = andType.KeyFamily[0];
-                    }
-
-                    if (ObjectUtil.ValidCollection(andType.Dataflow))
-                    {
-                        if (andType.Dataflow.Count > 1)
-                        {
-                            throw new SdmxNotImplementedException(
-                                "Multiple Dataflow Ids not supported in an AND operation");
-                        }
-
-                        if (this._dataflowId != null && !andType.Dataflow[0].Equals(this._dataflowId))
-                        {
-                            throw new SdmxSemmanticException(
-                                "Multiple Dataflow Ids not supported on DataWhere - got '" + this._dataflowId
-                                + "' and '" + andType.Dataflow[0] + "'");
-                        }
-
-                        this._dataflowId = andType.Dataflow[0];
-                    }
+                    this.HandleDataflow(andType);
 
                     this.ProcessOr(andType.Or, selections);
                     this.AddGroupIfSelectionsExist(selections, dateFrom, dateTo);
+                }
+            }
+
+            /// <summary>
+            /// Handles the dataflow.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <exception cref="SdmxNotImplementedException">Multiple Dataflow Ids not supported in an AND operation</exception>
+            /// <exception cref="SdmxSemmanticException">Multiple Dataflow Ids not supported on DataWhere - got ' + this._dataflowId + ' and ' + andType.Dataflow[0] + '</exception>
+            private void HandleDataflow(AndType andType)
+            {
+                if (ObjectUtil.ValidCollection(andType.Dataflow))
+                {
+                    if (andType.Dataflow.Count > 1)
+                    {
+                        throw new SdmxNotImplementedException("Multiple Dataflow Ids not supported in an AND operation");
+                    }
+
+                    if (this._dataflowId != null && !andType.Dataflow[0].Equals(this._dataflowId))
+                    {
+                        throw new SdmxSemmanticException("Multiple Dataflow Ids not supported on DataWhere - got '" + this._dataflowId + "' and '" + andType.Dataflow[0] + "'");
+                    }
+
+                    this._dataflowId = andType.Dataflow[0];
+                }
+            }
+
+            /// <summary>
+            /// Handles the DSD.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <exception cref="SdmxSemmanticException">
+            /// Multiple Data Structure Ids not supported on DataWhere - got ' + this._keyFamilyId + ' and ' + andType.KeyFamily[0] + '
+            /// </exception>
+            private void HandleDsd(AndType andType)
+            {
+                if (ObjectUtil.ValidCollection(andType.KeyFamily))
+                {
+                    if (andType.KeyFamily.Count > 1)
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndKeyfamily);
+                    }
+
+                    if (this._keyFamilyId != null && !andType.KeyFamily[0].Equals(this._keyFamilyId))
+                    {
+                        throw new SdmxSemmanticException("Multiple Data Structure Ids not supported on DataWhere - got '" + this._keyFamilyId + "' and '" + andType.KeyFamily[0] + "'");
+                    }
+
+                    this._keyFamilyId = andType.KeyFamily[0];
+                }
+            }
+
+            /// <summary>
+            /// Handles the agency identifier.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <exception cref="SdmxSemmanticException">
+            /// Multiple agency Ids not supported on DataWhere - got ' + this._agencyId + ' and ' + andType.AgencyID[0] + '
+            /// </exception>
+            private void HandleAgencyID(AndType andType)
+            {
+                if (ObjectUtil.ValidCollection(andType.AgencyID))
+                {
+                    if (andType.AgencyID.Count > 1)
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndAgencyId);
+                    }
+
+                    if (this._agencyId != null && !andType.AgencyID[0].Equals(this._agencyId))
+                    {
+                        throw new SdmxSemmanticException("Multiple agency Ids not supported on DataWhere - got '" + this._agencyId + "' and '" + andType.AgencyID[0] + "'");
+                    }
+
+                    this._agencyId = andType.AgencyID[0];
+                }
+            }
+
+            /// <summary>
+            /// Handles the attribute.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <param name="selections">The selections.</param>
+            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
+            private static void HandleAttribute(AndType andType, ISet<IDataQuerySelection> selections)
+            {
+                if (andType.Attribute != null)
+                {
+                    /* foreach */
+                    foreach (AttributeType currentDimension in andType.Attribute)
+                    {
+                        /* foreach */
+                        foreach (IDataQuerySelection selection in selections)
+                        {
+                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
+                            if (selection.ComponentId.Equals(currentDimension.id))
+                            {
+                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                            }
+                        }
+
+                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Handles the dimension.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <param name="selections">The selections.</param>
+            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
+            private static void HandleDimension(AndType andType, ISet<IDataQuerySelection> selections)
+            {
+                if (andType.Dimension != null)
+                {
+                    /* foreach */
+                    foreach (DimensionType currentDimension in andType.Dimension)
+                    {
+                        /* foreach */
+                        foreach (IDataQuerySelection selection in selections)
+                        {
+                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
+                            if (selection.ComponentId.Equals(currentDimension.id))
+                            {
+                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                            }
+                        }
+
+                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                    }
                 }
             }
 

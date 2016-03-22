@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
+    using System;
     using System.Collections.Generic;
 
     using log4net;
@@ -95,8 +96,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="sdmxObjects">
         ///     The sdmx objects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public void IncrementVersions(ISdmxObjects sdmxObjects)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             _log.Info("Update Versions of Structures if existing structures found");
 
             // Store a map of old versions vs the new version

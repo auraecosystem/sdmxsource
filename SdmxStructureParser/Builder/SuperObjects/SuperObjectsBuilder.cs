@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
@@ -123,12 +125,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             return Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
         }
 
+        /// <summary>
+        /// Builds super objects from the input objects, obtains any additional required objects from the retrieval manager
+        /// </summary>
+        /// <param name="buildFrom">The source SDMX Object</param>
+        /// <param name="existingObjects">if any super objects exist then they should be passed in here in order to reuse - new objects will be added to this
+        /// container</param>
+        /// <param name="retrievalManager">The Retrieval Manager</param>
+        /// <returns>The <see cref="ISuperObjects" /> .</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom" /> is <see langword="null" />.</exception>
         public ISuperObjects Build(
             ISdmxObjects buildFrom, 
             ISuperObjects existingObjects, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
-            _log.Debug("Build Superbeans: Create LocalRetrievalManager");
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
+            _log.Debug("Build ISuperObjects: Create LocalRetrievalManager");
 
             if (existingObjects == null)
             {

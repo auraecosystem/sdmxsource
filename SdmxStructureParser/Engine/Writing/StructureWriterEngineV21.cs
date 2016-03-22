@@ -104,6 +104,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </returns>
         protected internal override XTypedElement Build(ISdmxObjects beans)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
             bool hasStructures = beans.HasStructures();
             bool hasRegistrations = beans.HasRegistrations();
             bool hasSubscriptions = beans.HasSubscriptions();

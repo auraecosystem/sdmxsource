@@ -77,9 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
     ///     externally.
     ///     <p />
     /// </summary>
-    /// <seealso cref="null" />
     /// which is built from an XML message.
-    /// <seealso cref="null" />
     /// which is built from resolving all the cross referenced artifacts.
     public class ResolutionSettings : ICloneable
     {

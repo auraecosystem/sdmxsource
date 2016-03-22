@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        ///     Throws Unsupported Exception.
+        ///     <paramref name="type"/> is not supported.
         /// </exception>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static TextType GetTextType(string type)

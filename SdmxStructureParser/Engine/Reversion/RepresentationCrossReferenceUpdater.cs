@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -42,10 +43,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="updateReferences"/> is <see langword="null" />.</exception>
         protected void UpdateRepresentationReference(
             IRepresentationMutableObject representation, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
             if (representation != null && representation.Representation != null)
             {
                 IStructureReference mapTo = updateReferences[representation.Representation];

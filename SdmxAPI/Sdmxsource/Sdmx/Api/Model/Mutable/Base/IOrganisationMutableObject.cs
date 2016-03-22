@@ -30,20 +30,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// </summary>
     public interface IOrganisationMutableObject : IItemMutableObject
     {
-        /**
- * Returns all the contacts for this organisation, this might reutrn null
- * @return
- */
-
         /// <summary>
         ///     Gets all the contacts for this organisation, this might return empty collection.
         /// </summary>
         IList<IContactMutableObject> Contacts { get; }
-
-        /**
-         * Add a new contact to the list
-         * @param contact
-         */
 
         /// <summary>
         ///     Add a new contact to the list

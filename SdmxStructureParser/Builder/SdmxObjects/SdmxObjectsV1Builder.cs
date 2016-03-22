@@ -55,40 +55,65 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     an <see cref="ISdmxObjects" /> object from the specified <paramref name="structuresDoc" />
         /// </returns>
-        /// <exception cref="BuilderException">
-        ///     - If anything goes wrong during the build process
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structuresDoc"/> is <see langword="null" />.</exception>
+        /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
         public virtual ISdmxObjects Build(Structure structuresDoc)
         {
+            if (structuresDoc == null)
+            {
+                throw new ArgumentNullException("structuresDoc");
+            }
+
             var urns = new HashSet<Uri>();
             StructureType structures = structuresDoc.Content;
             var beans = new SdmxObjectsImpl(new HeaderImpl(structures.Header));
 
-            if (structures.CodeLists != null && structures.CodeLists.CodeList != null)
+            this.BuildCodelists(structures, beans, urns);
+
+            this.BuildConcepts(structures, beans, urns);
+
+            this.BuildKeyfamilies(structures, beans, urns);
+
+            return beans;
+        }
+
+        /// <summary>
+        /// Builds the key families.
+        /// </summary>
+        /// <param name="structures">The structures.</param>
+        /// <param name="beans">The beans.</param>
+        /// <param name="urns">The urns.</param>
+        /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
+        private void BuildKeyfamilies(StructureType structures, ISdmxObjects beans, ISet<Uri> urns)
+        {
+            if (structures.KeyFamilies != null && structures.KeyFamilies.KeyFamily != null)
             {
-                /* foreach */
-                foreach (CodeListType currentType in structures.CodeLists.CodeList)
+                foreach (KeyFamilyType currentType2 in structures.KeyFamilies.KeyFamily)
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
+                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
                     }
-                    catch (Exception th)
+                    catch (Exception th3)
                     {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                            currentType.agency, 
-                            currentType.id, 
-                            currentType.version);
+                        throw new MaintainableObjectException(th3, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), currentType2.agency, currentType2.id, currentType2.version);
                     }
                 }
             }
+        }
 
+        /// <summary>
+        /// Builds the concepts.
+        /// </summary>
+        /// <param name="structures">The structures.</param>
+        /// <param name="beans">The beans.</param>
+        /// <param name="urns">The urns.</param>
+        /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
+        private void BuildConcepts(StructureType structures, ISdmxObjects beans, ISet<Uri> urns)
+        {
             IDictionary<string, IList<ConceptType>> conceptAgencyMap = new Dictionary<string, IList<ConceptType>>();
             if (structures.Concepts != null && structures.Concepts.Concept != null)
             {
-                /* foreach */
                 foreach (ConceptType currentType0 in structures.Concepts.Concept)
                 {
                     IList<ConceptType> concepts;
@@ -102,49 +127,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 }
             }
 
-            /* foreach */
             foreach (KeyValuePair<string, IList<ConceptType>> currentConceptAgency in conceptAgencyMap)
             {
                 try
                 {
-                    this.AddIfNotDuplicateURN(
-                        beans, 
-                        urns, 
-                        new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
+                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Key, currentConceptAgency.Value));
                 }
                 catch (Exception th1)
                 {
                     throw new MaintainableObjectException(
-                        th1, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                        currentConceptAgency.Key, 
-                        ConceptSchemeObject.DefaultSchemeId, 
+                        th1,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme),
+                        currentConceptAgency.Key,
+                        ConceptSchemeObject.DefaultSchemeId,
                         ConceptSchemeObject.DefaultSchemeVersion);
                 }
             }
+        }
 
-            if (structures.KeyFamilies != null && structures.KeyFamilies.KeyFamily != null)
+        /// <summary>
+        /// Builds the codelists.
+        /// </summary>
+        /// <param name="structures">The structures.</param>
+        /// <param name="beans">The beans.</param>
+        /// <param name="urns">The urns.</param>
+        /// <exception cref="MaintainableObjectException">Maintainable parsing error</exception>
+        private void BuildCodelists(StructureType structures, ISdmxObjects beans, ISet<Uri> urns)
+        {
+            if (structures.CodeLists != null && structures.CodeLists.CodeList != null)
             {
-                /* foreach */
-                foreach (KeyFamilyType currentType2 in structures.KeyFamilies.KeyFamily)
+                foreach (CodeListType currentType in structures.CodeLists.CodeList)
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType2));
+                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                     }
-                    catch (Exception th3)
+                    catch (Exception th)
                     {
-                        throw new MaintainableObjectException(
-                            th3, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-                            currentType2.agency, 
-                            currentType2.id, 
-                            currentType2.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), currentType.agency, currentType.id, currentType.version);
                     }
                 }
             }
-
-            return beans;
         }
     }
 }

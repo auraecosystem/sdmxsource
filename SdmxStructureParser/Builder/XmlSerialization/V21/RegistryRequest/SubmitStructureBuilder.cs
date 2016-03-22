@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -54,8 +56,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
         /// <returns>
         ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildRegistryInterfaceDocument(ISdmxObjects buildFrom, DatasetAction action)
         {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
             var rid = new RegistryInterface();
             RegistryInterfaceType rit = rid.Content;
             V21Helper.SetHeader(rit);

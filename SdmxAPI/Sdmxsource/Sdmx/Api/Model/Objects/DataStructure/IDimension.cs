@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     ///     a <c>ITextFormat</c> or just free text)
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IComponent" />
-    /// <seealso cref="System.IComparable{Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDimension}" />
+    /// <seealso cref="System.IComparable{IDimension}" />
     public interface IDimension : IComponent, IComparable<IDimension>
     {
         /// <summary>

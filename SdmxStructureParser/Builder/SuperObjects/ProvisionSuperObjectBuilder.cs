@@ -85,6 +85,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 throw new ArgumentNullException("buildFrom");
             }
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -101,12 +105,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             if (dataflowSuperBean == null)
             {
                 _log.Debug("Dataflow ref super bean not found, build new: " + dataflowRef);
-                IDataflowObject dataflow = null;
 
-                if (retrievalManager != null)
-                {
-                    dataflow = retrievalManager.GetIdentifiableObject<IDataflowObject>(dataflowRef);
-                }
+                var dataflow = retrievalManager.GetIdentifiableObject<IDataflowObject>(dataflowRef);
 
                 if (dataflow == null)
                 {

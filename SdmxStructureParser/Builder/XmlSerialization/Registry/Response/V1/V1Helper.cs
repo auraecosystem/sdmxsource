@@ -47,8 +47,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="sdmxObjects">
         ///     The sdmxObjects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="header"/> is <see langword="null" />.</exception>
         public static void SetHeader(HeaderType header, ISdmxObjects sdmxObjects)
         {
+            if (header == null)
+            {
+                throw new ArgumentNullException("header");
+            }
+
             header.ID = "IDREF" + referenceNo;
             referenceNo++;
             header.Test = false;

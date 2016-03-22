@@ -93,8 +93,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="response"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildResponse(IDictionary<IRegistrationObject, Exception> response)
         {
+            if (response == null)
+            {
+                throw new ArgumentNullException("response");
+            }
+
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitRegistrationResponseType();

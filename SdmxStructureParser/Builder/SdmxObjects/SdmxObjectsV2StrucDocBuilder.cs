@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -46,11 +47,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     an <see cref="ISdmxObjects" /> object from the specified <paramref name="structuresDoc" />
         /// </returns>
-        /// <exception cref="BuilderException">
-        ///     - If anything goes wrong during the build process
+        /// <exception cref="ArgumentNullException"><paramref name="structuresDoc"/> is <see langword="null" />.</exception>
+        /// <exception cref="MaintainableObjectException">
+        ///     Duplicate URN
         /// </exception>
+        /// <exception cref="SdmxSemmanticException">Invalid Organisation Scheme.</exception>
         public virtual ISdmxObjects Build(Structure structuresDoc)
         {
+            if (structuresDoc == null)
+            {
+                throw new ArgumentNullException("structuresDoc");
+            }
+
             var urns = new HashSet<Uri>();
             StructureType structures = structuresDoc.Content;
 
@@ -78,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             this.ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
+            this.ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
             this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);

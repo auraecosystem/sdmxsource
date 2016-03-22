@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -148,21 +149,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         internal TextType GetTextType(ITextTypeWrapper textTypeWrapper)
         {
             var tt = new TextType { lang = textTypeWrapper.Locale, TypedValue = textTypeWrapper.Value };
-            return tt;
-        }
-
-        /// <summary>
-        ///     Gets text type.
-        /// </summary>
-        /// <param name="englishString">
-        ///     The english string.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="TextType" /> .
-        /// </returns>
-        internal TextType GetTextType(string englishString)
-        {
-            var tt = new TextType { lang = DefaultLang, TypedValue = englishString };
             return tt;
         }
 
@@ -310,88 +296,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="textFormat">
         ///     The text format.
         /// </param>
+        /// <exception cref="OverflowException">One of the values represents a number that is less than <see cref="F:System.Double.MinValue" /> or greater than <see cref="F:System.Double.MaxValue" />. </exception>
+        /// <exception cref="InvalidCastException">One of the values does not implement the <see cref="T:System.IConvertible" /> interface. </exception>
         internal void PopulateTextFormatType(TextFormatType textFormatType, ITextFormat textFormat)
         {
             if (textFormat.TextType != null)
             {
-                switch (textFormat.TextType.EnumType)
-                {
-                    case TextEnumType.BigInteger:
-                        textFormatType.textType = TextTypeTypeConstants.BigInteger;
-                        break;
-                    case TextEnumType.Boolean:
-                        textFormatType.textType = TextTypeTypeConstants.Boolean;
-                        break;
-                    case TextEnumType.Count:
-                        textFormatType.textType = TextTypeTypeConstants.Count;
-                        break;
-                    case TextEnumType.Date:
-                        textFormatType.textType = TextTypeTypeConstants.Date;
-                        break;
-                    case TextEnumType.DateTime:
-                        textFormatType.textType = TextTypeTypeConstants.DateTime;
-                        break;
-                    case TextEnumType.Day:
-                        textFormatType.textType = TextTypeTypeConstants.Day;
-                        break;
-                    case TextEnumType.Decimal:
-                        textFormatType.textType = TextTypeTypeConstants.Decimal;
-                        break;
-                    case TextEnumType.Double:
-                        textFormatType.textType = TextTypeTypeConstants.Double;
-                        break;
-                    case TextEnumType.Duration:
-                        textFormatType.textType = TextTypeTypeConstants.Duration;
-                        break;
-                    case TextEnumType.ExclusiveValueRange:
-                        textFormatType.textType = TextTypeTypeConstants.ExclusiveValueRange;
-                        break;
-                    case TextEnumType.Float:
-                        textFormatType.textType = TextTypeTypeConstants.Float;
-                        break;
-                    case TextEnumType.InclusiveValueRange:
-                        textFormatType.textType = TextTypeTypeConstants.InclusiveValueRange;
-                        break;
-                    case TextEnumType.Incremental:
-                        textFormatType.textType = TextTypeTypeConstants.Incremental;
-                        break;
-                    case TextEnumType.Integer:
-                        textFormatType.textType = TextTypeTypeConstants.Integer;
-                        break;
-                    case TextEnumType.Long:
-                        textFormatType.textType = TextTypeTypeConstants.Long;
-                        break;
-                    case TextEnumType.Month:
-                        textFormatType.textType = TextTypeTypeConstants.Month;
-                        break;
-                    case TextEnumType.MonthDay:
-                        textFormatType.textType = TextTypeTypeConstants.MonthDay;
-                        break;
-                    case TextEnumType.ObservationalTimePeriod:
-                        textFormatType.textType = TextTypeTypeConstants.ObservationalTimePeriod;
-                        break;
-                    case TextEnumType.Short:
-                        textFormatType.textType = TextTypeTypeConstants.Short;
-                        break;
-                    case TextEnumType.String:
-                        textFormatType.textType = TextTypeTypeConstants.String;
-                        break;
-                    case TextEnumType.Time:
-                        textFormatType.textType = TextTypeTypeConstants.Time;
-                        break;
-                    case TextEnumType.Timespan:
-                        textFormatType.textType = TextTypeTypeConstants.Timespan;
-                        break;
-                    case TextEnumType.Uri:
-                        textFormatType.textType = TextTypeTypeConstants.URI;
-                        break;
-                    case TextEnumType.Year:
-                        textFormatType.textType = TextTypeTypeConstants.Year;
-                        break;
-                    case TextEnumType.YearMonth:
-                        textFormatType.textType = TextTypeTypeConstants.YearMonth;
-                        break;
-                }
+                SetTextType(textFormatType, textFormat);
             }
 
             string str0 = textFormat.Pattern;
@@ -414,12 +325,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (textFormat.EndValue != null)
             {
-                textFormatType.endValue = Convert.ToDouble(textFormat.EndValue);
+                textFormatType.endValue = Convert.ToDouble(textFormat.EndValue.Value, CultureInfo.InvariantCulture);
             }
 
             if (textFormat.Interval != null)
             {
-                textFormatType.interval = Convert.ToDouble(textFormat.Interval);
+                textFormatType.interval = Convert.ToDouble(textFormat.Interval.Value, CultureInfo.InvariantCulture);
             }
 
             if (textFormat.MaxLength != null)
@@ -434,12 +345,96 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (textFormat.StartValue != null)
             {
-                textFormatType.startValue = Convert.ToDouble(textFormat.StartValue);
+                textFormatType.startValue = Convert.ToDouble(textFormat.StartValue.Value, CultureInfo.InvariantCulture);
             }
 
             if (textFormat.Sequence.IsSet())
             {
                 textFormatType.isSequence = textFormat.Sequence.IsTrue;
+            }
+        }
+
+        /// <summary>
+        /// Handles the maintainable information.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        protected void HandleMaintainableInformation(IMaintainableObject buildFrom, IMaintainableType builtObj)
+        {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
+            if (builtObj == null)
+            {
+                throw new ArgumentNullException("builtObj");
+            }
+
+            if (!string.IsNullOrWhiteSpace(buildFrom.AgencyId))
+            {
+                builtObj.agencyID = buildFrom.AgencyId;
+            }
+
+            if (!string.IsNullOrWhiteSpace(buildFrom.Id))
+            {
+                builtObj.id = buildFrom.Id;
+            }
+
+            if (buildFrom.Uri != null)
+            {
+                builtObj.uri = buildFrom.Uri;
+            }
+            else if (buildFrom.StructureUrl != null)
+            {
+                builtObj.uri = buildFrom.StructureUrl;
+            }
+            else if (buildFrom.ServiceUrl != null)
+            {
+                builtObj.uri = buildFrom.StructureUrl;
+            }
+
+            builtObj.urn = buildFrom.Urn;
+
+            if (!string.IsNullOrWhiteSpace(buildFrom.Version))
+            {
+                builtObj.version = buildFrom.Version;
+            }
+
+            if (buildFrom.StartDate != null)
+            {
+                builtObj.validFrom = buildFrom.StartDate.Date;
+            }
+
+            if (buildFrom.EndDate != null)
+            {
+                builtObj.validTo = buildFrom.EndDate.Date;
+            }
+
+            if (ObjectUtil.ValidCollection(buildFrom.Names))
+            {
+                builtObj.Name = this.GetTextType(buildFrom.Names);
+            }
+
+            if (ObjectUtil.ValidCollection(buildFrom.Descriptions))
+            {
+                builtObj.Description = this.GetTextType(buildFrom.Descriptions);
+            }
+
+            if (this.HasAnnotations(buildFrom))
+            {
+                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
+            }
+
+            if (buildFrom.IsExternalReference.IsSet())
+            {
+                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
+            }
+
+            if (buildFrom.IsFinal.IsSet())
+            {
+                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
             }
         }
 
@@ -459,6 +454,94 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             value.lang = DefaultLang;
             value.TypedValue = DefaultTextValue;
+        }
+
+        /// <summary>
+        /// Sets the type of the text.
+        /// </summary>
+        /// <param name="textFormatType">Type of the text format.</param>
+        /// <param name="textFormat">The text format.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch statement.")]
+        private static void SetTextType(TextFormatType textFormatType, ITextFormat textFormat)
+        {
+            switch (textFormat.TextType.EnumType)
+            {
+                case TextEnumType.BigInteger:
+                    textFormatType.textType = TextTypeTypeConstants.BigInteger;
+                    break;
+                case TextEnumType.Boolean:
+                    textFormatType.textType = TextTypeTypeConstants.Boolean;
+                    break;
+                case TextEnumType.Count:
+                    textFormatType.textType = TextTypeTypeConstants.Count;
+                    break;
+                case TextEnumType.Date:
+                    textFormatType.textType = TextTypeTypeConstants.Date;
+                    break;
+                case TextEnumType.DateTime:
+                    textFormatType.textType = TextTypeTypeConstants.DateTime;
+                    break;
+                case TextEnumType.Day:
+                    textFormatType.textType = TextTypeTypeConstants.Day;
+                    break;
+                case TextEnumType.Decimal:
+                    textFormatType.textType = TextTypeTypeConstants.Decimal;
+                    break;
+                case TextEnumType.Double:
+                    textFormatType.textType = TextTypeTypeConstants.Double;
+                    break;
+                case TextEnumType.Duration:
+                    textFormatType.textType = TextTypeTypeConstants.Duration;
+                    break;
+                case TextEnumType.ExclusiveValueRange:
+                    textFormatType.textType = TextTypeTypeConstants.ExclusiveValueRange;
+                    break;
+                case TextEnumType.Float:
+                    textFormatType.textType = TextTypeTypeConstants.Float;
+                    break;
+                case TextEnumType.InclusiveValueRange:
+                    textFormatType.textType = TextTypeTypeConstants.InclusiveValueRange;
+                    break;
+                case TextEnumType.Incremental:
+                    textFormatType.textType = TextTypeTypeConstants.Incremental;
+                    break;
+                case TextEnumType.Integer:
+                    textFormatType.textType = TextTypeTypeConstants.Integer;
+                    break;
+                case TextEnumType.Long:
+                    textFormatType.textType = TextTypeTypeConstants.Long;
+                    break;
+                case TextEnumType.Month:
+                    textFormatType.textType = TextTypeTypeConstants.Month;
+                    break;
+                case TextEnumType.MonthDay:
+                    textFormatType.textType = TextTypeTypeConstants.MonthDay;
+                    break;
+                case TextEnumType.ObservationalTimePeriod:
+                    textFormatType.textType = TextTypeTypeConstants.ObservationalTimePeriod;
+                    break;
+                case TextEnumType.Short:
+                    textFormatType.textType = TextTypeTypeConstants.Short;
+                    break;
+                case TextEnumType.String:
+                    textFormatType.textType = TextTypeTypeConstants.String;
+                    break;
+                case TextEnumType.Time:
+                    textFormatType.textType = TextTypeTypeConstants.Time;
+                    break;
+                case TextEnumType.Timespan:
+                    textFormatType.textType = TextTypeTypeConstants.Timespan;
+                    break;
+                case TextEnumType.Uri:
+                    textFormatType.textType = TextTypeTypeConstants.URI;
+                    break;
+                case TextEnumType.Year:
+                    textFormatType.textType = TextTypeTypeConstants.Year;
+                    break;
+                case TextEnumType.YearMonth:
+                    textFormatType.textType = TextTypeTypeConstants.YearMonth;
+                    break;
+            }
         }
     }
 }

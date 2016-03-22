@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -56,10 +57,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
         /// <returns>
         ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildRegistryInterfaceDocument(
             ICollection<IRegistrationObject> buildFrom, 
             DatasetActionEnumType action)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var registryInterface = new RegistryInterface();
             RegistryInterfaceType interfaceType = registryInterface.Content;
             V21Helper.SetHeader(interfaceType);

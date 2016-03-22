@@ -59,82 +59,61 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new DataflowType();
-            string value = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
-            string value1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(value1))
-            {
-                builtObj.id = buildFrom.Id;
-            }
+            BuildCategorisations(categorisations, builtObj);
 
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
+            BuildDataStructureReference(buildFrom, builtObj);
 
-            if (ObjectUtil.ValidString(buildFrom.Urn))
-            {
-                builtObj.urn = buildFrom.Urn;
-            }
+            return builtObj;
+        }
 
-            string value2 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(value2))
+        /// <summary>
+        /// Builds the data structure reference.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
+        private static void BuildDataStructureReference(IDataflowObject buildFrom, DataflowType builtObj)
+        {
+            if (buildFrom.DataStructureRef != null)
             {
-                builtObj.version = buildFrom.Version;
-            }
+                KeyFamilyRefType keyFamilyRefType = builtObj.KeyFamilyRef = new KeyFamilyRefType();
+                ICrossReference dataStructureRef = buildFrom.DataStructureRef;
+                IMaintainableRefObject refBean0 = dataStructureRef.MaintainableReference;
+                string value3 = refBean0.AgencyId;
+                if (!string.IsNullOrWhiteSpace(value3))
+                {
+                    keyFamilyRefType.KeyFamilyAgencyID = refBean0.AgencyId;
+                }
 
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
+                string value4 = refBean0.MaintainableId;
+                if (!string.IsNullOrWhiteSpace(value4))
+                {
+                    keyFamilyRefType.KeyFamilyID = refBean0.MaintainableId;
+                }
 
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
+                string value5 = refBean0.Version;
+                if (!string.IsNullOrWhiteSpace(value5))
+                {
+                    keyFamilyRefType.Version = refBean0.Version;
+                }
 
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
+                if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
+                {
+                    keyFamilyRefType.URN = dataStructureRef.TargetUrn;
+                }
             }
+        }
 
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
-
+        /// <summary>
+        /// Builds the categorisations.
+        /// </summary>
+        /// <param name="categorisations">The categorisations.</param>
+        /// <param name="builtObj">The built object.</param>
+        private static void BuildCategorisations(ISet<ICategorisationObject> categorisations, DataflowType builtObj)
+        {
             if (ObjectUtil.ValidCollection(categorisations))
             {
-                /* foreach */
                 foreach (ICategorisationObject currentCategoryRef in categorisations)
                 {
                     var categoryRefType = new CategoryRefType();
@@ -188,37 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     }
                 }
             }
-
-            if (buildFrom.DataStructureRef != null)
-            {
-                KeyFamilyRefType keyFamilyRefType = builtObj.KeyFamilyRef = new KeyFamilyRefType();
-                ICrossReference dataStructureRef = buildFrom.DataStructureRef;
-                IMaintainableRefObject refBean0 = dataStructureRef.MaintainableReference;
-                string value3 = refBean0.AgencyId;
-                if (!string.IsNullOrWhiteSpace(value3))
-                {
-                    keyFamilyRefType.KeyFamilyAgencyID = refBean0.AgencyId;
-                }
-
-                string value4 = refBean0.MaintainableId;
-                if (!string.IsNullOrWhiteSpace(value4))
-                {
-                    keyFamilyRefType.KeyFamilyID = refBean0.MaintainableId;
-                }
-
-                string value5 = refBean0.Version;
-                if (!string.IsNullOrWhiteSpace(value5))
-                {
-                    keyFamilyRefType.Version = refBean0.Version;
-                }
-
-                if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
-                {
-                    keyFamilyRefType.URN = dataStructureRef.TargetUrn;
-                }
-            }
-
-            return builtObj;
         }
     }
 }

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -46,11 +47,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     a <see cref="IStructureReference" /> list from the specified SDMX v1.0 <paramref name="queryMessage" />.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         ///     Not supported.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="queryMessage"/> is <see langword="null" />.</exception>
         public IList<IStructureReference> Build(QueryMessageType queryMessage)
         {
+            if (queryMessage == null)
+            {
+                throw new ArgumentNullException("queryMessage");
+            }
+
             // FUNC build Query from version 1.0 queryMessage
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "QueryMessage");
         }

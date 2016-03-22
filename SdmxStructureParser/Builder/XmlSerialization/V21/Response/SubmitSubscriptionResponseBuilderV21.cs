@@ -56,8 +56,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
         ///     returns a list of <see cref="ISubmitSubscriptionResponse" /> from the specified
         ///     <paramref name="registryInterface" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="registryInterface"/> is <see langword="null" />.</exception>
         public virtual IList<ISubmitSubscriptionResponse> Build(RegistryInterface registryInterface)
         {
+            if (registryInterface == null)
+            {
+                throw new ArgumentNullException("registryInterface");
+            }
+
             IList<ISubmitSubscriptionResponse> returnList = new List<ISubmitSubscriptionResponse>();
 
             foreach (SubscriptionStatusType subscriptionStatusType in
@@ -69,8 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
                     if (subscriptionStatusType.StatusMessage.MessageText != null)
                     {
                         // TODO Message Codes and Multilingual
-                        foreach (StatusMessageType statusMessageType in subscriptionStatusType.StatusMessage.MessageText
-                            )
+                        foreach (var statusMessageType in subscriptionStatusType.StatusMessage.MessageText)
                         {
                             if (statusMessageType.Text != null)
                             {

@@ -92,8 +92,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="beans"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
             regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);

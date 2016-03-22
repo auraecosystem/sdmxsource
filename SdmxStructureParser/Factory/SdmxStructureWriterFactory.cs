@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
+    using System;
     using System.IO;
     using System.Xml;
 
@@ -31,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
 
@@ -71,8 +73,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </param>
         /// <param name="streamWriter">The output stream to write to (can be null if it is not required)</param>
         /// <returns>Null if this factory is not capable of creating a data writer engine in the requested format</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureFormat"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     The SDMX version is not supported.
+        /// </exception>
         public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
+            if (structureFormat == null)
+            {
+                throw new ArgumentNullException("structureFormat");
+            }
             if (structureFormat.SdmxOutputFormat != null)
             {
                 var outputFormat = structureFormat.SdmxOutputFormat;
@@ -108,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <returns>
         ///     The <see cref="IStructureWriterEngine" />.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         ///     The specified value at <paramref name="schemaVersion" /> is not supported
         /// </exception>
         private IStructureWriterEngine GetObjectEngine(SdmxSchema schemaVersion, Stream stream)
@@ -124,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                ? new StructureWriterEngineV2(this._writer)
                                : new StructureWriterEngineV2(stream);
                 case SdmxSchemaEnumType.Edi:
-                    return new StructureWriterEngineEdi(stream);
+                    return new StructureWriterEngineEdi(stream, new EdiParseManager());
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._writer != null
                                ? new StructureWriterEngineV21(this._writer)

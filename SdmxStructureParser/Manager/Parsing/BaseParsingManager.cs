@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>
@@ -126,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The <see cref="SdmxSchemaEnumType" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
-        protected virtual SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation dataLocation)
+        protected virtual SdmxSchemaEnumType GetSchemaVersion([ValidatedNotNull]IReadableDataLocation dataLocation)
         {
             if (dataLocation == null)
             {

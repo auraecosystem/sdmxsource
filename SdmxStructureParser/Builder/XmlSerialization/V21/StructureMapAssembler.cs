@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -62,17 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             assembleInto.isExtension = assembleFrom.Extension;
 
             // Source
-            var source = new StructureOrUsageReferenceType();
-            var sourceRef = new StructureOrUsageRefType();
-            source.SetTypedRef(sourceRef);
-            assembleInto.Source = source;
-            this.SetReference(sourceRef, assembleFrom.SourceRef);
-
-            var target = new StructureOrUsageReferenceType();
-            var targetRef = new StructureOrUsageRefType();
-            target.SetTypedRef(targetRef);
-            assembleInto.Target = target;
-            this.SetReference(targetRef, assembleFrom.TargetRef);
+            this.SetSourceTarget(assembleInto, assembleFrom);
 
             // Child maps
             foreach (IComponentMapObject eachMapBean in assembleFrom.Components)
@@ -84,65 +75,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 assembleInto.ComponentMapTypes.Add(newMap);
 
                 // Common source and target id allocation
-                var sourceComponent = new LocalComponentListComponentReferenceType();
-                newMap.Source = sourceComponent;
-                var targetComponent = new LocalComponentListComponentReferenceType();
-                newMap.Target = targetComponent;
-                var sourceComponentRef = new LocalComponentListComponentRefType();
-                var targetComponentRef = new LocalComponentListComponentRefType();
-                sourceComponent.SetTypedRef(sourceComponentRef);
-                targetComponent.SetTypedRef(targetComponentRef);
-
-                this.SetComponentReference(sourceComponentRef, eachMapBean.MapConceptRef);
-                this.SetComponentReference(targetComponentRef, eachMapBean.MapTargetConceptRef);
+                this.SetSourceTarget(newMap, eachMapBean);
 
                 // Representation mapping
-                if (eachMapBean.RepMapRef != null)
-                {
-                    IRepresentationMapRef repMapRef = eachMapBean.RepMapRef;
-                    var repMap = new RepresentationMapType();
-                    newMap.RepresentationMapping = repMap;
-                    if (repMapRef.CodelistMap != null)
-                    {
-                        var codelistMapReferenceType = new LocalCodelistMapReferenceType();
-                        repMap.CodelistMap = codelistMapReferenceType;
-                        codelistMapReferenceType.SetTypedRef(
-                            new CodelistMapRefType { id = repMapRef.CodelistMap.ChildReference.Id });
-                    }
-
-                    if (repMapRef.ToTextFormat != null)
-                    {
-                        this._textFormatAssembler.Assemble(
-                            repMap.ToTextFormat = new TextFormatType(), 
-                            repMapRef.ToTextFormat);
-                    }
-
-                    if (repMapRef.ToValueType != ToValue.Null)
-                    {
-                        repMap.ToValueType = this._toValueTypeTypeBuilder.Build(repMapRef.ToValueType);
-                    }
-
-                    if (repMapRef.ValueMappings.Count > 0)
-                    {
-                        var vmt = new ValueMapType();
-                        repMap.ValueMap = vmt;
-
-                        IDictionary<string, ISet<string>> valueMappings = repMapRef.ValueMappings;
-
-                        /* foreach */
-                        foreach (string currentKey in valueMappings.Keys)
-                        {
-                            foreach (string currentValue in valueMappings[currentKey])
-                            {
-                                var valueMappingType = new ValueMappingType();
-                                vmt.ValueMapping.Add(valueMappingType);
-
-                                valueMappingType.source = currentKey;
-                                valueMappingType.target = currentValue;
-                            }
-                        }
-                    }
-                }
+                this.BuildRepresentationMapping(eachMapBean, newMap);
             }
         }
 
@@ -157,10 +93,106 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         protected internal void SetComponentReference(RefBaseType crossReference, string partialReference)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
             crossReference.id = partialReference;
             crossReference.containerID = "DimensionList";
             crossReference.package = PackageTypeCodelistTypeConstants.Datastructure;
             crossReference.@class = ObjectTypeCodelistTypeConstants.Dimension;
+        }
+
+        /// <summary>
+        /// Builds the representation mapping.
+        /// </summary>
+        /// <param name="eachMapBean">The each map bean.</param>
+        /// <param name="newMap">The new map.</param>
+        private void BuildRepresentationMapping(IComponentMapObject eachMapBean, ComponentMapType newMap)
+        {
+            if (eachMapBean.RepMapRef != null)
+            {
+                IRepresentationMapRef repMapRef = eachMapBean.RepMapRef;
+                var repMap = new RepresentationMapType();
+                newMap.RepresentationMapping = repMap;
+                if (repMapRef.CodelistMap != null)
+                {
+                    var codelistMapReferenceType = new LocalCodelistMapReferenceType();
+                    repMap.CodelistMap = codelistMapReferenceType;
+                    codelistMapReferenceType.SetTypedRef(new CodelistMapRefType { id = repMapRef.CodelistMap.ChildReference.Id });
+                }
+
+                if (repMapRef.ToTextFormat != null)
+                {
+                    this._textFormatAssembler.Assemble(repMap.ToTextFormat = new TextFormatType(), repMapRef.ToTextFormat);
+                }
+
+                if (repMapRef.ToValueType != ToValue.Null)
+                {
+                    repMap.ToValueType = this._toValueTypeTypeBuilder.Build(repMapRef.ToValueType);
+                }
+
+                if (repMapRef.ValueMappings.Count > 0)
+                {
+                    var vmt = new ValueMapType();
+                    repMap.ValueMap = vmt;
+
+                    IDictionary<string, ISet<string>> valueMappings = repMapRef.ValueMappings;
+
+                    foreach (string currentKey in valueMappings.Keys)
+                    {
+                        foreach (string currentValue in valueMappings[currentKey])
+                        {
+                            var valueMappingType = new ValueMappingType();
+                            vmt.ValueMapping.Add(valueMappingType);
+
+                            valueMappingType.source = currentKey;
+                            valueMappingType.target = currentValue;
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Sets the source target.
+        /// </summary>
+        /// <param name="assembleInto">The assemble into.</param>
+        /// <param name="assembleFrom">The assemble from.</param>
+        private void SetSourceTarget(StructureMapType assembleInto, IStructureMapObject assembleFrom)
+        {
+            var source = new StructureOrUsageReferenceType();
+            var sourceRef = new StructureOrUsageRefType();
+            source.SetTypedRef(sourceRef);
+            assembleInto.Source = source;
+            this.SetReference(sourceRef, assembleFrom.SourceRef);
+
+            var target = new StructureOrUsageReferenceType();
+            var targetRef = new StructureOrUsageRefType();
+            target.SetTypedRef(targetRef);
+            assembleInto.Target = target;
+            this.SetReference(targetRef, assembleFrom.TargetRef);
+        }
+
+        /// <summary>
+        /// Sets the source target.
+        /// </summary>
+        /// <param name="newMap">The new map.</param>
+        /// <param name="eachMapBean">The each map bean.</param>
+        private void SetSourceTarget(ComponentMapType newMap, IComponentMapObject eachMapBean)
+        {
+            var sourceComponent = new LocalComponentListComponentReferenceType();
+            newMap.Source = sourceComponent;
+            var targetComponent = new LocalComponentListComponentReferenceType();
+            newMap.Target = targetComponent;
+            var sourceComponentRef = new LocalComponentListComponentRefType();
+            var targetComponentRef = new LocalComponentListComponentRefType();
+            sourceComponent.SetTypedRef(sourceComponentRef);
+            targetComponent.SetTypedRef(targetComponentRef);
+
+            this.SetComponentReference(sourceComponentRef, eachMapBean.MapConceptRef);
+            this.SetComponentReference(targetComponentRef, eachMapBean.MapTargetConceptRef);
         }
     }
 }

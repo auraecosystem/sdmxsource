@@ -135,8 +135,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         ///     The <see cref="IQueryWorkspace" /> from <paramref name="dataLocation" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
         public virtual IQueryWorkspace ParseQueries(ISdmxXmlStream dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
 
             SdmxSchemaEnumType schemaVersion = dataLocation.SdmxVersion;
@@ -167,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                             schemaVersion, 
                                             registryMessageType);
                                     }
-                                    catch (Exception th)
+                                    catch (SdmxException th)
                                     {
                                         throw new ParseException(
                                             th, 
@@ -216,6 +222,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <param name="queryMessageType">Type of the query message.</param>
         /// <returns>a parsed {@link ComplexStructureQuery} set in the {@link QueryWorkspace} </returns>
         /// <exception cref="System.ArgumentException">Not a structure query message: + queryMessageType</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big switch statement and a lot of SDMX v2.1 artefacts.")]
         private IQueryWorkspace ProcessQueryMessage(XmlReader reader, QueryMessageEnumType queryMessageType)
         {
             IComplexStructureQuery complexQuery;

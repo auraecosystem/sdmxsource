@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
+    using System;
     using System.Collections.Generic;
     using System.Text;
     using System.Xml.Linq;
@@ -31,41 +32,62 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
     using Xml.Schema.Linq;
 
+    /// <summary>
+    /// The Schema location writer
+    /// </summary>
     public class SchemaLocationWriter
     {
-        private static readonly Dictionary<SdmxSchema, string> schemaLocationMap = new Dictionary<SdmxSchema, string>();
+        /// <summary>
+        /// The schema location map
+        /// </summary>
+        private readonly Dictionary<SdmxSchema, string> _schemaLocationMap = new Dictionary<SdmxSchema, string>();
 
+        /// <summary>
+        /// Gets the schema location.
+        /// </summary>
+        /// <param name="schemaVersion">The schema version.</param>
+        /// <returns>The <see cref="System.String"/></returns>
         public string GetSchemaLocation(SdmxSchema schemaVersion)
         {
-            return schemaLocationMap[schemaVersion];
+            string location;
+            if (this._schemaLocationMap.TryGetValue(schemaVersion, out location))
+            {
+                return location;
+            }
+
+            return null;
         }
 
-        /**
-	     * Writes the schema location(s) to the XML Document
-	     * @param doc the XML document to write the schema location(s) to
-	     * @param schemaVersion the version of the schema to write in
-	     * @param namespaceUri the URI of the namespace to write
-	     */
+        /// <summary>
+        /// Writes the schema location.
+        /// </summary>
+        /// <param name="doc">The document.</param>
+        /// <param name="namespaceUri">The namespace URI.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="doc"/> is <see langword="null" />.</exception>
         public void WriteSchemaLocation(XTypedElement doc, string[] namespaceUri)
         {
+            if (doc == null)
+            {
+                throw new ArgumentNullException("doc");
+            }
+
             if (namespaceUri == null)
             {
                 return;
             }
 
-            SdmxSchema schemaVersion;
             StringBuilder schemaLocation = new StringBuilder();
 
             string concat = string.Empty;
             foreach (string currentNamespaceUri in namespaceUri)
             {
-                schemaVersion = SdmxConstants.GetSchemaVersion(currentNamespaceUri);
+                var schemaVersion = SdmxConstants.GetSchemaVersion(currentNamespaceUri);
 
                 // Base location of schema for version e.g. http://www.sss.sss/schema/
-                string schemaBaseLocation = GetSchemaLocation(schemaVersion);
+                string schemaBaseLocation = this.GetSchemaLocation(schemaVersion);
                 string schemaName = SdmxConstants.GetSchemaName(currentNamespaceUri);
                 schemaLocation.Append(concat + currentNamespaceUri + " " + concat + schemaBaseLocation + schemaName);
-                concat = "\r\n"; // System.getProperty("line.separator");
+                concat = "\r\n";
             }
 
             doc.Untyped.SetAttributeValue(
@@ -73,14 +95,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 schemaLocation.ToString());
         }
 
-        // public void SetSchemaLocationProperties(Properties properties) 
-        // {
+        /// <summary>
+        /// Adds the schema location.
+        /// </summary>
+        /// <param name="sdmxSchema">The SDMX schema.</param>
+        /// <param name="location">The location.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxSchema"/> is <see langword="null" />.</exception>
+        public void AddSchemaLocation(SdmxSchema sdmxSchema, string location)
+        {
+            if (sdmxSchema == null)
+            {
+                throw new ArgumentNullException("sdmxSchema");
+            }
 
-        // IDictionary<string, string> propsMap = PropertiesToMap.createMap(properties);
-        // foreach (string schemaVersion in propsMap.Keys) 
-        // {
-        // schemaLocationMap.Add(SdmxSchema.valueOf(schemaVersion), propsMap[schemaVersion]);
-        // }
-        // }
+            if (location == null)
+            {
+                throw new ArgumentNullException("location");
+            }
+
+            this._schemaLocationMap[sdmxSchema] = location;
+        }
     }
 }

@@ -29,6 +29,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
     ///     Not implemented.
@@ -36,19 +38,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     public class StructureWriterEngineEdi : IStructureWriterEngine
     {
         /// <summary>
-        ///     The output stream.
+        /// The _edi parse manager
         /// </summary>
-        private Stream xout;
+        private readonly IEdiParseManager _ediParseManager;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterEngineEdi" /> class.
-        /// </summary>
-        /// <param name="xout">
         ///     The output stream.
-        /// </param>
-        public StructureWriterEngineEdi(Stream xout)
+        /// </summary>
+        private readonly Stream _outputStream;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureWriterEngineEdi" /> class.
+        /// </summary>
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="ediParseManager">The edi parse manager.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="ediParseManager"/> is <see langword="null" />.</exception>
+        public StructureWriterEngineEdi(Stream outputStream, IEdiParseManager ediParseManager)
         {
-            this.xout = xout;
+            if (outputStream == null)
+            {
+                throw new ArgumentNullException("outputStream");
+            }
+
+            if (ediParseManager == null)
+            {
+                throw new ArgumentNullException("ediParseManager");
+            }
+
+            this._outputStream = outputStream;
+            this._ediParseManager = ediParseManager;
         }
 
         /// <summary>
@@ -57,16 +75,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="bean">
         ///     The maintainable object.
         /// </param>
-        /// <exception cref="NotImplementedException">
-        ///     SDMX EDI for structures is not implemented in this implementation.
-        /// </exception>
-        public virtual void WriteStructure(IMaintainableObject bean)
+        public void WriteStructure(IMaintainableObject bean)
         {
-            throw new NotImplementedException("SDMX EDI for structures is not implemented in this implementation.");
-
-            ////ISdmxObjects beans = new SdmxObjectsImpl();
-            ////beans.AddIdentifiable(bean);
-            ////WriteStructures(beans);
+            ISdmxObjects beans = new SdmxObjectsImpl();
+            beans.AddIdentifiable(bean);
+            this.WriteStructures(beans);
         }
 
         /// <summary>
@@ -75,20 +88,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="beans">
         ///     The beans.
         /// </param>
-        /// <exception cref="NotImplementedException">
-        ///     SDMX EDI for structures is not implemented in this implementation.
-        /// </exception>
-        public virtual void WriteStructures(ISdmxObjects beans)
+        public void WriteStructures(ISdmxObjects beans)
         {
-            throw new NotImplementedException("SDMX EDI for structures is not implemented in this implementation.");
-
-            ////if (editParseManager == null) {
-            ////    throw new Exception(
-            ////            "Required dependancy 'structureReaderEngine' is null, StructureWriterEngineEdi is @Configurable and requires '<context:spring-configured />' to be set");
-            ////}
-            ////editParseManager.WriteToEDI(beans, xout);
+            this._ediParseManager.WriteToEdi(beans, this._outputStream);
         }
-
-        ////private EdiParseManager editParseManager;
     }
 }

@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     Cross-reference object
         /// </param>
         /// <returns>
-        ///     The <see cref="T" /> .
+        ///     The <typeparamref name="T"/>
         /// </returns>
         /// <exception cref="CrossReferenceException">
         ///     if the ICrossReference could not resolve to an IIdentifiableObject
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     Structure-reference object
         /// </param>
         /// <returns>
-        ///     The <see cref="T" /> .
+        ///     The <typeparamref name="T"/>
         /// </returns>
         /// <exception cref="SdmxReferenceException">
         ///     if the ICrossReference could not resolve to an IIdentifiableObject

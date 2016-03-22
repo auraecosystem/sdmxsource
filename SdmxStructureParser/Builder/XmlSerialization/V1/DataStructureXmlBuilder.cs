@@ -88,41 +88,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             }
 
             var builtObj = new KeyFamilyType();
-            string str0 = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(str0))
+            if (!string.IsNullOrWhiteSpace(buildFrom.AgencyId))
             {
                 builtObj.agency = buildFrom.AgencyId;
             }
 
-            string str1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(str1))
+            if (!string.IsNullOrWhiteSpace(buildFrom.Id))
             {
                 builtObj.id = buildFrom.Id;
             }
 
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
+            HandleUrl(buildFrom, builtObj);
 
-            string str2 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(str2))
+            if (!string.IsNullOrWhiteSpace(buildFrom.Version))
             {
                 builtObj.version = buildFrom.Version;
             }
 
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
+            if (ObjectUtil.ValidCollection(buildFrom.Names))
             {
-                builtObj.Name = this.GetTextType(names);
+                builtObj.Name = this.GetTextType(buildFrom.Names);
             }
 
             if (this.HasAnnotations(buildFrom))
@@ -136,6 +121,67 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             IList<IDimension> currentDims = buildFrom.GetDimensions(
                 SdmxStructureEnumType.Dimension, 
                 SdmxStructureEnumType.MeasureDimension);
+            this.HandleDimensions(buildFrom, currentDims, componentsType);
+
+            IList<IGroup> currentGroups = buildFrom.Groups;
+            this.HandleGroups(currentGroups, componentsType);
+
+            if (buildFrom.PrimaryMeasure != null)
+            {
+                componentsType.PrimaryMeasure = this._primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
+            }
+
+            IList<IAttributeObject> currentAttrs = buildFrom.Attributes;
+            this.HandleAttributes(buildFrom, currentAttrs, componentsType);
+
+            return builtObj;
+        }
+
+        /// <summary>
+        /// Handles the URL.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
+        private static void HandleUrl(IDataStructureObject buildFrom, KeyFamilyType builtObj)
+        {
+            if (buildFrom.Uri != null)
+            {
+                builtObj.uri = buildFrom.Uri;
+            }
+            else if (buildFrom.StructureUrl != null)
+            {
+                builtObj.uri = buildFrom.StructureUrl;
+            }
+            else if (buildFrom.ServiceUrl != null)
+            {
+                builtObj.uri = buildFrom.StructureUrl;
+            }
+        }
+
+        /// <summary>
+        /// Handles the groups.
+        /// </summary>
+        /// <param name="currentGroups">The current groups.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleGroups(IList<IGroup> currentGroups, ComponentsType componentsType)
+        {
+            if (ObjectUtil.ValidCollection(currentGroups))
+            {
+                foreach (IGroup currentGroup in currentGroups)
+                {
+                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Handles the dimensions.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="currentDims">The current dims.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleDimensions(IDataStructureObject buildFrom, IList<IDimension> currentDims, ComponentsType componentsType)
+        {
             if (ObjectUtil.ValidCollection(currentDims))
             {
                 /* foreach */
@@ -150,37 +196,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             {
                 componentsType.TimeDimension = this._timeDimensionXmlBuilder.Build(buildFrom.TimeDimension);
             }
+        }
 
-            IList<IGroup> currentGroups = buildFrom.Groups;
-            if (ObjectUtil.ValidCollection(currentGroups))
-            {
-                /* foreach */
-                foreach (IGroup currentGroup in currentGroups)
-                {
-                    componentsType.Group.Add(this._groupXmlsBuilder.Build(currentGroup));
-                }
-            }
-
-            if (buildFrom.PrimaryMeasure != null)
-            {
-                componentsType.PrimaryMeasure = this._primaryMeasureXmlBuilder.Build(buildFrom.PrimaryMeasure);
-            }
-
-            IList<IAttributeObject> currentAttrs = buildFrom.Attributes;
+        /// <summary>
+        /// Handles the attributes.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="currentAttrs">The current attrs.</param>
+        /// <param name="componentsType">Type of the components.</param>
+        private void HandleAttributes(IDataStructureObject buildFrom, IList<IAttributeObject> currentAttrs, ComponentsType componentsType)
+        {
             if (ObjectUtil.ValidCollection(currentAttrs))
             {
                 /* foreach */
                 foreach (IAttributeObject currentAttr in currentAttrs)
                 {
-                    AttributeType attribute = _attributeXmlBuilder.Build(currentAttr);
+                    AttributeType attribute = this._attributeXmlBuilder.Build(currentAttr);
                     if (currentAttr.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
                     {
                         // If the group of dimensions is also a group, do not create the attribute;
                         IList<string> dimensionReferences = currentAttr.DimensionReferences;
                         foreach (IGroup grp in buildFrom.Groups)
                         {
-                            if (dimensionReferences.ContainsAll(grp.DimensionRefs)
-                                && grp.DimensionRefs.ContainsAll(dimensionReferences))
+                            if (dimensionReferences.ContainsAll(grp.DimensionRefs) && grp.DimensionRefs.ContainsAll(dimensionReferences))
                             {
                                 attribute.attachmentLevel = AttachmentLevelTypeConstants.Group;
                                 attribute.AttachmentGroup.Add(grp.Id);
@@ -192,8 +230,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                     componentsType.Attribute.Add(attribute);
                 }
             }
-
-            return builtObj;
         }
     }
 }

@@ -41,12 +41,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     public class AbstractAssembler
     {
         /// <summary>
-        ///     The default lang.
+        /// This character MUST be a character that is not a valid character in an ID.
         /// </summary>
-        private const string DefaultLang = "en";
-
-        // This character MUST be a character that is not a valid character in an ID.
-        private const string DELIMITER = "~";
+        private const string Delimiter = "~";
 
         /// <summary>
         ///     Gets annotations type.
@@ -181,21 +178,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        ///     Gets the <see cref="TextType" /> from the specified <paramref name="englishString" />
-        /// </summary>
-        /// <param name="englishString">
-        ///     The text
-        /// </param>
-        /// <returns>
-        ///     The the <see cref="TextType" /> from the specified <paramref name="englishString" />
-        /// </returns>
-        internal TextType GetTextType(string englishString)
-        {
-            var tt = new TextType { lang = DefaultLang, TypedValue = englishString };
-            return tt;
-        }
-
-        /// <summary>
         ///     The has annotations.
         /// </summary>
         /// <param name="annotable">
@@ -228,8 +210,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         ///     -or-
         ///     <paramref name="refBase" /> is null
         /// </exception>
-        /// <exception cref="ValidationException">
-        ///     URN class is null
+        /// <exception cref="SdmxSemmanticException">
+        ///     URN class is null or not valid.
         /// </exception>
         protected internal void SetReference(RefBaseType refBase, IStructureReference crossReference)
         {
@@ -248,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 string fullId = GetFullIdentifiableId(crossReference);
 
-                int lastIndexOf = fullId.LastIndexOf(DELIMITER);
+                int lastIndexOf = fullId.LastIndexOf(Delimiter, StringComparison.Ordinal);
                 if (lastIndexOf > -1)
                 {
                     string containerId = fullId.Substring(0, lastIndexOf);
@@ -343,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     // Change the concat character into a symbol that is not in an ID.
                     // We do this so we can't hunt for it later
-                    concat = DELIMITER;
+                    concat = Delimiter;
                 }
 
                 returnString += concat + childReference.Id;

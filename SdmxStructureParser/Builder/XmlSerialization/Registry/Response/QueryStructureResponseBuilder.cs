@@ -113,11 +113,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="XTypedElement" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="beans"/> is <see langword="null" />.</exception>
         public virtual XTypedElement BuildSuccessResponse(
             ISdmxObjects beans, 
             SdmxSchemaEnumType schemaVersion, 
             bool returnAsStructureMessage)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
             XTypedElement response = null;
             switch (schemaVersion)
             {
@@ -126,8 +132,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     {
                         response = this._errorResponseBuilder21.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
                     }
+                    else
+                    {
+                        response = this._structV21Builder.Build(beans);
+                    }
 
-                    response = this._structV21Builder.Build(beans);
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
                     if (returnAsStructureMessage)

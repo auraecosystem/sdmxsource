@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System;
     using System.IO;
+    using System.Security;
     using System.Xml;
 
     using log4net;
@@ -148,19 +149,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        ///     Returns the <see cref="ISdmxObjects" />.
+        /// Returns the <see cref="ISdmxObjects" />.
         /// </summary>
-        /// <param name="dataLocation">
-        ///     The data location.
-        /// </param>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="ISdmxObjects" />.
-        /// </returns>
+        /// <param name="dataLocation">The data location.</param>
+        /// <returns>The <see cref="ISdmxObjects" />.</returns>
+        /// <exception cref="SdmxException">
+        /// Error while attempting to process SDMX-ML Structure file
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public ISdmxObjects GetSdmxObjects(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             SdmxSchema schemaVersion =
                 SdmxSchema.GetFromEnum(
                     this._sdmxSchema == SdmxSchemaEnumType.Null
@@ -179,15 +185,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                               : this._messageType;
             _log.Debug("Message type: " + messageType);
 
-            /*
-            /// VALIDATION IS PERFORMED ON PARSING.
-            if (schemaVersion.IsXmlFormat())
-            {
-                _log.Debug("Validate XML");
-                XMLParser.ValidateXml(dataLocation, schemaVersion.EnumType);
-                LoggingUtil.Debug(_log, "XML VALID");
-            }
-            */
             RegistryMessageType registryMessage = RegistryMessageType.GetFromEnum(RegistryMessageEnumType.Null);
             if (messageType == MessageEnumType.RegistryInterface)
             {
@@ -196,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                         this._registryMessageType == RegistryMessageEnumType.Null
                             ? SdmxMessageUtil.GetRegistryMessageType(dataLocation)
                             : this._registryMessageType);
-                return ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType);
+                return this.ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType);
             }
 
             try
@@ -205,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 {
                     using (XmlReader reader = XMLParser.CreateSdmxMlReader(inputStream, schemaVersion))
                     {
-                        return ParseSdmxStructureMessage(reader, schemaVersion.EnumType, messageType);
+                        return this.ParseSdmxStructureMessage(reader, schemaVersion.EnumType, messageType);
                     }
                 }
             }
@@ -220,20 +217,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        ///     parses the sdmx structure message.
+        /// parses the sdmx structure message.
         /// </summary>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <param name="schemaVersion">
-        ///     The schema version type.
-        /// </param>
-        /// <param name="messageType">
-        ///     The message type.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="ISdmxObjects" />.
-        /// </returns>
+        /// <param name="reader">The reader.</param>
+        /// <param name="schemaVersion">The schema version type.</param>
+        /// <param name="messageType">The message type.</param>
+        /// <returns>The <see cref="ISdmxObjects" />.</returns>
+        /// <exception cref="System.ArgumentException">
+        /// StructureParsingManagerImpl can not parse document ' + messageType
+        ///                                 + ' was expecting Structure document or RegistryInterface document
+        /// or
+        /// StructureParsingManagerImpl can not parse document ' + messageType
+        ///                                 + ' was expecting Structure document or Error document
+        /// </exception>
         private ISdmxObjects ParseSdmxStructureMessage(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion, 

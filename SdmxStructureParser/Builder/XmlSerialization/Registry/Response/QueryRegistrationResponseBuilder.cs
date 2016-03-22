@@ -106,10 +106,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         ///     The <see cref="XTypedElement" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="registrations"/> is <see langword="null" />.</exception>
         public virtual XTypedElement BuildSuccessResponse(
             ICollection<IRegistrationObject> registrations, 
             SdmxSchemaEnumType schemaVersion)
         {
+            if (registrations == null)
+            {
+                throw new ArgumentNullException("registrations");
+            }
             XTypedElement response = null;
             switch (schemaVersion)
             {

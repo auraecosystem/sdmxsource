@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -46,86 +47,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="StructureSetType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public StructureSetType Build(IStructureSetObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new StructureSetType();
-
-            // MAINTAINABLE ATTRIBUTES
-            string str0 = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(str0))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
-
-            string str1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(str1))
-            {
-                builtObj.id = buildFrom.Id;
-            }
-
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-
-            builtObj.urn = buildFrom.Urn;
-
-            string str3 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(str3))
-            {
-                builtObj.version = buildFrom.Version;
-            }
-
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
-
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
-
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
-            }
-
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
             // MAPS
             ProcessRelatedStructures(builtObj, buildFrom);
             if (buildFrom.StructureMapList != null)
             {
-                /* foreach */
                 foreach (IStructureMapObject each in buildFrom.StructureMapList)
                 {
                     this.ProcessStructureMap(builtObj, each);
@@ -134,7 +70,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.CodelistMapList != null)
             {
-                /* foreach */
                 foreach (ICodelistMapObject each0 in buildFrom.CodelistMapList)
                 {
                     this.ProcessCodelistMap(builtObj, each0);
@@ -143,7 +78,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.CategorySchemeMapList != null)
             {
-                /* foreach */
                 foreach (ICategorySchemeMapObject each1 in buildFrom.CategorySchemeMapList)
                 {
                     this.ProcessCategorySchemeMap(builtObj, each1);
@@ -152,7 +86,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.ConceptSchemeMapList != null)
             {
-                /* foreach */
                 foreach (IConceptSchemeMapObject each2 in buildFrom.ConceptSchemeMapList)
                 {
                     this.ProcessConceptSchemeMap(builtObj, each2);
@@ -161,7 +94,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.OrganisationSchemeMapList != null)
             {
-                /* foreach */
                 foreach (IOrganisationSchemeMapObject each3 in buildFrom.OrganisationSchemeMapList)
                 {
                     this.ProcessOrganisationSchemeMap(builtObj, each3);

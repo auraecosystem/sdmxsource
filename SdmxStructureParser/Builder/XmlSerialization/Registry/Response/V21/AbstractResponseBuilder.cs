@@ -27,11 +27,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Model.Impl;
 
-    using QueryableDataSourceType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryableDataSourceType;
     using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.StatusMessageType;
 
     // TODO v2.1
@@ -46,51 +44,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         internal AbstractResponseBuilder()
         {
-        }
-
-        /// <summary>
-        ///     Adds <paramref name="datasourceBean" /> to <paramref name="datasourceType" />
-        /// </summary>
-        /// <param name="datasourceBean">
-        ///     The <see cref="IDataSource" />.
-        /// </param>
-        /// <param name="datasourceType">
-        ///     The <see cref="DataSourceType" />
-        /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="datasourceBean"/> is <see langword="null" />.</exception>
-        public void AddDatasource(IDataSource datasourceBean, DataSourceType datasourceType)
-        {
-            if (datasourceBean == null)
-            {
-                throw new ArgumentNullException("datasourceBean");
-            }
-
-            if (datasourceType == null)
-            {
-                throw new ArgumentNullException("datasourceType");
-            }
-
-            if (datasourceBean.SimpleDatasource)
-            {
-                datasourceType.SimpleDataSource.Add(datasourceBean.DataUrl);
-            }
-            else
-            {
-                var queryableDatasourceType = new QueryableDataSourceType();
-                datasourceType.QueryableDataSource.Add(queryableDatasourceType);
-                queryableDatasourceType.DataURL = datasourceBean.DataUrl;
-                queryableDatasourceType.isRESTDatasource = datasourceBean.RESTDatasource;
-                queryableDatasourceType.isWebServiceDatasource = datasourceBean.WebServiceDatasource;
-                if (datasourceBean.WsdlUrl != null)
-                {
-                    queryableDatasourceType.WSDLURL = datasourceBean.WsdlUrl;
-                }
-
-                if (datasourceBean.WadlUrl != null)
-                {
-                    queryableDatasourceType.WADLURL = datasourceBean.WadlUrl;
-                }
-            }
         }
 
         /// <summary>
@@ -133,26 +86,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 }
             }
         }
-
-        /// <summary>
-        ///     The has annotations.
-        /// </summary>
-        /// <param name="annotable">
-        ///     The annotable.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="bool" />.
-        /// </returns>
-        internal bool HasAnnotations(IAnnotableObject annotable)
-        {
-            if (ObjectUtil.ValidCollection(annotable.Annotations))
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        // DEFAULT CONSTRUCTOR
     }
 }

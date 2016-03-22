@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
@@ -43,8 +44,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects
         /// <returns>
         ///     Subscription Notifications from base SDMX Subscription types
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual IList<ISubscriptionObject> Build(SubmitSubscriptionsRequestType buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             IList<ISubscriptionObject> returnList = new List<ISubscriptionObject>();
 
             /* foreach */

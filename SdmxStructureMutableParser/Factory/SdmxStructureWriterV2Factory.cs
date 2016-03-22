@@ -35,7 +35,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
 
     /// <summary>
@@ -79,6 +78,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         /// <returns>
         ///     Null if this factory is not capable of creating a data writer engine in the requested format
         /// </returns>
+        /// <exception cref="ArgumentException">Cannot write to stream.</exception>
         public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
             if (streamWriter != null && !streamWriter.CanWrite)
@@ -136,8 +136,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                                : new StructureWriterEngineV1(stream);
                 case SdmxSchemaEnumType.VersionTwo:
                     return this._writer != null ? new StructureWriterV2(this._writer) : new StructureWriterV2(stream);
-                case SdmxSchemaEnumType.Edi:
-                    return new StructureWriterEngineEdi(stream);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._writer != null
                                ? new StructureWriterEngineV21(this._writer)

@@ -50,29 +50,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             return returnType;
         }
-
-        /// <summary>
-        ///     Adds a <see cref="DataKeySetType" /> to <paramref name="constraintType" /> and return it.
-        /// </summary>
-        /// <param name="constraintType">
-        ///     constraints the type.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="DataKeySetType" />.
-        /// </returns>
-        private static DataKeySetType AddDataKeySetType(ConstraintType constraintType)
-        {
-            var dataKeySetType = new DataKeySetType();
-            constraintType.DataKeySet.Add(dataKeySetType);
-            return dataKeySetType;
-        }
-
-        /// <summary>
-        ///     builds the metadata key set.
-        /// </summary>
-        private void BuildMetadataKeySet()
-        {
-            // FUNC 2.1 buildMetadataKeySet
-        }
     }
 }

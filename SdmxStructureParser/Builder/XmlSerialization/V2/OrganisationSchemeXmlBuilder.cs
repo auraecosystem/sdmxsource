@@ -130,19 +130,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        ///     The build.
+        /// The build.
         /// </summary>
-        /// <param name="currentBean">
-        ///     The organisation unit scheme object.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OrganisationSchemeType" /> .
-        /// </returns>
+        /// <param name="currentBean">The organisation unit scheme object.</param>
+        /// <returns>The <see cref="OrganisationSchemeType" /> .</returns>
+        /// <exception cref="SdmxNotImplementedException">Not implemented.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="currentBean"/> is <see langword="null" />.</exception>
         public OrganisationSchemeType Build(IOrganisationUnitSchemeObject currentBean)
         {
-            throw new SdmxNotImplementedException(
-                ExceptionCode.Unsupported, 
-                SdmxStructureEnumType.OrganisationUnitScheme.GetType());
+            if (currentBean == null)
+            {
+                throw new ArgumentNullException("currentBean");
+            }
+
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported,  currentBean.StructureType.StructureType);
         }
 
         /// <summary>

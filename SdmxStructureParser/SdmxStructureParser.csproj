@@ -337,6 +337,10 @@
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiParser.csproj">
+      <Project>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</Project>
+      <Name>SdmxEdiParser</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
       <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
       <Name>SdmxObjects</Name>

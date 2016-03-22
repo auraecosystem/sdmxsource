@@ -29,7 +29,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The abstract response builder.
@@ -113,25 +112,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 var exception = ex as SdmxException;
                 tt.TypedValue = exception != null ? exception.FullMessage : ex.Message;
             }
-        }
-
-        /// <summary>
-        ///     The has annotations.
-        /// </summary>
-        /// <param name="annotable">
-        ///     The annotable.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="bool" />.
-        /// </returns>
-        internal bool HasAnnotations(IAnnotableObject annotable)
-        {
-            if (ObjectUtil.ValidCollection(annotable.Annotations))
-            {
-                return true;
-            }
-
-            return false;
         }
 
         // DEFAULT CONSTRUCTOR

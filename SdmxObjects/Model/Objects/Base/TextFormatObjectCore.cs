@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The _is sequence.
         /// </summary>
-        private readonly TertiaryBool _isSequence;
+        private readonly TertiaryBool _isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
         /// <summary>
         ///     The _max length.
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The _is multi lingual.
         /// </summary>
-        private readonly TertiaryBool _multilingual;
+        private readonly TertiaryBool _multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
         /// <summary>
         ///     The _min length.
@@ -146,11 +146,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
         public TextFormatObjectCore(ITextFormatMutableObject textFormatMutable, ISdmxObject parent)
             : base(textFormatMutable, parent)
         {
-            this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._textType = textFormatMutable.TextType;
             if (textFormatMutable.Sequence != null)
             {
@@ -184,6 +185,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="textFormatType"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     type is not supported.
+        /// </exception>
         public TextFormatObjectCore(TextFormatType textFormatType, ISdmxObject parent)
             : base(_textFormatType, parent)
         {
@@ -191,8 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textFormatType");
             }
-            this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+
             if (textFormatType.textType != null)
             {
                 this._textType = TextTypeUtil.GetTextType(textFormatType.textType);
@@ -294,8 +297,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textFormat");
             }
-            this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormat.textType != null)
             {
                 string textType = textFormat.textType;

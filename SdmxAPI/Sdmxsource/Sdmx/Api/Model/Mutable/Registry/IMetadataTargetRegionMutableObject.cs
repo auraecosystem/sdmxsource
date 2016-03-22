@@ -32,20 +32,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
     /// </summary>
     public interface IMetadataTargetRegionMutableObject : IMutableObject
     {
-        /**
-         * Returns the attributes restrictions for the metadata target region
-         * @return
-         */
-
         /// <summary>
         ///     Gets the attributes restrictions for the metadata target region
         /// </summary>
         IList<IKeyValuesMutable> Attributes { get; }
-
-        /**
- * Returns true if the information reported is to be included or excluded 
- * @return
- */
 
         /// <summary>
         ///     Gets a value indicating whether the information reported is to be included or excluded

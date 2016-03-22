@@ -87,69 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             var builtObj = new MetadataStructureDefinitionType();
-            if (!string.IsNullOrWhiteSpace(buildFrom.AgencyId))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
-
-            if (!string.IsNullOrWhiteSpace(buildFrom.Id))
-            {
-                builtObj.id = buildFrom.Id;
-            }
-
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-
-            builtObj.urn = buildFrom.Urn;
-
-            string str0 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(str0))
-            {
-                builtObj.version = buildFrom.Version;
-            }
-
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
-
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
-
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
-            }
-
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
-
+            this.HandleMaintainableInformation(buildFrom, builtObj);
             if (ObjectUtil.ValidCollection(buildFrom.MetadataTargets))
             {
                 TargetIdentifiersType targetIdentifiers = new TargetIdentifiersType();

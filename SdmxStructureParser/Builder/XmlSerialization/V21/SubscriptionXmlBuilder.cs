@@ -54,134 +54,51 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <returns>
         ///     The <see cref="SubscriptionType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual SubscriptionType Build(ISubscriptionObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var subscriptionType = new SubscriptionType();
 
             // 1. Set organisation reference
-            var orfRef = new OrganisationReferenceType();
-            subscriptionType.Organisation = orfRef;
-            var xref = new OrganisationRefType();
-            orfRef.SetTypedRef(xref);
-
-            this.SetReference(xref, buildFrom.Owner);
+            var xref = this.SetOrganisationReference(buildFrom, subscriptionType);
 
             // TODO HACK this needs testing compare with Java output. Similar method is used in Java 0.9.1
             // try to add XSD namespace of AgencyRefType
-            XNamespace com = ((IXMetaData)(new AgencyRefType())).SchemaName.NamespaceName;
-            xref.Untyped.Add(new XAttribute(XNamespace.Xmlns + "com", com.NamespaceName));
-            IXMetaData metaData = null;
-            switch (buildFrom.Owner.TargetReference.EnumType)
-            {
-                case SdmxStructureEnumType.Agency:
-                    metaData = new AgencyRefType();
-                    break;
-                case SdmxStructureEnumType.DataProvider:
-                    metaData = new DataProviderRefType();
-                    break;
-                case SdmxStructureEnumType.DataConsumer:
-                    metaData = new DataConsumerRefType();
-                    break;
-                case SdmxStructureEnumType.OrganisationUnit:
-                    metaData = new OrganisationUnitRefType();
-                    break;
-            }
+            var metaData = GetMetaData(buildFrom, xref);
 
             if (metaData != null)
             {
-                xref.Untyped.Add(
-                    new XAttribute(
-                        XName.Get("http://www.w3.org/2001/XMLSchema-instance", "type"), 
-                        "com:" + metaData.SchemaName.LocalName));
+                xref.Untyped.Add(new XAttribute(XName.Get("http://www.w3.org/2001/XMLSchema-instance", "type"), "com:" + metaData.SchemaName.LocalName));
             }
 
             // 2. Set notification HTTP and Email
-            foreach (string currentHttp in buildFrom.HTTPPostTo)
-            {
-                var notificationUrl = new NotificationURLType();
-                subscriptionType.NotificationHTTP.Add(notificationUrl);
-                notificationUrl.TypedValue = new Uri(currentHttp);
-            }
-
-            /* foreach */
-            foreach (string currentHttp0 in buildFrom.MailTo)
-            {
-                var notificationUrl1 = new NotificationURLType();
-                subscriptionType.NotificationMailTo.Add(notificationUrl1);
-                notificationUrl1.TypedValue = new Uri(currentHttp0);
-            }
+            SetNotification(buildFrom, subscriptionType);
 
             // 3. Set it
             subscriptionType.SubscriberAssignedID = buildFrom.Id;
 
             // 4. Set Validity Period
-            var validityPeriod = new ValidityPeriodType();
-            subscriptionType.ValidityPeriod = validityPeriod;
-            if (buildFrom.StartDate != null && buildFrom.StartDate.Date.HasValue)
-            {
-                validityPeriod.StartDate = buildFrom.StartDate.Date.Value;
-            }
-
-            if (buildFrom.EndDate != null && buildFrom.EndDate.Date != null)
-            {
-                validityPeriod.EndDate = buildFrom.EndDate.Date.Value;
-            }
+            SetValidityPeriod(buildFrom, subscriptionType);
 
             // 5. Build Subscription Events
-            var eventSelector = new EventSelectorType();
-            subscriptionType.EventSelector = eventSelector;
-            IList<IStructureReference> structureReferences = buildFrom.References;
-            switch (buildFrom.SubscriptionType)
-            {
-                case SubscriptionEnumType.DataRegistration:
-                    this.BuildDataSubscription(eventSelector, structureReferences);
-                    break;
-                case SubscriptionEnumType.MetadataRegistration:
-                    this.BuildMetadataSubscription(eventSelector, structureReferences);
-                    break;
-                case SubscriptionEnumType.Structure:
-                    BuildStructureSubscription(eventSelector, structureReferences);
-                    break;
-            }
+            this.BuildSubscriptionEvents(buildFrom, subscriptionType);
 
             return subscriptionType;
         }
 
         /// <summary>
-        ///     The build structure subscription.
+        /// Builds the type of the event.
         /// </summary>
-        /// <param name="eventSelector">
-        ///     The event selector.
-        /// </param>
-        /// <param name="subscriptions">
-        ///     The subscriptions.
-        /// </param>
-        private static void BuildStructureSubscription(
-            EventSelectorType eventSelector, 
-            IList<IStructureReference> subscriptions)
+        /// <param name="subscriptions">The subscriptions.</param>
+        /// <param name="structureEvents">The structure events.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch statement")]
+        private static void BuildEventType(IList<IStructureReference> subscriptions, StructuralRepositoryEventsType structureEvents)
         {
-            var structureEvents = new StructuralRepositoryEventsType();
-            eventSelector.StructuralRepositoryEvents.Add(structureEvents);
-
-            bool addedAgency = false;
-
-            /* foreach */
-            foreach (IStructureReference structureReference in subscriptions)
-            {
-                IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
-                string value = maintainableReference.AgencyId;
-                if (!string.IsNullOrWhiteSpace(value))
-                {
-                    structureEvents.AgencyID.Add(maintainableReference.AgencyId);
-                    addedAgency = true;
-                }
-            }
-
-            if (!addedAgency)
-            {
-                structureEvents.AgencyID.Add(SubscriptionBeanConstants.Wildcard);
-            }
-
             VersionableObjectEventType eventType = null;
             foreach (IStructureReference structureReference in subscriptions)
             {
@@ -295,17 +212,72 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        ///     Sets the identifiable object event info.
+        /// The build structure subscription.
         /// </summary>
-        /// <param name="identifiableObjectEventType">
-        ///     The identifiable Object Event Type.
-        /// </param>
-        /// <param name="maintainableRef">
-        ///     The maintainable Ref.
-        /// </param>
-        private static void SetIdentifiableObjectEventInfo(
-            IdentifiableObjectEventType identifiableObjectEventType, 
-            IMaintainableRefObject maintainableRef)
+        /// <param name="eventSelector">The event selector.</param>
+        /// <param name="subscriptions">The subscriptions.</param>
+        private static void BuildStructureSubscription(EventSelectorType eventSelector, IList<IStructureReference> subscriptions)
+        {
+            var structureEvents = new StructuralRepositoryEventsType();
+            eventSelector.StructuralRepositoryEvents.Add(structureEvents);
+
+            bool addedAgency = false;
+
+            foreach (IStructureReference structureReference in subscriptions)
+            {
+                IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
+                string value = maintainableReference.AgencyId;
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    structureEvents.AgencyID.Add(maintainableReference.AgencyId);
+                    addedAgency = true;
+                }
+            }
+
+            if (!addedAgency)
+            {
+                structureEvents.AgencyID.Add(SubscriptionBeanConstants.Wildcard);
+            }
+
+            BuildEventType(subscriptions, structureEvents);
+        }
+
+        /// <summary>
+        /// Gets the meta data.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="xref">The reference.</param>
+        /// <returns>The <see cref="IXMetaData" /></returns>
+        private static IXMetaData GetMetaData(ISubscriptionObject buildFrom, OrganisationRefType xref)
+        {
+            XNamespace com = ((IXMetaData)(new AgencyRefType())).SchemaName.NamespaceName;
+            xref.Untyped.Add(new XAttribute(XNamespace.Xmlns + "com", com.NamespaceName));
+            IXMetaData metaData = null;
+            switch (buildFrom.Owner.TargetReference.EnumType)
+            {
+                case SdmxStructureEnumType.Agency:
+                    metaData = new AgencyRefType();
+                    break;
+                case SdmxStructureEnumType.DataProvider:
+                    metaData = new DataProviderRefType();
+                    break;
+                case SdmxStructureEnumType.DataConsumer:
+                    metaData = new DataConsumerRefType();
+                    break;
+                case SdmxStructureEnumType.OrganisationUnit:
+                    metaData = new OrganisationUnitRefType();
+                    break;
+            }
+
+            return metaData;
+        }
+
+        /// <summary>
+        /// Sets the identifiable object event info.
+        /// </summary>
+        /// <param name="identifiableObjectEventType">The identifiable Object Event Type.</param>
+        /// <param name="maintainableRef">The maintainable Ref.</param>
+        private static void SetIdentifiableObjectEventInfo(IdentifiableObjectEventType identifiableObjectEventType, IMaintainableRefObject maintainableRef)
         {
             string value = maintainableRef.MaintainableId;
             if (!string.IsNullOrWhiteSpace(value))
@@ -319,17 +291,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        ///     Sets the maintainable event info.
+        /// Sets the maintainable event info.
         /// </summary>
-        /// <param name="maintEventType">
-        ///     The maintainable event type.
-        /// </param>
-        /// <param name="maintainableRef">
-        ///     The maintainableRef.
-        /// </param>
-        private static void SetMaintainableEventInfo(
-            MaintainableEventType maintEventType, 
-            IMaintainableRefObject maintainableRef)
+        /// <param name="maintEventType">The maintainable event type.</param>
+        /// <param name="maintainableRef">The maintainableRef.</param>
+        private static void SetMaintainableEventInfo(MaintainableEventType maintEventType, IMaintainableRefObject maintainableRef)
         {
             var maintQueryType = new MaintainableQueryType();
             maintEventType.Ref = maintQueryType;
@@ -353,14 +319,52 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        ///     Sets the version object event info.
+        /// Sets the notification.
         /// </summary>
-        /// <param name="vob">
-        ///     The identifiableObjectEventType.
-        /// </param>
-        /// <param name="xref">
-        ///     The maintainableRef.
-        /// </param>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="subscriptionType">Type of the subscription.</param>
+        private static void SetNotification(ISubscriptionObject buildFrom, SubscriptionType subscriptionType)
+        {
+            foreach (string currentHttp in buildFrom.HTTPPostTo)
+            {
+                var notificationUrl = new NotificationURLType();
+                subscriptionType.NotificationHTTP.Add(notificationUrl);
+                notificationUrl.TypedValue = new Uri(currentHttp);
+            }
+
+            foreach (string currentHttp0 in buildFrom.MailTo)
+            {
+                var notificationUrl1 = new NotificationURLType();
+                subscriptionType.NotificationMailTo.Add(notificationUrl1);
+                notificationUrl1.TypedValue = new Uri(currentHttp0);
+            }
+        }
+
+        /// <summary>
+        /// Sets the validity period.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="subscriptionType">Type of the subscription.</param>
+        private static void SetValidityPeriod(ISubscriptionObject buildFrom, SubscriptionType subscriptionType)
+        {
+            var validityPeriod = new ValidityPeriodType();
+            subscriptionType.ValidityPeriod = validityPeriod;
+            if (buildFrom.StartDate != null && buildFrom.StartDate.Date.HasValue)
+            {
+                validityPeriod.StartDate = buildFrom.StartDate.Date.Value;
+            }
+
+            if (buildFrom.EndDate != null && buildFrom.EndDate.Date != null)
+            {
+                validityPeriod.EndDate = buildFrom.EndDate.Date.Value;
+            }
+        }
+
+        /// <summary>
+        /// Sets the version object event info.
+        /// </summary>
+        /// <param name="vob">The identifiableObjectEventType.</param>
+        /// <param name="xref">The maintainableRef.</param>
         private static void SetVersionObjectEventInfo(VersionableObjectEventType vob, IMaintainableRefObject xref)
         {
             if (ObjectUtil.ValidOneString(xref.MaintainableId, xref.Version))
@@ -378,17 +382,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        ///     The build data subscription.
+        /// The build data subscription.
         /// </summary>
-        /// <param name="eventSelector">
-        ///     The event selector.
-        /// </param>
-        /// <param name="subscriptions">
-        ///     The subscriptions.
-        /// </param>
-        private void BuildDataSubscription(
-            EventSelectorType eventSelector, 
-            IEnumerable<IStructureReference> subscriptions)
+        /// <param name="eventSelector">The event selector.</param>
+        /// <param name="subscriptions">The subscriptions.</param>
+        private void BuildDataSubscription(EventSelectorType eventSelector, IEnumerable<IStructureReference> subscriptions)
         {
             var dataRegistrationEventsType = new DataRegistrationEventsType();
             eventSelector.DataRegistrationEvents.Add(dataRegistrationEventsType);
@@ -464,9 +462,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <param name="subscriptions">
         ///     The subscriptions.
         /// </param>
-        private void BuildMetadataSubscription(
-            EventSelectorType eventSelector, 
-            IEnumerable<IStructureReference> subscriptions)
+        private void BuildMetadataSubscription(EventSelectorType eventSelector, IEnumerable<IStructureReference> subscriptions)
         {
             var metadatadataRegistrationEventsType = new MetadataRegistrationEventsType();
             eventSelector.MetadataRegistrationEvents.Add(new MetadataRegistrationEventsType());
@@ -506,14 +502,54 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     case SdmxStructureEnumType.Msd:
                         {
                             var maintainableEventType = new MaintainableEventType();
-                            metadatadataRegistrationEventsType.MetadataStructureDefinitionReference.Add(
-                                maintainableEventType);
+                            metadatadataRegistrationEventsType.MetadataStructureDefinitionReference.Add(maintainableEventType);
                             SetMaintainableEventInfo(maintainableEventType, maintainableReference);
                         }
 
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// Builds the subscription events.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="subscriptionType">Type of the subscription.</param>
+        private void BuildSubscriptionEvents(ISubscriptionObject buildFrom, SubscriptionType subscriptionType)
+        {
+            var eventSelector = new EventSelectorType();
+            subscriptionType.EventSelector = eventSelector;
+            IList<IStructureReference> structureReferences = buildFrom.References;
+            switch (buildFrom.SubscriptionType)
+            {
+                case SubscriptionEnumType.DataRegistration:
+                    this.BuildDataSubscription(eventSelector, structureReferences);
+                    break;
+                case SubscriptionEnumType.MetadataRegistration:
+                    this.BuildMetadataSubscription(eventSelector, structureReferences);
+                    break;
+                case SubscriptionEnumType.Structure:
+                    BuildStructureSubscription(eventSelector, structureReferences);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Sets the organisation reference.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="subscriptionType">Type of the subscription.</param>
+        /// <returns>The <see cref="OrganisationRefType" /></returns>
+        private OrganisationRefType SetOrganisationReference(ISubscriptionObject buildFrom, SubscriptionType subscriptionType)
+        {
+            var orfRef = new OrganisationReferenceType();
+            subscriptionType.Organisation = orfRef;
+            var xref = new OrganisationRefType();
+            orfRef.SetTypedRef(xref);
+
+            this.SetReference(xref, buildFrom.Owner);
+            return xref;
         }
     }
 }
