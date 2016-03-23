@@ -396,6 +396,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="valueRen">
         ///     The value
         /// </param>
+        /// <exception cref="InvalidOperationException">Start Group has not be called or Start series started..</exception>
         public override void WriteGroupKeyValue(string key, string valueRen)
         {
             key = this.GetComponentId(key);

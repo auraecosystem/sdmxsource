@@ -179,6 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The <see cref="DataQueryDetail" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null" />.</exception>
         public static DataQueryDetail ParseString(string value)
         {
             if (value == null)
@@ -186,10 +187,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 throw new ArgumentNullException("value");
             }
 
-            /**
-             * In SDMXQueryData.xsd the value for the detail is SeriesKeyOnly and not serieskeysonly(as in the REST Guidelines)
-             * a temporary hack for this value
-             */
+             //// In SDMXQueryData.xsd the value for the detail is SeriesKeyOnly and not serieskeysonly(as in the REST Guidelines)
+             //// a temporary hack for this value
             if (value.Equals("SeriesKeyOnly"))
             {
                 value = "serieskeysonly";

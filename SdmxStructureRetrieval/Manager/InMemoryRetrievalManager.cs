@@ -1952,15 +1952,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 returnStub);
         }
 
-        // <summary>
-        /// The get subscription agreement objects.
+        /// <summary>
+        /// Gets the subscription objects.
         /// </summary>
-        /// <param name="xref">
-        ///     The maintainable reference..
-        /// </param>
-        /// <returns>
-        ///     The <see cref="ISet{T}<ISubscriptionObject>"/>.
-        /// </returns>
+        /// <param name="xref">The maintainable reference..</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
+        /// <param name="returnStub">if set to <c>true</c> [return stub].</param>
+        /// <returns>The <see cref="ISet{ISubscriptionObject}" />.</returns>
         public override ISet<ISubscriptionObject> GetSubscriptionObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 

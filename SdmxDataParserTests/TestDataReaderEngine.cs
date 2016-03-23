@@ -176,7 +176,6 @@ namespace SdmxDataParserTests
         public void TestBop(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
-            IDataStructureObject dsdObject;
             using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsd)))
             {
                IStructureParsingManager manager = new StructureParsingManager();
@@ -218,7 +217,6 @@ namespace SdmxDataParserTests
         public void TestFull(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
-            IDataStructureObject dsdObject;
             using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsd)))
             {
                 IStructureParsingManager manager = new StructureParsingManager();

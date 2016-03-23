@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     if true then this type will be first checked to see if it is of the given type
         /// </param>
         /// <returns>
-        ///     The <see cref="T" />.
+        ///     The <typeparamref name="T"/>
         /// </returns>
         T GetParent<T>(bool includeThisInSearch) where T : class;
     }
