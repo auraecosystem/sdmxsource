@@ -21,13 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Estat.Sri.SdmxEdiDataWriter.Engine
+namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 {
     using System;
     using System.Collections.Generic;
     using System.IO;
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
+    using Estat.Sri.SdmxEdiDataWriter.Engine;
     using Estat.Sri.SdmxEdiDataWriter.Model;
     using Estat.Sri.SdmxParseBase.Engine;
     using Estat.Sri.SdmxParseBase.Helper;
@@ -325,13 +326,21 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            if (header == null)
+            this.SetupKeyFamily(dsd);
+
+            if (this._header != null && this._header.Action != null)
             {
-                throw new ArgumentNullException("header");
+                this.ParseAction(this._header.Action);
+            }
+            else if (header != null)
+            {
+                this.ParseAction(header.Action);
+            }
+            else
+            {
+                this.ParseAction(null);
             }
 
-            this.SetupKeyFamily(dsd);
-            this.ParseAction(this._header.Action ?? header.Action);
             this._headerWriter = new GesmesHeaderWriter(this._writer, dsd, this._header);
             this._headerWriter.WriteHeader(this._isDeleteMessage);
             this._segmentCount = this._headerWriter.SegmentCount;
@@ -612,15 +621,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 this.EndGroup();
                 this.EndDataSet();
 
-                for (int i = 0; i < this._tempFiles.Length; i++)
+                if (this._tempFiles != null)
                 {
-                    AttributeTempFile attributeTempFile = this._tempFiles[i];
-                    if (attributeTempFile != null)
+                    for (int i = 0; i < this._tempFiles.Length; i++)
                     {
-                        attributeTempFile.Dispose();
+                        AttributeTempFile attributeTempFile = this._tempFiles[i];
+                        if (attributeTempFile != null)
+                        {
+                            attributeTempFile.Dispose();
+                        }
                     }
                 }
-
                 this._writer.Flush();
 
                 if (this._closeTextWriter)

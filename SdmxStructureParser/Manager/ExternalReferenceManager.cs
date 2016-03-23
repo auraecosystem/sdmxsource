@@ -36,8 +36,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>
@@ -73,8 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="structureParsingManager">The structure parsing manager.</param>
         public ExternalReferenceManager(IReadableDataLocationFactory readableDataLocationFactory, IStructureParsingManager structureParsingManager)
         {
-            this._readableDataLocationFactory = readableDataLocationFactory;
-            this._structureParsingManager = structureParsingManager;
+            this._readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
+            this._structureParsingManager = structureParsingManager ?? new StructureParsingManager(this);
         }
 
         /// <summary>

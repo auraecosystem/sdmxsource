@@ -267,7 +267,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     this.OriginalId = Guid.NewGuid().ToString();
                 }
-                this.AddNames(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
+
+                if (this.Names.Count == 0)
+                {
+                    this.AddNames(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
+                }
             }
             catch (Exception th)
             {

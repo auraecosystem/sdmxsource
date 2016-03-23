@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.Collections.Generic;
     using System.Linq;
     using System.Xml;
+    using System.Xml.Schema;
 
     using log4net;
 
@@ -136,6 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The <see cref="IQueryWorkspace" /> from <paramref name="dataLocation" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        /// <exception cref="ParseException">An error occurred while parsing the query.</exception>
         public virtual IQueryWorkspace ParseQueries(ISdmxXmlStream dataLocation)
         {
             if (dataLocation == null)
@@ -168,10 +170,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 {
                                     try
                                     {
-                                        return this.ProcessRegistryQueryMessage(
-                                            reader, 
-                                            schemaVersion, 
-                                            registryMessageType);
+                                        return this.ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
+                                    }
+                                    catch (XmlSchemaException th)
+                                    {
+                                        throw new ParseException(
+                                            th,
+                                            DatasetActionEnumType.Information,
+                                            false,
+                                            registryMessage.ArtifactType);
+                                    }
+                                    catch (XmlException th)
+                                    {
+                                        throw new ParseException(
+                                            th,
+                                            DatasetActionEnumType.Information,
+                                            false,
+                                            registryMessage.ArtifactType);
                                     }
                                     catch (SdmxException th)
                                     {

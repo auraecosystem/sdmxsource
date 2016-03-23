@@ -92,6 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                                          null, 
                                                          null)
                                                  };
+            this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
         /// <summary>
@@ -111,6 +112,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory);
             }
+
+            this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
         /// <summary>
