@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
             return false;

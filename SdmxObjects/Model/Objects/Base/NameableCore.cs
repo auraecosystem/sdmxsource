@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            return this.DeepEqualsInternal(nameableObject, includeFinalProperties);
+            return this.DeepEqualsIdentifiable(nameableObject, includeFinalProperties);
         }
 
         /// <summary>

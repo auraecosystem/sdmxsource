@@ -607,7 +607,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;

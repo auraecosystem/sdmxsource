@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal bool DeepEqualsInternal(IIdentifiableObject identifiableObject, bool includeFinalProperties)
+        protected internal bool DeepEqualsIdentifiable(IIdentifiableObject identifiableObject, bool includeFinalProperties)
         {
             if (identifiableObject == null)
             {

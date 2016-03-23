@@ -408,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal bool DeepEqualsInternal(IComponent component, bool includeFinalProperties)
+        protected internal bool DeepEqualsComponent(IComponent component, bool includeFinalProperties)
         {
             if (component == null)
             {
@@ -425,7 +425,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return this.DeepEqualsInternal(component, includeFinalProperties);
+            return this.DeepEqualsIdentifiable(component, includeFinalProperties);
         }
 
         /// <summary>

@@ -168,6 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
+                this.AddNames(category.Names);
                 if (mdf.URN != null)
                 {
                     this._structureReference = new CrossReferenceImpl(this, mdf.URN);
@@ -435,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
             return false;

@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="constraintObject"> The agencySchemeMutable. </param>
         /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns> The <see cref="bool" /> . </returns>
-        protected internal bool DeepEqualsInternal(IConstraintObject constraintObject, bool includeFinalProperties)
+        protected internal bool DeepEqualsConstraint(IConstraintObject constraintObject, bool includeFinalProperties)
         {
             if (constraintObject == null)
             {
@@ -291,7 +291,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
             return false;

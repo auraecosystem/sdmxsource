@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IPrimaryMeasure)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsComponent((IPrimaryMeasure)sdmxObject, includeFinalProperties);
             }
 
             return false;

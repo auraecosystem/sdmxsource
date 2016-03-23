@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataSetTarget)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsIdentifiable((IDataSetTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;

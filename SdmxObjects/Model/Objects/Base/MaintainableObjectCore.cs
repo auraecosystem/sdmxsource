@@ -698,7 +698,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     True if the <paramref name="maintainableObject" /> deep equals this instance; otherwise false
         /// </returns>
-        protected internal bool DeepEqualsInternal(IMaintainableObject maintainableObject, bool includeFinalProperties)
+        protected internal bool DeepEqualsMaintainable(IMaintainableObject maintainableObject, bool includeFinalProperties)
         {
             if (maintainableObject == null)
             {

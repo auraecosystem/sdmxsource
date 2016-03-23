@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IConstraintContentTarget)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsIdentifiable((IConstraintContentTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;
