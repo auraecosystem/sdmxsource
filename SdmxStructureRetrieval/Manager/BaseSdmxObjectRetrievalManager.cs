@@ -791,11 +791,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnStub, 
             bool returnLatest) where T : IMaintainableObject
         {
+            ISet<T> returnSet;
             if (maintainableReference == null)
             {
-                throw new ArgumentNullException("maintainableReference");
+                maintainableReference = new MaintainableRefObjectImpl();
             }
-            ISet<T> returnSet;
 
             if (returnLatest)
             {
