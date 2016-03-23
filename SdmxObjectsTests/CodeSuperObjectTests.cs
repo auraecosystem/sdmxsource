@@ -20,7 +20,7 @@ namespace SdmxObjectsTests
 
         public CodeSuperObject CreateSUT()
         {
-            return new CodeSuperObject(null, code, new Dictionary<ICode, List<ICode>>(), null);
+            return new CodeSuperObject(null, code, new Dictionary<ICode, IList<ICode>>(), null);
         }
 
         public class When_building_the_CodelistSuperObject : CodeSuperObjectTests

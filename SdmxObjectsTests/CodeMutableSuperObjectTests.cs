@@ -21,7 +21,7 @@ namespace SdmxObjectsTests
 
         public CodeMutableSuperObject CreateSUT()
         {
-            return new CodeMutableSuperObject(new CodelistMutableSuperObject(new CodelistSuperObject(Utils.Codelist)), new CodeSuperObject(null, code, new Dictionary<ICode, List<ICode>>(), null),null);
+            return new CodeMutableSuperObject(new CodelistMutableSuperObject(new CodelistSuperObject(Utils.Codelist)), new CodeSuperObject(null, code, new Dictionary<ICode, IList<ICode>>(), null),null);
         }
 
         public class When_building_the_CodeMutableSuperObject : CodeMutableSuperObjectTests
