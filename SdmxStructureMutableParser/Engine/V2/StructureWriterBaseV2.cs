@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Engine;
@@ -131,8 +132,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="artefact">
         ///     The IIdentifiableMutableObject type object to write
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="artefact"/> is <see langword="null" />.</exception>
         protected void WriteIdentifiableArtefactAttributes(IIdentifiableMutableObject artefact)
         {
+            if (artefact == null)
+            {
+                throw new ArgumentNullException("artefact");
+            }
+
             this.WriteAttributeString(AttributeNameTable.id, artefact.Id);
             this.TryWriteAttribute(AttributeNameTable.uri, artefact.Uri);
             this.TryWriteAttribute(AttributeNameTable.urn, artefact.Urn);
@@ -144,8 +151,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="artefact">
         ///     The IIdentifiableMutableObject type object to write
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="artefact"/> is <see langword="null" />.</exception>
         protected void WriteIdentifiableArtefactContent(INameableMutableObject artefact)
         {
+            if (artefact == null)
+            {
+                throw new ArgumentNullException("artefact");
+            }
+
             foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Names)
             {
                 this.WriteTextType(this._defaultNs, textTypeBean, ElementNameTable.Name);
@@ -215,8 +228,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="textFormat">
         ///     The ITextFormatMutableObject to write
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textFormat"/> is <see langword="null" />.</exception>
         protected void WriteTextFormat(ElementNameTable element, ITextFormatMutableObject textFormat)
         {
+            if (textFormat == null)
+            {
+                throw new ArgumentNullException("textFormat");
+            }
+
             this.WriteStartElement(this.DefaultPrefix, element);
             if (textFormat.TextType != null)
             {

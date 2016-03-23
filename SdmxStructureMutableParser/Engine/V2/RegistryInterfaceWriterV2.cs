@@ -63,9 +63,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <exception cref="System.ArgumentNullException">
         ///     writer is null
         /// </exception>
+        /// <exception cref="ArgumentException">Cannot write to stream.</exception>
         public RegistryInterfaceWriterV2(Stream writer)
             : this(XmlWriter.Create(writer))
         {
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
             if (!writer.CanWrite)
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
@@ -150,8 +156,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="maintainableObject">
         ///     The maintainableObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public void WriteStructure(IMaintainableObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
             IRegistryInfo registry = new RegistryInfo();
@@ -165,8 +177,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="sdmxObjects">
         ///     SDMX objects
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             IRegistryInfo registry = new RegistryInfo();
             registry.QueryStructureResponse = new QueryStructureResponseInfo
                                                   {

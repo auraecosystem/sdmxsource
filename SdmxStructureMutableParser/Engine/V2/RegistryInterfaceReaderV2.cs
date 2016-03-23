@@ -97,8 +97,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="registry">
         ///     The registry.
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         protected override void ReadContents(XmlReader reader, IRegistryInfo registry)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             bool foundMessage = false;
             while (!foundMessage && reader.Read())
             {

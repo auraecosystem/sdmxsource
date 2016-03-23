@@ -24,6 +24,7 @@
 namespace Estat.Sri.SdmxStructureMutableParser.Manager
 {
     using System;
+    using System.Globalization;
     using System.IO;
     using System.Security;
     using System.Xml;
@@ -123,11 +124,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <returns>
         ///     The <see cref="IStructureWorkspace" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="settings"/> is <see langword="null" />.</exception>
         public IStructureWorkspace BuildWorkspace(
             ISdmxObjects sdmxObjects, 
             ResolutionSettings settings, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (settings == null)
+            {
+                throw new ArgumentNullException("settings");
+            }
+
             if (settings.ResolveExternalReferences)
             {
                 this._externalReferenceManager.ResolveExternalReferences(
@@ -171,11 +178,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <exception cref="ParseException">
         ///     SDMX structure message parsing error
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
         public IStructureWorkspace ParseStructures(
             IReadableDataLocation dataLocation, 
             ResolutionSettings settings, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             var xmlStream = dataLocation as ISdmxXmlStream;
             if (xmlStream != null)
             {
@@ -191,12 +204,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             using (Stream inputStream = dataLocation.InputStream)
             using (XmlReader reader = XmlReader.Create(inputStream, xmlSettings))
             {
-                xmlStream = new SdmxXmlStream(
-                    reader, 
-                    structureType, 
-                    SdmxSchemaEnumType.VersionTwo, 
-                    RegistryMessageEnumType.QueryStructureResponse);
-                return this.ParseStructures(xmlStream, settings, retrievalManager);
+                using (ISdmxXmlStream sdmxStream = new SdmxXmlStream(reader, structureType, SdmxSchemaEnumType.VersionTwo, RegistryMessageEnumType.QueryStructureResponse))
+                {
+                    return this.ParseStructures(sdmxStream, settings, retrievalManager);
+                }
             }
         }
 
@@ -249,11 +260,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <exception cref="ParseException">
         ///     SDMX structure message parsing error
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public IStructureWorkspace ParseStructures(
             ISdmxXmlStream reader, 
             ResolutionSettings settings, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (!reader.HasReader)
             {
                 throw new ArgumentException("ISdmxXmlStream doesnt have a Reader", "reader");
@@ -295,8 +312,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         ///     The args.
         /// </param>
         /// <exception cref="XmlSchemaException">Validation error.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="args"/> is <see langword="null" />.</exception>
         protected static void OnValidationEventHandler(object sender, ValidationEventArgs args)
         {
+            if (args == null)
+            {
+                throw new ArgumentNullException("args");
+            }
+
             _log.Warn(args.Message);
             if (args.Exception == null)
             {
@@ -305,6 +328,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
             _log.Warn(args.Exception);
             _log.WarnFormat(
+                CultureInfo.InvariantCulture,
                 "{3}:{0} Column: {1}. Error:\n {2}", 
                 args.Exception.SourceUri, 
                 args.Exception.LineNumber, 

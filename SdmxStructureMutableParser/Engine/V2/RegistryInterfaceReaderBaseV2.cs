@@ -36,7 +36,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
 
     /// <summary>
     ///     The registry interface reader base v 2.
@@ -60,18 +59,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Gets or sets the sdmx RegistryInterface message object representation that is generated during the xml parsing
+        ///     Gets the sdmx RegistryInterface message object representation that is generated during the xml parsing
         /// </summary>
         public IRegistryInfo RegistryInterface
         {
             get
             {
                 return this._registryInterface;
-            }
-
-            set
-            {
-                this._registryInterface = value;
             }
         }
 
@@ -81,9 +75,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         /// <exception cref="System.ArgumentNullException">
         ///     <paramref name="reader" /> is null
-        /// </exception>
-        /// <exception cref="ParseException">
-        ///     SDMX structure message parsing error
         /// </exception>
         /// <param name="registry">
         ///     The <see cref="IRegistryInfo" /> object to populate
@@ -155,8 +146,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected ElementActions HandleChildElements(IKeyValuesMutable parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.MemberValue))
             {
                 return this.BuildElementActions(parent.KeyValues, DoNothingComplex, this.HandleTextChildElement);
@@ -177,8 +174,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected ElementActions HandleChildElements(IContentConstraintMutableObject parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.CubeRegion))
             {
@@ -232,8 +235,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected ElementActions HandleChildElements(ICubeRegionMutableObject parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Member))
             {
@@ -259,8 +268,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected ElementActions HandleChildElements(IDataflowReferenceInfo parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
             ////if (NameTableCache.IsElement(localName, ElementNameTable.Datasource))
             ////{
             ////    var dataSource = new IDataSourceMutableObject();
@@ -288,8 +302,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The local name.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="c"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IContentConstraintMutableObject c, object localName)
         {
+            if (c == null)
+            {
+                throw new ArgumentNullException("c");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.ConstraintID))
             {
                 c.Id = this.Text;
@@ -305,8 +325,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The name of the current xml element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IStatusMessageInfo parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.MessageText))
             {
                 parent.MessageTexts.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
@@ -322,8 +348,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The name of the current xml element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IList<string> parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.Value))
             {
                 parent.Add(this.Text);
@@ -339,8 +371,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The name of the current xml element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IKeyValuesMutable parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.ComponentRef))
             {
                 parent.Id = this.Text;
@@ -356,8 +394,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The name of the current XML element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IReferenceInfo parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.URN))
             {
                 parent.URN = Helper.TrySetUri(this.Text);

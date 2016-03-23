@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -149,8 +150,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="refBean">
         ///     The <see cref="IReferenceInfo" /> based object
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="refBean"/> is <see langword="null" />.</exception>
         protected void WriteRef(IReferenceInfo refBean)
         {
+            if (refBean == null)
+            {
+                throw new ArgumentNullException("refBean");
+            }
+
             switch (refBean.SdmxStructure)
             {
                 case SdmxStructureEnumType.Dataflow:
@@ -203,8 +210,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="statusMessage">
         ///     The StatusMessageBean to write
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="statusMessage"/> is <see langword="null" />.</exception>
         protected void WriteStatusMessage(IStatusMessageInfo statusMessage)
         {
+            if (statusMessage == null)
+            {
+                throw new ArgumentNullException("statusMessage");
+            }
+
             this.WriteStartElement(this.DefaultNS, ElementNameTable.StatusMessage);
             this.TryWriteAttribute(AttributeNameTable.status, statusMessage.Status.ToString());
             foreach (ITextTypeWrapperMutableObject text in statusMessage.MessageTexts)

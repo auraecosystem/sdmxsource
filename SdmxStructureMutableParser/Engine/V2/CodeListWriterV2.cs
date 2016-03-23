@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -58,8 +59,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="structure">
         ///     The structure.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structure"/> is <see langword="null" />.</exception>
         public void Write(IMutableObjects structure)
         {
+            if (structure == null)
+            {
+                throw new ArgumentNullException("structure");
+            }
+
             this.WriteCodeLists(structure.Codelists);
         }
 

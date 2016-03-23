@@ -182,11 +182,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="IStructureReference" /> from <paramref name="mutable" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         protected static IStructureReference CreateReference(
             IMaintainableMutableObject mutable, 
             SdmxStructureEnumType itemType, 
             params string[] items)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             return new StructureReferenceImpl(mutable.AgencyId, mutable.Id, mutable.Version, itemType, items);
         }
 
@@ -199,8 +205,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="IStructureReference" /> from <paramref name="mutable" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         protected static IStructureReference CreateReference(IMaintainableMutableObject mutable)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             return new StructureReferenceImpl(mutable.AgencyId, mutable.Id, mutable.Version, mutable.StructureType);
         }
 
@@ -376,10 +388,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="attributes">
         ///     The dictionary contains the attributes of the element
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="attributes"/> is <see langword="null" />.</exception>
         protected static void ParseAttributes(
             IIdentifiableMutableObject artefact, 
             IDictionary<string, string> attributes)
         {
+            if (artefact == null)
+            {
+                throw new ArgumentNullException("artefact");
+            }
+
+            if (attributes == null)
+            {
+                throw new ArgumentNullException("attributes");
+            }
+
             string name = NameTableCache.GetAttributeName(AttributeNameTable.id);
             string value;
             if (attributes.TryGetValue(name, out value))
@@ -398,10 +421,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="component">The component.</param>
         /// <param name="attributes">The attributes.</param>
         /// <returns>The concept Reference</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="component"/> is <see langword="null" />.</exception>
         protected static string ParseComponentConceptAttributes(
             IComponentMutableObject component, 
             IDictionary<string, string> attributes)
         {
+            if (component == null)
+            {
+                throw new ArgumentNullException("component");
+            }
+
             // concepts attributes
             string conceptRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptRef, string.Empty);
 
@@ -712,8 +741,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <returns>
         ///     The <see cref="ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected ElementActions HandleChildElements(ICollection<IAnnotationMutableObject> parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (localName == null)
             {
                 return null;
@@ -824,8 +859,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="localName">
         ///     The local name.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         protected void HandleTextChildElement(IAnnotationMutableObject annotation, object localName)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationTitle))
             {
                 annotation.Title = this.Text;
@@ -919,8 +960,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="rootObject">
         ///     The root object
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         protected virtual void ReadContents(XmlReader reader, Func<object, ElementActions> rootObject)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             bool completed = false;
             this._elementActions.Clear();
             this._elementActions.Push(new ElementActions(rootObject, DoNothing));

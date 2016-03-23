@@ -83,9 +83,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="stream">
         ///     The stream.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="stream"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentException">Cannot write to stream.</exception>
         public StructureWriterV2(Stream stream)
             : this(XmlWriter.Create(stream))
         {
+            if (stream == null)
+            {
+                throw new ArgumentNullException("stream");
+            }
+
             if (!stream.CanWrite)
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "stream");
@@ -198,8 +205,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="maintainableObject">
         ///     The maintainableObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public void WriteStructure(IMaintainableObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
             this.WriteStructure(mutableObjects, null);
@@ -211,8 +224,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="sdmxObjects">
         ///     SDMX objects
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             this.WriteStructure(sdmxObjects.MutableObjects, sdmxObjects.Header);
         }
     }

@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
+
     using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
@@ -57,10 +59,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="parent">The parent <see cref="IMutableObjects" /></param>
         /// <param name="localName">The name of the current xml element</param>
         /// <returns>
-        ///     The <see cref="ElementActions" />.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.ConceptScheme))
             {

@@ -79,8 +79,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         ///     Null if this factory is not capable of creating a data writer engine in the requested format
         /// </returns>
         /// <exception cref="ArgumentException">Cannot write to stream.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureFormat"/> is <see langword="null" />.</exception>
         public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
+            if (structureFormat == null)
+            {
+                throw new ArgumentNullException("structureFormat");
+            }
+
             if (streamWriter != null && !streamWriter.CanWrite)
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "streamWriter");
