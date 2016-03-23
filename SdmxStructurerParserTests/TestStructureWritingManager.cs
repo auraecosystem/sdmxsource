@@ -128,7 +128,7 @@ namespace SdmxStructureParserTests
         public void TestWriteProvisionAgreement()
         {
             // load DSD and deps
-            var sdmxObjects = new FileInfo(@"tests\v21\Structure`\test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(@"tests\v21\Structure\test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(this._parsingManager);
 
             // build PA
             IProvisionAgreementMutableObject provisionAgreement = new ProvisionAgreementMutableCore();
