@@ -27,12 +27,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
     using System.Globalization;
     using System.Text.RegularExpressions;
 
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
-
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
     using Org.Sdmxsource.Sdmx.EdiParser.Extension;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
 
     /// <summary>
@@ -88,8 +87,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         ///     Expecting prefix : ' <c> prefix.GetPrefix() </c> ' but got '
         ///     <c> dataReader.LineType </c> '
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataReader"/> is <see langword="null" />.</exception>
         public static bool AssertPrefix(IEdiReader dataReader, EdiPrefix prefix, bool errorOnFail)
         {
+            if (dataReader == null)
+            {
+                throw new ArgumentNullException("dataReader");
+            }
             if (dataReader.LineType != prefix)
             {
                 if (errorOnFail)

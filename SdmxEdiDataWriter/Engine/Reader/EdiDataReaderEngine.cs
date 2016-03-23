@@ -530,6 +530,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         public void Dispose()
         {
             this.Dispose(true);
+            GC.SuppressFinalize(this);
+
         }
 
         /// <summary>
@@ -1465,7 +1467,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 // Legal values are: blank; a dash (indicates the absence of a value (EDI guide line 2035)); or a legal numeric.
                 // Legal numerics means catering for decimals, negatives and the use of exponent (E)
                 decimal obsValue;
-                if (!(value.Equals("-") || value.Equals(string.Empty))
+                if (!(value.Equals("-") || string.IsNullOrWhiteSpace(value))
                     && !decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out obsValue))
                 {
                     throw new SdmxSyntaxException(

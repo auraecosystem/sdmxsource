@@ -545,7 +545,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         {
             string yearHalf = dateString.Substring(4);
             string year = dateString.Substring(0, 4);
-            int half = int.Parse(yearHalf);
+            int half = int.Parse(yearHalf, CultureInfo.InvariantCulture);
             switch (half)
             {
                 case 1:
@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         {
             string yearQuater = dateString.Substring(4);
             string year = dateString.Substring(0, 4);
-            int quarter = int.Parse(yearQuater);
+            int quarter = int.Parse(yearQuater, CultureInfo.InvariantCulture);
             switch (quarter)
             {
                 case 1:
@@ -648,6 +648,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
 
             string errorMessage =
                 string.Format(
+                    CultureInfo.InvariantCulture,
                     "Time Period not consistent with time format code. Time period \'{0}\'. Time format code \'{1}\'", 
                     dateString, 
                     ediTimeFormat);

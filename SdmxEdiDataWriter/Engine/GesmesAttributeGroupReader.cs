@@ -27,7 +27,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
 
     /// <summary>
     ///     A binary reader for files written by <see cref="GesmesAttributeGroupWriter" />

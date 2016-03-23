@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         ///     Gets a list of dataset attributes, or an empty list if there are none
         ///     Only relevant for data messages.
         /// </summary>
-        List<IKeyValue> DatasetAttributes { get; }
+        IList<IKeyValue> DatasetAttributes { get; }
 
         /// <summary>
         ///     Gets the dataset identifier.

@@ -102,6 +102,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <param name="endOfLineTag">
         ///     The end of line tag.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag)
         {
             this._dataFile = dataFile;
@@ -121,6 +122,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <param name="charset">
         ///     The charset.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, Encoding charset)
         {
             this._dataFile = dataFile;
@@ -144,6 +146,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <param name="endIndex">
         ///     The end index.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex)
         {
             this._dataFile = dataFile;
@@ -171,6 +174,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <param name="charset">
         ///     The character set.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "This seems to work. We follow SdmxSource Java design.")]
         public FileReaderImpl(
             IReadableDataLocation dataFile, 
             string endOfLineTag, 

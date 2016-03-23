@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
 
@@ -90,6 +92,30 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
                 }
 
                 return this._dataReader;
+            }
+        }
+
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool disposed)
+        {
+            if (disposed)
+            {
+                if (this._dataReader != null)
+                {
+                    this._dataReader.Dispose();
+                }
             }
         }
     }

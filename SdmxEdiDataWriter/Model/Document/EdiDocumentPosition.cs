@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
         ///     Gets a list of dataset attributes, or an empty list if there are none
         ///     Only relevant for data messages.
         /// </summary>
-        public List<IKeyValue> DatasetAttributes
+        public IList<IKeyValue> DatasetAttributes
         {
             get
             {

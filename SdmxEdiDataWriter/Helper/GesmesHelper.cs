@@ -21,11 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Estat.Sri.SdmxEdiDataWriter.Helper
+namespace Org.Sdmxsource.Sdmx.EdiParser.Helper
 {
     using System;
     using System.Globalization;
     using System.IO;
+    using System.Security;
     using System.Text;
 
     using Estat.Sri.SdmxXmlConstants;
@@ -41,6 +42,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// <summary>
         ///     Gets a new random temporary path of a directory under <see cref="Path.GetTempPath" />
         /// </summary>
+        /// <exception cref="SecurityException" accessor="get">The caller does not have the required permissions. </exception>
         public static string TempPath
         {
             get
@@ -87,37 +89,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             }
 
             return EndSegment(arr);
-        }
-
-        /// <summary>
-        ///     Write a ARR segment to the specified <paramref name="arr" /> buffer
-        /// </summary>
-        /// <param name="arr">
-        ///     The Buffer
-        /// </param>
-        /// <param name="arrayCellData">
-        ///     The ARR segment body. It will not escape it
-        /// </param>
-        /// <returns>
-        ///     The <see cref="StringBuilder" /> provided at <paramref name="arr" />
-        /// </returns>
-        public static StringBuilder ArrSegment(StringBuilder arr, params string[] arrayCellData)
-        {
-            return ArrSegment(arr, -1, arrayCellData);
-        }
-
-        /// <summary>
-        ///     Write a ARR segment to new buffer
-        /// </summary>
-        /// <param name="arrayCellData">
-        ///     The ARR segment body. It will not escape it
-        /// </param>
-        /// <returns>
-        ///     The new buffer
-        /// </returns>
-        public static StringBuilder ArrSegment(params string[] arrayCellData)
-        {
-            return ArrSegment(-1, arrayCellData);
         }
 
         /// <summary>
@@ -190,23 +161,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         public static StringBuilder EndSegment(StringBuilder segment)
         {
             return segment.Append(EdiConstants.EndTag).AppendLine();
-        }
-
-        /// <summary>
-        ///     Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return a
-        ///     <see cref="EdiConstants.MissingVal" />
-        ///     character
-        ///     else the observation value as it is
-        /// </summary>
-        /// <param name="p">
-        ///     The observation value
-        /// </param>
-        /// <returns>
-        ///     The observation value or "-"
-        /// </returns>
-        public static string GetObsValue(string p)
-        {
-            return GetObsValue(p, EdiConstants.MissingVal);
         }
 
         /// <summary>
@@ -413,30 +367,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
 
             return segmentCount;
         }
-
-        /// <summary>
-        ///     Write a ARR segment to new buffer
-        /// </summary>
-        /// <param name="lastDimensionPosition">
-        ///     The last dimension position. Use -1 for non attribute usage. Else enter the last dimension position. See SDMX-EDI
-        ///     ARR segment (attribute section) description
-        /// </param>
-        /// <param name="arrayCellData">
-        ///     The ARR segment body. It will not escape it
-        /// </param>
-        /// <returns>
-        ///     The new buffer
-        /// </returns>
-        private static StringBuilder ArrSegment(int lastDimensionPosition, params string[] arrayCellData)
-        {
-            return ArrSegment(new StringBuilder(), lastDimensionPosition, arrayCellData);
-        }
-
-        /*
-        /// <summary>
-        /// This field stores the regular expression used to "convert" the sdmx-ml period to gesmes/ts
-        /// </summary>
-        private static readonly Regex _removeExtraCharactersFromPeriod = new Regex("[WQTB\\-]");
-*/
     }
 }

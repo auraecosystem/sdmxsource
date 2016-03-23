@@ -30,9 +30,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxEdiDataWriter.Engine;
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
 
     /// <summary>
     ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute

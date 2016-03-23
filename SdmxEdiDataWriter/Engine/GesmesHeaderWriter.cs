@@ -29,13 +29,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>

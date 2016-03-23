@@ -276,8 +276,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         /// <exception cref="System.ArgumentException">
         ///     Unknown EDI Prefix for Line <paramref name="line" />
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="line"/> is <see langword="null" />.</exception>
         public static EdiPrefix ParseString(string line)
         {
+            if (line == null)
+            {
+                throw new ArgumentNullException("line");
+            }
+
             foreach (EdiPrefix ediPrefix in Enum.GetValues(typeof(EdiPrefix)))
             {
                 if (ediPrefix != EdiPrefix.Null)

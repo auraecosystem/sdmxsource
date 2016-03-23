@@ -93,62 +93,74 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <param name="ediParseEngine">
         ///     The EDI Parse Engine.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="ediParseEngine"/> is <see langword="null" />.</exception>
         public EdiWorkspace(
             IReadableDataLocation ediDocument, 
             IWriteableDataLocationFactory writeableDataLocationFactory, 
             IEdiParseEngine ediParseEngine)
         {
-            this._ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
-            IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding);
-
-            foreach (var documentPosition in this._ediMetadata.DocumentIndex)
+            if (writeableDataLocationFactory == null)
             {
-                int start = documentPosition.StartLine;
-                this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
-                using (
-                    TextWriter osw = new StreamWriter(
-                        this._writeableDataLocation.OutputStream, 
-                        EdiConstants.CharsetEncoding))
+                throw new ArgumentNullException("writeableDataLocationFactory");
+            }
+
+            if (ediParseEngine == null)
+            {
+                throw new ArgumentNullException("ediParseEngine");
+            }
+
+            this._ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
+            using (IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding))
+            {
+                foreach (var documentPosition in this._ediMetadata.DocumentIndex)
                 {
-                    while (fr.MoveNext())
+                    int start = documentPosition.StartLine;
+                    this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                    using (
+                        TextWriter osw = new StreamWriter(
+                            this._writeableDataLocation.OutputStream, 
+                            EdiConstants.CharsetEncoding))
                     {
-                        int idx = fr.LineNumber;
-
-                        // If this next line is within the bounds of the start and end location then write the current line to the writer  
-                        if (idx >= start)
+                        while (fr.MoveNext())
                         {
-                            string line = fr.CurrentLine;
-                            Write(osw, line + EdiConstants.EndTag);
+                            int idx = fr.LineNumber;
 
-                            // WriteLineSeparator(osw);
-
-                            // Keep going until we encounter the end segment indicator
-                            if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString()))
+                            // If this next line is within the bounds of the start and end location then write the current line to the writer  
+                            if (idx >= start)
                             {
-                                break;
+                                string line = fr.CurrentLine;
+                                Write(osw, line + EdiConstants.EndTag);
+
+                                // WriteLineSeparator(osw);
+
+                                // Keep going until we encounter the end segment indicator
+                                if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString(), StringComparison.Ordinal))
+                                {
+                                    break;
+                                }
                             }
                         }
+
+                        osw.Flush();
                     }
 
-                    osw.Flush();
-                }
-
-                if (documentPosition.IsData)
-                {
-                    IEdiDataDocument dataDocument = new EdiDataDocument(
-                        this._writeableDataLocation, 
-                        documentPosition, 
-                        this._ediMetadata);
-                    this._dataDocuments.Add(dataDocument);
-                    this._keyFamilyReferences.Add(
-                        dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference
-                            .MaintainableReference);
-                }
-                else
-                {
-                    ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
-                    ////this._beans.Add(doc.SdmxObjects);
-                    this._writeableDataLocation.Close();
+                    if (documentPosition.IsData)
+                    {
+                        IEdiDataDocument dataDocument = new EdiDataDocument(
+                            this._writeableDataLocation, 
+                            documentPosition, 
+                            this._ediMetadata);
+                        this._dataDocuments.Add(dataDocument);
+                        this._keyFamilyReferences.Add(
+                            dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference
+                                .MaintainableReference);
+                    }
+                    else
+                    {
+                        ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
+                        ////this._beans.Add(doc.SdmxObjects);
+                        this._writeableDataLocation.Close();
+                    }
                 }
             }
 
@@ -225,6 +237,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <value>
         ///     The merged objects.
         /// </value>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1065:DoNotRaiseExceptionsInUnexpectedLocations", Justification = "We want to throw this exception.")]
         public ISdmxObjects MergedObjects
         {
             get
@@ -304,8 +317,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <returns>
         ///     The <see cref="IDataReaderEngine" /> if this <see cref="IEdiWorkspace.HasData" /> is <c>True</c>; otherwise null.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public IDataReaderEngine GetDataReader(IDataStructureObject keyFamily, IDataflowObject dataflow)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
+
             if (!this.HasData)
             {
                 throw new ArgumentException("Attempting to read data from an Edi file that does not contain data");

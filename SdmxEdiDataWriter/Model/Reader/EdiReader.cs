@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     /// <summary>
     ///     The EDI reader.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1063:ImplementIDisposableCorrectly", Justification = "It is OK. Nothing to dispose here and we re-uses the same interface")]
     public class EdiReader : FileReaderImpl, IEdiReader
     {
         /// <summary>

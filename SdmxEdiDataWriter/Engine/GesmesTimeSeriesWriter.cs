@@ -28,7 +28,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using System.IO;
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
     using Estat.Sri.SdmxEdiDataWriter.Model;
     using Estat.Sri.SdmxParseBase.Engine;
     using Estat.Sri.SdmxParseBase.Helper;
@@ -41,6 +40,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
@@ -310,9 +310,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     (optional) any additional annotations that are attached to the dataset, can be null if no
         ///     annotations exist
         /// </param>
-        /// <exception cref="System.ArgumentException">
+        /// <exception cref="System.ArgumentNullException">
         ///     if the <paramref name="dsd" /> is null
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dsd"/> is <see langword="null" />.</exception>
         public void StartDataset(
             IDataflowObject dataflow, 
             IDataStructureObject dsd, 
@@ -322,6 +323,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (dsd == null)
             {
                 throw new ArgumentNullException("dsd");
+            }
+
+            if (header == null)
+            {
+                throw new ArgumentNullException("header");
             }
 
             this.SetupKeyFamily(dsd);
@@ -541,12 +547,18 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="annotations">
         ///     The annotations.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxSwTimeFormat"/> is <see langword="null" />.</exception>
         public void WriteObservation(
             DateTime obsTime, 
             string obsValue, 
             TimeFormat sdmxSwTimeFormat, 
             params IAnnotation[] annotations)
         {
+            if (sdmxSwTimeFormat == null)
+            {
+                throw new ArgumentNullException("sdmxSwTimeFormat");
+            }
+
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
         }
 

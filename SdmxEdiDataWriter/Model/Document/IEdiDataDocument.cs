@@ -23,13 +23,15 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
 
     /// <summary>
     ///     An EDI Data document wraps an EDI data portion of an EDIDocument and can iterate the datasets if given the correct
     ///     DSD that describes the data.
     /// </summary>
-    public interface IEdiDataDocument
+    public interface IEdiDataDocument : IDisposable
     {
         /// <summary>
         ///     Gets the data reader.

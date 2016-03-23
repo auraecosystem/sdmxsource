@@ -60,17 +60,19 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         /// </returns>
         public IEdiMetadata ParseEDIMessage(IReadableDataLocation ediMessageLocation)
         {
-            var parserEngine = new EDIStructureParserEngine(ediMessageLocation);
-            return parserEngine.ProcessMessage();
+            using (var parserEngine = new EDIStructureParserEngine(ediMessageLocation))
+            {
+                return parserEngine.ProcessMessage();
+            }
         }
 
         /// <summary>
         ///     The edi structure parser engine.
         /// </summary>
-        private class EDIStructureParserEngine
+        private class EDIStructureParserEngine : IDisposable
         {
             /// <summary>
-            ///     The edi reader.
+            ///     The EDI reader.
             /// </summary>
             private readonly IEdiReader _ediReader;
 
@@ -157,6 +159,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             }
 
             /// <summary>
+            /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+            /// </summary>
+            public void Dispose()
+            {
+                this.Dispose(true);
+            }
+
+            /// <summary>
             ///     The assert move next.
             /// </summary>
             /// <exception cref="SdmxSyntaxException">
@@ -203,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
                 EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDatetime, true);
                 string currentLine = this._ediReader.CurrentLine;
-                if (!currentLine.StartsWith("242:"))
+                if (!currentLine.StartsWith("242:", StringComparison.Ordinal))
                 {
                     throw new SdmxSyntaxException(
                         "Could not parse dataset preparation date '" + currentLine + "' expecting '"
@@ -235,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDatetime, false))
                 {
                     currentLine = this._ediReader.CurrentLine;
-                    if (!currentLine.StartsWith("Z02:"))
+                    if (!currentLine.StartsWith("Z02:", StringComparison.Ordinal))
                     {
                         throw new SdmxSyntaxException(
                             "Could not parse dataset preparation date '" + currentLine + "' expecting '"
@@ -714,7 +724,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         {
                             if (this._ediReader.LineType == EdiPrefix.DatasetAttributeScope)
                             {
-                                int scope = int.Parse(this._ediReader.CurrentLine);
+                                int scope = int.Parse(this._ediReader.CurrentLine, CultureInfo.InvariantCulture);
 
                                 // 1 = dataset, 4=mix of dimensions, 5=observation
                                 if (scope == 1)
@@ -846,7 +856,20 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     + " is not terminated with an end identification " + EdiPrefix.EndMessageAdministration);
             }
 
-            // The current line being processed
+            /// <summary>
+            /// Releases unmanaged and - optionally - managed resources.
+            /// </summary>
+            /// <param name="disposed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+            private void Dispose(bool disposed)
+            {
+                if (disposed)
+                {
+                    if (this._ediReader != null)
+                    {
+                        this._ediReader.Dispose();
+                    }
+                }
+            }
         }
     }
 }

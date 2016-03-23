@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     /// <summary>
     ///     The EDI abstract positional reader.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1063:ImplementIDisposableCorrectly", Justification = "It is OK. Nothing to dispose. Interface extends IDisposable")]
     public class EdiAbstractPositionalReader : EdiReader, IEdiAbstractPositionalReader
     {
         /// <summary>
