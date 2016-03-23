@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
 {
     using System;
     using System.Collections.Generic;
@@ -30,7 +30,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     InputOutputSuperObject class

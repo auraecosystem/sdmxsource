@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     using System;
     using System.Collections.Generic;
@@ -30,7 +30,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     GroupSuperObject class

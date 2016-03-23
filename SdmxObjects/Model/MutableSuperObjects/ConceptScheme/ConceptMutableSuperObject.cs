@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme
 {
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
     ///     The ConceptMutableSuperObject class
     /// </summary>
-    /// <seealso cref="Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base.NameableMutableSuperObject" />
+    /// <seealso cref="NameableMutableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme.IConceptMutableSuperObject" />
     public class ConceptMutableSuperObject : NameableMutableSuperObject, IConceptMutableSuperObject
     {

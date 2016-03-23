@@ -4,7 +4,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
 
 namespace SdmxStructureParserTests
 {

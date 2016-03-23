@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
 
     /// <summary>

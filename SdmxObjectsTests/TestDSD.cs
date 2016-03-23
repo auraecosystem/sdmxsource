@@ -27,7 +27,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects
+namespace Org.Sdmxsource.Sdmx.SdmxObjects
 {
     using NUnit.Framework;
 

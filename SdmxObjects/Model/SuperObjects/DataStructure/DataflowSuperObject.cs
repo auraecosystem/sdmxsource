@@ -21,12 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     DataflowSuperObject class

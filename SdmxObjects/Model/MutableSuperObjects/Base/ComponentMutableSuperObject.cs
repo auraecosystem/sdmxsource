@@ -21,14 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme;
 
     /// <summary>
     ///     The ComponentMutableSuperObject class

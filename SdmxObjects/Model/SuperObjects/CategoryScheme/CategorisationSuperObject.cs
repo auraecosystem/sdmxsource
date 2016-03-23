@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 {
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     CategorisationSuperObject class

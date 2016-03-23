@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     using System;
     using System.Collections.Generic;
@@ -34,12 +34,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     DataStructureSuperObject class
     /// </summary>
-    /// <seealso cref="Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base.MaintainableSuperObject" />
+    /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataStructureSuperObject" />
     public class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject

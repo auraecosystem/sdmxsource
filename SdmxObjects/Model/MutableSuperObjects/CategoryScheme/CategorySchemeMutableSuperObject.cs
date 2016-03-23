@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategoryScheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategoryScheme
 {
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
     ///     CategorySchemeMutableSuperObject class

@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
     using System.Collections.Generic;
 
@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     MetadataSuperObject class

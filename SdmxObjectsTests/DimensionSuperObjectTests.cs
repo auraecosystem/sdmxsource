@@ -4,9 +4,9 @@ using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 
 namespace SdmxObjectsTests
 {

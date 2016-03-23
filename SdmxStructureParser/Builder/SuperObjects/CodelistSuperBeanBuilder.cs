@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 
     /// <summary>
     ///     CodelistSuperBeanBuilder

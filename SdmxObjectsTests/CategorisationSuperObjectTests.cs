@@ -5,7 +5,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Util.Io;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
 
 namespace SdmxObjectsTests
 {

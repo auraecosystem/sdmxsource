@@ -2,9 +2,9 @@ using System.Linq;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
 
 namespace SdmxObjectsTests
 {

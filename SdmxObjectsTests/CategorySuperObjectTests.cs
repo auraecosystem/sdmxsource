@@ -3,7 +3,7 @@ using FluentAssertions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
 
 namespace SdmxObjectsTests
 {

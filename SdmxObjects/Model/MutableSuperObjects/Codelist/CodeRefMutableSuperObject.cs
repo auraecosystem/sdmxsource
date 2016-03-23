@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
     using System;
     using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
     ///     CodeRefMutableSuperObject class

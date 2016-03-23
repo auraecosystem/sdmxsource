@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 

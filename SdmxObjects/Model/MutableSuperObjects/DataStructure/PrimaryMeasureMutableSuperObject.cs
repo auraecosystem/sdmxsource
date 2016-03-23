@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
     ///     PrimaryMeasureMutableSuperObject class

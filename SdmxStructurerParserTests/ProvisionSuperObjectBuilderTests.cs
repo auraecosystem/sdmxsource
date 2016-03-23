@@ -2,7 +2,7 @@ using FluentAssertions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 
 namespace SdmxStructureParserTests
 {

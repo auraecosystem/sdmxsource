@@ -6,7 +6,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Extension;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata;
 
 namespace SdmxObjectsTests
 {

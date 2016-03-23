@@ -4,11 +4,11 @@ using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 
 namespace SdmxObjectsTests
 {

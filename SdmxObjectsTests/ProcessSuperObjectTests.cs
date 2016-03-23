@@ -4,7 +4,7 @@ using FluentAssertions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
 
 namespace SdmxObjectsTests
 {

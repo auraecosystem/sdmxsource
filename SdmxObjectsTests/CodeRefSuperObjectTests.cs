@@ -6,8 +6,8 @@ using FluentAssertions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 
 namespace SdmxObjectsTests
 {

@@ -9,11 +9,11 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 using Rhino.Mocks;
 
 namespace SdmxObjectsTests
