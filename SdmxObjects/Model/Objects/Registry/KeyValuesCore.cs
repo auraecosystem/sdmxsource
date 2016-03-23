@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._timeRange = new TimeRangeCore(mutable.TimeRange, this);
             }
 
-            Validate();
+            this.Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -120,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("keyValueType");
             }
+
             this._values = new List<string>();
             this._caseCadeList = new List<string>();
 
@@ -142,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
             }
 
-            Validate();
+            this.Validate();
         }
 
         /// <summary>

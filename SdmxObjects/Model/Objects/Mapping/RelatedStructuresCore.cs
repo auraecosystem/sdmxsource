@@ -134,6 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 throw new ArgumentNullException("relStrucTypeList");
             }
+
             this._keyFamilyRef = new List<ICrossReference>();
             this._metadataStructureRef = new List<ICrossReference>();
             this._conceptSchemeRef = new List<ICrossReference>();
@@ -192,6 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 throw new ArgumentNullException("relStrucType");
             }
+
             this._keyFamilyRef = new List<ICrossReference>();
             this._metadataStructureRef = new List<ICrossReference>();
             this._conceptSchemeRef = new List<ICrossReference>();
@@ -235,6 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 this.BuildHierarchicalCodelistRef(relStrucType);
             }
         }
+
         /// <summary>
         ///     Gets the category scheme ref.
         /// </summary>

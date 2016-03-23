@@ -47,15 +47,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             ICategorySuperObject parent)
             : base(category, catScheme)
         {
-            Children = new List<ICategorySuperObject>();
-            Parent = parent;
+            this.Children = new List<ICategorySuperObject>();
+            this.Parent = parent;
 
             if (ObjectUtil.ValidCollection(category.Items))
             {
                 foreach (var categoryObject in category.Items)
                 {
                     var child = new CategorySuperObject(catScheme, categoryObject, this);
-                    Children.Add(child);
+                    this.Children.Add(child);
                 }
             }
         }
@@ -82,7 +82,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <returns>True if it has children</returns>
         public bool HasChildren()
         {
-            return Children != null && Children.Count > 0;
+            return this.Children != null && this.Children.Count > 0;
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <returns>true if it has parents</returns>
         public bool HasParent()
         {
-            return Parent != null;
+            return this.Parent != null;
         }
     }
 }

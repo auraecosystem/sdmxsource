@@ -52,9 +52,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
                 throw new ArgumentNullException("inputOutputBean");
             }
 
-            BuiltFrom = inputOutputBean;
-            LocalId = inputOutputBean.LocalId;
-            Structure = structure;
+            this.BuiltFrom = inputOutputBean;
+            this.LocalId = inputOutputBean.LocalId;
+            this.Structure = structure;
         }
 
         /// <summary>
@@ -76,9 +76,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 var returnSet = base.CompositeObjects;
-                if (Structure != null)
+                if (this.Structure != null)
                 {
-                    returnSet.Add(Structure.MaintainableParent);
+                    returnSet.Add(this.Structure.MaintainableParent);
                 }
 
                 return returnSet;

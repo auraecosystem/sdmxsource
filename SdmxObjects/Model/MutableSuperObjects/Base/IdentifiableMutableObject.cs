@@ -49,8 +49,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                 throw new ArgumentNullException("identifiable");
             }
 
-            Id = identifiable.Id;
-            Urn = identifiable.Urn;
+            this.Id = identifiable.Id;
+            this.Urn = identifiable.Urn;
         }
 
         /// <summary>
@@ -65,8 +65,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 throw new ArgumentNullException("identifiable");
             }
-            Id = identifiable.Id;
-            Urn = identifiable.Urn;
+
+            this.Id = identifiable.Id;
+            this.Urn = identifiable.Urn;
         }
 
         /// <summary>
@@ -104,12 +105,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             if (o != null)
             {
                 var that = o;
-                if (Urn == null || that.Urn == null)
+                if (this.Urn == null || that.Urn == null)
                 {
                     return false;
                 }
 
-                return Urn.Equals(that.Urn);
+                return this.Urn.Equals(that.Urn);
             }
 
             return false;
@@ -123,12 +124,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </returns>
         public override int GetHashCode()
         {
-            if (Urn == null)
+            if (this.Urn == null)
             {
                 return base.GetHashCode();
             }
 
-            return Urn.GetHashCode();
+            return this.Urn.GetHashCode();
         }
     }
 }

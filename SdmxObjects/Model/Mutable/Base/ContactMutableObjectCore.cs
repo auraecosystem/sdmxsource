@@ -100,9 +100,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             this._id = contact.Id;
 
-            CopyTextTypes(contact.Name, this._names);
-            CopyTextTypes(contact.Role, this._roles);
-            CopyTextTypes(contact.Departments, this._departments);
+            this.CopyTextTypes(contact.Name, this._names);
+            this.CopyTextTypes(contact.Role, this._roles);
+            this.CopyTextTypes(contact.Departments, this._departments);
             this._email = new List<string>(contact.Email);
             this._fax = new List<string>(contact.Fax);
             this._telephone = new List<string>(contact.Telephone);

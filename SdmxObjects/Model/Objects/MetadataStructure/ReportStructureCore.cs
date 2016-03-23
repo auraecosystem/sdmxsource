@@ -194,6 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new ArgumentNullException("rs");
             }
+
             this._metadataAttributes = new List<IMetadataAttributeObject>();
             this._targetMetadatas = new List<string>();
             try

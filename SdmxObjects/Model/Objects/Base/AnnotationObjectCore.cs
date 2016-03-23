@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return Equals((AnnotationObjectCore)obj);
+            return this.Equals((AnnotationObjectCore)obj);
         }
 
         /// <summary>
@@ -431,15 +431,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             unchecked
             {
-                int hashCode = _id != null ? _id.GetHashCode() : 0;
+                int hashCode = this._id != null ? this._id.GetHashCode() : 0;
                 foreach (var tt in this._text)
                 {
                     hashCode = (hashCode * 397) ^ (tt.Locale != null ? tt.Locale.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (tt.Value != null ? tt.Value.GetHashCode() : 0);
                 }
 
-                hashCode = (hashCode * 397) ^ (_title != null ? _title.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (_type != null ? _type.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this._title != null ? this._title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this._type != null ? this._type.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (this._uri != null ? this._uri.GetHashCode() : 0);
                 return hashCode;
             }
@@ -454,9 +454,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append("Title:" + Title);
-            sb.Append("Type:" + Type);
-            sb.Append("URI:" + Uri);
+            sb.Append("Title:" + this.Title);
+            sb.Append("Type:" + this.Type);
+            sb.Append("URI:" + this.Uri);
 
             return sb.ToString();
         }

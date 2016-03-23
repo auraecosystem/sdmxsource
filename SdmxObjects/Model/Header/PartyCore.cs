@@ -121,6 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 throw new ArgumentNullException("partyType");
             }
+
             this._id = partyType.id;
 
             if (ObjectUtil.ValidCollection(partyType.Name))
@@ -156,6 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 throw new ArgumentNullException("senderType");
             }
+
             this._id = senderType.id;
 
             if (ObjectUtil.ValidCollection(senderType.Name))
@@ -196,6 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 throw new ArgumentNullException("partyType");
             }
+
             this._id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
@@ -234,6 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 throw new ArgumentNullException("partyType");
             }
+
             this._id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {

@@ -846,7 +846,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
-            IGroup group = GetGroup(groupId);
+            IGroup group = this.GetGroup(groupId);
             if (group == null)
             {
                 throw new ArgumentNullException(
@@ -867,7 +867,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            foreach (IAttributeObject attributeBean in DimensionGroupAttributes)
+            foreach (IAttributeObject attributeBean in this.DimensionGroupAttributes)
             {
                 IList<string> attrDimRefs = attributeBean.DimensionReferences;
                 IList<string> grpDimRefs = group.DimensionRefs;
@@ -1011,7 +1011,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (schemaVersion.EnumType == SdmxSchemaEnumType.VersionOne)
                     {
                         foreach (IComponent currentComponent in
-                            GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
+                            this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
                         {
                             if (currentComponent.Representation == null
                                 || currentComponent.Representation.Representation == null)
@@ -1023,7 +1023,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     // Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
                     ISet<string> componentIds = new HashSet<string>();
-                    foreach (IComponent currentComponent in Components)
+                    foreach (IComponent currentComponent in this.Components)
                     {
                         if (currentComponent.ConceptRef.TargetReference
                             == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
@@ -1131,7 +1131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         private IAttributeObject GetAttribute(AttributeAttachmentLevel type, string conceptId)
         {
-            foreach (IAttributeObject currentAttribtue in GetAttribute(type))
+            foreach (IAttributeObject currentAttribtue in this.GetAttribute(type))
             {
                 if (currentAttribtue.Id.Equals(conceptId))
                 {
@@ -1343,9 +1343,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ReferenceError,
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension) + " " + dimensionRef,
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group),
+                    ExceptionCode.ReferenceError, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension) + " " + dimensionRef, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
                     sdmxGroup.ToString());
             }
         }
@@ -1389,9 +1389,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (!groupIds.Contains(current.AttachmentGroup))
                     {
                         throw new SdmxSemmanticException(
-                            ExceptionCode.ReferenceError,
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group),
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute),
+                            ExceptionCode.ReferenceError, 
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 
                             current.ToString());
                     }
                 }

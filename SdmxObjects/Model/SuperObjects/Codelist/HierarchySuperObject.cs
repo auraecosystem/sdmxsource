@@ -59,10 +59,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             IList<ICodelistObject> codelists)
             : base(hierarchyBean, itemScheme)
         {
-            _hierarchyBean = hierarchyBean;
+            this._hierarchyBean = hierarchyBean;
             foreach (var hierarchicalCodeObject in hierarchyBean.HierarchicalCodeObjects)
             {
-                _codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCodeObject, codelists));
+                this._codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCodeObject, codelists));
             }
         }
 
@@ -73,7 +73,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         {
             get
             {
-                return new List<IHierarchicalCodeSuperObject>(_codeRefs);
+                return new List<IHierarchicalCodeSuperObject>(this._codeRefs);
             }
         }
 
@@ -88,8 +88,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(_hierarchyBean.MaintainableParent);
-                foreach (var item in _codeRefs)
+                returnSet.Add(this._hierarchyBean.MaintainableParent);
+                foreach (var item in this._codeRefs)
                 {
                     returnSet.AddAll(item.CompositeObjects);
                 }
@@ -108,7 +108,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         {
             get
             {
-                return _hierarchyBean.Level;
+                return this._hierarchyBean.Level;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// </returns>
         public ILevelObject GetLevelAtPosition(int levelPos)
         {
-            return _hierarchyBean.GetLevelAtPosition(levelPos);
+            return this._hierarchyBean.GetLevelAtPosition(levelPos);
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// </returns>
         public bool HasFormalLevels()
         {
-            return _hierarchyBean.HasFormalLevels();
+            return this._hierarchyBean.HasFormalLevels();
         }
     }
 }

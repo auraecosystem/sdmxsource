@@ -59,8 +59,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(Process);
-                AddToSet(returnSet, ProcessSteps.ToList());
+                returnSet.Add(this.Process);
+                this.AddToSet(returnSet, this.ProcessSteps.ToList());
                 return returnSet;
             }
         }

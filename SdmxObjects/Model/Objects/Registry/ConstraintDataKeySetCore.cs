@@ -63,6 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("mutable");
             }
+
             this._contstrainedKeys = new List<IConstrainedDataKey>();
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
@@ -96,6 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("dataKeySetType");
             }
+
             this._contstrainedKeys = new List<IConstrainedDataKey>();
             if (dataKeySetType.Key != null)
             {

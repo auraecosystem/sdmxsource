@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetKeyValuesCore(IMetadataTargetKeyValuesMutable mutable, IMetadataTargetRegion parent)
             : base(mutable, parent)
         {
-            _objectReferences = new List<ICrossReference>();
-            _datasetReferences = new List<IDataSetReference>();
+            this._objectReferences = new List<ICrossReference>();
+            this._datasetReferences = new List<IDataSetReference>();
 
             if (mutable.ObjectReferences != null)
             {
@@ -89,8 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetKeyValuesCore(ComponentValueSetType keyValueType, IMetadataTargetRegion parent)
             : base(keyValueType, parent)
         {
-            _objectReferences = new List<ICrossReference>();
-            _datasetReferences = new List<IDataSetReference>();
+            this._objectReferences = new List<ICrossReference>();
+            this._datasetReferences = new List<IDataSetReference>();
 
             if (keyValueType.DataSet != null)
             {
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IDataSetReference>(_datasetReferences);
+                return new List<IDataSetReference>(this._datasetReferences);
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<ICrossReference>(_objectReferences);
+                return new List<ICrossReference>(this._objectReferences);
             }
         }
 

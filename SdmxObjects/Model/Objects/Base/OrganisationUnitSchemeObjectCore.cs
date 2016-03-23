@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Log.Debug("Stub IOrganisationUnitSchemeObject Built");
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     ISet<IOrganisationUnit> currentChildren;
                     if (parentChildMap.TryGetValue(currentChild, out currentChildren))
                     {
-                        RecurseParentMap(currentChildren, parentBean, parentChildMap);
+                        this.RecurseParentMap(currentChildren, parentBean, parentChildMap);
                     }
                 }
             }
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (ObjectUtil.ValidString(currentUnit.ParentUnit))
                 {
-                    IOrganisationUnit parentUnit = GetUnit(currentUnit.ParentUnit);
+                    IOrganisationUnit parentUnit = this.GetUnit(currentUnit.ParentUnit);
 
                     ISet<IOrganisationUnit> children;
                     if (parentChildMap.ContainsKey(parentUnit))
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     ISet<IOrganisationUnit> currentChildren;
                     if (parentChildMap.TryGetValue(currentUnit, out currentChildren))
                     {
-                        RecurseParentMap(currentChildren, parentUnit, parentChildMap);
+                        this.RecurseParentMap(currentChildren, parentUnit, parentChildMap);
                     }
                 }
             }

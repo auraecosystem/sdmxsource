@@ -341,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
             primaryMeasure.ConceptRef = conceptRef;
-            PrimaryMeasure = primaryMeasure;
+            this.PrimaryMeasure = primaryMeasure;
             return primaryMeasure;
         }
 
@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IAttributeMutableObject GetAttribute(string id)
         {
-            return GetComponentById(this.Attributes, id);
+            return this.GetComponentById(this.Attributes, id);
         }
 
         /// <summary>
@@ -366,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IDimensionMutableObject GetDimension(string id)
         {
-            return GetComponentById(this.Dimensions, id);
+            return this.GetComponentById(this.Dimensions, id);
         }
 
         /// <summary>
@@ -378,8 +378,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </returns>
         public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
-            RemoveComponent(this.Dimensions, id);
-            RemoveComponent(this.Attributes, id);
+            this.RemoveComponent(this.Dimensions, id);
+            this.RemoveComponent(this.Attributes, id);
             return this;
         }
 
@@ -421,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 return;
             }
 
-            T toRemove = GetComponentById(comps, removeId);
+            T toRemove = this.GetComponentById(comps, removeId);
             if (!EqualityComparer<T>.Default.Equals(toRemove, default(T)))
             {
                 comps.Remove(toRemove);

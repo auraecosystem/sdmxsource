@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
 
             IKeyValuesMutable foundKvm = null;
-            foreach (IKeyValuesMutable kvm in _keyValues)
+            foreach (IKeyValuesMutable kvm in this._keyValues)
             {
                 if (kvm.Id != null && kvm.Id.Equals(inputValue.Id))
                 {

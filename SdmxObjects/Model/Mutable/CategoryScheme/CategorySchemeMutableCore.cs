@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             ICategoryMutableObject cat = new CategoryMutableCore();
             cat.Id = id;
             cat.AddName("en", name);
-            AddItem(cat);
+            this.AddItem(cat);
             return cat;
         }
     }

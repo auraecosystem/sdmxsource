@@ -87,6 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 throw new ArgumentNullException("immutable");
             }
+
             this._values = new List<string>(immutable.Values);
             this._cascadeList = new List<string>();
             this._id = immutable.Id;
@@ -119,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 throw new ArgumentNullException("keyValueType");
             }
+
             this._values = new List<string>();
             this._cascadeList = new List<string>();
 

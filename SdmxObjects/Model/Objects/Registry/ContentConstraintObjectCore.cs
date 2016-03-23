@@ -634,13 +634,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             IDictionary<string, ISet<string>> includedCodesForKey = new Dictionary<string, ISet<string>>();
             ISet<string> wildcardedConcepts = new HashSet<string>();
 
-            if (IncludedSeriesKeys != null)
+            if (this.IncludedSeriesKeys != null)
             {
-                foreach (IConstrainedDataKey cdkb in IncludedSeriesKeys.ConstrainedDataKeys)
+                foreach (IConstrainedDataKey cdkb in this.IncludedSeriesKeys.ConstrainedDataKeys)
                 {
                     foreach (IKeyValue kv in cdkb.KeyValues)
                     {
-                        if (ContainsKey(this._excludedCubeRegion, kv))
+                        if (this.ContainsKey(this._excludedCubeRegion, kv))
                         {
                             throw new SdmxSemmanticException(
                                 "Constraint is in conflict with itself.  Included series key contains component '"
@@ -668,10 +668,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            if (IncludedCubeRegion != null)
+            if (this.IncludedCubeRegion != null)
             {
                 // Check we are not including any more / less then the series includes
-                foreach (IKeyValues kvs in IncludedCubeRegion.KeyValues)
+                foreach (IKeyValues kvs in this.IncludedCubeRegion.KeyValues)
                 {
                     ISet<string> allIncludes;
                     if (includedCodesForKey.TryGetValue(kvs.Id, out allIncludes))
@@ -685,16 +685,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         }
                     }
 
-                    if (ExcludedCubeRegion != null)
+                    if (this.ExcludedCubeRegion != null)
                     {
-                        ValidateNoKeyValuesDuplicates(kvs, ExcludedCubeRegion.KeyValues);
+                        this.ValidateNoKeyValuesDuplicates(kvs, this.ExcludedCubeRegion.KeyValues);
                     }
                 }
             }
 
-            if (ExcludedCubeRegion != null)
+            if (this.ExcludedCubeRegion != null)
             {
-                foreach (IKeyValues kvs in ExcludedCubeRegion.KeyValues)
+                foreach (IKeyValues kvs in this.ExcludedCubeRegion.KeyValues)
                 {
                     ISet<string> allIncludes;
                     if (includedCodesForKey.TryGetValue(kvs.Id, out allIncludes))
@@ -705,9 +705,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             + "exclude codes which are already marked for inclusion by the keyset");
                     }
 
-                    if (IncludedCubeRegion != null)
+                    if (this.IncludedCubeRegion != null)
                     {
-                        ValidateNoKeyValuesDuplicates(kvs, IncludedCubeRegion.KeyValues);
+                        this.ValidateNoKeyValuesDuplicates(kvs, this.IncludedCubeRegion.KeyValues);
                     }
                 }
             }

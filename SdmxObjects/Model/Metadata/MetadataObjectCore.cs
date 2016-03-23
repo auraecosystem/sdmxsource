@@ -66,6 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("metadata");
             }
+
             this._metadataSets = new List<IMetadataSet>();
 
             this._header = new HeaderImpl(metadata.Content.Header);

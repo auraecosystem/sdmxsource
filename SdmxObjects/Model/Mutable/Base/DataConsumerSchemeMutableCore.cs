@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
             consumerMutableCore.Id = id;
             consumerMutableCore.AddName("en", name);
-            AddItem(consumerMutableCore);
+            this.AddItem(consumerMutableCore);
             return consumerMutableCore;
         }
     }

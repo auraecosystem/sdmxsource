@@ -546,8 +546,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The validate identifiable attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        protected internal virtual void ValidateIdentifiableAttributes() // FIXME Virtual method from ctor
+        protected internal virtual void ValidateIdentifiableAttributes()
         {
+            // FIXME Virtual method from ctor
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {
                 throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "parent");
@@ -581,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             IList<string> parentIds = this.GetParentIds(true);
             IMaintainableObject maintainableParent = this.MaintainableParent;
-            string [] ids = parentIds.ToArray();
+            string[] ids = parentIds.ToArray();
 
             if (!this.StructureType.IsMaintainable && !ObjectUtil.ValidArray(ids))
             {
@@ -589,9 +590,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             return this.StructureType.GenerateUrn(
-                maintainableParent.AgencyId ?? "ERROR",
-                maintainableParent.Id ?? "ERROR",
-                maintainableParent.Version,
+                maintainableParent.AgencyId ?? "ERROR", 
+                maintainableParent.Id ?? "ERROR", 
+                maintainableParent.Version, 
                 ids);
         }
 

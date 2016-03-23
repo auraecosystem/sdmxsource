@@ -233,6 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new ArgumentNullException("fullTarget");
             }
+
             if (fullTarget.IdentifierComponent != null)
             {
                 foreach (var currentIdentifier in fullTarget.IdentifierComponent)
@@ -315,10 +316,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new ArgumentNullException("partialTarget");
             }
+
             if (fullTarget == null)
             {
                 throw new ArgumentNullException("fullTarget");
             }
+
             if (partialTarget.IdentifierComponentRef != null)
             {
                 foreach (var identifierRef in partialTarget.IdentifierComponentRef)

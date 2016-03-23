@@ -50,18 +50,18 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         public HierarchyMutableSuperObject(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hsuperBean)
             : base(hsuperBean)
         {
-            CodeRefs = new List<ICodeRefMutableSuperObject>();
+            this.CodeRefs = new List<ICodeRefMutableSuperObject>();
             foreach (var hierarchicalCodeSuperObject in hsuperBean.Codes)
             {
-                CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
+                this.CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
             }
 
             if (hsuperBean.Level != null)
             {
-                ChildLevel = new LevelMutableCore(hsuperBean.Level);
+                this.ChildLevel = new LevelMutableCore(hsuperBean.Level);
             }
 
-            FormalLevels = hsuperBean.HasFormalLevels();
+            this.FormalLevels = hsuperBean.HasFormalLevels();
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         /// </returns>
         public bool HasFormalLevels()
         {
-            return FormalLevels;
+            return this.FormalLevels;
         }
     }
 }

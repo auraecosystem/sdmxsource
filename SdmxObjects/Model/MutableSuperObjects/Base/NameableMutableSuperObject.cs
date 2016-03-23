@@ -52,8 +52,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             }
 
             // HACK This is a hack
-            Descriptions = new List<ITextTypeWrapperMutableObject>();
-            Names = new List<ITextTypeWrapperMutableObject>();
+            this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+            this.Names = new List<ITextTypeWrapperMutableObject>();
             if (identifiable.Descriptions != null)
             {
                 foreach (var culture in identifiable.Descriptions.Keys)
@@ -63,7 +63,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                                         Locale = culture.TwoLetterISOLanguageName, 
                                         Value = identifiable.Descriptions[culture]
                                     };
-                    Descriptions.Add(mmean);
+                    this.Descriptions.Add(mmean);
                 }
             }
 
@@ -76,7 +76,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                                         Locale = cultureInfo.TwoLetterISOLanguageName, 
                                         Value = identifiable.Names[cultureInfo]
                                     };
-                    Names.Add(mbean);
+                    this.Names.Add(mbean);
                 }
             }
         }
@@ -93,14 +93,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 throw new ArgumentNullException("identifiable");
             }
+
             if (identifiable.Description != null)
             {
-                Descriptions = new List<ITextTypeWrapperMutableObject>();
-                Names = new List<ITextTypeWrapperMutableObject>();
+                this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+                this.Names = new List<ITextTypeWrapperMutableObject>();
 
                 foreach (var textTypeWrapper in identifiable.Descriptions)
                 {
-                    Descriptions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    this.Descriptions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
             }
 
@@ -108,7 +109,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 foreach (var textTypeWrapper in identifiable.Names)
                 {
-                    Names.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    this.Names.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
             }
         }
@@ -118,8 +119,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         public NameableMutableSuperObject()
         {
-            Descriptions = new List<ITextTypeWrapperMutableObject>();
-            Names = new List<ITextTypeWrapperMutableObject>();
+            this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+            this.Names = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>
@@ -137,9 +138,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
             get
             {
-                if (Names != null && Names.Count > 0)
+                if (this.Names != null && this.Names.Count > 0)
                 {
-                    return Names[0].Value;
+                    return this.Names[0].Value;
                 }
 
                 return null;

@@ -53,7 +53,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             IConceptSuperObject conceptSuperBean)
             : base(attributeBean, codelistBean, conceptSuperBean)
         {
-            _attributeBean = attributeBean;
+            this._attributeBean = attributeBean;
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.AssignmentStatus;
+                return this._attributeBean.AssignmentStatus;
             }
         }
 
@@ -75,7 +75,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.AttachmentGroup;
+                return this._attributeBean.AttachmentGroup;
             }
         }
 
@@ -90,7 +90,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.AttachmentLevel;
+                return this._attributeBean.AttachmentLevel;
             }
         }
 
@@ -104,7 +104,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean;
+                return this._attributeBean;
             }
         }
 
@@ -115,7 +115,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.DimensionReferences;
+                return this._attributeBean.DimensionReferences;
             }
         }
 
@@ -126,7 +126,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.Mandatory;
+                return this._attributeBean.Mandatory;
             }
         }
 
@@ -137,7 +137,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                return _attributeBean.PrimaryMeasureReference;
+                return this._attributeBean.PrimaryMeasureReference;
             }
         }
     }

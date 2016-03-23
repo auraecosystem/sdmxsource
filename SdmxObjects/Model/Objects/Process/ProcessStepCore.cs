@@ -244,6 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 throw new ArgumentNullException("process");
             }
+
             this._input = new List<IInputOutputObject>();
             this._output = new List<IInputOutputObject>();
             this._transitions = new List<ITransition>();

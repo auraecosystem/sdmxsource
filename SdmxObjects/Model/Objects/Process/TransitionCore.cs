@@ -146,6 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 throw new ArgumentNullException("trans");
             }
+
             this._condition = new List<ITextTypeWrapper>();
             this._targetStep = trans.TargetStep;
             if (trans.Condition != null)

@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return ParentUnit != null;
+                return this.ParentUnit != null;
             }
         }
 
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IOrganisationUnit)sdmxObject;
-                if (!ObjectUtil.Equivalent(_parentId, that.ParentUnit))
+                if (!ObjectUtil.Equivalent(this._parentId, that.ParentUnit))
                 {
                     return false;
                 }

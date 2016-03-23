@@ -400,8 +400,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The annotations type.
         /// </param>
         protected internal MaintainableObjectCore(
-            SdmxStructureType structureType,
-            string version0,
+            SdmxStructureType structureType, 
+            string version0, 
             string agencyId1, 
             string id, 
             Uri uri, 

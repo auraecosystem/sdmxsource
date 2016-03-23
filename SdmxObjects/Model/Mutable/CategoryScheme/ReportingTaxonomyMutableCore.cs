@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             IReportingCategoryMutableObject mutableObject = new ReportingCategoryMutableCore();
             mutableObject.Id = id;
             mutableObject.AddName("en", name);
-            AddItem(mutableObject);
+            this.AddItem(mutableObject);
             return mutableObject;
         }
     }

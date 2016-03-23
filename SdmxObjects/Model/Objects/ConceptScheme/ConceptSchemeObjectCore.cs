@@ -355,6 +355,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 throw new ArgumentNullException("concepts");
             }
+
             Log.Debug("Building IConceptSchemeObject from 1.0 SDMX");
             try
             {

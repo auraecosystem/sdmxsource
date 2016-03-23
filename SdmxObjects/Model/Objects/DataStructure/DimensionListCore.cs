@@ -156,6 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 throw new ArgumentNullException("keyFamily");
             }
+
             this._dimensions = new List<IDimension>();
             int pos = 1;
             ComponentsType components = keyFamily.Components;

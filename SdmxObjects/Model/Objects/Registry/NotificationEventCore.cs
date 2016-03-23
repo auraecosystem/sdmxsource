@@ -87,6 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("notification");
             }
+
             this._eventTime = notification.EventTime; // TODO: True param DateUtil
             this._objectUrn = notification.ObjectURN;
             this._subscriptionUrn = notification.SubscriptionURN;
@@ -119,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("notification");
             }
+
             this._eventTime = notification.EventTime;
             this._objectUrn = notification.ObjectURN;
             this._subscriptionUrn = notification.SubscriptionURN;

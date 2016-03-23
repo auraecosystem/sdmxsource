@@ -69,6 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("type");
             }
+
             this._referenceValues = new List<IReferenceValue>();
             this._id = type.id;
             if (ObjectUtil.ValidCollection(type.ReferenceValue))

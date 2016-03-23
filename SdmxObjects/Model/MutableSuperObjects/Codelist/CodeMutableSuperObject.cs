@@ -49,15 +49,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         {
             if (code.HasChildren())
             {
-                Children = new List<ICodeMutableSuperObject>();
+                this.Children = new List<ICodeMutableSuperObject>();
 
                 foreach (var codeSuperObject in code.Children)
                 {
-                    Children.Add(new CodeMutableSuperObject(codelist, codeSuperObject, this));
+                    this.Children.Add(new CodeMutableSuperObject(codelist, codeSuperObject, this));
                 }
             }
 
-            Parent = parent;
+            this.Parent = parent;
         }
 
         /// <summary>

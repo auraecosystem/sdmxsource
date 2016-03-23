@@ -58,12 +58,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
                 throw new ArgumentNullException("codeRefSuperBean");
             }
 
-            Code = new CodeMutableCore(codeRefSuperBean.Code);
-            CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
-            CodeRefs = new List<ICodeRefMutableSuperObject>();
+            this.Code = new CodeMutableCore(codeRefSuperBean.Code);
+            this.CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
+            this.CodeRefs = new List<ICodeRefMutableSuperObject>();
             foreach (var hierarchicalCodeSuperObject in codeRefSuperBean.CodeRefs)
             {
-                CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
+                this.CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
             }
         }
 

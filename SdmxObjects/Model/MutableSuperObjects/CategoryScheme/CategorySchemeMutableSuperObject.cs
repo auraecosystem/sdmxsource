@@ -47,7 +47,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
             {
                 foreach (var categoryMutableSuperObject in categoryScheme.Categories)
                 {
-                    Categories.Add(new CategoryMutableSuperObject(this, categoryMutableSuperObject, null));
+                    this.Categories.Add(new CategoryMutableSuperObject(this, categoryMutableSuperObject, null));
                 }
             }
         }

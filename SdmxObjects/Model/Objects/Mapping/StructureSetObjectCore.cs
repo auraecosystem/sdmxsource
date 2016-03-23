@@ -175,7 +175,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -248,8 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 if (structureSet.OrganisationSchemeMap != null)
                 {
                     this._organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
-                    this._organisationSchemeMapList.Add(
-                        new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
+                    this._organisationSchemeMapList.Add(new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
                 }
             }
             catch (Exception th)
@@ -451,11 +449,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                if (
-                    !this.Equivalent(
-                        this._organisationSchemeMapList, 
-                        that.OrganisationSchemeMapList, 
-                        includeFinalProperties))
+                if (!this.Equivalent(this._organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties))
                 {
                     return false;
                 }
@@ -601,6 +595,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 }
             }
         }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////

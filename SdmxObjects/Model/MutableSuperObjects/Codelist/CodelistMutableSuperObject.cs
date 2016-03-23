@@ -43,10 +43,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         {
             if (codelist.Codes != null)
             {
-                Codes = new List<ICodeMutableSuperObject>();
+                this.Codes = new List<ICodeMutableSuperObject>();
                 foreach (var codeSuperObject in codelist.Codes)
                 {
-                    Codes.Add(new CodeMutableSuperObject(this, codeSuperObject, null));
+                    this.Codes.Add(new CodeMutableSuperObject(this, codeSuperObject, null));
                 }
             }
         }

@@ -88,6 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             {
                 throw new ArgumentNullException("dataQuery");
             }
+
             if (retrievalManager == null)
             {
                 throw new ArgumentNullException("retrievalManager");
@@ -111,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.BuildSelections(dataQuery);
 
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -193,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.DimensionAtObservation = dimensionAtObservation;
             this.FirstNObservations = firstNObs;
             this.LastNObservations = lastNObs;
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -262,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
 
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -312,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 }
             }
 
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -387,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 }
             }
 
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -404,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.DataStructure = dataStructure;
             this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             this.Dataflow = dataflow;
-            ValidateQuery();
+            this.ValidateQuery();
         }
 
         /// <summary>
@@ -501,9 +502,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 sb.Append(newLine).Append("Dataflow : ").Append(this.Dataflow.Urn);
             }
 
-            if (_dataProviders != null)
+            if (this._dataProviders != null)
             {
-                foreach (IDataProvider dataProvider in _dataProviders)
+                foreach (IDataProvider dataProvider in this._dataProviders)
                 {
                     sb.Append(newLine).Append("Data Provider  : ").Append(dataProvider.Urn);
                 }
@@ -533,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         protected override ISet<string> GetQueryComponentIds()
         {
             ISet<string> returnSet = new HashSet<string>();
-            foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
+            foreach (IDataQuerySelectionGroup dqsg in this.SelectionGroups)
             {
                 foreach (IDataQuerySelection dqs in dqsg.Selections)
                 {

@@ -49,10 +49,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         public HierarchicalCodelistMutableSuperObject(IHierarchicalCodelistSuperObject hcodelist)
             : base(hcodelist)
         {
-            Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
+            this.Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
             foreach (var hierarchySuperObject in hcodelist.Hierarchies)
             {
-                Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
+                this.Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
             }
         }
 

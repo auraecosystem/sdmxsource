@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             ICodeMutableObject code = new CodeMutableCore();
             code.Id = id;
             code.AddName("en", name);
-            AddItem(code);
+            this.AddItem(code);
             return code;
         }
 

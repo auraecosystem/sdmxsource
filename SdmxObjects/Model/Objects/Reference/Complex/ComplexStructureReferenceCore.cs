@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _agencyId;
+                return this._agencyId;
             }
         }
 
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _childRef;
+                return this._childRef;
             }
         }
 
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _id;
+                return this._id;
             }
         }
 
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _versionRef;
+                return this._versionRef;
             }
         }
     }

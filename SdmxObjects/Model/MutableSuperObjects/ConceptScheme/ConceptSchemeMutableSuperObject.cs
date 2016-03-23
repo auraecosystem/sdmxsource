@@ -43,10 +43,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptSchem
         {
             if (conceptSchemeType.Concepts != null)
             {
-                Concepts = new HashSet<IConceptMutableSuperObject>();
+                this.Concepts = new HashSet<IConceptMutableSuperObject>();
                 foreach (var conceptMutableSuperObject in conceptSchemeType.Concepts)
                 {
-                    Concepts.Add(new ConceptMutableSuperObject(conceptMutableSuperObject));
+                    this.Concepts.Add(new ConceptMutableSuperObject(conceptMutableSuperObject));
                 }
             }
         }

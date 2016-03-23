@@ -208,6 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("text");
             }
+
             var textType = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType[text.Count];
             for (int i = 0; i < text.Count; i++)
             {

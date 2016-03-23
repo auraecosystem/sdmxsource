@@ -52,16 +52,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
                 throw new ArgumentNullException("retMan");
             }
 
-            BuiltFrom = categorisation;
-            Category = retMan.GetIdentifiableObject<ICategoryObject>(categorisation.CategoryReference);
-            Structure = retMan.GetIdentifiableObject(categorisation.StructureReference);
+            this.BuiltFrom = categorisation;
+            this.Category = retMan.GetIdentifiableObject<ICategoryObject>(categorisation.CategoryReference);
+            this.Structure = retMan.GetIdentifiableObject(categorisation.StructureReference);
 
-            if (Structure == null)
+            if (this.Structure == null)
             {
                 throw new CrossReferenceException(categorisation.StructureReference);
             }
 
-            if (Category == null)
+            if (this.Category == null)
             {
                 throw new CrossReferenceException(categorisation.CategoryReference);
             }
@@ -91,9 +91,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(BuiltFrom);
-                returnSet.Add(Structure.MaintainableParent);
-                returnSet.Add(Category.MaintainableParent);
+                returnSet.Add(this.BuiltFrom);
+                returnSet.Add(this.Structure.MaintainableParent);
+                returnSet.Add(this.Category.MaintainableParent);
                 return returnSet;
             }
         }

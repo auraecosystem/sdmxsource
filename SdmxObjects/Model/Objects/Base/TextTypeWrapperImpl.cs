@@ -142,6 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textType");
             }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -216,6 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textType");
             }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -242,6 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textType");
             }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -386,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
             }
 
-            if (!ParseLocale(this._locale))
+            if (!this.ParseLocale(this._locale))
             {
                 throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
             }

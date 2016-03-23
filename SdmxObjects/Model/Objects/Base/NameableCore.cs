@@ -404,6 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("names");
             }
+
             this._name.AddAll(names);
         }
 

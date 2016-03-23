@@ -187,6 +187,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 throw new ArgumentNullException("process");
             }
+
             this._processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from 2.0 SDMX");
             try

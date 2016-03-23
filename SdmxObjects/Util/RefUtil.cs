@@ -776,6 +776,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("xref");
             }
+
             if (xref.URN != null)
             {
                 return new StructureReferenceImpl(xref.URN);
@@ -822,6 +823,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("xref");
             }
+
             if (xref.URN != null)
             {
                 return new CrossReferenceImpl(referencedFrom, xref.URN);
@@ -1058,6 +1060,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("objectReference");
             }
+
             if (objectReference.URN != null && objectReference.URN.Count > 0)
             {
                 return new StructureReferenceImpl(objectReference.URN[0]);

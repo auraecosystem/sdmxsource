@@ -377,6 +377,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("structureType");
             }
+
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
@@ -409,6 +410,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             {
                 throw new ArgumentNullException("xref");
             }
+
             return GetSdmxStructureType(xref.GetTypedRef<MaintainableRefBaseType>().@class);
         }
 

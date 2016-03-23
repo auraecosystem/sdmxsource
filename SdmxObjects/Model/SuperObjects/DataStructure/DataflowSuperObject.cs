@@ -59,8 +59,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 throw new SdmxSemmanticException("DataflowSuperBeanImpl requires DataStructureSuperBean");
             }
 
-            _dataStructure = keyFamily;
-            _dataflowBean = dataflow;
+            this._dataStructure = keyFamily;
+            this._dataflowBean = dataflow;
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return _dataflowBean;
+                return this._dataflowBean;
             }
         }
 
@@ -84,7 +84,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return _dataStructure;
+                return this._dataStructure;
             }
         }
     }

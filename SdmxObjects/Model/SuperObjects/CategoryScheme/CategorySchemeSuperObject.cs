@@ -48,13 +48,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             : base(categoryScheme)
         {
             this.builtFrom = categoryScheme;
-            Categories = new List<ICategorySuperObject>();
+            this.Categories = new List<ICategorySuperObject>();
             if (categoryScheme.Items != null)
             {
                 foreach (var categoryObject in categoryScheme.Items)
                 {
                     var category = new CategorySuperObject(this, categoryObject, null);
-                    Categories.Add(category);
+                    this.Categories.Add(category);
                 }
             }
         }
@@ -69,7 +69,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         {
             get
             {
-                return builtFrom;
+                return this.builtFrom;
             }
         }
 
@@ -92,7 +92,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(builtFrom);
+                returnSet.Add(this.builtFrom);
                 return returnSet;
             }
         }

@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AgencyCore(OrganisationType organisationType, IAgencyScheme parent)
             : base(
                 organisationType, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency),
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), 
                 organisationType.PassNoNull("organisationType").CollectorContact, 
                 organisationType.PassNoNull("organisationType").id, 
                 organisationType.PassNoNull("organisationType").uri, 

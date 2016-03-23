@@ -297,6 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("textFormat");
             }
+
             if (textFormat.textType != null)
             {
                 string textType = textFormat.textType;
@@ -727,8 +728,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     localTextType = TextType.GetFromEnum(TextEnumType.YearMonth);
                     break;
             }
+
             return localTextType;
         }
+
         /// <summary>
         ///     The validate.
         /// </summary>

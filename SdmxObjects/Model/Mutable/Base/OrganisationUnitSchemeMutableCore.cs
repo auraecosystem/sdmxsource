@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();
             orgUnit.Id = id;
             orgUnit.AddName("en", name);
-            AddItem(orgUnit);
+            this.AddItem(orgUnit);
             return orgUnit;
         }
     }

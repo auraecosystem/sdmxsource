@@ -78,6 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("type");
             }
+
             this._metadataText = new List<ITextTypeWrapper>();
             this._reportedAttribute = new List<IReportedAttributeObject>();
             this._id = type.id;

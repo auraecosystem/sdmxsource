@@ -208,6 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("provisionAgreementType");
             }
+
             LOG.Debug("Building IProvisionAgreementObject from 2.0 SDMX");
             try
             {
@@ -221,10 +222,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     else
                     {
                         this._structureUseage = new CrossReferenceImpl(
-                            this,
-                            dataflowRef.AgencyID,
-                            dataflowRef.DataflowID,
-                            dataflowRef.Version,
+                            this, 
+                            dataflowRef.AgencyID, 
+                            dataflowRef.DataflowID, 
+                            dataflowRef.Version, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                     }
                 }
@@ -251,17 +252,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     else
                     {
                         this._dataproviderRef = new CrossReferenceImpl(
-                            this,
-                            dataProviderRef.OrganisationSchemeAgencyID,
-                            dataProviderRef.OrganisationSchemeID,
-                            dataProviderRef.Version,
-                            SdmxStructureEnumType.DataProvider,
+                            this, 
+                            dataProviderRef.OrganisationSchemeAgencyID, 
+                            dataProviderRef.OrganisationSchemeID, 
+                            dataProviderRef.Version, 
+                            SdmxStructureEnumType.DataProvider, 
                             dataProviderRef.DataProviderID);
                     }
                 }
 
                 // Set Agency ID, Id and Name
-                this.BaseAgencyId = _structureUseage.MaintainableReference.AgencyId;
+                this.BaseAgencyId = this._structureUseage.MaintainableReference.AgencyId;
 
                 if (this.OriginalId == null)
                 {
@@ -270,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
                 if (this.Names.Count == 0)
                 {
-                    this.AddNames(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
+                    this.AddNames(new TextTypeWrapperImpl("en", this._dataproviderRef.ChildReference.Id + " provising for " + this._structureUseage.MaintainableId, this));
                 }
             }
             catch (Exception th)

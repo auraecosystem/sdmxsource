@@ -144,10 +144,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         public virtual bool RemoveItem(string id)
         {
-            if (_items != null && id != null)
+            if (this._items != null && id != null)
             {
                 TItemMutable item = default(TItemMutable);
-                foreach (TItemMutable currentItem in _items)
+                foreach (TItemMutable currentItem in this._items)
                 {
                     if (currentItem.Id.Equals(id))
                     {
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
                 if (!EqualityComparer<TItemMutable>.Default.Equals(item, default(TItemMutable)))
                 {
-                    return _items.Remove(item);
+                    return this._items.Remove(item);
                 }
             }
 

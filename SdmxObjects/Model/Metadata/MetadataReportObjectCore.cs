@@ -76,6 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("report");
             }
+
             this._reportedAttributes = new List<IReportedAttributeObject>();
             this._id = report.id;
             if (report.Target != null)
@@ -141,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Constraint)
                     {
@@ -161,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.DataKey)
                     {
@@ -184,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Dataset)
                     {
@@ -205,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.Identifiable)
                     {
@@ -226,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     if (rv.TargetType == TargetType.ReportPeriod)
                     {
@@ -246,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 ISet<TargetType> targets = new HashSet<TargetType>();
-                foreach (IReferenceValue rv in _target.ReferenceValues)
+                foreach (IReferenceValue rv in this._target.ReferenceValues)
                 {
                     targets.Add(rv.TargetType);
                 }
@@ -278,12 +279,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     return false;
                 }
 
-                if (!this.Equivalent(_target, that.Target, includeFinalProperties))
+                if (!this.Equivalent(this._target, that.Target, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(_reportedAttributes, that.ReportedAttributes, includeFinalProperties))
+                if (!this.Equivalent(this._reportedAttributes, that.ReportedAttributes, includeFinalProperties))
                 {
                     return false;
                 }
@@ -301,8 +302,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            this.AddToCompositeSet(_target, composites);
-            this.AddToCompositeSet(_reportedAttributes, composites);
+            this.AddToCompositeSet(this._target, composites);
+            this.AddToCompositeSet(this._reportedAttributes, composites);
             return composites;
         }
 

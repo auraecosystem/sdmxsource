@@ -91,6 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 throw new ArgumentNullException("representationMapType");
             }
+
             this._valueMappings = new DictionaryOfSets<string, string>();
 
             if (representationMapType.CodelistMap != null)
@@ -218,6 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 throw new ArgumentNullException("representationMapRefType");
             }
+
             this._valueMappings = new DictionaryOfSets<string, string>();
 
             this._codelistMap = new CrossReferenceImpl(

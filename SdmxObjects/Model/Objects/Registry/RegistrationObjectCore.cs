@@ -197,6 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("registrationType");
             }
+
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
             this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -296,6 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("registrationType");
             }
+
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
             this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);

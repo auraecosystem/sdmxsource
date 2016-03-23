@@ -57,8 +57,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             : base(codelist)
         {
             _log.Debug("Create Codelist Super Bean");
-            BuiltFrom = codelist;
-            Codes = new List<ICodeSuperObject>();
+            this.BuiltFrom = codelist;
+            this.Codes = new List<ICodeSuperObject>();
             var allCodes = codelist.Items;
             if (allCodes != null)
             {
@@ -92,12 +92,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                         _log.Debug("Create Top Level Code Super Bean: " + currentCode.Id);
                         var code = new CodeSuperObject(this, currentCode, codeChildMap, null);
                         _log.Debug("Create Top Level Code Super Bean Created: " + currentCode.Id);
-                        Codes.Add(code);
+                        this.Codes.Add(code);
                     }
                 }
             }
 
-            BuildCodeValueMap(Codes);
+            this.BuildCodeValueMap(this.Codes);
         }
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(BuiltFrom);
+                returnSet.Add(this.BuiltFrom);
                 return returnSet;
             }
         }
@@ -142,7 +142,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// </returns>
         public ICodeSuperObject GetCodeByValue(string id)
         {
-            return _codeValueMap[id];
+            return this._codeValueMap[id];
         }
 
         /// <summary>
@@ -155,10 +155,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             {
                 if (currentCode.HasChildren())
                 {
-                    BuildCodeValueMap(currentCode.Children);
+                    this.BuildCodeValueMap(currentCode.Children);
                 }
 
-                _codeValueMap.Add(currentCode.Id, currentCode);
+                this._codeValueMap.Add(currentCode.Id, currentCode);
             }
         }
     }

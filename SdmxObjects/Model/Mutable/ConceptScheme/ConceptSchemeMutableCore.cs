@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
             IConceptMutableObject concept = new ConceptMutableCore();
             concept.Id = id;
             concept.AddName("en", name);
-            AddItem(concept);
+            this.AddItem(concept);
             return concept;
         }
     }

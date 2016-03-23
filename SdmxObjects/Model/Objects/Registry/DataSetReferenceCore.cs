@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._dataProviderReference = new CrossReferenceImpl(this, mutableObject.DataProviderReference);
                 try
                 {
-                    Validate();
+                    this.Validate();
                 }
                 catch (SdmxSemmanticException e)
                 {
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return _dataProviderReference;
+                return this._dataProviderReference;
             }
         }
 
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return _datasetId;
+                return this._datasetId;
             }
         }
 
@@ -171,12 +171,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(_datasetId))
+            if (!ObjectUtil.ValidString(this._datasetId))
             {
                 throw new SdmxSemmanticException("Dataset Reference missing mandatory 'id' identifier");
             }
 
-            if (_dataProviderReference == null)
+            if (this._dataProviderReference == null)
             {
                 throw new SdmxSemmanticException("Dataset Reference missing mandatory 'data provider reference'");
             }

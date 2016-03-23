@@ -93,6 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 throw new ArgumentNullException("objTarget");
             }
+
             this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
             this._attachmentLevel = objTarget.AttachmentLevel;
@@ -201,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="structureReference">The structure reference.</param>
         public void AddConceptRole(IStructureReference structureReference)
         {
-            _conceptRoles.Add(structureReference);
+            this._conceptRoles.Add(structureReference);
         }
     }
 }

@@ -201,6 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 throw new ArgumentNullException("parser");
             }
+
             if (datasetHeader == null)
             {
                 throw new ArgumentNullException("datasetHeader");

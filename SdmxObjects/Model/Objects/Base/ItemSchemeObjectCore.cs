@@ -113,6 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("createdFrom");
             }
+
             this._isPartial = createdFrom.isPartial;
         }
 
@@ -120,6 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
         ///     class.
@@ -168,6 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("createdFrom");
             }
+
             this._items = new List<TItem>();
         }
 
@@ -223,29 +226,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="isExternalReference">The is external reference.</param>
         /// <param name="annotationsType">The annotations type.</param>
         protected internal ItemSchemeObjectCore(
-            SdmxStructureType structureType,
-            object endDate,
-            object startDate,
-            string version,
-            TertiaryBool isFinal,
-            string agencyId,
-            string id,
-            Uri uri,
-            IList<TextType> name,
-            IList<TextType> description,
-            TertiaryBool isExternalReference,
+            SdmxStructureType structureType, 
+            object endDate, 
+            object startDate, 
+            string version, 
+            TertiaryBool isFinal, 
+            string agencyId, 
+            string id, 
+            Uri uri, 
+            IList<TextType> name, 
+            IList<TextType> description, 
+            TertiaryBool isExternalReference, 
             AnnotationsType annotationsType)
-            : base(structureType,
-                endDate,
-                startDate,
-                version,
-                isFinal,
-                agencyId,
-                id,
-                uri,
-                name,
-                description,
-                isExternalReference,
+            : base(structureType, 
+                endDate, 
+                startDate, 
+                version, 
+                isFinal, 
+                agencyId, 
+                id, 
+                uri, 
+                name, 
+                description, 
+                isExternalReference, 
                 annotationsType)
         {
             this._items = new List<TItem>();
@@ -301,13 +304,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet)
         {
             IItemSchemeMutableObject<IItemMutableObject> mutableScheme =
-                (IItemSchemeMutableObject<IItemMutableObject>)MutableInstance;
+                (IItemSchemeMutableObject<IItemMutableObject>)this.MutableInstance;
 
             ICollection<string> removeSet = null;
             if (isKeepSet)
             {
                 ISet<string> itemsInScheme = new HashSet<string>();
-                foreach (TItem item in Items)
+                foreach (TItem item in this.Items)
                 {
                     itemsInScheme.Add(item.Id);
                 }

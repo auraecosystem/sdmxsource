@@ -63,7 +63,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                 this._textFormat = concept.CoreRepresentation.TextFormat;
             }
 
-            builtFrom = concept;
+            this.builtFrom = concept;
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             get
             {
-                return builtFrom;
+                return this.builtFrom;
             }
         }
 

@@ -128,6 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("type");
             }
+
             this._crossReference = new HashSet<ICrossReference>();
             this._dataSources = new List<IDataSource>();
             if (type.SimpleDataSource != null)

@@ -165,6 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("subscription");
             }
+
             this._mailTo = new List<string>();
             this._httpPostTo = new List<string>();
             this._references = new List<IStructureReference>();
@@ -244,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._mailTo = new List<string>();
             this._httpPostTo = new List<string>();
             this._references = new List<IStructureReference>();
-            _urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+            this._urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
         }
 
         /// <summary>
@@ -256,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
                 {
-                    if (_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                    if (this._owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
                     {
                         return this._owner.ChildReference.Id;
                     }
@@ -604,7 +605,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new SdmxSemmanticException("Subscription type not declared");
             }
 
-            base.BaseAgencyId = this._owner.MaintainableReference.AgencyId;
+            this.BaseAgencyId = this._owner.MaintainableReference.AgencyId;
             base.ValidateAgencyId();
         }
 

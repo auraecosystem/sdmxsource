@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();
             dataProviderMutableCore.Id = id;
             dataProviderMutableCore.AddName("en", name);
-            AddItem(dataProviderMutableCore);
+            this.AddItem(dataProviderMutableCore);
             return dataProviderMutableCore;
         }
     }

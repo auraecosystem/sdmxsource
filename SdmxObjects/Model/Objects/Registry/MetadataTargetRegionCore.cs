@@ -78,8 +78,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public MetadataTargetRegionCore(IMetadataTargetRegionMutableObject mutable, IContentConstraintObject parent)
             : base(mutable, parent)
         {
-            _key = new List<IMetadataTargetKeyValues>();
-            _attributes = new List<IKeyValues>();
+            this._key = new List<IMetadataTargetKeyValues>();
+            this._attributes = new List<IKeyValues>();
 
             this._report = mutable.Report;
             this._metadataTarget = mutable.MetadataTarget;
@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -122,8 +122,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("type");
             }
-            _key = new List<IMetadataTargetKeyValues>();
-            _attributes = new List<IKeyValues>();
+
+            this._key = new List<IMetadataTargetKeyValues>();
+            this._attributes = new List<IKeyValues>();
 
             this._isInclude = type.include;
             this._report = type.Report;
@@ -148,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -283,12 +284,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </exception>
         private void Validate()
         {
-            if (!ObjectUtil.ValidString(_report))
+            if (!ObjectUtil.ValidString(this._report))
             {
                 throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'report' identifier");
             }
 
-            if (!ObjectUtil.ValidString(_metadataTarget))
+            if (!ObjectUtil.ValidString(this._metadataTarget))
             {
                 throw new SdmxSemmanticException(
                     "Metadata Target Region missing mandatory 'metadata target' identifier");

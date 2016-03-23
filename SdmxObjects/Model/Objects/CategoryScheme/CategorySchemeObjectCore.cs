@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             string categoryId = ids[position];
 
-            ICategoryObject cat = GetCategory(categoryId, categories);
+            ICategoryObject cat = this.GetCategory(categoryId, categories);
             if (cat == null)
             {
                 return null;
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             int newPos = ++position;
             if (ids.Length > newPos)
             {
-                return GetCategory(cat.Items, ids, newPos);
+                return this.GetCategory(cat.Items, ids, newPos);
             }
 
             return cat;

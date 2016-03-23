@@ -57,7 +57,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             this._builtFrom = builtFrom;
             foreach (IReferenceValue rvbean in builtFrom.ReferenceValues)
             {
-                _referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
+                this._referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return _builtFrom;
+                return this._builtFrom;
             }
         }
 
@@ -87,9 +87,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                if (_referenceValues != null)
+                if (this._referenceValues != null)
                 {
-                    foreach (IReferenceValueSuperObject referenceValue in _referenceValues)
+                    foreach (IReferenceValueSuperObject referenceValue in this._referenceValues)
                     {
                         foreach (IMaintainableObject co in referenceValue.CompositeObjects)
                         {
@@ -109,7 +109,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return _builtFrom.Id;
+                return this._builtFrom.Id;
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         {
             get
             {
-                return new List<IReferenceValueSuperObject>(_referenceValues);
+                return new List<IReferenceValueSuperObject>(this._referenceValues);
             }
         }
     }

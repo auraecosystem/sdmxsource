@@ -189,12 +189,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             get
             {
-                return _metadataTargetRegionBean;
+                return this._metadataTargetRegionBean;
             }
 
             set
             {
-                _metadataTargetRegionBean = value;
+                this._metadataTargetRegionBean = value;
             }
         }
 

@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasAnnotationType(string annoationType)
         {
-            return GetAnnotationsByType(annoationType).Count > 0;
+            return this.GetAnnotationsByType(annoationType).Count > 0;
         }
 
         /// <summary>

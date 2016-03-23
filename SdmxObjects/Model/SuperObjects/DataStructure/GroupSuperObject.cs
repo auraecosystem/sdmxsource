@@ -72,12 +72,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             {
                 throw new ArgumentNullException("keyFamily");
             }
-            _attachmentConstraintRef = group.AttachmentConstraintRef;
+
+            this._attachmentConstraintRef = group.AttachmentConstraintRef;
             foreach (string conceptId in group.DimensionRefs)
             {
                 IDimensionSuperObject dim = keyFamily.GetDimensionById(conceptId);
-                _dimension.Add(dim);
-                _dimensionMap.Add(conceptId, dim);
+                this._dimension.Add(dim);
+                this._dimensionMap.Add(conceptId, dim);
             }
 
             this._id = group.Id;
@@ -90,7 +91,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return _attachmentConstraintRef;
+                return this._attachmentConstraintRef;
             }
         }
 
@@ -101,7 +102,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             get
             {
-                return new List<IDimensionSuperObject>(_dimension);
+                return new List<IDimensionSuperObject>(this._dimension);
             }
         }
 
@@ -128,7 +129,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string conceptId)
         {
-            return _dimensionMap[conceptId];
+            return this._dimensionMap[conceptId];
         }
     }
 }

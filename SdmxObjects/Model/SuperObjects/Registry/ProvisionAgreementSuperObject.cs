@@ -51,12 +51,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             IDataProvider dataProviderBean)
             : base(provisionAgreement)
         {
-            BuiltFrom = provisionAgreement;
-            DataflowSuperObject = dataflowSuperBean;
-            DataProvider = dataProviderBean;
+            this.BuiltFrom = provisionAgreement;
+            this.DataflowSuperObject = dataflowSuperBean;
+            this.DataProvider = dataProviderBean;
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -85,9 +85,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             get
             {
                 var returnSet = base.CompositeObjects;
-                returnSet.Add(BuiltFrom);
-                returnSet.AddAll(DataflowSuperObject.CompositeObjects);
-                returnSet.Add(DataProvider.MaintainableParent);
+                returnSet.Add(this.BuiltFrom);
+                returnSet.AddAll(this.DataflowSuperObject.CompositeObjects);
+                returnSet.Add(this.DataProvider.MaintainableParent);
                 return returnSet;
             }
         }
@@ -112,12 +112,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         /// </exception>
         private void Validate()
         {
-            if (DataflowSuperObject == null)
+            if (this.DataflowSuperObject == null)
             {
                 throw new SdmxSemmanticException("Madatory Dataflow not provided");
             }
 
-            if (DataProvider == null)
+            if (this.DataProvider == null)
             {
                 throw new SdmxSemmanticException("Madatory Dataflow not provided");
             }

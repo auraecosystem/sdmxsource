@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             foreach (IContact contact in organisation.Contacts)
             {
-                AddContact(new ContactMutableObjectCore(contact));
+                this.AddContact(new ContactMutableObjectCore(contact));
             }
         }
 

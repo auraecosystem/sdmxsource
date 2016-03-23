@@ -72,6 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("mutable");
             }
+
             // These items are mandatory and thus should exist
             if (mutable.StartTime != null)
             {
@@ -118,6 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new ArgumentNullException("refPeriodType");
             }
+
             this._startTime = new SdmxDateCore(refPeriodType.startTime, TimeFormatEnumType.DateTime);
             this._endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
             if (this._startTime == null)

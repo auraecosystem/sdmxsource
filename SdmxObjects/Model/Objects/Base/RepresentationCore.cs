@@ -114,6 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("conceptRepresentation");
             }
+
             if (conceptRepresentation.TextFormat != null)
             {
                 this._textFormat = new TextFormatObjectCore(conceptRepresentation.TextFormat, this);
@@ -148,6 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("representationType");
             }
+
             if (representationType.TextFormat != null)
             {
                 this._textFormat = new TextFormatObjectCore(representationType.TextFormat, this);
@@ -210,6 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this._textFormat = new TextFormatObjectCore(textFormat0, this);
             }
+
             if (parent == null)
             {
                 throw new ArgumentNullException("parent");

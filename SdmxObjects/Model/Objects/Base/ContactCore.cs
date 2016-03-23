@@ -110,9 +110,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(mutableBean, parent)
         {
             this._id = mutableBean.Id;
-            CopyTextTypes(this._name, mutableBean.Names);
-            CopyTextTypes(this._role, mutableBean.Names);
-            CopyTextTypes(this._departments, mutableBean.Departments);
+            this.CopyTextTypes(this._name, mutableBean.Names);
+            this.CopyTextTypes(this._role, mutableBean.Names);
+            this.CopyTextTypes(this._departments, mutableBean.Departments);
 
             if (mutableBean.Email != null)
             {
@@ -279,6 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("contactType");
             }
+
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (TextType tt in contactType.Department)
@@ -341,6 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("contactType");
             }
+
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in contactType.Department)

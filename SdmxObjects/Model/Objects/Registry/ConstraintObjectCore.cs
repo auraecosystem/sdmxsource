@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._constraintAttachment = new ConstraintAttachmentCore(itemMutableObject.ConstraintAttachment, this);
             }
 
-            Validate();
+            this.Validate();
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return _excludedMetadataKeys;
+                return this._excludedMetadataKeys;
             }
         }
 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return _includedMetadataKeys;
+                return this._includedMetadataKeys;
             }
         }
 
@@ -413,12 +413,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         private void Validate()
         {
-            if (_includedSeriesKeys != null && !ObjectUtil.ValidCollection(_includedSeriesKeys.ConstrainedDataKeys))
+            if (this._includedSeriesKeys != null && !ObjectUtil.ValidCollection(this._includedSeriesKeys.ConstrainedDataKeys))
             {
                 this._includedSeriesKeys = null;
             }
 
-            if (_excludedSeriesKeys != null && !ObjectUtil.ValidCollection(_excludedSeriesKeys.ConstrainedDataKeys))
+            if (this._excludedSeriesKeys != null && !ObjectUtil.ValidCollection(this._excludedSeriesKeys.ConstrainedDataKeys))
             {
                 this._excludedSeriesKeys = null;
             }

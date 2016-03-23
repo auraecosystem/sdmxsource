@@ -161,6 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 throw new ArgumentNullException("createdFrom");
             }
+
             this._items = new List<IItemMap>();
         }
 

@@ -81,6 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("mutable");
             }
+
             if (mutable.StartDate != null)
             {
                 this._startDate = new SdmxDateCore(mutable.StartDate, TimeFormatEnumType.DateTime);

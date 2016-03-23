@@ -238,10 +238,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 throw new ArgumentNullException("category");
             }
+
             if (df == null)
             {
                 throw new ArgumentNullException("df");
             }
+
             try
             {
                 this.AddNames(category.Names);
@@ -496,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (!IsExternalReference.IsTrue)
+            if (!this.IsExternalReference.IsTrue)
             {
                 if (this._structureReference == null)
                 {

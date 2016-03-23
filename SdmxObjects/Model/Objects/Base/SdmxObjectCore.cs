@@ -152,6 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     return new HashSet<ICrossReference>(this._crossReferences);
                 }
+
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
                 ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this, this.GetType().GetProperty("CrossReferences"));
                 returnSet.Remove(null);

@@ -56,13 +56,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
 
             IList<ICode> childCodes;
-            Children = new List<ICodeSuperObject>();
+            this.Children = new List<ICodeSuperObject>();
             if (codeChildMap.TryGetValue(code, out childCodes))
             {
                 foreach (var childCode in childCodes)
                 {
                     var child = new CodeSuperObject(codelist, childCode, codeChildMap, this);
-                    Children.Add(child);
+                    this.Children.Add(child);
                 }
             }
 

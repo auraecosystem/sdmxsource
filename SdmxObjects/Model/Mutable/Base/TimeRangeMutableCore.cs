@@ -120,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 throw new ArgumentNullException("type");
             }
+
             if (type.AfterPeriod != null)
             {
                 this._isIsRange = false;
