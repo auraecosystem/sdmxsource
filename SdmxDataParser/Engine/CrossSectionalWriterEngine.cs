@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            this.StartDataset(null, dsd, header);
+            base.StartDataset(null, dsd, header);
         }
 
         /// <summary>
