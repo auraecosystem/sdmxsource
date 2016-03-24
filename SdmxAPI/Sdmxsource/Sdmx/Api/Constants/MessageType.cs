@@ -261,6 +261,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <exception cref="ArgumentException">
         ///     Not a SDMX Message
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch.")]
         public static MessageType ParseString(string messageType)
         {
             if (messageType == null)
