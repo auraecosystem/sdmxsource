@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                 if (ObjectUtil.ValidCollection(currentContact.Departments))
                 {
-                    contact.Department = GetTextType(currentContact.Departments);
+                    contact.Department = this.GetTextType(currentContact.Departments);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Name))
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                 if (ObjectUtil.ValidCollection(currentContact.Role))
                 {
-                    contact.Role = GetTextType(currentContact.Role);
+                    contact.Role = this.GetTextType(currentContact.Role);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Telephone))

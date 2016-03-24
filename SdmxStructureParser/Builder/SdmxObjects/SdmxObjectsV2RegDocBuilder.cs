@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             this.ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
+            this.ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
             this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             this.ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
+            this.ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
             this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);

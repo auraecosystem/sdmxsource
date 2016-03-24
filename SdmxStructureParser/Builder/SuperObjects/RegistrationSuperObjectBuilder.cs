@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="provisionSuperObjectBuilder">The provision super object builder.</param>
         public RegistrationSuperObjectBuilder(ProvisionSuperObjectBuilder provisionSuperObjectBuilder)
         {
-            _provisionSuperObjectBuilder = provisionSuperObjectBuilder;
+            this._provisionSuperObjectBuilder = provisionSuperObjectBuilder;
         }
 
         /// <summary>
@@ -78,6 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 throw new ArgumentNullException("buildFrom");
             }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();

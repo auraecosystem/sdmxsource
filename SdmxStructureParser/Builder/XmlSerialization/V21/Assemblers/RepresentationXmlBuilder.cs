@@ -65,6 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 throw new ArgumentNullException("assembleFrom");
             }
+
             if (assembleFrom.Representation != null)
             {
                 var itemSchemeRefType = new ItemSchemeReferenceType();

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="inputOutputSuperObjectBuilder">The input output super object builder.</param>
         public ProcessStepSuperBeanBuilder(InputOutputSuperObjectBuilder inputOutputSuperObjectBuilder)
         {
-            _inputOutputSuperObjectBuilder = inputOutputSuperObjectBuilder;
+            this._inputOutputSuperObjectBuilder = inputOutputSuperObjectBuilder;
         }
 
         /// <summary>
@@ -74,18 +74,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var input =
                 buildFrom.Input.Select(
-                    inputOutputObject => _inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
+                    inputOutputObject => this._inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
                     .ToList();
 
             var output =
                 buildFrom.Output.Select(
-                    inputOutputObject => _inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
+                    inputOutputObject => this._inputOutputSuperObjectBuilder.Build(inputOutputObject, retrievalManager))
                     .ToList();
 
             var transitions = buildFrom.Transitions.ToList();
 
             var processSteps =
-                buildFrom.ProcessSteps.Select(processStepObject => Build(processStepObject, retrievalManager)).ToList();
+                buildFrom.ProcessSteps.Select(processStepObject => this.Build(processStepObject, retrievalManager)).ToList();
 
             return new ProcessStepSuperObject(
                 buildFrom, 

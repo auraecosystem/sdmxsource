@@ -250,6 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             {
                 return true;
             }
+
             return false;
         }
 

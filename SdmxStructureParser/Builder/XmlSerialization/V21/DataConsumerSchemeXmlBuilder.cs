@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var dataProviderType = new DataConsumer();
                     returnType.Item.Add(dataProviderType);
-                    _organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
+                    this._organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
                     this.AssembleNameable(dataProviderType.Content, dataConsumer);
                 }
             }

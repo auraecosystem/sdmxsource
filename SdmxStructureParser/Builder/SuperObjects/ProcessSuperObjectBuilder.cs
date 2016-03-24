@@ -32,11 +32,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
 
     /// <summary>
-    ///     ProcessSuperObjectBuilder
+    ///     Process Super Object Builder
     /// </summary>
     public class ProcessSuperObjectBuilder
     {
-        // @Autowired 
+        /// <summary>
+        /// The _process step super bean builder
+        /// </summary>
         private readonly ProcessStepSuperBeanBuilder _processStepSuperBeanBuilder;
 
         /// <summary>
@@ -45,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="processStepSuperBeanBuilder">The process step super bean builder.</param>
         public ProcessSuperObjectBuilder(ProcessStepSuperBeanBuilder processStepSuperBeanBuilder)
         {
-            _processStepSuperBeanBuilder = processStepSuperBeanBuilder;
+            this._processStepSuperBeanBuilder = processStepSuperBeanBuilder;
         }
 
         /// <summary>
@@ -56,12 +58,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
-        /**
-	 * Build the Process from a Process XML Bean
-	 */
-
         /// <summary>
-        /// Builds the specified build from.
+        /// Build the Process from a Process XML Bean
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
@@ -76,8 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var steps =
                 buildFrom.ProcessSteps.Select(
-                    processStepSuperObject =>
-                    _processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
+                    processStepSuperObject => this._processStepSuperBeanBuilder.Build(processStepSuperObject, retrievalManager)).ToList();
 
             return new ProcessSuperObject(buildFrom, steps);
         }

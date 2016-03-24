@@ -52,6 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 throw new ArgumentNullException("updateReferences");
             }
+
             if (representation != null && representation.Representation != null)
             {
                 IStructureReference mapTo = updateReferences[representation.Representation];

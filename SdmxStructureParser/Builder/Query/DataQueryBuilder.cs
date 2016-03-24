@@ -23,7 +23,6 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
-    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.query;
@@ -43,8 +42,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </summary>
         private readonly DataQueryBuilderV2 _dataQueryBuilderV2 = new DataQueryBuilderV2();
 
+        /// <summary>
+        /// The _data query builder V21
+        /// </summary>
         private readonly DataQueryBuilderV21 _dataQueryBuilderV21 = new DataQueryBuilderV21();
 
+        /// <summary>
+        /// Builds the complex data query.
+        /// </summary>
+        /// <param name="dataQueryType">Type of the data query.</param>
+        /// <param name="structureRetrievalManager">The structure retrieval manager.</param>
+        /// <returns>The <see cref="IList{IComplexDataQuery}"/></returns>
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
         public virtual IList<IComplexDataQuery> BuildComplexDataQuery(
             DataQueryType dataQueryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)
@@ -62,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         ///     optional, if supplied the retrieval manager to use to retrieve the Dataflow and Provider defined by the
         ///     <paramref name="dataWhereType" />
         /// </param>
-        /// <exception cref="NotImplementedException">
+        /// <exception cref="SdmxNotImplementedException">
         ///     DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)
         /// </exception>
         /// <returns>
@@ -92,6 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     a data query from a <c>dataWhereType</c>
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)</exception>
         public virtual IList<IDataQuery> BuildDataQuery(
             QueryType queryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)

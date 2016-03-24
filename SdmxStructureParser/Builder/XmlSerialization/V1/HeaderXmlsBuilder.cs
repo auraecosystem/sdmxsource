@@ -57,6 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             {
                 throw new ArgumentNullException("buildFrom");
             }
+
             var headerType = new HeaderType();
 
             string value = buildFrom.Id;

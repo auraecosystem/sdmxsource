@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <value>
         ///     The built from.
         /// </value>
-        public IComponent BuiltFrom
+        public new IComponent BuiltFrom
         {
             get
             {

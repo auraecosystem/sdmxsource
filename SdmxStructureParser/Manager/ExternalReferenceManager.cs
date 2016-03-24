@@ -209,8 +209,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation =
-                        _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
+                    IReadableDataLocation dataLocation = this._readableDataLocationFactory.GetReadableDataLocation(urlLocation);
                     IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
                         dataLocation, 
                         _retriervalSettings, 

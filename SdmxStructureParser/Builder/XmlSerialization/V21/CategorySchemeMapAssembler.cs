@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 //// Defer child creation to subclass
                 var newMap = new CategoryMap();
                 assembleInto.ItemAssociation.Add(newMap);
-                
+
                 //// Annotations
                 //// TODO RSG AWAITING MODEL CHANGES
                 ////             if(ObjectUtil.validCollection(eachMapBean.getAnnotations())) {
@@ -74,6 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 source.SetTypedRef(newSourceRef);
 
                 newSourceRef.id = eachMapBean.SourceId.FirstOrDefault();
+
                 // TODO RSG CATEGORYMAPS NEED MORE THAN ID FOR HANDLING HIERARCHY OF SIBLING-UNIQUE ID - NOT SET-UNIQUE ID - SDMX V2.1 BUG?? (RAISED...) #######
                 var newTargetRef = new CategoryRefType();
                 source.SetTypedRef(newTargetRef);

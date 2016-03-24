@@ -1964,7 +1964,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnLatest, 
             bool returnStub)
         {
-            return _subscriptionExtractor.FilterResults(_sdmxObjects.GetSubscriptions(xref), returnLatest, returnStub);
+            return this._subscriptionExtractor.FilterResults(this._sdmxObjects.GetSubscriptions(xref), returnLatest, returnStub);
         }
 
         /// <summary>

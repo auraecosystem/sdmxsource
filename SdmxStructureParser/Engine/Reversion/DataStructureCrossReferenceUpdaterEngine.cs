@@ -67,17 +67,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             if (dsd.DimensionList != null && dsd.DimensionList.Dimensions != null)
             {
-                UpdateComponentReferneces(dsd.DimensionList.Dimensions, updateReferences);
+                this.UpdateComponentReferneces(dsd.DimensionList.Dimensions, updateReferences);
             }
 
             if (dsd.AttributeList != null && dsd.AttributeList.Attributes != null)
             {
-                UpdateComponentReferneces(dsd.AttributeList.Attributes, updateReferences);
+                this.UpdateComponentReferneces(dsd.AttributeList.Attributes, updateReferences);
             }
 
             if (dsd.MeasureList != null && dsd.MeasureList.PrimaryMeasure != null)
             {
-                UpdateComponentReferneces(dsd.MeasureList.PrimaryMeasure, updateReferences);
+                this.UpdateComponentReferneces(dsd.MeasureList.PrimaryMeasure, updateReferences);
             }
 
             return dsd.ImmutableInstance;

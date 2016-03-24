@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <value>
         ///     The built from.
         /// </value>
-        public ICodelistObject BuiltFrom { get; private set; }
+        public new ICodelistObject BuiltFrom { get; private set; }
 
         /// <summary>
         ///     Gets the codes in this codelist. As codes are hierarchical only the top level codes, with no parents, will be
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <value>
         ///     The composite objects.
         /// </value>
-        public ISet<IMaintainableObject> CompositeObjects
+        public override ISet<IMaintainableObject> CompositeObjects
         {
             get
             {

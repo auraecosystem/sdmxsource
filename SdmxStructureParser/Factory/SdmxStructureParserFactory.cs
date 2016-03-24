@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 
                     // Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure sdV1 = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure.Factory.Parse(stream);
                     Structure sdV1 = MessageFactory.Load<Structure, StructureType>(reader);
-                    return _sdmxBeansBuilder.Build(sdV1);
+                    return this._sdmxBeansBuilder.Build(sdV1);
                 case SdmxSchemaEnumType.VersionTwo:
                     switch (messageType)
                     {
@@ -253,10 +253,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                         Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.StructureType>(reader);
 
                             // Structure sdV2 = Structure.Parse(stream);//.Factory.Parse(stream);
-                            return _sdmxBeansBuilder.Build(sdV2);
+                            return this._sdmxBeansBuilder.Build(sdV2);
                         case MessageEnumType.RegistryInterface:
                             RegistryInterface rid = RegistryInterface.Load(reader);
-                            return _sdmxBeansBuilder.Build(rid);
+                            return this._sdmxBeansBuilder.Build(rid);
                         default:
                             throw new ArgumentException(
                                 "StructureParsingManagerImpl can not parse document '" + messageType
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                         Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType>(reader);
 
                             // Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure sdV2_1 = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure.Parse();//.Factory.Parse(stream);
-                            return _sdmxBeansBuilder.Build(sdV2_1);
+                            return this._sdmxBeansBuilder.Build(sdV2_1);
                         case MessageEnumType.Error:
                             return new SdmxObjectsImpl();
                         default:
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     returnBeans.AddIdentifiables(this._provisionParsingManager.ParseXML(dataLocation));
                     break;
                 case ArtifactType.Registration:
-                    foreach (IRegistrationInformation regInfo in _registrationParsingManager.ParseRegXML(dataLocation))
+                    foreach (IRegistrationInformation regInfo in this._registrationParsingManager.ParseRegXML(dataLocation))
                     {
                         returnBeans.AddRegistration(regInfo.Registration);
                     }
@@ -334,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                 }
                             }
 
-                            return _sdmxBeansBuilder.Build(rid);
+                            return this._sdmxBeansBuilder.Build(rid);
                         case SdmxSchemaEnumType.VersionTwoPointOne:
                             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface rid2_1;
                             using (Stream inputStream = dataLocation.InputStream)
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                 }
                             }
 
-                            return _sdmxBeansBuilder.Build(rid2_1);
+                            return this._sdmxBeansBuilder.Build(rid2_1);
                         default:
                             throw new ArgumentException(
                                 "Schema version unsupported for RegistryInterfaceDocument: " + schemaVersion);

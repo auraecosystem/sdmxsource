@@ -50,12 +50,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         {
             get
             {
-                return _beanRetrievalManager;
+                return this._beanRetrievalManager;
             }
 
             set
             {
-                _beanRetrievalManager = value;
+                this._beanRetrievalManager = value;
             }
         }
 
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             switch (maintainable.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.ContentConstraint:
-                    return GetCrossReferences(retrievalManager, (IContentConstraintObject)maintainable);
+                    return this.GetCrossReferences(retrievalManager, (IContentConstraintObject)maintainable);
                 default:
                     return maintainable.CrossReferences;
             }
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         retrievalManager.GetMaintainableObject<IProvisionAgreementObject>(crossRef);
                     if (prov == null)
                     {
-                        prov = _beanRetrievalManager.GetMaintainableObject<IProvisionAgreementObject>(crossRef);
+                        prov = this._beanRetrievalManager.GetMaintainableObject<IProvisionAgreementObject>(crossRef);
                         if (prov == null)
                         {
                             throw new CrossReferenceException(crossRef);
@@ -164,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     IDataflowObject flow = retrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
                     if (flow == null)
                     {
-                        flow = _beanRetrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
+                        flow = this._beanRetrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
                         if (flow == null)
                         {
                             throw new CrossReferenceException(crossRef);
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
                     if (dsd == null)
                     {
-                        dsd = _beanRetrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
+                        dsd = this._beanRetrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
                         if (dsd == null)
                         {
                             throw new CrossReferenceException(crossRef);
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
             foreach (string currentComponentId in componentCodeMap.Keys)
             {
-                ICrossReference codelistRef = GetCodelistReferenceForComponent(
+                ICrossReference codelistRef = this.GetCodelistReferenceForComponent(
                     constraintBean, 
                     currentComponentId, 
                     componentMap);
@@ -246,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     return;
                 }
 
-                AddCodeReferences(constraintBean, returnReferences, codelistRef, componentCodeMap[currentComponentId]);
+                this.AddCodeReferences(constraintBean, returnReferences, codelistRef, componentCodeMap[currentComponentId]);
             }
         }
 
@@ -276,8 +276,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 return;
             }
 
-            AddCrossReferencesForCubeRegion(constraintBean, returnReferences, componentMap, cubeRegionBean.KeyValues);
-            AddCrossReferencesForCubeRegion(
+            this.AddCrossReferencesForCubeRegion(constraintBean, returnReferences, componentMap, cubeRegionBean.KeyValues);
+            this.AddCrossReferencesForCubeRegion(
                 constraintBean, 
                 returnReferences, 
                 componentMap, 
@@ -307,13 +307,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         {
             foreach (IKeyValues kvs in keyValues)
             {
-                ICrossReference codelistRef = GetCodelistReferenceForComponent(constraintBean, kvs.Id, componentMap);
+                ICrossReference codelistRef = this.GetCodelistReferenceForComponent(constraintBean, kvs.Id, componentMap);
                 if (codelistRef == null)
                 {
                     return;
                 }
 
-                AddCodeReferences(constraintBean, returnReferences, codelistRef, kvs.Values);
+                this.AddCodeReferences(constraintBean, returnReferences, codelistRef, kvs.Values);
             }
         }
 
@@ -382,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     case SdmxStructureEnumType.ProvisionAgreement:
                     case SdmxStructureEnumType.Dataflow:
                     case SdmxStructureEnumType.Dsd:
-                        AddComponenents(retrievalManager, crossRef, componentMap);
+                        this.AddComponenents(retrievalManager, crossRef, componentMap);
                         break;
                     case SdmxStructureEnumType.DataProvider:
 
@@ -391,11 +391,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         // As the ProvisionRetrievalManager relies on CrossReferecnce retrieval, which may not have been built yet (as
                         // This class is responsible for aiding the building of cross references
                         foreach (IProvisionAgreementObject currentProv in
-                            _beanRetrievalManager.GetMaintainableObjects<IProvisionAgreementObject>())
+                            this._beanRetrievalManager.GetMaintainableObjects<IProvisionAgreementObject>())
                         {
                             if (currentProv.DataproviderRef.TargetUrn.Equals(crossRef.TargetUrn))
                             {
-                                AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
+                                this.AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
                             }
                         }
 
@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         {
                             if (currentProv.DataproviderRef.TargetUrn.Equals(crossRef.TargetUrn))
                             {
-                                AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
+                                this.AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
                             }
                         }
 
@@ -412,22 +412,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 }
             }
 
-            AddCrossReferencesForCubeRegion(
+            this.AddCrossReferencesForCubeRegion(
                 constraintBean, 
                 returnReferences, 
                 componentMap, 
                 constraintBean.IncludedCubeRegion);
-            AddCrossReferencesForCubeRegion(
+            this.AddCrossReferencesForCubeRegion(
                 constraintBean, 
                 returnReferences, 
                 componentMap, 
                 constraintBean.ExcludedCubeRegion);
-            AddCrossReferencesForConstraintKey(
+            this.AddCrossReferencesForConstraintKey(
                 constraintBean, 
                 returnReferences, 
                 componentMap, 
                 constraintBean.IncludedSeriesKeys);
-            AddCrossReferencesForConstraintKey(
+            this.AddCrossReferencesForConstraintKey(
                 constraintBean, 
                 returnReferences, 
                 componentMap, 

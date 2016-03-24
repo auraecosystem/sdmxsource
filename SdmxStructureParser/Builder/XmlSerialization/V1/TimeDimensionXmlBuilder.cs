@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
@@ -46,11 +47,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         }
 
         /// <summary>
-        /// Builds an object of type <typeparamref name="TK" />
+        /// Builds an object of type <see cref="TimeDimensionType" />
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <returns>The <see cref="TimeDimensionType" />.</returns>
         /// <exception cref="System.ArgumentNullException">The <paramref name="buildFrom"/>   is null.</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validation Exception
+        /// </exception>
         public virtual TimeDimensionType Build(IDimension buildFrom)
         {
             if (buildFrom == null)

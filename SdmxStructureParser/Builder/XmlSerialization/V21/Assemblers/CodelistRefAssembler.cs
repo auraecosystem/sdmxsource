@@ -51,6 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 throw new ArgumentNullException("assembleInto");
             }
+
             if (assembleFrom == null)
             {
                 throw new ArgumentNullException("assembleFrom");

@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                             oldVsNew.Add(currentMaint.AsReference, newVersion.AsReference);
 
                             string oldVersionNumber = currentMaint.Version;
-                            AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
+                            this.AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
                         }
                     }
                 }
@@ -213,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                         currentReferencingStructure, 
                         oldVsNew, 
                         newVersionNumber);
-                AddOldVsNewReferences(currentReferencingStructure.Version, updatedMaintainable, oldVsNew);
+                this.AddOldVsNewReferences(currentReferencingStructure.Version, updatedMaintainable, oldVsNew);
 
                 updatedMaintainables.Add(updatedMaintainable);
             }

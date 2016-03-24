@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             DataReturnDetailsType returnDetails = dataQueryType.ReturnDetails;
             DataParametersAndType dataWhere = dataQueryType.DataWhere;
 
-            /**process the DataReturnDetailsType*/
+            /////**process the DataReturnDetailsType*/
             DataQueryDetail queryDetail = GetReturnDetailsDetail(returnDetails);
             int? firstNObs = GetReturnDetailsFirstNobs(returnDetails);
             int? lastNObs = GetReturnDetailsLastNobs(returnDetails);
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             string dimensionAtObservation = (structureReferenceDetails != null) ? (string)structureReferenceDetails[0] : null;
             bool hasExplicitMeasures = (structureReferenceDetails != null && structureReferenceDetails.Count > 1) && (bool)structureReferenceDetails[1];
 
-            /**process the DataParametersAndType*/
+            /////**process the DataParametersAndType*/
 
             // Get the Data Providers
             ISet<IDataProvider> dataProviders = GetDataWhereDataProviders(dataWhere, structureRetrievalManager);

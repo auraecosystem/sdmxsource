@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Util.Extensions
         /// <typeparam name="T">The type of object</typeparam>
         /// <param name="parameterToCheck">The parameter to check.</param>
         /// <param name="parameterName">Name of the parameter.</param>
-        /// <returns>The <see cref="parameterToCheck"/></returns>
+        /// <returns>The <paramref name="parameterToCheck"/></returns>
         /// <exception cref="ArgumentNullException"><paramref name="parameterToCheck"/> is <see langword="null" />.</exception>
         public static T PassNoNull<T>([ValidatedNotNull]this T parameterToCheck, string parameterName) where T : class
         {

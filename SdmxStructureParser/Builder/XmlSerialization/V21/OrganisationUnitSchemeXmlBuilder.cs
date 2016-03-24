@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var organisationUnitType = new OrganisationUnit();
                     returnType.Organisation.Add(organisationUnitType);
-                    _organisationXmlAssembler.Assemble(organisationUnitType, item);
+                    this._organisationXmlAssembler.Assemble(organisationUnitType, item);
                     this.AssembleNameable(organisationUnitType.Content, item);
                     if (item.HasParentUnit)
                     {

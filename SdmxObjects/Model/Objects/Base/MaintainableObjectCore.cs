@@ -662,7 +662,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     from org.sdmxsource.sdmx.api.model.sdmxObjects.base.IMaintainableObject
         /// </summary>
         /// <returns>
-        ///     The <see cref="T" /> .
+        ///     The <typeparamref name="T"/>
         /// </returns>
         public abstract T GetStub(Uri actualLocation, bool isServiceUrl);
 

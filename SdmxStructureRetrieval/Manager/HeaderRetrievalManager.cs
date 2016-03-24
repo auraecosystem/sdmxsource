@@ -29,6 +29,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 
+    /// <summary>
+    /// Class Header Retrieval Manager.
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.IHeaderRetrievalManager" />
     public class HeaderRetrievalManager : IHeaderRetrievalManager
     {
         /// <summary>
@@ -43,23 +47,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return new HeaderImpl("IDREF" + Guid.NewGuid(), _senderId);
+                return new HeaderImpl("IDREF" + Guid.NewGuid(), this._senderId);
             }
         }
 
         /// <summary>
-        ///     Gets and sets the sender id.
+        ///     Gets or sets the sender id.
         /// </summary>
         public string SenderId
         {
             get
             {
-                return _senderId;
+                return this._senderId;
             }
 
             set
             {
-                _senderId = value;
+                this._senderId = value;
             }
         }
     }

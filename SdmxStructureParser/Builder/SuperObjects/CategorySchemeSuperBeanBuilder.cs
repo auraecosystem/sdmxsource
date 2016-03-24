@@ -29,10 +29,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
 
     /// <summary>
-    ///     CategorySchemeSuperBeanBuilder
+    ///  The Category Scheme Super Bean Builder
     /// </summary>
     public class CategorySchemeSuperBeanBuilder : IBuilder<ICategorySchemeSuperObject, ICategorySchemeObject>
     {
+        /// <summary>
+        /// Builds an object of type <see cref="ICategorySchemeSuperObject"/>
+        /// </summary>
+        /// <param name="buildFrom">An Object to build the output object from</param>
+        /// <returns>Object of type <see cref="ICategorySchemeSuperObject"/></returns>
         public ICategorySchemeSuperObject Build(ICategorySchemeObject buildFrom)
         {
             return new CategorySchemeSuperObject(buildFrom);

@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System;
+    using System.Collections.Generic;
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -33,15 +34,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
+    /// <summary>
+    /// Class Error Writer Manager.
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Output.IErrorWriterManager" />
     public class ErrorWriterManager : IErrorWriterManager
     {
         /// <summary>
-        ///     The structure writer factory
+        ///     The error writer factory
         /// </summary>
-        private readonly IErrorWriterFactory _errorWriterFactory;
+        private readonly List<IErrorWriterFactory> _errorWriterFactory;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWritingManager" /> class.
+        ///     Initializes a new instance of the <see cref="ErrorWriterManager" /> class.
         /// </summary>
         public ErrorWriterManager()
             : this(null)
@@ -49,30 +54,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWritingManager" /> class.
+        ///     Initializes a new instance of the <see cref="ErrorWriterManager" /> class.
         /// </summary>
-        /// <param name="structureWriterFactory">
-        ///     The structure writer factory. If set to null the default factory will be used:
+        /// <param name="errorWriterFactory">
+        ///     The error  writer factory. If set to null the default factory will be used:
         ///     <see cref="SdmxStructureWriterFactory" />
         /// </param>
-        public ErrorWriterManager(IErrorWriterFactory errorWriterFactory)
+        public ErrorWriterManager(params IErrorWriterFactory[] errorWriterFactory)
         {
-            this._errorWriterFactory = errorWriterFactory ?? new SdmxErrorWriterFactory();
+            this._errorWriterFactory = new List<IErrorWriterFactory>(errorWriterFactory ?? new[] { new SdmxErrorWriterFactory() });
         }
 
+        /// <summary>
+        /// Writes the exception to the output stream
+        /// </summary>
+        /// <param name="ex">The exception</param>
+        /// <param name="outPutStream">The stream to write the error response to</param>
+        /// <param name="outputFormat">The format to write the error message in</param>
+        /// <returns>The HTTP status code based on the error type</returns>
+        /// <exception cref="SdmxNotImplementedException">Could not write error out in format outputFormat</exception>
         public int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat)
         {
-            return GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
+            return this.GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
         }
 
+        /// <summary>
+        /// Gets the error writer engine.
+        /// </summary>
+        /// <param name="outputFormat">The output format.</param>
+        /// <returns>The <see cref="IErrorWriterEngine"/></returns>
+        /// <exception cref="SdmxNotImplementedException">Could not write error out in format <paramref name="outputFormat"/></exception>
         private IErrorWriterEngine GetErrorWriterEngine(IErrorFormat outputFormat)
         {
-            IErrorWriterEngine engine = this._errorWriterFactory.GetErrorWriterEngine(outputFormat);
-            if (engine != null)
+            foreach (var factory in this._errorWriterFactory)
             {
-                return engine;
+                IErrorWriterEngine engine = factory.GetErrorWriterEngine(outputFormat);
+                if (engine != null)
+                {
+                    return engine;
+                }
             }
-
+          
             throw new SdmxNotImplementedException("Could not write error out in format: " + outputFormat);
         }
     }

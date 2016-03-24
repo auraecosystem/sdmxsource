@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
 
-            return this.BuildWorkspace(GetSdmxObjects(dataLocation), settings, retrievalManager);
+            return this.BuildWorkspace(this.GetSdmxObjects(dataLocation), settings, retrievalManager);
         }
 
         /// <summary>

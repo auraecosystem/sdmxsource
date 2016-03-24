@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         /// <value>
         ///     The built from.
         /// </value>
-        public IProvisionAgreementObject BuiltFrom { get; private set; }
+        public new IProvisionAgreementObject BuiltFrom { get; private set; }
 
         /// <summary>
         ///     Gets the composite objects that were used to build this object base.
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
         /// <value>
         ///     The composite objects.
         /// </value>
-        public ISet<IMaintainableObject> CompositeObjects
+        public override ISet<IMaintainableObject> CompositeObjects
         {
             get
             {

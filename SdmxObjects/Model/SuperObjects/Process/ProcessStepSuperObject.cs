@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// <summary>
         ///     Gets the object that was used to build this object base.
         /// </summary>
-        public IProcessStepObject BuiltFrom { get; private set; }
+        public new IProcessStepObject BuiltFrom { get; private set; }
 
         /// <summary>
         ///     Gets the composite objects that were used to build this object base.

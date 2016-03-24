@@ -47,19 +47,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 throw new ArgumentNullException("buildFrom");
             }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
             }
 
-            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
+            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
             if (buildFrom.MeasureDimension)
             {
                 // IMPORTANT - THIS NEEDS TO GET THE CONCEPT SCHEME IF IT HAS ONE
                 return new DimensionSuperObject(buildFrom, null, concept);
             }
 
-            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
             return new DimensionSuperObject(buildFrom, codelist, concept);
         }
     }

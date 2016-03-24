@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Util.Url
         /// <summary>
         ///     Fixes the system URI dot .NET bug. This is required to be able to parse REST data queries with wildcards.
         /// </summary>
-        /// <seealso cref="http://stackoverflow.com/questions/856885/httpwebrequest-to-url-with-dot-at-the-end" />
+        /// <seealso href="http://stackoverflow.com/questions/856885/httpwebrequest-to-url-with-dot-at-the-end" />
         public static void FixSystemUriDotBug()
         {
             // HACK bug in .NET 4.0 URI. It removes any trailing dots in any part of the URL

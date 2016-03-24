@@ -287,6 +287,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             {
                 throw new ArgumentNullException("structureReference");
             }
+
             var maintainableObjects =
                 this.RetrievalManager.GetMaintainableObjects<T>(
                     structureReference.MaintainableStructureEnumType.MaintainableInterface, 

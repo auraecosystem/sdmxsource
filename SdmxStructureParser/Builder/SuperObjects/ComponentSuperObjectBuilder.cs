@@ -64,8 +64,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             ConceptSuperObjectBuilder conceptSuperObjectBuilder, 
             CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            _conceptSuperObjectBuilder = conceptSuperObjectBuilder;
-            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            this._conceptSuperObjectBuilder = conceptSuperObjectBuilder;
+            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                     }
 
                     _log.Debug("no existing super bean found build new : " + codelistBean.Urn);
-                    codelistSuperBean = _codelistSuperBeanBuilder.Build(codelistBean);
+                    codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelistBean);
 
                     existingBeans.AddCodelist(codelistSuperBean);
                 }
@@ -135,10 +135,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 throw new ArgumentNullException("componentBean");
             }
+
             if (retrievalManager == null)
             {
                 throw new ArgumentNullException("retrievalManager");
             }
+
             if (existingBeans == null)
             {
                 existingBeans = new SuperObjects();
@@ -177,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 throw new CrossReferenceException(conceptRef);
             }
 
-            return _conceptSuperObjectBuilder.Build(conceptBean, retrievalManager, existingBeans);
+            return this._conceptSuperObjectBuilder.Build(conceptBean, retrievalManager, existingBeans);
         }
     }
 }

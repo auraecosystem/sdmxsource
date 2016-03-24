@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 throw new ArgumentNullException("buildFrom");
             }
+
             var resolver = new CrossReferenceResolverEngineCore();
             var ibean = resolver.ResolveCrossReference(buildFrom.StructureReference, retrievalManager);
             return new InputOutputSuperObject(buildFrom, ibean);

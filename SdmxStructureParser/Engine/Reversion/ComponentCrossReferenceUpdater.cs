@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             foreach (T currentComponent in components)
             {
-                UpdateComponentReferneces(currentComponent, updateReferences);
+                this.UpdateComponentReferneces(currentComponent, updateReferences);
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             }
 
             // Update the codelist reference
-            UpdateRepresentationReference(component.Representation, updateReferences);
+            this.UpdateRepresentationReference(component.Representation, updateReferences);
         }
     }
 }

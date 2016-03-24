@@ -135,12 +135,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
         /// <param name="componentsType">Type of the components.</param>
         private void HandleAttributes(
-            IDataStructureObject buildFrom,
-            ICollection<IComponent> crossSectionalAttachDataSet,
-            ICollection<IComponent> crossSectionalAttachGroup,
-            ICollection<IComponent> crossSectionalAttachSection,
-            ICollection<IComponent> crossSectionalAttachObservation,
-            ICrossSectionalDataStructureObject crossSectionalDataStructureObject,
+            IDataStructureObject buildFrom, 
+            ICollection<IComponent> crossSectionalAttachDataSet, 
+            ICollection<IComponent> crossSectionalAttachGroup, 
+            ICollection<IComponent> crossSectionalAttachSection, 
+            ICollection<IComponent> crossSectionalAttachObservation, 
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject, 
             ComponentsType componentsType)
         {
             IList<IAttributeObject> currentAttrs = buildFrom.Attributes;
@@ -227,11 +227,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
         /// <param name="componentsType">Type of the components.</param>
         private void HandleTimeDimension(
-            IDataStructureObject buildFrom,
-            ICollection<IComponent> crossSectionalAttachDataSet,
-            ICollection<IComponent> crossSectionalAttachGroup,
-            ICollection<IComponent> crossSectionalAttachSection,
-            ICollection<IComponent> crossSectionalAttachObservation,
+            IDataStructureObject buildFrom, 
+            ICollection<IComponent> crossSectionalAttachDataSet, 
+            ICollection<IComponent> crossSectionalAttachGroup, 
+            ICollection<IComponent> crossSectionalAttachSection, 
+            ICollection<IComponent> crossSectionalAttachObservation, 
             ComponentsType componentsType)
         {
             if (buildFrom.TimeDimension != null)
@@ -272,12 +272,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="crossSectionalAttachObservation">The cross sectional attach observation.</param>
         /// <param name="componentsType">Type of the components.</param>
         private void HandleDimensions(
-            ICollection<IDimension> currentDims,
-            ICrossSectionalDataStructureObject crossSectionalDataStructureObject,
-            ICollection<IComponent> crossSectionalAttachDataSet,
-            ICollection<IComponent> crossSectionalAttachGroup,
-            ICollection<IComponent> crossSectionalAttachSection,
-            ICollection<IComponent> crossSectionalAttachObservation,
+            ICollection<IDimension> currentDims, 
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject, 
+            ICollection<IComponent> crossSectionalAttachDataSet, 
+            ICollection<IComponent> crossSectionalAttachGroup, 
+            ICollection<IComponent> crossSectionalAttachSection, 
+            ICollection<IComponent> crossSectionalAttachObservation, 
             ComponentsType componentsType)
         {
             if (ObjectUtil.ValidCollection(currentDims))
@@ -330,11 +330,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="componentsType">Type of the components.</param>
         /// <returns>The <see cref="ICrossSectionalDataStructureObject"/></returns>
         private ICrossSectionalDataStructureObject PopulateCrossSectionalInfo(
-            IIdentifiableObject buildFrom,
-            List<IComponent> crossSectionalAttachDataSet,
-            List<IComponent> crossSectionalAttachGroup,
-            List<IComponent> crossSectionalAttachSection,
-            List<IComponent> crossSectionalAttachObservation,
+            IIdentifiableObject buildFrom, 
+            List<IComponent> crossSectionalAttachDataSet, 
+            List<IComponent> crossSectionalAttachGroup, 
+            List<IComponent> crossSectionalAttachSection, 
+            List<IComponent> crossSectionalAttachObservation, 
             ComponentsType componentsType)
         {
             var crossSectionalDataStructureObject = buildFrom as ICrossSectionalDataStructureObject;

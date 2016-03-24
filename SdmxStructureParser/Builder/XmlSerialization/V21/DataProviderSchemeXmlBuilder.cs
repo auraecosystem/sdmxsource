@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var dataProviderType = new DataProvider();
                     returnType.Item.Add(dataProviderType);
-                    _organisationXmlAssembler.Assemble(dataProviderType, item);
+                    this._organisationXmlAssembler.Assemble(dataProviderType, item);
                     this.AssembleNameable(dataProviderType.Content, item);
                 }
             }

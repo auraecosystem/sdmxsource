@@ -25,22 +25,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Model
 {
     using Org.Sdmxsource.Sdmx.Api.Model;
 
-    public class SdmxErrorFormat : IErrorFormat
+    /// <summary>
+    /// Defines an SDMX Error format, no methods required
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.IErrorFormat" />
+    public sealed class SdmxErrorFormat : IErrorFormat
     {
-        private readonly SdmxErrorFormat INSTANCE = new SdmxErrorFormat();
+        /// <summary>
+        /// The instance
+        /// </summary>
+        private static readonly SdmxErrorFormat _instance = new SdmxErrorFormat();
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxErrorFormat" /> class.
+        /// Prevents a default instance of the <see cref="SdmxErrorFormat"/> class from being created.
         /// </summary>
-        protected SdmxErrorFormat()
+        private SdmxErrorFormat()
         {
         }
 
-        public virtual SdmxErrorFormat Instance
+        /// <summary>
+        /// Gets the instance.
+        /// </summary>
+        /// <value>The instance.</value>
+        public static SdmxErrorFormat Instance
         {
             get
             {
-                return this.INSTANCE;
+                return _instance;
             }
         }
     }

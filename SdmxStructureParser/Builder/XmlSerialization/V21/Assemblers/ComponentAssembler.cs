@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util.Attributes;
 
@@ -42,9 +43,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// <summary>
         ///     The representation xml bean builder.
         /// </summary>
-        /// <typeparam name="T">
-        ///     The representation type
-        /// </typeparam>
         private readonly RepresentationXmlBuilder<T> _representationXmlBuilder = new RepresentationXmlBuilder<T>();
 
         /// <summary>
@@ -57,6 +55,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         ///     The build from.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     URN class is null or not valid.
+        /// </exception>
         public void AssembleComponent([ValidatedNotNull]ComponentType builtObj, [ValidatedNotNull]IComponent buildFrom)
         {
             if (buildFrom == null)

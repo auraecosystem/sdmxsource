@@ -84,6 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 throw new ArgumentNullException("assembleInto");
             }
+
             var refType = new CodelistRefType();
             assembleInto.SetTypedRef(refType);
             return refType;

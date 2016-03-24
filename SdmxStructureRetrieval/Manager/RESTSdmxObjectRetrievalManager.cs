@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             get
             {
-                return _restURL;
+                return this._restURL;
             }
         }
 
@@ -144,8 +144,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                                                        StructureQueryDetailEnumType.AllStubs)
                                                    : StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, returnLatest);
-            return new HashSet<T>(
-                GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -178,8 +177,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
-            return new HashSet<T>(
-                GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -189,9 +187,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>the maintainable that match the <paramref name="restquery" /></returns>
         public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
         {
-            string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(_sQuery);
+            string restQuery = this._restURL + "/" + this._restQueryBuilder.BuildStructureQuery(_sQuery);
 
-            using (IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(restQuery))
+            using (IReadableDataLocation rdl = this.rdlFactory.GetReadableDataLocation(restQuery))
             {
                 return this.spm.ParseStructures(rdl).GetStructureObjects(false);
             }
@@ -227,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
-            return GetMaintainables(query);
+            return this.GetMaintainables(query);
         }
     }
 }

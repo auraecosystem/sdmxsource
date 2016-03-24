@@ -136,10 +136,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 catch (Exception th1)
                 {
                     throw new MaintainableObjectException(
-                        th1,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme),
-                        currentConceptAgency.Key,
-                        ConceptSchemeObject.DefaultSchemeId,
+                        th1, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
+                        currentConceptAgency.Key, 
+                        ConceptSchemeObject.DefaultSchemeId, 
                         ConceptSchemeObject.DefaultSchemeVersion);
                 }
             }

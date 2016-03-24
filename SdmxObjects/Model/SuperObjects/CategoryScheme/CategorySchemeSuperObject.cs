@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <summary>
         ///     The built from
         /// </summary>
-        private readonly ICategorySchemeObject builtFrom;
+        private readonly ICategorySchemeObject _builtFrom;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorySchemeSuperObject" /> class.
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         public CategorySchemeSuperObject(ICategorySchemeObject categoryScheme)
             : base(categoryScheme)
         {
-            this.builtFrom = categoryScheme;
+            this._builtFrom = categoryScheme;
             this.Categories = new List<ICategorySuperObject>();
             if (categoryScheme.Items != null)
             {
@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <value>
         ///     The built from.
         /// </value>
-        public ICategorySchemeObject BuiltFrom
+        public new ICategorySchemeObject BuiltFrom
         {
             get
             {
-                return this.builtFrom;
+                return this._builtFrom;
             }
         }
 
@@ -87,12 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// <value>
         ///     The composite objects.
         /// </value>
-        public ISet<IMaintainableObject> CompositeObjects
+        public override ISet<IMaintainableObject> CompositeObjects
         {
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(this.builtFrom);
+                returnSet.Add(this._builtFrom);
                 return returnSet;
             }
         }

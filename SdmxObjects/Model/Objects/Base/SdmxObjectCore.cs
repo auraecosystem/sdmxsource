@@ -274,18 +274,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return returnSet;
         }
 
+
         /// <summary>
-        ///     The get parent.
+        /// Visits all items up the parent hierarchy to return the first occurrence of parent of the given type that this
+        /// SdmxObject belongs to
+        /// <p />
+        /// If a parent of the given type does not exist in the hierarchy, null will be returned
         /// </summary>
-        /// <param name="includeThisInSearch">
-        ///     The include this type.
-        /// </param>
-        /// <typeparam name="T">
-        ///     Generic type param
-        /// </typeparam>
-        /// <returns>
-        ///     The <see cref="T" /> .
-        /// </returns>
+        /// <typeparam name="T">Generic type parameter.</typeparam>
+        /// <param name="includeThisInSearch">if true then this type will be first checked to see if it is of the given type</param>
+        /// <returns>The <typeparamref name="T"/>.</returns>
         public T GetParent<T>(bool includeThisInSearch) where T : class
         {
             Type type = typeof(T);

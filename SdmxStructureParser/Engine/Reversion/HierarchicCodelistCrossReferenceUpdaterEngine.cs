@@ -59,6 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 throw new ArgumentNullException("updateReferences");
             }
+
             IHierarchicalCodelistMutableObject codelistMutableObject = maintainable.MutableInstance;
             codelistMutableObject.Version = newVersionNumber;
 

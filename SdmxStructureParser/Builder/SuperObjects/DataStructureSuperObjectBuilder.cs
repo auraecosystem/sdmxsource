@@ -62,9 +62,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             DimensionSuperObjectBuilder dimensionSuperObjectBuilder, 
             PrimaryMeasureSuperObjectBuilder primaryMeasureSuperObjectBuilder)
         {
-            _attributeSuperObjectBuilder = attributeSuperObjectBuilder;
-            _dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
-            _primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
+            this._attributeSuperObjectBuilder = attributeSuperObjectBuilder;
+            this._dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
+            this._primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
         }
 
         /// <summary>
@@ -108,20 +108,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var dimension in buildFrom.GetDimensions())
             {
                 _log.Debug("Build Dimension: " + dimension.Urn);
-                dimensions.Add(_dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
+                dimensions.Add(this._dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
             }
 
             foreach (var attribute in buildFrom.Attributes)
             {
                 _log.Debug("Build Attribute: " + attribute.Urn);
-                attributes.Add(_attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
+                attributes.Add(this._attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
             }
 
             IPrimaryMeasureSuperObject primaryMeasure = null;
             if (buildFrom.PrimaryMeasure != null)
             {
                 _log.Debug("Build Measure: " + buildFrom.PrimaryMeasure.Urn);
-                primaryMeasure = _primaryMeasureSuperObjectBuilder.Build(
+                primaryMeasure = this._primaryMeasureSuperObjectBuilder.Build(
                     buildFrom.PrimaryMeasure, 
                     retrievalManager, 
                     existingBeans);

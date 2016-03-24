@@ -110,10 +110,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 throw new ArgumentNullException("dataQueryLocation");
             }
 
-            _log.Debug("DataParseManagerImpl.buildComplexDataQuery");
+            this._log.Debug("DataParseManagerImpl.buildComplexDataQuery");
 
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
-            LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
+            LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
 
             using (Stream inputStream = dataQueryLocation.InputStream)

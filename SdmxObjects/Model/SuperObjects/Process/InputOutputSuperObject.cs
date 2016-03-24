@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// <value>
         ///     The built from.
         /// </value>
-        public IInputOutputObject BuiltFrom { get; private set; }
+        public new IInputOutputObject BuiltFrom { get; private set; }
 
         /// <summary>
         ///     Gets the composite objects that were used to build this object base.

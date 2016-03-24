@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         public ConceptSchemeSuperObjectBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
         {
-            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
         }
 
         /// <summary>

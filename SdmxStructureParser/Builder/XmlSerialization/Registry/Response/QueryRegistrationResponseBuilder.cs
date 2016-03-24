@@ -115,6 +115,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             {
                 throw new ArgumentNullException("registrations");
             }
+
             XTypedElement response = null;
             switch (schemaVersion)
             {

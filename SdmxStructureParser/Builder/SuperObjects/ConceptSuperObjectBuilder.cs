@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                         throw new CrossReferenceException(buildFrom.CoreRepresentation.Representation);
                     }
 
-                    codelistSuperBean = _codelistSuperBeanBuilder.Build(codelist);
+                    codelistSuperBean = this._codelistSuperBeanBuilder.Build(codelist);
 
                     _log.Debug("codelist super bean built");
                     existingBeans.AddCodelist(codelistSuperBean);

@@ -59,8 +59,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             ISdmxObjectRetrievalManager beanRetrievalManager, 
             ISuperObjectsBuilder superBeanBuilder)
         {
-            _beanRetrievalManager = beanRetrievalManager;
-            _superBeanBuilder = superBeanBuilder;
+            this._beanRetrievalManager = beanRetrievalManager;
+            this._superBeanBuilder = superBeanBuilder;
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ICategorisationSuperObject GetCategorySchemeSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetCategorySchemeSuperBeans(maintainableRef);
+            var beans = this.GetCategorySchemeSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperBeans(IMaintainableRefObject x)
         {
-            return GetSuperBeans(new StructureReferenceImpl(x, SdmxStructureEnumType.CategoryScheme)).CategorySchemes;
+            return this.GetSuperBeans(new StructureReferenceImpl(x, SdmxStructureEnumType.CategoryScheme)).CategorySchemes;
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ICodelistSuperObject GetCodelistSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetCodelistSuperBeans(maintainableRef);
+            var beans = this.GetCodelistSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ISet<ICodelistSuperObject> GetCodelistSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.CodeList)).Codelists;
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.CodeList)).Codelists;
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public IConceptSchemeSuperObject GetConceptSchemeSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetConceptSchemeSuperBeans(maintainableRef);
+            var beans = this.GetConceptSchemeSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -143,8 +143,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return
-                GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ConceptScheme))
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ConceptScheme))
                     .ConceptSchemes;
         }
 
@@ -155,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public IDataflowSuperObject GetDataflowSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetDataflowSuperBeans(maintainableRef);
+            var beans = this.GetDataflowSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -172,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ISet<IDataflowSuperObject> GetDataflowSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dataflow)).Dataflows;
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dataflow)).Dataflows;
         }
 
         /// <summary>
@@ -182,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public IDataStructureSuperObject GetDataStructureSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetDataStructureSuperBeans(maintainableRef);
+            var beans = this.GetDataStructureSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -200,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public ISet<IDataStructureSuperObject> GetDataStructureSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dsd)).DataStructures;
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.Dsd)).DataStructures;
         }
 
         /// <summary>
@@ -210,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetHierarchicCodeListSuperBeans(maintainableRef);
+            var beans = this.GetHierarchicCodeListSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -229,8 +228,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperBeans(
             IMaintainableRefObject maintainableRef)
         {
-            return
-                GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.HierarchicalCode))
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.HierarchicalCode))
                     .HierarchicalCodelists;
         }
 
@@ -241,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns></returns>
         public IProvisionAgreementSuperObject GetProvisionAgreementSuperBean(IMaintainableRefObject maintainableRef)
         {
-            var beans = GetProvisionAgreementSuperBeans(maintainableRef);
+            var beans = this.GetProvisionAgreementSuperBeans(maintainableRef);
             if (!ObjectUtil.ValidCollection(beans))
             {
                 return null;
@@ -260,8 +258,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperBeans(
             IMaintainableRefObject maintainableRef)
         {
-            return
-                GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ProvisionAgreement))
+            return this.GetSuperBeans(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ProvisionAgreement))
                     .Provisions;
         }
 
@@ -276,14 +273,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         private ISuperObjects GetSuperBeans(IStructureReference sRef)
         {
-            if (_superBeanBuilder == null)
+            if (this._superBeanBuilder == null)
             {
                 throw new InvalidOperationException(
                     "SdmxObjectBuilder not set at the constructor");
             }
 
-            var sdmxBeans = _beanRetrievalManager.GetSdmxObjects(sRef, ResolveCrossReferences.ResolveExcludeAgencies);
-            return _superBeanBuilder.Build(sdmxBeans);
+            var sdmxBeans = this._beanRetrievalManager.GetSdmxObjects(sRef, ResolveCrossReferences.ResolveExcludeAgencies);
+            return this._superBeanBuilder.Build(sdmxBeans);
         }
     }
 }

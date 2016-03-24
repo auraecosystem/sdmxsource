@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
                 if (keyFamily != null)
                 {
-                    kfSuperBean = _dataStructureSuperObjectBuilder.Build(keyFamily, retrievalManager, existingBeans);
+                    kfSuperBean = this._dataStructureSuperObjectBuilder.Build(keyFamily, retrievalManager, existingBeans);
                     existingBeans.AddDataStructure(kfSuperBean);
                 }
                 else

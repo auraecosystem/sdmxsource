@@ -111,6 +111,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             this._resolveReferences = resolveReferences2;
         }
 
+        /// <summary>
+        /// Gets a ComplexStructureQuery
+        /// </summary>
+        /// <value>The complex structure query.</value>
         public IComplexStructureQuery ComplexStructureQuery
         {
             get

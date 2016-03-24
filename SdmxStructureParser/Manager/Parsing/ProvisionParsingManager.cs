@@ -83,6 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 throw new ArgumentNullException("dataLocation");
             }
+
             SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
             XMLParser.ValidateXml(dataLocation, schemaVersion);
             Stream stream = dataLocation.InputStream;

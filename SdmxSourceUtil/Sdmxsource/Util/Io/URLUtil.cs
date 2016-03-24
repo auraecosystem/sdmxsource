@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        ///     Gets the input stream from <paramref name="sUrl" />.
+        ///     Gets the input stream from <paramref name="resp" />.
         /// </summary>
         /// <param name="resp">The resp.</param>
         /// <param name="payload">The payload object.</param>
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Util.Io
         ///     The <see cref="Stream" />.
         /// </returns>
         /// <exception cref="SdmxServiceUnavailableException">Service Unavailable Exception</exception>
-        /// <exception cref="SdmxException">I/O Ecception while trying to unzip stream retrieved from service: + resp.ResponseUri</exception>
+        /// <exception cref="SdmxException">I/O Exception while trying to unzip stream retrieved from service: + resp.ResponseUri</exception>
         private static Stream GetInputStream(WebResponse resp, object payload)
         {
             Stream stream;
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             string encoding = ((HttpWebResponse)resp).ContentEncoding;
-            if (encoding != null && encoding.Equals("gzip"))
+            if (encoding.Equals("gzip"))
             {
                 _log.Debug("Response received as GZIP");
                 try
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Util.Io
                     {
                         if (response.StatusCode == HttpStatusCode.Unauthorized /*401*/)
                         {
-                            throw new SdmxUnauthorisedException(e.Message);
+                            throw new SdmxUnauthorisedException(e.Message, e);
                         }
                     }
                     catch (IOException e1)

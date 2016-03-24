@@ -60,10 +60,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 throw new ArgumentNullException("maintainable");
             }
+
             if (updateReferences == null)
             {
                 throw new ArgumentNullException("updateReferences");
             }
+
             ICategorisationMutableObject categorisationMutable = maintainable.MutableInstance;
 
             IStructureReference target = updateReferences[categorisationMutable.CategoryReference];

@@ -75,11 +75,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
                 var validationException = exception as SchemaValidationException;
                 if (validationException != null)
                 {
-                    ProcessSchemaValidationError(errorMessage, validationException);
+                    this.ProcessSchemaValidationError(errorMessage, validationException);
                 }
                 else
                 {
-                    ProcessThrowable(errorMessage, exception);
+                    this.ProcessThrowable(errorMessage, exception);
                 }
 
                 exception = exception.InnerException;

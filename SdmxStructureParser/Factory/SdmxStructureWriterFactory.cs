@@ -83,6 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             {
                 throw new ArgumentNullException("structureFormat");
             }
+
             if (structureFormat.SdmxOutputFormat != null)
             {
                 var outputFormat = structureFormat.SdmxOutputFormat;

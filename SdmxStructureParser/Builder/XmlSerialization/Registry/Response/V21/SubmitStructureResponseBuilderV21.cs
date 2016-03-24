@@ -51,20 +51,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             new StructureHeaderXmlBuilder<BasicHeaderType>();
 
         /// <summary>
-        ///     Build  the error response.
+        /// Build  the error response.
         /// </summary>
-        /// <param name="exception">
-        ///     The exception.
-        /// </param>
-        /// <param name="errorBean">
-        ///     The error bean.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="RegistryInterface" />.
-        /// </returns>
-        /// <exception cref="BuilderException">
-        ///     Registry could not determine Maintainable Artefact in error
-        /// </exception>
+        /// <param name="exception">The exception.</param>
+        /// <param name="errorBean">The error bean.</param>
+        /// <returns>The <see cref="RegistryInterface" />.</returns>
+        /// <exception cref="SdmxSemmanticException">Registry could not determine Maintainable Artefact in error</exception>
         public RegistryInterface BuildErrorResponse(Exception exception, IStructureReference errorBean)
         {
             if (errorBean == null)

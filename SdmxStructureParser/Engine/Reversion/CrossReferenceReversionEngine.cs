@@ -116,6 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 throw new ArgumentNullException("maintianable");
             }
+
             switch (maintianable.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.AttachmentConstraint:

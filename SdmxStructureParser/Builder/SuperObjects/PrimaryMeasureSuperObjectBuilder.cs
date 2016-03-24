@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
@@ -31,11 +32,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     PrimaryMeasureSuperObjectBuilder
+    ///     Primary Measure Super Object Builder
     /// </summary>
     public class PrimaryMeasureSuperObjectBuilder :
         ComponentSuperObjectBuilder<IPrimaryMeasureSuperObject, IPrimaryMeasure>
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The <see cref="IPrimaryMeasureSuperObject"/></returns>
+        /// <exception cref="CrossReferenceException">Could not find concept bean to build concept super bean from</exception>
         public override IPrimaryMeasureSuperObject Build(
             IPrimaryMeasure buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
@@ -46,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingBeans = new SuperObjects();
             }
 
-            var concept = GetConcept(buildFrom, retrievalManager, existingBeans);
-            var codelist = GetCodelist(buildFrom, retrievalManager, existingBeans);
+            var concept = this.GetConcept(buildFrom, retrievalManager, existingBeans);
+            var codelist = this.GetCodelist(buildFrom, retrievalManager, existingBeans);
 
             // TODO Hierarchical Codelist
             return new PrimaryMeasureSuperObject(buildFrom, codelist, concept);

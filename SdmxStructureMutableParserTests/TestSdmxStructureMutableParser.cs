@@ -312,7 +312,6 @@ namespace SdmxStructureMutableParserTests
             IMutableObjects mutableObjects;
             XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
             settings.ValidationEventHandler += OnValidationEventHandler;
-            ISdmxObjects structure;
             using (FileStream stream = fileInfo.OpenRead())
             {
                 settings.NameTable = NameTableCache.Instance.NameTable;

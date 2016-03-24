@@ -343,6 +343,8 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="UnauthorizedAccessException">Access to <paramref name="filePath" /> is denied. </exception>
         public static bool DeleteFile(string filePath)
         {
             var file = new FileInfo(filePath);
@@ -403,6 +405,10 @@ namespace Org.Sdmxsource.Util.Io
         /// <param name="deleteFilesOlderThen">
         ///     The delete Files Older Then.
         /// </param>
+        /// <exception cref="ArgumentException">The <paramref name="directory"/> is not a directory..</exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="IOException"><see cref="M:System.IO.FileSystemInfo.Refresh" /> cannot initialize the data. </exception>
         public static void DeleteFilesOlderThen(string directory, DateTime deleteFilesOlderThen)
         {
             var f = new DirectoryInfo(directory);
@@ -436,6 +442,9 @@ namespace Org.Sdmxsource.Util.Io
         /// <exception cref="ArgumentException">
         ///     Throws ArgumentException
         /// </exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="IOException"><see cref="M:System.IO.FileSystemInfo.Refresh" /> cannot initialize the data. </exception>
         public static void DeleteOldestFile(string directory)
         {
             long oldestFileTime = long.MaxValue;
@@ -479,6 +488,9 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     A file object representing the directory
         /// </returns>
+        /// <exception cref="IOException">The directory specified by <paramref name="directoryName" /> is a file .-or-The network name is not known.</exception>
+        /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission. </exception>
+        /// <exception cref="DirectoryNotFoundException">The specified path is invalid (for example, it is on an unmapped drive). </exception>
         public static DirectoryInfo EnsureDirectoryExists(string directoryName)
         {
             return Directory.CreateDirectory(directoryName);
@@ -530,14 +542,15 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The lines
         /// </returns>
+        /// <exception cref="OutOfMemoryException">There is insufficient memory to allocate a buffer for the returned string. </exception>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
         public static IList<string> GetAllLines(FileInfo f, Encoding charset)
         {
             IList<string> lines = new List<string>();
-            StreamReader sr = null;
 
             using (Stream fs = ObtainInputStream(f))
+            using (var sr = new StreamReader(fs, charset))
             {
-                sr = new StreamReader(fs, charset);
                 string line;
                 while ((line = sr.ReadLine()) != null)
                 {
@@ -557,6 +570,10 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The list of strings - representing all the file and directory names in the given directory
         /// </returns>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="UnauthorizedAccessException">The caller does not have the required permission. </exception>
+        /// <exception cref="ArgumentException">The <paramref name="directory"/> is not a directory..</exception>
         public static string[] GetFileNames(string directory)
         {
             var f = new DirectoryInfo(directory);
@@ -580,6 +597,9 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     An array of File objects.
         /// </returns>
+        /// <exception cref="ArgumentException">The <paramref name="directory"/> is not a directory..</exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path is invalid, such as being on an unmapped drive. </exception>
         public static FileInfo[] GetFiles(string directory)
         {
             var f = new DirectoryInfo(directory);
@@ -600,6 +620,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="FileInfo" /> .
         /// </returns>
+        /// <exception cref="ArgumentException">The <paramref name="directory"/> is not a directory..</exception>
         public static FileInfo GetNewestFile(string directory)
         {
             long newestFileTime = long.MinValue;
@@ -639,6 +660,12 @@ namespace Org.Sdmxsource.Util.Io
         /// <exception cref="ArgumentException">
         ///     Throws ArgumentException
         /// </exception>
+        /// <exception cref="UnauthorizedAccessException">The path specified when creating an instance of the <see cref="T:System.IO.FileInfo" /> object is read-only or is a directory.  </exception>
+        /// <exception cref="DirectoryNotFoundException">The path specified when creating an instance of the <see cref="T:System.IO.FileInfo" /> object is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="filePath" /> is null. </exception>
+        /// <exception cref="PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. For example, on Windows-based platforms, paths must be less than 248 characters, and file names must be less than 260 characters. </exception>
+        /// <exception cref="NotSupportedException"><paramref name="filePath" /> contains a colon (:) in the middle of the string. </exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
         public static Stream GetOutputStream(string filePath)
         {
             var f = new FileInfo(filePath);
@@ -651,17 +678,22 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        ///     The read file as array of bytes.
+        ///     Read file as array of bytes.
         /// </summary>
         /// <param name="filePath">
         ///     The file path.
         /// </param>
         /// <returns>
-        ///     The <see cref="byte[]" /> .
+        ///     The contents of the file as an array of bytes.
         /// </returns>
         /// <exception cref="ArgumentException">
         ///     Throws ArgumentException
         /// </exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="UnauthorizedAccessException">Access to <paramref name="filePath" /> is denied. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path specified when creating an instance of the <see cref="T:System.IO.FileInfo" /> object is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="OutOfMemoryException">There is insufficient memory to allocate a buffer for the returned string. </exception>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
         public static byte[] ReadFileAsBytes(string filePath)
         {
             var f = new FileInfo(filePath);
@@ -692,8 +724,12 @@ namespace Org.Sdmxsource.Util.Io
         ///     The <see cref="Stream" /> .
         /// </returns>
         /// <exception cref="ArgumentException">
-        ///     Throws ArgumentException
+        ///      File not found
         /// </exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="UnauthorizedAccessException">Access to <paramref name="filePath" /> is denied. </exception>
+        /// <exception cref="DirectoryNotFoundException">The specified path is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="IOException">The file is already open. </exception>
         public static Stream ReadFileAsStream(string filePath)
         {
             var f = new FileInfo(filePath);
@@ -717,6 +753,11 @@ namespace Org.Sdmxsource.Util.Io
         /// <exception cref="ArgumentException">
         ///     Throws ArgumentException
         /// </exception>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
+        /// <exception cref="UnauthorizedAccessException">Access to <paramref name="filePath" /> is denied. </exception>
+        /// <exception cref="DirectoryNotFoundException">The path specified when creating an instance of the <see cref="T:System.IO.FileInfo" /> object is invalid, such as being on an unmapped drive. </exception>
+        /// <exception cref="OutOfMemoryException">There is insufficient memory to allocate a buffer for the returned string. </exception>
         public static string ReadFileAsString(string filePath)
         {
             return Encoding.UTF8.GetString(ReadFileAsBytes(filePath));

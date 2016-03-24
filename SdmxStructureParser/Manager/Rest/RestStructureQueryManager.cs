@@ -33,6 +33,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
+    /// <summary>
+    /// The REST structure query manager implementation.
+    /// </summary>
     public class RestStructureQueryManager : IRestStructureQueryManager
     {
         /// <summary>
@@ -59,6 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
             {
                 throw new ArgumentNullException("structureWritingManager");
             }
+
             if (beanRetrievalManager == null)
             {
                 throw new ArgumentNullException("beanRetrievalManager");
@@ -78,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         ///     The output stream
         /// </param>
         /// <param name="outputFormat">
-        ///     The output fromat
+        ///     The output format
         /// </param>
         public void GetStructures(IRestStructureQuery query, Stream outputStream, IStructureFormat outputFormat)
         {
-            ISdmxObjects beans = _beanRetrievalManager.GetMaintainables(query);
-            _structureWritingManager.WriteStructures(beans, outputFormat, outputStream);
+            ISdmxObjects beans = this._beanRetrievalManager.GetMaintainables(query);
+            this._structureWritingManager.WriteStructures(beans, outputFormat, outputStream);
         }
     }
 }

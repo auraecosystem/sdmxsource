@@ -39,6 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// Class Structure Writer Manager.
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Output.IStructureWriterManager" />
     public class StructureWriterManager : IStructureWriterManager
     {
         /// <summary>
@@ -115,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
             _log.Debug("Write Structures as " + outputFormat);
-            GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
+            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
         }
 
         /// <summary>

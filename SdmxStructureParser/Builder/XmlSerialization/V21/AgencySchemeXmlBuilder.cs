@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var agencyType = new Agency();
                     returnType.Item.Add(agencyType);
-                    organisationXmlAssembler.Assemble(agencyType, currentBean);
+                    this.organisationXmlAssembler.Assemble(agencyType, currentBean);
                     this.AssembleNameable(agencyType.Content, currentBean);
                 }
             }

@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         ///     The version number to give the new maintainable.
         /// </param>
         /// <returns>
-        ///     The <see cref="T" /> newly created maintainable.
+        ///     The <typeparamref name="T" /> newly created maintainable.
         /// </returns>
         T UpdateReferences(
             T maintainable, 

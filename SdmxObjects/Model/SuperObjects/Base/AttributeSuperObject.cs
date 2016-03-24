@@ -23,9 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
@@ -47,6 +49,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="attributeBean">The attribute bean.</param>
         /// <param name="codelistBean">The codelist bean.</param>
         /// <param name="conceptSuperBean">The concept super bean.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="conceptSuperBean" /> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
         public AttributeSuperObject(
             IAttributeObject attributeBean, 
             ICodelistSuperObject codelistBean, 
@@ -100,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <value>
         ///     The built from.
         /// </value>
-        public IAttributeObject BuiltFrom
+        public new IAttributeObject BuiltFrom
         {
             get
             {

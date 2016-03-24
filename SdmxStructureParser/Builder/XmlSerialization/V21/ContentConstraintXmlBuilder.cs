@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.MetadataTargetRegion.Add(metadataTargetRegionType);
 
                 IMetadataTargetRegion metadataTargetRegion = buildFrom.MetadataTargetRegion;
-                BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
+                this.BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
             }
 
             return returnType;
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var attributeValueSetType = new AttributeValueSetType();
                 cubeRegionType.Attribute.Add(attributeValueSetType);
 
-                BuildKeyValues(attributeValueSetType, values);
+                this.BuildKeyValues(attributeValueSetType, values);
             }
         }
 
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 ComponentValueSetType componentValue = new MetadataAttributeValueSetType();
                 metadataTargetRegionType.Attribute.Add(componentValue);
 
-                BuildKeyValues(componentValue, keyValues);
+                this.BuildKeyValues(componentValue, keyValues);
             }
 
             foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var componentValue = new MetadataKeyValueType();
                 metadataTargetRegionType.KeyValue.Add(componentValue);
 
-                BuildKeyValues(componentValue, keyValues);
+                this.BuildKeyValues(componentValue, keyValues);
                 foreach (IDataSetReference dataSetReference in keyValues.DatasetReferences)
                 {
                     var setReference = new SetReferenceType();

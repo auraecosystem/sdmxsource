@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <value>
         ///     The built from.
         /// </value>
-        public IMaintainableObject BuiltFrom { get; private set; }
+        public new IMaintainableObject BuiltFrom { get; private set; }
 
         /// <summary>
         ///     Gets a value indicating whether the maintainable is final

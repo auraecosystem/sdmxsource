@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using System.Collections.Generic;
     using System.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
@@ -33,10 +34,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
 
     /// <summary>
-    ///     HierarchicalCodelistSuperObjectBuilder
+    ///     Hierarchical Codelist Super Object Builder
     /// </summary>
     public class HierarchicalCodelistSuperObjectBuilder
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns>The <see cref="IHierarchicalCodelistSuperObject"/></returns>
+        /// <exception cref="CrossReferenceException">- if any of the references could not be resolved</exception>
         public IHierarchicalCodelistSuperObject Build(
             IHierarchicalCodelistObject buildFrom, 
             IIdentifiableRetrievalManager retrievalManager)

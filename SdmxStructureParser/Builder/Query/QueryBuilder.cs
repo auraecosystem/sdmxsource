@@ -213,52 +213,52 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
         public virtual IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMessage)
         {
-            return _queryBuilderV21.Build(conceptSchemeQueryMessage);
+            return this._queryBuilderV21.Build(conceptSchemeQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMessage)
         {
-            return _queryBuilderV21.Build(hierarchicalCodelistQueryMessage);
+            return this._queryBuilderV21.Build(hierarchicalCodelistQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMessage)
         {
-            return _queryBuilderV21.Build(organisationSchemeQueryMessage);
+            return this._queryBuilderV21.Build(organisationSchemeQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMessage)
         {
-            return _queryBuilderV21.Build(reportingTaxonomyQueryMessage);
+            return this._queryBuilderV21.Build(reportingTaxonomyQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMessage)
         {
-            return _queryBuilderV21.Build(structureSetQueryMessage);
+            return this._queryBuilderV21.Build(structureSetQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(ProcessQueryType processQueryMessage)
         {
-            return _queryBuilderV21.Build(processQueryMessage);
+            return this._queryBuilderV21.Build(processQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMessage)
         {
-            return _queryBuilderV21.Build(categorisationQueryMessage);
+            return this._queryBuilderV21.Build(categorisationQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMessage)
         {
-            return _queryBuilderV21.Build(provisionAgreementQueryMessage);
+            return this._queryBuilderV21.Build(provisionAgreementQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(ConstraintQueryType constraintQueryMessage)
         {
-            return _queryBuilderV21.Build(constraintQueryMessage);
+            return this._queryBuilderV21.Build(constraintQueryMessage);
         }
 
         public virtual IComplexStructureQuery Build(StructuresQueryType structuresQueryMessage)
         {
-            return _queryBuilderV21.Build(structuresQueryMessage);
+            return this._queryBuilderV21.Build(structuresQueryMessage);
         }
     }
 }

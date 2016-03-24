@@ -44,9 +44,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     Mutable bean copies
         /// </returns>
-        /// <exception cref="BuilderException">
-        ///     - If anything goes wrong during the build process
-        /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual IMutableObjects Build(ISdmxObjects buildFrom)
         {

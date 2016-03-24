@@ -137,6 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The sub set of <paramref name="maintianables" /> that match the <paramref name="structureReference" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public static ISet<IMaintainableObject> FindMatches<TMaint>(
             ICollection<TMaint> maintianables, 
             IStructureReference structureReference) where TMaint : IMaintainableObject
@@ -223,14 +224,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///     Resolve reference.
+        /// Resolve reference.
         /// </summary>
-        /// <param name="maintainables"> The maintainables. </param>
-        /// <param name="maintainableRef"> The structure Reference. </param>
-        /// <typeparam name="TMaint"> Generic type param </typeparam>
-        /// <returns> The <see cref="IMaintainableObject" /> . </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException</exception>
-        /// <exception cref="ArgumentNullException"><paramref name="Can not resolve reference, more then one bean supplied and no reference parameters passed in"/> is <see langword="null" />.</exception>
+        /// <typeparam name="TMaint">The maintainable type</typeparam>
+        /// <param name="maintainables">The maintainable.</param>
+        /// <param name="maintainableRef">The structure Reference.</param>
+        /// <returns>The <see cref="IMaintainableObject" /> .</returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="maintainableRef"/> is null;Can not resolve reference, more then one bean supplied and no reference parameters passed in.</exception>
         public static IMaintainableObject ResolveReference<TMaint>(
             ICollection<TMaint> maintainables, 
             IMaintainableRefObject maintainableRef) where TMaint : IMaintainableObject
@@ -367,10 +367,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         ///     Note, the returned Set is a new Set, no changes are made to the passed in collection.
         /// </summary>
         /// <param name="maintainables">
-        ///     The maintainables.
+        ///     The maintainable.
         /// </param>
         /// <returns>
-        ///     The a subset of <paramref name="maintainables" /> that match <paramref name="maintainableRef" />
+        ///     The a subset of <paramref name="maintainables" /> that match <paramref name="maintainables" />
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="maintainables"/> is <see langword="null" />.</exception>
         public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables)

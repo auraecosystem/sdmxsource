@@ -167,7 +167,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Write the codelists inside the <see cref="StructureWriterBaseV2._structure" />
+        ///     Write the codelists inside the <paramref name="hierarchicalCodelists"/>
         /// </summary>
         /// <param name="hierarchicalCodelists">
         ///     The collection of <c>Hierarchical Codelists</c>

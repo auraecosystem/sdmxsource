@@ -175,17 +175,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                     catch (XmlSchemaException th)
                                     {
                                         throw new ParseException(
-                                            th,
-                                            DatasetActionEnumType.Information,
-                                            false,
+                                            th, 
+                                            DatasetActionEnumType.Information, 
+                                            false, 
                                             registryMessage.ArtifactType);
                                     }
                                     catch (XmlException th)
                                     {
                                         throw new ParseException(
-                                            th,
-                                            DatasetActionEnumType.Information,
-                                            false,
+                                            th, 
+                                            DatasetActionEnumType.Information, 
+                                            false, 
                                             registryMessage.ArtifactType);
                                     }
                                     catch (SdmxException th)
@@ -209,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     if (messageType == MessageEnumType.RegistryInterface)
                     {
                         RegistryMessageEnumType registryMessageType = dataLocation.RegistryType;
-                        return ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
+                        return this.ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
                     }
 
                     QueryMessageEnumType queryMessageType = dataLocation.QueryMessageTypes.FirstOrDefault();
@@ -245,78 +245,78 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 case QueryMessageEnumType.StructuresWhere:
                     StructuresQuery structuresQuery = MessageFactory.Load<StructuresQuery, StructuresQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(structuresQuery.Content);
+                    complexQuery = this._queryBuilder.Build(structuresQuery.Content);
                     break;
                 case QueryMessageEnumType.DataflowWhere:
                     DataflowQuery dataflowQuery = MessageFactory.Load<DataflowQuery, DataflowQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(dataflowQuery.Content);
+                    complexQuery = this._queryBuilder.Build(dataflowQuery.Content);
                     break;
                 case QueryMessageEnumType.MetadataflowWhere:
                     MetadataflowQuery metadataflowQuery =
                         MessageFactory.Load<MetadataflowQuery, MetadataflowQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(metadataflowQuery.Content);
+                    complexQuery = this._queryBuilder.Build(metadataflowQuery.Content);
                     break;
                 case QueryMessageEnumType.DsdWhere:
                     DataStructureQuery dataStructureQuery =
                         MessageFactory.Load<DataStructureQuery, DataStructureQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(dataStructureQuery.Content);
+                    complexQuery = this._queryBuilder.Build(dataStructureQuery.Content);
                     break;
                 case QueryMessageEnumType.MdsWhere:
                     MetadataStructureQuery metadataStructureQuery =
                         MessageFactory.Load<MetadataStructureQuery, MetadataStructureQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(metadataStructureQuery.Content);
+                    complexQuery = this._queryBuilder.Build(metadataStructureQuery.Content);
                     break;
                 case QueryMessageEnumType.CategorySchemeWhere:
                     CategorySchemeQuery categorySchemeQuery =
                         MessageFactory.Load<CategorySchemeQuery, CategorySchemeQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(categorySchemeQuery.Content);
+                    complexQuery = this._queryBuilder.Build(categorySchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.ConceptSchemeWhere:
                     ConceptSchemeQuery conceptSchemeQuery =
                         MessageFactory.Load<ConceptSchemeQuery, ConceptSchemeQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(conceptSchemeQuery.Content);
+                    complexQuery = this._queryBuilder.Build(conceptSchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.CodelistWhere:
                     CodelistQuery codelistQuery = MessageFactory.Load<CodelistQuery, CodelistQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(codelistQuery.Content);
+                    complexQuery = this._queryBuilder.Build(codelistQuery.Content);
                     break;
                 case QueryMessageEnumType.HclWhere:
                     HierarchicalCodelistQuery hierarchicalCodelistQuery =
                         MessageFactory.Load<HierarchicalCodelistQuery, HierarchicalCodelistQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(hierarchicalCodelistQuery.Content);
+                    complexQuery = this._queryBuilder.Build(hierarchicalCodelistQuery.Content);
                     break;
                 case QueryMessageEnumType.OrganisationSchemeWhere:
                     OrganisationSchemeQuery organisationSchemeQuery =
                         MessageFactory.Load<OrganisationSchemeQuery, OrganisationSchemeQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(organisationSchemeQuery.Content);
+                    complexQuery = this._queryBuilder.Build(organisationSchemeQuery.Content);
                     break;
                 case QueryMessageEnumType.ReportingTaxonomyWhere:
                     ReportingTaxonomyQuery reportingTaxonomyQuery =
                         MessageFactory.Load<ReportingTaxonomyQuery, ReportingTaxonomyQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(reportingTaxonomyQuery.Content);
+                    complexQuery = this._queryBuilder.Build(reportingTaxonomyQuery.Content);
                     break;
                 case QueryMessageEnumType.StructureSetWhere:
                     StructureSetQuery structureSetQuery =
                         MessageFactory.Load<StructureSetQuery, StructureSetQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(structureSetQuery.Content);
+                    complexQuery = this._queryBuilder.Build(structureSetQuery.Content);
                     break;
                 case QueryMessageEnumType.ProcessWhere:
                     ProcessQuery processQuery = MessageFactory.Load<ProcessQuery, ProcessQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(processQuery.Content);
+                    complexQuery = this._queryBuilder.Build(processQuery.Content);
                     break;
                 case QueryMessageEnumType.CategorisationWhere:
                     CategorisationQuery categorisationQuery =
                         MessageFactory.Load<CategorisationQuery, CategorisationQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(categorisationQuery.Content);
+                    complexQuery = this._queryBuilder.Build(categorisationQuery.Content);
                     break;
                 case QueryMessageEnumType.ProvisionAgreementWhere:
                     ProvisionAgreementQuery provisionAgreementQuery =
                         MessageFactory.Load<ProvisionAgreementQuery, ProvisionAgreementQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(provisionAgreementQuery.Content);
+                    complexQuery = this._queryBuilder.Build(provisionAgreementQuery.Content);
                     break;
                 case QueryMessageEnumType.ConstraintWhere:
                     ConstraintQuery constraintQuery = MessageFactory.Load<ConstraintQuery, ConstraintQueryType>(reader);
-                    complexQuery = _queryBuilder.Build(constraintQuery.Content);
+                    complexQuery = this._queryBuilder.Build(constraintQuery.Content);
                     break;
                 default:
                     throw new ArgumentException("Not a structure query message:" + queryMessageType);

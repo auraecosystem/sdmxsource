@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <summary>
         ///     Gets the object that was used to build this object base.
         /// </summary>
-        public ICode BuiltFrom
+        public new ICode BuiltFrom
         {
             get
             {

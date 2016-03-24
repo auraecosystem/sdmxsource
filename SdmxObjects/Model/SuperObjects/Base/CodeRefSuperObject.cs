@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <value>
         ///     The built from.
         /// </value>
-        public IHierarchicalCode BuiltFrom
+        public new IHierarchicalCode BuiltFrom
         {
             get
             {
@@ -115,11 +115,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <value>
         ///     The composite objects.
         /// </value>
-        public ISet<IMaintainableObject> CompositeObjects
+        public override ISet<IMaintainableObject> CompositeObjects
         {
             get
             {
-                var returnSet = ((SuperObject)this).CompositeObjects;
+                var returnSet = base.CompositeObjects;
                 returnSet.Add(this._codeBean.MaintainableParent);
                 if (this._codeRefs != null)
                 {

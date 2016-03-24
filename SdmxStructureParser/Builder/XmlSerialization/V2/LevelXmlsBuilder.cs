@@ -52,6 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 throw new ArgumentNullException("hierarchyType");
             }
+
             if (buildFrom == null)
             {
                 throw new ArgumentNullException("buildFrom");
