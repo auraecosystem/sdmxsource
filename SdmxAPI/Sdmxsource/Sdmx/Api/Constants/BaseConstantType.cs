@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     ///     The <c>enum</c> type
     /// </typeparam>
     public abstract class BaseConstantType<T>
-        where T : struct, IConvertible
+        where T : struct
     {
         /// <summary>
         ///     The <c>enum</c> value.
@@ -49,6 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="enumType">
         ///     The <c>enum</c> Type.
         /// </param>
+        /// <exception cref="ArgumentException">T must be an enumerated type</exception>
         protected BaseConstantType(T enumType)
         {
             this._enumType = enumType;

@@ -23,11 +23,13 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
@@ -132,6 +134,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     The <see cref="IStructureReference" />.
         /// </returns>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
         public virtual IStructureReference Build(
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType queryRegistrationRequestType)
         {
@@ -147,6 +152,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     provision references
         /// </returns>
+        /// <exception cref="ArgumentNullException">queryProvisionRequestType is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">.At version 2.0 provisions can only be queries by Provision URN, Dataflow Ref, Data Provider Ref or Metadata Flow Ref</exception>
         public virtual IStructureReference Build(QueryProvisioningRequestType queryProvisionRequestType)
         {
             return this._queryBuilderV2.Build(queryProvisionRequestType);
@@ -161,6 +168,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     list of structure references
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     Not supported.
+        /// </exception>
         public virtual IList<IStructureReference> Build(QueryMessageType queryMessage)
         {
             return this._queryBuilderV1.Build(queryMessage);
@@ -175,87 +185,168 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         ///     list of structure references
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">Unsupported structure.</exception>
         public virtual IList<IStructureReference> Build(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType queryMessage)
         {
             return this._queryBuilderV2.Build(queryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified codelist query message.
+        /// </summary>
+        /// <param name="codelistQueryMessage">The codelist query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(CodelistQueryType codelistQueryMessage)
         {
             return this._queryBuilderV21.Build(codelistQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified dataflow query message.
+        /// </summary>
+        /// <param name="dataflowQueryMessage">The dataflow query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(DataflowQueryType dataflowQueryMessage)
         {
             return this._queryBuilderV21.Build(dataflowQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified metadataflow query message.
+        /// </summary>
+        /// <param name="metadataflowQueryMessage">The metadataflow query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMessage)
         {
             return this._queryBuilderV21.Build(metadataflowQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified data structure query message.
+        /// </summary>
+        /// <param name="dataStructureQueryMessage">The data structure query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMessage)
         {
             return this._queryBuilderV21.Build(dataStructureQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified metadata structure query message.
+        /// </summary>
+        /// <param name="metadataStructureQueryMessage">The metadata structure query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMessage)
         {
             return this._queryBuilderV21.Build(metadataStructureQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified category scheme query message.
+        /// </summary>
+        /// <param name="categorySchemeQueryMessage">The category scheme query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMessage)
         {
             return this._queryBuilderV21.Build(categorySchemeQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified concept scheme query message.
+        /// </summary>
+        /// <param name="conceptSchemeQueryMessage">The concept scheme query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMessage)
         {
             return this._queryBuilderV21.Build(conceptSchemeQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified hierarchical codelist query message.
+        /// </summary>
+        /// <param name="hierarchicalCodelistQueryMessage">The hierarchical codelist query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMessage)
         {
             return this._queryBuilderV21.Build(hierarchicalCodelistQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified organisation scheme query message.
+        /// </summary>
+        /// <param name="organisationSchemeQueryMessage">The organisation scheme query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMessage)
         {
             return this._queryBuilderV21.Build(organisationSchemeQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified reporting taxonomy query message.
+        /// </summary>
+        /// <param name="reportingTaxonomyQueryMessage">The reporting taxonomy query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMessage)
         {
             return this._queryBuilderV21.Build(reportingTaxonomyQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified structure set query message.
+        /// </summary>
+        /// <param name="structureSetQueryMessage">The structure set query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMessage)
         {
             return this._queryBuilderV21.Build(structureSetQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified process query message.
+        /// </summary>
+        /// <param name="processQueryMessage">The process query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(ProcessQueryType processQueryMessage)
         {
             return this._queryBuilderV21.Build(processQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified categorisation query message.
+        /// </summary>
+        /// <param name="categorisationQueryMessage">The categorisation query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMessage)
         {
             return this._queryBuilderV21.Build(categorisationQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified provision agreement query message.
+        /// </summary>
+        /// <param name="provisionAgreementQueryMessage">The provision agreement query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMessage)
         {
             return this._queryBuilderV21.Build(provisionAgreementQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified constraint query message.
+        /// </summary>
+        /// <param name="constraintQueryMessage">The constraint query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(ConstraintQueryType constraintQueryMessage)
         {
             return this._queryBuilderV21.Build(constraintQueryMessage);
         }
 
+        /// <summary>
+        /// Builds the specified structures query message.
+        /// </summary>
+        /// <param name="structuresQueryMessage">The structures query message.</param>
+        /// <returns>The <see cref="IComplexStructureQuery"/></returns>
         public virtual IComplexStructureQuery Build(StructuresQueryType structuresQueryMessage)
         {
             return this._queryBuilderV21.Build(structuresQueryMessage);

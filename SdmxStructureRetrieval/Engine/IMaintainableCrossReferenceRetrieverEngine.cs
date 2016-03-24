@@ -29,6 +29,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
+    /// <summary>
+    /// The interface Maintainable Cross Reference Retriever Engine
+    /// </summary>
     public interface IMaintainableCrossReferenceRetrieverEngine
     {
         /// <summary>

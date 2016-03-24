@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
@@ -36,41 +37,62 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    ///     SuperObjectsBuilder
+    ///     Super Objects Builder
     /// </summary>
     public class SuperObjectsBuilder : ISuperObjectsBuilder
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(FileUtil));
 
-        // @Autowired
+        /// <summary>
+        /// The _category scheme super bean builder
+        /// </summary>
         private readonly CategorySchemeSuperBeanBuilder _categorySchemeSuperBeanBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private readonly CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _concept scheme super object builder
+        /// </summary>
         private readonly ConceptSchemeSuperObjectBuilder _conceptSchemeSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _dataflow super object builder
+        /// </summary>
         private readonly DataflowSuperObjectBuilder _dataflowSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _data structure super object builder
+        /// </summary>
         private readonly DataStructureSuperObjectBuilder _dataStructureSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _hierarchical codelist super object builder
+        /// </summary>
         private readonly HierarchicalCodelistSuperObjectBuilder _hierarchicalCodelistSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _process super object builder
+        /// </summary>
         private readonly ProcessSuperObjectBuilder _processSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _provision super object builder
+        /// </summary>
         private readonly ProvisionSuperObjectBuilder _provisionSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _registration super object builder
+        /// </summary>
         private readonly RegistrationSuperObjectBuilder _registrationSuperObjectBuilder;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SuperObjectsBuilder" /> class.
+        /// Initializes a new instance of the <see cref="SuperObjectsBuilder" /> class.
         /// </summary>
         /// <param name="categorySchemeSuperBeanBuilder">The category scheme super bean builder.</param>
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
@@ -104,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SuperObjectsBuilder" /> class.
+        /// Initializes a new instance of the <see cref="SuperObjectsBuilder" /> class.
         /// </summary>
         public SuperObjectsBuilder()
             : this(
@@ -120,6 +142,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
+        /// <summary>
+        /// Builds an object of type <see cref="ISuperObjects" />
+        /// </summary>
+        /// <param name="buildFrom">An Object to build the output object from</param>
+        /// <returns>Object of type <see cref="ISuperObjects" /></returns>
+        /// <exception cref="CrossReferenceException">If an artefact is not found.</exception>
         public ISuperObjects Build(ISdmxObjects buildFrom)
         {
             return this.Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
@@ -133,7 +161,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// container</param>
         /// <param name="retrievalManager">The Retrieval Manager</param>
         /// <returns>The <see cref="ISuperObjects" /> .</returns>
-        /// <exception cref="ArgumentNullException"><paramref name="buildFrom" /> is <see langword="null" />.</exception>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="buildFrom" />   is null.</exception>
+        /// <exception cref="CrossReferenceException">If an artefact is not found.</exception>
         public ISuperObjects Build(
             ISdmxObjects buildFrom, 
             ISuperObjects existingObjects, 

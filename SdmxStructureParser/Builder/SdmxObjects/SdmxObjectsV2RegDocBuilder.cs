@@ -150,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         ///     an <see cref="ISdmxObjects" /> object from the specified <paramref name="structures" />
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxSemmanticException">
         ///     - If anything goes wrong during the build process
         /// </exception>
         private ISdmxObjects Build(QueryStructureResponseType structures, ISdmxObjects beans)

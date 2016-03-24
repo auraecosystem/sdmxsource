@@ -1019,6 +1019,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return this._sdmxObjects.GetDataflows(xref);
         }
 
+        /// <summary>
+        /// Returns DataflowObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">The reference object defining the search parameters, can be empty or null</param>
+        /// <param name="returnLatest">If true then the latest versions of the structures that match the query will be returned.  If version information
+        /// is supplied
+        /// then it will be ignored</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <returns>Set of sdmxObjects that match the search criteria</returns>
         public override ISet<IDataflowObject> GetDataflowObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -1057,9 +1067,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IDataProviderScheme" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref, bool returnStub)
         {
             if (returnStub)
@@ -1142,9 +1149,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IDataStructureObject" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IDataStructureObject GetDataStructure(IMaintainableRefObject xref, bool returnStub)
         {
             if (returnStub)
@@ -1233,9 +1237,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IHierarchicalCodelistObject" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref, bool returnStub)
         {
             if (returnStub)
@@ -1325,9 +1326,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IMetadataFlow" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IMetadataFlow GetMetadataflow(IMaintainableRefObject xref, bool returnStub)
         {
             if (returnStub)
@@ -1416,9 +1414,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IMetadataStructureDefinitionObject" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IMetadataStructureDefinitionObject GetMetadataStructure(
             IMaintainableRefObject xref, 
             bool returnStub)
@@ -1523,9 +1518,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         ///     The <see cref="IOrganisationUnitSchemeObject" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Not implemented.
-        /// </exception>
         public virtual IOrganisationUnitSchemeObject GetOrganisationUnitScheme(
             IMaintainableRefObject xref, 
             bool returnStub)
@@ -1955,16 +1947,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// Gets the subscription objects.
         /// </summary>
-        /// <param name="xref">The maintainable reference..</param>
+        /// <param name="maintainableRef">The maintainable reference..</param>
         /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
         /// <param name="returnStub">if set to <c>true</c> [return stub].</param>
         /// <returns>The <see cref="ISet{ISubscriptionObject}" />.</returns>
         public override ISet<ISubscriptionObject> GetSubscriptionObjects(
-            IMaintainableRefObject xref, 
+            IMaintainableRefObject maintainableRef, 
             bool returnLatest, 
             bool returnStub)
         {
-            return this._subscriptionExtractor.FilterResults(this._sdmxObjects.GetSubscriptions(xref), returnLatest, returnStub);
+            return this._subscriptionExtractor.FilterResults(this._sdmxObjects.GetSubscriptions(maintainableRef), returnLatest, returnStub);
         }
 
         /// <summary>

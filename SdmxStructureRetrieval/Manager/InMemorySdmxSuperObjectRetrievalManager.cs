@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -36,8 +37,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     InMemorySdmxSuperObjectRetrievalManager
+    /// In Memory Sdmx Super Object Retrieval Manager
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.BaseSdmxObjectRetrievalManager" />
     public class InMemorySdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager
     {
         /// <summary>
@@ -45,13 +47,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private readonly ISuperObjects _superObjects;
 
-        /**
-	    * Minimal constructor
-	    * @param superBeans
-	    */
-
         /// <summary>
-        ///     Initializes a new instance of the <see cref="InMemorySdmxSuperObjectRetrievalManager" /> class.
+        /// Initializes a new instance of the <see cref="InMemorySdmxSuperObjectRetrievalManager" /> class.
         /// </summary>
         /// <param name="superObjects">The super beans.</param>
         public InMemorySdmxSuperObjectRetrievalManager(ISuperObjects superObjects)
@@ -64,171 +61,148 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets the category scheme super bean.
+        /// Gets the category scheme super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ICategorySchemeSuperObject" /></returns>
+        /// <exception cref="ArgumentException">Ref is null
+        /// or
+        /// Ref is missing AgencyId
+        /// or
+        /// Ref is missing Id</exception>
         public ICategorySchemeSuperObject GetCategorySchemeSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (ICategorySchemeSuperObject)
-                SuperObjectRefUtil<ICategorySchemeSuperObject>.ResolveReference(this._superObjects.CategorySchemes, 
-                    maintainableRef);
+            return (ICategorySchemeSuperObject)SuperObjectRefUtil<ICategorySchemeSuperObject>.ResolveReference(this._superObjects.CategorySchemes, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the category scheme super beans.
+        /// Gets the category scheme super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ISet{ICategorySchemeSuperObject}" /></returns>
         public ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<ICategorySchemeSuperObject>().ResolveReferences(this._superObjects.CategorySchemes, 
-                maintainableRef);
+            return new SuperObjectRefUtil<ICategorySchemeSuperObject>().ResolveReferences(this._superObjects.CategorySchemes, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the codelist super bean.
+        /// Gets the codelist super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ICodelistSuperObject" /></returns>
         public ICodelistSuperObject GetCodelistSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (ICodelistSuperObject)
-                SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.Codelists, maintainableRef);
+            return (ICodelistSuperObject)SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.Codelists, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the codelist super beans.
+        /// Gets the codelist super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ISet{ICodelistSuperObject}" />.</returns>
         public ISet<ICodelistSuperObject> GetCodelistSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<ICodelistSuperObject>().ResolveReferences(this._superObjects.Codelists, 
-                maintainableRef);
+            return new SuperObjectRefUtil<ICodelistSuperObject>().ResolveReferences(this._superObjects.Codelists, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the concept scheme super bean.
+        /// Gets the concept scheme super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="IConceptSchemeSuperObject" />.</returns>
         public IConceptSchemeSuperObject GetConceptSchemeSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (IConceptSchemeSuperObject)
-                SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.ConceptSchemes, maintainableRef);
+            return (IConceptSchemeSuperObject)SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.ConceptSchemes, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the concept scheme super beans.
+        /// Gets the concept scheme super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ISet{IConceptSchemeSuperObject}" />.</returns>
         public ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<IConceptSchemeSuperObject>().ResolveReferences(this._superObjects.ConceptSchemes, 
-                maintainableRef);
+            return new SuperObjectRefUtil<IConceptSchemeSuperObject>().ResolveReferences(this._superObjects.ConceptSchemes, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the dataflow super bean.
+        /// Gets the dataflow super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="IDataflowSuperObject" />.</returns>
         public IDataflowSuperObject GetDataflowSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (IDataflowSuperObject)
-                SuperObjectRefUtil<IDataflowSuperObject>.ResolveReference(this._superObjects.Dataflows, maintainableRef);
+            return (IDataflowSuperObject)SuperObjectRefUtil<IDataflowSuperObject>.ResolveReference(this._superObjects.Dataflows, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the dataflow super beans.
+        /// Gets the dataflow super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ISet{IDataflowSuperObject}" />.</returns>
         public ISet<IDataflowSuperObject> GetDataflowSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<IDataflowSuperObject>().ResolveReferences(this._superObjects.Dataflows, 
-                maintainableRef);
+            return new SuperObjectRefUtil<IDataflowSuperObject>().ResolveReferences(this._superObjects.Dataflows, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the data structure super bean.
+        /// Gets the data structure super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="IDataStructureSuperObject" />.</returns>
         public IDataStructureSuperObject GetDataStructureSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (IDataStructureSuperObject)
-                SuperObjectRefUtil<IDataStructureSuperObject>.ResolveReference(this._superObjects.DataStructures, 
-                    maintainableRef);
+            return (IDataStructureSuperObject)SuperObjectRefUtil<IDataStructureSuperObject>.ResolveReference(this._superObjects.DataStructures, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the data structure super beans.
+        /// Gets the data structure super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="ISet{IDataStructureSuperObject}" />.</returns>
         public ISet<IDataStructureSuperObject> GetDataStructureSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<IDataStructureSuperObject>().ResolveReferences(this._superObjects.DataStructures, 
-                maintainableRef);
+            return new SuperObjectRefUtil<IDataStructureSuperObject>().ResolveReferences(this._superObjects.DataStructures, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the hierarchic code list super bean.
+        /// Gets the hierarchic code list super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="IHierarchicalCodelistSuperObject" />.</returns>
         public IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (IHierarchicalCodelistSuperObject)
-                SuperObjectRefUtil<IHierarchicalCodelistSuperObject>.ResolveReference(this._superObjects.HierarchicalCodelists, 
-                    maintainableRef);
+            return (IHierarchicalCodelistSuperObject)SuperObjectRefUtil<IHierarchicalCodelistSuperObject>.ResolveReference(this._superObjects.HierarchicalCodelists, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the hierarchic code list super beans.
+        /// Gets the hierarchic code list super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
-        public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperBeans(
-            IMaintainableRefObject maintainableRef)
+        /// <returns>The <see cref="ISet{IHierarchicalCodelistSuperObject}" />.</returns>
+        public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return
-                new SuperObjectRefUtil<IHierarchicalCodelistSuperObject>().ResolveReferences(this._superObjects.HierarchicalCodelists, 
-                    maintainableRef);
+            return new SuperObjectRefUtil<IHierarchicalCodelistSuperObject>().ResolveReferences(this._superObjects.HierarchicalCodelists, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the provision agreement super bean.
+        /// Gets the provision agreement super bean.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
+        /// <returns>The <see cref="IProvisionAgreementSuperObject" />.</returns>
         public IProvisionAgreementSuperObject GetProvisionAgreementSuperBean(IMaintainableRefObject maintainableRef)
         {
-            return
-                (IProvisionAgreementSuperObject)
-                SuperObjectRefUtil<IProvisionAgreementSuperObject>.ResolveReference(this._superObjects.Provisions, 
-                    maintainableRef);
+            return (IProvisionAgreementSuperObject)SuperObjectRefUtil<IProvisionAgreementSuperObject>.ResolveReference(this._superObjects.Provisions, maintainableRef);
         }
 
         /// <summary>
-        ///     Gets the provision agreement super beans.
+        /// Gets the provision agreement super beans.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
-        /// <returns></returns>
-        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperBeans(
-            IMaintainableRefObject maintainableRef)
+        /// <returns>The <see cref="ISet{IProvisionAgreementSuperObject}" />.</returns>
+        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperBeans(IMaintainableRefObject maintainableRef)
         {
-            return new SuperObjectRefUtil<IProvisionAgreementSuperObject>().ResolveReferences(this._superObjects.Provisions, 
-                maintainableRef);
+            return new SuperObjectRefUtil<IProvisionAgreementSuperObject>().ResolveReferences(this._superObjects.Provisions, maintainableRef);
         }
     }
 }

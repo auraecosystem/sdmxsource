@@ -64,6 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
         {
@@ -94,6 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(GroupType group, ISdmxStructure parent)
             : base(group, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), parent)
         {
@@ -129,9 +131,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The parent.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType group, ISdmxStructure parent)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                group.PassNoNull("group").id, 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group),
+                group.PassNoNull("group").id,
                 null, 
                 group.PassNoNull("group").Annotations, 
                 parent)
@@ -168,8 +172,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The parent.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType group, ISdmxStructure parent)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
                 group.PassNoNull("group").id, 
                 null, 
                 group.PassNoNull("group").Annotations, 

@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     <p />
         ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <typeparam name="T">The generic type.</typeparam>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
         /// <param name="maintainableReference">
         ///     The reference object that must match on the returned structure. If version information is missing, then latest
         ///     version is assumed
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     <p />
         ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <typeparam name="T">The generic type.</typeparam>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
         /// <returns>
         ///     The set of <see cref="IMaintainableObject" /> .
         /// </returns>
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     argument.
         ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <typeparam name="T">The generic type.</typeparam>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
         /// <param name="maintainableReference">
         ///     Contains the identifiers of the structures to returns, can include wildcarded
         ///     values (null indicates a wildcard).
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     argument.
         ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <typeparam name="T">The generic type.</typeparam>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
         /// <param name="maintainableReference">
         ///     Contains the identifiers of the structures to returns, can include wildcarded
         ///     values (null indicates a wildcard).

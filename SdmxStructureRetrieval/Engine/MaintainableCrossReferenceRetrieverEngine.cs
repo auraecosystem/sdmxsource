@@ -36,6 +36,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
+    /// <summary>
+    /// Class Maintainable Cross Reference Retriever Engine.
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Engine.IMaintainableCrossReferenceRetrieverEngine" />
     public class MaintainableCrossReferenceRetrieverEngine : IMaintainableCrossReferenceRetrieverEngine
     {
         /// <summary>

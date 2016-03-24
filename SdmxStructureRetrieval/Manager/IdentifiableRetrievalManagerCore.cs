@@ -50,6 +50,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private ISdmxObjectRetrievalManager _retrievalManager;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore"/> class.
+        /// </summary>
         public IdentifiableRetrievalManagerCore()
         {
         }
@@ -80,8 +83,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The _retrieval manager
+        /// Gets or sets the retrieval manager.
         /// </summary>
+        /// <value>The retrieval manager.</value>
         protected ISdmxObjectRetrievalManager RetrievalManager
         {
             get
@@ -105,6 +109,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The <see cref="IAgency" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="id"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxReferenceException">
+        ///     If the object is not of expected type 
+        /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public virtual IAgency GetAgency(string id)
         {
             if (id == null)
@@ -144,6 +152,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="CrossReferenceException">
         ///     if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
         {
             var identifiableObject = this.GetIdentifiableObject((IStructureReference)crossReference);
@@ -161,17 +170,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     Object can not be resolved or if it is not of type T
         /// </summary>
         /// <typeparam name="T">
-        ///     Generic type parameter.
+        ///     The identifiable type.
         /// </typeparam>
         /// <param name="crossReference">
         ///     Cross-reference object
         /// </param>
         /// <returns>
-        ///     The <see cref="T" /> .
+        ///     The <typeparamref name="T"/>
         /// </returns>
         /// <exception cref="CrossReferenceException">
         ///     if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(ICrossReference crossReference)
         {
             var identifiable = this.GetIdentifiableObject(crossReference);
@@ -200,6 +210,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="SdmxReferenceException">
         ///     If the object is not of type <typeparamref name="T" />
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(IStructureReference crossReference)
         {
             var identifiable = this.GetIdentifiableObject(crossReference);
@@ -228,6 +239,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The <see cref="IIdentifiableObject" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="crossReference"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public IIdentifiableObject GetIdentifiableObject(IStructureReference crossReference)
         {
             if (crossReference == null)

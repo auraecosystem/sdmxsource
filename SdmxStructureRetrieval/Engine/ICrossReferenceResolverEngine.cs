@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///     Gets a Dictionary of <see cref="IIdentifiableObject" /> alongside any cross references they declare that could not
         ///     be found in the set of
         ///     <paramref name="beans" />
-        ///     provided, and the <paramref name="retrievalManager" /> (if given).
+        ///     provided, and the <paramref name="identifiableRetrievalManager" /> (if given).
         ///     <p />
         ///     <b>NOTE :</b>An empty Map is returned if all cross references are present.
         /// </summary>
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <summary>
         ///     Returns a set of IdentifiableBeans that are directly referenced from this registration
         /// </summary>
-        /// <param name="registation">
+        /// <param name="registration">
         ///     - the registration to resolve the references for
         /// </param>
         /// <param name="provRetrievalManager">
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///     a set of IdentifiableBeans that are directly referenced from this registration
         /// </returns>
         ISet<IIdentifiableObject> ResolveReferences(
-            IRegistrationObject registation, 
+            IRegistrationObject registration, 
             IProvisionRetrievalManager provRetrievalManager);
 
         /// <summary>

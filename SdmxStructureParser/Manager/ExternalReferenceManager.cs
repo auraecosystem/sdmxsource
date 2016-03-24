@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="isLenient">
         ///     Lenient.behavior against exception
         /// </param>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="SdmxSemmanticException">
         ///     External Structure Not Found A tUri
         /// </exception>
         private static void AddException(IMaintainableObject maintBean, bool isLenient)

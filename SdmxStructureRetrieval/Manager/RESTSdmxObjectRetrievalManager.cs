@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
@@ -54,34 +55,34 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         ///     The log.
         /// </summary>
-        private readonly string _restURL;
+        private readonly string _restUrl;
 
         /// <summary>
         ///     The data location factory
         /// </summary>
-        private readonly IReadableDataLocationFactory rdlFactory;
+        private readonly IReadableDataLocationFactory _rdlFactory;
 
         /// <summary>
         ///     The structure parsing manager
         /// </summary>
-        private readonly IStructureParsingManager spm;
+        private readonly IStructureParsingManager _structureParsingManager;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTSdmxObjectRetrievalManager" /> class.
         /// </summary>
         /// <param name="restUrl">The REST URL string.</param>
         /// <param name="restQueryBuilder">The rest query builder.</param>
-        /// <param name="spm">The structure parsing manager.</param>
+        /// <param name="structureParsingManager">The structure parsing manager.</param>
         /// <param name="rdlFactory">The readable-data location factory.</param>
         /// <exception cref="System.ArgumentNullException">
         ///     restQueryBuilder
         ///     or
-        ///     <paramref name="spm" />
+        ///     <paramref name="structureParsingManager" />
         /// </exception>
         public RESTSdmxObjectRetrievalManager(
             string restUrl, 
             IStructureQueryBuilder<string> restQueryBuilder, 
-            IStructureParsingManager spm, 
+            IStructureParsingManager structureParsingManager, 
             IReadableDataLocationFactory rdlFactory)
         {
             if (restQueryBuilder == null)
@@ -89,46 +90,43 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException("restQueryBuilder");
             }
 
-            if (spm == null)
+            if (structureParsingManager == null)
             {
-                throw new ArgumentNullException("spm");
+                throw new ArgumentNullException("structureParsingManager");
             }
 
-            this._restURL = restUrl;
+            this._restUrl = restUrl;
             this._restQueryBuilder = restQueryBuilder;
-            this.spm = spm;
-            this.rdlFactory = rdlFactory ?? new ReadableDataLocationFactory();
+            this._structureParsingManager = structureParsingManager;
+            this._rdlFactory = rdlFactory ?? new ReadableDataLocationFactory();
         }
 
         /// <summary>
-        ///     gets the rest url
+        /// Gets the rest URL.
         /// </summary>
-        public string RestURL
+        /// <value>The rest URL.</value>
+        public string RestUrl
         {
             get
             {
-                return this._restURL;
+                return this._restUrl;
             }
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
-        ///     argument.
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
+        /// argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
-        /// ///
-        /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
-        /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
-        /// </returns>
+        /// <typeparam name="T">The maintainable type</typeparam>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">If true then the latest version is returned, regardless of whether version information is supplied</param>
+        /// <returns>The set of <see cref="IMaintainableObject" /> .</returns>
+        /// <exception cref="CrossReferenceException">- If the structure document references structures that can not be resolved</exception>
+        /// <exception cref="SdmxSemmanticException">- If the structure message is syntactically correct, but the content is illegal</exception>
+        /// <exception cref="SdmxSyntaxException">- If the structure message is syntactically invalid</exception>
+        /// <exception cref="InvalidCastException">An element in the sequence cannot be cast to type .</exception>
         public override ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
@@ -136,15 +134,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
 
-            IStructureReference sRef = new StructureReferenceImpl(maintainableReference, type);
+            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = returnStub
                                                    ? StructureQueryDetail.GetFromEnum(
                                                        StructureQueryDetailEnumType.AllStubs)
                                                    : StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, returnLatest);
-            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, returnLatest);
+            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -165,6 +163,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     This method exists only for compatibility reasons with Java implementation of this interface which uses raw
         ///     types and unchecked generics.
         /// </remarks>
+        /// <exception cref="CrossReferenceException">
+        ///     - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
+        /// <exception cref="SdmxSyntaxException">
+        ///     - If the structure message is syntactically invalid
+        /// </exception>
         public override ISet<T> GetMaintainableObjects<T>(
             Type maintainableInterface, 
             IMaintainableRefObject maintainableReference)
@@ -172,12 +179,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             // TODO implement.
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
 
-            IStructureReference sRef = new StructureReferenceImpl(maintainableReference, type);
+            IStructureReference structureReference = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
-            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, false);
+            return new HashSet<T>(this.GetMaintainables(query).GetMaintainables(structureReference.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -185,13 +192,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="restquery">The REST structure query.</param>
         /// <returns>the maintainable that match the <paramref name="restquery" /></returns>
-        public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
+        /// <exception cref="SdmxSyntaxException">
+        ///     - If the structure message is syntactically invalid
+        /// </exception>
+        /// <exception cref="CrossReferenceException">
+        ///     - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
+        public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
-            string restQuery = this._restURL + "/" + this._restQueryBuilder.BuildStructureQuery(_sQuery);
+            string restQuery = this._restUrl + "/" + this._restQueryBuilder.BuildStructureQuery(restquery);
 
-            using (IReadableDataLocation rdl = this.rdlFactory.GetReadableDataLocation(restQuery))
+            using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(restQuery))
             {
-                return this.spm.ParseStructures(rdl).GetStructureObjects(false);
+                return this._structureParsingManager.ParseStructures(rdl).GetStructureObjects(false);
             }
         }
 
@@ -208,8 +224,17 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     Returns a <see cref="ISdmxObjects" /> container containing all the Maintainable Objects that match the query
         ///     parameters as defined by the <paramref name="structureReference" />.
         /// </returns>
+        /// <exception cref="SdmxSyntaxException">
+        ///     - If the structure message is syntactically invalid
+        /// </exception>
+        /// <exception cref="CrossReferenceException">
+        ///     - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
         public override ISdmxObjects GetSdmxObjects(
-            IStructureReference sRef, 
+            IStructureReference structureReference, 
             ResolveCrossReferences resolveCrossReferences)
         {
             StructureReferenceDetail refDetail;
@@ -224,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, structureReference, false);
             return this.GetMaintainables(query);
         }
     }
