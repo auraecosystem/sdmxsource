@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="StructureQueryBuilderRest.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxQueryBuilder.
-// 
 //     SdmxQueryBuilder is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxQueryBuilder is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxQueryBuilder.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,21 +36,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #endregion
 
     /// <summary>
-    /// TODO
+    ///     StructureQueryBuilderRest class
     /// </summary>
     public class StructureQueryBuilderRest : IStructureQueryBuilder<string>
     {
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Builds a StructureQuery that matches the passed in format
+        ///     Builds a StructureQuery that matches the passed in format
         /// </summary>
         /// <param name="structureQuery">
-        /// The query
+        ///     The query
         /// </param>
         /// <returns>
-        /// The string
+        ///     The string
         /// </returns>
         public string BuildStructureQuery(IRestStructureQuery structureQuery)
         {
@@ -65,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 throw new ArgumentNullException("structureQuery");
             }
 
-            string returnUrl = "";
+            string returnUrl = string.Empty;
 
             // the ChangeStarsToNull is needed because of a bug in SdmxSource 1.1.4 Java (and possibly in 1.2.3). 
             // Test TestQueryBuilder.TestRestStructureQueryRoundTrip
@@ -121,24 +112,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             string concat = "?";
             if (structureQueryMetadata.SpecificStructureReference != null)
             {
-                returnUrl += concat + "references=" + structureQueryMetadata.SpecificStructureReference.UrnClass.ToLower();
+                returnUrl += concat + "references="
+                             + structureQueryMetadata.SpecificStructureReference.UrnClass.ToLower();
                 concat = "&";
             }
             else if (structureQueryMetadata.StructureReferenceDetail != null)
             {
-                returnUrl += concat + "references=" + structureQueryMetadata.StructureReferenceDetail.ToString();
+                returnUrl += concat + "references=" + structureQueryMetadata.StructureReferenceDetail;
                 concat = "&";
             }
 
             if (structureQueryMetadata.StructureQueryDetail != null)
             {
-                returnUrl += concat + "detail=" + structureQueryMetadata.StructureQueryDetail.ToString();
+                returnUrl += concat + "detail=" + structureQueryMetadata.StructureQueryDetail;
                 concat = "&";
             }
 
             return returnUrl;
         }
-
-        #endregion
     }
 }

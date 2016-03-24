@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="RegistryInterfaceWriterV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -50,10 +44,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     public class RegistryInterfaceWriterV2 : RegistryInterfaceWriterBaseV2, IStructureWriterEngine
     {
-        #region Fields
-
         /// <summary>
-        /// The _close XML writer
+        ///     The _close XML writer
         /// </summary>
         private readonly bool _closeXmlWriter;
 
@@ -62,22 +54,24 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private IRegistryInfo _registryInterface;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryInterfaceWriterV2"/> class
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class
         /// </summary>
         /// <param name="writer">
-        /// The output stream to actually perform the writing
+        ///     The output stream to actually perform the writing
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// writer is null
+        ///     writer is null
         /// </exception>
+        /// <exception cref="ArgumentException">Cannot write to stream.</exception>
         public RegistryInterfaceWriterV2(Stream writer)
             : this(XmlWriter.Create(writer))
         {
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
             if (!writer.CanWrite)
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
@@ -87,10 +81,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryInterfaceWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         public RegistryInterfaceWriterV2(XmlWriter writer)
             : this(writer, null)
@@ -98,13 +92,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryInterfaceWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
@@ -112,16 +106,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             this.HeaderRetrievalManager = new HeaderRetrievalManager();
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// This is the main method of the class and is used to write the <see cref="IRegistryInfo"/>
-        ///     to the <see cref="System.Xml.XmlTextWriter"/> given in the constructor
+        ///     This is the main method of the class and is used to write the <see cref="IRegistryInfo" />
+        ///     to the <see cref="System.Xml.XmlTextWriter" /> given in the constructor
         /// </summary>
         /// <param name="registryInterface">
-        /// The <see cref="IRegistryInfo"/> object we want to write
+        ///     The <see cref="IRegistryInfo" /> object we want to write
         /// </param>
         public void WriteRegistryInterface(IRegistryInfo registryInterface)
         {
@@ -160,13 +150,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Writes the <paramref name="maintainableObject"/> out to the output location in the format specified by the implementation
+        ///     Writes the <paramref name="maintainableObject" /> out to the output location in the format specified by the
+        ///     implementation
         /// </summary>
         /// <param name="maintainableObject">
-        /// The maintainableObject.
+        ///     The maintainableObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public void WriteStructure(IMaintainableObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
             IRegistryInfo registry = new RegistryInfo();
@@ -175,18 +172,32 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Writes the sdmxObjects to the output location in the format specified by the implementation
+        ///     Writes the sdmxObjects to the output location in the format specified by the implementation
         /// </summary>
         /// <param name="sdmxObjects">
-        /// SDMX objects
+        ///     SDMX objects
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             IRegistryInfo registry = new RegistryInfo();
-            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
+            registry.QueryStructureResponse = new QueryStructureResponseInfo
+                                                  {
+                                                      Structure = sdmxObjects.MutableObjects, 
+                                                      StatusMessage =
+                                                          new StatusMessageInfo
+                                                              {
+                                                                  Status =
+                                                                      Status
+                                                                      .Success
+                                                              }
+                                                  };
             this.WriteRegistryInterface(registry);
         }
-
-        #endregion
     }
 }

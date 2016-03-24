@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureHeaderXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,26 +34,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType;
 
     /// <summary>
     ///     structures the header xml bean builder.
     /// </summary>
     public class StructureHeaderXmlBuilder : IBuilder<HeaderType, IHeader>
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// builds the from.
+        ///     builds the from.
         /// </param>
         /// <returns>
-        /// The <see cref="HeaderType"/>.
+        ///     The <see cref="HeaderType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual HeaderType Build(IHeader buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var headerType = new HeaderType();
             string value = buildFrom.Id;
             if (!string.IsNullOrWhiteSpace(value))
@@ -139,18 +137,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             return headerType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// builds the contact.
+        ///     builds the contact.
         /// </summary>
         /// <param name="contactType">
-        /// contacts the type.
+        ///     contacts the type.
         /// </param>
         /// <param name="contact">
-        /// The contact.
+        ///     The contact.
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
@@ -205,13 +199,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         }
 
         /// <summary>
-        /// copies the party.
+        ///     copies the party.
         /// </summary>
         /// <param name="source">
-        /// The source.
+        ///     The source.
         /// </param>
         /// <param name="partyType">
-        /// The destination.
+        ///     The destination.
         /// </param>
         private static void CopyParty(IParty source, PartyType partyType)
         {
@@ -236,16 +230,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         }
 
         /// <summary>
-        /// Copies the text.
+        ///     Copies the text.
         /// </summary>
         /// <param name="source">
-        /// The source.
+        ///     The source.
         /// </param>
         /// <param name="destination">
-        /// The destination.
+        ///     The destination.
         /// </param>
-        private static void CopyText(
-            IEnumerable<ITextTypeWrapper> source, ICollection<TextType> destination)
+        private static void CopyText(IEnumerable<ITextTypeWrapper> source, ICollection<TextType> destination)
         {
             if (source != null)
             {
@@ -255,7 +248,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 }
             }
         }
-
-        #endregion
     }
 }

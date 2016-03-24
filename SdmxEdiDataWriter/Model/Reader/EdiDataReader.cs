@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiDataReader.cs" company="EUROSTAT">
 //   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -46,59 +40,30 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     /// </summary>
     public class EdiDataReader : EdiAbstractPositionalReader, IEdiDataReader
     {
-        #region Fields
-
         /// <summary>
         ///     The document position.
         /// </summary>
         private readonly IEdiDocumentPosition _documentPosition;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiDataReader"/> class.
+        ///     Initializes a new instance of the <see cref="EdiDataReader" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="documentPosition">
-        /// The document position.
+        ///     The document position.
         /// </param>
         /// <param name="ediMetadata">
-        /// The EDI metadata.
+        ///     The EDI metadata.
         /// </param>
-        public EdiDataReader(IReadableDataLocation dataFile, IEdiDocumentPosition documentPosition, IEdiMetadata ediMetadata)
+        public EdiDataReader(
+            IReadableDataLocation dataFile, 
+            IEdiDocumentPosition documentPosition, 
+            IEdiMetadata ediMetadata)
             : base(dataFile, documentPosition, ediMetadata)
         {
             this._documentPosition = documentPosition;
-        }
-
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the data set header for the data that this reader is reading.
-        /// </summary>
-        /// <value>
-        ///     The data set header object.
-        /// </value>
-        public IDatasetHeader DataSetHeaderObject
-        {
-            get
-            {
-                string datasetId = this._documentPosition.DatasetId;
-                DatasetAction datasetAction = this._documentPosition.DatasetAction;
-                string dsdId = this._documentPosition.DataStructureIdentifier;
-
-                IStructureReference dsdRef = new StructureReferenceImpl(this.MessageAgency, dsdId, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Dsd);
-
-                IDatasetStructureReference structureReference = new DatasetStructureReferenceCore(dsdRef);
-
-                return new DatasetHeaderCore(datasetId, datasetAction, structureReference);
-            }
         }
 
         /// <summary>
@@ -116,6 +81,32 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
+        ///     Gets the data set header for the data that this reader is reading.
+        /// </summary>
+        /// <value>
+        ///     The data set header object.
+        /// </value>
+        public IDatasetHeader DataSetHeaderObject
+        {
+            get
+            {
+                string datasetId = this._documentPosition.DatasetId;
+                DatasetAction datasetAction = this._documentPosition.DatasetAction;
+                string dsdId = this._documentPosition.DataStructureIdentifier;
+
+                IStructureReference dsdRef = new StructureReferenceImpl(
+                    this.MessageAgency, 
+                    dsdId, 
+                    MaintainableObject.DefaultVersion, 
+                    SdmxStructureEnumType.Dsd);
+
+                IDatasetStructureReference structureReference = new DatasetStructureReferenceCore(dsdRef);
+
+                return new DatasetHeaderCore(datasetId, datasetAction, structureReference);
+            }
+        }
+
+        /// <summary>
         ///     Gets the missing value.
         /// </summary>
         /// <value>
@@ -129,15 +120,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="managed">
-        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
         ///     unmanaged resources.
         /// </param>
         protected override void Dispose(bool managed)
@@ -149,7 +136,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 
             base.Dispose(managed);
         }
-
-        #endregion
     }
 }

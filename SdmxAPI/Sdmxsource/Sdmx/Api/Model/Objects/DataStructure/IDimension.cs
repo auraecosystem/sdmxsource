@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDimension.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,16 +36,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     /// <summary>
     ///     Represents an SDMX Dimensions in a Data Structure.
     ///     <p />
-    ///     Each break down described above is an example of a dimension, which links semantic with codeded/uncodeed values.
+    ///     Each break down described above is an example of a dimension, which links semantic with coded/uncoded values.
     ///     <p />
-    ///     A dimension defines the semantic using a (<c>IConceptObject</c>, and the representation using either (<c>ICodelistObject</c>
+    ///     A dimension defines the semantic using a (<c>IConceptObject</c>, and the representation using either (
+    ///     <c>ICodelistObject</c>
     ///     a <c>ITextFormat</c> or just free text)
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IComponent" />
+    /// <seealso cref="System.IComparable{IDimension}" />
     public interface IDimension : IComponent, IComparable<IDimension>
     {
-        // $$$ string TIME_DIMENSION_FIXED_ID = "TIME_PERIOD";
-        #region Public Properties
-
         /// <summary>
         ///     Gets cross references to the concept(s) that are defining the role of this dimension. The list is a copy of the
         ///     underlying list.
@@ -91,6 +85,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <value> </value>
         bool TimeDimension { get; }
 
-        #endregion
+        // $$$ string TIME_DIMENSION_FIXED_ID = "TIME_PERIOD";
     }
 }

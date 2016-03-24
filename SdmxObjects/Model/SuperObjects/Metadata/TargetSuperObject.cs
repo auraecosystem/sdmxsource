@@ -1,118 +1,85 @@
-﻿/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using System.Collections.Generic;
-
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
-/**
- * Target contains a set of target reference values which when taken together,
- * identify the object or objects to which the reported metadata apply.
- */
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
+﻿// -----------------------------------------------------------------------
+// <copyright file="TargetSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-02-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
     /// <summary>
-    /// TargetSuperObject
+    ///     TargetSuperObject class
     /// </summary>
     public class TargetSuperObject : SuperObject, ITargetSuperObject
     {
-        #region Fields
+        /// <summary>
+        ///     The built from
+        /// </summary>
+        private readonly ITarget _builtFrom;
 
         /// <summary>
-        /// The reference values
+        ///     The reference values
         /// </summary>
         private readonly IList<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
 
         /// <summary>
-        /// The built from
-        /// </summary>
-        private readonly ITarget _builtFrom; 
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TargetSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="TargetSuperObject" /> class.
         /// </summary>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        public TargetSuperObject(ITarget builtFrom,
-                IIdentifiableRetrievalManager retrievalManager)
+        public TargetSuperObject(ITarget builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
             this._builtFrom = builtFrom;
-            foreach (IReferenceValue rvBean in builtFrom.ReferenceValues)
+            foreach (IReferenceValue rvbean in builtFrom.ReferenceValues)
             {
-                _referenceValues.Add(new ReferenceValueSuperObject(rvBean, retrievalManager));
+                this._referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
             }
-        } 
-
-        #endregion
-
-        #region Public Properties
+        }
 
         /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public new ITarget BuiltFrom
         {
-            get { return _builtFrom; }
+            get
+            {
+                return this._builtFrom;
+            }
         }
 
         /// <summary>
-        /// Gets the id.
-        /// </summary>
-        public string Id
-        {
-            get { return _builtFrom.Id; }
-        }
-
-        /// <summary>
-        /// Gets the reference values.
-        /// </summary>
-        public IList<IReferenceValueSuperObject> ReferenceValues
-        {
-            get { return new List<IReferenceValueSuperObject>(_referenceValues); }
-        }
-
-        /// <summary>
-        /// Gets the composite objects.
+        ///     Gets the composite objects.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The composite objects.
         /// </value>
         public new ISet<IMaintainableObject> CompositeObjects
         {
@@ -120,9 +87,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                if (_referenceValues != null)
+                if (this._referenceValues != null)
                 {
-                    foreach (IReferenceValueSuperObject referenceValue in _referenceValues)
+                    foreach (IReferenceValueSuperObject referenceValue in this._referenceValues)
                     {
                         foreach (IMaintainableObject co in referenceValue.CompositeObjects)
                         {
@@ -130,11 +97,31 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                         }
                     }
                 }
-                return returnSet;
 
+                return returnSet;
             }
         }
-        
-        #endregion
+
+        /// <summary>
+        ///     Gets the id.
+        /// </summary>
+        public string Id
+        {
+            get
+            {
+                return this._builtFrom.Id;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the reference values.
+        /// </summary>
+        public IList<IReferenceValueSuperObject> ReferenceValues
+        {
+            get
+            {
+                return new List<IReferenceValueSuperObject>(this._referenceValues);
+            }
+        }
     }
 }

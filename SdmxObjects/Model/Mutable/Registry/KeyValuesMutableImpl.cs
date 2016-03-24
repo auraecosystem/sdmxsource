@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="KeyValuesMutableImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,48 +32,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The key values mutable impl.
+    ///     The key values mutable impl.
     /// </summary>
     [Serializable]
     public class KeyValuesMutableImpl : MutableCore, IKeyValuesMutable
     {
-        #region Fields
-
         /// <summary>
-        ///   The itime range.
+        ///     The cascade list.
         /// </summary>
-        private ITimeRangeMutableObject timeRange;
+        private IList<string> _cascadeList;
 
         /// <summary>
-        ///   The cascade list.
+        ///     The id.
         /// </summary>
-        private IList<string> cascadeList;
+        private string _id;
 
         /// <summary>
-        ///   The id.
+        ///     The itime range.
         /// </summary>
-        private string id;
+        private ITimeRangeMutableObject _timeRange;
 
         /// <summary>
-        ///   The values.
+        ///     The values.
         /// </summary>
-        private IList<string> values;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private IList<string> _values;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="KeyValuesMutableImpl" /> class.
+        ///     Initializes a new instance of the <see cref="KeyValuesMutableImpl" /> class.
         /// </summary>
         public KeyValuesMutableImpl()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
-            this.values = new List<string>();
-            this.cascadeList = new List<string>();
+            this._values = new List<string>();
+            this._cascadeList = new List<string>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -87,175 +74,177 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyValuesMutableImpl"/> class.
+        ///     Initializes a new instance of the <see cref="KeyValuesMutableImpl" /> class.
         /// </summary>
         /// <param name="immutable">
-        /// The immutable. 
+        ///     The immutable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="immutable"/> is <see langword="null" />.</exception>
         public KeyValuesMutableImpl(IKeyValues immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
-            this.values = new List<string>(immutable.Values);
-            this.cascadeList = new List<string>();
-            this.id = immutable.Id;
-            
-            foreach (string each in this.values)
+            if (immutable == null)
+            {
+                throw new ArgumentNullException("immutable");
+            }
+
+            this._values = new List<string>(immutable.Values);
+            this._cascadeList = new List<string>();
+            this._id = immutable.Id;
+
+            foreach (string each in this._values)
             {
                 if (immutable.IsCascadeValue(each))
                 {
-                    this.cascadeList.Add(each);
+                    this._cascadeList.Add(each);
                 }
             }
 
             if (immutable.TimeRange != null)
             {
-                this.timeRange = new TimeRangeMutableCore(immutable.TimeRange);
+                this._timeRange = new TimeRangeMutableCore(immutable.TimeRange);
             }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyValuesMutableImpl"/> class.
+        ///     Initializes a new instance of the <see cref="KeyValuesMutableImpl" /> class.
         /// </summary>
         /// <param name="keyValueType">
-        /// The key value type. 
+        ///     The key value type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyValueType"/> is <see langword="null" />.</exception>
         public KeyValuesMutableImpl(ComponentValueSetType keyValueType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
-            this.values = new List<string>();
-            this.cascadeList = new List<string>();
+            if (keyValueType == null)
+            {
+                throw new ArgumentNullException("keyValueType");
+            }
 
-            this.id = keyValueType.id;
+            this._values = new List<string>();
+            this._cascadeList = new List<string>();
+
+            this._id = keyValueType.id;
 
             if (keyValueType.Value != null)
             {
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
-                    this.values.Add(dataKeyType.TypedValue);
+                    this._values.Add(dataKeyType.TypedValue);
                     if (dataKeyType.cascadeValues)
                     {
-                        this.cascadeList.Add(dataKeyType.TypedValue);
+                        this._cascadeList.Add(dataKeyType.TypedValue);
                     }
                 }
             }
 
             if (keyValueType.TimeRange != null)
             {
-                this.timeRange = new TimeRangeMutableCore(keyValueType.TimeRange);
+                this._timeRange = new TimeRangeMutableCore(keyValueType.TimeRange);
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the cascade.
+        ///     Gets the cascade.
         /// </summary>
         public virtual IList<string> Cascade
         {
             get
             {
-                return this.cascadeList;
+                return this._cascadeList;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the id.
+        ///     Gets or sets the id.
         /// </summary>
         public virtual string Id
         {
             get
             {
-                return this.id;
+                return this._id;
             }
 
             set
             {
-                this.id = value;
+                this._id = value;
             }
         }
 
         /// <summary>
-        ///   Gets the key values.
+        ///     Gets the key values.
         /// </summary>
         public virtual IList<string> KeyValues
         {
             get
             {
-                return this.values;
+                return this._values;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the time range.
+        ///     Gets or sets the time range.
         /// </summary>
         public virtual ITimeRangeMutableObject TimeRange
         {
             get
             {
-                return this.timeRange;
+                return this._timeRange;
             }
 
             set
             {
-                this.timeRange = value;
+                this._timeRange = value;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add cascade.
+        ///     The add cascade.
         /// </summary>
         /// <param name="value">
-        /// The value. 
+        ///     The value.
         /// </param>
         public virtual void AddCascade(string value)
         {
-            if (this.cascadeList == null)
+            if (this._cascadeList == null)
             {
-                this.cascadeList = new List<string>();
+                this._cascadeList = new List<string>();
             }
 
-            this.cascadeList.Add(value);
+            this._cascadeList.Add(value);
         }
 
         /// <summary>
-        /// The add value.
+        ///     The add value.
         /// </summary>
         /// <param name="value">
-        /// The value. 
+        ///     The value.
         /// </param>
         public virtual void AddValue(string value)
         {
-            if (this.values == null)
+            if (this._values == null)
             {
-                this.values = new List<string>();
+                this._values = new List<string>();
             }
 
             if (value != null)
             {
-                this.values.Add(value);
+                this._values.Add(value);
             }
         }
 
         /// <summary>
-        /// The is cascade value.
+        ///     The is cascade value.
         /// </summary>
         /// <param name="value">
-        /// The value. 
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public virtual bool IsCascadeValue(string value)
         {
-            return this.cascadeList.Contains(value);
+            return this._cascadeList.Contains(value);
         }
-
-        #endregion
     }
 }

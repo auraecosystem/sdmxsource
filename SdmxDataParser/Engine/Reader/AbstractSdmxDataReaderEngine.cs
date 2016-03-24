@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="AbstractSdmxDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2015-07-02
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Date Created : 2014-05-16
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParser.
-// 
 //     SdmxDataParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -48,37 +42,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The abstract SDMX data reader engine.
     /// </summary>
     public abstract class AbstractSdmxDataReaderEngine : AbstractDataReaderEngine
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(AbstractSdmxDataReaderEngine));
 
-        #endregion
-
-        #region Fields
-
-        /// <summary>
-        /// The XML reader builder
-        /// </summary>
-        private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
-
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
-        private readonly IDictionary<string, string> _conceptToComponentId = new Dictionary<string, string>(StringComparer.Ordinal);
+        private readonly IDictionary<string, string> _conceptToComponentId =
+            new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _is two point one
         /// </summary>
         private readonly bool _isTwoPointOne;
+
+        /// <summary>
+        ///     The XML reader builder
+        /// </summary>
+        private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
 
         /// <summary>
         ///     The _flat observation
@@ -120,41 +110,38 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private Stream _runAheadParserInputStream;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="objectRetrieval">
-        /// The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
+        ///     The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
         ///     reader engine is reading.  This can be null if there is only one relevant DSD - in which case the
-        ///     <paramref name="defaultDsd"/> should be provided.
+        ///     <paramref name="defaultDsd" /> should be provided.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the <paramref name="objectRetrieval"/> is null, or
+        ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        protected AbstractSdmxDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        protected AbstractSdmxDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            ISdmxObjectRetrievalManager objectRetrieval, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
-            this._isTwoPointOne = SdmxMessageUtil.GetSchemaVersion(dataLocation) == SdmxSchemaEnumType.VersionTwoPointOne;
+            this._isTwoPointOne = SdmxMessageUtil.GetSchemaVersion(dataLocation)
+                                  == SdmxSchemaEnumType.VersionTwoPointOne;
         }
-
-        #endregion
-
-        #region Enums
 
         /// <summary>
         ///     The last call.
@@ -192,10 +179,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             NextSeries
         }
 
-        #endregion
-
-        #region Properties
-
         /// <summary>
         ///     Gets or sets the group identifier.
         /// </summary>
@@ -230,6 +213,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
+        ///     Gets a value indicating whether [no series].
+        /// </summary>
+        /// <value>
+        ///     <c>true</c> if [no series]; otherwise, <c>false</c>.
+        /// </value>
+        protected bool NoSeries
+        {
+            get
+            {
+                return this._noSeries;
+            }
+        }
+
+        /// <summary>
         ///     Gets the parser.
         /// </summary>
         /// <value>
@@ -258,24 +255,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets a value indicating whether [no series].
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if [no series]; otherwise, <c>false</c>.
-        /// </value>
-        protected bool NoSeries
-        {
-            get
-            {
-                return this._noSeries;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
         ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
         ///     back to -1)
         /// </summary>
@@ -292,12 +271,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._parser = this._xmlReaderBuilder.Build(this._parseInputStream);
                 this._runAheadParserInputStream = this.DataLocation.InputStream;
                 this._runAheadParser = this._xmlReaderBuilder.Build(this._runAheadParserInputStream);
-                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(this._parser, this.DefaultDsd);
+                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(
+                    this._parser, 
+                    this.DefaultDsd);
                 this.Header = headerRetrievalManager.Header;
                 string dimensionAll = DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
 
                 // .NET Implementation note. Because we need to share the ProcessHeader with CrossSectionalDataReaderEngine
-                this._noSeries = this.Header.Structures.Any(reference => string.Equals(reference.DimensionAtObservation, dimensionAll));
+                this._noSeries =
+                    this.Header.Structures.Any(
+                        reference => string.Equals(reference.DimensionAtObservation, dimensionAll));
             }
             catch (XmlException e)
             {
@@ -307,18 +290,36 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed">
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
+        protected override void Dispose(bool managed)
+        {
+            if (managed)
+            {
+                this.CloseStreams();
+                if (this.DataLocation != null)
+                {
+                    this.DataLocation.Close();
+                    this.DataLocation = null;
+                }
+            }
 
-        #region Methods
+            base.Dispose(managed);
+        }
 
         /// <summary>
-        /// Gets the component identifier.
+        ///     Gets the component identifier.
         /// </summary>
         /// <param name="componentId">
-        /// The component identifier.
+        ///     The component identifier.
         /// </param>
         /// <returns>
-        /// The component ID.
+        ///     The component ID.
         /// </returns>
         protected string GetComponentId(string componentId)
         {
@@ -349,7 +350,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // If the last call was to read the next series, then we are reading the one after that, so move on,
                 // Otherwise, if we're not on a series, group, or obs as series, move on
                 if (this._lastCall == LastCall.NextSeries
-                    || (this.DatasetPositionInternal != Api.Constants.DatasetPosition.Series && this.DatasetPositionInternal != Api.Constants.DatasetPosition.Group
+                    || (this.DatasetPositionInternal != Api.Constants.DatasetPosition.Series
+                        && this.DatasetPositionInternal != Api.Constants.DatasetPosition.Group
                         && this.DatasetPositionInternal != Api.Constants.DatasetPosition.ObservationAsSeries))
                 {
                     if (!this.MoveNextKeyable())
@@ -368,10 +370,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                     return key;
                 }
-                else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                         || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                 {
                     var key = this.ProcessSeriesNode();
-                    this._flatObs = this.CurrentObs; // STORE THE OBSERVATION LOCALLY IN THIS CLASS THAT WAS CREATED AS PART OF GENERATING THE SERIES
+                    this._flatObs = this.CurrentObs;
+
+                    // STORE THE OBSERVATION LOCALLY IN THIS CLASS THAT WAS CREATED AS PART OF GENERATING THE SERIES
                     if (_log.IsDebugEnabled)
                     {
                         _log.Debug(key);
@@ -468,7 +473,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 // If a check was made to hasNextSeries, the parser may have moved forward to the next dataset,
-                if (this._lastCall != LastCall.HasNextDataSet && this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                if (this._lastCall != LastCall.HasNextDataSet
+                    && this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
                 {
                     return true;
                 }
@@ -505,7 +511,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             try
             {
-                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset && this._lastCall != LastCall.HasNextDataSet)
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset
+                    && this._lastCall != LastCall.HasNextDataSet)
                 {
                     return false;
                 }
@@ -514,7 +521,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // and this may not yet have been processed, in which case check to see if a call has been made to hasNextKeyable since the last 
                 // call to hasNextObservation
                 if (this._lastCall == LastCall.HasNextObs
-                    && (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                    && (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries
+                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
                         || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
                 {
                     return true;
@@ -522,7 +530,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                 while (this.Next(false))
                 {
-                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group
+                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group
                         || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
                     {
                         return true;
@@ -560,7 +569,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             try
             {
-                this.CurrentObs = null; // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
+                this.CurrentObs = null;
+
+                // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
 
                 // If we are at the end of the file, then return false, there is no point in processing anything
                 if (!this.HasNext)
@@ -612,13 +623,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Move to the next OBS.
+        ///     Move to the next OBS.
         /// </summary>
         /// <param name="includeObs">
-        /// if set to <c>true</c> [include OBS].
+        ///     if set to <c>true</c> [include OBS].
         /// </param>
         /// <returns>
-        /// True if it successfully moves to the next OBS; otherwise false;
+        ///     True if it successfully moves to the next OBS; otherwise false;
         /// </returns>
         protected abstract bool Next(bool includeObs);
 
@@ -631,13 +642,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         protected abstract IKeyable ProcessGroupNode();
 
         /// <summary>
-        /// Processes the OBS node.
+        ///     Processes the OBS node.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         /// <returns>
-        /// The <see cref="IObservation"/>.
+        ///     The <see cref="IObservation" />.
         /// </returns>
         protected abstract IObservation ProcessObsNode(XmlReader parser);
 
@@ -650,32 +661,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         protected abstract IKeyable ProcessSeriesNode();
 
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
-        /// </summary>
-        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
-        /// unmanaged resources.</param>
-        protected override void Dispose(bool managed)
-        {
-            if (managed)
-            {
-                this.CloseStreams();
-                if (this.DataLocation != null)
-                {
-                    this.DataLocation.Close();
-                    this.DataLocation = null;
-                }
-            }
-
-            base.Dispose(managed);
-        }
-
-        /// <summary>
-        /// Sets the current DSD.
+        ///     Sets the current DSD.
         /// </summary>
         /// <param name="currentDsd">
-        /// The current DSD.
+        ///     The current DSD.
         /// </param>
-        protected override void SetCurrentDsd(IDataStructureObject currentDsd)
+        protected override void SetCurrentDsd([ValidatedNotNull]IDataStructureObject currentDsd)
         {
             base.SetCurrentDsd(currentDsd);
             foreach (var component in currentDsd.Components)
@@ -709,7 +700,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._runAheadParserInputStream.Close();
             }
         }
-
-        #endregion
     }
 }

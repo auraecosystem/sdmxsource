@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SchemeMapMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,94 +32,88 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The scheme map mutable core.
+    ///     The scheme map mutable core.
     /// </summary>
     [Serializable]
     public abstract class SchemeMapMutableCore : NameableMutableCore, ISchemeMapMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The source ref.
+        ///     The source ref.
         /// </summary>
-        private IStructureReference sourceRef;
+        private IStructureReference _sourceRef;
 
         /// <summary>
-        ///   The target ref.
+        ///     The target ref.
         /// </summary>
-        private IStructureReference targetRef;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private IStructureReference _targetRef;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SchemeMapMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="SchemeMapMutableCore" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
-        public SchemeMapMutableCore(SdmxStructureType structureType)
+        protected SchemeMapMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SchemeMapMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="SchemeMapMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
-        public SchemeMapMutableCore(ISchemeMapObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected SchemeMapMutableCore(ISchemeMapObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             if (objTarget.SourceRef != null)
             {
-                this.sourceRef = objTarget.SourceRef.CreateMutableInstance();
+                this._sourceRef = objTarget.SourceRef.CreateMutableInstance();
             }
 
             if (objTarget.TargetRef != null)
             {
-                this.targetRef = objTarget.TargetRef.CreateMutableInstance();
+                this._targetRef = objTarget.TargetRef.CreateMutableInstance();
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the source ref.
+        ///     Gets or sets the source ref.
         /// </summary>
         public virtual IStructureReference SourceRef
         {
             get
             {
-                return this.sourceRef;
+                return this._sourceRef;
             }
 
             set
             {
-                this.sourceRef = value;
+                this._sourceRef = value;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the target ref.
+        ///     Gets or sets the target ref.
         /// </summary>
         public virtual IStructureReference TargetRef
         {
             get
             {
-                return this.targetRef;
+                return this._targetRef;
             }
 
             set
             {
-                this.targetRef = value;
+                this._targetRef = value;
             }
         }
-
-        #endregion
     }
 }

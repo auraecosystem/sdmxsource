@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodelistMapCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,52 +35,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CodeMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CodeMap;
-    using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeMapType;
+    using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeMapType;
 
     /// <summary>
-    ///   The codelist map core.
+    ///     The codelist map core.
     /// </summary>
     [Serializable]
     public class CodelistMapCore : ItemSchemeMapCore, ICodelistMapObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The src alias.
+        ///     The src alias.
         /// </summary>
-        private readonly string srcAlias;
+        private readonly string _srcAlias;
 
         /// <summary>
-        ///   The target alias.
+        ///     The target alias.
         /// </summary>
-        private readonly string targetAlias;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly string _targetAlias;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMapCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistMapCore(ICodelistMapMutableObject itemMutableObject, IStructureSetObject parent)
             : base(itemMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
         {
-            this.srcAlias = itemMutableObject.SrcAlias;
-            this.targetAlias = itemMutableObject.TargetAlias;
+            this._srcAlias = itemMutableObject.SrcAlias;
+            this._targetAlias = itemMutableObject.TargetAlias;
 
             if (itemMutableObject.TargetRef != null)
             {
@@ -113,18 +99,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMapCore" /> class.
         /// </summary>
         /// <param name="codelistMapType">
-        /// The codelist map type. 
+        ///     The codelist map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistMapCore(CodelistMapType codelistMapType, IStructureSetObject parent)
             : base(codelistMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
@@ -138,17 +125,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
                 foreach (CodeMap codeMap in codelistMapType.ItemAssociation)
                 {
-                    IItemMap item = new ItemMapCore(codeMap.GetTypedSource<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, codeMap.GetTypedTarget<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, this);
+                    IItemMap item =
+                        new ItemMapCore(
+                            codeMap.GetTypedSource<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, 
+                            codeMap.GetTypedTarget<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, 
+                            this);
                     this.AddInternalItem(item);
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
 
             try
@@ -166,29 +157,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMapCore" /> class.
         /// </summary>
         /// <param name="codeMapType">
-        /// The code map type. 
+        ///     The code map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodelistMapType codeMapType, IStructureSetObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodelistMapType codeMapType, 
+            IStructureSetObject parent)
             : base(
                 codeMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), 
-                codeMapType.id, 
+                codeMapType.PassNoNull("codeMapType").id, 
                 null, 
-                codeMapType.Name, 
-                codeMapType.Description, 
-                codeMapType.Annotations, 
+                codeMapType.PassNoNull("codeMapType").Name, 
+                codeMapType.PassNoNull("codeMapType").Description, 
+                codeMapType.PassNoNull("codeMapType").Annotations, 
                 parent)
         {
             try
@@ -219,8 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.HierarchicalCodelistRef.URN != null)
                     {
-                        this.SourceRef = new CrossReferenceImpl(
-                            this, codeMapType.HierarchicalCodelistRef.URN);
+                        this.SourceRef = new CrossReferenceImpl(this, codeMapType.HierarchicalCodelistRef.URN);
                     }
                     else
                     {
@@ -265,8 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 {
                     if (codeMapType.TargetHierarchicalCodelistRef.URN != null)
                     {
-                        this.TargetRef = new CrossReferenceImpl(
-                            this, codeMapType.TargetHierarchicalCodelistRef.URN);
+                        this.TargetRef = new CrossReferenceImpl(this, codeMapType.TargetHierarchicalCodelistRef.URN);
                     }
                     else
                     {
@@ -291,18 +282,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     foreach (CodeMapType codeMap in codeMapType.CodeMap)
                     {
                         IItemMap item = new ItemMapCore(
-                            codeMap.CodeAlias, codeMap.MapCodeRef, codeMap.MapTargetCodeRef, this);
+                            codeMap.CodeAlias, 
+                            codeMap.MapCodeRef, 
+                            codeMap.MapTargetCodeRef, 
+                            this);
                         this.AddInternalItem(item);
                     }
                 }
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
 
             try
@@ -315,61 +309,54 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the src alias.
+        ///     Gets the src alias.
         /// </summary>
         public virtual string SrcAlias
         {
             get
             {
-                return this.srcAlias;
+                return this._srcAlias;
             }
         }
-        
+
         /// <summary>
-        ///   Gets the target alias.
+        ///     Gets the target alias.
         /// </summary>
         public virtual string TargetAlias
         {
             get
             {
-                return this.targetAlias;
+                return this._targetAlias;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICodelistMapObject)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.srcAlias, that.SrcAlias))
+                if (!ObjectUtil.Equivalent(this._srcAlias, that.SrcAlias))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.srcAlias, that.TargetAlias))
+                if (!ObjectUtil.Equivalent(this._srcAlias, that.TargetAlias))
                 {
                     return false;
                 }
@@ -380,35 +367,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this.SourceRef == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Source");
+                throw new SdmxSemmanticException(
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "Source");
             }
 
             if (this.TargetRef == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Target");
+                throw new SdmxSemmanticException(
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "Target");
             }
 
             if (this.Items == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CodeMap");
+                throw new SdmxSemmanticException(
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "CodeMap");
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
     }
 }

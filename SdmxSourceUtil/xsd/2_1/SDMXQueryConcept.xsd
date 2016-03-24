@@ -89,7 +89,7 @@
 				<xs:sequence>
 					<xs:element name="Enumeration" type="common:CodelistReferenceType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Enumeration is used to query for a concept based on the codelist that is uses as the enumeration for its core representation.</xs:documentation>
+							<xs:documentation>Enumeration is used to query for a concept based on the codelist that is uses as The enumeration for its core representation.</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>

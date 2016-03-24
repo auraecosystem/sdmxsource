@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextTypeWrapperImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,46 +37,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
 
     /// <summary>
-    ///   The text type wrapper impl.
+    ///     The text type wrapper impl.
     /// </summary>
     [Serializable]
     public class TextTypeWrapperImpl : SdmxObjectCore, ITextTypeWrapper
     {
-        #region Fields
-
         /// <summary>
-        ///   The is html text.
+        ///     The is html text.
         /// </summary>
-        private readonly bool isHtmlText;
+        private readonly bool _isHtmlText;
 
         /// <summary>
-        ///   The locale.
+        ///     The locale.
         /// </summary>
-        private string locale;
+        private string _locale;
 
         /// <summary>
-        ///   The valueren.
+        ///     The valueren.
         /// </summary>
-        private string valueren;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM VALUES OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
+        private string _valueren;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="locale0">
-        /// The locale 0. 
+        ///     The locale 0.
         /// </param>
         /// <param name="valueren">
-        /// The valueren. 
+        ///     The valueren.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public TextTypeWrapperImpl(string locale0, string valueren, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
@@ -95,15 +80,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public TextTypeWrapperImpl(ITextTypeWrapperMutableObject textType, ISdmxObject parent)
             : base(textType, parent)
@@ -118,72 +103,96 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Name textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(Description textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
         public TextTypeWrapperImpl(XHTMLType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             // XPathNavigator cursor = textType.;
             this.Locale = textType.lang;
             this.Value = textType.Untyped.Value; // ??? cursor?
-            this.isHtmlText = true;
+            this._isHtmlText = true;
             this.Validate();
         }
 
@@ -192,17 +201,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType textType, ISdmxObject parent)
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
+        public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
@@ -213,34 +228,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextTypeWrapperImpl"/> class.
+        ///     Initializes a new instance of the <see cref="TextTypeWrapperImpl" /> class.
         /// </summary>
         /// <param name="textType">
-        /// The text type. 
+        ///     The text type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType textType, ISdmxObject parent)
+        /// <exception cref="ArgumentNullException"><paramref name="textType"/> is <see langword="null" />.</exception>
+        public TextTypeWrapperImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType textType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType), parent)
         {
+            if (textType == null)
+            {
+                throw new ArgumentNullException("textType");
+            }
+
             this.Locale = textType.lang;
             this.Value = textType.TypedValue;
             this.Validate();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets a value indicating whether html.
+        ///     Gets a value indicating whether html.
         /// </summary>
         public virtual bool Html
         {
             get
             {
-                return this.isHtmlText;
+                return this._isHtmlText;
             }
         }
 
@@ -249,59 +266,56 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets or sets the locale.
+        ///     Gets or sets the locale.
         /// </summary>
         public string Locale
         {
             get
             {
-                return this.locale;
+                return this._locale;
             }
 
             set
             {
-                if (!ObjectUtil.ValidString(locale))
+                if (!ObjectUtil.ValidString(this._locale))
                 {
-                    locale = "en";
+                    this._locale = "en";
                 }
-                //Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
-                locale = locale.Replace("_", "-");
-                this.locale = value;
+
+                // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
+                this._locale = this._locale.Replace("_", "-");
+                this._locale = value;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the value.
+        ///     Gets or sets the value.
         /// </summary>
         public string Value
         {
             get
             {
-                return this.valueren;
+                return this._valueren;
             }
 
             set
             {
                 if (value != null)
                 {
-                    this.valueren = value.Trim();
+                    this._valueren = value.Trim();
                 }
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -309,20 +323,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ITextTypeWrapper)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.locale, that.Locale))
+                if (!ObjectUtil.Equivalent(this._locale, that.Locale))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.valueren, that.Value))
+                if (!ObjectUtil.Equivalent(this._valueren, that.Value))
                 {
                     return false;
                 }
 
-                if (this.isHtmlText != that.Html)
+                if (this._isHtmlText != that.Html)
                 {
                     return false;
                 }
@@ -333,46 +348,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The get composites internal.
         /// </summary>
-        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        private void Validate()
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            if (string.IsNullOrWhiteSpace(this.locale))
-            {
-                // Default to english
-                this.locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
-            }
-
-            if (!ParseLocale(locale))
-            {
-                throw new SdmxSemmanticException("Illegal Locale: " + locale);
-            }
-
-            if (string.IsNullOrWhiteSpace(this.valueren))
-            {
-                throw new SdmxSemmanticException("Text Type can not have an empty string value");
-            }
+            return new HashSet<ISdmxObject>();
         }
 
         /// <summary>
-        ///   The parse locale.
+        ///     The parse locale.
         /// </summary>
+        /// <param name="locale">The locale.</param>
+        /// <returns>True if parse</returns>
         private bool ParseLocale(string locale)
         {
             try
             {
                 CultureInfo.GetCultureInfo(locale);
                 return true;
-
             }
             catch (CultureNotFoundException)
             {
@@ -380,18 +377,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-      	///////////////////////////////////////////////////////////////////////////////////////////////////
-	    ////////////COMPOSITES                           //////////////////////////////////////////////////
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
         /// <summary>
-        ///   The get composites internal.
+        ///     The validate.
         /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        private void Validate()
         {
-	    	return new HashSet<ISdmxObject>();
-	    }
+            if (string.IsNullOrWhiteSpace(this._locale))
+            {
+                // Default to english
+                this._locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
+            }
 
-        #endregion
+            if (!this.ParseLocale(this._locale))
+            {
+                throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
+            }
+
+            if (string.IsNullOrWhiteSpace(this._valueren))
+            {
+                throw new SdmxSemmanticException("Text Type can not have an empty string value");
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM VALUES OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

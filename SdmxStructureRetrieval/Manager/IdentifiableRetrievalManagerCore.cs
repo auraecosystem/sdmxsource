@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IdentifiableRetrievalManagerCore.cs" company="EUROSTAT">
 //   Date Created : 2014-04-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureRetrieval.
-// 
 //     SdmxStructureRetrieval is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureRetrieval is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureRetrieval.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -46,8 +40,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     /// </summary>
     public class IdentifiableRetrievalManagerCore : IIdentifiableRetrievalManager
     {
-        #region Fields
-
         /// <summary>
         ///     The _external reference retrieval manager. Warning can be null.
         /// </summary>
@@ -58,27 +50,28 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private ISdmxObjectRetrievalManager _retrievalManager;
 
-        #endregion
-
-        #region Constructors and Destructors
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore"/> class.
+        /// </summary>
         public IdentifiableRetrievalManagerCore()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore" /> class.
         /// </summary>
         /// <param name="externalReferenceRetrievalManager">
-        /// The external reference retrieval manager.
+        ///     The external reference retrieval manager.
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// <paramref name="retrievalManager"/> is null.
+        ///     <paramref name="retrievalManager" /> is null.
         /// </exception>
-        public IdentifiableRetrievalManagerCore(IExternalReferenceRetrievalManager externalReferenceRetrievalManager, ISdmxObjectRetrievalManager retrievalManager)
+        public IdentifiableRetrievalManagerCore(
+            IExternalReferenceRetrievalManager externalReferenceRetrievalManager, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
             if (retrievalManager == null)
             {
@@ -90,35 +83,43 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The _retrieval manager
+        /// Gets or sets the retrieval manager.
         /// </summary>
+        /// <value>The retrieval manager.</value>
         protected ISdmxObjectRetrievalManager RetrievalManager
         {
             get
             {
                 return this._retrievalManager;
             }
+
             set
             {
                 this._retrievalManager = value;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the agency.
+        ///     Gets the agency.
         /// </summary>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAgency"/>.
+        ///     The <see cref="IAgency" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="id"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxReferenceException">
+        ///     If the object is not of expected type 
+        /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public virtual IAgency GetAgency(string id)
         {
+            if (id == null)
+            {
+                throw new ArgumentNullException("id");
+            }
+
             string agencyId = id;
             string agencyParentId = AgencyScheme.DefaultScheme;
             int lastDotIdx = id.LastIndexOf('.');
@@ -129,24 +130,29 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 agencyId = id.Substring(lastDotIdx + 1);
             }
 
-            var structureReference = new StructureReferenceImpl(agencyParentId, AgencyScheme.FixedId, AgencyScheme.FixedVersion, SdmxStructureEnumType.AgencyScheme);
+            var structureReference = new StructureReferenceImpl(
+                agencyParentId, 
+                AgencyScheme.FixedId, 
+                AgencyScheme.FixedVersion, 
+                SdmxStructureEnumType.AgencyScheme);
 
             var agencyScheme = this.GetIdentifiableObject<IAgencyScheme>(structureReference);
             return agencyScheme != null ? agencyScheme.Items.FirstOrDefault(agency => agency.Id.Equals(agencyId)) : null;
         }
 
         /// <summary>
-        /// Resolves an identifiable reference
+        ///     Resolves an identifiable reference
         /// </summary>
         /// <param name="crossReference">
-        /// Cross-reference object
+        ///     Cross-reference object
         /// </param>
         /// <returns>
-        /// The <see cref="IIdentifiableObject"/> .
+        ///     The <see cref="IIdentifiableObject" /> .
         /// </returns>
         /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        ///     if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
         {
             var identifiableObject = this.GetIdentifiableObject((IStructureReference)crossReference);
@@ -159,22 +165,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
+        ///     Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
         ///     if either the
         ///     Object can not be resolved or if it is not of type T
         /// </summary>
         /// <typeparam name="T">
-        /// Generic type parameter. 
+        ///     The identifiable type.
         /// </typeparam>
         /// <param name="crossReference">
-        /// Cross-reference object
+        ///     Cross-reference object
         /// </param>
         /// <returns>
-        /// The <see cref="T"/> .
+        ///     The <typeparamref name="T"/>
         /// </returns>
         /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        ///     if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(ICrossReference crossReference)
         {
             var identifiable = this.GetIdentifiableObject(crossReference);
@@ -187,22 +194,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
+        ///     Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
         ///     if e
         ///     Object is not of type T
         /// </summary>
         /// <typeparam name="T">
-        /// Generic type parameter.
+        ///     Generic type parameter.
         /// </typeparam>
         /// <param name="crossReference">
-        /// Structure-reference object
+        ///     Structure-reference object
         /// </param>
         /// <returns>
-        /// The <typeparamref name="T"/>
+        ///     The <typeparamref name="T" />
         /// </returns>
         /// <exception cref="SdmxReferenceException">
-        /// If the object is not of type <typeparamref name="T"/>
+        ///     If the object is not of type <typeparamref name="T" />
         /// </exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public T GetIdentifiableObject<T>(IStructureReference crossReference)
         {
             var identifiable = this.GetIdentifiableObject(crossReference);
@@ -220,18 +228,25 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
+        ///     Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception
         ///     if e
         ///     Object is not of type T
         /// </summary>
         /// <param name="crossReference">
-        /// Structure-reference object
+        ///     Structure-reference object
         /// </param>
         /// <returns>
-        /// The <see cref="IIdentifiableObject"/> .
+        ///     The <see cref="IIdentifiableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="crossReference"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNoResultsException">if the maintainable could not be resolved from the given endpoint</exception>
         public IIdentifiableObject GetIdentifiableObject(IStructureReference crossReference)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
             IMaintainableObject maintainable = this.RetrievalManager.GetMaintainableObject(crossReference);
             if (maintainable == null)
             {
@@ -265,29 +280,41 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the identifiable objects.
+        ///     Gets the identifiable objects.
         /// </summary>
         /// <typeparam name="T">
-        /// The type of the identifiable objects to return.
+        ///     The type of the identifiable objects to return.
         /// </typeparam>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <returns>
-        /// Returns a set of identifiable objects that match the structure reference, which may be a full or partial
+        ///     Returns a set of identifiable objects that match the structure reference, which may be a full or partial
         ///     reference to a maintainable or identifiable
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
         {
-            var maintainableObjects = this.RetrievalManager.GetMaintainableObjects<T>(structureReference.MaintainableStructureEnumType.MaintainableInterface, structureReference.MaintainableReference);
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
+            var maintainableObjects =
+                this.RetrievalManager.GetMaintainableObjects<T>(
+                    structureReference.MaintainableStructureEnumType.MaintainableInterface, 
+                    structureReference.MaintainableReference);
             if (structureReference.TargetReference.IsMaintainable)
             {
                 return maintainableObjects;
             }
 
-            return new HashSet<T>(maintainableObjects.Cast<IMaintainableObject>().Select(structureReference.GetMatch).Where(match => match != null).Cast<T>());
+            return
+                new HashSet<T>(
+                    maintainableObjects.Cast<IMaintainableObject>()
+                        .Select(structureReference.GetMatch)
+                        .Where(match => match != null)
+                        .Cast<T>());
         }
-
-        #endregion
     }
 }

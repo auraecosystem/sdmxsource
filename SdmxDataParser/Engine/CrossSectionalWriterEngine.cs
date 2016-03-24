@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CrossSectionalWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParser.
-// 
 //     SdmxDataParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -52,11 +46,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// </example>
     public class CrossSectionalWriterEngine : DataStreamWriterBase, ICrossSectionalWriterEngine
     {
-        #region Fields
         /// <summary>
-        /// A flag indicating whether the writer should be closed.
+        ///     A flag indicating whether the writer should be closed.
         /// </summary>
         private readonly bool _closeXmlWriter;
+
+        /// <summary>
+        ///     The disposed
+        /// </summary>
+        private bool _disposed;
 
         /// <summary>
         ///     This field holds a value that indicates whether the dataset element is open.
@@ -94,22 +92,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private int _totalXSGroupsWritten;
 
         /// <summary>
-        /// The disposed
-        /// </summary>
-        private bool _disposed;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The output <see cref="XmlWriter"/>
+        ///     The output <see cref="XmlWriter" />
         /// </param>
         /// <param name="sdmxVersion">
-        /// The SDMX Version.
+        ///     The SDMX Version.
         /// </param>
         public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion)
             : this(writer, sdmxVersion, Encoding.UTF8)
@@ -117,25 +106,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">The output <see cref="XmlWriter" /></param>
         /// <param name="sdmxVersion">The SDMX Version.</param>
         /// <param name="encoding">The encoding.</param>
         public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion, Encoding encoding)
-            : this(XmlWriter.Create(writer, new XmlWriterSettings() { Encoding = encoding }), sdmxVersion)
+            : this(XmlWriter.Create(writer, new XmlWriterSettings { Encoding = encoding }), sdmxVersion)
         {
             this._closeXmlWriter = true;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The output <see cref="XmlWriter"/>
+        ///     The output <see cref="XmlWriter" />
         /// </param>
         /// <param name="sdmxVersion">
-        /// The SDMX Version.
+        ///     The SDMX Version.
         /// </param>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion)
             : this(writer, sdmxVersion, true)
@@ -143,21 +132,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The output <see cref="XmlWriter"/>
+        ///     The output <see cref="XmlWriter" />
         /// </param>
         /// <param name="sdmxVersion">
-        /// The SDMX Version.
+        ///     The SDMX Version.
         /// </param>
         /// <param name="useEstatUrn">
-        /// The use ESTAT URN format.
+        ///     The use ESTAT URN format.
         /// </param>
+        /// <exception cref="ArgumentException">Not compatible sdmx version.</exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion, bool useEstatUrn)
             : base(writer, sdmxVersion)
         {
-            if (sdmxVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (sdmxVersion != SdmxSchemaEnumType.VersionTwo && sdmxVersion != SdmxSchemaEnumType.VersionOne)
             {
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxVersion");
             }
@@ -166,32 +156,32 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The output <see cref="XmlWriter"/>
+        ///     The output <see cref="XmlWriter" />
         /// </param>
         /// <param name="namespaces">
-        /// The output XML message namespaces.
+        ///     The output XML message namespaces.
         /// </param>
         /// <param name="sdmxSchema">
-        /// The SDMX version.
+        ///     The SDMX version.
         /// </param>
-        /// <exception cref="ArgumentNullException">
-        /// <paramref name="namespaces"/> is null
-        /// </exception>
+        /// <exception cref="ArgumentException"><paramref name="sdmxSchema"/> not compatible.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxSchema"/> is <see langword="null" />.</exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema sdmxSchema)
             : base(writer, namespaces, sdmxSchema)
         {
+            if (sdmxSchema == null)
+            {
+                throw new ArgumentNullException("sdmxSchema");
+            }
+
             if (sdmxSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxSchema");
             }
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the total number of Cross Sectional Observations Written.
@@ -226,10 +216,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        #endregion
-
-        #region Properties
-
         /// <summary>
         ///     Gets the data format namespace Suffix e.g. compact
         /// </summary>
@@ -238,6 +224,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             get
             {
                 return BaseDataFormatEnumType.CrossSectional;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the default namespace
+        /// </summary>
+        protected override NamespacePrefixPair DefaultNS
+        {
+            get
+            {
+                return this.Namespaces.DataSetStructureSpecific;
             }
         }
 
@@ -265,51 +262,48 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///   Gets the default namespace
-        /// </summary>
-        protected override NamespacePrefixPair DefaultNS
-        {
-            get
-            {
-                return this.Namespaces.DataSetStructureSpecific;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
         ///     Close writer
         /// </summary>
         public void Close()
         {
-           this.Dispose(); 
+            this.Dispose();
         }
 
         /// <summary>
-        /// Starts a dataset with the data conforming to the <paramref name="dsd"/>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        ///     Starts a dataset with the data conforming to the <paramref name="dsd" />
         /// </summary>
         /// <param name="dataflow">
-        /// The <see cref="IDataflowObject"/>
+        ///     The <see cref="IDataflowObject" />
         /// </param>
         /// <param name="dsd">
-        /// The <see cref="ICrossSectionalDataStructureObject"/>
+        ///     The <see cref="ICrossSectionalDataStructureObject" />
         /// </param>
         /// <param name="header">
-        /// The Dataset attributes
+        ///     The Dataset attributes
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// if the <paramref name="dsd"/> is null
+        ///     if the <paramref name="dsd" /> is null
         /// </exception>
-        public void StartDataset(IDataflowObject dataflow, ICrossSectionalDataStructureObject dsd, IDatasetHeader header)
+        public void StartDataset(
+            IDataflowObject dataflow, 
+            ICrossSectionalDataStructureObject dsd, 
+            IDatasetHeader header)
         {
             if (dsd == null)
             {
                 throw new ArgumentNullException("dsd");
             }
 
-            base.StartDataset(null, dsd, header);
+            this.StartDataset(null, dsd, header);
         }
 
         /// <summary>
@@ -346,13 +340,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a Cross Sectional Measure with <paramref name="measure"/> and <paramref name="value"/>
+        ///     Write a Cross Sectional Measure with <paramref name="measure" /> and <paramref name="value" />
         /// </summary>
         /// <param name="measure">
-        /// The measure concept. This will be used as element tag. In case Primary Measure is used, use the PrimaryMeasure concept.
+        ///     The measure concept. This will be used as element tag. In case Primary Measure is used, use the PrimaryMeasure
+        ///     concept.
         /// </param>
         /// <param name="value">
-        /// The measure value
+        ///     The measure value
         /// </param>
         public void StartXSObservation(string measure, string value)
         {
@@ -371,13 +366,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="value"/>
+        ///     Write an <paramref name="attribute" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="attribute">
-        /// The attribute concept id
+        ///     The attribute concept id
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteAttributeValue(string attribute, string value)
         {
@@ -387,13 +382,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a Cross Sectional section <paramref name="key"/> and the <paramref name="value"/>
+        ///     Write a Cross Sectional DataSet <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
+        /// </param>
+        public void WriteDataSetKeyValue(string key, string value)
+        {
+            key = this.GetComponentId(key);
+            this.CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
+            this.WriteAttributeString(key, value);
+        }
+
+        /// <summary>
+        ///     Write a Cross Sectional section <paramref name="key" /> and the <paramref name="value" />
+        /// </summary>
+        /// <param name="key">
+        ///     The key. i.e. the dimension
+        /// </param>
+        /// <param name="value">
+        ///     The value
         /// </param>
         public void WriteSectionKeyValue(string key, string value)
         {
@@ -408,29 +419,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a Cross Sectional DataSet <paramref name="key"/> and the <paramref name="value"/>
+        ///     Write a Cross Sectional Group <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="value">
-        /// The value
-        /// </param>
-        public void WriteDataSetKeyValue(string key, string value)
-        {
-            key = this.GetComponentId(key);
-            this.CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
-            this.WriteAttributeString(key, value);
-        }
-
-        /// <summary>
-        /// Write a Cross Sectional Group <paramref name="key"/> and the <paramref name="value"/>
-        /// </summary>
-        /// <param name="key">
-        /// The key. i.e. the dimension
-        /// </param>
-        /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteXSGroupKeyValue(string key, string value)
         {
@@ -445,13 +440,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a Cross Sectional measure <paramref name="key"/> and the <paramref name="value"/>
+        ///     Write a Cross Sectional measure <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteXSObservationKeyValue(string key, string value)
         {
@@ -466,51 +461,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-        /// </summary>
-        public void Dispose()
-        {
-            this.Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
-        /// </summary>
-        /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
-        protected virtual void Dispose(bool disposable)
-        {
-            if (!this._disposed)
-            {
-                if (disposable)
-                {
-                    this.EndObservation();
-                    this.EndSection();
-                    this.EndGroup();
-                    this.EndDataSet();
-                    this.CloseMessageTag();
-                    if (this._closeXmlWriter)
-                    {
-                        this.SdmxMLWriter.Close();
-                    }
-
-                    this._disposed = true;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Build the DSD specific URN
+        ///     Build the DSD specific URN
         /// </summary>
         /// <param name="namespacePrefix">
-        /// The namespace Prefix.
+        ///     The namespace Prefix.
         /// </param>
         /// <returns>
-        /// The <see cref="NamespacePrefixPair"/>.
+        ///     The <see cref="NamespacePrefixPair" />.
         /// </returns>
         protected override NamespacePrefixPair BuildDSDSpecificUrn(string namespacePrefix)
         {
@@ -534,6 +491,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        ///     Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposable">
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
+        protected virtual void Dispose(bool disposable)
+        {
+            if (!this._disposed)
+            {
+                if (disposable)
+                {
+                    this.EndObservation();
+                    this.EndSection();
+                    this.EndGroup();
+                    this.EndDataSet();
+                    this.CloseMessageTag();
+                    if (this._closeXmlWriter)
+                    {
+                        this.SdmxMLWriter.Close();
+                    }
+
+                    this._disposed = true;
+                }
+            }
+        }
+
+        /// <summary>
         ///     Conditionally end DataSet element
         /// </summary>
         protected override void EndDataSet()
@@ -546,13 +531,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Gets the dimension at observation.
+        ///     Gets the dimension at observation.
         /// </summary>
         /// <param name="header">
-        /// The dataset header.
+        ///     The dataset header.
         /// </param>
         /// <returns>
-        /// The dimension at observation
+        ///     The dimension at observation
         /// </returns>
         protected override string GetDimensionAtObservation(IDatasetHeader header)
         {
@@ -560,10 +545,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Conditionally start the DataSet if <see cref="_startedDataSet"/> is false
+        ///     Conditionally start the DataSet if <see cref="_startedDataSet" /> is false
         /// </summary>
         /// <param name="header">
-        /// The Dataset header
+        ///     The Dataset header
         /// </param>
         protected override void WriteFormatDataSet(IDatasetHeader header)
         {
@@ -617,7 +602,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._startedSection = false;
             }
         }
-
-        #endregion
     }
 }

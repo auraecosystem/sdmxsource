@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesObservation.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,8 +26,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using System.Globalization;
     using System.IO;
 
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
 
     /// <summary>
@@ -41,16 +33,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     /// </summary>
     internal class GesmesObservation
     {
-        #region Fields
-
         /// <summary>
         ///     Gets or sets the time period.
         /// </summary>
         private string _timePeriod;
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets or sets the observation confidentiality.
@@ -95,18 +81,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public int TimePeriodValue { get; private set; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Stream this instance to <paramref name="gesmesWriter"/>
+        ///     Stream this instance to <paramref name="gesmesWriter" />
         /// </summary>
         /// <param name="gesmesWriter">
-        /// The GESMES writer
+        ///     The GESMES writer
         /// </param>
         /// <param name="prefixSeparator">
-        /// The separator that should be added in front.
+        ///     The separator that should be added in front.
         /// </param>
         public void StreamToGesmes(TextWriter gesmesWriter, string prefixSeparator)
         {
@@ -144,7 +126,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         ///     <see cref="EdiConstants.Colon" />
         /// </summary>
         /// <returns>
-        ///     a <see cref="T:System.String" /> that contains the <see cref="ObservationValue" />, <see cref="ObservationStatus" />,
+        ///     a <see cref="T:System.String" /> that contains the <see cref="ObservationValue" />,
+        ///     <see cref="ObservationStatus" />,
         ///     <see cref="ObservationConf" />
         ///     and <see cref="ObservationPreBreak" /> separated by
         ///     <see cref="EdiConstants.Colon" />
@@ -170,7 +153,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
             return string.Join(EdiConstants.Colon.ToString(CultureInfo.InvariantCulture), array, 0, i + 1);
         }
-
-        #endregion
     }
 }

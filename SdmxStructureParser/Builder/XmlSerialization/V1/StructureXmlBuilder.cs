@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -50,8 +44,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     /// </summary>
     public class StructureXmlBuilder : IBuilder<Structure, ISdmxObjects>
     {
-        #region Fields
-
         /// <summary>
         ///     The agency xml bean builder.
         /// </summary>
@@ -77,18 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// </summary>
         private readonly StructureHeaderXmlBuilder _structureHeaderXmlBuilder = new StructureHeaderXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="Structure"/>.
+        ///     The <see cref="Structure" />.
         /// </returns>
         public virtual Structure Build(ISdmxObjects buildFrom)
         {
@@ -168,15 +156,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             return doc;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Validates all the Maintainable Artefacts in the sdmxObjects container are supported by the SDMX v1.0 syntax
+        ///     Validates all the Maintainable Artefacts in the sdmxObjects container are supported by the SDMX v1.0 syntax
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The input sdmx objects
+        ///     The input sdmx objects
         /// </param>
         private static void ValidateSupport(ISdmxObjects sdmxObjects)
         {
@@ -194,12 +178,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 if (!supportedStructres.Contains(maintainableBean.StructureType.EnumType))
                 {
                     throw new SdmxNotImplementedException(
-                        ExceptionCode.Unsupported,
+                        ExceptionCode.Unsupported, 
                         maintainableBean.StructureType.StructureType + " at SMDX v1.0 - please use SDMX v2.0 or v2.1");
                 }
             }
         }
-
-        #endregion
     }
 }

@@ -1,34 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="RegistryInterfaceWriterBaseV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -46,8 +41,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     public abstract class RegistryInterfaceWriterBaseV2 : StructureWriterBaseV2
     {
-        #region Fields
-
         /// <summary>
         ///     Contains the common prefix that will be used by this message.
         /// </summary>
@@ -58,21 +51,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private readonly NamespacePrefixPair _defaultNs;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryInterfaceWriterBaseV2"/> class.
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterBaseV2" /> class.
         /// </summary>
         /// <exception cref="System.ArgumentNullException">
-        /// writer is null
+        ///     writer is null
         /// </exception>
         /// <param name="writer">
-        /// The XmlTextWriter object use to actually perform the writing
+        ///     The XmlTextWriter object use to actually perform the writing
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         protected RegistryInterfaceWriterBaseV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
@@ -81,7 +70,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             this._defaultNs = this.Namespaces.Registry;
         }
 
-        #endregion
         /// <summary>
         ///     Gets the default ns.
         /// </summary>
@@ -93,13 +81,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
-        #region Methods
-
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="codelistRef">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         protected void WriteCodeListRef(IReferenceInfo codelistRef)
         {
@@ -108,10 +94,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write Constraint
+        ///     Write Constraint
         /// </summary>
         /// <param name="constrain">
-        /// The IConstraintMutableObject to write
+        ///     The IConstraintMutableObject to write
         /// </param>
         protected void WriteConstrain(IContentConstraintMutableObject constrain)
         {
@@ -134,10 +120,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write Data source
+        ///     Write Data source
         /// </summary>
         /// <param name="dataSource">
-        /// The IDataSourceMutableObject to write
+        ///     The IDataSourceMutableObject to write
         /// </param>
         protected void WriteDataSource(IDataSourceMutableObject dataSource)
         {
@@ -159,13 +145,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write a Ref type element
+        ///     Write a Ref type element
         /// </summary>
         /// <param name="refBean">
-        /// The <see cref="IReferenceInfo"/> based object
+        ///     The <see cref="IReferenceInfo" /> based object
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="refBean"/> is <see langword="null" />.</exception>
         protected void WriteRef(IReferenceInfo refBean)
         {
+            if (refBean == null)
+            {
+                throw new ArgumentNullException("refBean");
+            }
+
             switch (refBean.SdmxStructure)
             {
                 case SdmxStructureEnumType.Dataflow:
@@ -213,13 +205,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write StatusMessage
+        ///     Write StatusMessage
         /// </summary>
         /// <param name="statusMessage">
-        /// The StatusMessageBean to write
+        ///     The StatusMessageBean to write
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="statusMessage"/> is <see langword="null" />.</exception>
         protected void WriteStatusMessage(IStatusMessageInfo statusMessage)
         {
+            if (statusMessage == null)
+            {
+                throw new ArgumentNullException("statusMessage");
+            }
+
             this.WriteStartElement(this.DefaultNS, ElementNameTable.StatusMessage);
             this.TryWriteAttribute(AttributeNameTable.status, statusMessage.Status.ToString());
             foreach (ITextTypeWrapperMutableObject text in statusMessage.MessageTexts)
@@ -231,10 +229,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="categorySchemeRefBean">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteCategorySchemeRef(IReferenceInfo categorySchemeRefBean)
         {
@@ -243,13 +241,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write common IReferenceInfo elements
+        ///     Write common IReferenceInfo elements
         /// </summary>
         /// <param name="refBean">
-        /// The IReferenceInfo to write
+        ///     The IReferenceInfo to write
         /// </param>
         /// <param name="id">
-        /// The name of the element
+        ///     The name of the element
         /// </param>
         private void WriteCommonRef(IReferenceInfo refBean, ElementNameTable id)
         {
@@ -260,10 +258,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="conceptScheme">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteConceptSchemeRef(IReferenceInfo conceptScheme)
         {
@@ -272,13 +270,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write CubeRegion
+        ///     Write CubeRegion
         /// </summary>
         /// <param name="cubeRegion">
-        /// The ICubeRegionMutableObject to write
+        ///     The ICubeRegionMutableObject to write
         /// </param>
         /// <param name="isIncluded">
-        /// Specifies whether the <paramref name="cubeRegion"/> is included
+        ///     Specifies whether the <paramref name="cubeRegion" /> is included
         /// </param>
         private void WriteCubeRegion(ICubeRegionMutableObject cubeRegion, bool isIncluded)
         {
@@ -296,10 +294,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="dataflow">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteDataflowRef(IDataflowReferenceInfo dataflow)
         {
@@ -310,10 +308,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="dataflow">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteDataflowRefBasic(IReferenceInfo dataflow)
         {
@@ -322,10 +320,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="bean">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteDsdRef(IReferenceInfo bean)
         {
@@ -334,10 +332,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="bean">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteHierarchicalCodeListRef(IReferenceInfo bean)
         {
@@ -346,10 +344,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write Key
+        ///     Write Key
         /// </summary>
         /// <param name="key">
-        /// Write the KeyBean
+        ///     Write the KeyBean
         /// </param>
         private void WriteKey(IEnumerable<IKeyValue> key)
         {
@@ -367,13 +365,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write KeySet
+        ///     Write KeySet
         /// </summary>
         /// <param name="set">
-        /// The KeySetBean to write
+        ///     The KeySetBean to write
         /// </param>
         /// <param name="isIncluded">
-        /// A value indication whether the <paramref name="set"/> is included
+        ///     A value indication whether the <paramref name="set" /> is included
         /// </param>
         private void WriteKeySet(IConstraintDataKeySetMutableObject set, bool isIncluded)
         {
@@ -390,13 +388,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write Member
+        ///     Write Member
         /// </summary>
         /// <param name="member">
-        /// The MemberBean to write
+        ///     The MemberBean to write
         /// </param>
         /// <param name="isIncluded">
-        /// A value indication whether the <paramref name="member"/> is included
+        ///     A value indication whether the <paramref name="member" /> is included
         /// </param>
         private void WriteMember(IKeyValuesMutable member, bool isIncluded)
         {
@@ -415,10 +413,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write MemberValue
+        ///     Write MemberValue
         /// </summary>
         /// <param name="memberValue">
-        /// The MemberValueBean to write
+        ///     The MemberValueBean to write
         /// </param>
         private void WriteMemberValue(string memberValue)
         {
@@ -431,22 +429,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
-        /// </summary>
-        /// <param name="bean">
-        /// The reference to write
-        /// </param>
-        private void WriteMetadataStructureRef(IReferenceInfo bean)
-        {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.MetadataStructureRef);
-            this.WriteCommonRef(bean, ElementNameTable.MetadataStructureID);
-        }
-
-        /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="dataflow">
-        /// The reference to write
+        ///     The reference to write
         /// </param>
         private void WriteMetadataflowRef(IReferenceInfo dataflow)
         {
@@ -458,10 +444,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the specified reference
+        ///     Write the specified reference
         /// </summary>
         /// <param name="bean">
-        /// The reference to write
+        ///     The reference to write
+        /// </param>
+        private void WriteMetadataStructureRef(IReferenceInfo bean)
+        {
+            this.WriteStartElement(this.DefaultNS, ElementNameTable.MetadataStructureRef);
+            this.WriteCommonRef(bean, ElementNameTable.MetadataStructureID);
+        }
+
+        /// <summary>
+        ///     Write the specified reference
+        /// </summary>
+        /// <param name="bean">
+        ///     The reference to write
         /// </param>
         private void WriteOrganisationSchemeRef(IReferenceInfo bean)
         {
@@ -470,10 +468,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write ReferencePeriod
+        ///     Write ReferencePeriod
         /// </summary>
         /// <param name="period">
-        /// The IReferencePeriodMutableObject to write
+        ///     The IReferencePeriodMutableObject to write
         /// </param>
         private void WriteReferencePeriod(IReferencePeriodMutableObject period)
         {
@@ -487,10 +485,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write ReleaseCalendar
+        ///     Write ReleaseCalendar
         /// </summary>
         /// <param name="releaseCalendar">
-        /// The IReleaseCalendarMutableObject to write
+        ///     The IReleaseCalendarMutableObject to write
         /// </param>
         private void WriteReleaseCalendar(IReleaseCalendarMutableObject releaseCalendar)
         {
@@ -503,7 +501,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 this.WriteEndElement();
             }
         }
-
-        #endregion
     }
 }

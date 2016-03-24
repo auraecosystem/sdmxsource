@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DatasetAction.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -73,28 +67,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class DatasetAction : BaseConstantType<DatasetActionEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
-        private static readonly Dictionary<DatasetActionEnumType, DatasetAction> Instances =
+        private static readonly Dictionary<DatasetActionEnumType, DatasetAction> _instances =
             new Dictionary<DatasetActionEnumType, DatasetAction>
                 {
                     {
                         DatasetActionEnumType.Append, 
                         new DatasetAction(
-                        DatasetActionEnumType.Append, "Append")
+                        DatasetActionEnumType.Append, 
+                        "Append")
                     }, 
                     {
                         DatasetActionEnumType.Replace, 
                         new DatasetAction(
-                        DatasetActionEnumType.Replace, "Replace")
+                        DatasetActionEnumType.Replace, 
+                        "Replace")
                     }, 
                     {
                         DatasetActionEnumType.Delete, 
                         new DatasetAction(
-                        DatasetActionEnumType.Delete, "Delete")
+                        DatasetActionEnumType.Delete, 
+                        "Delete")
                     }, 
                     {
                         DatasetActionEnumType.Information, 
@@ -104,33 +99,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _action.
         /// </summary>
         private readonly string _action;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DatasetAction"/> class.
+        ///     Initializes a new instance of the <see cref="DatasetAction" /> class.
         /// </summary>
-        /// <param name="enumType"> The enum type. </param>
+        /// <param name="enumType"> The enumeration type. </param>
         /// <param name="action">The action. </param>
         private DatasetAction(DatasetActionEnumType enumType, string action)
             : base(enumType)
         {
             this._action = action;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -139,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return Instances.Values;
+                return _instances.Values;
             }
         }
 
@@ -154,18 +137,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// From an action (Append, Update, Replace, Delete, or Information) will return the DATASET_ACTION enum equivalent,
+        ///     From an action (Append, Update, Replace, Delete, or Information) will return the DATASET_ACTION enumeration
+        ///     equivalent,
         ///     The input string is case insensitive, and 'update' treats as Append
         /// </summary>
         /// <param name="action">The action. </param>
         /// <returns>
-        /// The <see cref="DatasetAction"/> .
+        ///     The <see cref="DatasetAction" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentException">Unknown dataset action.</exception>
         public static DatasetAction GetAction(string action)
         {
             if (action == null)
@@ -200,30 +182,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Implicit conversion from <see cref="DatasetActionEnumType"/> to <see cref="DatasetAction"/>
-        /// </summary>
-        /// <param name="enumType">The <see cref="DatasetActionEnumType"/>.</param>
-        /// <returns>
-        /// the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
-        /// </returns>
-        public static implicit operator DatasetAction(DatasetActionEnumType enumType)
-        {
-            return GetFromEnum(enumType);
-        }
-
-        /// <summary>
-        /// Gets the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static DatasetAction GetFromEnum(DatasetActionEnumType enumType)
         {
             DatasetAction output;
-            if (Instances.TryGetValue(enumType, out output))
+            if (_instances.TryGetValue(enumType, out output))
             {
                 return output;
             }
@@ -231,6 +201,35 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             return null;
         }
 
-        #endregion
+        /// <summary>
+        ///     Implicit conversion from <see cref="DatasetActionEnumType" /> to <see cref="DatasetAction" />
+        /// </summary>
+        /// <param name="enumType">The <see cref="DatasetActionEnumType" />.</param>
+        /// <returns>
+        ///     the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
+        /// </returns>
+        public static implicit operator DatasetAction(DatasetActionEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
+        /// From the <see cref="DatasetActionEnumType"/>
+        /// </summary>
+        /// <param name="enumType">The <see cref="DatasetActionEnumType"/>.</param>
+        /// <returns>The <see cref="DatasetAction"/>.</returns>
+        public static DatasetAction FromDatasetActionEnumType(DatasetActionEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
+        /// To the <see cref="DatasetActionEnumType"/>.
+        /// </summary>
+        /// <returns>The <see cref="DatasetActionEnumType"/>.</returns>
+        public DatasetActionEnumType ToDatasetActionEnumType()
+        {
+            return this.EnumType;
+        }
     }
 }

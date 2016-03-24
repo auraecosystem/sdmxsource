@@ -1,34 +1,30 @@
 // -----------------------------------------------------------------------
 // <copyright file="ContentConstraintXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
@@ -41,28 +37,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class ContentConstraintXmlBuilder : ConstraintAssembler, 
                                                IBuilder<ContentConstraintType, IContentConstraintObject>
     {
-        #region Fields
-
         /// <summary>
         ///     The time range xml assembler.
         /// </summary>
         private readonly TimeRangeXmlAssembler _timeRangeXmlAssembler = new TimeRangeXmlAssembler();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="ContentConstraintType"/>.
+        ///     The <see cref="ContentConstraintType" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual ContentConstraintType Build(IContentConstraintObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var returnType = new ContentConstraintType();
             this.Assemble(returnType, buildFrom);
             returnType.type = buildFrom.IsDefiningActualDataPresent
@@ -116,69 +112,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 returnType.MetadataTargetRegion.Add(metadataTargetRegionType);
 
                 IMetadataTargetRegion metadataTargetRegion = buildFrom.MetadataTargetRegion;
-                BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
+                this.BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
             }
 
             return returnType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The build metadata target region.
-        /// </summary>
-        /// <param name="metadataTargetRegionType">
-        /// The metadata target region type.
-        /// </param>
-        /// <param name="metadataTargetRegion">
-        /// The metadata target region.
-        /// </param>
-        private void BuildMetadataTargetRegion(
-            MetadataTargetRegionType metadataTargetRegionType, IMetadataTargetRegion metadataTargetRegion)
-        {
-            metadataTargetRegionType.include = metadataTargetRegion.IsInclude;
-            metadataTargetRegionType.Report = metadataTargetRegion.Report;
-            metadataTargetRegionType.MetadataTarget = metadataTargetRegion.MetadataTarget;
-
-            foreach (IKeyValues keyValues in metadataTargetRegion.Attributes)
-            {
-                ComponentValueSetType componentValue = new MetadataAttributeValueSetType();
-                metadataTargetRegionType.Attribute.Add(componentValue);
-
-                BuildKeyValues(componentValue, keyValues);
-            }
-            foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
-            {
-                var componentValue = new MetadataKeyValueType();
-                metadataTargetRegionType.KeyValue.Add(componentValue);
-
-                BuildKeyValues(componentValue, keyValues);
-                foreach (IDataSetReference dataSetReference in keyValues.DatasetReferences)
-                {
-                    var setReference = new SetReferenceType();
-                    componentValue.DataSet.Add(setReference);
-                    setReference.ID = dataSetReference.DatasetId;
-                    setReference.DataProvider = new DataProviderReferenceType { Ref = new DataProviderRefType() };
-
-                    this.SetReference(setReference.DataProvider.Ref, dataSetReference.DataProviderReference);
-                }
-            }
-        }
-
-
-        /// <summary>
-        /// The build cube region.
+        ///     The build cube region.
         /// </summary>
         /// <param name="cubeRegionType">
-        /// The cube region type.
+        ///     The cube region type.
         /// </param>
         /// <param name="cubeRegionBean">
-        /// The cube region bean.
+        ///     The cube region bean.
         /// </param>
         /// <param name="isIncluded">
-        /// The is included.
+        ///     The is included.
         /// </param>
         private void BuildCubeRegion(CubeRegionType cubeRegionType, ICubeRegion cubeRegionBean, bool isIncluded)
         {
@@ -192,7 +142,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 if (currentKv.TimeRange != null)
                 {
                     this._timeRangeXmlAssembler.Assemble(
-                        cubeRegionKeyType.TimeRange = new TimeRangeValueType(), currentKv.TimeRange);
+                        cubeRegionKeyType.TimeRange = new TimeRangeValueType(), 
+                        currentKv.TimeRange);
                 }
 
                 foreach (string valueren in currentKv.Values)
@@ -233,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var attributeValueSetType = new AttributeValueSetType();
                 cubeRegionType.Attribute.Add(attributeValueSetType);
 
-                BuildKeyValues(attributeValueSetType, values);
+                this.BuildKeyValues(attributeValueSetType, values);
             }
         }
 
@@ -256,10 +207,49 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     simpleValueType.cascadeValues = true;
                 }
             }
-
-
         }
 
-        #endregion
+        /// <summary>
+        ///     The build metadata target region.
+        /// </summary>
+        /// <param name="metadataTargetRegionType">
+        ///     The metadata target region type.
+        /// </param>
+        /// <param name="metadataTargetRegion">
+        ///     The metadata target region.
+        /// </param>
+        private void BuildMetadataTargetRegion(
+            MetadataTargetRegionType metadataTargetRegionType, 
+            IMetadataTargetRegion metadataTargetRegion)
+        {
+            metadataTargetRegionType.include = metadataTargetRegion.IsInclude;
+            metadataTargetRegionType.Report = metadataTargetRegion.Report;
+            metadataTargetRegionType.MetadataTarget = metadataTargetRegion.MetadataTarget;
+
+            foreach (IKeyValues keyValues in metadataTargetRegion.Attributes)
+            {
+                ComponentValueSetType componentValue = new MetadataAttributeValueSetType();
+                metadataTargetRegionType.Attribute.Add(componentValue);
+
+                this.BuildKeyValues(componentValue, keyValues);
+            }
+
+            foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
+            {
+                var componentValue = new MetadataKeyValueType();
+                metadataTargetRegionType.KeyValue.Add(componentValue);
+
+                this.BuildKeyValues(componentValue, keyValues);
+                foreach (IDataSetReference dataSetReference in keyValues.DatasetReferences)
+                {
+                    var setReference = new SetReferenceType();
+                    componentValue.DataSet.Add(setReference);
+                    setReference.ID = dataSetReference.DatasetId;
+                    setReference.DataProvider = new DataProviderReferenceType { Ref = new DataProviderRefType() };
+
+                    this.SetReference(setReference.DataProvider.Ref, dataSetReference.DataProviderReference);
+                }
+            }
+        }
     }
 }

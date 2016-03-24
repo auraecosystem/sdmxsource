@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchicalCodelistMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,30 +36,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
 
     /// <summary>
-    ///   The hierarchical codelist mutable core.
+    ///     The hierarchical codelist mutable core.
     /// </summary>
     [Serializable]
     public class HierarchicalCodelistMutableCore : MaintainableMutableCore<IHierarchicalCodelistObject>, 
                                                    IHierarchicalCodelistMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The codelist ref.
+        ///     The codelist ref.
         /// </summary>
         private readonly IList<ICodelistRefMutableObject> _codelistRef;
 
         /// <summary>
-        ///   The hierarchies.
+        ///     The hierarchies.
         /// </summary>
         private readonly IList<IHierarchyMutableObject> _hierarchies;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore" /> class.
         /// </summary>
         public HierarchicalCodelistMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist))
@@ -75,10 +63,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public HierarchicalCodelistMutableCore(IHierarchicalCodelistObject objTarget)
             : base(objTarget)
@@ -104,12 +92,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the codelist ref.
+        ///     Gets the codelist ref.
         /// </summary>
         public IList<ICodelistRefMutableObject> CodelistRef
         {
@@ -120,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        ///   Gets the hierarchies.
+        ///     Gets the hierarchies.
         /// </summary>
         public IList<IHierarchyMutableObject> Hierarchies
         {
@@ -131,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override IHierarchicalCodelistObject ImmutableInstance
         {
@@ -141,15 +125,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add codelist ref.
+        ///     The add codelist ref.
         /// </summary>
         /// <param name="codeListReference">
-        /// The codelist ref 0. 
+        ///     The codelist ref 0.
         /// </param>
         public void AddCodelistRef(ICodelistRefMutableObject codeListReference)
         {
@@ -157,16 +137,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// The add hierarchies.
+        ///     The add hierarchies.
         /// </summary>
         /// <param name="hierarchy">
-        /// The hierarchy. 
+        ///     The hierarchy.
         /// </param>
         public void AddHierarchies(IHierarchyMutableObject hierarchy)
         {
             this._hierarchies.Add(hierarchy);
         }
-
-        #endregion
     }
 }

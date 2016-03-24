@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="OrganisationSchemeMapCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,36 +33,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.OrganisationMap;
-    using OrganisationMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationMapType;
+    using OrganisationMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationMapType;
 
     /// <summary>
-    ///   The organisation scheme map core.
+    ///     The organisation scheme map core.
     /// </summary>
     [Serializable]
     public class OrganisationSchemeMapCore : ItemSchemeMapCore, IOrganisationSchemeMapObject
     {
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="OrganisationSchemeMapCore" /> class.
         /// </summary>
         /// <param name="organisationSchemeMapMutableObject">
-        /// The iorg. 
+        ///     The iorg.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public OrganisationSchemeMapCore(IOrganisationSchemeMapMutableObject organisationSchemeMapMutableObject, IStructureSetObject parent)
-            : base(organisationSchemeMapMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), parent)
+        public OrganisationSchemeMapCore(
+            IOrganisationSchemeMapMutableObject organisationSchemeMapMutableObject, 
+            IStructureSetObject parent)
+            : base(
+                organisationSchemeMapMutableObject, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), 
+                parent)
         {
             try
             {
@@ -85,16 +80,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="OrganisationSchemeMapCore" /> class.
         /// </summary>
         /// <param name="organisation">
-        /// The organisation. 
+        ///     The organisation.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public OrganisationSchemeMapCore(OrganisationSchemeMapType organisation, IStructureSetObject parent)
             : base(organisation, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), parent)
@@ -107,7 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (OrganisationMap orgMap in organisation.ItemAssociation)
                 {
-                    IItemMap item = new ItemMapCore(orgMap.Source.GetTypedRef<LocalOrganisationRefType>().id, organisation.Target.GetTypedRef<LocalOrganisationRefType>().id, this);
+                    IItemMap item = new ItemMapCore(
+                        orgMap.Source.GetTypedRef<LocalOrganisationRefType>().id, 
+                        organisation.Target.GetTypedRef<LocalOrganisationRefType>().id, 
+                        this);
                     this.AddInternalItem(item);
                 }
             }
@@ -127,28 +125,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="OrganisationSchemeMapCore" /> class.
         /// </summary>
         /// <param name="orgObject">
-        /// The org attachmentConstraint. 
+        ///     The org attachmentConstraint.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public OrganisationSchemeMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationSchemeMapType orgObject, 
+            [ValidatedNotNull]Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeMapType orgObject, 
             IStructureSetObject parent)
             : base(
                 orgObject, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), 
-                orgObject.id, 
+                orgObject.PassNoNull("orgObject").id, 
                 null, 
-                orgObject.Name, 
-                orgObject.Description, 
-                orgObject.Annotations, 
+                orgObject.PassNoNull("orgObject").Name, 
+                orgObject.PassNoNull("orgObject").Description, 
+                orgObject.PassNoNull("orgObject").Annotations, 
                 parent)
         {
             if (orgObject.OrganisationSchemeRef != null)
@@ -191,7 +189,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (OrganisationMapType orgMap in orgObject.OrganisationMap)
                 {
                     IItemMap item = new ItemMapCore(
-                        orgMap.organisationAlias, orgMap.OrganisationID, orgMap.TargetOrganisationID, this);
+                        orgMap.organisationAlias, 
+                        orgMap.OrganisationID, 
+                        orgMap.TargetOrganisationID, 
+                        this);
                     this.AddInternalItem(item);
                 }
             }
@@ -206,15 +207,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
@@ -222,22 +216,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (this.SourceRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "OrganisationSchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "OrganisationSchemeRef");
             }
 
             if (this.TargetRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "TargetOrganisationSchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "TargetOrganisationSchemeRef");
             }
 
             if (this.Items == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "OrganisationMap");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "OrganisationMap");
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

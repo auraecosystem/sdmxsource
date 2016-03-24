@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="PartyCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -31,8 +25,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
     using System;
     using System.Collections.Generic;
-    using System.Globalization;
-    using System.Linq;
     using System.Text.RegularExpressions;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -41,62 +33,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    ///   The party core.
+    ///     The party core.
     /// </summary>
     [Serializable]
     public class PartyCore : IParty
     {
-        #region Fields
+        /// <summary>
+        ///     The _time zone regex
+        /// </summary>
+        private static readonly Regex _timeZoneRegex = new Regex(
+            "^(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))$", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        ///   The _name.
+        ///     The _name.
         /// </summary>
         private readonly IList<ITextTypeWrapper> _name;
 
         /// <summary>
-        ///   The contacts.
+        ///     The contacts.
         /// </summary>
-        private readonly IList<Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IContact> contacts;
+        private readonly IList<IContact> _contacts;
 
         /// <summary>
-        ///   The id.
+        ///     The id.
         /// </summary>
-        private readonly string id;
+        private readonly string _id;
 
         /// <summary>
-        ///   The time zone.
+        ///     The time zone.
         /// </summary>
-        private readonly string timeZone;
-
-        private static readonly Regex _timeZoneRegex = new Regex("^(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))$", RegexOptions.Compiled);
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ATTRIBUTES               ////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly string _timeZone;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PartyCore"/> class.
+        ///     Initializes a new instance of the <see cref="PartyCore" /> class.
         /// </summary>
         /// <param name="name">
-        /// The name 0. 
+        ///     The name 0.
         /// </param>
         /// <param name="id">
-        /// The id 1. 
+        ///     The id 1.
         /// </param>
         /// <param name="contacts">
-        /// The contacts 2. 
+        ///     The contacts 2.
         /// </param>
         /// <param name="timeZone">
-        /// The time zone 3. 
+        ///     The time zone 3.
         /// </param>
         public PartyCore(IList<ITextTypeWrapper> name, string id, IList<IContact> contacts, string timeZone)
             : this()
@@ -106,13 +93,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 this._name = new List<ITextTypeWrapper>(name);
             }
 
-            this.id = id;
+            this._id = id;
             if (contacts != null)
             {
-                this.contacts = new List<IContact>(contacts);
+                this._contacts = new List<IContact>(contacts);
             }
 
-            this.timeZone = timeZone;
+            this._timeZone = timeZone;
             this.Validate();
         }
 
@@ -121,15 +108,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PartyCore"/> class.
+        ///     Initializes a new instance of the <see cref="PartyCore" /> class.
         /// </summary>
         /// <param name="partyType">
-        /// The party type. 
+        ///     The party type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
         public PartyCore(PartyType partyType)
             : this()
         {
-            this.id = partyType.id;
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
+
+            this._id = partyType.id;
 
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
@@ -143,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (ContactType contactType in partyType.Contact)
                 {
-                    this.contacts.Add(new ContactCore(contactType));
+                    this._contacts.Add(new ContactCore(contactType));
                 }
             }
 
@@ -151,15 +144,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PartyCore"/> class.
+        ///     Initializes a new instance of the <see cref="PartyCore" /> class.
         /// </summary>
         /// <param name="senderType">
-        /// The sender type. 
+        ///     The sender type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="senderType"/> is <see langword="null" />.</exception>
         public PartyCore(SenderType senderType)
             : this()
         {
-            this.id = senderType.id;
+            if (senderType == null)
+            {
+                throw new ArgumentNullException("senderType");
+            }
+
+            this._id = senderType.id;
 
             if (ObjectUtil.ValidCollection(senderType.Name))
             {
@@ -173,11 +172,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (ContactType contactType in senderType.Contact)
                 {
-                    this.contacts.Add(new ContactCore(contactType));
+                    this._contacts.Add(new ContactCore(contactType));
                 }
             }
 
-            this.timeZone = senderType.Timezone;
+            this._timeZone = senderType.Timezone;
             this.Validate();
         }
 
@@ -186,15 +185,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PartyCore"/> class.
+        ///     Initializes a new instance of the <see cref="PartyCore" /> class.
         /// </summary>
         /// <param name="partyType">
-        /// The party type. 
+        ///     The party type.
         /// </param>
-        public PartyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.PartyType partyType)
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
+        public PartyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.PartyType partyType)
             : this()
         {
-            this.id = partyType.id;
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
+
+            this._id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
                 foreach (TextType tt in partyType.Name)
@@ -205,9 +210,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(partyType.Contact))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.ContactType contactType in partyType.Contact)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.ContactType contactType in partyType.Contact)
                 {
-                    this.contacts.Add(new ContactCore(contactType));
+                    this._contacts.Add(new ContactCore(contactType));
                 }
             }
 
@@ -219,18 +224,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="PartyCore"/> class.
+        ///     Initializes a new instance of the <see cref="PartyCore" /> class.
         /// </summary>
         /// <param name="partyType">
-        /// The party type. 
+        ///     The party type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="partyType"/> is <see langword="null" />.</exception>
         public PartyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.PartyType partyType)
             : this()
         {
-            this.id = partyType.id;
+            if (partyType == null)
+            {
+                throw new ArgumentNullException("partyType");
+            }
+
+            this._id = partyType.id;
             if (ObjectUtil.ValidCollection(partyType.Name))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in partyType.Name)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in partyType.Name)
                 {
                     this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
@@ -240,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.ContactType contactType in partyType.Contact)
                 {
-                    this.contacts.Add(new ContactCore(contactType));
+                    this._contacts.Add(new ContactCore(contactType));
                 }
             }
 
@@ -248,45 +259,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Prevents a default instance of the <see cref="PartyCore" /> class from being created.
+        ///     Prevents a default instance of the <see cref="PartyCore" /> class from being created.
         /// </summary>
         private PartyCore()
         {
             this._name = new List<ITextTypeWrapper>();
-            this.contacts = new List<IContact>();
+            this._contacts = new List<IContact>();
         }
 
-        #endregion
-
-        /////////////////////////////////////////////////////////////////////////////////////////////////
-        //////////VALIDATE                        /////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the contacts.
+        ///     Gets the contacts.
         /// </summary>
         public virtual IList<IContact> Contacts
         {
             get
             {
-                return new List<IContact>(this.contacts);
+                return new List<IContact>(this._contacts);
             }
         }
 
         /// <summary>
-        ///   Gets the id.
+        ///     Gets the id.
         /// </summary>
         public virtual string Id
         {
             get
             {
-                return this.id;
+                return this._id;
             }
         }
 
         /// <summary>
-        ///   Gets the name.
+        ///     Gets the name.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Name
         {
@@ -297,49 +301,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the time zone.
+        ///     Gets the time zone.
         /// </summary>
         public virtual string TimeZone
         {
             get
             {
-                return this.timeZone;
+                return this._timeZone;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.id))
+            if (string.IsNullOrWhiteSpace(this._id))
             {
                 throw new SdmxSemmanticException("Party missing mandatory id");
             }
 
-            if (this.timeZone != null)
+            if (this._timeZone != null)
             {
                 // Pattern idPattern = ILOG.J2CsMapping.Text.Pattern.Compile("(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))");
-                if (!_timeZoneRegex.IsMatch(this.timeZone))
+                if (!_timeZoneRegex.IsMatch(this._timeZone))
                 {
                     throw new SdmxSemmanticException(
-                        "Time zone '" + this.timeZone
-                        +
-                        "' is in an invalid format. please ensure the format matches the patttern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");
+                        "Time zone '" + this._timeZone
+                        + "' is in an invalid format. please ensure the format matches the patttern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");
                 }
             }
         }
 
-        #endregion
+        /////////////////////////////////////////////////////////////////////////////////////////////////
+        //////////VALIDATE                        /////////////////////////////////////////////////////////
+        /////////////////////////////////////////////////////////////////////////////////////////////////
 
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ATTRIBUTES               ////////////////////////////////////////////////////
 
-        #endregion
-
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

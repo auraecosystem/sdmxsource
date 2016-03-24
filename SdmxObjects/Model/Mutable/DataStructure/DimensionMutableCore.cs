@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DimensionMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,39 +33,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The dimension mutable core.
+    ///     The dimension mutable core.
     /// </summary>
     [Serializable]
     public class DimensionMutableCore : ComponentMutableCore, IDimensionMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The concept role.
+        ///     The concept role.
         /// </summary>
         private readonly IList<IStructureReference> _conceptRole;
 
         /// <summary>
-        ///   The frequency dimension.
+        ///     The frequency dimension.
         /// </summary>
         private bool _frequencyDimension;
 
         /// <summary>
-        ///   The measure dimension.
+        ///     The measure dimension.
         /// </summary>
         private bool _measureDimension;
 
         /// <summary>
-        ///   The time dimension.
+        ///     The time dimension.
         /// </summary>
         private bool _timeDimension;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="DimensionMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="DimensionMutableCore" /> class.
         /// </summary>
         public DimensionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension))
@@ -80,10 +68,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public DimensionMutableCore(IDimension objTarget)
             : base(objTarget)
@@ -101,12 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the concept role.
+        ///     Gets the concept role.
         /// </summary>
         public IList<IStructureReference> ConceptRole
         {
@@ -117,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether frequency dimension.
+        ///     Gets or sets a value indicating whether frequency dimension.
         /// </summary>
         public bool FrequencyDimension
         {
@@ -133,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether measure dimension.
+        ///     Gets or sets a value indicating whether measure dimension.
         /// </summary>
         public bool MeasureDimension
         {
@@ -154,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether time dimension.
+        ///     Gets or sets a value indicating whether time dimension.
         /// </summary>
         public bool TimeDimension
         {
@@ -173,7 +157,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._timeDimension = value;
             }
         }
-
-        #endregion
     }
 }

@@ -1,34 +1,29 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="HierarchicCodelistCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -38,31 +33,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///   TODO: Update summary.
+    /// The Hierarchic Codelist CrossReference Updater Engine.
     /// </summary>
     public class HierarchicCodelistCrossReferenceUpdaterEngine : IHierarchicCodelistCrossReferenceUpdaterEngine
     {
         /// <summary>
-        /// The update references.
+        /// Updates the references.
         /// </summary>
-        /// <param name="maintianable">
-        /// The maintianable.
-        /// </param>
-        /// <param name="updateReferences">
-        /// The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        /// The new version number.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IHierarchicalCodelistObject"/>.
-        /// </returns>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IHierarchicalCodelistObject" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IHierarchicalCodelistObject UpdateReferences(
-            IHierarchicalCodelistObject maintianable,
-            IDictionary<IStructureReference, IStructureReference> updateReferences,
+            IHierarchicalCodelistObject maintainable, 
+            IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IHierarchicalCodelistMutableObject codelistMutableObject = maintianable.MutableInstance;
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
+            IHierarchicalCodelistMutableObject codelistMutableObject = maintainable.MutableInstance;
             codelistMutableObject.Version = newVersionNumber;
 
             if (codelistMutableObject.CodelistRef != null)
@@ -79,6 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     }
                 }
             }
+
             if (codelistMutableObject.Hierarchies != null)
             {
                 foreach (IHierarchyMutableObject hierarchyMutable in codelistMutableObject.Hierarchies)
@@ -86,20 +85,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     this.UpdateCodeRefs(hierarchyMutable.HierarchicalCodeObjects, updateReferences);
                 }
             }
+
             return codelistMutableObject.ImmutableInstance;
         }
 
         /// <summary>
-        /// The update code refs.
+        ///     The update code refs.
         /// </summary>
         /// <param name="codeRef">
-        /// The code ref.
+        ///     The code ref.
         /// </param>
         /// <param name="updateReferences">
-        /// The update references.
+        ///     The update references.
         /// </param>
         private void UpdateCodeRefs(
-            IList<ICodeRefMutableObject> codeRef, IDictionary<IStructureReference, IStructureReference> updateReferences)
+            IList<ICodeRefMutableObject> codeRef, 
+            IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
             if (codeRef != null)
             {

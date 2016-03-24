@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiWorkspace.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -57,8 +51,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     /// </summary>
     public class EdiWorkspace : IEdiWorkspace
     {
-        #region Fields
-
         /// <summary>
         ///     The beans.
         /// </summary>
@@ -80,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         private readonly ISet<IMaintainableRefObject> _keyFamilyReferences = new HashSet<IMaintainableRefObject>();
 
         /// <summary>
-        /// The _writeable data location
+        ///     The _writeable data location
         /// </summary>
         private readonly IWriteableDataLocation _writeableDataLocation;
 
@@ -89,76 +81,91 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// </summary>
         private IHeader _headerBean;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="EdiWorkspace" /> class.
         /// </summary>
         /// <param name="ediDocument">
-        /// The EDI document.
+        ///     The EDI document.
         /// </param>
         /// <param name="writeableDataLocationFactory">
-        /// The writable Data Location Factory.
+        ///     The writable Data Location Factory.
         /// </param>
         /// <param name="ediParseEngine">
-        /// The EDI Parse Engine.
+        ///     The EDI Parse Engine.
         /// </param>
-        public EdiWorkspace(IReadableDataLocation ediDocument, IWriteableDataLocationFactory writeableDataLocationFactory, IEdiParseEngine ediParseEngine)
+        /// <exception cref="ArgumentNullException"><paramref name="ediParseEngine"/> is <see langword="null" />.</exception>
+        public EdiWorkspace(
+            IReadableDataLocation ediDocument, 
+            IWriteableDataLocationFactory writeableDataLocationFactory, 
+            IEdiParseEngine ediParseEngine)
         {
-            this._ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
-            IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding);
-
-            foreach (var documentPosition in this._ediMetadata.DocumentIndex)
+            if (writeableDataLocationFactory == null)
             {
-                int start = documentPosition.StartLine;
-                this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
-                using (TextWriter osw = new StreamWriter(this._writeableDataLocation.OutputStream, EdiConstants.CharsetEncoding))
+                throw new ArgumentNullException("writeableDataLocationFactory");
+            }
+
+            if (ediParseEngine == null)
+            {
+                throw new ArgumentNullException("ediParseEngine");
+            }
+
+            this._ediMetadata = ediParseEngine.ParseEDIMessage(ediDocument);
+            using (IFileReader fr = new FileReaderImpl(ediDocument, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding))
+            {
+                foreach (var documentPosition in this._ediMetadata.DocumentIndex)
                 {
-                    while (fr.MoveNext())
+                    int start = documentPosition.StartLine;
+                    this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                    using (
+                        TextWriter osw = new StreamWriter(
+                            this._writeableDataLocation.OutputStream, 
+                            EdiConstants.CharsetEncoding))
                     {
-                        int idx = fr.LineNumber;
-
-                        // If this next line is within the bounds of the start and end location then write the current line to the writer  
-                        if (idx >= start)
+                        while (fr.MoveNext())
                         {
-                            string line = fr.CurrentLine;
-                            Write(osw, line + EdiConstants.EndTag);
+                            int idx = fr.LineNumber;
 
-                            // WriteLineSeparator(osw);
-
-                            // Keep going until we encounter the end segment indicator
-                            if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString()))
+                            // If this next line is within the bounds of the start and end location then write the current line to the writer  
+                            if (idx >= start)
                             {
-                                break;
+                                string line = fr.CurrentLine;
+                                Write(osw, line + EdiConstants.EndTag);
+
+                                // WriteLineSeparator(osw);
+
+                                // Keep going until we encounter the end segment indicator
+                                if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString(), StringComparison.Ordinal))
+                                {
+                                    break;
+                                }
                             }
                         }
+
+                        osw.Flush();
                     }
 
-                    osw.Flush();
-                }
-
-                if (documentPosition.IsData)
-                {
-                    IEdiDataDocument dataDocument = new EdiDataDocument(this._writeableDataLocation, documentPosition, this._ediMetadata);
-                    this._dataDocuments.Add(dataDocument);
-                    this._keyFamilyReferences.Add(dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference);
-                }
-                else
-                {
-                    ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
-                    ////this._beans.Add(doc.SdmxObjects);
-                    this._writeableDataLocation.Close();
+                    if (documentPosition.IsData)
+                    {
+                        IEdiDataDocument dataDocument = new EdiDataDocument(
+                            this._writeableDataLocation, 
+                            documentPosition, 
+                            this._ediMetadata);
+                        this._dataDocuments.Add(dataDocument);
+                        this._keyFamilyReferences.Add(
+                            dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference
+                                .MaintainableReference);
+                    }
+                    else
+                    {
+                        ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
+                        ////this._beans.Add(doc.SdmxObjects);
+                        this._writeableDataLocation.Close();
+                    }
                 }
             }
 
             this.CreateHeader();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the dataset headers.
@@ -230,6 +237,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         /// <value>
         ///     The merged objects.
         /// </value>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1065:DoNotRaiseExceptionsInUnexpectedLocations", Justification = "We want to throw this exception.")]
         public ISdmxObjects MergedObjects
         {
             get
@@ -268,18 +276,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
 
         /// <summary>
-        /// Gets the data reader.
+        ///     Gets the data reader.
         /// </summary>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataReaderEngine"/> if this <see cref="IEdiWorkspace.HasData"/> is <c>True</c>; otherwise null.
+        ///     The <see cref="IDataReaderEngine" /> if this <see cref="IEdiWorkspace.HasData" /> is <c>True</c>; otherwise null.
         /// </returns>
         public IDataReaderEngine GetDataReader(ISdmxObjectRetrievalManager retrievalManager)
         {
@@ -293,19 +306,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         }
 
         /// <summary>
-        /// Gets the data reader.
+        ///     Gets the data reader.
         /// </summary>
         /// <param name="keyFamily">
-        /// The key family.
+        ///     The key family.
         /// </param>
         /// <param name="dataflow">
-        /// The dataflow (Optional).
+        ///     The dataflow (Optional).
         /// </param>
         /// <returns>
-        /// The <see cref="IDataReaderEngine"/> if this <see cref="IEdiWorkspace.HasData"/> is <c>True</c>; otherwise null.
+        ///     The <see cref="IDataReaderEngine" /> if this <see cref="IEdiWorkspace.HasData" /> is <c>True</c>; otherwise null.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public IDataReaderEngine GetDataReader(IDataStructureObject keyFamily, IDataflowObject dataflow)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
+
             if (!this.HasData)
             {
                 throw new ArgumentException("Attempting to read data from an Edi file that does not contain data");
@@ -322,7 +341,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             IList<IEdiDataReader> engines = new List<IEdiDataReader>();
             foreach (var dataDocument in this._dataDocuments)
             {
-                if (EDIUtil.CheckEqualsWithNoVersion(dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference, keyFamily.AsReference))
+                if (
+                    EDIUtil.CheckEqualsWithNoVersion(
+                        dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference, 
+                        keyFamily.AsReference))
                 {
                     engines.Add(dataDocument.DataReader);
                 }
@@ -332,21 +354,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
-        public void Dispose()
-        {
-            this.Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        #endregion
-
-        #region Methods
-        /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
-        /// </summary>
-        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        /// <param name="managed">
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
         protected virtual void Dispose(bool managed)
         {
             if (managed)
@@ -359,13 +372,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         }
 
         /// <summary>
-        /// Writes the specified output stream writer.
+        ///     Writes the specified output stream writer.
         /// </summary>
         /// <param name="outputStreamWriter">
-        /// The output stream writer.
+        ///     The output stream writer.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         private static void Write(TextWriter outputStreamWriter, string value)
         {
@@ -407,7 +420,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 sender, 
                 this._ediMetadata.IsTest);
         }
-
-        #endregion
     }
 }

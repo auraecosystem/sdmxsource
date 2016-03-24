@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,39 +35,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 
     /// <summary>
-    ///   The data structure mutable core.
+    ///     The data structure mutable core.
     /// </summary>
     [Serializable]
     public class DataStructureMutableCore : MaintainableMutableCore<IDataStructureObject>, IDataStructureMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _groups.
+        ///     The _groups.
         /// </summary>
         private readonly IList<IGroupMutableObject> _groups;
 
         /// <summary>
-        ///   The _attribtue list.
+        ///     The _attribtue list.
         /// </summary>
         private IAttributeListMutableObject _attributeList;
 
         /// <summary>
-        ///   The _dimension list.
+        ///     The _dimension list.
         /// </summary>
         private IDimensionListMutableObject _dimensionList;
 
         /// <summary>
-        ///   The _measure list.
+        ///     The _measure list.
         /// </summary>
         private IMeasureListMutableObject _measureList;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="DataStructureMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="DataStructureMutableCore" /> class.
         /// </summary>
         public DataStructureMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
@@ -82,14 +70,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The source immutable object
+        ///     The source immutable object
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         public DataStructureMutableCore(IDataStructureObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._groups = new List<IGroupMutableObject>();
             if (objTarget.Groups != null)
             {
@@ -115,12 +109,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the attribute list.
+        ///     Gets or sets the attribute list.
         /// </summary>
         public virtual IAttributeListMutableObject AttributeList
         {
@@ -136,7 +126,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets the dimension list.
+        ///     Gets the attributes.this may return null or an empty list if none exist
+        /// </summary>
+        /// <value>
+        ///     The attributes.
+        /// </value>
+        public virtual IList<IAttributeMutableObject> Attributes
+        {
+            get
+            {
+                if (this._attributeList != null)
+                {
+                    return this._attributeList.Attributes;
+                }
+
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the dimension list.
         /// </summary>
         public virtual IDimensionListMutableObject DimensionList
         {
@@ -152,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dimensions.
+        ///     Gets the dimensions.
         /// </summary>
         public virtual IList<IDimensionMutableObject> Dimensions
         {
@@ -168,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the groups.
+        ///     Gets the groups.
         /// </summary>
         public virtual IList<IGroupMutableObject> Groups
         {
@@ -179,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override IDataStructureObject ImmutableInstance
         {
@@ -190,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets the measure list.
+        ///     Gets or sets the measure list.
         /// </summary>
         public virtual IMeasureListMutableObject MeasureList
         {
@@ -205,20 +214,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        public virtual IList<IAttributeMutableObject> Attributes
-        {
-            get
-            {
-                if (this._attributeList != null)
-                {
-                    return this._attributeList.Attributes;
-                }
-                return null;
-            }
-        }
-
         /// <summary>
-        ///  Gets or sets the primary measure.
+        ///     Gets or sets the primary measure.
         /// </summary>
         public virtual IPrimaryMeasureMutableObject PrimaryMeasure
         {
@@ -244,15 +241,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add attribute.
+        ///     The add attribute.
         /// </summary>
         /// <param name="attribute">
-        /// The attribute. 
+        ///     The attribute.
         /// </param>
         public virtual void AddAttribute(IAttributeMutableObject attribute)
         {
@@ -264,61 +257,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._attributeList.AddAttribute(attribute);
         }
 
-        public virtual IDataStructureMutableObject RemoveComponent(string id)
+        /// <summary>
+        ///     Adds the attribute.
+        /// </summary>
+        /// <param name="conceptRef">The concept reference</param>
+        /// <param name="codelistRef">The code list reference</param>
+        /// <returns>
+        ///     The attribute
+        /// </returns>
+        public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
         {
-            RemoveComponent (this.Dimensions, id);
-            RemoveComponent (this.Attributes, id);
-		     return this;
-	    }
-	
-	
-	    public virtual IDimensionMutableObject GetDimension(string id) 
-        {
-		     return GetComponentById(this.Dimensions, id);
-	    }
-
-	    public  virtual IAttributeMutableObject GetAttribute(string id) 
-        {
-		     return GetComponentById(this.Attributes, id);
-	    }
-	
-	    private void RemoveComponent<T>(IList<T> comps, string removeId) where T :IComponentMutableObject
-        {
-		    if(comps == null) 
+            IAttributeMutableObject newAttribute = new AttributeMutableCore();
+            newAttribute.ConceptRef = conceptRef;
+            if (codelistRef != null)
             {
-			   return;
-		    }
-		    T toRemove = GetComponentById(comps, removeId);
-            if (!EqualityComparer<T>.Default.Equals(toRemove, default(T)))
-            {
-			   comps.Remove(toRemove);
-		    }
-	    }
-	
-	    private T GetComponentById<T>(IList<T> comps, string removeId) where T: IComponentMutableObject
-        {
-		     if(comps == null)
-             {
-			    return default(T);
-		     }
-		     foreach(T currentComponent in comps)
-             {
-			     if(currentComponent.Id != null && currentComponent.Id.Equals(removeId))
-                 {
-				   return currentComponent;
-			     }
-		     }
+                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                representation.Representation = codelistRef;
+                newAttribute.Representation = representation;
+            }
 
-		     return default(T);
-	    }
-	
-
+            this.AddAttribute(newAttribute);
+            return newAttribute;
+        }
 
         /// <summary>
-        /// The add dimension.
+        ///     The add dimension.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         public virtual void AddDimension(IDimensionMutableObject dimension)
         {
@@ -330,6 +296,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._dimensionList.AddDimension(dimension);
         }
 
+        /// <summary>
+        ///     Adds the dimension.
+        /// </summary>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <param name="codelistRef">The codelist preference.</param>
+        /// <returns>
+        ///     The dimension that was created.
+        /// </returns>
         public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
         {
             IDimensionMutableObject newDimension = new DimensionMutableCore();
@@ -340,43 +314,118 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 representation.Representation = codelistRef;
                 newDimension.Representation = representation;
             }
+
             this.AddDimension(newDimension);
             return newDimension;
         }
 
-        public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
-        {
-            IAttributeMutableObject newAttribute = new AttributeMutableCore();
-            newAttribute.ConceptRef = conceptRef;
-            if (codelistRef != null)
-            {
-                IRepresentationMutableObject representation = new RepresentationMutableCore();
-                representation.Representation = codelistRef;
-                newAttribute.Representation = representation;
-            }
-            this.AddAttribute(newAttribute);
-            return newAttribute;
-        }
-
-        public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
-        {
-            IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
-            primaryMeasure.ConceptRef = conceptRef;
-            PrimaryMeasure = primaryMeasure;
-            return primaryMeasure;
-        }
-
         /// <summary>
-        /// The add group.
+        ///     The add group.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         public virtual void AddGroup(IGroupMutableObject group)
         {
             this._groups.Add(group);
         }
 
-        #endregion
+        /// <summary>
+        ///     Adds the primary measure.
+        /// </summary>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <returns>
+        ///     The primary measure created.
+        /// </returns>
+        public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
+        {
+            IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
+            primaryMeasure.ConceptRef = conceptRef;
+            this.PrimaryMeasure = primaryMeasure;
+            return primaryMeasure;
+        }
+
+        /// <summary>
+        ///     Gets the attribute.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        ///     Returns the attribute with the given id, or null if there is no match.
+        /// </returns>
+        public virtual IAttributeMutableObject GetAttribute(string id)
+        {
+            return this.GetComponentById(this.Attributes, id);
+        }
+
+        /// <summary>
+        ///     Gets the dimension.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        ///     Returns the dimension with the given id, or null if there is no match.
+        /// </returns>
+        public virtual IDimensionMutableObject GetDimension(string id)
+        {
+            return this.GetComponentById(this.Dimensions, id);
+        }
+
+        /// <summary>
+        ///     Removes the component  (dimension or attribute) with the given id
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        ///     this instance
+        /// </returns>
+        public virtual IDataStructureMutableObject RemoveComponent(string id)
+        {
+            this.RemoveComponent(this.Dimensions, id);
+            this.RemoveComponent(this.Attributes, id);
+            return this;
+        }
+
+        /// <summary>
+        ///     Gets the component by identifier.
+        /// </summary>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="comps">The comps.</param>
+        /// <param name="removeId">The remove identifier.</param>
+        /// <returns>The component</returns>
+        private T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        {
+            if (comps == null)
+            {
+                return default(T);
+            }
+
+            foreach (T currentComponent in comps)
+            {
+                if (currentComponent.Id != null && currentComponent.Id.Equals(removeId))
+                {
+                    return currentComponent;
+                }
+            }
+
+            return default(T);
+        }
+
+        /// <summary>
+        ///     Removes the component.
+        /// </summary>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="comps">The comps.</param>
+        /// <param name="removeId">The remove identifier.</param>
+        private void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
+        {
+            if (comps == null)
+            {
+                return;
+            }
+
+            T toRemove = this.GetComponentById(comps, removeId);
+            if (!EqualityComparer<T>.Default.Equals(toRemove, default(T)))
+            {
+                comps.Remove(toRemove);
+            }
+        }
     }
 }

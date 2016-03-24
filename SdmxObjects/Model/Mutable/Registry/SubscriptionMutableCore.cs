@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubscriptionMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,105 +35,95 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 
     /// <summary>
-    ///   The subscription mutable core.
+    ///     The subscription mutable core.
     /// </summary>
     [Serializable]
     public class SubscriptionMutableCore : MaintainableMutableCore<ISubscriptionObject>, ISubscriptionMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The http post to.
+        ///     The http post to.
         /// </summary>
-        private IList<string> httpPostTo;
+        private readonly IList<string> _httpPostTo;
 
         /// <summary>
-        ///   The mail to.
+        ///     The mail to.
         /// </summary>
-        private IList<string> mailTo;
+        private readonly IList<string> _mailTo;
 
         /// <summary>
-        ///   The owner.
+        ///     The owner.
         /// </summary>
-        private IStructureReference owner;
+        private IStructureReference _owner;
 
         /// <summary>
-        ///   The references.
+        ///     The references.
         /// </summary>
-        private IList<IStructureReference> references;
+        private IList<IStructureReference> _references;
 
         /// <summary>
-        ///   The subscription type.
+        ///     The subscription type.
         /// </summary>
-        private SubscriptionEnumType subscriptionType;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private SubscriptionEnumType _subscriptionType;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="SubscriptionMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="SubscriptionMutableCore" /> class.
         /// </summary>
         public SubscriptionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription))
         {
-            this.mailTo = new List<string>();
-            this.httpPostTo = new List<string>();
-            this.references = new List<IStructureReference>();
+            this._mailTo = new List<string>();
+            this._httpPostTo = new List<string>();
+            this._references = new List<IStructureReference>();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SubscriptionMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="SubscriptionMutableCore" /> class.
         /// </summary>
         /// <param name="subscription">
-        /// The isubscription. 
+        ///     The isubscription.
         /// </param>
         public SubscriptionMutableCore(ISubscriptionObject subscription)
             : base(subscription)
         {
-            this.mailTo = new List<string>();
-            this.httpPostTo = new List<string>();
-            this.references = new List<IStructureReference>();
+            this._mailTo = new List<string>();
+            this._httpPostTo = new List<string>();
+            this._references = new List<IStructureReference>();
             if (subscription.HTTPPostTo != null)
             {
-                this.httpPostTo = new List<string>(subscription.HTTPPostTo);
+                this._httpPostTo = new List<string>(subscription.HTTPPostTo);
             }
 
             if (subscription.MailTo != null)
             {
-                this.mailTo = new List<string>(subscription.MailTo);
+                this._mailTo = new List<string>(subscription.MailTo);
             }
 
             if (subscription.References != null)
             {
                 foreach (IStructureReference structureReference in subscription.References)
                 {
-                    this.references.Add(structureReference.CreateCopy());
+                    this._references.Add(structureReference.CreateCopy());
                 }
             }
 
-            base.StructureType = subscription.StructureType;
-            this.owner = subscription.Owner.CreateMutableInstance();
-            this.subscriptionType = subscription.SubscriptionType;
+            this.StructureType = subscription.StructureType;
+            this._owner = subscription.Owner.CreateMutableInstance();
+            this._subscriptionType = subscription.SubscriptionType;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the http post to.
+        ///     Gets the http post to.
         /// </summary>
         public virtual IList<string> HttpPostTo
         {
             get
             {
-                return this.httpPostTo;
+                return this._httpPostTo;
             }
         }
 
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override ISubscriptionObject ImmutableInstance
         {
@@ -150,79 +134,73 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets the mail to.
+        ///     Gets the mail to.
         /// </summary>
         public virtual IList<string> MailTo
         {
             get
             {
-                return this.mailTo;
+                return this._mailTo;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the owner.
+        ///     Gets or sets the owner.
         /// </summary>
         public virtual IStructureReference Owner
         {
             get
             {
-                return this.owner;
+                return this._owner;
             }
 
             set
             {
-                this.owner = value;
+                this._owner = value;
             }
         }
 
         /// <summary>
-        ///   Gets the references.
+        ///     Gets the references.
         /// </summary>
         public virtual IList<IStructureReference> References
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this.references);
+                return new ReadOnlyCollection<IStructureReference>(this._references);
             }
         }
 
         /// <summary>
-        ///   Gets or sets the subscription type.
+        ///     Gets or sets the subscription type.
         /// </summary>
         public virtual SubscriptionEnumType SubscriptionType
         {
             get
             {
-                return this.subscriptionType;
+                return this._subscriptionType;
             }
 
             set
             {
-                this.subscriptionType = value;
+                this._subscriptionType = value;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add reference.
+        ///     The add reference.
         /// </summary>
         /// <param name="reference">
-        /// The reference. 
+        ///     The reference.
         /// </param>
         public virtual void AddReference(IStructureReference reference)
         {
-            if (this.references == null)
+            if (this._references == null)
             {
-                this.references = new List<IStructureReference>();
+                this._references = new List<IStructureReference>();
             }
 
-            this.references.Add(reference);
+            this._references.Add(reference);
         }
-
-        #endregion
     }
 }

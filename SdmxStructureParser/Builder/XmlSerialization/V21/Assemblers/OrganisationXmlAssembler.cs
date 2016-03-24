@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="OrganisationXmlAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -31,8 +25,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -41,23 +33,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    /// TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public class OrganisationXmlAssembler : AbstractAssembler, IAssembler<Organisation, IOrganisation>
     {
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleFrom"/> is <see langword="null" />.</exception>
         public virtual void Assemble(Organisation assembleInto, IOrganisation assembleFrom)
         {
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             foreach (IContact currentContact in assembleFrom.Contacts)
             {
                 var contact = new ContactType();
@@ -67,10 +68,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     contact.id = currentContact.Id;
                 }
+
                 if (ObjectUtil.ValidCollection(currentContact.Departments))
                 {
-                    contact.Department = GetTextType(currentContact.Departments);
+                    contact.Department = this.GetTextType(currentContact.Departments);
                 }
+
                 if (ObjectUtil.ValidCollection(currentContact.Name))
                 {
                     if (contact.Name == null)
@@ -86,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                 if (ObjectUtil.ValidCollection(currentContact.Role))
                 {
-                    contact.Role = GetTextType(currentContact.Role);
+                    contact.Role = this.GetTextType(currentContact.Role);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Telephone))
@@ -98,6 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     contact.Fax.AddAll(currentContact.Fax);
                 }
+
                 if (ObjectUtil.ValidCollection(currentContact.Email))
                 {
                     contact.Email.AddAll(currentContact.Email);
@@ -112,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
                     foreach (string uri in currentContact.Uri)
                     {
-                        contact.URI.Add(new Uri(uri, UriKind.RelativeOrAbsolute)); //TODO: exception
+                        contact.URI.Add(new Uri(uri, UriKind.RelativeOrAbsolute)); // TODO: exception
                     }
                 }
 

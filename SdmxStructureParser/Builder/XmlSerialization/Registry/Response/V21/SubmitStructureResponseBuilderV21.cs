@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitStructureResponseBuilderV21.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -50,43 +44,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class SubmitStructureResponseBuilderV21 : AbstractResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The header xml beans builder.
         /// </summary>
         private readonly StructureHeaderXmlBuilder<BasicHeaderType> _headerXmlsBuilder =
             new StructureHeaderXmlBuilder<BasicHeaderType>();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         /// Build  the error response.
         /// </summary>
-        /// <param name="exception">
-        /// The exception.
-        /// </param>
-        /// <param name="errorBean">
-        /// The error bean.
-        /// </param>
-        /// <returns>
-        /// The <see cref="RegistryInterface"/>.
-        /// </returns>
-        /// <exception cref="BuilderException">
-        /// Registry could not determine Maintainable Artefact in error
-        /// </exception>
+        /// <param name="exception">The exception.</param>
+        /// <param name="errorBean">The error bean.</param>
+        /// <returns>The <see cref="RegistryInterface" />.</returns>
+        /// <exception cref="SdmxSemmanticException">Registry could not determine Maintainable Artefact in error</exception>
         public RegistryInterface BuildErrorResponse(Exception exception, IStructureReference errorBean)
         {
             if (errorBean == null)
             {
-                throw new SdmxSemmanticException("Registry could not determine Maintainable Artefact in error", exception);
+                throw new SdmxSemmanticException(
+                    "Registry could not determine Maintainable Artefact in error", 
+                    exception);
             }
 
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
             this.AddSubmissionResult(returnType, errorBean, exception);
@@ -94,45 +76,48 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build success response.
+        ///     The build success response.
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="beans"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
+            if (beans == null)
+            {
+                throw new ArgumentNullException("beans");
+            }
+
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
             regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
 
-
             this.ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Adds submission result.
+        ///     Adds submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private void AddSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             var submissionResult = new SubmissionResultType();
             returnType.SubmissionResult.Add(submissionResult);
@@ -173,23 +158,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Process the maintainable.
+        ///     Process the maintainable.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="maintainableObjects">
-        /// The maintainable Objects.
+        ///     The maintainable Objects.
         /// </param>
         private void ProcessMaintainables(
-            SubmitStructureResponseType returnType, IEnumerable<IMaintainableObject> maintainableObjects)
+            SubmitStructureResponseType returnType, 
+            IEnumerable<IMaintainableObject> maintainableObjects)
         {
             foreach (IMaintainableObject maint in maintainableObjects)
             {
                 this.AddSubmissionResult(returnType, maint.AsReference, null);
             }
         }
-
-        #endregion
     }
 }

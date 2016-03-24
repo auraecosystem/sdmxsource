@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IStructureSetMutableObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,8 +37,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
     /// </summary>
     public interface IStructureSetMutableObject : IMaintainableMutableObject
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets the category scheme map list.
         /// </summary>
@@ -82,50 +74,44 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
         /// </summary>
         IList<IStructureMapMutableObject> StructureMapList { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add category scheme map.
+        ///     The add category scheme map.
         /// </summary>
         /// <param name="categorySchemeMap">
-        /// The category scheme map.
+        ///     The category scheme map.
         /// </param>
         void AddCategorySchemeMap(ICategorySchemeMapMutableObject categorySchemeMap);
 
         /// <summary>
-        /// The add codelist map.
+        ///     The add codelist map.
         /// </summary>
         /// <param name="codelistMap">
-        /// The codelist map.
+        ///     The codelist map.
         /// </param>
         void AddCodelistMap(ICodelistMapMutableObject codelistMap);
 
         /// <summary>
-        /// The add concept scheme map.
+        ///     The add concept scheme map.
         /// </summary>
         /// <param name="conceptSchemeMap">
-        /// The concept scheme map.
+        ///     The concept scheme map.
         /// </param>
         void AddConceptSchemeMap(IConceptSchemeMapMutableObject conceptSchemeMap);
 
         /// <summary>
-        /// The add organisation scheme map.
+        ///     The add organisation scheme map.
         /// </summary>
         /// <param name="organisationSchemeMap">
-        /// The organisation scheme map.
+        ///     The organisation scheme map.
         /// </param>
         void AddOrganisationSchemeMap(IOrganisationSchemeMapMutableObject organisationSchemeMap);
 
         /// <summary>
-        /// The add structure map.
+        ///     The add structure map.
         /// </summary>
         /// <param name="structureMap">
-        /// The structure map.
+        ///     The structure map.
         /// </param>
         void AddStructureMap(IStructureMapMutableObject structureMap);
-
-        #endregion
     }
 }

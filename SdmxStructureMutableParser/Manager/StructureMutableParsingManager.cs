@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="StructureMutableParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -30,7 +24,9 @@
 namespace Estat.Sri.SdmxStructureMutableParser.Manager
 {
     using System;
+    using System.Globalization;
     using System.IO;
+    using System.Security;
     using System.Xml;
     using System.Xml.Schema;
 
@@ -41,6 +37,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
@@ -50,6 +47,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+    using Org.Sdmxsource.Sdmx.Util.Exception;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Io;
@@ -71,24 +69,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     /// <example>
     ///     A sample implementation in C# of <see cref="StructureMutableParsingManager" />.
     ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureParsingManagerFast.cs" lang="cs" />
-    /// </example> 
+    /// </example>
     public class StructureMutableParsingManager : IStructureParsingManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureParsingManager));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The external reference manager.
         /// </summary>
-        private readonly IExternalReferenceManager _externalReferenceManager = new ExternalReferenceManager();
+        private readonly IExternalReferenceManager _externalReferenceManager;
 
         /// <summary>
         ///     The _registry reader.
@@ -100,57 +92,103 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// </summary>
         private readonly StructureReaderV2 _structureReader = new StructureReaderV2();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build workspace.
+        /// Initializes a new instance of the <see cref="StructureMutableParsingManager"/> class.
         /// </summary>
-        /// <param name="sdmxObjects">
-        /// The input SDMX objects.
-        /// </param>
-        /// <param name="settings">
-        /// The settings.
-        /// </param>
-        /// <param name="retrievalManager">
-        /// The retrieval manager.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IStructureWorkspace"/> .
-        /// </returns>
-        public IStructureWorkspace BuildWorkspace(ISdmxObjects sdmxObjects, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
+        public StructureMutableParsingManager()
+            : this(null)
         {
-            if (settings.ResolveExternalReferences)
-            {
-                this._externalReferenceManager.ResolveExternalReferences(sdmxObjects, settings.SubstituteExternal, settings.Lenient);
-            }
-
-            return new StructureWorkspace(sdmxObjects, retrievalManager, settings.ResolveCrossReferences, settings.ResolveAgencyReferences, settings.ResolutionDepth);
         }
 
         /// <summary>
-        /// Parses a structure document OR a Registry document that contains structures.
+        /// Initializes a new instance of the <see cref="StructureMutableParsingManager"/> class.
         /// </summary>
-        /// <param name="dataLocation">
-        /// The structure location
+        /// <param name="externalReferenceManager">The external reference manager.</param>
+        public StructureMutableParsingManager(IExternalReferenceManager externalReferenceManager)
+        {
+            this._externalReferenceManager = externalReferenceManager;
+        }
+
+        /// <summary>
+        ///     Build workspace.
+        /// </summary>
+        /// <param name="sdmxObjects">
+        ///     The input SDMX objects.
         /// </param>
         /// <param name="settings">
-        /// - addition settings to perform when parsing
+        ///     The settings.
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <returns>
-        /// StructureWorkspace - from this structures can be retrieved in any format required
+        ///     The <see cref="IStructureWorkspace" /> .
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="settings"/> is <see langword="null" />.</exception>
+        public IStructureWorkspace BuildWorkspace(
+            ISdmxObjects sdmxObjects, 
+            ResolutionSettings settings, 
+            ISdmxObjectRetrievalManager retrievalManager)
+        {
+            if (settings == null)
+            {
+                throw new ArgumentNullException("settings");
+            }
+
+            if (settings.ResolveExternalReferences)
+            {
+                this._externalReferenceManager.ResolveExternalReferences(
+                    sdmxObjects, 
+                    settings.SubstituteExternal, 
+                    settings.Lenient);
+            }
+
+            return new StructureWorkspace(
+                sdmxObjects, 
+                retrievalManager, 
+                settings.ResolveCrossReferences, 
+                settings.ResolveAgencyReferences, 
+                settings.ResolutionDepth);
+        }
+
+        /// <summary>
+        ///     Parses a structure document OR a Registry document that contains structures.
+        /// </summary>
+        /// <param name="dataLocation">
+        ///     The structure location
+        /// </param>
+        /// <param name="settings">
+        ///     - addition settings to perform when parsing
+        /// </param>
+        /// <param name="retrievalManager">
+        ///     The retrieval manager.
+        /// </param>
+        /// <returns>
+        ///     StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
         /// <remarks>
-        /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
+        ///     Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.  Uses the supplied settings to perform any extra operations.  If
-        ///     resolve external references is set to true, then these structures will also be validated against the Schema and business logic.
+        ///     resolve external references is set to true, then these structures will also be validated against the Schema and
+        ///     business logic.
         /// </remarks>
-        public IStructureWorkspace ParseStructures(IReadableDataLocation dataLocation, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SdmxSyntaxException">No root node found</exception>
+        /// <exception cref="ParseException">
+        ///     SDMX structure message parsing error
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        public IStructureWorkspace ParseStructures(
+            IReadableDataLocation dataLocation, 
+            ResolutionSettings settings, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             var xmlStream = dataLocation as ISdmxXmlStream;
             if (xmlStream != null)
             {
@@ -166,49 +204,73 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             using (Stream inputStream = dataLocation.InputStream)
             using (XmlReader reader = XmlReader.Create(inputStream, xmlSettings))
             {
-                xmlStream = new SdmxXmlStream(reader, structureType, SdmxSchemaEnumType.VersionTwo, RegistryMessageEnumType.QueryStructureResponse);
-                return this.ParseStructures(xmlStream, settings, retrievalManager);
+                using (ISdmxXmlStream sdmxStream = new SdmxXmlStream(reader, structureType, SdmxSchemaEnumType.VersionTwo, RegistryMessageEnumType.QueryStructureResponse))
+                {
+                    return this.ParseStructures(sdmxStream, settings, retrievalManager);
+                }
             }
         }
 
         /// <summary>
-        /// Parses a structure document OR a Registry document that contains structures.
+        ///     Parses a structure document OR a Registry document that contains structures.
         /// </summary>
         /// <param name="dataLocation">
-        /// - the supplied structures
+        ///     - the supplied structures
         /// </param>
         /// <returns>
-        /// StructureWorkspace - from this structures can be retrieved in any format required
+        ///     StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
         /// <remarks>
-        /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
+        ///     Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.
-        ///     Uses the default parsing settings, which is to not validate cross references, and therefore no <c>SdmxBeanRetrievalManager</c> is
+        ///     Uses the default parsing settings, which is to not validate cross references, and therefore no
+        ///     <c>SdmxBeanRetrievalManager</c> is
         ///     required.
         /// </remarks>
+        /// <exception cref="SdmxSyntaxException">No root node found</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="ParseException">
+        ///     SDMX structure message parsing error
+        /// </exception>
         public IStructureWorkspace ParseStructures(IReadableDataLocation dataLocation)
         {
-            var settings = new ResolutionSettings(ResolveExternalSetting.DoNotResolve, ResolveCrossReferences.DoNotResolve);
+            var settings = new ResolutionSettings(
+                ResolveExternalSetting.DoNotResolve, 
+                ResolveCrossReferences.DoNotResolve);
             return this.ParseStructures(dataLocation, settings, null);
         }
 
         /// <summary>
-        /// Parses a structure document OR a Registry document that contains structures.
+        ///     Parses a structure document OR a Registry document that contains structures.
         /// </summary>
         /// <param name="reader">
-        /// The reader.
+        ///     The reader.
         /// </param>
         /// <param name="settings">
-        /// - addition settings to perform when parsing
+        ///     - addition settings to perform when parsing
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <returns>
-        /// StructureWorkspace - from this structures can be retrieved in any format required
+        ///     StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
-        public IStructureWorkspace ParseStructures(ISdmxXmlStream reader, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
+        /// <exception cref="ArgumentException">ISdmxXmlStream doesn't have a Reader</exception>
+        /// <exception cref="ParseException">
+        ///     SDMX structure message parsing error
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
+        public IStructureWorkspace ParseStructures(
+            ISdmxXmlStream reader, 
+            ResolutionSettings settings, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (!reader.HasReader)
             {
                 throw new ArgumentException("ISdmxXmlStream doesnt have a Reader", "reader");
@@ -219,7 +281,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             {
                 case MessageEnumType.RegistryInterface:
                     IRegistryInfo registryInfo = this._registryReader.Read(reader.Reader);
-                    if (registryInfo.HasQueryStructureResponse && registryInfo.QueryStructureResponse.StatusMessage.Status != Status.Error)
+                    if (registryInfo.HasQueryStructureResponse
+                        && registryInfo.QueryStructureResponse.StatusMessage.Status != Status.Error)
                     {
                         objects = registryInfo.QueryStructureResponse.Structure;
                     }
@@ -239,21 +302,24 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             return this.BuildWorkspace(immutableBeans, settings, retrievalManager);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The on validation event handler.
+        ///     The on validation event handler.
         /// </summary>
         /// <param name="sender">
-        /// The sender.
+        ///     The sender.
         /// </param>
         /// <param name="args">
-        /// The args.
+        ///     The args.
         /// </param>
+        /// <exception cref="XmlSchemaException">Validation error.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="args"/> is <see langword="null" />.</exception>
         protected static void OnValidationEventHandler(object sender, ValidationEventArgs args)
         {
+            if (args == null)
+            {
+                throw new ArgumentNullException("args");
+            }
+
             _log.Warn(args.Message);
             if (args.Exception == null)
             {
@@ -261,10 +327,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             }
 
             _log.Warn(args.Exception);
-            _log.WarnFormat("{3}:{0} Column: {1}. Error:\n {2}", args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message);
+            _log.WarnFormat(
+                CultureInfo.InvariantCulture, 
+                "{3}:{0} Column: {1}. Error:\n {2}", 
+                args.Exception.SourceUri, 
+                args.Exception.LineNumber, 
+                args.Exception.LinePosition, 
+                args.Exception.Message);
             throw args.Exception;
         }
-
-        #endregion
     }
 }

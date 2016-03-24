@@ -1,12 +1,39 @@
-﻿using System.Linq;
+﻿// -----------------------------------------------------------------------
+// <copyright file="DimensionSuperObjectTests.cs" company="EUROSTAT">
+//   Date Created : 2016-02-24
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjectsTests.
+//     SdmxObjectsTests is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjectsTests is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjectsTests.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+
+using System.Linq;
+
 using FluentAssertions;
+
 using NUnit.Framework;
+
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 
 namespace SdmxObjectsTests
 {
@@ -22,12 +49,12 @@ namespace SdmxObjectsTests
         {
             codelist = new CodelistSuperObject(Utils.Codelist);
             dimension = Utils.DataStructure.DimensionList.Dimensions.FirstOrDefault();
-            concept = new ConceptSuperObject(Utils.ConceptScheme.Items.FirstOrDefault(),codelist);
+            concept = new ConceptSuperObject(Utils.ConceptScheme.Items.FirstOrDefault(), codelist);
         }
 
         public DimensionSuperObject CreateSUT()
         {
-            return new DimensionSuperObject(dimension, codelist, concept,null);
+            return new DimensionSuperObject(dimension, codelist, concept, null);
         }
 
         public class When_constructing_a_DimensionSuperObject : DimensionSuperObjectTests

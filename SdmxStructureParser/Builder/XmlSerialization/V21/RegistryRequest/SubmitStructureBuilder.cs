@@ -1,34 +1,30 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitStructureBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest
 {
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -43,34 +39,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
     /// </summary>
     public class SubmitStructureBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The structure xml bean builder.
         /// </summary>
         private readonly StructureXmlBuilder _structureXmlBuilder = new StructureXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build registry interface document.
+        ///     The build registry interface document.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildRegistryInterfaceDocument(ISdmxObjects buildFrom, DatasetAction action)
         {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
             var rid = new RegistryInterface();
             RegistryInterfaceType rit = rid.Content;
-            V21Helper.Header = rit;
+            V21Helper.SetHeader(rit);
             var structureRequestType = new SubmitStructureRequestType();
             rit.SubmitStructureRequest = structureRequestType;
             switch (action.EnumType)
@@ -95,7 +91,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Regis
 
             return rid;
         }
-
-        #endregion
     }
 }

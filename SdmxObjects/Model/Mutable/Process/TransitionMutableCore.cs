@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TransitionMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,34 +33,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The transition mutable core.
+    ///     The transition mutable core.
     /// </summary>
     [Serializable]
     public class TransitionMutableCore : IdentifiableMutableCore, ITransitionMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The condition.
+        ///     The condition.
         /// </summary>
         private readonly IList<ITextTypeWrapperMutableObject> _conditions;
 
         /// <summary>
-        ///   The local id.
+        ///     The local id.
         /// </summary>
         private string _localId;
 
         /// <summary>
-        ///   The target step.
+        ///     The target step.
         /// </summary>
         private string _targetStep;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="TransitionMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="TransitionMutableCore" /> class.
         /// </summary>
         public TransitionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition))
@@ -75,10 +63,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TransitionMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="TransitionMutableCore" /> class.
         /// </summary>
         /// <param name="transitionType">
-        /// The transition type. 
+        ///     The transition type.
         /// </param>
         public TransitionMutableCore(ITransition transitionType)
             : base(transitionType)
@@ -96,12 +84,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             this._localId = transitionType.LocalId;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the condition.
+        ///     Gets the condition.
         /// </summary>
         public virtual IList<ITextTypeWrapperMutableObject> Conditions
         {
@@ -112,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets or sets the local id.
+        ///     Gets or sets the local id.
         /// </summary>
         public virtual string LocalId
         {
@@ -128,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets or sets the target step.
+        ///     Gets or sets the target step.
         /// </summary>
         public virtual string TargetStep
         {
@@ -142,7 +126,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
                 this._targetStep = value;
             }
         }
-
-        #endregion
     }
 }

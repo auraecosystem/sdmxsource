@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ErrorResponseBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -33,8 +27,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error;
     using Org.Sdmxsource.Sdmx.Util.Exception;
 
     using Xml.Schema.Linq;
@@ -44,19 +36,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
     /// </summary>
     public class ErrorResponseBuilder : XmlObjectBuilder, IErrorResponseBuilder
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build error response.
+        ///     Build error response.
         /// </summary>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <param name="exceptionCode">
-        /// The exception code.
+        ///     The exception code.
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, string exceptionCode)
         {
@@ -82,13 +72,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
                     text.TypedValue = exception.Message;
                 }
 
-                if (exception.GetType() == typeof(SchemaValidationException))
+                var validationException = exception as SchemaValidationException;
+                if (validationException != null)
                 {
-                    ProcessSchemaValidationError(errorMessage, (SchemaValidationException)exception);
+                    this.ProcessSchemaValidationError(errorMessage, validationException);
                 }
                 else
                 {
-                    ProcessThrowable(errorMessage, exception);
+                    this.ProcessThrowable(errorMessage, exception);
                 }
 
                 exception = exception.InnerException;
@@ -112,15 +103,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
             TextType text = new TextType();
             errorMessage.Text.Add(text);
 
-            if (th.Message == null)
+            if (string.IsNullOrWhiteSpace(th.Message))
             {
-                if (th.GetBaseException() != null)
+                if (th.InnerException != null)
                 {
                     text.TypedValue = th.GetBaseException().Message;
                 }
                 else
                 {
-                    if (th.GetType() == typeof(NullReferenceException))
+                    if (th is NullReferenceException)
                     {
                         text.TypedValue = "Null Reference Exception";
                     }
@@ -135,7 +126,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
                 text.TypedValue = th.Message;
             }
         }
-
-        #endregion
     }
 }

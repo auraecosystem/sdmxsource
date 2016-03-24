@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiPrefixExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-07-23
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,16 +33,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
     /// </summary>
     public static class EdiPrefixExtension
     {
-        #region Static Fields
-
         /// <summary>
         ///     The EDI prefixes
         /// </summary>
         private static readonly string[] _ediPrefixes;
-
-        #endregion
-
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Initializes static members of the <see cref="EdiPrefixExtension" /> class.
@@ -94,18 +82,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             _ediPrefixes[(int)EdiPrefix.CodelistReference] = "IDE+1+";
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the prefix.
+        ///     Gets the prefix.
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// The prefix string
+        ///     The prefix string
         /// </returns>
         public static string GetPrefix(this EdiPrefix prefix)
         {
@@ -113,13 +97,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the specified prefix is attribute.
+        ///     Determines whether the specified prefix is attribute.
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsAttribute(this EdiPrefix prefix)
         {
@@ -127,13 +111,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is codelist reference
+        ///     Determines whether the current line is codelist reference
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsCodelistReference(this EdiPrefix prefix)
         {
@@ -141,13 +125,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is codelist segment
+        ///     Determines whether the current line is codelist segment
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsCodelistSegment(this EdiPrefix prefix)
         {
@@ -155,13 +139,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is concept segment
+        ///     Determines whether the current line is concept segment
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsConceptSegment(this EdiPrefix prefix)
         {
@@ -169,27 +153,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is DSD segment
+        ///     Determines whether the current line is data segment
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
-        /// </returns>
-        public static bool IsDSDSegment(this EdiPrefix prefix)
-        {
-            return prefix == EdiPrefix.Dsd;
-        }
-
-        /// <summary>
-        /// Determines whether the current line is data segment
-        /// </summary>
-        /// <param name="prefix">
-        /// The prefix.
-        /// </param>
-        /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsDataSegment(this EdiPrefix prefix)
         {
@@ -197,13 +167,27 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is end message administration
+        ///     Determines whether the current line is DSD segment
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        /// </returns>
+        public static bool IsDSDSegment(this EdiPrefix prefix)
+        {
+            return prefix == EdiPrefix.Dsd;
+        }
+
+        /// <summary>
+        ///     Determines whether the current line is end message administration
+        /// </summary>
+        /// <param name="prefix">
+        ///     The prefix.
+        /// </param>
+        /// <returns>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsEndMessageAdministration(this EdiPrefix prefix)
         {
@@ -211,13 +195,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is the message start
+        ///     Determines whether the current line is the message start
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// true if the current line is the message start; otherwise false.
+        ///     true if the current line is the message start; otherwise false.
         /// </returns>
         public static bool IsInterchangeHeader(this EdiPrefix prefix)
         {
@@ -225,13 +209,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Returns true if the current line is the message start
+        ///     Returns true if the current line is the message start
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsMessageFunction(this EdiPrefix prefix)
         {
@@ -239,13 +223,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is message identification
+        ///     Determines whether the current line is message identification
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsMessageIdentification(this EdiPrefix prefix)
         {
@@ -253,13 +237,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether if the current line is the message start
+        ///     Determines whether if the current line is the message start
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// true if the current line is the message start; otherwise false.
+        ///     true if the current line is the message start; otherwise false.
         /// </returns>
         public static bool IsMessageStart(this EdiPrefix prefix)
         {
@@ -267,13 +251,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Determines whether the current line is structure segment
+        ///     Determines whether the current line is structure segment
         /// </summary>
         /// <param name="prefix">
-        /// The prefix.
+        ///     The prefix.
         /// </param>
         /// <returns>
-        /// <c>true</c> if the line meets the conditions; otherwise <c>false</c>
+        ///     <c>true</c> if the line meets the conditions; otherwise <c>false</c>
         /// </returns>
         public static bool IsStructureSegment(this EdiPrefix prefix)
         {
@@ -281,19 +265,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Returns the prefix the specified <paramref name="line"/> starts with.
+        ///     Returns the prefix the specified <paramref name="line" /> starts with.
         /// </summary>
         /// <param name="line">
-        /// The line.
+        ///     The line.
         /// </param>
         /// <returns>
-        /// The <see cref="EdiPrefix"/>.
+        ///     The <see cref="EdiPrefix" />.
         /// </returns>
         /// <exception cref="System.ArgumentException">
-        /// Unknown EDI Prefix for Line <paramref name="line"/>
+        ///     Unknown EDI Prefix for Line <paramref name="line" />
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="line"/> is <see langword="null" />.</exception>
         public static EdiPrefix ParseString(string line)
         {
+            if (line == null)
+            {
+                throw new ArgumentNullException("line");
+            }
+
             foreach (EdiPrefix ediPrefix in Enum.GetValues(typeof(EdiPrefix)))
             {
                 if (ediPrefix != EdiPrefix.Null)
@@ -308,7 +298,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
 
             throw new ArgumentException(Resources.UnknownEDIPrefix + line, "line");
         }
-
-        #endregion
     }
 }

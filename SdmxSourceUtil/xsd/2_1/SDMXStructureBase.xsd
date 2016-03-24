@@ -316,7 +316,7 @@
 	
 	<xs:complexType name="RepresentationType" abstract="true">
 		<xs:annotation>
-			<xs:documentation>RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that the enumeration reference be restricted to the proper type of item scheme reference.</xs:documentation>
+			<xs:documentation>RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that The enumeration reference be restricted to the proper type of item scheme reference.</xs:documentation>
 		</xs:annotation>
 		<xs:choice>
 			<xs:element name="TextFormat" type="TextFormatType">

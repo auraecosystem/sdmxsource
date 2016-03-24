@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReportingCategoryMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,35 +33,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The reporting category mutable core.
+    ///     The reporting category mutable core.
     /// </summary>
     [Serializable]
     public class ReportingCategoryMutableCore : ItemMutableCore, IReportingCategoryMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The provisioning metadata.
-        /// </summary>
-        private IList<IStructureReference> _provisioningMetadata;
-
-        /// <summary>
-        ///   The reporting categories.
+        ///     The reporting categories.
         /// </summary>
         private readonly IList<IReportingCategoryMutableObject> _reportingCategories;
 
         /// <summary>
-        ///   The structural metadata.
+        ///     The provisioning metadata.
+        /// </summary>
+        private IList<IStructureReference> _provisioningMetadata;
+
+        /// <summary>
+        ///     The structural metadata.
         /// </summary>
         private IList<IStructureReference> _structuralMetadata;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ReportingCategoryMutableCore" /> class. 
-        ///   Default Constructor
+        ///     Initializes a new instance of the <see cref="ReportingCategoryMutableCore" /> class.
+        ///     Default Constructor
         /// </summary>
         public ReportingCategoryMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory))
@@ -78,10 +66,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportingCategoryMutableCore"/> class. 
-        ///   Construct from IReportingCategoryObject Bean
+        ///     Initializes a new instance of the <see cref="ReportingCategoryMutableCore" /> class.
+        ///     Construct from IReportingCategoryObject Bean
         /// </summary>
-        /// <param name="objTarget">The Reporting CategoryObject
+        /// <param name="objTarget">
+        ///     The Reporting CategoryObject
         /// </param>
         public ReportingCategoryMutableCore(IReportingCategoryObject objTarget)
             : base(objTarget)
@@ -115,12 +104,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the items.
+        ///     Gets the items.
         /// </summary>
         public IList<IReportingCategoryMutableObject> Items
         {
@@ -128,10 +113,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 return this._reportingCategories;
             }
-       }
+        }
 
         /// <summary>
-        ///   Gets the provisioning metadata.
+        ///     Gets the provisioning metadata.
         /// </summary>
         public IList<IStructureReference> ProvisioningMetadata
         {
@@ -139,15 +124,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 return this._provisioningMetadata;
             }
-
-            set
-            {
-                this._provisioningMetadata = value;
-            }
         }
 
         /// <summary>
-        ///   Gets the structural metadata.
+        ///     Gets the structural metadata.
         /// </summary>
         public IList<IStructureReference> StructuralMetadata
         {
@@ -155,28 +135,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 return this._structuralMetadata;
             }
-
-            set
-            {
-                this._structuralMetadata = value;
-            }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add item.
+        ///     The add item.
         /// </summary>
         /// <param name="item">
-        /// The reporting category. 
+        ///     The reporting category.
         /// </param>
         public void AddItem(IReportingCategoryMutableObject item)
         {
             this._reportingCategories.Add(item);
         }
-
-        #endregion
     }
 }

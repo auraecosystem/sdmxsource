@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataStructureMutableObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -44,18 +38,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     /// </summary>
     public interface IDataStructureMutableObject : IMaintainableMutableObject
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets or sets the attribute list.
         /// </summary>
         IAttributeListMutableObject AttributeList { get; set; }
 
         /// <summary>
-        /// Gets the attributes.this may return null or an empty list if none exist
+        ///     Gets the attributes.this may return null or an empty list if none exist
         /// </summary>
         /// <value>
-        /// The attributes.
+        ///     The attributes.
         /// </value>
         IList<IAttributeMutableObject> Attributes { get; }
 
@@ -87,40 +79,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IMeasureListMutableObject MeasureList { get; set; }
 
         /// <summary>
-        ///    Gets or sets the primary measure.
+        ///     Gets or sets the primary measure.
         /// </summary>
         IPrimaryMeasureMutableObject PrimaryMeasure { get; set; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add attribute.
+        ///     The add attribute.
         /// </summary>
         /// <param name="attribute">
-        /// The attribute.
+        ///     The attribute.
         /// </param>
         void AddAttribute(IAttributeMutableObject attribute);
 
         /// <summary>
-        /// Adds the attribute.
+        ///     Adds the attribute.
         /// </summary>
         /// <param name="conceptRef">The concept reference</param>
         /// <param name="codelistRef">The code list reference</param>
         /// <returns>
-        /// The attribute
+        ///     The attribute
         /// </returns>
         IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef);
 
         /// <summary>
-        /// Adds the dimension.
+        ///     Adds the dimension.
         /// </summary>
         /// <param name="dimension">The dimension.</param>
         void AddDimension(IDimensionMutableObject dimension);
 
         /// <summary>
-        /// Adds the dimension.
+        ///     Adds the dimension.
         /// </summary>
         /// <param name="conceptRef">The concept preference.</param>
         /// <param name="codelistRef">The codelist preference.</param>
@@ -128,39 +116,37 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef);
 
         /// <summary>
-        /// Adds the primary measure.
+        ///     Adds the group.
+        /// </summary>
+        /// <param name="group">The group.</param>
+        void AddGroup(IGroupMutableObject group);
+
+        /// <summary>
+        ///     Adds the primary measure.
         /// </summary>
         /// <param name="conceptRef">The concept preference.</param>
         /// <returns>The primary measure created.</returns>
         IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef);
 
         /// <summary>
-        /// Adds the group.
-        /// </summary>
-        /// <param name="group">The group.</param>
-        void AddGroup(IGroupMutableObject group);
-
-        /// <summary>
-        /// Removes the component  (dimension or attribute) with the given id
+        ///     Gets the attribute.
         /// </summary>
         /// <param name="id">The unique identifier.</param>
-        /// <returns>this instance</returns>
-        IDataStructureMutableObject RemoveComponent(string id);
+        /// <returns> Returns the attribute with the given id, or null if there is no match.</returns>
+        IAttributeMutableObject GetAttribute(string id);
 
         /// <summary>
-        /// Gets the dimension.
+        ///     Gets the dimension.
         /// </summary>
         /// <param name="id">The unique identifier.</param>
         /// <returns>Returns the dimension with the given id, or null if there is no match.</returns>
         IDimensionMutableObject GetDimension(string id);
 
         /// <summary>
-        /// Gets the attribute.
+        ///     Removes the component  (dimension or attribute) with the given id
         /// </summary>
         /// <param name="id">The unique identifier.</param>
-        /// <returns> Returns the attribute with the given id, or null if there is no match.</returns>
-        IAttributeMutableObject GetAttribute(string id);
-
-        #endregion
+        /// <returns>this instance</returns>
+        IDataStructureMutableObject RemoveComponent(string id);
     }
 }

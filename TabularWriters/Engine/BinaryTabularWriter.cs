@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="BinaryTabularWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of TabularWriters.
-// 
 //     TabularWriters is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     TabularWriters is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with TabularWriters.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,8 +36,6 @@ namespace Estat.Sri.TabularWriters.Engine
     /// </example>
     public class BinaryTabularWriter : ITabularWriter, IDisposable
     {
-        #region Fields
-
         /// <summary>
         ///     The column list
         /// </summary>
@@ -74,18 +66,14 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private long _totalRecordsWritten;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="BinaryTabularWriter"/> class.
+        ///     Initializes a new instance of the <see cref="BinaryTabularWriter" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file
+        ///     The data file
         /// </param>
         /// <param name="index">
-        /// The <paramref name="dataFile"/> index. It holds the start position of each 1024 record page.
+        ///     The <paramref name="dataFile" /> index. It holds the start position of each 1024 record page.
         /// </param>
         public BinaryTabularWriter(BinaryWriter dataFile, IList<long> index)
         {
@@ -103,10 +91,6 @@ namespace Estat.Sri.TabularWriters.Engine
             this._index = index;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets the Total number of rows written
         /// </summary>
@@ -117,10 +101,6 @@ namespace Estat.Sri.TabularWriters.Engine
                 return this._totalRecordsWritten;
             }
         }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Close this writer and commit the changes.
@@ -182,14 +162,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/> .
+        ///     Write cell <paramref name="value" /> .
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellAttributeValue(System.String)"/>
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellAttributeValue(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteCellAttributeValue(string value)
@@ -198,14 +178,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/> .
+        ///     Write cell <paramref name="value" /> .
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellKeyValue(System.String)"/>
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellKeyValue(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteCellKeyValue(string value)
@@ -214,14 +194,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/> .
+        ///     Write cell <paramref name="value" /> .
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellMeasureValue(System.String)"/>
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellMeasureValue(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteCellMeasureValue(string value)
@@ -230,14 +210,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="attribute"/> column. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="attribute" /> column. This could be the CSV header value or a database field.
         /// </summary>
         /// <param name="attribute">
-        /// The column name. i.e. the component name
+        ///     The column name. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="attribute"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnAttribute(System.String)"/>
+        ///     The ordinal of each <paramref name="attribute" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnAttribute(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteColumnAttribute(string attribute)
@@ -246,14 +226,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="key"/> column. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="key" /> column. This could be the CSV header value or a database field.
         /// </summary>
         /// <param name="key">
-        /// The column name. i.e. the component name
+        ///     The column name. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="key"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnKey(System.String)"/>
+        ///     The ordinal of each <paramref name="key" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnKey(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteColumnKey(string key)
@@ -262,14 +242,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="measure"/> column. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="measure" /> column. This could be the CSV header value or a database field.
         /// </summary>
         /// <param name="measure">
-        /// The column name. i.e. the component name
+        ///     The column name. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="measure"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnMeasure(System.String)"/>
+        ///     The ordinal of each <paramref name="measure" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnMeasure(System.String)" />
         ///     was called
         /// </remarks>
         public void WriteColumnMeasure(string measure)
@@ -277,15 +257,12 @@ namespace Estat.Sri.TabularWriters.Engine
             this.WriteColumn(measure);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources and optionally managed resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources and
+        ///     optionally managed resources.
         /// </summary>
         /// <param name="disposing">
-        /// A value indicating whether to dispose managed resources
+        ///     A value indicating whether to dispose managed resources
         /// </param>
         private void Dispose(bool disposing)
         {
@@ -296,14 +273,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/> .
+        ///     Write cell <paramref name="value" /> .
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellAttributeValue(System.String)"/>
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteCellAttributeValue(System.String)" />
         ///     was called
         /// </remarks>
         private void WriteCell(string value)
@@ -312,14 +289,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="key"/> column. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="key" /> column. This could be the CSV header value or a database field.
         /// </summary>
         /// <param name="key">
-        /// The column name. i.e. the component name
+        ///     The column name. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="key"/> depends on the order
-        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnKey(System.String)"/>
+        ///     The ordinal of each <paramref name="key" /> depends on the order
+        ///     <see cref="M:Estat.Sri.TabularWriters.Engine.ITabularWriter.WriteColumnKey(System.String)" />
         ///     was called
         /// </remarks>
         private void WriteColumn(string key)
@@ -327,7 +304,5 @@ namespace Estat.Sri.TabularWriters.Engine
             this._columns.Add(key);
             this._dataFile.Write(key);
         }
-
-        #endregion
     }
 }

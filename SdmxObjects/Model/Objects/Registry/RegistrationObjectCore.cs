@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="RegistrationObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -34,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -52,86 +46,72 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using RegistrationType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.RegistrationType;
 
     /// <summary>
-    ///   The registration dataStructureObject core.
+    ///     The registration dataStructureObject core.
     /// </summary>
-    [Serializable]
     public class RegistrationObjectCore : MaintainableObjectCore<IMaintainableObject, IRegistrationMutableObject>, 
                                           IRegistrationObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(RegistrationObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _data source.
+        ///     The _data source.
         /// </summary>
         private readonly IDataSource _dataSource;
 
         /// <summary>
-        ///   The _index attribtues.
+        ///     The _index attribtues.
         /// </summary>
         private readonly TertiaryBool _indexAttribtues;
 
         /// <summary>
-        ///   The _index dataset.
+        ///     The _index dataset.
         /// </summary>
         private readonly TertiaryBool _indexDataset;
 
         /// <summary>
-        ///   The _index reporting period.
+        ///     The _index reporting period.
         /// </summary>
         private readonly TertiaryBool _indexReportingPeriod;
 
         /// <summary>
-        ///   The _index time series.
-        /// </summary>
-        private readonly TertiaryBool indexTimeseries;
-
-        /// <summary>
-        ///   The _last updated.
-        /// </summary>
-        private  ISdmxDate _lastUpdated;
-
-        /// <summary>
-        ///   The _provision agreement ref.
+        ///     The _provision agreement ref.
         /// </summary>
         private readonly ICrossReference _provisionAgreementRef;
 
         /// <summary>
-        ///   The _valid from.
+        ///     The _valid from.
         /// </summary>
         private readonly ISdmxDate _validFrom;
 
         /// <summary>
-        ///   The _valid to.
+        ///     The _valid to.
         /// </summary>
         private readonly ISdmxDate _validTo;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The _index time series.
+        /// </summary>
+        private readonly TertiaryBool _indexTimeseries;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistrationObjectCore"/> class.
+        ///     The _last updated.
+        /// </summary>
+        private ISdmxDate _lastUpdated;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="RegistrationObjectCore" /> class.
         /// </summary>
         /// <param name="registrationMutable">
-        /// The registration mutable. 
+        ///     The registration mutable.
         /// </param>
         public RegistrationObjectCore(IRegistrationMutableObject registrationMutable)
             : base(registrationMutable)
         {
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -173,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (registrationMutable.IndexTimeseries != null)
             {
-                this.indexTimeseries = registrationMutable.IndexTimeseries;
+                this._indexTimeseries = registrationMutable.IndexTimeseries;
             }
 
             if (registrationMutable.DataSource != null)
@@ -193,15 +173,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistrationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="RegistrationObjectCore" /> class.
         /// </summary>
         /// <param name="registrationType">
-        /// The registration type. 
+        ///     The registration type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="registrationType"/> is <see langword="null" />.</exception>
         public RegistrationObjectCore(RegistrationType registrationType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -214,8 +193,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (registrationType == null)
+            {
+                throw new ArgumentNullException("registrationType");
+            }
+
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -244,7 +228,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 else if (ObjectUtil.ValidCollection(registrationType.Datasource.SimpleDataSource))
                 {
                     this._dataSource = new DataSourceCore(
-                        registrationType.Datasource.SimpleDataSource[0].ToString(), this);
+                        registrationType.Datasource.SimpleDataSource[0].ToString(), 
+                        this);
                 }
             }
 
@@ -270,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (registrationType.indexTimeSeries)
             {
-                this.indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
+                this._indexTimeseries = TertiaryBool.ParseBoolean(registrationType.indexTimeSeries);
             }
 
             this.Validate();
@@ -285,19 +270,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistrationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="RegistrationObjectCore" /> class.
         /// </summary>
         /// <param name="registrationType">
-        /// The registration type. 
+        ///     The registration type.
         /// </param>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
-        public RegistrationObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.RegistrationType registrationType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+        public RegistrationObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.RegistrationType registrationType)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -310,8 +293,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (registrationType == null)
+            {
+                throw new ArgumentNullException("registrationType");
+            }
+
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -342,14 +330,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (provRef.URN != null)
                 {
                     this._provisionAgreementRef = new CrossReferenceImpl(
-                        this, registrationType.ProvisionAgreementRef.URN);
+                        this, 
+                        registrationType.ProvisionAgreementRef.URN);
                 }
                 else if (ObjectUtil.ValidOneString(provRef.DataflowID, provRef.OrganisationSchemeID))
                 {
                     throw new SdmxNotImplementedException(
                         "Registrations submitted in version 2.0 of SDMX must reference a "
-                        +
-                        "Provision agreement by URN.  Note : The 2.1 URN syntax for provision agreements must be used; the 2.0 URN syntax for provision agreements is not longer supported");
+                        + "Provision agreement by URN.  Note : The 2.1 URN syntax for provision agreements must be used; the 2.0 URN syntax for provision agreements is not longer supported");
                 }
             }
 
@@ -361,18 +349,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistrationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="RegistrationObjectCore" /> class.
         /// </summary>
         /// <param name="provRef">
-        /// The prov ref. 
+        ///     The prov ref.
         /// </param>
         /// <param name="datasourceType">
-        /// The datasource type. 
+        ///     The datasource type.
         /// </param>
         public RegistrationObjectCore(ProvisionAgreementRefType provRef, DatasourceType datasourceType)
-            : base(
-                null, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -386,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 null)
         {
             this._lastUpdated = new SdmxDateCore(DateTime.Now, TimeFormatEnumType.DateTime);
-            this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -408,12 +394,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the cross referenced constrainables.
+        ///     Gets the cross referenced constrainables.
         /// </summary>
         public virtual IList<ICrossReference> CrossReferencedConstrainables
         {
@@ -426,7 +408,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the data source.
+        ///     Gets the data source.
         /// </summary>
         public virtual IDataSource DataSource
         {
@@ -436,23 +418,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public override sealed Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATE                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the index attribtues.
+        ///     Gets the index attribtues.
         /// </summary>
         public virtual TertiaryBool IndexAttribtues
         {
@@ -463,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the index dataset.
+        ///     Gets the index dataset.
         /// </summary>
         public virtual TertiaryBool IndexDataset
         {
@@ -474,7 +445,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the index reporting period.
+        ///     Gets a value indicating whether indexed.
+        /// </summary>
+        public virtual bool Indexed
+        {
+            get
+            {
+                return this._indexAttribtues.IsTrue || this._indexDataset.IsTrue || this._indexReportingPeriod.IsTrue
+                       || this._indexTimeseries.IsTrue;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the index reporting period.
         /// </summary>
         public virtual TertiaryBool IndexReportingPeriod
         {
@@ -485,30 +468,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the index time series.
+        ///     Gets the index time series.
         /// </summary>
         public virtual TertiaryBool IndexTimeseries
         {
             get
             {
-                return this.indexTimeseries;
+                return this._indexTimeseries;
             }
         }
 
         /// <summary>
-        ///   Gets a value indicating whether indexed.
-        /// </summary>
-        public virtual bool Indexed
-        {
-            get
-            {
-                return this._indexAttribtues.IsTrue || this._indexDataset.IsTrue || this._indexReportingPeriod.IsTrue
-                       || this.indexTimeseries.IsTrue;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the last updated.
+        ///     Gets the last updated.
         /// </summary>
         public virtual ISdmxDate LastUpdated
         {
@@ -519,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IRegistrationMutableObject MutableInstance
         {
@@ -530,7 +501,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the provision agreement ref.
+        ///     Gets the provision agreement ref.
         /// </summary>
         public virtual ICrossReference ProvisionAgreementRef
         {
@@ -541,7 +512,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the valid from.
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the valid from.
         /// </summary>
         public virtual ISdmxDate ValidFrom
         {
@@ -552,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the valid to.
+        ///     Gets the valid to.
         /// </summary>
         public virtual ISdmxDate ValidTo
         {
@@ -562,23 +544,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -586,28 +564,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IMaintainableObject"/> . 
+        ///     The <see cref="IMaintainableObject" /> .
         /// </returns>
         public override IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return this;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The validate agency id.
+        ///     The validate agency id.
         /// </summary>
         protected internal override void ValidateAgencyId()
         {
@@ -615,10 +589,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
@@ -626,7 +600,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   The generate id.
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._dataSource, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The generate id.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         private string GenerateId()
@@ -635,7 +622,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -658,36 +645,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new SdmxSemmanticException("Registration must have a datasource");
             }
 
-            this.AgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;
-            if (string.IsNullOrWhiteSpace(this.Id))
+            this.BaseAgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;
+            if (string.IsNullOrWhiteSpace(this.OriginalId))
             {
                 // If an Id was not provided then generate one
-                this.Id = this.GenerateId();
+                this.OriginalId = this.GenerateId();
             }
 
-            if(this._lastUpdated == null) 
+            if (this._lastUpdated == null)
             {
-			  this._lastUpdated = new SdmxDateCore(new DateTime(), TimeFormatEnumType.DateTime);	
-		    }
+                this._lastUpdated = new SdmxDateCore(new DateTime(), TimeFormatEnumType.DateTime);
+            }
 
             base.ValidateId(true);
             base.ValidateAgencyId();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        /// <summary>
-        /// The get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
-        {
-    	    ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._dataSource, composites);
-            return composites;
-        }
-
-        #endregion
     }
 }

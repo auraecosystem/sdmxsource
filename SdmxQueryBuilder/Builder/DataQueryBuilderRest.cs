@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderRest.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxQueryBuilder.
-// 
 //     SdmxQueryBuilder is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxQueryBuilder is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxQueryBuilder.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -45,20 +39,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #endregion
 
     /// <summary>
-    /// TODO
+    ///     DataQueryBuilderRest class
     /// </summary>
     public class DataQueryBuilderRest : IDataQueryBuilder<string>
     {
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Get a string based DataQuery
+        ///     Get a string based DataQuery
         /// </summary>
-        /// <param name="dataQuery">
-        /// The data query
-        /// </param>
-        /// <returns></returns>
+        /// <param name="dataQuery">The data query</param>
+        /// <returns>the data query</returns>
+        /// <exception cref="ArgumentNullException">
+        ///     dataQuery
+        ///     or
+        ///     dataQuery
+        /// </exception>
         public string BuildDataQuery(IDataQuery dataQuery)
         {
             if (dataQuery == null)
@@ -72,6 +66,86 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             sb.Append("data/");
 
+            AppendDataflow(dataQuery, sb);
+
+            IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
+
+            DateTime? dateFrom = null;
+            DateTime? dateTo = null;
+
+            if (dataQuery.HasSelections())
+            {
+                IDataQuerySelectionGroup dataQuerySelectionGroup = dataQuery.SelectionGroups[0];
+                if (dataQuerySelectionGroup.DateFrom != null)
+                {
+                    dateFrom = dataQuerySelectionGroup.DateFrom.Date;
+                }
+
+                if (dataQuerySelectionGroup.DateTo != null)
+                {
+                    dateTo = dataQuerySelectionGroup.DateTo.Date;
+                }
+
+                foreach (IDataQuerySelection currentSelection in dataQuerySelectionGroup.Selections)
+                {
+                    selections.Add(currentSelection.ComponentId, currentSelection.Values);
+                }
+            }
+
+            if (selections.Count == 0)
+            {
+                sb.Append("all");
+            }
+            else
+            {
+                AppendDimensions(keyFamily, sb, selections);
+            }
+
+            AppendProvider(dataQuery, sb);
+
+            this.AppendParameter(dataQuery, sb, dateFrom, dateTo);
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Appends the dimensions.
+        /// </summary>
+        /// <param name="keyFamily">The key family.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <param name="selections">The selections.</param>
+        private static void AppendDimensions(IDataStructureObject keyFamily, StringBuilder sb, IDictionary<string, ISet<string>> selections)
+        {
+            string concatPeriod = string.Empty;
+
+            foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
+            {
+                sb.Append(concatPeriod);
+                string conceptId = dim.Id;
+                if (selections.ContainsKey(conceptId))
+                {
+                    string concatPlus = string.Empty;
+
+                    foreach (string currentSelection in selections[conceptId])
+                    {
+                        sb.Append(concatPlus);
+                        sb.Append(currentSelection);
+                        concatPlus = "+";
+                    }
+                }
+
+                concatPeriod = ".";
+            }
+        }
+
+        /// <summary>
+        /// Appends the dataflow.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="dataQuery"/>   is null.</exception>
+        private static void AppendDataflow(IBaseDataQuery dataQuery, StringBuilder sb)
+        {
             if (dataQuery.Dataflow != null)
             {
                 IDataflowObject dataflow = dataQuery.Dataflow;
@@ -86,56 +160,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 throw new ArgumentNullException("dataQuery");
             }
+        }
 
-            IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
-
-            DateTime? dateFrom = null;
-            DateTime? dateTo = null;
-
-            if (dataQuery.HasSelections())
-            {
-                IDataQuerySelectionGroup dataQuerySelectionGroup = dataQuery.SelectionGroups[0];
-                if (dataQuerySelectionGroup.DateFrom != null)
-                {
-                    dateFrom = dataQuerySelectionGroup.DateFrom.Date;
-                }
-                if (dataQuerySelectionGroup.DateTo != null)
-                {
-                    dateTo = dataQuerySelectionGroup.DateTo.Date;
-                }
-                foreach (IDataQuerySelection currentSelection in dataQuerySelectionGroup.Selections)
-                {
-                    selections.Add(currentSelection.ComponentId, currentSelection.Values);
-                }
-            }
-
-            if (selections.Count == 0)
-            {
-                sb.Append("all");
-            }
-            else
-            {
-                string concatPeriod = "";
-
-                foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
-                {
-                    sb.Append(concatPeriod);
-                    string conceptId = dim.Id;
-                    if (selections.ContainsKey(conceptId))
-                    {
-                        string concatPlus = "";
-
-                        foreach (string currentSelection in selections[conceptId])
-                        {
-                            sb.Append(concatPlus);
-                            sb.Append(currentSelection);
-                            concatPlus = "+";
-                        }
-                    }
-                    concatPeriod = ".";
-                }
-            }
-
+        /// <summary>
+        /// Appends the provider.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        private static void AppendProvider(IBaseDataQuery dataQuery, StringBuilder sb)
+        {
             string providerAgency = null;
             string providerId = null;
 
@@ -151,6 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                     {
                         providerAgency = currentProvider.MaintainableParent.AgencyId;
                     }
+
                     if (providerId != null && !providerId.Equals(currentProvider.Id))
                     {
                         providerId = "ALL";
@@ -177,63 +211,61 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 sb.Append("/ALL/");
             }
+        }
 
-
-
+        /// <summary>
+        /// Appends the parameters to <paramref name="sb"/>.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="sb">The buffer to append to.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateTo">The date to.</param>
+        private void AppendParameter(IDataQuery dataQuery, StringBuilder sb, DateTime? dateFrom, DateTime? dateTo)
+        {
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
-                AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
+                this.AppendParam(true, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
+
             if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
-                AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
+                this.AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
                 firstAppend = false;
             }
+
             if (dataQuery.DataQueryDetail != null)
             {
-                AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
+                this.AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
                 firstAppend = false;
             }
+
             if (dateFrom != null)
             {
-                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
+                this.AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
+
             if (dateTo != null)
             {
-                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
+                this.AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
+
             if (dataQuery.DimensionAtObservation != null)
             {
-                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
-                firstAppend = false;
+                this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
             }
-            return sb.ToString();
         }
 
-        #endregion
-
-
-        #region Methods
-
         /// <summary>
-        /// Append param and value to stringbuilder
+        ///     Append parameter and value to string builder
         /// </summary>
-        /// <param name="firstAppend">
-        /// The first append
-        /// </param>
-        /// <param name="param">
-        /// The param
-        /// </param>
-        /// <param name="value">
-        /// The value
-        /// </param>
-        /// <param name="sb">
-        /// The stringbuilder
-        /// </param>
+        /// <param name="firstAppend">The first append</param>
+        /// <param name="param">The parameter</param>
+        /// <param name="value">The value</param>
+        /// <param name="sb">The string builder</param>
         private void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
         {
             if (firstAppend)
@@ -244,10 +276,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 sb.Append("&");
             }
+
             sb.Append(param + "=" + value);
         }
-
-        #endregion
-
     }
 }

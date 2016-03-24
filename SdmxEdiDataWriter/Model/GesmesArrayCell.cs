@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesArrayCell.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,9 +29,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
-
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
@@ -45,17 +38,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     /// </summary>
     internal class GesmesArrayCell
     {
-        #region Static Fields
-
         /// <summary>
         ///     Colon separator
         /// </summary>
-        private static readonly string _separatorColon =
-            EdiConstants.Colon.ToString(CultureInfo.InvariantCulture);
-
-        #endregion
-
-        #region Fields
+        private static readonly string _separatorColon = EdiConstants.Colon.ToString(CultureInfo.InvariantCulture);
 
         /// <summary>
         ///     Holds the ARR++ with dimensions
@@ -77,18 +63,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         private readonly List<GesmesObservation> _observations = new List<GesmesObservation>();
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesArrayCell"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesArrayCell" /> class.
         /// </summary>
         /// <param name="map">
-        /// The dimension position inside the ARR segment
+        ///     The dimension position inside the ARR segment
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="map"/> is null
+        ///     <paramref name="map" /> is null
         /// </exception>
         public GesmesArrayCell(GesmesKeyMap map)
         {
@@ -102,10 +84,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             this._dimensionValues = new string[map.Count];
             this.Observation = new GesmesObservation();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the dimension values
@@ -144,18 +122,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         public string TimeFormatRange { get; set; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Add dimension value
+        ///     Add dimension value
         /// </summary>
         /// <param name="dimension">
-        /// The dimension id/conceptRef
+        ///     The dimension id/conceptRef
         /// </param>
         /// <param name="value">
-        /// The dimension value
+        ///     The dimension value
         /// </param>
         public void AddDimensionValue(string dimension, string value)
         {
@@ -201,10 +175,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         }
 
         /// <summary>
-        /// Streams the dimensions and OBS to ARR series segment
+        ///     Streams the dimensions and OBS to ARR series segment
         /// </summary>
         /// <param name="gesmesWriter">
-        /// The GESMES Writer.
+        ///     The GESMES Writer.
         /// </param>
         public void StreamToGesmes(TextWriter gesmesWriter)
         {
@@ -217,13 +191,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         }
 
         /// <summary>
-        /// Streams the dimensions and observation to ARR series segment
+        ///     Streams the dimensions and observation to ARR series segment
         /// </summary>
         /// <param name="gesmesWriter">
-        /// The GESMES Writer.
+        ///     The GESMES Writer.
         /// </param>
         /// <param name="gesmes">
-        /// The GESMES period 
+        ///     The GESMES period
         /// </param>
         public void StreamToGesmesTimeRange(TextWriter gesmesWriter, GesmesPeriod gesmes)
         {
@@ -268,29 +242,23 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             gesmesWriter.WriteLine(EdiConstants.EndTag);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Optionally build and write the <see cref="_arrKeys"/> to <paramref name="gesmesWriter"/>
+        ///     Optionally build and write the <see cref="_arrKeys" /> to <paramref name="gesmesWriter" />
         /// </summary>
         /// <param name="gesmesWriter">
-        /// The GESMES writer
+        ///     The GESMES writer
         /// </param>
         private void WriteArrKeys(TextWriter gesmesWriter)
         {
             if (this._arrKeys.Length == 0)
             {
                 GesmesHelper.StartSegment(this._arrKeys, EdiConstants.ArrTag)
-                            .Append(EdiConstants.Plus)
-                            .Append(string.Join(_separatorColon, this._dimensionValues));
+                    .Append(EdiConstants.Plus)
+                    .Append(string.Join(_separatorColon, this._dimensionValues));
                 this._arrKeys.Append(_separatorColon);
             }
 
             gesmesWriter.Write(this._arrKeys);
         }
-
-        #endregion
     }
 }

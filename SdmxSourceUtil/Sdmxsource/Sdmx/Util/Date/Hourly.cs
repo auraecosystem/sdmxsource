@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="Hourly.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,83 +29,69 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
-    /// Daily frequency
+    ///     Daily frequency
     /// </summary>
     public class Hourly : BasePeriodicity, IPeriodicity
     {
-        #region Constants
-
         /// <summary>
-        /// The SDMX just hour format
-        /// </summary>
-        public const string SdmxHourDateTimeFormat = "yyyy-MM-dd'T'HH";
-
-        /// <summary>
-        /// The SDMX minutes included format
-        /// </summary>
-        public const string SdmxHourMinuteDateTimeFormat = "yyyy-MM-dd'T'HH:mm";
-
-        /// <summary>
-        /// The SDMX date format
+        ///     The SDMX date format
         /// </summary>
         public const string SdmxDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss";
 
         /// <summary>
-        /// When the period digit starts
+        ///     The SDMX just hour format
+        /// </summary>
+        public const string SdmxHourDateTimeFormat = "yyyy-MM-dd'T'HH";
+
+        /// <summary>
+        ///     The SDMX minutes included format
+        /// </summary>
+        public const string SdmxHourMinuteDateTimeFormat = "yyyy-MM-dd'T'HH:mm";
+
+        /// <summary>
+        ///     When the period digit starts
         /// </summary>
         private const byte DigitStartIndex = 0;
 
         /// <summary>
-        /// The number of months in a period
+        ///     The number of months in a period
         /// </summary>
         private const byte NumberOfMonths = 0;
 
         /// <summary>
-        /// The number of months in a period
+        ///     The number of months in a period
         /// </summary>
         private const short NumberOfPeriods = 8760;
 
         /// <summary>
-        /// The SDMX period only format
+        ///     The SDMX period only format
         /// </summary>
         private const string SdmxFormat = "00";
 
-        #endregion
-
-        #region Static Fields
-
         /// <summary>
-        /// Gesmes period information
+        ///     Gesmes period information
         /// </summary>
-        private  readonly GesmesPeriod _gesmesPeriod;
-
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Hourly" /> class from being created.
+        ///     Initializes a new instance of the <see cref="Hourly" /> class.
+        ///     Prevents a default instance of the <see cref="Hourly" /> class from being created.
         /// </summary>
         public Hourly()
             : base(TimeFormatEnumType.Hour)
         {
             this._gesmesPeriod = new GesmesPeriod(this)
-                                {
-                                    DateFormat = EdiTimeFormat.MinuteFourDigYear,
-                                    RangeFormat = EdiTimeFormat.None,
-                                    PeriodFormat = SdmxFormat,
-                                    PeriodMax = 31 // TODO
-                                };
+                                     {
+                                         DateFormat = EdiTimeFormat.MinuteFourDigYear, 
+                                         RangeFormat = EdiTimeFormat.None, 
+                                         PeriodFormat = SdmxFormat, 
+                                         PeriodMax = 31 // TODO
+                                     };
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)
-        /// e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
+        ///     Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)
+        ///     e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
         /// </summary>
         public byte DigitStart
         {
@@ -122,8 +102,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo) <see cref="System.Int32" />
-        /// E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
         /// </summary>
         public string Format
         {
@@ -134,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the <see cref="GesmesPeriod" />
+        ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes
         {
@@ -145,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
+        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
         /// </summary>
         public byte MonthsPerPeriod
         {
@@ -156,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the number of periods in a period e.g. 12 for monthly (For SDMX TIme Period)
+        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX TIme Period)
         /// </summary>
         public short PeriodCount
         {
@@ -167,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the period prefix if any
+        ///     Gets the period prefix if any
         /// </summary>
         public char PeriodPrefix
         {
@@ -177,18 +158,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Add period to the specified <paramref name="dateTime"/> and returns the result.
+        ///     Add period to the specified <paramref name="dateTime" /> and returns the result.
         /// </summary>
         /// <param name="dateTime">
-        /// The date time. 
+        ///     The date time.
         /// </param>
         /// <returns>
-        /// The result of adding period to the specified <paramref name="dateTime"/> 
+        ///     The result of adding period to the specified <paramref name="dateTime" />
         /// </returns>
         public DateTime AddPeriod(DateTime dateTime)
         {
@@ -196,16 +173,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Convert an SDMX Time Period type to a System.DateTime object
+        ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
         /// <param name="sdmxPeriod">
-        /// A string with the SDMX Time period 
+        ///     A string with the SDMX Time period
         /// </param>
         /// <param name="start">
-        /// Not used in this implementation 
+        ///     Not used in this implementation
         /// </param>
         /// <returns>
-        /// A DateTime object 
+        ///     A DateTime object
         /// </returns>
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
@@ -213,16 +190,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Convert the specified <paramref name="time"/> to SDMX Time Period type representation
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
         /// <param name="time">
-        /// The <see cref="DateTime"/> object to convert 
+        ///     The <see cref="DateTime" /> object to convert
         /// </param>
         /// <param name="format">
-        /// The <see cref="string"/> time format to convert to
+        ///     The <see cref="string" /> time format to convert to
         /// </param>
         /// <returns>
-        /// A string with the SDMX Time Period 
+        ///     A string with the SDMX Time Period
         /// </returns>
         public string ToString(DateTime time, string format)
         {
@@ -238,19 +215,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Convert the specified <paramref name="time"/> to SDMX Time Period type representation
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
         /// <param name="time">
-        /// The <see cref="DateTime"/> object to convert 
+        ///     The <see cref="DateTime" /> object to convert
         /// </param>
         /// <returns>
-        /// A string with the SDMX Time Period 
+        ///     A string with the SDMX Time Period
         /// </returns>
         public string ToString(DateTime time)
         {
             return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
         }
-
-        #endregion
     }
 }

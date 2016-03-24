@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryMessageType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// <summary>
     ///     Contains a list of Query message types.
     ///     <p />
-    ///     This Enum offers the ability to retrieve the underlying <b>SWBASE_QUERY_MESSAGE_TYPE</b>
+    ///     This Enumeration offers the ability to retrieve the underlying <b>SWBASE_QUERY_MESSAGE_TYPE</b>
     /// </summary>
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.Api.Constants.SWBASE_QUERY_MESSAGE_TYPE" />
     public enum QueryMessageEnumType
@@ -47,137 +41,137 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     The data where.
         /// </summary>
-        DataWhere,
+        DataWhere, 
 
         /// <summary>
         ///     The generic data query.
         /// </summary>
-        GenericDataQuery,
+        GenericDataQuery, 
 
         /// <summary>
         ///     The structure specific data query.
         /// </summary>
-        StructureSpecificDataQuery,
+        StructureSpecificDataQuery, 
 
         /// <summary>
         ///     The generic time series data query.
         /// </summary>
-        GenericTimeseriesDataQuery,
+        GenericTimeseriesDataQuery, 
 
         /// <summary>
         ///     The structure specific time series data query.
         /// </summary>
-        StructureSpecificTimeseriesDataQuery,
+        StructureSpecificTimeseriesDataQuery, 
 
         /// <summary>
         ///     The metadata where.
         /// </summary>
-        MetadataWhere,
+        MetadataWhere, 
 
         /// <summary>
         ///     The generic metadata query.
         /// </summary>
-        GenericMetadataQuery,
+        GenericMetadataQuery, 
 
         /// <summary>
         ///     The structure specific metadata query.
         /// </summary>
-        StructureSpecificMetadataQuery,
+        StructureSpecificMetadataQuery, 
 
         /// <summary>
-        ///     The dsd where.
+        ///     The DSD where.
         /// </summary>
-        DsdWhere,
+        DsdWhere, 
 
         /// <summary>
-        ///     The mds where.
+        ///     The MDS where.
         /// </summary>
-        MdsWhere,
+        MdsWhere, 
 
         /// <summary>
         ///     The codelist where.
         /// </summary>
-        CodelistWhere,
+        CodelistWhere, 
 
         /// <summary>
         ///     The concept where.
         /// </summary>
-        ConceptWhere,
+        ConceptWhere, 
 
         /// <summary>
         ///     The agency where.
         /// </summary>
-        AgencyWhere,
+        AgencyWhere, 
 
         /// <summary>
         ///     The data provider where.
         /// </summary>
-        DataProviderWhere,
+        DataProviderWhere, 
 
         /// <summary>
-        ///     The hcl where.
+        ///     The HCL where.
         /// </summary>
-        HclWhere,
+        HclWhere, 
 
         /// <summary>
         ///     The reporting taxonomy where.
         /// </summary>
-        ReportingTaxonomyWhere,
+        ReportingTaxonomyWhere, 
 
         /// <summary>
         ///     The dataflow where.
         /// </summary>
-        DataflowWhere,
+        DataflowWhere, 
 
         /// <summary>
         ///     The metadataflow where.
         /// </summary>
-        MetadataflowWhere,
+        MetadataflowWhere, 
 
         /// <summary>
         ///     The structure set where.
         /// </summary>
-        StructureSetWhere,
+        StructureSetWhere, 
 
         /// <summary>
         ///     The process where.
         /// </summary>
-        ProcessWhere,
+        ProcessWhere, 
 
         /// <summary>
         ///     The organisation scheme where.
         /// </summary>
-        OrganisationSchemeWhere,
+        OrganisationSchemeWhere, 
 
         /// <summary>
         ///     The concept scheme where.
         /// </summary>
-        ConceptSchemeWhere,
+        ConceptSchemeWhere, 
 
         /// <summary>
         ///     The category scheme where.
         /// </summary>
-        CategorySchemeWhere,
+        CategorySchemeWhere, 
 
         /// <summary>
         ///     The categorisation where.
         /// </summary>
-        CategorisationWhere,
+        CategorisationWhere, 
 
         /// <summary>
         ///     The provision agreement where.
         /// </summary>
-        ProvisionAgreementWhere,
+        ProvisionAgreementWhere, 
 
         /// <summary>
         ///     The constraint where.
         /// </summary>
-        ConstraintWhere,
+        ConstraintWhere, 
 
         /// <summary>
         ///     The structures where.
@@ -190,8 +184,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class QueryMessageType : BaseConstantType<QueryMessageEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -211,28 +203,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         QueryMessageEnumType.GenericDataQuery, 
                         "GenericDataQuery", 
                         BaseQueryMessageEnumType.Data)
-                    },
+                    }, 
                     {
                         QueryMessageEnumType.StructureSpecificDataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.StructureSpecificDataQuery, 
+                        QueryMessageEnumType
+                        .StructureSpecificDataQuery, 
                         "StructureSpecificDataQuery", 
                         BaseQueryMessageEnumType.Data)
-                    },
+                    }, 
                     {
                         QueryMessageEnumType.GenericTimeseriesDataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.GenericTimeseriesDataQuery, 
+                        QueryMessageEnumType
+                        .GenericTimeseriesDataQuery, 
                         "GenericTimeSeriesDataQuery", 
                         BaseQueryMessageEnumType.Data)
-                    },
+                    }, 
                     {
-                        QueryMessageEnumType.StructureSpecificTimeseriesDataQuery, 
+                        QueryMessageEnumType
+                        .StructureSpecificTimeseriesDataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.StructureSpecificTimeseriesDataQuery, 
+                        QueryMessageEnumType
+                        .StructureSpecificTimeseriesDataQuery, 
                         "StructureSpecificTimeSeriesDataQuery", 
                         BaseQueryMessageEnumType.Data)
-                    },
+                    }, 
                     {
                         QueryMessageEnumType.MetadataWhere, 
                         new QueryMessageType(
@@ -248,9 +244,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseQueryMessageEnumType.Metadata)
                     }, 
                     {
-                        QueryMessageEnumType.StructureSpecificMetadataQuery, 
+                        QueryMessageEnumType
+                        .StructureSpecificMetadataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.StructureSpecificMetadataQuery, 
+                        QueryMessageEnumType
+                        .StructureSpecificMetadataQuery, 
                         "StructureSpecificMetadataQuery", 
                         BaseQueryMessageEnumType.Metadata)
                     }, 
@@ -259,8 +257,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new QueryMessageType(
                         QueryMessageEnumType.DsdWhere, 
                         "KeyFamilyWhere", 
-                        BaseQueryMessageEnumType.Structure) // also DataStructureWhere mapped in parseString()
-                    },
+                        BaseQueryMessageEnumType.Structure)
+
+                        // also DataStructureWhere mapped in parseString()
+                    }, 
                     {
                         QueryMessageEnumType.MdsWhere, 
                         new QueryMessageType(
@@ -389,10 +389,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _base query message type.
         /// </summary>
@@ -403,33 +399,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         private readonly string _nodeName;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryMessageType"/> class.
+        ///     Initializes a new instance of the <see cref="QueryMessageType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        ///     The enumeration type.
         /// </param>
         /// <param name="nodeName">
-        /// The node name.
+        ///     The node name.
         /// </param>
         /// <param name="baseQueryMessageType">
-        /// The base query message type.
+        ///     The base query message type.
         /// </param>
         private QueryMessageType(
-            QueryMessageEnumType enumType, string nodeName, BaseQueryMessageEnumType baseQueryMessageType)
+            QueryMessageEnumType enumType, 
+            string nodeName, 
+            BaseQueryMessageEnumType baseQueryMessageType)
             : base(enumType)
         {
             this._nodeName = nodeName;
             this._baseQueryMessageType = baseQueryMessageType;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -464,18 +454,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="QueryMessageType"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="QueryMessageType" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="QueryMessageType"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="QueryMessageType" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static QueryMessageType GetFromEnum(QueryMessageEnumType enumType)
         {
@@ -489,16 +475,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        ///     The parse string.
         /// </summary>
         /// <param name="messageType">
-        /// The message type.
+        ///     The message type.
         /// </param>
         /// <returns>
-        /// The <see cref="QueryMessageType"/> .
+        ///     The <see cref="QueryMessageType" /> .
         /// </returns>
         /// <exception cref="ArgumentException">
-        /// Threows ArgumentException. 
+        ///     Throws Argument Exception.
         /// </exception>
         public static QueryMessageType ParseString(string messageType)
         {
@@ -508,7 +494,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             if ("DataStructureWhere".Equals(messageType, StringComparison.OrdinalIgnoreCase))
-            { // this 2.1. In 2.0 it has KeyFamilyWhere
+            {
+                // this 2.1. In 2.0 it has KeyFamilyWhere
                 return GetFromEnum(QueryMessageEnumType.DsdWhere);
             }
 
@@ -522,7 +509,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             throw new ArgumentException("QUERY_MESSAGE_TYPE.parseString unknown message type : " + messageType);
         }
-
-        #endregion
     }
 }

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReleaseCalendarCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,52 +35,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The release calendar core.
+    ///     The release calendar core.
     /// </summary>
     [Serializable]
     public class ReleaseCalendarCore : SdmxStructureCore, IReleaseCalendar
     {
-        #region Fields
-
         /// <summary>
-        ///   The offset.
+        ///     The offset.
         /// </summary>
-        private readonly string offset;
+        private readonly string _offset;
 
         /// <summary>
-        ///   The periodicity.
+        ///     The periodicity.
         /// </summary>
-        private readonly string periodicity;
+        private readonly string _periodicity;
 
         /// <summary>
-        ///   The tolerance.
+        ///     The tolerance.
         /// </summary>
-        private readonly string tolerance;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly string _tolerance;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReleaseCalendarCore"/> class.
+        ///     Initializes a new instance of the <see cref="ReleaseCalendarCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public ReleaseCalendarCore(IReleaseCalendarMutableObject mutable, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReleaseCalendar), parent)
         {
             if (mutable != null)
             {
-                this.offset = mutable.Offset;
-                this.periodicity = mutable.Periodicity;
-                this.tolerance = mutable.Tolerance;
+                this._offset = mutable.Offset;
+                this._periodicity = mutable.Periodicity;
+                this._tolerance = mutable.Tolerance;
             }
         }
 
@@ -95,68 +80,63 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReleaseCalendarCore"/> class.
+        ///     Initializes a new instance of the <see cref="ReleaseCalendarCore" /> class.
         /// </summary>
         /// <param name="releaseCalendarType">
-        /// The release calendar type. 
+        ///     The release calendar type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="releaseCalendarType"/> is <see langword="null" />.</exception>
         public ReleaseCalendarCore(ReleaseCalendarType releaseCalendarType, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReleaseCalendar), parent)
         {
-            this.offset = releaseCalendarType.Offset;
-            this.periodicity = releaseCalendarType.Periodicity;
-            this.tolerance = releaseCalendarType.Tolerance;
+            if (releaseCalendarType == null)
+            {
+                throw new ArgumentNullException("releaseCalendarType");
+            }
+
+            this._offset = releaseCalendarType.Offset;
+            this._periodicity = releaseCalendarType.Periodicity;
+            this._tolerance = releaseCalendarType.Tolerance;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the offset.
+        ///     Gets the offset.
         /// </summary>
         public virtual string Offset
         {
             get
             {
-                return this.offset;
+                return this._offset;
             }
         }
 
         /// <summary>
-        ///   Gets the periodicity.
+        ///     Gets the periodicity.
         /// </summary>
         public virtual string Periodicity
         {
             get
             {
-                return this.periodicity;
+                return this._periodicity;
             }
         }
 
         /// <summary>
-        ///   Gets the tolerance.
+        ///     Gets the tolerance.
         /// </summary>
         public virtual string Tolerance
         {
             get
             {
-                return this.tolerance;
+                return this._tolerance;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        ///   The create mutable object.
+        ///     The create mutable object.
         /// </summary>
         /// <returns> The <see cref="IReleaseCalendarMutableObject" /> . </returns>
         public virtual IReleaseCalendarMutableObject CreateMutableObject()
@@ -165,33 +145,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReleaseCalendar)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.offset, that.Offset))
+                if (!ObjectUtil.Equivalent(this._offset, that.Offset))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.periodicity, that.Periodicity))
+                if (!ObjectUtil.Equivalent(this._periodicity, that.Periodicity))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.tolerance, that.Tolerance))
+                if (!ObjectUtil.Equivalent(this._tolerance, that.Tolerance))
                 {
                     return false;
                 }
@@ -202,6 +185,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

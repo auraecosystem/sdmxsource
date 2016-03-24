@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextFormatAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,8 +37,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     /// </summary>
     public class TextFormatAssembler : IAssembler<TextFormatType, ITextFormat>
     {
-        #region Fields
-
         /// <summary>
         ///     The data type builder.
         /// </summary>
@@ -55,138 +47,72 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </summary>
         private readonly ILog _log = LogManager.GetLogger(typeof(TextFormatAssembler));
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="assembleInto"/> is <see langword="null" />.</exception>
         public virtual void Assemble(TextFormatType assembleInto, ITextFormat assembleFrom)
         {
-            // TODO some try-catch are not reachable/pointless
+            if (assembleInto == null)
+            {
+                throw new ArgumentNullException("assembleInto");
+            }
+
+            if (assembleFrom == null)
+            {
+                throw new ArgumentNullException("assembleFrom");
+            }
+
             TextType textType = assembleFrom.TextType;
             if (textType != null)
             {
-                try
-                {
-                    assembleInto.textType = this._dataTypeBuilder.Build(textType);
-                }
-                catch (Exception)
-                {
-                    assembleInto.textType = null; //// was unset but why ?? TODO
-                    this._log.Warn("SDMX 2.1 - Unable to set TextType on " + assembleFrom.Parent);
-                }
+                assembleInto.textType = this._dataTypeBuilder.Build(textType);
             }
 
             if (assembleFrom.Sequence.IsSet())
             {
-                try
-                {
-                    assembleInto.isSequence = assembleFrom.Sequence.IsTrue;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.isSequence = null; //// was unset but why ?? TODO
-                    this._log.Warn("SDMX 2.1 - Unable to set Sequence on " + assembleFrom.Parent, e);
-                }
+                assembleInto.isSequence = assembleFrom.Sequence.IsTrue;
             }
 
             if (assembleFrom.MinLength != null)
             {
-                try
-                {
-                    assembleInto.minLength = assembleFrom.MinLength;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.minLength = null; //// was unset but why ?? TODO
-                    this._log.Warn("SDMX 2.1 - Unable to set MinLength on " + assembleFrom.Parent, e);
-                }
+                assembleInto.minLength = assembleFrom.MinLength;
             }
 
             if (assembleFrom.MaxLength != null)
             {
-                try
-                {
-                    assembleInto.maxLength = assembleFrom.MaxLength;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.maxLength = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set MaxLength on " + assembleFrom.Parent, e);
-                }
+                assembleInto.maxLength = assembleFrom.MaxLength;
             }
 
             if (assembleFrom.MinValue != null)
             {
-                try
-                {
-                    assembleInto.minValue = assembleFrom.MinValue;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.minValue = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set MinValue on " + assembleFrom.Parent, e);
-                }
+                assembleInto.minValue = assembleFrom.MinValue;
             }
 
             if (assembleFrom.MaxValue != null)
             {
-                try
-                {
-                    assembleInto.maxValue = assembleFrom.MaxValue;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.maxValue = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set MaxValue on " + assembleFrom.Parent, e);
-                }
+                assembleInto.maxValue = assembleFrom.MaxValue;
             }
 
             if (assembleFrom.StartValue != null)
             {
-                try
-                {
-                    assembleInto.startValue = assembleFrom.StartValue;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.startValue = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set StartValue on " + assembleFrom.Parent, e);
-                }
+                assembleInto.startValue = assembleFrom.StartValue;
             }
 
             if (assembleFrom.EndValue != null)
             {
-                try
-                {
-                    assembleInto.endValue = assembleFrom.EndValue;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.endValue = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set EndValue on " + assembleFrom.Parent, e);
-                }
+                assembleInto.endValue = assembleFrom.EndValue;
             }
 
             if (assembleFrom.Interval != null)
             {
-                try
-                {
-                    assembleInto.interval = assembleFrom.Interval;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.interval = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set Interval on " + assembleFrom.Parent, e);
-                }
+                assembleInto.interval = assembleFrom.Interval;
             }
 
             if (assembleFrom.TimeInterval != null)
@@ -205,58 +131,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
             if (assembleFrom.Decimals != null)
             {
-                try
-                {
-                    assembleInto.decimals = assembleFrom.Decimals;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.decimals = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set Decimals on " + assembleFrom.Parent, e);
-                }
+                assembleInto.decimals = assembleFrom.Decimals;
             }
 
             if (assembleFrom.Pattern != null)
             {
-                ////try
-                ////{
                 assembleInto.pattern = assembleFrom.Pattern;
-
-                ////}
-                ////catch (Exception th10)
-                ////{
-                ////    assembleInto.pattern = null;
-                ////    this._log.Warn("SDMX 2.1 - Unable to set Pattern on " + assembleFrom.Parent);
-                ////}
             }
 
             if (assembleFrom.StartTime != null)
             {
-                try
-                {
-                    assembleInto.startTime = assembleFrom.StartTime.DateInSdmxFormat;
-                }
-                catch (Exception e)
-                {
-                    assembleInto.startTime = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set StartTime on " + assembleFrom.Parent, e);
-                }
+                assembleInto.startTime = assembleFrom.StartTime.DateInSdmxFormat;
             }
 
             if (assembleFrom.EndTime != null)
             {
-                try
-                {
-                    // FUNC 2.1 end time TODO
-                }
-                catch (Exception e)
-                {
-                    assembleInto.endTime = null;
-                    this._log.Warn("SDMX 2.1 - Unable to set EndTime on " + assembleFrom.Parent, e);
-                }
+                assembleInto.endTime = assembleFrom.EndTime.DateInSdmxFormat;
             }
         }
-
-        #endregion
     }
 }

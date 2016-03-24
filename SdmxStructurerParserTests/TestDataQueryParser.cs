@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TestDataQueryParser.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParserTests.
-// 
 //     SdmxStructureParserTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParserTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParserTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -241,14 +235,14 @@ namespace SdmxStructureParserTests
         }
 
       
-        [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml","tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_working.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notEqual.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notequal_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        public void TestDataQueryParserManagerV21(string file,string dataflowFile, string dsdFile)
+        public void TestDataQueryParserManagerV21(string file, string dataflowFile, string dsdFile)
         {
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
@@ -256,6 +250,7 @@ namespace SdmxStructureParserTests
                 var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
+
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
                 var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
@@ -270,7 +265,7 @@ namespace SdmxStructureParserTests
             }
         }
 
-        [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml",2)]
+        [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml", 2, Ignore = true, IgnoreReason = "Moved to Estat SdmxSource Extension")]
         public void TestNestedAndInOrV21(string file, string dataflowFile, string dsdFile, int expectedDataSelectionGroup)
         {
             // To be analysed  in SDMXRI-124
@@ -280,6 +275,7 @@ namespace SdmxStructureParserTests
                 var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
                 objects.Merge(structureWorkspace.GetStructureObjects(false));
             }
+
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
             {
                 var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
@@ -362,9 +358,9 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "(REF_AREA = (IT) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (AAANS0020 OR BBBNS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml",
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", 
             "(REF_AREA = (IT) AND FREQ = (Q) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)",
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", 
             "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
@@ -373,21 +369,21 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)"
             , "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND Date <= 2005-Q2)",
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND Date <= 2005-Q2)", 
             "2005-Q2", "2005-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml",
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", 
             "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND  Date <= 2005-Q4)", "2005-Q2", "2005-Q4", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml",
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", 
             "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-02 AND  Date <= 2005-12)", "2005-02", "2005-12", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005 AND  Date <= 2006)",
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005 AND  Date <= 2006)", 
             "2005", "2006", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "( Date >= 1920-01 AND  Date <= 1940-01)", "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (ES OR GR OR HU OR DE) AND Date >= 1920-01 AND  Date <= 1940-01)",
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (ES OR GR OR HU OR DE) AND Date >= 1920-01 AND  Date <= 1940-01)", 
             "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (KAKOSALESI) AND  Date >= 1920-01 AND Date <= 1940-01)", "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
-        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml",
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", 
             "(SEX = (001 OR 002) AND AGE = (TOT OR 008 OR 010 OR 012) AND CAS = (TOT OR 003 OR 004 OR NST) AND GEO = (CZ OR CZ01 OR CZ02 OR CZ03 OR CZ032))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+CENSUSHUB+2.0_fixed.xml")]
         [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "(REF_AREA = (ES))", null, null, "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
         public void TestDataQueryParserManagerV20Deep(string file, string expectedResult, string startTime, string endTime, string dataflowFile, string dsdFile)
@@ -466,6 +462,7 @@ namespace SdmxStructureParserTests
                 objects.Merge(structureBeans);
                 Assert.IsNotEmpty(structureBeans.DataStructures);
             }
+
             ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
             return retrievalManager;
         }

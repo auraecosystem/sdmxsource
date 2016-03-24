@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="CrossReferencedRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2015-05-15
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureRetrieval.
-// 
 //     SdmxStructureRetrieval is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureRetrieval is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureRetrieval.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,17 +35,17 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
     using Org.Sdmxsource.Util.Collections;
 
     /// <summary>
-    /// The cross referenced retrieval manager.
+    ///     The cross referenced retrieval manager.
     /// </summary>
     public class CrossReferencedRetrievalManager : ICrossReferencedRetrievalManager
     {
         /// <summary>
-        /// The _SDMX object retrieval manager
+        ///     The _SDMX object retrieval manager
         /// </summary>
         private readonly ISdmxObjectRetrievalManager _sdmxObjectRetrievalManager;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossReferencedRetrievalManager"/> class.
+        ///     Initializes a new instance of the <see cref="CrossReferencedRetrievalManager" /> class.
         /// </summary>
         /// <param name="sdmxObjectRetrievalManager">The SDMX object retrieval manager.</param>
         public CrossReferencedRetrievalManager(ISdmxObjectRetrievalManager sdmxObjectRetrievalManager)
@@ -65,44 +59,62 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
         }
 
         /// <summary>
-        /// Returns a set of MaintainableObjects that are cross referenced by the structure(s) that match the reference parameter
+        ///     Returns a set of MaintainableObjects that are cross referenced by the structure(s) that match the reference
+        ///     parameter
         /// </summary>
         /// <param name="structureReference">
-        /// The structureReference  - What Do I Reference?
+        ///     The structureReference  - What Do I Reference?
         /// </param>
         /// <param name="returnStub">
-        /// returnStub if true, then will return the stubs that reference the structure
+        ///     returnStub if true, then will return the stubs that reference the structure
         /// </param>
         /// <param name="structures">
-        /// structures an optional parameter to further filter the list by structure type
+        ///     structures an optional parameter to further filter the list by structure type
         /// </param>
         /// <returns>
-        /// The MaintainableObjects
+        ///     The MaintainableObjects
         /// </returns>
-        public ISet<IMaintainableObject> GetCrossReferencedStructures(IStructureReference structureReference, bool returnStub, params SdmxStructureType[] structures)
+        public ISet<IMaintainableObject> GetCrossReferencedStructures(
+            IStructureReference structureReference, 
+            bool returnStub, 
+            params SdmxStructureType[] structures)
         {
-            return this.GetCrossReferencedStructures(this._sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), returnStub, structures);
+            return
+                this.GetCrossReferencedStructures(
+                    this._sdmxObjectRetrievalManager.GetMaintainableObject(structureReference), 
+                    returnStub, 
+                    structures);
         }
 
         /// <summary>
-        /// Returns a set of MaintainableObject that are cross referenced by the given identifiable structure
+        ///     Returns a set of MaintainableObject that are cross referenced by the given identifiable structure
         /// </summary>
         /// <param name="identifiable">
-        /// The identifiable object to retrieve the references for - What Do I Reference?
+        ///     The identifiable object to retrieve the references for - What Do I Reference?
         /// </param>
         /// <param name="returnStub">
-        /// ReturnStub if true, then will return the stubs that reference the structure
+        ///     ReturnStub if true, then will return the stubs that reference the structure
         /// </param>
         /// <param name="structures">
-        /// Structures an optional parameter to further filter the list by structure type
+        ///     Structures an optional parameter to further filter the list by structure type
         /// </param>
         /// <returns>
-        /// The MaintainableObjects
+        ///     The MaintainableObjects
         /// </returns>
-        public ISet<IMaintainableObject> GetCrossReferencedStructures(IIdentifiableObject identifiable, bool returnStub, params SdmxStructureType[] structures)
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        public ISet<IMaintainableObject> GetCrossReferencedStructures(
+            IIdentifiableObject identifiable, 
+            bool returnStub, 
+            params SdmxStructureType[] structures)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
             ISet<IMaintainableObject> returnList = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject> map = new DictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject>();
+            IDictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject> map =
+                new DictionaryOfSets<SdmxStructureEnumType, IMaintainableRefObject>();
             foreach (var crossReference in identifiable.CrossReferences)
             {
                 ISet<IMaintainableRefObject> references;
@@ -119,7 +131,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference
 
                 references.Add(crossReference.MaintainableReference);
 
-                IMaintainableObject maint = this._sdmxObjectRetrievalManager.GetMaintainableObject(crossReference, returnStub, false);
+                IMaintainableObject maint = this._sdmxObjectRetrievalManager.GetMaintainableObject(
+                    crossReference, 
+                    returnStub, 
+                    false);
                 if (!returnList.Contains(maint))
                 {
                     returnList.Add(maint);

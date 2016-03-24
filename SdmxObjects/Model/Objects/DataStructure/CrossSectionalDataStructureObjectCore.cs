@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CrossSectionalDataStructureObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,10 +26,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-    using System.Linq;
     using System.Text;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -61,131 +54,124 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The _attribute to measures map.
         /// </summary>
-        private readonly IDictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap;
+        private readonly IDictionary<string, IList<ICrossSectionalMeasure>> _attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
 
         /// <summary>
         ///     The codelist map.
         /// </summary>
-        private readonly IDictionary<string, ICrossReference> _codelistMap;
+        private readonly IDictionary<string, ICrossReference> _codelistMap = new Dictionary<string, ICrossReference>();
 
         /// <summary>
         ///     The _cross sectional attach data set.
         /// </summary>
-        private readonly IList<IComponent> _crossSectionalAttachDataSet;
+        private readonly IList<IComponent> _crossSectionalAttachDataSet = new List<IComponent>();
 
         /// <summary>
         ///     The _cross sectional attach group.
         /// </summary>
-        private readonly IList<IComponent> _crossSectionalAttachGroup;
+        private readonly IList<IComponent> _crossSectionalAttachGroup = new List<IComponent>();
 
         /// <summary>
         ///     The _cross sectional attach observation.
         /// </summary>
-        private readonly IList<IComponent> _crossSectionalAttachObservation;
+        private readonly IList<IComponent> _crossSectionalAttachObservation = new List<IComponent>();
 
         /// <summary>
         ///     The _cross sectional attach section.
         /// </summary>
-        private readonly IList<IComponent> _crossSectionalAttachSection;
+        private readonly IList<IComponent> _crossSectionalAttachSection = new List<IComponent>();
 
         /// <summary>
         ///     The _cross sectional measures.
         /// </summary>
-        private readonly IList<ICrossSectionalMeasure> _crossSectionalMeasures;
+        private readonly IList<ICrossSectionalMeasure> _crossSectionalMeasures = new List<ICrossSectionalMeasure>();
 
         /// <summary>
         ///     The measure dimensions.
         /// </summary>
-        private readonly IList<string> _measureDimensions;
+        private readonly IList<string> _measureDimensions = new List<string>();
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The itemMutableObject.
+        ///     The itemMutableObject.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="SdmxException">Could not construct the object due to validation errors.</exception>
         public CrossSectionalDataStructureObjectCore(ICrossSectionalDataStructureMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            this._crossSectionalMeasures = new List<ICrossSectionalMeasure>();
-            this._crossSectionalAttachDataSet = new List<IComponent>();
-            this._crossSectionalAttachGroup = new List<IComponent>();
-            this._crossSectionalAttachSection = new List<IComponent>();
-            this._crossSectionalAttachObservation = new List<IComponent>();
-            this._attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
-            this._measureDimensions = new List<string>();
-            this._codelistMap = new Dictionary<string, ICrossReference>();
+            this.BuildXSMeasures(itemMutableObject);
 
-            if (itemMutableObject.CrossSectionalMeasures != null)
+            this.BuildMeasureDimCodelistMapping(itemMutableObject);
+
+            this.BuildMeasureDimension(itemMutableObject);
+
+            this.BuildCrossSectionalDatasetList(itemMutableObject);
+
+            this.BuildCrossSectionalGroupList(itemMutableObject);
+
+            this.BuildCrossSectionalSectionList(itemMutableObject);
+
+            this.BuildCrossSectionalObsList(itemMutableObject);
+
+            this.BuildAttributeMeasureMap(itemMutableObject);
+
+            try
             {
-                foreach (ICrossSectionalMeasureMutableObject currentMeasure in itemMutableObject.CrossSectionalMeasures)
-                {
-                    this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(currentMeasure, this));
-                }
+                this.Validate();
+            }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
+            }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore" /> class.
+        /// </summary>
+        /// <param name="keyFamilyType">
+        ///     The itemMutableObject.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType" /> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxException">Could not construct the object.</exception>
+        public CrossSectionalDataStructureObjectCore(KeyFamilyType keyFamilyType)
+            : base(keyFamilyType)
+        {
+            if (keyFamilyType == null)
+            {
+                throw new ArgumentNullException("keyFamilyType");
             }
 
-            if (itemMutableObject.MeasureDimensionCodelistMapping != null)
+            //// TODO java 0.9.9 bug. XS DSD may not have any XS Measures
+            //// Reverted changes that were made during sync
+            //// Please do not change unless you are sure.
+            if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
             {
-                foreach (KeyValuePair<string, IStructureReference> pair in itemMutableObject.MeasureDimensionCodelistMapping)
-                {
-                    this._codelistMap.Add(pair.Key, new CrossReferenceImpl(this, pair.Value));
-                }
+                throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
             }
 
-            foreach (IDimensionMutableObject dim in itemMutableObject.Dimensions)
-            {
-                if (dim.MeasureDimension)
-                {
-                    this._measureDimensions.Add(dim.ConceptRef.IdentifiableIds[0]);
-                }
-            }
+            this.BuildXSMeasures(keyFamilyType);
 
-            if (itemMutableObject.CrossSectionalAttachDataSet != null)
-            {
-                foreach (string componentId in itemMutableObject.CrossSectionalAttachDataSet)
-                {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
-                }
-            }
+            this.BuildDimensions(keyFamilyType);
 
-            if (itemMutableObject.CrossSectionalAttachGroup != null)
-            {
-                foreach (string componentId0 in itemMutableObject.CrossSectionalAttachGroup)
-                {
-                    this.AddComponentToList(componentId0, this._crossSectionalAttachGroup);
-                }
-            }
+            this.BuildAttributes(keyFamilyType);
 
-            if (itemMutableObject.CrossSectionalAttachSection != null)
-            {
-                foreach (string componentId1 in itemMutableObject.CrossSectionalAttachSection)
-                {
-                    this.AddComponentToList(componentId1, this._crossSectionalAttachSection);
-                }
-            }
-
-            if (itemMutableObject.CrossSectionalAttachObservation != null)
-            {
-                foreach (string componentId2 in itemMutableObject.CrossSectionalAttachObservation)
-                {
-                    this.AddComponentToList(componentId2, this._crossSectionalAttachObservation);
-                }
-            }
-
-            if (itemMutableObject.AttributeToMeasureMap != null)
-            {
-                foreach (KeyValuePair<string, IList<string>> pair in itemMutableObject.AttributeToMeasureMap)
-                {
-                    this.SetAttributeMeasures(pair.Key, pair.Value);
-                }
-            }
+            this.BuildTimeDimension(keyFamilyType);
 
             try
             {
@@ -201,78 +187,381 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
+        #endregion
+
+        #region Public Properties
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore"/> class.
+        ///     Gets the components.
         /// </summary>
-        /// <param name="keyFamilyType">
-        /// The itemMutableObject.
+        public override IList<IComponent> Components
+        {
+            get
+            {
+                IList<IComponent> components = base.Components;
+                components.AddAll(this._crossSectionalMeasures);
+                return components;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the cross sectional measures.
+        /// </summary>
+        public IList<ICrossSectionalMeasure> CrossSectionalMeasures
+        {
+            get
+            {
+                return new List<ICrossSectionalMeasure>(this._crossSectionalMeasures);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the mutable instance.
+        /// </summary>
+        public new ICrossSectionalDataStructureMutableObject MutableInstance
+        {
+            get
+            {
+                return new CrossSectionalDataStructureMutableCore(this);
+            }
+        }
+
+        #endregion
+
+        #region Explicit Interface Properties
+
+        /// <summary>
+        ///     Gets the mutable instance.
+        /// </summary>
+        IMaintainableMutableObject IMaintainableObject.MutableInstance
+        {
+            get
+            {
+                return this.MutableInstance;
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     Get the cross sectional measures that the attribute is linked to, returns an empty list if there is no cross
+        ///     sectional measures
+        ///     defined by the attribute.
+        /// </summary>
+        /// <param name="attributeObject">
+        ///     The attribute.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="attributeObject"/> is <see langword="null" />.</exception>
+        public IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attributeObject)
+        {
+            if (attributeObject == null)
+            {
+                throw new ArgumentNullException("attributeObject");
+            }
+
+            if (this._attributeToMeasuresMap.ContainsKey(attributeObject.Id))
+            {
+                return this._attributeToMeasuresMap[attributeObject.Id];
+            }
+
+            return new List<ICrossSectionalMeasure>();
+        }
+
+        /// <summary>
+        ///     Gets the codelist reference for the dimension with the given id
+        /// </summary>
+        /// <param name="dimensionId">
+        ///     The dimension Id.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ICrossReference" /> .
+        /// </returns>
+        public ICrossReference GetCodelistForMeasureDimension(string dimensionId)
+        {
+            ICrossReference codelistRef;
+            if (this._codelistMap.TryGetValue(dimensionId, out codelistRef))
+            {
+                return codelistRef;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        ///     The get cross sectional attach data set.
+        /// </summary>
+        /// <param name="returnOnlyIfLowestLevel">
+        ///     The return only if lowest level.
+        /// </param>
+        /// <param name="returnTypes">
+        ///     The return enumeration types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        public IList<IComponent> GetCrossSectionalAttachDataSet(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        {
+            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachDataSet, returnTypes);
+            if (returnOnlyIfLowestLevel)
+            {
+                returnList.RemoveItemList(this._crossSectionalAttachGroup);
+                returnList.RemoveItemList(this._crossSectionalAttachSection);
+                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+            }
+
+            return returnList;
+        }
+
+        /// <summary>
+        ///     Returns the cross sectional attach group.
+        /// </summary>
+        /// <param name="returnOnlyIfLowestLevel">
+        ///     The return only if lowest level.
+        /// </param>
+        /// <param name="returnTypes">
+        ///     The return enumeration types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        public IList<IComponent> GetCrossSectionalAttachGroup(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        {
+            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachGroup, returnTypes);
+            if (returnOnlyIfLowestLevel)
+            {
+                returnList.RemoveItemList(this._crossSectionalAttachSection);
+                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+            }
+
+            return returnList;
+        }
+
+        /// <summary>
+        ///     The get cross sectional attach observation.
+        /// </summary>
+        /// <param name="returnTypes">
+        ///     The return types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        public IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnTypes)
+        {
+            return GetComponets(this._crossSectionalAttachObservation, returnTypes);
+        }
+
+        /// <summary>
+        ///     The get cross sectional attach section.
+        /// </summary>
+        /// <param name="returnOnlyIfLowestLevel">
+        ///     The return only if lowest level.
+        /// </param>
+        /// <param name="returnTypes">
+        ///     The return types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        public IList<IComponent> GetCrossSectionalAttachSection(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        {
+            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachSection, returnTypes);
+            if (returnOnlyIfLowestLevel)
+            {
+                returnList.RemoveItemList(this._crossSectionalAttachObservation);
+            }
+
+            return returnList;
+        }
+
+        /// <summary>
+        ///     The get cross sectional measure.
+        /// </summary>
+        /// <param name="id">
+        ///     The id.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ICrossSectionalMeasure" /> .
+        /// </returns>
+        public ICrossSectionalMeasure GetCrossSectionalMeasure(string id)
+        {
+            foreach (ICrossSectionalMeasure currentMeasure in this._crossSectionalMeasures)
+            {
+                if (currentMeasure.Id.Equals(id) || string.Equals(currentMeasure.Code, id))
+                {
+                    return currentMeasure;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        ///     The is measure dimension.
+        /// </summary>
+        /// <param name="dimension">
+        ///     The dimension.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dimension"/> is <see langword="null" />.</exception>
+        public bool IsMeasureDimension(IDimension dimension)
+        {
+            if (dimension == null)
+            {
+                throw new ArgumentNullException("dimension");
+            }
+
+            return this._measureDimensions.Contains(dimension.Id);
+        }
+
+        #endregion
+
+        #region Explicit Interface Methods
+
+        /// <summary>
+        ///     The get stub.
+        /// </summary>
+        /// <param name="actualLocation">
+        ///     The actual location.
+        /// </param>
+        /// <param name="isServiceUrl">
+        ///     The is service url.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IMaintainableObject" /> .
+        /// </returns>
+        IMaintainableObject IMaintainableObject.GetStub(Uri actualLocation, bool isServiceUrl)
+        {
+            return this.GetStub(actualLocation, isServiceUrl);
+        }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>the composites</returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
+            this.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
+            this.AddToCompositeSet(this._crossSectionalAttachSection, composites);
+            this.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
+            this.AddToCompositeSet(this._crossSectionalMeasures, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The get componets.
+        /// </summary>
+        /// <param name="listToGetFrom">
+        ///     The list to get from.
+        /// </param>
+        /// <param name="returnTypes">
+        ///     The return types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        private static IList<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
+        {
+            IList<IComponent> returnList = new List<IComponent>();
+
+            foreach (IComponent currentComponent in listToGetFrom)
+            {
+                if (IsValidReturnType(currentComponent, returnTypes))
+                {
+                    returnList.Add(currentComponent);
+                }
+            }
+
+            return returnList;
+        }
+
+        /// <summary>
+        ///     The is valid return type.
+        /// </summary>
+        /// <param name="component">
+        ///     The component.
+        /// </param>
+        /// <param name="returnTypes">
+        ///     The return types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        private static bool IsValidReturnType(ISdmxObject component, params SdmxStructureType[] returnTypes)
+        {
+            if (returnTypes == null || returnTypes.Length == 0)
+            {
+                return true;
+            }
+
+            foreach (SdmxStructureType currentRetrunType in returnTypes)
+            {
+                if (component.StructureType == currentRetrunType)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     The add component to list.
+        /// </summary>
+        /// <param name="componentId">
+        ///     The component id.
+        /// </param>
+        /// <param name="listToAddTo">
+        ///     The list to add to.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public CrossSectionalDataStructureObjectCore(KeyFamilyType keyFamilyType)
-            : base(keyFamilyType)
+        private void AddComponentToList(string componentId, ICollection<IComponent> listToAddTo)
         {
-            this._crossSectionalMeasures = new List<ICrossSectionalMeasure>();
-            this._crossSectionalAttachDataSet = new List<IComponent>();
-            this._crossSectionalAttachGroup = new List<IComponent>();
-            this._crossSectionalAttachSection = new List<IComponent>();
-            this._crossSectionalAttachObservation = new List<IComponent>();
-            this._attributeToMeasuresMap = new Dictionary<string, IList<ICrossSectionalMeasure>>();
-            this._measureDimensions = new List<string>();
-            this._codelistMap = new Dictionary<string, ICrossReference>();
-
-            //// TODO java 0.9.9 bug. XS DSD may not have any XS Measures
-            //// Reverted changes that were made during sync
-            //// Please do not change unless you are sure.
-            if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
+            // TODO BUG in Java 0.9.4. It assumes that component id == concept ref always
+            IComponent component = this.GetComponent(componentId);
+            if (component == null)
             {
-                throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
+                throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
             }
 
-            foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
+            listToAddTo.Add(component);
+        }
+
+        /// <summary>
+        ///     Builds the attribute measure map.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildAttributeMeasureMap(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.AttributeToMeasureMap != null)
             {
-                this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(xsMeasureType, this));
-            }
-
-            foreach (DimensionType currentComponent in keyFamilyType.Components.Dimension)
-            {
-                string componentId = currentComponent.conceptRef;
-                if (currentComponent.isMeasureDimension)
+                foreach (KeyValuePair<string, IList<string>> pair in itemMutableObject.AttributeToMeasureMap)
                 {
-                    this._measureDimensions.Add(componentId);
-                    string codelistAgency = currentComponent.codelistAgency;
-                    if (string.IsNullOrWhiteSpace(codelistAgency))
-                    {
-                        codelistAgency = this.BaseAgencyId;
-                    }
-
-                    ICrossReference codelistRef = new CrossReferenceImpl(
-                        this, codelistAgency, currentComponent.codelist, currentComponent.codelistVersion, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-                    this._codelistMap.Add(componentId, codelistRef);
-                }
-
-                if (currentComponent.crossSectionalAttachDataSet != null && currentComponent.crossSectionalAttachDataSet.Value)
-                {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
-                }
-
-                if (currentComponent.crossSectionalAttachGroup != null && currentComponent.crossSectionalAttachGroup.Value)
-                {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachGroup);
-                }
-
-                if (currentComponent.crossSectionalAttachObservation != null && currentComponent.crossSectionalAttachObservation.Value)
-                {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachObservation);
-                }
-
-                if (currentComponent.crossSectionalAttachSection != null && currentComponent.crossSectionalAttachSection.Value)
-                {
-                    this.AddComponentToList(componentId, this._crossSectionalAttachSection);
+                    this.SetAttributeMeasures(pair.Key, pair.Value);
                 }
             }
+        }
 
+        /// <summary>
+        ///     Builds the attributes.
+        /// </summary>
+        /// <param name="keyFamilyType">Type of the key family.</param>
+        private void BuildAttributes(KeyFamilyType keyFamilyType)
+        {
             foreach (AttributeType currentComponent0 in keyFamilyType.Components.Attribute)
             {
                 string componentId1 = currentComponent0.conceptRef;
@@ -299,7 +588,153 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.SetAttributeMeasures(componentId1, currentComponent0.AttachmentMeasure);
             }
+        }
 
+        /// <summary>
+        ///     Builds the cross sectional dataset list.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildCrossSectionalDatasetList(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.CrossSectionalAttachDataSet != null)
+            {
+                foreach (string componentId in itemMutableObject.CrossSectionalAttachDataSet)
+                {
+                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the cross sectional group list.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildCrossSectionalGroupList(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.CrossSectionalAttachGroup != null)
+            {
+                foreach (string componentId0 in itemMutableObject.CrossSectionalAttachGroup)
+                {
+                    this.AddComponentToList(componentId0, this._crossSectionalAttachGroup);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the cross sectional obs list.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildCrossSectionalObsList(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.CrossSectionalAttachObservation != null)
+            {
+                foreach (string componentId2 in itemMutableObject.CrossSectionalAttachObservation)
+                {
+                    this.AddComponentToList(componentId2, this._crossSectionalAttachObservation);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the cross sectional section list.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildCrossSectionalSectionList(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.CrossSectionalAttachSection != null)
+            {
+                foreach (string componentId1 in itemMutableObject.CrossSectionalAttachSection)
+                {
+                    this.AddComponentToList(componentId1, this._crossSectionalAttachSection);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the dimensions.
+        /// </summary>
+        /// <param name="keyFamilyType">Type of the key family.</param>
+        private void BuildDimensions(KeyFamilyType keyFamilyType)
+        {
+            foreach (DimensionType currentComponent in keyFamilyType.Components.Dimension)
+            {
+                string componentId = currentComponent.conceptRef;
+                if (currentComponent.isMeasureDimension)
+                {
+                    this._measureDimensions.Add(componentId);
+                    string codelistAgency = currentComponent.codelistAgency;
+                    if (string.IsNullOrWhiteSpace(codelistAgency))
+                    {
+                        codelistAgency = this.BaseAgencyId;
+                    }
+
+                    ICrossReference codelistRef = new CrossReferenceImpl(
+                        this, 
+                        codelistAgency, 
+                        currentComponent.codelist, 
+                        currentComponent.codelistVersion, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+                    this._codelistMap.Add(componentId, codelistRef);
+                }
+
+                if (currentComponent.crossSectionalAttachDataSet != null && currentComponent.crossSectionalAttachDataSet.Value)
+                {
+                    this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
+                }
+
+                if (currentComponent.crossSectionalAttachGroup != null && currentComponent.crossSectionalAttachGroup.Value)
+                {
+                    this.AddComponentToList(componentId, this._crossSectionalAttachGroup);
+                }
+
+                if (currentComponent.crossSectionalAttachObservation != null && currentComponent.crossSectionalAttachObservation.Value)
+                {
+                    this.AddComponentToList(componentId, this._crossSectionalAttachObservation);
+                }
+
+                if (currentComponent.crossSectionalAttachSection != null && currentComponent.crossSectionalAttachSection.Value)
+                {
+                    this.AddComponentToList(componentId, this._crossSectionalAttachSection);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the measure dimension codelist mapping.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildMeasureDimCodelistMapping(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            if (itemMutableObject.MeasureDimensionCodelistMapping != null)
+            {
+                foreach (KeyValuePair<string, IStructureReference> pair in itemMutableObject.MeasureDimensionCodelistMapping)
+                {
+                    this._codelistMap.Add(pair.Key, new CrossReferenceImpl(this, pair.Value));
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the measure dimension.
+        /// </summary>
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildMeasureDimension(ICrossSectionalDataStructureMutableObject itemMutableObject)
+        {
+            foreach (IDimensionMutableObject dim in itemMutableObject.Dimensions)
+            {
+                if (dim.MeasureDimension)
+                {
+                    this._measureDimensions.Add(dim.ConceptRef.IdentifiableIds[0]);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Builds the time dimension.
+        /// </summary>
+        /// <param name="keyFamilyType">Type of the key family.</param>
+        private void BuildTimeDimension(KeyFamilyType keyFamilyType)
+        {
             if (keyFamilyType.Components.TimeDimension != null)
             {
                 TimeDimensionType timeDimensionType = keyFamilyType.Components.TimeDimension;
@@ -323,388 +758,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachSection);
                 }
             }
-
-            try
-            {
-                this.Validate();
-            }
-            catch (SdmxSemmanticException ex)
-            {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-            }
-            catch (Exception th)
-            {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-            }
-        }
-
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the cross sectional measures.
-        /// </summary>
-        public virtual IList<ICrossSectionalMeasure> CrossSectionalMeasures
-        {
-            get
-            {
-                return new List<ICrossSectionalMeasure>(this._crossSectionalMeasures);
-            }
-        }
-
-        // public List<IDimension> getDimensions(SdmxStructureType... includeTypes) {
-        // List<IDimension> reutrnList = super.getDimensions(includeTypes);
-        // for(IDimension dimension : dimensionList.getDimensions()) {
-        // if(includeTypes != null && includeTypes.length > 0) {
-        // for(SdmxStructureType currentType : includeTypes) {
-        // if(currentType == dimension.getStructureType()) {
-        // returnList.add(dimension);
-        // }
-        // }
-        // } else {
-        // returnList.add(dimension);
-        // }
-        // }
-        // return returnList;
-        // return new ArrayList<IDimension>();
-        // }
-
-        // private void addDimensionToList(string componentId, List<IDimension> listToAddTo) {
-        // IComponent component = getComponent(componentId);
-        // if(component == null) {
-        // throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
-        // }
-        // if(component instanceof IDimension) {
-        // listToAddTo.add((IDimension)component);
-        // } else {
-        // throw new SdmxSemmanticException("Referneced component is not a dimension " + componentId);
-        // }
-        // }
-
-        /// <summary>
-        ///     Gets the mutable instance.
-        /// </summary>
-        public new ICrossSectionalDataStructureMutableObject MutableInstance
-        {
-            get
-            {
-                return new CrossSectionalDataStructureMutableCore(this);
-            }
         }
 
         /// <summary>
-        ///     Gets the components.
+        ///     Builds the cross-sectional measures.
         /// </summary>
-        public override IList<IComponent> Components
+        /// <param name="itemMutableObject">The item mutable object.</param>
+        private void BuildXSMeasures(ICrossSectionalDataStructureMutableObject itemMutableObject)
         {
-            get
+            if (itemMutableObject.CrossSectionalMeasures != null)
             {
-                IList<IComponent> components = base.Components;
-                components.AddAll(this.CrossSectionalMeasures);
-                return components;
-            }
-        }
-
-
-        #endregion
-
-        #region Explicit Interface Properties
-
-        /// <summary>
-        ///     Gets the mutable instance.
-        /// </summary>
-        IMaintainableMutableObject IMaintainableObject.MutableInstance
-        {
-            get
-            {
-                return this.MutableInstance;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Get the cross sectional measures that the attribute is linked to, returns an empty list if there is no cross sectional measures
-        ///     defined by the attribute.
-        /// </summary>
-        /// <param name="attributeObject">
-        /// The attribute.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        public virtual IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attributeObject)
-        {
-            if (this._attributeToMeasuresMap.ContainsKey(attributeObject.Id))
-            {
-                return this._attributeToMeasuresMap[attributeObject.Id];
-            }
-
-            return new List<ICrossSectionalMeasure>();
-        }
-
-        /// <summary>
-        /// Gets the codelist reference for the dimension with the given id
-        /// </summary>
-        /// <param name="dimensionId">
-        /// The dimension Id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICrossReference"/> .
-        /// </returns>
-        public virtual ICrossReference GetCodelistForMeasureDimension(string dimensionId)
-        {
-            ICrossReference codelistRef;
-            if (this._codelistMap.TryGetValue(dimensionId, out codelistRef))
-            {
-                return codelistRef;
-            }
-
-            return null;
-        }
-
-        /// <summary>
-        /// The get cross sectional attach data set.
-        /// </summary>
-        /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
-        /// </param>
-        /// <param name="returnTypes">
-        /// The return enum types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachDataSet(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
-        {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachDataSet, returnTypes);
-            if (returnOnlyIfLowestLevel)
-            {
-                returnList.RemoveItemList(this._crossSectionalAttachGroup);
-                returnList.RemoveItemList(this._crossSectionalAttachSection);
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
-            }
-
-            return returnList;
-        }
-
-        /// <summary>
-        /// Returns the cross sectional attach group.
-        /// </summary>
-        /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
-        /// </param>
-        /// <param name="returnTypes">
-        /// The return enum types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachGroup(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
-        {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachGroup, returnTypes);
-            if (returnOnlyIfLowestLevel)
-            {
-                returnList.RemoveItemList(this._crossSectionalAttachSection);
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
-            }
-
-            return returnList;
-        }
-
-        /// <summary>
-        /// The get cross sectional attach observation.
-        /// </summary>
-        /// <param name="returnTypes">
-        /// The return types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnTypes)
-        {
-            return GetComponets(this._crossSectionalAttachObservation, returnTypes);
-        }
-
-        /// <summary>
-        /// The get cross sectional attach section.
-        /// </summary>
-        /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
-        /// </param>
-        /// <param name="returnTypes">
-        /// The return types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachSection(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
-        {
-            IList<IComponent> returnList = GetComponets(this._crossSectionalAttachSection, returnTypes);
-            if (returnOnlyIfLowestLevel)
-            {
-                returnList.RemoveItemList(this._crossSectionalAttachObservation);
-            }
-
-            return returnList;
-        }
-
-        /// <summary>
-        /// The get cross sectional measure.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICrossSectionalMeasure"/> .
-        /// </returns>
-        public virtual ICrossSectionalMeasure GetCrossSectionalMeasure(string id)
-        {
-            foreach (ICrossSectionalMeasure currentMeasure in this._crossSectionalMeasures)
-            {
-                if (currentMeasure.Id.Equals(id) || string.Equals(currentMeasure.Code, id))
+                foreach (ICrossSectionalMeasureMutableObject currentMeasure in itemMutableObject.CrossSectionalMeasures)
                 {
-                    return currentMeasure;
+                    this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(currentMeasure, this));
                 }
             }
-
-            return null;
         }
 
         /// <summary>
-        /// The is measure dimension.
+        ///     Builds the xs measures.
         /// </summary>
-        /// <param name="dimension">
-        /// The dimension.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public virtual bool IsMeasureDimension(IDimension dimension)
+        /// <param name="keyFamilyType">Type of the key family.</param>
+        private void BuildXSMeasures(KeyFamilyType keyFamilyType)
         {
-            return this._measureDimensions.Contains(dimension.Id);
-        }
-
-        #endregion
-
-        #region Explicit Interface Methods
-
-        /// <summary>
-        /// The get stub.
-        /// </summary>
-        /// <param name="actualLocation">
-        /// The actual location.
-        /// </param>
-        /// <param name="isServiceUrl">
-        /// The is service url.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        IMaintainableObject IMaintainableObject.GetStub(Uri actualLocation, bool isServiceUrl)
-        {
-            return this.GetStub(actualLocation, isServiceUrl);
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// The get componets.
-        /// </summary>
-        /// <param name="listToGetFrom">
-        /// The list to get from.
-        /// </param>
-        /// <param name="returnTypes">
-        /// The return types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{T}"/> .
-        /// </returns>
-        private static IList<IComponent> GetComponets(IEnumerable<IComponent> listToGetFrom, params SdmxStructureType[] returnTypes)
-        {
-            IList<IComponent> returnList = new List<IComponent>();
-
-            foreach (IComponent currentComponent in listToGetFrom)
+            foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
             {
-                if (IsValidReturnType(currentComponent, returnTypes))
-                {
-                    returnList.Add(currentComponent);
-                }
+                this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(xsMeasureType, this));
             }
-
-            return returnList;
         }
 
         /// <summary>
-        /// The is valid return type.
-        /// </summary>
-        /// <param name="component">
-        /// The component.
-        /// </param>
-        /// <param name="returnTypes">
-        /// The return types.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        private static bool IsValidReturnType(ISdmxObject component, params SdmxStructureType[] returnTypes)
-        {
-            if (returnTypes == null || returnTypes.Length == 0)
-            {
-                return true;
-            }
-
-            foreach (SdmxStructureType currentRetrunType in returnTypes)
-            {
-                if (component.StructureType == currentRetrunType)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// The add component to list.
-        /// </summary>
-        /// <param name="componentId">
-        /// The component id.
-        /// </param>
-        /// <param name="listToAddTo">
-        /// The list to add to.
-        /// </param>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
-        /// </exception>
-        private void AddComponentToList(string componentId, ICollection<IComponent> listToAddTo)
-        {
-            // TODO BUG in Java 0.9.4. It assumes that component id == concept ref always
-            IComponent component = this.GetComponent(componentId);
-            if (component == null)
-            {
-                throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
-            }
-
-            listToAddTo.Add(component);
-        }
-
-        /// <summary>
-        /// The set attributeObject measures.
+        ///     The set attributeObject measures.
         /// </summary>
         /// <param name="attributeId">
-        /// The attributeObject id.
+        ///     The attributeObject id.
         /// </param>
         /// <param name="measureIds">
-        /// The measure ids.
+        ///     The measure ids.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private void SetAttributeMeasures(string attributeId, ICollection<string> measureIds)
         {
@@ -757,7 +850,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     ICrossSectionalMeasure crossSectionalMeasure = this.GetCrossSectionalMeasure(measureId);
                     if (crossSectionalMeasure == null)
                     {
-                        throw new SdmxSemmanticException("Could not resolve reference to cross sectional measure with id '" + measureId + "' " + "referenced from attributeObject '" + attributeId + "'");
+                        throw new SdmxSemmanticException(
+                            "Could not resolve reference to cross sectional measure with id '" + measureId + "' " + "referenced from attributeObject '" + attributeId + "'");
                     }
 
                     measureList.Add(crossSectionalMeasure);
@@ -786,7 +880,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             //// Reverted changes that were made during sync
             //// Please do not change unless you are sure.
-             ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
+            ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachGroup);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachSection);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachObservation);
@@ -796,7 +890,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!dimension.FrequencyDimension && !crossSectionalAttached.Contains(dimension))
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, dimension '{0}' doesn't have cross sectional attachment level.", dimension.Id));
+                    throw new SdmxSemmanticException(
+                        string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, dimension '{0}' doesn't have cross sectional attachment level.", dimension.Id));
                 }
             }
 
@@ -805,27 +900,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!crossSectionalAttached.Contains(attribute))
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
+                    throw new SdmxSemmanticException(
+                        string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
                 }
             }
-        }
-
-       	///////////////////////////////////////////////////////////////////////////////////////////////////
-	    ////////////COMPOSITES				 //////////////////////////////////////////////////
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        /// <summary>
-        ///   The get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-            ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
-            base.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
-            base.AddToCompositeSet(this._crossSectionalAttachSection, composites);
-            base.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
-            base.AddToCompositeSet(this._crossSectionalMeasures, composites);
-            return composites;
         }
 
         #endregion

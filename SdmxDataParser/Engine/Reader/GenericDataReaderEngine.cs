@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="GenericDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-06-30
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParser.
-// 
 //     SdmxDataParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -31,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
@@ -52,35 +47,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
     /// <summary>
-    /// The generic data reader engine.
+    ///     The generic data reader engine.
     /// </summary>
-    public class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
+    public sealed class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
     {
-        #region Fields
-
         /// <summary>
         ///     The attributes on dataset node
         /// </summary>
         private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use.
+        ///     The default DSD. The default DSD to use.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
         public GenericDataReaderEngine(IReadableDataLocation dataLocation, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
@@ -89,25 +78,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="objectRetrieval">
-        /// The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
+        ///     The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
         ///     reader engine is reading.  This can be null if there is only one relevant DSD - in which case the
-        ///     <paramref name="defaultDsd"/> should be provided.
+        ///     <paramref name="defaultDsd" /> should be provided.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the <paramref name="objectRetrieval"/> is null, or
+        ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
         public GenericDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
@@ -115,10 +104,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             this.Reset();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the attributes available for the current dataset
@@ -142,10 +127,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
         /// </summary>
@@ -157,19 +138,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return new GenericDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.CurrentDataflowInternal, this.CurrentDsdInternal);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Move to the next OBS.
+        ///     Move to the next OBS.
         /// </summary>
         /// <param name="includeObs">
-        /// if set to <c>true</c> [include OBS].
+        ///     if set to <c>true</c> [include OBS].
         /// </param>
         /// <returns>
-        /// True if it successfully moves to the next OBS; otherwise false;
+        ///     True if it successfully moves to the next OBS; otherwise false;
         /// </returns>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SdmxSyntaxException">Unknown node.</exception>
         protected override bool Next(bool includeObs)
         {
             while (this.Parser.Read())
@@ -186,40 +165,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         switch (elementName)
                         {
                             case ElementNameTable.DataSet:
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;
-                                this._attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
-                                this.DatasetHeader = new DatasetHeaderCore(this.Parser, this.Header);
-                                string dsdId = this.ProcessDatasetNode();
-                                IDatasetStructureReference dataStructureReference = this.DatasetHeader.DataStructureReference;
-                                IStructureReference structureReference = null;
-                                string id = null;
-                                Uri serviceUrl = null;
-                                Uri structureUrl = null;
-                                string dimensionAtObservation = null;
-                                if (dataStructureReference != null)
-                                {
-                                    id = dataStructureReference.Id;
-                                    serviceUrl = dataStructureReference.ServiceUrl;
-                                    structureUrl = dataStructureReference.StructureUrl;
-                                    dimensionAtObservation = dataStructureReference.DimensionAtObservation;
-                                    structureReference = dataStructureReference.StructureReference;
-                                }
-
-                                if (structureReference == null)
-                                {
-                                    if (this.DefaultDsd != null && this.DefaultDsd.Id.Equals(dsdId))
-                                    {
-                                        structureReference = this.DefaultDsd.AsReference;
-                                    }
-                                    else
-                                    {
-                                        structureReference = new StructureReferenceImpl(null, dsdId, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Dsd);
-                                    }
-                                }
-
-                                dataStructureReference = new DatasetStructureReferenceCore(id, structureReference, serviceUrl, structureUrl, dimensionAtObservation);
-                                this.DatasetHeader = this.DatasetHeader.ModifyDataStructureReference(dataStructureReference);
-                                return true;
+                                return this.ProcessGenericDataSet();
                             case ElementNameTable.Series:
                                 StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.SeriesKey.FastToString());
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Series;
@@ -232,19 +178,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 this.GroupId = this.Parser.GetAttribute(AttributeNameTable.type);
                                 return true;
                             case ElementNameTable.Obs:
-                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                                if (this.ProcessGenericObs(includeObs))
                                 {
-                                    if (includeObs)
-                                    {
-                                        this.DatasetPositionInternal = Api.Constants.DatasetPosition.Observation;
-                                        return true;
-                                    }
-
-                                    continue;
+                                    return true;
                                 }
 
-                                this.DatasetPositionInternal = Api.Constants.DatasetPosition.ObservationAsSeries;
-                                return true;
+                                continue;
                             case ElementNameTable.Annotations:
                             case ElementNameTable.Attributes:
                                 this.Parser.Skip();
@@ -282,6 +221,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns>
         ///     The <see cref="IKeyable" />.
         /// </returns>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         protected override IKeyable ProcessGroupNode()
         {
             var key = this.GetKeyValues(ElementNameTable.GroupKey);
@@ -309,16 +249,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the OBS node.
+        ///     Processes the OBS node.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         /// <returns>
-        /// The <see cref="IObservation"/>.
+        ///     The <see cref="IObservation" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SdmxException">Error while processing observation</exception>
+        /// <exception cref="SdmxSemmanticException">Error while processing observation for series, missing required cross sectional concept value</exception>
         protected override IObservation ProcessObsNode(XmlReader parser)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             string obsDimension = null;
             string obsValue = null;
             IList<IKeyValue> attributes = null;
@@ -372,24 +321,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (obsDimension == null)
                 {
                     throw new SdmxSemmanticException(
-                        string.Format("Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", this.CurrentKey, this.CrossSectionConcept));
+                        string.Format(
+                            CultureInfo.InvariantCulture, 
+                            "Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", 
+                            this.CurrentKey, 
+                            this.CrossSectionConcept));
                 }
 
                 IKeyValue crossSection = new KeyValueImpl(obsDimension, this.CrossSectionConcept);
                 return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, obsValue, attributes, crossSection);
             }
-            catch (SdmxException)
-            {
-                throw;
-            }
-            catch (Exception th)
+            catch (ArgumentException th)
             {
                 if (this.CurrentKey != null)
                 {
                     throw new SdmxException("Error while processing observation for key " + this.CurrentKeyValue, th);
                 }
 
-                throw new SdmxException("Error while processing observation");
+                throw new SdmxException("Error while processing observation", th);
             }
         }
 
@@ -457,86 +406,110 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             if (inSeries)
             {
-                var seriesKeyValue = new List<IKeyValue>();
-                string obsTime = null;
-                foreach (var currentKeyValue in key)
-                {
-                    if (currentKeyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
-                    {
-                        obsTime = currentKeyValue.Code;
-                    }
-                    else
-                    {
-                        seriesKeyValue.Add(currentKeyValue);
-                    }
-                }
-
-                var seriesAttributes = new List<IKeyValue>();
-                var obsAttributes = new List<IKeyValue>();
-                var obsAttributeIds = new HashSet<string>(StringComparer.Ordinal);
-
-                if (attributes != null)
-                {
-                    foreach (var attribute in attributes)
-                    {
-                        if (obsAttributeIds.Contains(attribute.Concept))
-                        {
-                            obsAttributes.Add(attribute);
-                        }
-                        else
-                        {
-                            seriesAttributes.Add(attribute);
-                        }
-                    }
-                }
-
-                timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
-                this.CurrentKeyValue = CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
-                this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
+                this.BuildCurrentKeyAndObs(key, attributes, obsValue);
             }
             else
             {
-                if (this.IsTimeSeries)
-                {
-                    if (obsConcept != null)
-                    {
-                        timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept);
-                    }
-
-                    this.CurrentKeyValue = CreateKeyable(key, attributes, timeFormat);
-                }
-                else
-                {
-                    var seriesKeyValue = new List<IKeyValue>();
-                    string crossSectionTime = null;
-                    foreach (var keyValue in key)
-                    {
-                        if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
-                        {
-                            crossSectionTime = keyValue.Code;
-                            timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
-                        }
-                        else
-                        {
-                            seriesKeyValue.Add(keyValue);
-                        }
-                    }
-
-                    this.CurrentKeyValue = CreateKeyable(seriesKeyValue, attributes, timeFormat, crossSectionTime);
-                }
+                this.BuildCurrentKey(obsConcept, timeFormat, key, attributes);
             }
 
             return this.CurrentKeyValue;
         }
 
         /// <summary>
-        /// The get key values.
+        /// Builds the current key.
+        /// </summary>
+        /// <param name="obsConcept">The obs concept.</param>
+        /// <param name="timeFormat">The time format.</param>
+        /// <param name="key">The key.</param>
+        /// <param name="attributes">The attributes.</param>
+        private void BuildCurrentKey(string obsConcept, TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes)
+        {
+            if (this.IsTimeSeries)
+            {
+                if (obsConcept != null)
+                {
+                    timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept);
+                }
+
+                this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
+            }
+            else
+            {
+                var seriesKeyValue = new List<IKeyValue>();
+                string crossSectionTime = null;
+                foreach (var keyValue in key)
+                {
+                    if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
+                    {
+                        crossSectionTime = keyValue.Code;
+                        timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
+                    }
+                    else
+                    {
+                        seriesKeyValue.Add(keyValue);
+                    }
+                }
+
+                this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, attributes, timeFormat, crossSectionTime);
+            }
+        }
+
+        /// <summary>
+        /// Builds the current key and obs.
+        /// </summary>
+        /// <param name="key">The key.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <param name="obsValue">The obs value.</param>
+        private void BuildCurrentKeyAndObs(IList<IKeyValue> key, IList<IKeyValue> attributes, string obsValue)
+        {
+            TimeFormat timeFormat;
+            var seriesKeyValue = new List<IKeyValue>();
+            string obsTime = null;
+            foreach (var currentKeyValue in key)
+            {
+                if (currentKeyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
+                {
+                    obsTime = currentKeyValue.Code;
+                }
+                else
+                {
+                    seriesKeyValue.Add(currentKeyValue);
+                }
+            }
+
+            var seriesAttributes = new List<IKeyValue>();
+            var obsAttributes = new List<IKeyValue>();
+            var obsAttributeIds = new HashSet<string>(StringComparer.Ordinal);
+
+            if (attributes != null)
+            {
+                foreach (var attribute in attributes)
+                {
+                    if (obsAttributeIds.Contains(attribute.Concept))
+                    {
+                        obsAttributes.Add(attribute);
+                    }
+                    else
+                    {
+                        seriesAttributes.Add(attribute);
+                    }
+                }
+            }
+
+            timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
+            this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
+            this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
+        }
+
+        /// <summary>
+        ///     The get key values.
         /// </summary>
         /// <param name="endElement">
-        /// The end element.
+        ///     The end element.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{IKeyValue}"/>.
+        ///     The <see cref="IList{IKeyValue}" />.
         /// </returns>
         private IList<IKeyValue> GetKeyValues(ElementNameTable endElement)
         {
@@ -634,6 +607,64 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return null;
         }
 
-        #endregion
+        private bool ProcessGenericDataSet()
+        {
+            this.DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;
+            this._attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+            this.DatasetHeader = new DatasetHeaderCore(this.Parser, this.Header);
+            string dsdId = this.ProcessDatasetNode();
+            IDatasetStructureReference dataStructureReference = this.DatasetHeader.DataStructureReference;
+            IStructureReference structureReference = null;
+            string id = null;
+            Uri serviceUrl = null;
+            Uri structureUrl = null;
+            string dimensionAtObservation = null;
+            if (dataStructureReference != null)
+            {
+                id = dataStructureReference.Id;
+                serviceUrl = dataStructureReference.ServiceUrl;
+                structureUrl = dataStructureReference.StructureUrl;
+                dimensionAtObservation = dataStructureReference.DimensionAtObservation;
+                structureReference = dataStructureReference.StructureReference;
+            }
+
+            if (structureReference == null)
+            {
+                if (this.DefaultDsd != null && this.DefaultDsd.Id.Equals(dsdId))
+                {
+                    structureReference = this.DefaultDsd.AsReference;
+                }
+                else
+                {
+                    structureReference = new StructureReferenceImpl(null, dsdId, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Dsd);
+                }
+            }
+
+            dataStructureReference = new DatasetStructureReferenceCore(id, structureReference, serviceUrl, structureUrl, dimensionAtObservation);
+            this.DatasetHeader = this.DatasetHeader.ModifyDataStructureReference(dataStructureReference);
+            return true;
+        }
+
+        /// <summary>
+        /// Processes the generic obs.
+        /// </summary>
+        /// <param name="includeObs">if set to <c>true</c> [include obs].</param>
+        /// <returns><c>true</c> if Obs is encountered, <c>false</c> otherwise.</returns>
+        private bool ProcessGenericObs(bool includeObs)
+        {
+            if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+            {
+                if (includeObs)
+                {
+                    this.DatasetPositionInternal = Api.Constants.DatasetPosition.Observation;
+                    return true;
+                }
+
+                return false;
+            }
+
+            this.DatasetPositionInternal = Api.Constants.DatasetPosition.ObservationAsSeries;
+            return true;
+        }
     }
 }

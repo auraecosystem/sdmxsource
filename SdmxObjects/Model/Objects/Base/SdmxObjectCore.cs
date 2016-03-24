@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,52 +34,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
 
     /// <summary>
-    ///   The sdmx object core.
+    ///     The sdmx object core.
     /// </summary>
-    [Serializable]
     public abstract class SdmxObjectCore : ISdmxObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _parent.
+        ///     The _parent.
         /// </summary>
         private readonly ISdmxObject _parent;
 
         /// <summary>
-        ///   The composites.
+        ///     The composites.
         /// </summary>
         private ISet<ISdmxObject> _composites;
 
         /// <summary>
-        ///   The cross references.
+        ///     The cross references.
         /// </summary>
         private ISet<ICrossReference> _crossReferences;
 
         /// <summary>
-        ///   The structure type.
+        ///     The structure type.
         /// </summary>
         private SdmxStructureType _structureType;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectCore" /> class.
         /// </summary>
         /// <param name="structureType0">
-        /// The structure type 0. 
+        ///     The structure type 0.
         /// </param>
         /// <param name="parent1">
-        /// The parent 1. 
+        ///     The parent 1.
         /// </param>
         protected internal SdmxObjectCore(SdmxStructureType structureType0, ISdmxObject parent1)
         {
@@ -94,15 +79,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        protected internal SdmxObjectCore(ISdmxObject agencyScheme)
+        protected internal SdmxObjectCore([ValidatedNotNull]ISdmxObject agencyScheme)
         {
             if (agencyScheme == null)
             {
@@ -118,16 +103,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectCore" /> class.
         /// </summary>
         /// <param name="mutableObject">
-        /// The mutable object. 
+        ///     The mutable object.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         protected SdmxObjectCore(IMutableObject mutableObject, ISdmxObject parent)
         {
@@ -140,12 +125,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._parent = parent;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the composites.
+        ///     Gets or sets the composites.
         /// </summary>
         public virtual ISet<ISdmxObject> Composites
         {
@@ -153,21 +134,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._composites == null)
                 {
-                    this._composites = GetCompositesInternal();
+                    this._composites = this.GetCompositesInternal();
                 }
-                return new HashSet<ISdmxObject>(this._composites);
-            }
 
-            set
-            {
-                this._composites = value;
+                return new HashSet<ISdmxObject>(this._composites);
             }
         }
 
         /// <summary>
-        ///   Gets or sets the cross references.
+        ///     Gets or sets the cross references.
         /// </summary>
-        /// <exception cref="Exception">Throws Exception.</exception>
         public virtual ISet<ICrossReference> CrossReferences
         {
             get
@@ -177,48 +153,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return new HashSet<ICrossReference>(this._crossReferences);
                 }
 
-                try
+                var reflectCrossReference = new ReflectUtil<ICrossReference>();
+                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this, this.GetType().GetProperty("CrossReferences"));
+                returnSet.Remove(null);
+                if (this.StructureType.IsMaintainable)
                 {
-                    var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                    ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(
-                        this, this.GetType().GetProperty("CrossReferences"));
-                    returnSet.Remove(null);
-                    if (this.StructureType.IsMaintainable)
+                    ISet<ISdmxObject> compositSet = this.Composites;
+
+                    foreach (ISdmxObject currentComposite in compositSet)
                     {
-                        ISet<ISdmxObject> compositSet = this.Composites;
-
-                        foreach (ISdmxObject currentComposite in compositSet)
+                        if (!ReferenceEquals(this, currentComposite))
                         {
-                            if (!ReferenceEquals(this, currentComposite))
-                            {
-                                returnSet.AddAll(currentComposite.CrossReferences);    
-                            }
-                            
-                            ////currentComposite.CrossReferences.AddAll(returnSet);
+                            returnSet.AddAll(currentComposite.CrossReferences);
                         }
+
+                        ////currentComposite.CrossReferences.AddAll(returnSet);
                     }
+                }
 
-                    this._crossReferences = returnSet;
-                    return returnSet;
-                }
-                catch (SecurityException e)
-                {
-                    throw new Exception(e.Message, e);
-                }
-                catch (AmbiguousMatchException e0)
-                {
-                    throw new Exception(e0.Message, e0);
-                }
-            }
-
-            set
-            {
-                this._crossReferences = value;
+                this._crossReferences = returnSet;
+                return returnSet;
             }
         }
 
         /// <summary>
-        ///   Gets the parent.
+        ///     Gets the parent.
         /// </summary>
         public virtual ISdmxObject Parent
         {
@@ -229,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets or sets the structure type.
+        ///     Gets or sets the structure type.
         /// </summary>
         public SdmxStructureType StructureType
         {
@@ -244,68 +203,62 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-       #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The create tertiary.
+        ///     The create tertiary.
         /// </summary>
         /// <param name="isSet">
-        /// The is set. 
+        ///     The is set.
         /// </param>
         /// <param name="valueren">
-        /// The valueren. 
+        ///     The valueren.
         /// </param>
         /// <returns>
-        /// The <see cref="TertiaryBool"/> . 
+        ///     The <see cref="TertiaryBool" /> .
         /// </returns>
         public static TertiaryBool CreateTertiary(bool isSet, bool valueren)
         {
             return SdmxObjectUtil.CreateTertiary(isSet, valueren);
         }
 
-        protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties)
-        {
-            if (bean.StructureType == this.StructureType)
-            {
-                return true;
-            }
-            return false;
-        }
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
         public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new SdmxNotImplementedException("Deep Equals on " + this.ToString());
+            throw new SdmxNotImplementedException("Deep Equals on " + this);
         }
 
         /// <summary>
-        /// The get composites.
+        ///     The get composites.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
-        /// <typeparam name="T">Generic type parameter.
+        /// <typeparam name="T">
+        ///     Generic type parameter.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ISet{T}"/> . 
+        ///     The <see cref="ISet{T}" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public virtual ISet<T> GetComposites<T>(Type type)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
             if (this._parent != null)
             {
@@ -321,17 +274,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return returnSet;
         }
 
+
         /// <summary>
-        /// The get parent.
+        /// Visits all items up the parent hierarchy to return the first occurrence of parent of the given type that this
+        /// SdmxObject belongs to
+        /// <p />
+        /// If a parent of the given type does not exist in the hierarchy, null will be returned
         /// </summary>
-        /// <param name="includeThisInSearch">
-        /// The include this type. 
-        /// </param>
-        /// <typeparam name="T">Generic type param 
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="T"/> . 
-        /// </returns>
+        /// <typeparam name="T">Generic type parameter.</typeparam>
+        /// <param name="includeThisInSearch">if true then this type will be first checked to see if it is of the given type</param>
+        /// <returns>The <typeparamref name="T"/>.</returns>
         public T GetParent<T>(bool includeThisInSearch) where T : class
         {
             Type type = typeof(T);
@@ -354,18 +306,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return null; // $$$default(T)/* was: null */;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The create tertiary.
+        ///     The create tertiary.
         /// </summary>
         /// <param name="valueren">
-        /// The valueren. 
+        ///     The valueren.
         /// </param>
         /// <returns>
-        /// The <see cref="TertiaryBool"/> . 
+        ///     The <see cref="TertiaryBool" /> .
         /// </returns>
         protected internal static TertiaryBool CreateTertiary(bool? valueren)
         {
@@ -377,22 +325,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The equivalent.
+        ///     The equivalent.
         /// </summary>
-        /// <param name="list1">
-        /// The list 1. 
-        /// </param>
-        /// <param name="list2">
-        /// The list 2. 
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
-        /// <typeparam name="T">Generic type param of type ISdmxObject
-        /// </typeparam>
+        /// <typeparam name="T">Generic type param of type ISdmxObject</typeparam>
+        /// <param name="list1">The list 1.</param>
+        /// <param name="list2">The list 2.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2, bool includeFinalProperties) where T : ISdmxObject
+        protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2, bool includeFinalProperties)
+            where T : ISdmxObject
         {
+            if (ReferenceEquals(list1, list2))
+            {
+                return true;
+            }
+
+            if (list1 == null || list2 == null)
+            {
+                return false;
+            }
+
             if (list1.Count != list2.Count)
             {
                 return false;
@@ -418,17 +372,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The equivalent.
+        ///     The equivalent.
         /// </summary>
-        /// <param name="obj1">
-        /// The obj 1. 
-        /// </param>
-        /// <param name="obj2">
-        /// The obj 2. 
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="obj1">The obj 1.</param>
+        /// <param name="obj2">The obj 2.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         protected internal bool Equivalent(ISdmxObject obj1, ISdmxObject obj2, bool includeFinalProperties)
         {
@@ -446,16 +396,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The equivalent.
+        ///     The equivalent.
         /// </summary>
         /// <param name="crossRef1">
-        /// The cross ref 1. 
+        ///     The cross ref 1.
         /// </param>
         /// <param name="crossRef2">
-        /// The cross ref 2. 
+        ///     The cross ref 2.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         protected internal bool Equivalent(ICrossReference crossRef1, ICrossReference crossRef2)
         {
@@ -472,69 +422,69 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return crossRef2.TargetUrn.Equals(crossRef1.TargetUrn);
         }
 
-        ///// <summary>
-        ///// The generate sdmx sdmxObject composites.
-        ///// </summary>
-        ///// <param name="ignoreMethods">
-        ///// The ignore methods. 
-        ///// </param>
-        //protected internal void GenerateSdmxObjectComposites(params PropertyInfo[] ignoreMethods)
-        //{
-        //    if (this._composites == null)
-        //    {
-        //        var reflectUtil = new ReflectUtil<ISdmxObject>();
-        //        ISet<ISdmxObject> compositeSet = reflectUtil.GetCompositeObjects(this, ignoreMethods);
-        //        ISet<ISdmxObject> mergeSet = new HashSet<ISdmxObject>();
-        //        foreach (ISdmxObject currentComposite in compositeSet)
-        //        {
-        //            if (!ReferenceEquals(this, currentComposite))
-        //            {
-        //                mergeSet.AddAll(currentComposite.Composites);
-        //            }
-        //        }
-
-        //        compositeSet.AddAll(mergeSet);
-        //        this._composites = compositeSet;
-        //    }
-        //}
-
         /// <summary>
-        /// The add to composite set.
+        ///     The add to composite set.
         /// </summary>
+        /// <typeparam name="T">Generic type</typeparam>
+        /// <param name="comp">The comp.</param>
+        /// <param name="compositesSet">The composites set.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="comp"/> is <see langword="null" />.</exception>
         protected void AddToCompositeSet<T>(ICollection<T> comp, ISet<ISdmxObject> compositesSet) where T : ISdmxObject
         {
+            if (comp == null)
+            {
+                throw new ArgumentNullException("comp");
+            }
+
             foreach (T composite in comp)
             {
-                AddToCompositeSet(composite, compositesSet);
+                this.AddToCompositeSet(composite, compositesSet);
             }
         }
 
         /// <summary>
-        /// The add to composite set.
+        ///     The add to composite set.
         /// </summary>
-	    protected void AddToCompositeSet(ISdmxObject composite, ISet<ISdmxObject> composites) 
+        /// <param name="composite">The composite.</param>
+        /// <param name="composites">The composites.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="composites"/> is <see langword="null" />.</exception>
+        protected void AddToCompositeSet(ISdmxObject composite, ISet<ISdmxObject> composites)
         {
-		   if (composite != null)
-           {
-			  composites.Add(composite);
-	       }
-
-		  //Add Bean's Composites
-	      if (composite != null) 
-          {
-			ISet<ISdmxObject> getComposites = composite.Composites;
-			if (getComposites != null)
+            if (composites == null)
             {
-				composites.AddAll(getComposites);
-			}
-		  }
-    	}
+                throw new ArgumentNullException("composites");
+            }
+
+            if (composite != null)
+            {
+                composites.Add(composite);
+                ISet<ISdmxObject> getComposites = composite.Composites;
+                if (getComposites != null)
+                {
+                    composites.AddAll(getComposites);
+                }
+            }
+        }
 
         /// <summary>
-        /// The get composites internal.
+        ///     Deeps the equals internal.
         /// </summary>
-        protected abstract ISet<ISdmxObject> GetCompositesInternal();
+        /// <param name="bean">The bean.</param>
+        /// <returns>True if equals</returns>
+        protected bool DeepEqualsInternal(ISdmxObject bean)
+        {
+            if (bean != null && bean.StructureType == this.StructureType)
+            {
+                return true;
+            }
 
-        #endregion
+            return false;
+        }
+
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>The composites</returns>
+        protected abstract ISet<ISdmxObject> GetCompositesInternal();
     }
 }

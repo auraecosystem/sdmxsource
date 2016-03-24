@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureHeaderXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -31,10 +25,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
     using System.Collections.Generic;
-    using System.Xml;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -42,35 +35,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
     ///     The structure header xml bean builder.
     /// </summary>
     public class StructureHeaderXmlBuilder : IBuilder<HeaderType, IHeader>
     {
-        #region Constants
-
         /// <summary>
         ///     The unknown id.
         /// </summary>
         private const string UnknownId = "unknown";
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="HeaderType"/> from <paramref name="buildFrom"/>.
+        ///     Build <see cref="HeaderType" /> from <paramref name="buildFrom" />.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="HeaderType"/> from <paramref name="buildFrom"/> .
+        ///     The <see cref="HeaderType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public virtual HeaderType Build(IHeader buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var headerType = new HeaderType();
             string value = buildFrom.Id;
             if (!string.IsNullOrWhiteSpace(value))
@@ -147,18 +140,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return headerType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build contacts.
+        ///     Build contacts.
         /// </summary>
         /// <param name="contactType">
-        /// The contact type.
+        ///     The contact type.
         /// </param>
         /// <param name="contact">
-        /// The contact.
+        ///     The contact.
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
@@ -201,13 +190,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Build <paramref name="partyTypes"/> from <paramref name="party"/>
+        ///     Build <paramref name="partyTypes" /> from <paramref name="party" />
         /// </summary>
         /// <param name="party">
-        /// The party.
+        ///     The party.
         /// </param>
         /// <param name="partyTypes">
-        /// The party types (XSD generated code).
+        ///     The party types (XSD generated code).
         /// </param>
         private static void BuildParties(IParty party, ICollection<PartyType> partyTypes)
         {
@@ -234,16 +223,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Process text types from <paramref name="items"/> to <paramref name="textTypes"/>
+        ///     Process text types from <paramref name="items" /> to <paramref name="textTypes" />
         /// </summary>
         /// <param name="items">
-        /// The items.
+        ///     The items.
         /// </param>
         /// <param name="textTypes">
-        /// The text types.
+        ///     The text types.
         /// </param>
-        private static void ProcessTextTypes(
-            IEnumerable<ITextTypeWrapper> items, ICollection<TextType> textTypes)
+        private static void ProcessTextTypes(IEnumerable<ITextTypeWrapper> items, ICollection<TextType> textTypes)
         {
             if (items != null)
             {
@@ -257,7 +245,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
         }
-
-        #endregion
     }
 }

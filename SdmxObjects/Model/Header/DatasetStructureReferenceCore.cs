@@ -1,83 +1,45 @@
 // -----------------------------------------------------------------------
 // <copyright file="DatasetStructureReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using System;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
+    using System;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
     /// <summary>
     ///     The dataset structure reference core.
     /// </summary>
     [Serializable]
     public class DatasetStructureReferenceCore : IDatasetStructureReference
     {
-        /////////////////////////////////////////////////////////////////////////////////////////////////
-        //////////VALIDATE                        /////////////////////////////////////////////////////////
-        /////////////////////////////////////////////////////////////////////////////////////////////////
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        ///     The validate.
-        /// </summary>
-        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        public void Validate()
-        {
-            if (string.IsNullOrWhiteSpace(_id))
-            {
-                _id = Guid.NewGuid().ToString();
-            }
-
-            if (_structureReference == null)
-            {
-                throw new SdmxSemmanticException("Header 'CategorisationStructure' missing ObjectStructure Reference");
-            }
-
-            if (_dimensionAtObservation == null)
-            {
-                _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            }
-        }
-
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The service url.
         /// </summary>
@@ -103,10 +65,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         private string _id;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="DatasetStructureReferenceCore" /> class.
         ///     Minimal Constructor
@@ -116,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public DatasetStructureReferenceCore(IStructureReference structureReference)
         {
-            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
 
-            _structureReference = structureReference;
-            Validate();
+            this._structureReference = structureReference;
+            this.Validate();
         }
 
         /// <summary>
@@ -141,23 +99,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///     The dimension at observation 4.
         /// </param>
         public DatasetStructureReferenceCore(
-            string id0,
-            IStructureReference structureReference1,
-            Uri serviceUrl2,
-            Uri structureUrl3,
+            string id0, 
+            IStructureReference structureReference1, 
+            Uri serviceUrl2, 
+            Uri structureUrl3, 
             string dimensionAtObservation4)
         {
-            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            _id = id0;
-            _structureReference = structureReference1;
-            _serviceUrl = serviceUrl2;
-            _structureUrl = structureUrl3;
+            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            this._id = id0;
+            this._structureReference = structureReference1;
+            this._serviceUrl = serviceUrl2;
+            this._structureUrl = structureUrl3;
             if (!string.IsNullOrWhiteSpace(dimensionAtObservation4))
             {
-                _dimensionAtObservation = dimensionAtObservation4;
+                this._dimensionAtObservation = dimensionAtObservation4;
             }
 
-            Validate();
+            this.Validate();
         }
 
         // ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -176,27 +134,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="payloadSt">
         ///     The payload st.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="payloadSt"/> is <see langword="null" />.</exception>
         public DatasetStructureReferenceCore(PayloadStructureType payloadSt)
         {
-            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            if (payloadSt == null)
+            {
+                throw new ArgumentNullException("payloadSt");
+            }
+
+            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             if (payloadSt.ProvisionAgrement != null)
             {
-                _structureReference = RefUtil.CreateReference(payloadSt.ProvisionAgrement);
+                this._structureReference = RefUtil.CreateReference(payloadSt.ProvisionAgrement);
             }
             else if (payloadSt.StructureUsage != null)
             {
-                _structureReference = RefUtil.CreateReference(payloadSt.StructureUsage);
+                this._structureReference = RefUtil.CreateReference(payloadSt.StructureUsage);
             }
             else if (payloadSt.Structure != null)
             {
-                _structureReference = RefUtil.CreateReference(payloadSt.Structure);
+                this._structureReference = RefUtil.CreateReference(payloadSt.Structure);
             }
 
-            _id = payloadSt.structureID;
-            _serviceUrl = payloadSt.serviceURL;
-            _structureUrl = payloadSt.structureURL;
-            _dimensionAtObservation = payloadSt.dimensionAtObservation.ToString();
-            Validate();
+            this._id = payloadSt.structureID;
+            this._serviceUrl = payloadSt.serviceURL;
+            this._structureUrl = payloadSt.structureURL;
+            this._dimensionAtObservation = payloadSt.dimensionAtObservation.ToString();
+            this.Validate();
         }
 
         /// <summary>
@@ -205,48 +169,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="payloadSt">
         ///     The payload st.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="payloadSt"/> is <see langword="null" />.</exception>
         public DatasetStructureReferenceCore(GenericMetadataStructureType payloadSt)
         {
-            _dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            var metadataStructureReferenceType = payloadSt.MetadataStructureReferenceType.GetTypedRef<MetadataStructureRefType>();
+            if (payloadSt == null)
+            {
+                throw new ArgumentNullException("payloadSt");
+            }
+            
+            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            var metadataStructureReferenceType =
+                payloadSt.MetadataStructureReferenceType.GetTypedRef<MetadataStructureRefType>();
             if (payloadSt.ProvisionAgrement != null)
             {
-                _structureReference = new StructureReferenceImpl(metadataStructureReferenceType.agencyID,
-                    metadataStructureReferenceType.id, metadataStructureReferenceType.version,
+                this._structureReference = new StructureReferenceImpl(
+                    metadataStructureReferenceType.agencyID, 
+                    metadataStructureReferenceType.id, 
+                    metadataStructureReferenceType.version, 
                     SdmxStructureEnumType.ProvisionAgreement);
             }
             else if (payloadSt.StructureUsage != null)
             {
-                _structureReference = new StructureReferenceImpl(metadataStructureReferenceType.agencyID,
-                    metadataStructureReferenceType.id, metadataStructureReferenceType.version,
+                this._structureReference = new StructureReferenceImpl(
+                    metadataStructureReferenceType.agencyID, 
+                    metadataStructureReferenceType.id, 
+                    metadataStructureReferenceType.version, 
                     SdmxStructureEnumType.MetadataFlow);
             }
             else
             {
                 if (metadataStructureReferenceType != null)
                 {
-                    _structureReference = new StructureReferenceImpl(metadataStructureReferenceType.agencyID,
-                        metadataStructureReferenceType.id, metadataStructureReferenceType.version,
+                    this._structureReference = new StructureReferenceImpl(
+                        metadataStructureReferenceType.agencyID, 
+                        metadataStructureReferenceType.id, 
+                        metadataStructureReferenceType.version, 
                         SdmxStructureEnumType.Msd);
                 }
             }
 
-            _id = payloadSt.structureID;
-            _serviceUrl = payloadSt.serviceURL;
-            _structureUrl = payloadSt.structureURL;
-            Validate();
+            this._id = payloadSt.structureID;
+            this._serviceUrl = payloadSt.serviceURL;
+            this._structureUrl = payloadSt.structureURL;
+            this.Validate();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the dimension at observation.
         /// </summary>
         public string DimensionAtObservation
         {
-            get { return _dimensionAtObservation; }
+            get
+            {
+                return this._dimensionAtObservation;
+            }
         }
 
         /// <summary>
@@ -254,7 +230,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         public string Id
         {
-            get { return _id; }
+            get
+            {
+                return this._id;
+            }
         }
 
         /// <summary>
@@ -262,7 +241,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         public Uri ServiceUrl
         {
-            get { return _serviceUrl; }
+            get
+            {
+                return this._serviceUrl;
+            }
         }
 
         /// <summary>
@@ -270,7 +252,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         public IStructureReference StructureReference
         {
-            get { return _structureReference; }
+            get
+            {
+                return this._structureReference;
+            }
         }
 
         /// <summary>
@@ -278,7 +263,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         public Uri StructureUrl
         {
-            get { return _structureUrl; }
+            get
+            {
+                return this._structureUrl;
+            }
         }
 
         /// <summary>
@@ -286,9 +274,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         public bool Timeseries
         {
-            get { return _dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId); }
+            get
+            {
+                return this._dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+            }
         }
 
-        #endregion
+        /// <summary>
+        ///     The validate.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        public void Validate()
+        {
+            if (string.IsNullOrWhiteSpace(this._id))
+            {
+                this._id = Guid.NewGuid().ToString();
+            }
+
+            if (this._structureReference == null)
+            {
+                throw new SdmxSemmanticException("Header 'CategorisationStructure' missing ObjectStructure Reference");
+            }
+
+            if (this._dimensionAtObservation == null)
+            {
+                this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            }
+        }
+
+        /////////////////////////////////////////////////////////////////////////////////////////////////
+        //////////VALIDATE                        /////////////////////////////////////////////////////////
+
+        /////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

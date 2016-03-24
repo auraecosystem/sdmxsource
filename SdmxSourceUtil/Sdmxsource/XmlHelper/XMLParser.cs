@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="XMLParser.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -34,6 +28,7 @@ namespace Org.Sdmxsource.XmlHelper
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
+    using System.Globalization;
     using System.IO;
     using System.Xml;
     using System.Xml.Schema;
@@ -43,17 +38,18 @@ namespace Org.Sdmxsource.XmlHelper
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Util.Log;
 
     #endregion
-
 
     /// <summary>
     ///     The xml parser.
     /// </summary>
-    public class XMLParser
+    public static class XMLParser
     {
-        #region Static Fields
+        /// <summary>
+        ///     The log.
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(XMLParser));
 
         /// <summary>
         ///     The _schema locations.
@@ -62,18 +58,9 @@ namespace Org.Sdmxsource.XmlHelper
             new Dictionary<SdmxSchemaEnumType, XmlSchemaSet>();
 
         /// <summary>
-        ///     The log.
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(XMLParser));
-
-        /// <summary>
         ///     The enable validation.
         /// </summary>
         private static bool _enableValidation = true;
-
-        #endregion
-
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Initializes static members of the <see cref="XMLParser" /> class.
@@ -96,38 +83,28 @@ namespace Org.Sdmxsource.XmlHelper
             _schemaLocations.Add(SdmxSchemaEnumType.VersionTwoPointOne, schemaSet);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///     Sets a value indicating whether enable validation.
+        /// Sets a value indicating whether enable validation.
         /// </summary>
-        public bool EnableValidation
+        /// <param name="value">if set to <c>true</c> validation is enabled (default); otherwise disable.</param>
+        public static void ChangeValidationState(bool value)
         {
-            set
-            {
-                _enableValidation = value;
-            }
+            _enableValidation = value;
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Creates and returns an new instance of an <see cref="XmlReader"/> with the settings from
-        ///     <see cref="GetSdmxXmlReaderSettings"/>
+        ///     Creates and returns an new instance of an <see cref="XmlReader" /> with the settings from
+        ///     <see cref="GetSdmxXmlReaderSettings" />
         ///     .
         /// </summary>
         /// <param name="stream">
-        /// The input stream
+        ///     The input stream
         /// </param>
         /// <param name="sdmxSchema">
-        /// The SDMX Schema version
+        ///     The SDMX Schema version
         /// </param>
         /// <returns>
-        /// A new instance of an <see cref="XmlReader"/> with the settings from <see cref="GetSdmxXmlReaderSettings"/>
+        ///     A new instance of an <see cref="XmlReader" /> with the settings from <see cref="GetSdmxXmlReaderSettings" />
         /// </returns>
         public static XmlReader CreateSdmxMlReader(Stream stream, SdmxSchemaEnumType sdmxSchema)
         {
@@ -135,23 +112,23 @@ namespace Org.Sdmxsource.XmlHelper
         }
 
         /// <summary>
-        /// Creates and returns an new instance of an <see cref="XmlReaderSettings"/> for the specified
-        ///     <paramref name="sdmxSchema"/>
+        ///     Creates and returns an new instance of an <see cref="XmlReaderSettings" /> for the specified
+        ///     <paramref name="sdmxSchema" />
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The SDMX Schema version
+        ///     The SDMX Schema version
         /// </param>
         /// <returns>
-        /// A new instance of an <see cref="XmlReaderSettings"/> for the specified <paramref name="sdmxSchema"/>
+        ///     A new instance of an <see cref="XmlReaderSettings" /> for the specified <paramref name="sdmxSchema" />
         /// </returns>
         public static XmlReaderSettings GetSdmxXmlReaderSettings(SdmxSchemaEnumType sdmxSchema)
         {
             var settings = new XmlReaderSettings
-            {
-                IgnoreComments = true,
-                IgnoreProcessingInstructions = true,
-                IgnoreWhitespace = true
-            };
+                               {
+                                   IgnoreComments = true, 
+                                   IgnoreProcessingInstructions = true, 
+                                   IgnoreWhitespace = true
+                               };
 
             XmlSchemaSet schemaSet;
             if (_enableValidation && _schemaLocations.TryGetValue(sdmxSchema, out schemaSet))
@@ -168,14 +145,15 @@ namespace Org.Sdmxsource.XmlHelper
         }
 
         /// <summary>
-        /// Validate SDMX-ML file.
+        ///     Validate SDMX-ML file.
         /// </summary>
         /// <param name="sourceData">
-        /// The source data.
+        ///     The source data.
         /// </param>
         /// <param name="schemaVersion">
-        /// The schema version.
+        ///     The schema version.
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static void ValidateXml(Stream sourceData, SdmxSchemaEnumType schemaVersion)
         {
             XmlReaderSettings settings = GetSdmxXmlReaderSettings(schemaVersion);
@@ -190,163 +168,37 @@ namespace Org.Sdmxsource.XmlHelper
         }
 
         /// <summary>
-        /// Validate SDMX-ML file.
+        ///     Validate SDMX-ML file.
         /// </summary>
         /// <param name="sourceData">
-        /// The source data.
+        ///     The source data.
         /// </param>
         /// <param name="schemaVersion">
-        /// The schema version.
+        ///     The schema version.
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
         public static void ValidateXml(IReadableDataLocation sourceData, SdmxSchemaEnumType schemaVersion)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             ValidateXml(sourceData.InputStream, schemaVersion);
         }
 
         /// <summary>
-        /// Validates the XML against the schema version.  Throws a validation exception if any schema errors are found.
-        ///     <p/>
-        ///     <b>NOTE :</b>In order for this method to work, the schema location must be set, and be accessible via a uri.
-        /// </summary>
-        /// <param name="sourceData">
-        /// The source Data.
-        /// </param>
-        /// <param name="schemaVersion">
-        /// - the schema version to validate against
-        /// </param>
-        /// <param name="extraLocations">
-        /// - any extra schemas required for validation
-        /// </param>
-        /// <exception cref="SdmxSyntaxException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static void ValidateXml(
-            IReadableDataLocation sourceData,
-            SdmxSchemaEnumType schemaVersion,
-            params IReadableDataLocation[] extraLocations)
-        {
-            ValidateXml(sourceData.InputStream, schemaVersion, extraLocations);
-        }
-
-        /// <summary>
-        /// The validate xml.
-        /// </summary>
-        /// <param name="xml">
-        /// The xml.
-        /// </param>
-        /// <param name="schemaVersion">
-        /// The schema version.
-        /// </param>
-        /// <param name="extraLocations">
-        /// The extra locations.
-        /// </param>
-        /// <exception cref="NotImplementedException">
-        /// Throws NotImplementedException
-        /// </exception>
-        public static void ValidateXml(
-            Stream xml, SdmxSchemaEnumType schemaVersion, params IReadableDataLocation[] extraLocations)
-        {
-            throw new NotImplementedException("Not implememented. Not used in SDMX-RI");
-
-            ////LoggingUtil.Debug(_log, "Validate XML Enabled :" + _enableValidation);
-            ////if (!enableValidation) {
-            ////  LoggingUtil.Warn(_log, "Validation disabled");
-            ////  return;
-            ////}
-            ////if (!_schemaLocations.ContainsKey(schemaVersion)) {
-            ////  throw new ArgumentException(
-            ////          "Schema location has not been set for schema : "
-            ////                  + schemaVersion);
-            ////}
-            ////
-            ////if(extraLocations == null) {
-            ////    Uri schema = _schemaLocations[schemaVersion];
-            ////    ValidateXML(xml, schema, schemaURI);
-            ////} else {
-            ////    ValidateXML(xml, _schemaLocations[schemaVersion]);
-            ////}
-        }
-
-        /// <summary>
-        /// The validate xml.
-        /// </summary>
-        /// <param name="xmlLocation">
-        /// The xml location.
-        /// </param>
-        /// <param name="schemaLocation">
-        /// The schema location.
-        /// </param>
-        /// <exception cref="NotImplementedException">
-        /// Throws NotImplementedException
-        /// </exception>
-        public static void ValidateXml(Stream xmlLocation, params IReadableDataLocation[] schemaLocation)
-        {
-            _log.Debug("Validate XML Enabled :" + _enableValidation);
-            if (!_enableValidation)
-            {
-                _log.Warn("Validation disabled");
-                return;
-            }
-
-            ////if (log.IsDebugEnabled) {
-            ////  log.Debug("Validate XML : " + xmlLocation.ToString()
-            ////          + " against schema in location(s):");
-            ////  for (int i = 0; i < schemaLocation.Length; i++) {
-            ////      log.Debug(schemaLocation[i].ToString());
-            ////  }
-            ////}
-            throw new NotImplementedException("Not implememented. Not used in SDMX-RI");
-
-            ////try {
-            ////SchemaFactory schemaFactory = Javax.Xml.Validation.SchemaFactory
-            ////      .NewInstance("http://www.w3.org/2001/XMLSchema");
-
-            ////Source[] schemaSource = new Source[schemaLocation.Length];
-            ////for (int i_0 = 0; i_0 < schemaLocation.Length; i_0++) {
-            ////  schemaSource[i_0] = new XmlReader(schemaLocation[i_0].ToString());
-            ////}
-            ////Schema schema = schemaFactory.NewSchema(schemaSource);
-            ////Validator schemaValidator = schema.NewValidator();
-
-            ////XMLParser.ErrorHandler  eh = new XMLParser.ErrorHandler ();
-            ////schemaValidator.SetErrorHandler(eh);
-
-            ////XmlReader source = XmlReader.Create(xmlLocation);
-            ////schemaValidator.Validate(source);
-            ////if (eh.Errors.Count > 0) {
-            ////  // Create a "report" for all of the errors that occurred
-            ////  StringBuilder buffer = new StringBuilder();
-            ////  /* foreach */
-            ////  foreach (SAXParseException ex in eh.Errors) {
-            ////      String message = ex.Message + "line/column: "
-            ////              + ex.GetLineNumber() + "/" + ex.GetColumnNumber();
-            ////      buffer.Append(message);
-            ////      buffer.Append(System.Console.GetProperties().GetProperty(
-            ////              "line.separator"));
-            ////  }
-
-            ////  throw new SdmxSemmanticException(buffer.ToString());
-            ////}
-            ////} catch (Exception th) {
-            ////  throw new SchemaValidationException(th.Message);
-            ////}
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// The settings on validation event handler.
+        ///     The settings on validation event handler.
         /// </summary>
         /// <param name="sender">
-        /// The sender.
+        ///     The sender.
         /// </param>
         /// <param name="args">
-        /// The validation event parameter.
+        ///     The validation event parameter.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Schema validation error
+        ///     Schema validation error
         /// </exception>
         private static void SettingsOnValidationEventHandler(object sender, ValidationEventArgs args)
         {
@@ -355,21 +207,20 @@ namespace Org.Sdmxsource.XmlHelper
             {
                 return;
             }
-            
+
             Trace.WriteLine(args.Exception);
             string message = string.Format(
-                "{0} Line: {1}. Column {2} Error:\n {3}",
-                args.Exception.SourceUri,
-                args.Exception.LineNumber,
-                args.Exception.LinePosition,
+                CultureInfo.InvariantCulture, 
+                "{0} Line: {1}. Column {2} Error:\n {3}", 
+                args.Exception.SourceUri, 
+                args.Exception.LineNumber, 
+                args.Exception.LinePosition, 
                 args.Exception.Message);
             Trace.WriteLine(message);
             _log.Warn(message, args.Exception);
 
             throw new SdmxSyntaxException(args.Exception, ExceptionCode.XmlParseException, message);
         }
-
-        #endregion
 
         /////*
         //// * This class is a bit of a work-around for a possible bug that exists within the validate routine of the Validator class.

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="OrganisationUnitCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,31 +33,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The organisation unit core.
+    ///     The organisation unit core.
     /// </summary>
     [Serializable]
     public class OrganisationUnitCore : OrganisationCore<IOrganisationUnit>, IOrganisationUnit
     {
         /// <summary>
-        /// The _parent identifier
+        ///     The _parent identifier
         /// </summary>
         private readonly string _parentId;
 
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationUnitCore"/> class.
+        ///     Initializes a new instance of the <see cref="OrganisationUnitCore" /> class.
         /// </summary>
         /// <param name="organisationUnitMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public OrganisationUnitCore(IOrganisationUnitMutableObject organisationUnitMutableObject, IOrganisationUnitSchemeObject parent)
+        public OrganisationUnitCore(
+            IOrganisationUnitMutableObject organisationUnitMutableObject, 
+            IOrganisationUnitSchemeObject parent)
             : base(organisationUnitMutableObject, parent)
         {
-            this._parentId = !string.IsNullOrWhiteSpace(organisationUnitMutableObject.ParentUnit) ? organisationUnitMutableObject.ParentUnit : null;
+            this._parentId = !string.IsNullOrWhiteSpace(organisationUnitMutableObject.ParentUnit)
+                                 ? organisationUnitMutableObject.ParentUnit
+                                 : null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -71,13 +67,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationUnitCore"/> class.
+        ///     Initializes a new instance of the <see cref="OrganisationUnitCore" /> class.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public OrganisationUnitCore(OrganisationUnitType type, IOrganisationUnitSchemeObject parent)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnit), parent)
@@ -86,58 +82,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._parentId = (parentItem != null) ? parentItem.GetTypedRef<LocalOrganisationUnitRefType>().id : null;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
-        /// </summary>
-        /// <param name="sdmxObject">
-        /// The sdmxObject. 
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
-        /// <returns>
-        /// The <see cref="bool"/> . 
-        /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
-        {
-            if (sdmxObject == null)
-            {
-                return false;
-            }
-            if (sdmxObject.StructureType == this.StructureType)
-            {
-                var that = (IOrganisationUnit)sdmxObject;
-                if (!ObjectUtil.Equivalent(_parentId, that.ParentUnit))
-                {
-                    return false;
-                }
-                return this.DeepEqualsInternal((IOrganisationUnit)sdmxObject, includeFinalProperties);
-            }
-
-            return false;
-        }
-
-        #endregion
-
-
-        /// <summary>
-        /// Gets true if getParentUnit returns a not null object
+        ///     Gets a value indicating whether getParentUnit returns a not null object
         /// </summary>
         public bool HasParentUnit
         {
             get
             {
-                return ParentUnit != null;
+                return this.ParentUnit != null;
             }
         }
 
         /// <summary>
-        /// Gets the parent organisation unit
+        ///     Gets the parent organisation unit
         /// </summary>
         public string ParentUnit
         {
@@ -146,5 +103,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this._parentId;
             }
         }
+
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        ///     The sdmxObject.
+        /// </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (IOrganisationUnit)sdmxObject;
+                if (!ObjectUtil.Equivalent(this._parentId, that.ParentUnit))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

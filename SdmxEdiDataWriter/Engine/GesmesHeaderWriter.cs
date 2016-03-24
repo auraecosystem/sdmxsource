@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesHeaderWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,13 +29,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
@@ -50,15 +43,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     /// </summary>
     public class GesmesHeaderWriter
     {
-        #region Fields
-
         /// <summary>
-        ///     This internal field is used to store the default extraction time in case the <see cref="IHeader" /> doesn't include one
+        ///     This internal field is used to store the default extraction time in case the <see cref="IHeader" /> doesn't include
+        ///     one
         /// </summary>
         private readonly string _defaultExtractedTime;
 
         /// <summary>
-        ///     This internal field is used to store the default preparation time in case the <see cref="IHeader" /> doesn't include one
+        ///     This internal field is used to store the default preparation time in case the <see cref="IHeader" /> doesn't
+        ///     include one
         /// </summary>
         private readonly string _defaultPreparationTime;
 
@@ -83,21 +76,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </summary>
         private int _segmentCount;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesHeaderWriter"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesHeaderWriter" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The TextWriter object use to actually perform the writing
+        ///     The TextWriter object use to actually perform the writing
         /// </param>
         /// <param name="keyFamilyBean">
-        /// The <see cref="IDataStructureObject"/> object containing the mappings
+        ///     The <see cref="IDataStructureObject" /> object containing the mappings
         /// </param>
         /// <param name="header">
-        /// The <see cref="IHeader"/> object containing the header data to be written
+        ///     The <see cref="IHeader" /> object containing the header data to be written
         /// </param>
         public GesmesHeaderWriter(TextWriter writer, IDataStructureObject keyFamilyBean, IHeader header)
             : this(writer, header)
@@ -106,15 +95,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesHeaderWriter"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesHeaderWriter" /> class.
         ///     Constructor that initialize the internal fields
-        ///     <see cref="_writer"/>
+        ///     <see cref="_writer" />
         /// </summary>
         /// <param name="writer">
-        /// The TextWriter object use to actually perform the writing
+        ///     The TextWriter object use to actually perform the writing
         /// </param>
         /// <param name="header">
-        /// The <see cref="IHeader"/> object containing the header data to be written
+        ///     The <see cref="IHeader" /> object containing the header data to be written
         /// </param>
         /// ///
         private GesmesHeaderWriter(TextWriter writer, IHeader header)
@@ -128,10 +117,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._defaultPreparationTime = now.ToString(EdiConstants.PreparedTimeDateTimeFormat, fmt);
         }
 
-        #endregion
-
-        #region Enums
-
         /// <summary>
         ///     GESMES contact roles.
         /// </summary>
@@ -140,27 +125,23 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             /// <summary>
             ///     The CC contact role.
             /// </summary>
-            Cc,
+            Cc, 
 
             /// <summary>
             ///     The CF. contact role.
             /// </summary>
-            Cf,
+            Cf, 
 
             /// <summary>
             ///     The CP. contact role.
             /// </summary>
-            Cp,
+            Cp, 
 
             /// <summary>
             ///     The CE. contact role.
             /// </summary>
             Ce
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets or sets the IREF counter
@@ -183,15 +164,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// This method writes the GESMES footer
+        ///     This method writes the GESMES footer
         /// </summary>
         /// <param name="segmentCount">
-        /// The number of segments in the GESMES message
+        ///     The number of segments in the GESMES message
         /// </param>
         public void WriteGesmesFooter(int segmentCount)
         {
@@ -213,11 +190,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// This is the main method of the class that writes the <see cref="IHeader"/>
+        ///     This is the main method of the class that writes the <see cref="IHeader" />
         ///     The methods write the GESMES Header.
         /// </summary>
         /// <param name="isDeleteMessage">
-        /// Set to true if this is a delete message
+        ///     Set to true if this is a delete message
         /// </param>
         public void WriteHeader(bool isDeleteMessage)
         {
@@ -239,9 +216,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             // NAD+Z02+EUROSTAT'
             GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
-                        .Append(EdiConstants.Z02Code)
-                        .Append(EdiConstants.Plus)
-                        .Append(this.GetAgency());
+                .Append(EdiConstants.Z02Code)
+                .Append(EdiConstants.Plus)
+                .Append(this.GetAgency());
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("NAD+Z02+{0}'", GetAgency());
@@ -249,8 +226,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             // NAD+MR+4D0'
             GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
-                        .Append(EdiConstants.SenderMr)
-                        .Append(GetParty(false, this._header.Receiver));
+                .Append(EdiConstants.SenderMr)
+                .Append(GetParty(false, this._header.Receiver));
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("NAD+MR+{0}'", GetParty(_header.Receivers));
@@ -258,8 +235,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             // NAD+MS+AT1'
             GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
-                        .Append(EdiConstants.SenderMs)
-                        .Append(GetParty(true, this._header.Sender));
+                .Append(EdiConstants.SenderMs)
+                .Append(GetParty(true, this._header.Sender));
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("NAD+MS+{0}'", GetParty(_header.Senders));
@@ -317,18 +294,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._writer.Write(buffer);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Get the dataset action, segment STS+3+, from <see cref="_header"/>
+        ///     Get the dataset action, segment STS+3+, from <see cref="_header" />
         /// </summary>
         /// <param name="isDeleteMessage">
-        /// The is Delete Message.
+        ///     The is Delete Message.
         /// </param>
         /// <returns>
-        /// The dataset action code for STS+3
+        ///     The dataset action code for STS+3
         /// </returns>
         private static int GetDataSetAction(bool isDeleteMessage)
         {
@@ -342,13 +315,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Extracts date in <c>yyyyMMdd</c> format from SDMX-ML HeaderTimeType
+        ///     Extracts date in <c>yyyyMMdd</c> format from SDMX-ML HeaderTimeType
         /// </summary>
         /// <param name="headerTimeType">
-        /// a string containing the headerTimeType
+        ///     a string containing the headerTimeType
         /// </param>
         /// <returns>
-        /// Date in <c>yyyyMMdd</c> format or null if headerTimeType is null,empty or less than 10 characters
+        ///     Date in <c>yyyyMMdd</c> format or null if headerTimeType is null,empty or less than 10 characters
         /// </returns>
         private static string GetDateFromHeaderTimeType(DateTime? headerTimeType)
         {
@@ -361,13 +334,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get CTA function from sdmx role if possible or use the default "CC"
+        ///     Get CTA function from sdmx role if possible or use the default "CC"
         /// </summary>
         /// <param name="sdmxRole">
-        /// The SDMX contact role
+        ///     The SDMX contact role
         /// </param>
         /// <returns>
-        /// The CTA function
+        ///     The CTA function
         /// </returns>
         private static string GetFunction(string sdmxRole)
         {
@@ -381,13 +354,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get the first party from a list of <see cref="IParty" /> objects
-        /// or "ZZ9" if none exists
+        ///     Get the first party from a list of <see cref="IParty" /> objects
+        ///     or "ZZ9" if none exists
         /// </summary>
         /// <param name="isSender">if set to <c>true</c> it is a sender.</param>
         /// <param name="parties">The list of <see cref="IParty" /> objects</param>
         /// <returns>
-        /// the first PartyTimeBean id or ZZ9
+        ///     the first PartyTimeBean id or ZZ9
         /// </returns>
         private static string GetParty(bool isSender, IList<IParty> parties)
         {
@@ -396,17 +369,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return parties[0].Id;
             }
 
-            return isSender ? EdiConstants.DefaultSenderId : EdiConstants.DefaultRecieverId; // GesmesConstants.DefaultPartyId;
+            return isSender ? EdiConstants.DefaultSenderId : EdiConstants.DefaultRecieverId;
+
+            // GesmesConstants.DefaultPartyId;
         }
 
         /// <summary>
-        /// Get the first party from a list of <see cref="IParty" /> objects
-        /// or "ZZ9" if none exists
+        ///     Get the first party from a list of <see cref="IParty" /> objects
+        ///     or "ZZ9" if none exists
         /// </summary>
         /// <param name="isSender">if set to <c>true</c> is a sender.</param>
         /// <param name="parties">The list of <see cref="IParty" /> objects</param>
         /// <returns>
-        /// the first PartyTimeBean id or ZZ9
+        ///     the first PartyTimeBean id or ZZ9
         /// </returns>
         private static string GetParty(bool isSender, params IParty[] parties)
         {
@@ -415,13 +390,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get the first <c>TextType</c> if it exists else <see cref="EdiConstants.UnknownText"/>
+        ///     Get the first <c>TextType</c> if it exists else <see cref="EdiConstants.UnknownText" />
         /// </summary>
         /// <param name="textTypeList">
-        /// A list of <c>TextType</c>
+        ///     A list of <c>TextType</c>
         /// </param>
         /// <returns>
-        /// The text from the first <c>TextType</c> or else  <see cref="EdiConstants.UnknownText"/>
+        ///     The text from the first <c>TextType</c> or else  <see cref="EdiConstants.UnknownText" />
         /// </returns>
         private static string GetText(IEnumerable<ITextTypeWrapper> textTypeList)
         {
@@ -455,7 +430,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
             else
             {
-                IDatasetStructureReference datasetStructureReference = this._header.GetStructureById(this.GetKeyFamily());
+                IDatasetStructureReference datasetStructureReference = this._header.GetStructureById(
+                    this.GetKeyFamily());
                 if (datasetStructureReference != null)
                 {
                     agency = datasetStructureReference.StructureReference.MaintainableReference.AgencyId;
@@ -481,7 +457,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (this._header.Extracted.HasValue)
             {
                 return this._header.Extracted.Value.ToString(
-                    EdiConstants.ExtractedTimeDateTimeFormat, CultureInfo.InvariantCulture);
+                    EdiConstants.ExtractedTimeDateTimeFormat, 
+                    CultureInfo.InvariantCulture);
             }
 
             return this._defaultExtractedTime;
@@ -522,23 +499,24 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (this._header.Prepared.HasValue)
             {
                 return this._header.Prepared.Value.ToString(
-                    EdiConstants.PreparedTimeDateTimeFormat, CultureInfo.InvariantCulture);
+                    EdiConstants.PreparedTimeDateTimeFormat, 
+                    CultureInfo.InvariantCulture);
             }
 
             return this._defaultPreparationTime;
         }
 
         /// <summary>
-        /// Writes the COM if this information exists to <paramref name="buffer"/>
+        ///     Writes the COM if this information exists to <paramref name="buffer" />
         /// </summary>
         /// <param name="buffer">
-        /// The <see cref="StringBuilder"/> to write to
+        ///     The <see cref="StringBuilder" /> to write to
         /// </param>
         /// <param name="coordinateType">
-        /// The coordinate type - communication channel
+        ///     The coordinate type - communication channel
         /// </param>
         /// <param name="coordinateDetail">
-        /// The coordinate detail - communication details
+        ///     The coordinate detail - communication details
         /// </param>
         private void WriteCom(StringBuilder buffer, string coordinateType, string coordinateDetail)
         {
@@ -548,9 +526,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
 
             GesmesHelper.StartSegment(buffer, EdiConstants.ComTag)
-                        .Append(GesmesHelper.EdiEscape(GesmesHelper.TrimExtraText(coordinateDetail, 512)))
-                        .Append(EdiConstants.Colon)
-                        .Append(coordinateType);
+                .Append(GesmesHelper.EdiEscape(GesmesHelper.TrimExtraText(coordinateDetail, 512)))
+                .Append(EdiConstants.Colon)
+                .Append(coordinateType);
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("COM+{0}:{1}'",GesmesUtils.EdiEscape(GesmesUtils.TrimExtraText(coordinateDetail, 512))) , gesmesContactType);
@@ -558,22 +536,22 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Writes the COM if this information exists to <paramref name="buffer"/>
+        ///     Writes the COM if this information exists to <paramref name="buffer" />
         /// </summary>
         /// <param name="buffer">
-        /// The <see cref="StringBuilder"/> to write to
+        ///     The <see cref="StringBuilder" /> to write to
         /// </param>
         /// <param name="list">
-        /// The list of communication channels of type <paramref name="coordinateType"/>
+        ///     The list of communication channels of type <paramref name="coordinateType" />
         /// </param>
         /// <param name="coordinateType">
-        /// The coordinate type - communication channel
+        ///     The coordinate type - communication channel
         /// </param>
         /// <param name="comCount">
-        /// The number of communication channels added.
+        ///     The number of communication channels added.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        ///     The <see cref="int" />.
         /// </returns>
         private int WriteCom(StringBuilder buffer, IList<string> list, string coordinateType, int comCount)
         {
@@ -588,11 +566,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Method that iterates through data sender information
-        ///     and writes CTA and COM segments. For COM it calls the <see cref="WriteCom(System.Text.StringBuilder,string,string)"/>
+        ///     Method that iterates through data sender information
+        ///     and writes CTA and COM segments. For COM it calls the
+        ///     <see cref="WriteCom(System.Text.StringBuilder,string,string)" />
         /// </summary>
         /// <param name="buffer">
-        /// The <see cref="StringBuilder"/> to write to
+        ///     The <see cref="StringBuilder" /> to write to
         /// </param>
         private void WriteCtaCom(StringBuilder buffer)
         {
@@ -639,10 +618,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Method that writes DTM+Z02 segment if <see cref="_header"/> contains at least ReportingBegin
+        ///     Method that writes DTM+Z02 segment if <see cref="_header" /> contains at least ReportingBegin
         /// </summary>
         /// <param name="dtm">
-        /// The dtm.
+        ///     The dtm.
         /// </param>
         private void WriteDtmZ02(StringBuilder dtm)
         {
@@ -656,9 +635,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return;
             }
 
-            GesmesHelper.StartSegment(dtm, EdiConstants.DtmTag)
-                        .Append(EdiConstants.Z02Code)
-                        .Append(EdiConstants.Colon);
+            GesmesHelper.StartSegment(dtm, EdiConstants.DtmTag).Append(EdiConstants.Z02Code).Append(EdiConstants.Colon);
             dtm.Append(begin);
             GesmesPeriod gesmesPeriod = PeriodicityFactory.Create(TimeFormatEnumType.Date).Gesmes;
             string timeFormat = GesmesHelper.GetTimeFormatCode(gesmesPeriod.DateFormat);
@@ -675,10 +652,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get a UNB segment constructed from the information from the <see cref="_header"/>
+        ///     Get a UNB segment constructed from the information from the <see cref="_header" />
         /// </summary>
         /// <param name="unb">
-        /// The unb.
+        ///     The unb.
         /// </param>
         private void WriteUnb(StringBuilder unb)
         {
@@ -704,7 +681,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             GesmesHelper.EndSegment(unb);
         }
-
-        #endregion
     }
 }

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="RepresentationMapRefCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -48,65 +42,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Collections;
 
-    using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
+    using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TextFormatType;
     using ToValueTypeTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ToValueTypeTypeConstants;
 
     /// <summary>
-    ///   The representation map ref core.
+    ///     The representation map ref core.
     /// </summary>
     [Serializable]
     public class RepresentationMapRefCore : SdmxStructureCore, IRepresentationMapRef
     {
-        #region Fields
-
         /// <summary>
-        ///   The codelist map.
+        ///     The codelist map.
         /// </summary>
-        private readonly ICrossReference codelistMap;
+        private readonly ICrossReference _codelistMap;
 
         /// <summary>
-        ///   The to text format.
+        ///     The to text format.
         /// </summary>
-        private readonly ITextFormat toTextFormat;
+        private readonly ITextFormat _toTextFormat;
 
         /// <summary>
-        ///   The to value type.
+        ///     The to value type.
         /// </summary>
-        private readonly ToValue toValueType;
+        private readonly ToValue _toValueType;
 
         /// <summary>
-        ///   The value mappings.
+        ///     The value mappings.
         /// </summary>
-        private readonly IDictionaryOfSets<string, string> valueMappings;
-      
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V21 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IDictionaryOfSets<string, string> _valueMappings;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationMapRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefCore" /> class.
         /// </summary>
         /// <param name="representationMapType">
-        /// The iref. 
+        ///     The iref.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="representationMapType"/> is <see langword="null" />.</exception>
         public RepresentationMapRefCore(RepresentationMapType representationMapType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
+            if (representationMapType == null)
+            {
+                throw new ArgumentNullException("representationMapType");
+            }
+
+            this._valueMappings = new DictionaryOfSets<string, string>();
 
             if (representationMapType.CodelistMap != null)
             {
@@ -114,13 +100,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 string agencyId = this.MaintainableParent.AgencyId;
                 string maintainableId = this.MaintainableParent.Id;
                 string version = this.MaintainableParent.Version;
-                this.codelistMap = new CrossReferenceImpl(
-                    this, agencyId, maintainableId, version, SdmxStructureEnumType.CodeListMap, representationMapType.CodelistMap.GetTypedRef<LocalCodelistMapRefType>().id);
+                this._codelistMap = new CrossReferenceImpl(
+                    this, 
+                    agencyId, 
+                    maintainableId, 
+                    version, 
+                    SdmxStructureEnumType.CodeListMap, 
+                    representationMapType.CodelistMap.GetTypedRef<LocalCodelistMapRefType>().id);
             }
 
             if (representationMapType.ToTextFormat != null)
             {
-                this.toTextFormat = new TextFormatObjectCore(representationMapType.ToTextFormat, this);
+                this._toTextFormat = new TextFormatObjectCore(representationMapType.ToTextFormat, this);
             }
 
             if (representationMapType.ToValueType != null)
@@ -128,13 +119,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 switch (representationMapType.ToValueType)
                 {
                     case ToValueTypeTypeConstants.Description:
-                        this.toValueType = ToValue.Description;
+                        this._toValueType = ToValue.Description;
                         break;
                     case ToValueTypeTypeConstants.Name:
-                        this.toValueType = ToValue.Name;
+                        this._toValueType = ToValue.Name;
                         break;
                     case ToValueTypeTypeConstants.Value:
-                        this.toValueType = ToValue.Value;
+                        this._toValueType = ToValue.Value;
                         break;
                 }
             }
@@ -143,12 +134,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ValueMappingType vmt in representationMapType.ValueMap.ValueMapping)
                 {
-                    ISet<string> mappings = valueMappings[vmt.source];
-                    if (mappings==null)
+                    ISet<string> mappings = this._valueMappings[vmt.source];
+                    if (mappings == null)
                     {
                         mappings = new HashSet<string>();
-                        valueMappings.Add(vmt.source, mappings);
+                        this._valueMappings.Add(vmt.source, mappings);
                     }
+
                     mappings.Add(vmt.target);
                 }
             }
@@ -172,34 +164,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationMapRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefCore" /> class.
         /// </summary>
         /// <param name="textFormatType">
-        /// The text format type. 
+        ///     The text format type.
         /// </param>
         /// <param name="toValueType">
-        /// The to value type. 
+        ///     The to value type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RepresentationMapRefCore(TextFormatType textFormatType, string toValueType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
-            this.toTextFormat = new TextFormatObjectCore(textFormatType, this);
+            this._valueMappings = new DictionaryOfSets<string, string>();
+            this._toTextFormat = new TextFormatObjectCore(textFormatType, this);
             if (toValueType != null)
             {
                 switch (toValueType)
                 {
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ToValueTypeTypeConstants.Description:
-                        this.toValueType = ToValue.Description;
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ToValueTypeTypeConstants.Description:
+                        this._toValueType = ToValue.Description;
                         break;
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ToValueTypeTypeConstants.Name:
-                        this.toValueType = ToValue.Name;
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ToValueTypeTypeConstants.Name:
+                        this._toValueType = ToValue.Name;
                         break;
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ToValueTypeTypeConstants.Value:
-                        this.toValueType = ToValue.Value;
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ToValueTypeTypeConstants.Value:
+                        this._toValueType = ToValue.Value;
                         break;
                 }
             }
@@ -208,23 +200,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationMapRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefCore" /> class.
         /// </summary>
         /// <param name="representationMapRefType">
-        /// The iref. 
+        ///     The iref.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="representationMapRefType"/> is <see langword="null" />.</exception>
         public RepresentationMapRefCore(RepresentationMapRefType representationMapRefType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
+            if (representationMapRefType == null)
+            {
+                throw new ArgumentNullException("representationMapRefType");
+            }
 
-            this.codelistMap = new CrossReferenceImpl(
+            this._valueMappings = new DictionaryOfSets<string, string>();
+
+            this._codelistMap = new CrossReferenceImpl(
                 this, 
                 representationMapRefType.RepresentationMapAgencyID, 
                 representationMapRefType.RepresentationMapID, 
@@ -245,37 +243,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationMapRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefCore" /> class.
         /// </summary>
         /// <param name="xref">
-        /// The xref. 
+        ///     The xref.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         protected internal RepresentationMapRefCore(IRepresentationMapRefMutableObject xref, ISdmxStructure parent)
             : base(xref, parent)
         {
-            this.valueMappings = new DictionaryOfSets<string, string>();
+            this._valueMappings = new DictionaryOfSets<string, string>();
             if (xref.CodelistMap != null)
             {
-                this.codelistMap = new CrossReferenceImpl(this, xref.CodelistMap);
+                this._codelistMap = new CrossReferenceImpl(this, xref.CodelistMap);
             }
 
             if (xref.ToTextFormat != null)
             {
-                this.toTextFormat = new TextFormatObjectCore(xref.ToTextFormat, this);
+                this._toTextFormat = new TextFormatObjectCore(xref.ToTextFormat, this);
             }
 
             if (xref.ValueMappings != null)
             {
-                this.valueMappings = new DictionaryOfSets<string, string>(xref.ValueMappings);
+                this._valueMappings = new DictionaryOfSets<string, string>(xref.ValueMappings);
             }
 
-            this.toValueType = xref.ToValueType;
+            this._toValueType = xref.ToValueType;
             try
             {
                 this.Validate();
@@ -290,93 +288,86 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the codelist map.
+        ///     Gets the codelist map.
         /// </summary>
         public virtual ICrossReference CodelistMap
         {
             get
             {
-                return this.codelistMap;
+                return this._codelistMap;
             }
         }
 
         /// <summary>
-        ///   Gets the to text format.
+        ///     Gets the to text format.
         /// </summary>
         public virtual ITextFormat ToTextFormat
         {
             get
             {
-                return this.toTextFormat;
+                return this._toTextFormat;
             }
         }
 
         /// <summary>
-        ///   Gets the to value type.
+        ///     Gets the to value type.
         /// </summary>
         public virtual ToValue ToValueType
         {
             get
             {
-                return this.toValueType;
+                return this._toValueType;
             }
         }
 
         /// <summary>
-        ///   Gets the value mappings.
+        ///     Gets the value mappings.
         /// </summary>
         public virtual IDictionaryOfSets<string, string> ValueMappings
         {
             get
             {
-                return new DictionaryOfSets<string, string>(this.valueMappings);
+                return new DictionaryOfSets<string, string>(this._valueMappings);
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRepresentationMapRef)sdmxObject;
-                if (!this.Equivalent(this.codelistMap, that.CodelistMap))
+                if (!this.Equivalent(this._codelistMap, that.CodelistMap))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.toValueType, that.ToValueType))
+                if (!ObjectUtil.Equivalent(this._toValueType, that.ToValueType))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.valueMappings.Keys, that.ValueMappings.Keys))
+                if (!ObjectUtil.EquivalentCollection(this._valueMappings.Keys, that.ValueMappings.Keys))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.valueMappings.Values, that.ValueMappings.Values))
+                if (!ObjectUtil.EquivalentCollection(this._valueMappings.Values, that.ValueMappings.Values))
                 {
                     return false;
                 }
@@ -387,49 +378,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
+        /// <summary>
+        ///     Get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._toTextFormat, composites);
+            return composites;
+        }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.codelistMap == null && this.valueMappings.Count == 0 && this.toTextFormat == null)
+            if (this._codelistMap == null && this._valueMappings.Count == 0 && this._toTextFormat == null)
             {
                 throw new SdmxSemmanticException(
                     "RepresentationMapping requires either a codelistMap, ToTextFormat or ValueMap");
             }
 
-            if (this.toTextFormat != null)
+            if (this._toTextFormat != null)
             {
-                if (this.toValueType == ToValue.Null)
+                if (this._toValueType == ToValue.Null)
                 {
                     throw new SdmxSemmanticException(
                         "For RepresentationMapping, if using ToTextFormat ToValueType is also required");
                 }
             }
         }
-
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-      ////////////COMPOSITES		                     //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
-      
-     /// <summary>
-     ///   Get composites internal.
-     /// </summary>
-     protected override ISet<ISdmxObject> GetCompositesInternal() 
-     {
-    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-        base.AddToCompositeSet(this.toTextFormat, composites);
-        return composites;
-     }
-
-        #endregion
     }
 }

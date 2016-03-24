@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataSource.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,22 +32,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     #endregion
 
     /// <summary>
-    ///     Describes the location and type of DataSsource
+    ///     Describes the location and type of Data source
     /// </summary>
     public interface IDataSource : ISdmxStructure
     {
-        #region Public Properties
-
         /// <summary>
-        ///     Gets the Uri of the datasource, this can never be null
+        ///     Gets the Uri of the data source, this can never be null
         /// </summary>
-        /// <value> </value>
+        /// <value>
+        ///     The data URL.
+        /// </value>
         Uri DataUrl { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the the getDataUrl() is pointing at a REST web service
         /// </summary>
-        /// <value> </value>
+        /// <value>
+        ///     <c>true</c> if [rest data source]; otherwise, <c>false</c>.
+        /// </value>
         bool RESTDatasource { get; }
 
         /// <summary>
@@ -61,12 +57,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         /// <value> </value>
         bool SimpleDatasource { get; }
-
-        /// <summary>
-        ///     Gets the Uri of the WSDL - will return null if no WSDL location has been defined
-        /// </summary>
-        /// <value> </value>
-        Uri WsdlUrl { get; }
 
         /// <summary>
         ///     Gets the WADL Uri - will return null if no WADL location has been defined
@@ -80,9 +70,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <value> </value>
         bool WebServiceDatasource { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Uri of the WSDL - will return null if no WSDL location has been defined
+        /// </summary>
+        /// <value> </value>
+        Uri WsdlUrl { get; }
 
         /// <summary>
         ///     Gets a mutable version of this agencySchemeMutableObject instance
@@ -91,7 +83,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     The <see cref="IDataSourceMutableObject" /> .
         /// </returns>
         IDataSourceMutableObject CreateMutableInstance();
-
-        #endregion
     }
 }

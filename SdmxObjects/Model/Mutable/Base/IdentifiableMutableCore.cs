@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IdentifiableMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,39 +29,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
-    ///   The identifiable mutable core.
+    ///     The identifiable mutable core.
     /// </summary>
     [Serializable]
     public abstract class IdentifiableMutableCore : AnnotableMutableCore, IIdentifiableMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The id.
+        ///     The id.
         /// </summary>
         private string _id;
 
         /// <summary>
-        ///   The uri.
+        ///     The uri.
         /// </summary>
         private Uri _uri;
 
         /// <summary>
-        ///   The urn.
+        ///     The urn.
         /// </summary>
         private Uri _urn;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableMutableCore" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         protected IdentifiableMutableCore(SdmxStructureType structureType)
             : base(structureType)
@@ -75,14 +64,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
-        protected IdentifiableMutableCore(IIdentifiableObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected IdentifiableMutableCore([ValidatedNotNull]IIdentifiableObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._id = objTarget.Id;
             if (objTarget.Uri != null)
             {
@@ -92,12 +87,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._urn = objTarget.Urn;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the id.
+        ///     Gets or sets the id.
         /// </summary>
         public virtual string Id
         {
@@ -113,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the uri.
+        ///     Gets or sets the uri.
         /// </summary>
         public virtual Uri Uri
         {
@@ -129,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the urn.
+        ///     Gets or sets the urn.
         /// </summary>
         public virtual Uri Urn
         {
@@ -144,18 +135,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The build identifiable attributes.
+        ///     The build identifiable attributes.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         protected internal void BuildIdentifiableAttributes(ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             this._id = reader.GetAttributeValue("id", true);
             string attributeValue = reader.GetAttributeValue("uri", false);
             if (attributeValue != null)
@@ -163,7 +155,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this.Uri = new Uri(attributeValue);
             }
         }
-
-        #endregion
     }
 }

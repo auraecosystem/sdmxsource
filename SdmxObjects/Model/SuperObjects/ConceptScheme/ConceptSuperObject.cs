@@ -1,130 +1,127 @@
-﻿/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-/**
- * 
- */
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
+﻿// -----------------------------------------------------------------------
+// <copyright file="ConceptSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-02-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
 {
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
     /// <summary>
-    /// ConceptSuperObject
+    ///     ConceptSuperObject class
     /// </summary>
     public class ConceptSuperObject : NameableSuperObject, IConceptSuperObject
     {
-        #region Fields
-
         /// <summary>
-        /// The representation
+        ///     The built from
         /// </summary>
-        private ICodelistSuperObject representation;
+        private readonly IConceptObject builtFrom;
 
         /// <summary>
-        /// The text format
+        ///     The representation
         /// </summary>
-        private ITextFormat textFormat;
+        private readonly ICodelistSuperObject _representation;
 
         /// <summary>
-        /// The built from
+        ///     The text format
         /// </summary>
-        private IConceptObject builtFrom; 
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly ITextFormat _textFormat;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSuperObject" /> class.
         /// </summary>
         /// <param name="concept">The concept.</param>
         /// <param name="representation">The representation.</param>
         public ConceptSuperObject(IConceptObject concept, ICodelistSuperObject representation)
             : base(concept)
         {
-            this.representation = representation;
+            this._representation = representation;
             if (concept.CoreRepresentation != null)
             {
-                textFormat = concept.CoreRepresentation.TextFormat;
+                this._textFormat = concept.CoreRepresentation.TextFormat;
             }
-            builtFrom = concept;
-        } 
 
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        /// Gets the representation of this concept - this will return null if <see cref="HasRepresentation" /> is false
-        /// </summary>
-        public ICodelistSuperObject CoreRepresentation
-        {
-            get { return representation; }
+            this.builtFrom = concept;
         }
 
         /// <summary>
-        /// Gets a value indicating whether this concept has core representation
-        /// </summary>
-        public bool HasRepresentation
-        {
-            get { return representation != null; }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether the concept is a stand alone concept
-        /// </summary>
-        public bool StandAloneConcept
-        {
-            get { return false; }
-        }
-
-        /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public new IConceptObject BuiltFrom
         {
-            get { return builtFrom; }
+            get
+            {
+                return this.builtFrom;
+            }
         }
 
         /// <summary>
-        /// Gets the text format.
+        ///     Gets the representation of this concept - this will return null if <see cref="HasRepresentation" /> is false
+        /// </summary>
+        public ICodelistSuperObject CoreRepresentation
+        {
+            get
+            {
+                return this._representation;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether this concept has core representation
+        /// </summary>
+        public bool HasRepresentation
+        {
+            get
+            {
+                return this._representation != null;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether the concept is a stand alone concept
+        /// </summary>
+        public bool StandAloneConcept
+        {
+            get
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the text format.
         /// </summary>
         public ITextFormat TextFormat
         {
-            get { return textFormat; }
-        } 
-
-        #endregion
+            get
+            {
+                return this._textFormat;
+            }
+        }
     }
 }

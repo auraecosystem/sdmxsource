@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="AnnotableMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -36,29 +30,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
-    ///   The annotable mutable core.
+    ///     The annotable mutable core.
     /// </summary>
     [Serializable]
     public abstract class AnnotableMutableCore : MutableCore, IAnnotableMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The annotations.
+        ///     The annotations.
         /// </summary>
         private IList<IAnnotationMutableObject> _annotations;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotableMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotableMutableCore" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         protected AnnotableMutableCore(SdmxStructureType structureType)
             : base(structureType)
@@ -67,14 +56,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotableMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotableMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
-        protected AnnotableMutableCore(IAnnotableObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected AnnotableMutableCore([ValidatedNotNull]IAnnotableObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._annotations = new List<IAnnotationMutableObject>();
             if (objTarget.Annotations != null)
             {
@@ -85,12 +80,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the annotations.
+        ///     Gets the annotations.
         /// </summary>
         public virtual IList<IAnnotationMutableObject> Annotations
         {
@@ -100,47 +91,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add annotation.
+        ///     The add annotation.
         /// </summary>
         /// <param name="annotation">
-        /// The annotation. 
+        ///     The annotation.
         /// </param>
         public virtual void AddAnnotation(IAnnotationMutableObject annotation)
         {
-            if (annotation == null) _annotations = new List<IAnnotationMutableObject>();
-                this._annotations.Add(annotation);
+            if (annotation == null)
+            {
+                this._annotations = new List<IAnnotationMutableObject>();
+            }
+
+            this._annotations.Add(annotation);
         }
 
+        /// <summary>
+        ///     Adds an annotation and returns it
+        /// </summary>
+        /// <param name="title">The title</param>
+        /// <param name="type">The type</param>
+        /// <param name="url">The URL</param>
+        /// <returns>
+        ///     The annotation mutable object
+        /// </returns>
         public IAnnotationMutableObject AddAnnotation(string title, string type, string url)
         {
             IAnnotationMutableObject mutable = new AnnotationMutableCore();
             mutable.Title = title;
             mutable.Type = type;
             mutable.Uri = new Uri(url);
-            AddAnnotation(mutable);
+            this.AddAnnotation(mutable);
             return mutable;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The process reader.
+        ///     The process reader.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal virtual bool ProcessReader(ISdmxReader reader)
+        protected internal bool ProcessReaderAnnotable(ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (reader.CurrentElement.Equals("Annotations"))
             {
                 reader.MoveNextElement();
@@ -152,7 +153,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             return false;
         }
-
-        #endregion
     }
 }

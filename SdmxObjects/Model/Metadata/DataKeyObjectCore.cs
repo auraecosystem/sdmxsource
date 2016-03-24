@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataKeyObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,106 +35,112 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>
-    ///   The data key object core.
+    ///     The data key object core.
     /// </summary>
     [Serializable]
     public class DataKeyObjectCore : SdmxObjectCore, IDataKey
     {
-        #region Fields
-
         /// <summary>
-        ///   The included.
+        ///     The included.
         /// </summary>
-        private readonly bool included;
+        private readonly bool _included;
 
         /// <summary>
-        ///   The key value.
+        ///     The key value.
         /// </summary>
-        private readonly IKeyValue keyValue;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IKeyValue _keyValue;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataKeyObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataKeyObjectCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public DataKeyObjectCore(IReferenceValue parent, ComponentValueSetType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
-            this.included = type.include;
-            this.keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
+            this._included = type.include;
+            this._keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets a value indicating whether included.
+        ///     Gets a value indicating whether included.
         /// </summary>
         public virtual bool Included
         {
             get
             {
-                return this.included;
+                return this._included;
             }
         }
 
         /// <summary>
-        ///   Gets the key value.
+        ///     Gets the key value.
         /// </summary>
         public virtual IKeyValue KeyValue
         {
             get
             {
-                return this.keyValue;
+                return this._keyValue;
             }
         }
 
-        #endregion
-
-        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-	    public  override  bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) 
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">True if include final properties</param>
+        /// <returns>
+        ///     The <see cref="bool" /> equals.
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
             {
-			   return false;
-		    }
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
-               IDataKey that = (IDataKey)sdmxObject;
-			   if(this.included != that.Included)
-               {
-				   return false;
-			   }
-			   if(!string.Equals(this.keyValue, that.KeyValue)) 
-               {
-				   return false;
-			   }
+                IDataKey that = (IDataKey)sdmxObject;
+                if (this._included != that.Included)
+                {
+                    return false;
+                }
 
-			   return base.DeepEqualsInternal(that, includeFinalProperties);
-		    }
+                if (!Equals(this._keyValue, that.KeyValue))
+                {
+                    return false;
+                }
 
-	      	return false;
-	    }
+                return this.DeepEqualsInternal(that);
+            }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+            return false;
+        }
+
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>A set of SDMX objects.</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             return new HashSet<ISdmxObject>();
         }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
     }
 }

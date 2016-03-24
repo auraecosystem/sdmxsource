@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryRegistrationResponseBuilderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,9 +26,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -45,17 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class QueryRegistrationResponseBuilderV2 : AbstractResponseBuilder
     {
-        #region Static Fields
-
         /// <summary>
         ///     The instance.
         /// </summary>
         private static readonly QueryRegistrationResponseBuilderV2 _instance = new QueryRegistrationResponseBuilderV2();
-
-        #endregion
-
-        // PRIVATE CONSTRUCTOR
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Prevents a default instance of the <see cref="QueryRegistrationResponseBuilderV2" /> class from being created.
@@ -63,10 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private QueryRegistrationResponseBuilderV2()
         {
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instance.
@@ -79,18 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Builds error response.
+        ///     Builds error response.
         /// </summary>
         /// <param name="ex">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildErrorResponse(Exception ex)
         {
@@ -98,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             var queryResult = new QueryResultType();
             returnType.QueryResult.Add(queryResult);
@@ -113,13 +92,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build success response.
+        ///     The build success response.
         /// </summary>
         /// <param name="registrations">
-        /// The registrations.
+        ///     The registrations.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ICollection<IRegistrationObject> registrations)
         {
@@ -127,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new QueryRegistrationResponseType();
             regInterface.QueryRegistrationResponse = returnType;
-            V2Helper.Header = regInterface;
+            V2Helper.SetHeader(regInterface);
 
             if (!ObjectUtil.ValidCollection(registrations))
             {
@@ -194,18 +173,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Write provision agreement ref.
+        ///     Write provision agreement ref.
         /// </summary>
         /// <param name="provRefBean">
-        /// The Provision Agreement ref bean.
+        ///     The Provision Agreement ref bean.
         /// </param>
         /// <param name="resultType">
-        /// The result type.
+        ///     The result type.
         /// </param>
         private static void WriteProvisionAgreementRef(IStructureReference provRefBean, ResultType resultType)
         {
@@ -218,6 +193,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
+        // PRIVATE CONSTRUCTOR
     }
 }

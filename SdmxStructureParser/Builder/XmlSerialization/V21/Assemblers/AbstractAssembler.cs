@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="AbstractAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -46,28 +40,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     /// </summary>
     public class AbstractAssembler
     {
-        #region Constants
-
-        // This character MUST be a character that is not a valid character in an ID.
-        private const string DELIMITER = "~";
-
         /// <summary>
-        ///     The default lang.
+        /// This character MUST be a character that is not a valid character in an ID.
         /// </summary>
-        private const string DefaultLang = "en";
-
-        #endregion
-
-        #region Methods
+        private const string Delimiter = "~";
 
         /// <summary>
-        /// Gets annotations type.
+        ///     Gets annotations type.
         /// </summary>
         /// <param name="annotable">
-        /// The annotable.
+        ///     The annotable.
         /// </param>
         /// <returns>
-        /// The <see cref="AnnotationsType"/>.
+        ///     The <see cref="AnnotationsType" />.
         /// </returns>
         internal AnnotationsType GetAnnotationsType(IAnnotableObject annotable)
         {
@@ -116,13 +101,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Transform and Copy the <see cref="ITextTypeWrapper"/> from <paramref name="source"/> to <see cref="Name"/>
+        ///     Transform and Copy the <see cref="ITextTypeWrapper" /> from <paramref name="source" /> to <see cref="Name" />
         /// </summary>
         /// <param name="source">
-        /// The source.
+        ///     The source.
         /// </param>
         /// <param name="destination">
-        /// The destination.
+        ///     The destination.
         /// </param>
         internal void GetTextType(IList<ITextTypeWrapper> source, IList<Name> destination)
         {
@@ -133,13 +118,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Transform and Copy the <see cref="ITextTypeWrapper"/> from <paramref name="source"/> to <see cref="Name"/>
+        ///     Transform and Copy the <see cref="ITextTypeWrapper" /> from <paramref name="source" /> to <see cref="Name" />
         /// </summary>
         /// <param name="source">
-        /// The source.
+        ///     The source.
         /// </param>
         /// <param name="destination">
-        /// The destination.
+        ///     The destination.
         /// </param>
         internal void GetTextType(IList<ITextTypeWrapper> source, IList<Description> destination)
         {
@@ -150,15 +135,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Gets the <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType"/> from the specified
-        ///     <paramref name="textTypeWrappers"/>
+        ///     Gets the <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType" /> from the specified
+        ///     <paramref name="textTypeWrappers" />
         /// </summary>
         /// <param name="textTypeWrappers">
-        /// The text Type Wrappers
+        ///     The text Type Wrappers
         /// </param>
         /// <returns>
-        /// The the <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType"/> from the specified
-        ///     <paramref name="textTypeWrappers"/>
+        ///     The the <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType" /> from the specified
+        ///     <paramref name="textTypeWrappers" />
         /// </returns>
         internal TextType[] GetTextType(IList<ITextTypeWrapper> textTypeWrappers)
         {
@@ -178,13 +163,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Gets the <see cref="TextType"/> from the specified <paramref name="textTypeWrapper"/>
+        ///     Gets the <see cref="TextType" /> from the specified <paramref name="textTypeWrapper" />
         /// </summary>
         /// <param name="textTypeWrapper">
-        /// The text Type Wrapper
+        ///     The text Type Wrapper
         /// </param>
         /// <returns>
-        /// The the <see cref="TextType"/> from the specified <paramref name="textTypeWrapper"/>
+        ///     The the <see cref="TextType" /> from the specified <paramref name="textTypeWrapper" />
         /// </returns>
         internal TextType GetTextType(ITextTypeWrapper textTypeWrapper)
         {
@@ -193,28 +178,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Gets the <see cref="TextType"/> from the specified <paramref name="englishString"/>
-        /// </summary>
-        /// <param name="englishString">
-        /// The text
-        /// </param>
-        /// <returns>
-        /// The the <see cref="TextType"/> from the specified <paramref name="englishString"/>
-        /// </returns>
-        internal TextType GetTextType(string englishString)
-        {
-            var tt = new TextType { lang = DefaultLang, TypedValue = englishString };
-            return tt;
-        }
-
-        /// <summary>
-        /// The has annotations.
+        ///     The has annotations.
         /// </summary>
         /// <param name="annotable">
-        /// The annotable.
+        ///     The annotable.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         internal bool HasAnnotations(IAnnotableObject annotable)
         {
@@ -227,21 +197,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Sets reference.
+        ///     Sets reference.
         /// </summary>
         /// <param name="refBase">
-        /// The refBase.
+        ///     The refBase.
         /// </param>
         /// <param name="crossReference">
-        /// The cross reference.
+        ///     The cross reference.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="crossReference"/> is null
+        ///     <paramref name="crossReference" /> is null
         ///     -or-
-        ///     <paramref name="refBase"/> is null
+        ///     <paramref name="refBase" /> is null
         /// </exception>
-        /// <exception cref="ValidationException">
-        /// URN class is null
+        /// <exception cref="SdmxSemmanticException">
+        ///     URN class is null or not valid.
         /// </exception>
         protected internal void SetReference(RefBaseType refBase, IStructureReference crossReference)
         {
@@ -260,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 string fullId = GetFullIdentifiableId(crossReference);
 
-                int lastIndexOf = fullId.LastIndexOf(DELIMITER);
+                int lastIndexOf = fullId.LastIndexOf(Delimiter, StringComparison.Ordinal);
                 if (lastIndexOf > -1)
                 {
                     string containerId = fullId.Substring(0, lastIndexOf);
@@ -316,13 +286,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             string classEnum;
             switch (crossReference.TargetReference.EnumType)
             {
-                //Place any exclusions to the rule in this case statement
+                // Place any exclusions to the rule in this case statement
                 case SdmxStructureEnumType.DataAttribute:
                     classEnum = ObjectTypeCodelistTypeConstants.Attribute;
                     break;
                 default:
                     string urnClass = crossReference.TargetReference.UrnClass;
-                    classEnum = urnClass;//ObjectTypeCodelistType.Enum.forString(urnClass);
+                    classEnum = urnClass; // ObjectTypeCodelistType.Enum.forString(urnClass);
                     break;
             }
 
@@ -335,13 +305,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Gets full identifiable id.
+        ///     Gets full identifiable id.
         /// </summary>
         /// <param name="crossReference">
-        /// The cross reference.
+        ///     The cross reference.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         private static string GetFullIdentifiableId(IStructureReference crossReference)
         {
@@ -355,17 +325,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     // Change the concat character into a symbol that is not in an ID.
                     // We do this so we can't hunt for it later
-                    concat = DELIMITER;
+                    concat = Delimiter;
                 }
+
                 returnString += concat + childReference.Id;
-                type = childReference.StructureEnumType;  //Store the previous type
+                type = childReference.StructureEnumType; // Store the previous type
                 concat = ".";
                 childReference = childReference.ChildReference;
             }
 
             return returnString;
         }
-
-        #endregion
     }
 }

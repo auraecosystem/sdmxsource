@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TimeFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -98,8 +92,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class TimeFormat : BaseConstantType<TimeFormatEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -113,7 +105,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         TimeFormatEnumType.HalfOfYear, 
                         new TimeFormat(
-                        TimeFormatEnumType.HalfOfYear, "S", "Half Yearly")
+                        TimeFormatEnumType.HalfOfYear, 
+                        "S", 
+                        "Half Yearly")
                     }, 
                     {
                         TimeFormatEnumType.ThirdOfYear, 
@@ -125,12 +119,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         TimeFormatEnumType.QuarterOfYear, 
                         new TimeFormat(
-                        TimeFormatEnumType.QuarterOfYear, "Q", "Quarterly")
+                        TimeFormatEnumType.QuarterOfYear, 
+                        "Q", 
+                        "Quarterly")
                     }, 
                     {
                         TimeFormatEnumType.Month, 
                         new TimeFormat(
-                        TimeFormatEnumType.Month, "M", "Monthly")
+                        TimeFormatEnumType.Month, 
+                        "M", 
+                        "Monthly")
                     }, 
                     {
                         TimeFormatEnumType.Week, 
@@ -147,13 +145,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         TimeFormatEnumType.DateTime, 
                         new TimeFormat(
-                        TimeFormatEnumType.DateTime, "I", "Date Time")
+                        TimeFormatEnumType.DateTime, 
+                        "I", 
+                        "Date Time")
                     }
                 };
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     The _frequency code.
@@ -165,21 +161,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         private readonly string _readableCode;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="TimeFormat"/> class.
+        ///     Initializes a new instance of the <see cref="TimeFormat" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        ///     The enumeration type.
         /// </param>
         /// <param name="frequencyCode">
-        /// The frequency code.
+        ///     The frequency code.
         /// </param>
         /// <param name="readableCode">
-        /// The readable code.
+        ///     The readable code.
         /// </param>
         private TimeFormat(TimeFormatEnumType enumType, string frequencyCode, string readableCode)
             : base(enumType)
@@ -187,10 +179,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._frequencyCode = frequencyCode;
             this._readableCode = readableCode;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -204,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets an Id reprentation of this TIME_FORMAT:
+        ///     Gets an Id representation of this TIME_FORMAT:
         ///     <ul>
         ///         <li>A = TIME_FORMAT.YEAR</li>
         ///         <li>S = TIME_FORMAT.HALF_OF_YEAR</li>
@@ -236,18 +224,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="TimeFormat"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="TimeFormat" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="TimeFormat"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="TimeFormat" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static TimeFormat GetFromEnum(TimeFormatEnumType enumType)
         {
@@ -261,11 +245,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the time format from the code Id (case sensitive) - the code ids are listed in the getFrequencyCodeId() method
+        ///     Gets the time format from the code Id (case sensitive) - the code ids are listed in the getFrequencyCodeId() method
         /// </summary>
         /// <param name="codeId">Code Id </param>
         /// <returns>
-        /// The <see cref="TimeFormat"/> .
+        ///     The <see cref="TimeFormat" /> .
         /// </returns>
         public static TimeFormat GetTimeFormatFromCodeId(string codeId)
         {
@@ -288,7 +272,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             throw new ArgumentException(
                 "Time format can not be found for code id : " + codeId + " allowed values are : " + sb);
         }
-
-        #endregion
     }
 }

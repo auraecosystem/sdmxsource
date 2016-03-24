@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="V2Helper.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -31,67 +25,67 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 {
     using System;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 
     /// <summary>
     ///     The v 2 helper.
     /// </summary>
-    public class V2Helper
+    public static class V2Helper
     {
-        #region Static Fields
-
         /// <summary>
         ///     The ref.
         /// </summary>
         private static int refNumber = 1;
 
-        #endregion
-
-        #region Public Properties
+        /// <summary>
+        /// Sets the header.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        public static void SetHeader(RegistryInterfaceType value)
+        {
+            SetHeader(value, null);
+        }
 
         /// <summary>
         ///     Sets the header.
         /// </summary>
-        public static RegistryInterfaceType Header
-        {
-            set
-            {
-                SetHeader(value, null);
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Sets the header.
-        /// </summary>
         /// <param name="regInterface">
-        /// The registry interface.
+        ///     The registry interface.
         /// </param>
         /// <param name="sdmxObjects">
-        /// The beans.
+        ///     The beans.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="regInterface"/> is <see langword="null" />.</exception>
         public static void SetHeader(RegistryInterfaceType regInterface, ISdmxObjects sdmxObjects)
         {
+            if (regInterface == null)
+            {
+                throw new ArgumentNullException("regInterface");
+            }
+
             var header = new HeaderType();
             regInterface.Header = header;
             SetHeader(header, sdmxObjects);
         }
 
         /// <summary>
-        /// Sets the header.
+        ///     Sets the header.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="sdmxObjects">
-        /// The beans.
+        ///     The beans.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="header"/> is <see langword="null" />.</exception>
         public static void SetHeader(HeaderType header, ISdmxObjects sdmxObjects)
         {
+            if (header == null)
+            {
+                throw new ArgumentNullException("header");
+            }
+
             header.ID = "IDREF" + refNumber;
             refNumber++;
             header.Test = false;
@@ -117,7 +111,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             header.Receiver.Add(receiver);
             receiver.id = HeaderHelper.Instance.ReceiverId;
         }
-
-        #endregion
     }
 }

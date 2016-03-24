@@ -491,7 +491,7 @@
 		<xs:choice>
 			<xs:element name="CodelistMap" type="common:LocalCodelistMapReferenceType">
 				<xs:annotation>
-					<xs:documentation>CodelistMap references a codelist map defined in the same structure set which maps the enumeration of the representation of the source component to the enumeration of the representation of the target component.</xs:documentation>
+					<xs:documentation>CodelistMap references a codelist map defined in the same structure set which maps The enumeration of the representation of the source component to The enumeration of the representation of the target component.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
 			<xs:sequence>

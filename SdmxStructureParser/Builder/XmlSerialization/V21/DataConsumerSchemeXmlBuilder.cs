@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataConsumerSchemeXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,18 +34,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class DataConsumerSchemeXmlBuilder : ItemSchemeAssembler, 
                                                 IBuilder<DataConsumerSchemeType, IDataConsumerScheme>
     {
-        private OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
-
-        #region Public Methods and Operators
+        private readonly OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="DataConsumerSchemeType"/>.
+        ///     The <see cref="DataConsumerSchemeType" />.
         /// </returns>
         public virtual DataConsumerSchemeType Build(IDataConsumerScheme buildFrom)
         {
@@ -64,14 +56,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var dataProviderType = new DataConsumer();
                     returnType.Item.Add(dataProviderType);
-                    _organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
+                    this._organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
                     this.AssembleNameable(dataProviderType.Content, dataConsumer);
                 }
             }
 
             return returnType;
         }
-
-        #endregion
     }
 }

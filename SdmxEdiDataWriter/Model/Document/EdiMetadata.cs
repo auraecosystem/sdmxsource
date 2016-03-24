@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiMetadata.cs" company="EUROSTAT">
 //   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -37,75 +31,69 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
     /// </summary>
     public class EdiMetadata : IEdiMetadata
     {
-        #region Fields
-
         /// <summary>
-        /// The application reference.
+        ///     The application reference.
         /// </summary>
         private readonly string _applicationReference;
 
         /// <summary>
-        /// The date of preparation.
+        ///     The date of preparation.
         /// </summary>
         private readonly DateTime _dateOfPreparation;
 
         /// <summary>
-        /// The document positions.
+        ///     The document positions.
         /// </summary>
         private readonly IList<IEdiDocumentPosition> _documentPositions = new List<IEdiDocumentPosition>();
 
         /// <summary>
-        /// The interchange reference.
+        ///     The interchange reference.
         /// </summary>
         private readonly string _interchangeReference;
 
         /// <summary>
-        /// The is test.
+        ///     The is test.
         /// </summary>
         private readonly bool _isTest;
 
         /// <summary>
-        /// The receiver identification.
+        ///     The receiver identification.
         /// </summary>
         private readonly string _receiverIdentification;
 
         /// <summary>
-        /// The reporting begin.
+        ///     The reporting begin.
         /// </summary>
         private DateTime _reportingBegin;
 
         /// <summary>
-        /// The reporting end.
+        ///     The reporting end.
         /// </summary>
         private DateTime _reportingEnd;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiMetadata"/> class.
+        ///     Initializes a new instance of the <see cref="EdiMetadata" /> class.
         /// </summary>
         /// <param name="receiverIdentification">
-        /// The receiver identification.
+        ///     The receiver identification.
         /// </param>
         /// <param name="dateOfPreparation">
-        /// The date of preparation.
+        ///     The date of preparation.
         /// </param>
         /// <param name="interchangeReference">
-        /// The interchange reference.
+        ///     The interchange reference.
         /// </param>
         /// <param name="applicationReference">
-        /// The application reference.
+        ///     The application reference.
         /// </param>
         /// <param name="reportingBegin">
-        /// The reporting begin.
+        ///     The reporting begin.
         /// </param>
         /// <param name="reportingEnd">
-        /// The reporting end.
+        ///     The reporting end.
         /// </param>
         /// <param name="isTest">
-        /// The is test.
+        ///     The is test.
         /// </param>
         public EdiMetadata(
             string receiverIdentification, 
@@ -124,10 +112,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             this._reportingEnd = reportingEnd;
             this._isTest = isTest;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the application reference.
@@ -251,21 +235,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Adds the index of the document.
+        ///     Adds the index of the document.
         /// </summary>
         /// <param name="pos">
-        /// The position.
+        ///     The position.
         /// </param>
         public void AddDocumentIndex(IEdiDocumentPosition pos)
         {
             this._documentPositions.Add(pos);
         }
-
-        #endregion
     }
 }

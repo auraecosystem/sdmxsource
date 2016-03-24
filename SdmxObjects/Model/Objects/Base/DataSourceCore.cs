@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataSourceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -42,58 +36,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The data source core.
+    ///     The data source core.
     /// </summary>
     [Serializable]
     public class DataSourceCore : SdmxStructureCore, IDataSource
     {
-        #region Fields
-
         /// <summary>
-        ///   The data url.
+        ///     The data url.
         /// </summary>
         private readonly Uri _dataUrl;
 
         /// <summary>
-        ///   The is rest datasource.
+        ///     The is rest datasource.
         /// </summary>
         private readonly bool _isRestDatasource;
 
         /// <summary>
-        ///   The is simple datasource.
+        ///     The is simple datasource.
         /// </summary>
         private readonly bool _isSimpleDatasource;
 
         /// <summary>
-        ///   The is web service datasource.
+        ///     The is web service datasource.
         /// </summary>
         private readonly bool _isWebServiceDatasource;
 
         /// <summary>
-        ///   The wadl url.
+        ///     The wadl url.
         /// </summary>
         private readonly Uri _wadlUrl;
 
         /// <summary>
-        ///   The wsdl url.
+        ///     The wsdl url.
         /// </summary>
         private readonly Uri _wsdlUrl;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceCore" /> class.
         /// </summary>
         /// <param name="datasource">
-        /// The datasource. 
+        ///     The datasource.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public DataSourceCore(IDataSourceMutableObject datasource, ISdmxStructure parent)
             : base(datasource, parent)
@@ -111,18 +96,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceCore" /> class.
         /// </summary>
         /// <param name="datasource">
-        /// The datasource. 
+        ///     The datasource.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(DatasourceType datasource, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
-            if (datasource.SimpleDatasource != null) 
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+
+            if (datasource.SimpleDatasource != null)
             {
                 this._isSimpleDatasource = true;
                 this._dataUrl = datasource.SimpleDatasource;
@@ -147,17 +138,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceCore" /> class.
         /// </summary>
         /// <param name="datasource">
-        /// The datasource. 
+        ///     The datasource.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(QueryableDataSourceType datasource, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+            
             this._isSimpleDatasource = false;
             this._isRestDatasource = datasource.isRESTDatasource;
             this._isWebServiceDatasource = datasource.isWebServiceDatasource;
@@ -168,18 +165,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceCore" /> class.
         /// </summary>
         /// <param name="datasource">
-        /// The datasource. 
+        ///     The datasource.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.QueryableDataSourceType datasource, ISdmxStructure parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.QueryableDataSourceType datasource, 
+            ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+
             this._isSimpleDatasource = false;
             this._isRestDatasource = datasource.isRESTDatasource;
             this._isWebServiceDatasource = datasource.isWebServiceDatasource;
@@ -190,13 +194,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceCore" /> class.
         /// </summary>
         /// <param name="simpleDatasoruce">
-        /// The simple datasoruce. 
+        ///     The simple datasoruce.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public DataSourceCore(string simpleDatasoruce, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
@@ -206,15 +210,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.Validate();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the data url.
+        ///     Gets the data url.
         /// </summary>
         public virtual Uri DataUrl
         {
@@ -225,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets a value indicating whether rest datasource.
+        ///     Gets a value indicating whether rest datasource.
         /// </summary>
         public virtual bool RESTDatasource
         {
@@ -236,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets a value indicating whether simple datasource.
+        ///     Gets a value indicating whether simple datasource.
         /// </summary>
         public virtual bool SimpleDatasource
         {
@@ -247,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the wadl url.
+        ///     Gets the wadl url.
         /// </summary>
         public virtual Uri WadlUrl
         {
@@ -258,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets a value indicating whether web service datasource.
+        ///     Gets a value indicating whether web service datasource.
         /// </summary>
         public virtual bool WebServiceDatasource
         {
@@ -269,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the wsdl url.
+        ///     Gets the wsdl url.
         /// </summary>
         public virtual Uri WsdlUrl
         {
@@ -279,12 +276,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        ///   The create mutable instance.
+        ///     The create mutable instance.
         /// </summary>
         /// <returns> The <see cref="IDataSourceMutableObject" /> . </returns>
         public virtual IDataSourceMutableObject CreateMutableInstance()
@@ -293,19 +286,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
-            
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataSource)sdmxObject;
@@ -346,15 +342,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
@@ -378,21 +367,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>The composites</returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            return new HashSet<ISdmxObject>();
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// The get url.
+        ///     The get url.
         /// </summary>
         /// <param name="urlString">
-        /// The url string. 
+        ///     The url string.
         /// </param>
         /// <returns>
-        /// The <see cref="Uri"/> . 
+        ///     The <see cref="Uri" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private static Uri GetUrl(string urlString)
         {
@@ -410,19 +408,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             return null;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES                           //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
-        /// <summary>
-        /// The get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-            return new HashSet<ISdmxObject>();
-        }
-
-        #endregion
     }
 }

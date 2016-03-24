@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IdentifiableTargetCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,41 +37,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 
     /// <summary>
-    ///   The identifiable target core.
+    ///     The identifiable target core.
     /// </summary>
-    [Serializable]
     public class IdentifiableTargetCore : ComponentCore, IIdentifiableTarget
     {
-        #region Fields
-
         /// <summary>
-        ///   The referenced structure type.
+        ///     The referenced structure type.
         /// </summary>
-        private SdmxStructureType referencedStructureType;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private SdmxStructureType _referencedStructureType;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableTargetCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
             : base(itemMutableObject, parent, false)
         {
-            this.referencedStructureType = itemMutableObject.ReferencedStructureType;
+            this._referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
             {
                 this.Validate();
@@ -93,25 +77,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableTargetCore" /> class.
         /// </summary>
         /// <param name="identifiableTargetType">
-        /// The identifiable target type. 
+        ///     The identifiable target type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         protected internal IdentifiableTargetCore(
-            IdentifiableObjectTargetType identifiableTargetType, IMetadataTarget parent)
+            IdentifiableObjectTargetType identifiableTargetType, 
+            IMetadataTarget parent)
             : base(
                 identifiableTargetType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.IdentifiableObjectTarget), 
-                parent,false)
+                parent, 
+                false)
         {
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
+            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
             try
             {
                 this.Validate();
@@ -122,25 +108,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the referenced structure type.
+        ///     Gets the referenced structure type.
         /// </summary>
         public virtual SdmxStructureType ReferencedStructureType
         {
             get
             {
-                return this.referencedStructureType;
+                return this._referencedStructureType;
             }
         }
-        
+
         /// <summary>
-        /// Gets the Urn
+        ///     Gets the Urn
         /// </summary>
-        public sealed override Uri Urn
+        public override sealed Uri Urn
         {
             get
             {
@@ -148,55 +130,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IIdentifiableTarget)sdmxObject;
-                if (this.referencedStructureType != that.ReferencedStructureType)
+                if (this._referencedStructureType != that.ReferencedStructureType)
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             // Sanity Check, make sure we can build both ways
-            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
+            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this._referencedStructureType);
+            this._referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
 
             if (this.LocalRepresentation == null)
             {
@@ -231,12 +199,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 }
             }
 
-            if (this.referencedStructureType == null)
+            if (this._referencedStructureType == null)
             {
-                throw new SdmxSemmanticException("Identifiable target is missing Target CategorisationStructure Type (objectType)");
+                throw new SdmxSemmanticException(
+                    "Identifiable target is missing Target CategorisationStructure Type (objectType)");
             }
         }
 
-        #endregion
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

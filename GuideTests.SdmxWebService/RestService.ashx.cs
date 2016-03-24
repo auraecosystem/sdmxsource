@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="RestService.ashx.cs" company="EUROSTAT">
 //   Date Created : 2015-05-14
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of GuideTests.SdmxWebService.
-// 
 //     GuideTests.SdmxWebService is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     GuideTests.SdmxWebService is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with GuideTests.SdmxWebService.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -69,7 +63,7 @@ namespace SdmxWebService
         /// <summary>
         /// The map that contains the known HTTP Accept header values and the corresponding <see cref="IDataFormat"/>
         /// </summary>
-        private readonly IDictionary<string, IDataFormat>  _acceptToDataFormats;
+        private readonly IDictionary<string, IDataFormat> _acceptToDataFormats;
 
         /// <summary>
         /// The map that contains the known HTTP Accept header values and the corresponding <see cref="IStructureFormat"/>
@@ -99,18 +93,22 @@ namespace SdmxWebService
             IStructureWriterManager structureWriterManager = new StructureWriterManager(new SdmxStructureWriterFactory() /*, add your factories here */);
 
             // a map between the HTTP Accept header value and the IDataFormat
-            this._acceptToDataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal) {
-                                                { "application/vnd.sdmx.genericdata+xml", this._genericV21Format },
-                                                { "application/xml", this._genericV21Format },
-                                                { "application/vnd.sdmx.structurespecificdata+xml", this._structureSpecificFormat },
-                                                /* 2. add new data formats here */ };
+            this._acceptToDataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal)
+                                            {
+                                                { "application/vnd.sdmx.genericdata+xml", this._genericV21Format }, 
+                                                { "application/xml", this._genericV21Format }, 
+                                                { "application/vnd.sdmx.structurespecificdata+xml", this._structureSpecificFormat }, 
+                                                /* 2. add new data formats here */
+                                            };
 
             // a map between the HTTP Accept header value and the IStructureFormat
             this._acceptToStructureFormats = new Dictionary<string, IStructureFormat>(StringComparer.Ordinal)
                                                  {
-                                                     { "application/vnd.sdmx.structure+xml", this._structureFormatv21 },
+                                                     { "application/vnd.sdmx.structure+xml", this._structureFormatv21 }, 
                                                      { "application/xml", this._structureFormatv21 }
-                                                    /* 2. add new structure formats here */ };
+                                                    
+                                                     /* 2. add new structure formats here */
+                                                 };
             
             // load the structures
             ISdmxObjects objects;
@@ -164,7 +162,7 @@ namespace SdmxWebService
 
         private KeyValuePair<string, IStructureFormat> GetStructureFormat(HttpRequest request)
         {
-            string [] accept = request.AcceptTypes;
+            string[] accept = request.AcceptTypes;
             if (accept != null)
             {
                 for (int i = 0; i < accept.Length; i++)
@@ -183,7 +181,7 @@ namespace SdmxWebService
 
         private KeyValuePair<string, IDataFormat> GetDataFormat(HttpRequest request) 
         {
-            string [] accept = request.AcceptTypes;
+            string[] accept = request.AcceptTypes;
             if (accept != null) {
                 for (int i = 0; i < accept.Length; i++) 
                 {

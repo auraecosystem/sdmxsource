@@ -1,37 +1,32 @@
 // -----------------------------------------------------------------------
 // <copyright file="OrganisationSchemeXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
+    using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -42,28 +37,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// </summary>
     public class OrganisationSchemeXmlBuilder : AbstractBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The organisation role xml bean builder.
         /// </summary>
         private readonly OrganisationRoleXmlBuilder _organisationRoleXmlBuilder = new OrganisationRoleXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="OrganisationSchemeType"/> from <paramref name="dataProviderSchemeBean"/>.
+        ///     Build <see cref="OrganisationSchemeType" /> from <paramref name="dataProviderSchemeBean" />.
         /// </summary>
         /// <param name="dataProviderSchemeBean">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="OrganisationSchemeType"/> from <paramref name="dataProviderSchemeBean"/> .
+        ///     The <see cref="OrganisationSchemeType" /> from <paramref name="dataProviderSchemeBean" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataProviderSchemeBean"/> is <see langword="null" />.</exception>
         public OrganisationSchemeType Build(IDataProviderScheme dataProviderSchemeBean)
         {
+            if (dataProviderSchemeBean == null)
+            {
+                throw new ArgumentNullException("dataProviderSchemeBean");
+            }
+
             OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataProviderSchemeBean);
             if (dataProviderSchemeBean.Items.Count > 0)
             {
@@ -76,17 +71,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     type.DataProvider.Add(this._organisationRoleXmlBuilder.Build(currentDc));
                 }
             }
+
             return builtObj;
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="dataConsumerScheme">
-        /// The data consumer scheme.
+        ///     The data consumer scheme.
         /// </param>
         /// <returns>
-        /// The <see cref="OrganisationSchemeType"/> .
+        ///     The <see cref="OrganisationSchemeType" /> .
         /// </returns>
         public OrganisationSchemeType Build(IDataConsumerScheme dataConsumerScheme)
         {
@@ -102,17 +98,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     dataConsumersType.DataConsumer.Add(this._organisationRoleXmlBuilder.Build(currentDc));
                 }
             }
+
             return builtObj;
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="agencySchemeBean">
-        /// The agency scheme bean.
+        ///     The agency scheme bean.
         /// </param>
         /// <returns>
-        /// The <see cref="OrganisationSchemeType"/> .
+        ///     The <see cref="OrganisationSchemeType" /> .
         /// </returns>
         public OrganisationSchemeType Build(IAgencyScheme agencySchemeBean)
         {
@@ -128,38 +125,43 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     type.Agency.Add(this._organisationRoleXmlBuilder.Build(currentBean));
                 }
             }
+
             return builtObj;
         }
 
         /// <summary>
         /// The build.
         /// </summary>
-        /// <param name="currentBean">
-        /// The organisation unit scheme object.
-        /// </param>
-        /// <returns>
-        /// The <see cref="OrganisationSchemeType"/> .
-        /// </returns>
+        /// <param name="currentBean">The organisation unit scheme object.</param>
+        /// <returns>The <see cref="OrganisationSchemeType" /> .</returns>
+        /// <exception cref="SdmxNotImplementedException">Not implemented.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="currentBean"/> is <see langword="null" />.</exception>
         public OrganisationSchemeType Build(IOrganisationUnitSchemeObject currentBean)
         {
-            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, SdmxStructureEnumType.OrganisationUnitScheme.GetType());
+            if (currentBean == null)
+            {
+                throw new ArgumentNullException("currentBean");
+            }
+
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported,  currentBean.StructureType.StructureType);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets organisation scheme type.
+        ///     Gets organisation scheme type.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="OrganisationSchemeType"/> .
+        ///     The <see cref="OrganisationSchemeType" /> .
         /// </returns>
         private OrganisationSchemeType GetOrganisationSchemeType(IMaintainableObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new OrganisationSchemeType();
 
             string value = buildFrom.AgencyId;
@@ -237,7 +239,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             return builtObj;
         }
-
-        #endregion
     }
 }

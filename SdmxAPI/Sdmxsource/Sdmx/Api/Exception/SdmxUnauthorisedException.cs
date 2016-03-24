@@ -1,39 +1,31 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxUnauthorisedException.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-
     #region Using Directives
 
     using System;
-    using System.Runtime.InteropServices;
     using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -41,25 +33,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #endregion
 
     /// <summary>
-    /// Access exception is a specialized form of SdmxException which 
-    /// has a fixed sDMX Exception type of SdmxErrorCodeEnumType.Unauthorised
+    ///     Access exception is a specialized form of SdmxException which
+    ///     has a fixed sDMX Exception type of Unauthorized
     /// </summary>
     [Serializable]
     public class SdmxUnauthorisedException : SdmxException
     {
         /// <summary>
-        /// The SDMX error code
+        ///     The SDMX error code
         /// </summary>
-        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.Unauthorised);
-
-        #region Constructors and Destructors
+        private static readonly SdmxErrorCode _sdmxErrorCode =
+            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.Unauthorised);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxUnauthorisedException"/> class. 
-        /// Creates Exception from an error Message
+        ///     Initializes a new instance of the <see cref="SdmxUnauthorisedException" /> class.
+        ///     Creates Exception from an error Message
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message
+        ///     The error message
         /// </param>
         public SdmxUnauthorisedException(string errorMessage)
             : base(errorMessage, _sdmxErrorCode)
@@ -67,13 +58,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxUnauthorisedException"/> class. 
+        ///     Initializes a new instance of the <see cref="SdmxUnauthorisedException" /> class.
         /// </summary>
         /// <param name="code">
-        /// The Exception code
+        ///     The Exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
         public SdmxUnauthorisedException(ExceptionCode code, params object[] args)
             : base(_sdmxErrorCode, code, args)
@@ -81,15 +72,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxUnauthorisedException"/> class. 
-        /// If the <paramref name="innerException"/> is a SdmxException - then the
-        /// error code will be used, if it is not, then InternalServerError will be used
+        ///     Initializes a new instance of the <see cref="SdmxUnauthorisedException" /> class.
+        ///     If the <paramref name="innerException" /> is a SdmxException - then the
+        ///     error code will be used, if it is not, then InternalServerError will be used
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message that explains the reason for the exception.
+        ///     The error message that explains the reason for the exception.
         /// </param>
         /// <param name="innerException">
-        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
+        ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
+        ///     exception is specified.
         /// </param>
         public SdmxUnauthorisedException(string errorMessage, Exception innerException)
             : base(innerException, _sdmxErrorCode, errorMessage)
@@ -97,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxUnauthorisedException"/> class. 
+        ///     Initializes a new instance of the <see cref="SdmxUnauthorisedException" /> class.
         /// </summary>
         public SdmxUnauthorisedException()
             : base(_sdmxErrorCode.ErrorString, _sdmxErrorCode)
@@ -105,31 +97,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxUnauthorisedException"/> class. 
+        ///     Initializes a new instance of the <see cref="SdmxUnauthorisedException" /> class.
         /// </summary>
         /// <param name="info">
-        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        ///     The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object data about the
+        ///     exception being thrown.
         /// </param>
         /// <param name="context">
-        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        ///     The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual information about the
+        ///     source or destination.
         /// </param>
         /// <exception cref="T:System.ArgumentNullException">
-        /// The <paramref name="info"/> parameter is null. 
+        ///     The <paramref name="info" /> parameter is null.
         /// </exception>
         /// <exception cref="T:System.Runtime.Serialization.SerializationException">
-        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        ///     The class name is null or <see cref="P:System.Exception.HResult" /> is zero (0).
         /// </exception>
         protected SdmxUnauthorisedException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }
-        #endregion
-
-
-        #region Public Properties
 
         /// <summary>
-        /// Gets the error type.
+        ///     Gets the error type.
         /// </summary>
         public override string ErrorType
         {
@@ -138,7 +128,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 return "Security Exception";
             }
         }
-
-        #endregion
     }
 }

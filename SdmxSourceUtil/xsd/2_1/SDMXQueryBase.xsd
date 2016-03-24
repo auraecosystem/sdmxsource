@@ -178,7 +178,7 @@
 	
 	<xs:simpleType name="MaintainableReturnDetailType">
 		<xs:annotation>
-			<xs:documentation>MaintainableReturnDetailType contains a sub set of the enumerations defined in the ReturnDetailType. Enumerations relating specifically to item schemes are not included</xs:documentation>
+			<xs:documentation>MaintainableReturnDetailType contains a sub set of The enumerationerations defined in the ReturnDetailType. Enumerations relating specifically to item schemes are not included</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="StructureReturnDetailType">
 			<xs:enumeration value="Stub"/>
@@ -435,7 +435,7 @@
 					</xs:element>
 					<xs:element name="Enumeration" type="common:ItemSchemeReferenceBaseType" minOccurs="0">
 						<xs:annotation>
-							<xs:documentation>Enumeration is used to query for a structure component based on the item scheme that is used as the enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).</xs:documentation>
+							<xs:documentation>Enumeration is used to query for a structure component based on the item scheme that is used as The enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).</xs:documentation>
 						</xs:annotation>
 					</xs:element>
 				</xs:sequence>

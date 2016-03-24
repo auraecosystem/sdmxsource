@@ -1,34 +1,30 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodeListReaderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
+
     using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
@@ -43,38 +39,38 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class CodeListReaderV2 : StructureReaderBaseV20
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodeListReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="CodeListReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public CodeListReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Codelist
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.CodeList))
             {
@@ -88,16 +84,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the CodeList element child elements
+        ///     Handles the CodeList element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICodelistMutableObject object
+        ///     The parent ICodelistMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ICodelistMutableObject parent, object localName)
         {
@@ -107,7 +103,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 var code = new CodeMutableCore();
                 code.Id = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.value, code.Id);
                 code.ParentCode = Helper.TrySetFromAttribute(
-                    this.Attributes, AttributeNameTable.parentCode, code.ParentCode);
+                    this.Attributes, 
+                    AttributeNameTable.parentCode, 
+                    code.ParentCode);
                 code.Urn = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.urn, code.Urn);
                 parent.AddItem(code);
                 actions = this.BuildElementActions(code, this.HandleAnnotableChildElements, this.HandleTextChildElement);
@@ -117,13 +115,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle the common text elements for <paramref name="code"/> based objects
+        ///     Handle the common text elements for <paramref name="code" /> based objects
         /// </summary>
         /// <param name="code">
-        /// The parent <see cref="ICodeMutableObject"/>
+        ///     The parent <see cref="ICodeMutableObject" />
         /// </param>
         /// <param name="localName">
-        /// The local name of the XML tag
+        ///     The local name of the XML tag
         /// </param>
         private void HandleTextChildElement(ICodeMutableObject code, object localName)
         {
@@ -134,11 +132,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
-        #endregion
-
         ///////// <summary>
         /////////     Initialize handlers based on parent type for Elements and element text
         ///////// </summary>
+
         //////private void InitializeTypeSwitch()
         //////{
         //////    // add element text handlers

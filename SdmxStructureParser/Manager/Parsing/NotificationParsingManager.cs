@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="NotificationParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -50,16 +44,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     /// </summary>
     public class NotificationParsingManager : BaseParsingManager, INotificationParsingManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(NotificationParsingManager));
-
-        #endregion
-
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NotificationParsingManager" /> class.
@@ -69,33 +57,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NotificationParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="NotificationParsingManager" /> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        ///     The sdmx schema.
         /// </param>
         internal NotificationParsingManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
         {
         }
 
-        #endregion
-
-        // TODO Test that there is a notification event in this message!
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Parses the XML that is retrieved from the URI to create a notification event.
+        ///     Parses the XML that is retrieved from the URI to create a notification event.
         ///     Makes sure the notification event is valid
         /// </summary>
         /// <param name="dataLocation">
-        /// The data location of the SDMX XML file
+        ///     The data location of the SDMX XML file
         /// </param>
         /// <returns>
-        /// The <see cref="INotificationEvent"/>.
+        ///     The <see cref="INotificationEvent" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
         public virtual INotificationEvent CreateNotificationEvent(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
             INotificationEvent notificationEvent;
 
@@ -135,7 +124,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             break;
                         default:
                             throw new SdmxNotImplementedException(
-                                ExceptionCode.Unsupported, "Parse NotificationEvent at version: " + schemaVersion);
+                                ExceptionCode.Unsupported, 
+                                "Parse NotificationEvent at version: " + schemaVersion);
                     }
                 }
             }
@@ -144,6 +134,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             return notificationEvent;
         }
 
-        #endregion
+        // TODO Test that there is a notification event in this message!
     }
 }

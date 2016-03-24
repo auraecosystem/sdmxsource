@@ -1,34 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataflowReaderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Globalization;
@@ -51,8 +46,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class DataflowReaderV2 : StructureReaderBaseV20
     {
-        #region Fields
-
         /// <summary>
         ///     The current category ids
         /// </summary>
@@ -68,56 +61,61 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private IReferenceInfo _currentReferenceInfo;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public DataflowReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Handle end element.
+        ///     Handle end element.
         /// </summary>
         /// <param name="localname">
-        /// The element local name.
+        ///     The element local name.
         /// </param>
         protected override void HandleEndElement(object localname)
         {
             if (NameTableCache.IsElement(localname, ElementNameTable.KeyFamilyRef))
             {
-                Debug.Assert(this._currentReferenceInfo != null, "_currentReferenceInfo is null.", "local name: {0}", localname);
+                Debug.Assert(
+                    this._currentReferenceInfo != null, 
+                    "_currentReferenceInfo is null.", 
+                    "local name: {0}", 
+                    localname);
                 Debug.Assert(this._currentDataflow != null, "_currentDataflow is null.", "local name: {0}", localname);
                 if (this._currentReferenceInfo != null && this._currentDataflow != null)
                 {
-                    this._currentDataflow.DataStructureRef = this._currentReferenceInfo.CreateReference(new string[] { });
+                    this._currentDataflow.DataStructureRef = this._currentReferenceInfo.CreateReference();
                 }
 
                 this._currentReferenceInfo = null;
             }
             else if (NameTableCache.IsElement(localname, ElementNameTable.CategoryRef))
             {
-                Debug.Assert(this._currentReferenceInfo != null, "_currentReferenceInfo is null.", "local name: {0}", localname);
+                Debug.Assert(
+                    this._currentReferenceInfo != null, 
+                    "_currentReferenceInfo is null.", 
+                    "local name: {0}", 
+                    localname);
                 Debug.Assert(this._currentDataflow != null, "_currentDataflow is null.", "local name: {0}", localname);
                 if (this._currentReferenceInfo != null && this._currentDataflow != null)
                 {
                     ICategorisationMutableObject categorisation = new CategorisationMutableCore();
                     categorisation.StructureReference = CreateReference(this._currentDataflow);
-                    categorisation.CategoryReference = this._currentReferenceInfo.CreateReference(this._currentCategoryIds.ToArray());
+                    categorisation.CategoryReference =
+                        this._currentReferenceInfo.CreateReference(this._currentCategoryIds.ToArray());
 
                     categorisation.AgencyId = this._currentDataflow.AgencyId;
-                    categorisation.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", categorisation.CategoryReference.GetHashCode(), categorisation.StructureReference.GetHashCode());
+                    categorisation.Id = string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "{0}_{1}", 
+                        categorisation.CategoryReference.GetHashCode(), 
+                        categorisation.StructureReference.GetHashCode());
 
                     categorisation.Names.AddAll(this._currentDataflow.Names);
 
@@ -131,20 +129,26 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Codelist
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.Dataflow))
             {
@@ -159,16 +163,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the CategoryID element child elements
+        ///     Handles the CategoryID element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent CategoryIDBean object
+        ///     The parent CategoryIDBean object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(List<string> parent, object localName)
         {
@@ -182,16 +186,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Dataflow element child elements
+        ///     Handles the Dataflow element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IDataflowMutableObject object
+        ///     The parent IDataflowMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IDataflowMutableObject parent, object localName)
         {
@@ -207,43 +211,49 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 IReferenceInfo reference = new ReferenceInfo(SdmxStructureEnumType.Category);
                 this._currentReferenceInfo = reference;
                 this._currentCategoryIds.Clear();
-                actions = this.AddReferenceAction(reference, this.HandleChildElementsCategory, this.HandleTextChildElementCategoryRef);
+                actions = this.AddReferenceAction(
+                    reference, 
+                    this.HandleChildElementsCategory, 
+                    this.HandleTextChildElementCategoryRef);
             }
 
             return actions;
         }
 
         /// <summary>
-        /// Handles the CategoryRef element child elements
+        ///     Handles the CategoryRef element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent CategoryRefBean object
+        ///     The parent CategoryRefBean object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElementsCategory(IReferenceInfo parent, object localName)
         {
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.CategoryID))
             {
-                actions = this.BuildElementActions(this._currentCategoryIds, this.HandleChildElements, this.HandleTextChildElement);
+                actions = this.BuildElementActions(
+                    this._currentCategoryIds, 
+                    this.HandleChildElements, 
+                    this.HandleTextChildElement);
             }
 
             return actions;
         }
 
         /// <summary>
-        /// Handle the text elements under CategoryID
+        ///     Handle the text elements under CategoryID
         /// </summary>
         /// <param name="parent">
-        /// The parent
+        ///     The parent
         /// </param>
         /// <param name="localName">
-        /// The local name of the XML tag
+        ///     The local name of the XML tag
         /// </param>
         private void HandleTextChildElement(List<string> parent, object localName)
         {
@@ -254,13 +264,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// The handle text child element.
+        ///     The handle text child element.
         /// </summary>
         /// <param name="categoryRef">
-        /// The category ref.
+        ///     The category ref.
         /// </param>
         /// <param name="localName">
-        /// The local name.
+        ///     The local name.
         /// </param>
         private void HandleTextChildElementCategoryRef(IReferenceInfo categoryRef, object localName)
         {
@@ -283,13 +293,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the KeyFamily Ref element child elements
+        ///     Handles the KeyFamily Ref element child elements
         /// </summary>
         /// <param name="refBean">
-        /// The parent reference object
+        ///     The parent reference object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElementKeyFamily(IReferenceInfo refBean, object localName)
         {
@@ -302,8 +312,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 refBean.AgencyId = this.Text;
             }
         }
-
-        #endregion
 
         /////// <summary>
         ///////     Initialize handlers based on parent type for Elements and element text

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="IAdvancedSdmxMutableObjectRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-11
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -52,364 +46,409 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     /// </summary>
     public interface IAdvancedSdmxMutableObjectRetrievalManager
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets a single Agency Scheme, this expects the ref object either to contain
+        ///     Gets a single Agency Scheme, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IAgencySchemeMutableObject"/> .
+        ///     The <see cref="IAgencySchemeMutableObject" /> .
         /// </returns>
-        IAgencySchemeMutableObject GetMutableAgencyScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IAgencySchemeMutableObject GetMutableAgencyScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets AgencySchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets AgencySchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single Categorisation, this expects the ref object either to contain
+        ///     Gets a single Categorisation, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategorisationMutableObject"/> .
+        ///     The <see cref="ICategorisationMutableObject" /> .
         /// </returns>
-        ICategorisationMutableObject GetMutableCategorisation(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ICategorisationMutableObject GetMutableCategorisation(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single CategoryScheme , this expects the ref object either to contain
+        ///     Gets a single CategoryScheme , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategorySchemeMutableObject"/> .
+        ///     The <see cref="ICategorySchemeMutableObject" /> .
         /// </returns>
-        ICategorySchemeMutableObject GetMutableCategoryScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ICategorySchemeMutableObject GetMutableCategoryScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single CodeList , this expects the ref object either to contain
+        ///     Gets a single CodeList , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ICodelistMutableObject"/> .
+        ///     The <see cref="ICodelistMutableObject" /> .
         /// </returns>
-        ICodelistMutableObject GetMutableCodelist(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ICodelistMutableObject GetMutableCodelist(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICodelistMutableObject> GetMutableCodelistObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICodelistMutableObject> GetMutableCodelistObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single ConceptScheme , this expects the ref object either to contain
+        ///     Gets a single ConceptScheme , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IConceptSchemeMutableObject"/> .
+        ///     The <see cref="IConceptSchemeMutableObject" /> .
         /// </returns>
-        IConceptSchemeMutableObject GetMutableConceptScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IConceptSchemeMutableObject GetMutableConceptScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Returns a single Content Constraint, this expects the ref object either to contain
+        ///     Returns a single Content Constraint, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The Content constraint.
+        ///     The Content constraint.
         /// </returns>
-        IContentConstraintMutableObject GetMutableContentConstraint(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IContentConstraintMutableObject GetMutableContentConstraint(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or
+        ///     Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or
         ///     has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
         /// </summary>
         /// <param name="complexRef">
-        /// the reference object defining the search parameters, can be empty or null
+        ///     the reference object defining the search parameters, can be empty or null
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of objects that match the search criteria
+        ///     list of objects that match the search criteria
         /// </returns>
-        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single data consumer scheme, this expects the ref object either to contain
+        ///     Gets a single data consumer scheme, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataConsumerSchemeMutableObject"/> .
+        ///     The <see cref="IDataConsumerSchemeMutableObject" /> .
         /// </returns>
-        IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single Data Provider Scheme, this expects the ref object either to contain
+        ///     Gets a single Dataflow , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataProviderSchemeMutableObject"/> .
+        ///     The <see cref="IDataflowMutableObject" /> .
         /// </returns>
-        IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataflowMutableObject GetMutableDataflow(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets DataProviderSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="complexRef">
+        ///     The reference object defining the search parameters.
+        /// </param>
+        /// <param name="returnDetail">
+        ///     The return Detail.
+        /// </param>
+        /// <returns>
+        ///     list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
+
+        /// <summary>
+        ///     Gets a single Data Provider Scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="complexRef">
+        ///     The reference object defining the search parameters.
+        /// </param>
+        /// <param name="returnDetail">
+        ///     The return Detail.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IDataProviderSchemeMutableObject" /> .
+        /// </returns>
+        IDataProviderSchemeMutableObject GetMutableDataProviderScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
+
+        /// <summary>
+        ///     Gets DataProviderSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single DataStructure.
+        ///     Gets a single DataStructure.
         ///     This expects the ref object either to contain a URN or all the attributes required to uniquely identify the object.
         ///     If version information is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataStructureMutableObject"/> .
+        ///     The <see cref="IDataStructureMutableObject" /> .
         /// </returns>
-        IDataStructureMutableObject GetMutableDataStructure(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataStructureMutableObject GetMutableDataStructure(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all dataStructureObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single Dataflow , this expects the ref object either to contain
+        ///     Gets a single HierarchicCodeList , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataflowMutableObject"/> .
+        ///     The <see cref="IHierarchicalCodelistMutableObject" /> .
         /// </returns>
-        IDataflowMutableObject GetMutableDataflow(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
-        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
-        /// </summary>
-        /// <param name="complexRef">
-        /// The reference object defining the search parameters.
-        /// </param>
-        /// <param name="returnDetail">
-        /// The return Detail.
-        /// </param>
-        /// <returns>
-        /// list of sdmxObjects that match the search criteria
-        /// </returns>
-        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
-
-        /// <summary>
-        /// Gets a single HierarchicCodeList , this expects the ref object either to contain
-        ///     a URN or all the attributes required to uniquely identify the object.  If version information
-        ///     is missing then the latest version is assumed.
-        /// </summary>
-        /// <param name="complexRef">
-        /// The reference object defining the search parameters.
-        /// </param>
-        /// <param name="returnDetail">
-        /// The return Detail.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IHierarchicalCodelistMutableObject"/> .
-        /// </returns>
-        IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
-
-        /// <summary>
-        /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        ///     <p/>
+        ///     Gets a set of maintainable objects which includes the maintainable being queried for, defined by the
+        ///     StructureQueryObject parameter.
+        ///     <p />
         ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
         /// <param name="complexRef">
-        /// The complex Ref.
+        ///     The complex Ref.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IMaintainableMutableObject"/> .
+        ///     The <see cref="IMaintainableMutableObject" /> .
         /// </returns>
-        IMaintainableMutableObject GetMutableMaintainable(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IMaintainableMutableObject GetMutableMaintainable(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         ///// <summary>
         ///// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
@@ -424,236 +463,262 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         // ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query);
 
         /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
+        ///     Gets a set of maintainable objects which includes the maintainable being queried for, defined by the
+        ///     StructureQueryObject parameter.
         /// </summary>
-        /// <param name="complexRef">
-        /// The complex Ref.
-        /// </param>
-        /// <param name="returnDetaiy">
-        /// The return Detaiy.
-        /// </param>
+        /// <param name="complexRef">The complex Ref.</param>
+        /// <param name="returnDetaiy">The return Detail.</param>
         /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
+        ///     The <see cref="ISet{IMaintainableMutableObject}" /> .
         /// </returns>
-        ISet<IMaintainableMutableObject> GetMutableMaintainables(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetaiy);
+        ISet<IMaintainableMutableObject> GetMutableMaintainables(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetaiy);
 
         /// <summary>
-        /// Gets a single MetadataStructure , this expects the ref object either to contain
+        ///     Gets a single Metadataflow , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
+        ///     The <see cref="IMetadataFlowMutableObject" /> .
         /// </returns>
-        IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IMetadataFlowMutableObject GetMutableMetadataflow(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
-        ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
-        /// </summary>
-        /// <param name="complexRef">
-        /// The reference object defining the search parameters.
-        /// </param>
-        /// <param name="returnDetail">
-        /// The return Detail.
-        /// </param>
-        /// <returns>
-        /// list of sdmxObjects that match the search criteria
-        /// </returns>
-        ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
-
-        /// <summary>
-        /// Gets a single Metadataflow , this expects the ref object either to contain
-        ///     a URN or all the attributes required to uniquely identify the object.  If version information
-        ///     is missing then the latest version is assumed.
-        /// </summary>
-        /// <param name="complexRef">
-        /// The reference object defining the search parameters.
-        /// </param>
-        /// <param name="returnDetail">
-        /// The return Detail.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMetadataFlowMutableObject"/> .
-        /// </returns>
-        IMetadataFlowMutableObject GetMutableMetadataflow(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
-
-        /// <summary>
-        /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a single organization scheme, this expects the ref object either to contain
+        ///     Gets a single MetadataStructure , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
+        ///     The <see cref="IMetadataStructureDefinitionMutableObject" /> .
         /// </returns>
-        IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets OrganisationUnitSchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
+        /// </summary>
+        /// <param name="complexRef">
+        ///     The reference object defining the search parameters.
+        /// </param>
+        /// <param name="returnDetail">
+        ///     The return Detail.
+        /// </param>
+        /// <returns>
+        ///     list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
+
+        /// <summary>
+        ///     Gets a single organization scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="complexRef">
+        ///     The reference object defining the search parameters.
+        /// </param>
+        /// <param name="returnDetail">
+        ///     The return Detail.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IOrganisationUnitSchemeMutableObject" /> .
+        /// </returns>
+        IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
+
+        /// <summary>
+        ///     Gets OrganisationUnitSchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null
+        ///     or
         ///     has no attributes set, then this will be interpreted as a search for all OrganisationUnitSchemeMutableObject
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a process @object, this expects the ref object either to contain
+        ///     Gets a process @object, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IProcessMutableObject"/> .
+        ///     The <see cref="IProcessMutableObject" /> .
         /// </returns>
-        IProcessMutableObject GetMutableProcessObject(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IProcessMutableObject GetMutableProcessObject(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IProcessMutableObject> GetMutableProcessObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IProcessMutableObject> GetMutableProcessObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Returns a provision agreement bean, this expects the ref object to contain
+        ///     Returns a provision agreement bean, this expects the ref object to contain
         ///     all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        IProvisionAgreementMutableObject GetMutableProvisionAgreement(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IProvisionAgreementMutableObject GetMutableProvisionAgreement(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or
+        ///     Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or
         ///     has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
         /// </summary>
         /// <param name="complexRef">
-        /// the reference object defining the search parameters, can be empty or null
+        ///     the reference object defining the search parameters, can be empty or null
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of objects that match the search criteria
+        ///     list of objects that match the search criteria
         /// </returns>
-        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a reporting taxonomy @object, this expects the ref object either to contain
+        ///     Gets a reporting taxonomy @object, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IReportingTaxonomyMutableObject"/> .
+        ///     The <see cref="IReportingTaxonomyMutableObject" /> .
         /// </returns>
-        IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets a structure set @object, this expects the ref object either to contain
+        ///     Gets a structure set @object, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureSetMutableObject"/> .
+        ///     The <see cref="IStructureSetMutableObject" /> .
         /// </returns>
-        IStructureSetMutableObject GetMutableStructureSet(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
+        IStructureSetMutableObject GetMutableStructureSet(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
-        /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all StructureSetObjects
         /// </summary>
         /// <param name="complexRef">
-        /// The reference object defining the search parameters.
+        ///     The reference object defining the search parameters.
         /// </param>
         /// <param name="returnDetail">
-        /// The return Detail.
+        ///     The return Detail.
         /// </param>
         /// <returns>
-        /// list of sdmxObjects that match the search criteria
+        ///     list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
-
-        #endregion
+        ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(
+            IComplexStructureReferenceObject complexRef, 
+            ComplexStructureQueryDetail returnDetail);
     }
 }

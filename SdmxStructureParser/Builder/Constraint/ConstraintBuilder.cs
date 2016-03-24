@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -49,82 +43,76 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
     /// </summary>
     public class ConstraintBuilder : IConstraintBuilder
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build constraint.
+        ///     Build constraint.
         /// </summary>
         /// <param name="dataReaderEngine">
-        /// The data reader engine.
+        ///     The data reader engine.
         /// </param>
         /// <param name="attachment">
-        /// The attachment.
+        ///     The attachment.
         /// </param>
         /// <param name="dataSourceAttachment">
-        /// The data source attachment.
+        ///     The data source attachment.
         /// </param>
         /// <param name="indexAttributes">
-        /// The index attributes.
+        ///     The index attributes.
         /// </param>
         /// <param name="indexDataset">
-        /// The index dataset.
+        ///     The index dataset.
         /// </param>
         /// <param name="indexReportingPeriod">
-        /// The index reporting period.
+        ///     The index reporting period.
         /// </param>
         /// <param name="indexTimeSeries">
-        /// The index time series.
+        ///     The index time series.
         /// </param>
         /// <param name="definingDataPresent">
-        /// The defining data present.
+        ///     The defining data present.
         /// </param>
         /// <param name="refParameters">
-        /// The ref parameters.
+        ///     The ref parameters.
         /// </param>
         /// <returns>
-        /// The <see cref="IContentConstraintObject"/>.
+        ///     The <see cref="IContentConstraintObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataReaderEngine"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset</exception>
         public virtual IContentConstraintObject BuildConstraint(
-            IDataReaderEngine dataReaderEngine,
-            IStructureReference attachment,
-            IDataSource dataSourceAttachment,
-            bool indexAttributes,
-            bool indexDataset,
-            bool indexReportingPeriod,
-            bool indexTimeSeries,
-            bool definingDataPresent,
+            IDataReaderEngine dataReaderEngine, 
+            IStructureReference attachment, 
+            IDataSource dataSourceAttachment, 
+            bool indexAttributes, 
+            bool indexDataset, 
+            bool indexReportingPeriod, 
+            bool indexTimeSeries, 
+            bool definingDataPresent, 
             IMaintainableRefObject refParameters)
         {
-            dataReaderEngine.Reset();
-
-            // TODO Should it check if there is more then one dataset in the datasource
-            if (!dataReaderEngine.MoveNextDataset())
+            if (dataReaderEngine == null)
             {
-                throw new SdmxSemmanticException(
-                    "Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset");
+                throw new ArgumentNullException("dataReaderEngine");
             }
 
-            if (!indexAttributes && !indexDataset && !indexReportingPeriod && !indexTimeSeries)
+            if (refParameters == null)
+            {
+                throw new ArgumentNullException("refParameters");
+            }
+
+            dataReaderEngine.Reset();
+
+            MoveNextDataset(dataReaderEngine);
+
+            if (HasIndex(indexAttributes, indexDataset, indexReportingPeriod, indexTimeSeries))
             {
                 return null;
             }
 
             IDatasetHeader header = dataReaderEngine.CurrentDatasetHeader;
-            if (indexTimeSeries && !header.Timeseries)
-            {
-                throw new SdmxSemmanticException(
-                    "Can not index time series for registered datasource, the data retrieved from the datasource is not time series");
-            }
+            ValidateTimeIndex(indexTimeSeries, header);
 
             // Create mutable Maintainable
-            IContentConstraintMutableObject mutableBean = new ContentConstraintMutableCore();
-            mutableBean.AgencyId = refParameters.AgencyId;
-            mutableBean.Id = refParameters.MaintainableId;
-            mutableBean.Version = refParameters.Version;
-            mutableBean.AddName("en", "Generated Constraint");
-            mutableBean.AddDescription("en", "Constraint built from dataset");
-            mutableBean.IsDefiningActualDataPresent = true;
-            mutableBean.ConstraintAttachment = BuildAttachement(attachment);
+            var mutableBean = BuildContentConstraintMutableObject(attachment, refParameters);
 
             IConstraintDataKeySetMutableObject dataKeySet = null;
 
@@ -202,6 +190,94 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                 }
             }
 
+            CreateIndex(indexAttributes, indexDataset, mutableBean, attributeMap, cubeRegionMap);
+
+            if (indexReportingPeriod && reportFrom != null)
+            {
+                IReferencePeriodMutableObject refPeriodMutable = new ReferencePeriodMutableCore();
+                refPeriodMutable.EndTime = reportTo.Value;
+                refPeriodMutable.StartTime = reportFrom.Value;
+                mutableBean.ReferencePeriod = refPeriodMutable;
+            }
+
+            return mutableBean.ImmutableInstance;
+        }
+
+        /// <summary>
+        /// Builds the content constraint mutable object.
+        /// </summary>
+        /// <param name="attachment">The attachment.</param>
+        /// <param name="refParameters">The reference parameters.</param>
+        /// <returns>The <see cref="IContentConstraintMutableObject"/></returns>
+        private static IContentConstraintMutableObject BuildContentConstraintMutableObject(IStructureReference attachment, IMaintainableRefObject refParameters)
+        {
+            IContentConstraintMutableObject mutableBean = new ContentConstraintMutableCore();
+            mutableBean.AgencyId = refParameters.AgencyId;
+            mutableBean.Id = refParameters.MaintainableId;
+            mutableBean.Version = refParameters.Version;
+            mutableBean.AddName("en", "Generated Constraint");
+            mutableBean.AddDescription("en", "Constraint built from dataset");
+            mutableBean.IsDefiningActualDataPresent = true;
+            mutableBean.ConstraintAttachment = BuildAttachement(attachment);
+            return mutableBean;
+        }
+
+        /// <summary>
+        /// Validates the index of the time.
+        /// </summary>
+        /// <param name="indexTimeSeries">if set to <c>true</c> [index time series].</param>
+        /// <param name="header">The header.</param>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered data source, the data retrieved from the data source is not time series</exception>
+        private static void ValidateTimeIndex(bool indexTimeSeries, IDatasetHeader header)
+        {
+            if (indexTimeSeries && !header.Timeseries)
+            {
+                throw new SdmxSemmanticException("Can not index time series for registered datasource, the data retrieved from the datasource is not time series");
+            }
+        }
+
+        /// <summary>
+        /// Determines whether the specified index attributes has index.
+        /// </summary>
+        /// <param name="indexAttributes">if set to <c>true</c> [index attributes].</param>
+        /// <param name="indexDataset">if set to <c>true</c> [index dataset].</param>
+        /// <param name="indexReportingPeriod">if set to <c>true</c> [index reporting period].</param>
+        /// <param name="indexTimeSeries">if set to <c>true</c> [index time series].</param>
+        /// <returns><c>true</c> if the specified index attributes has index; otherwise, <c>false</c>.</returns>
+        private static bool HasIndex(bool indexAttributes, bool indexDataset, bool indexReportingPeriod, bool indexTimeSeries)
+        {
+            if (!indexAttributes && !indexDataset && !indexReportingPeriod && !indexTimeSeries)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Moves the next dataset.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine.</param>
+        /// <exception cref="SdmxSemmanticException">Can not index time series for registered data source, the data retrieved from the data source does not contain a dataset</exception>
+        private static void MoveNextDataset(IDataReaderEngine dataReaderEngine)
+        {
+            // TODO Should it check if there is more then one dataset in the datasource
+            if (!dataReaderEngine.MoveNextDataset())
+            {
+                throw new SdmxSemmanticException("Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset");
+            }
+        }
+
+        /// <summary>
+        /// Creates the index.
+        /// </summary>
+        /// <param name="indexAttributes">if set to <c>true</c> [index attributes].</param>
+        /// <param name="indexDataset">if set to <c>true</c> [index dataset].</param>
+        /// <param name="mutableBean">The mutable bean.</param>
+        /// <param name="attributeMap">The attribute map.</param>
+        /// <param name="cubeRegionMap">The cube region map.</param>
+        private static void CreateIndex(bool indexAttributes, bool indexDataset, IContentConstraintMutableObject mutableBean, IDictionary<string, ISet<string>> attributeMap, IDictionary<string, ISet<string>> cubeRegionMap)
+        {
             if (indexAttributes || indexDataset)
             {
                 ICubeRegionMutableObject cubeRegionMutableBean = new CubeRegionMutableCore();
@@ -216,30 +292,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                     CreateKeyValues(cubeRegionMap, cubeRegionMutableBean.KeyValues);
                 }
             }
-
-            if (indexReportingPeriod && reportFrom != null && reportTo.HasValue)
-            {
-                IReferencePeriodMutableObject refPeriodMutable = new ReferencePeriodMutableCore();
-                refPeriodMutable.EndTime = reportTo.Value;
-                refPeriodMutable.StartTime = reportFrom.Value;
-                mutableBean.ReferencePeriod = refPeriodMutable;
-            }
-
-            return mutableBean.ImmutableInstance;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build attachment.
+        ///     Build attachment.
         /// </summary>
         /// <param name="attachment">
-        /// The attachment.
+        ///     The attachment.
         /// </param>
         /// <returns>
-        /// The <see cref="IConstraintAttachmentMutableObject"/>.
+        ///     The <see cref="IConstraintAttachmentMutableObject" />.
         /// </returns>
         private static IConstraintAttachmentMutableObject BuildAttachement(IStructureReference attachment)
         {
@@ -249,16 +311,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         }
 
         /// <summary>
-        /// The create key values.
+        ///     The create key values.
         /// </summary>
         /// <param name="cubeRegionMap">
-        /// The cube region map.
+        ///     The cube region map.
         /// </param>
         /// <param name="populateMap">
-        /// The populate map.
+        ///     The populate map.
         /// </param>
         private static void CreateKeyValues(
-            IDictionary<string, ISet<string>> cubeRegionMap, ICollection<IKeyValuesMutable> populateMap)
+            IDictionary<string, ISet<string>> cubeRegionMap, 
+            ICollection<IKeyValuesMutable> populateMap)
         {
             foreach (var currentConcept in cubeRegionMap)
             {
@@ -270,16 +333,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         }
 
         /// <summary>
-        /// Store key values on map.
+        ///     Store key values on map.
         /// </summary>
         /// <param name="keyValues">
-        /// The key value list.
+        ///     The key value list.
         /// </param>
         /// <param name="cubeRegionMap">
-        /// The cube region map.
+        ///     The cube region map.
         /// </param>
         private static void StoreKeyValuesOnMap(
-            IEnumerable<IKeyValue> keyValues, IDictionary<string, ISet<string>> cubeRegionMap)
+            IEnumerable<IKeyValue> keyValues, 
+            IDictionary<string, ISet<string>> cubeRegionMap)
         {
             /* foreach */
             foreach (IKeyValue kv in keyValues)
@@ -294,7 +358,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                 valuesForConcept.Add(kv.Code);
             }
         }
-
-        #endregion
     }
 }

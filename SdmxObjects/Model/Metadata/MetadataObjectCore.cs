@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="MetadataObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,127 +37,127 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The metadata object core.
+    ///     The metadata object core.
     /// </summary>
     [Serializable]
     public class MetadataObjectCore : SdmxObjectCore, IMetadata
     {
-        #region Fields
-
         /// <summary>
-        ///   The iheader.
+        ///     The iheader.
         /// </summary>
-        private readonly IHeader header;
+        private readonly IHeader _header;
 
         /// <summary>
-        ///   The metadata sets.
+        ///     The metadata sets.
         /// </summary>
-        private readonly IList<IMetadataSet> metadataSets;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IList<IMetadataSet> _metadataSets;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataObjectCore" /> class.
         /// </summary>
         /// <param name="metadata">
-        /// The metadata. 
+        ///     The metadata.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="metadata"/> is <see langword="null" />.</exception>
         public MetadataObjectCore(GenericMetadata metadata)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataDocument), null)
         {
-            this.metadataSets = new List<IMetadataSet>();
+            if (metadata == null)
+            {
+                throw new ArgumentNullException("metadata");
+            }
 
-            this.header = new HeaderImpl(metadata.Content.Header);
+            this._metadataSets = new List<IMetadataSet>();
+
+            this._header = new HeaderImpl(metadata.Content.Header);
 
             foreach (MetadataSetType metadataset in metadata.Content.DataSet)
             {
-                this.metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
+                this._metadataSets.Add(new MetadataSetObjectCore(this, metadataset));
             }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataObjectCore" /> class.
         /// </summary>
         /// <param name="metadataSets">
-        /// The metadata. 
+        ///     The metadata.
         /// </param>
         public MetadataObjectCore(ICollection<IMetadataSet> metadataSets)
-            :base (SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataDocument), null)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataDocument), null)
         {
-		
-		   if(metadataSets != null)
-           {
-			   this.metadataSets.AddAll(metadataSets);
-		   }
-	    }
-
-        #endregion
-
-        #region Public Properties
+            if (metadataSets != null)
+            {
+                this._metadataSets.AddAll(metadataSets);
+            }
+        }
 
         /// <summary>
-        ///   Gets the header.
+        ///     Gets the header.
         /// </summary>
         public virtual IHeader Header
         {
             get
             {
-                return this.header;
+                return this._header;
             }
         }
 
         /// <summary>
-        ///   Gets the metadata set.
+        ///     Gets the metadata set.
         /// </summary>
         public virtual IList<IMetadataSet> MetadataSet
         {
             get
             {
-                return this.metadataSets;
+                return this._metadataSets;
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                IMetadata that = (IMetadata)sdmxObject;
+                if (!this.Equivalent(this._metadataSets, that.MetadataSet, includeFinalProperties))
+                {
+                    return false;
+                }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-	   ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-	   ///////////////////////////////////////////////////////////////////////////////////////////////////
-	
-	   public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
-       {
-           if (sdmxObject == null)
-           {
-			  return false;
-		   }
+                return this.DeepEqualsInternal(that);
+            }
 
-           if (sdmxObject.StructureType == this.StructureType)
-           {
-			  IMetadata that = (IMetadata) sdmxObject;
-			  if(!base.Equivalent(this.metadataSets, that.MetadataSet, includeFinalProperties))
-              {
-				 return false;
-			  }
+            return false;
+        }
 
-			return base.DeepEqualsInternal(that, includeFinalProperties);
-		}
-
-		return false;
-	}
-
-  	    ///////////////////////////////////////////////////////////////////////////////////////////////////
- 	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
- 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>The set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            base.AddToCompositeSet(metadataSets, composites);
+            this.AddToCompositeSet(this._metadataSets, composites);
             return composites;
         }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
     }
 }

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="NameableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,11 +26,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
-    using System.Xml.Serialization;
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -44,52 +37,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    ///   The nameable core.
+    ///     The nameable core.
     /// </summary>
     [Serializable]
     public abstract class NameableCore : IdentifiableCore, INameableObject
     {
-        #region Fields
-
         /// <summary>
-        /// The _log
+        ///     The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(NameableCore));
 
         /// <summary>
-        ///   The description.
+        ///     The description.
         /// </summary>
-        private IList<ITextTypeWrapper> description;
+        private readonly IList<ITextTypeWrapper> _description;
 
         /// <summary>
-        ///   The name.
+        ///     The name.
         /// </summary>
-        protected IList<ITextTypeWrapper> name;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
+        private IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableCore"/> class.
+        ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The itemMutableObject. 
+        ///     The itemMutableObject.
         /// </param>
-        protected internal NameableCore(INameableObject agencyScheme)
+        protected internal NameableCore([ValidatedNotNull]INameableObject agencyScheme)
             : base(agencyScheme)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = agencyScheme.Names;
+            this._description = new List<ITextTypeWrapper>();
+            this._name = agencyScheme.Names;
             this.ValidateNameableAttributes();
         }
 
@@ -98,19 +82,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableCore"/> class.
+        ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The itemMutableObject. 
+        ///     The itemMutableObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        protected internal NameableCore(INameableMutableObject itemMutableObject, IIdentifiableObject parent)
+        protected internal NameableCore([ValidatedNotNull]INameableMutableObject itemMutableObject, IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
+            this._description = new List<ITextTypeWrapper>();
 
             if (itemMutableObject.Names != null)
             {
@@ -118,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
                     {
-                        this.name.Add(new TextTypeWrapperImpl(mutable, this));
+                        this._name.Add(new TextTypeWrapperImpl(mutable, this));
                     }
                 }
             }
@@ -129,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (!string.IsNullOrWhiteSpace(mutable0.Value))
                     {
-                        this.description.Add(new TextTypeWrapperImpl(mutable0, this));
+                        this._description.Add(new TextTypeWrapperImpl(mutable0, this));
                     }
                 }
             }
@@ -164,24 +152,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableCore"/> class.
+        ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from. 
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        protected NameableCore(NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+        protected NameableCore([ValidatedNotNull]NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
-            this.description = TextTypeUtil.WrapTextTypeV21(createdFrom.Description, this);
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
+            this._description = TextTypeUtil.WrapTextTypeV21(createdFrom.Description, this);
             this.ValidateNameableAttributes();
         }
 
@@ -190,34 +177,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableCore"/> class.
+        ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        /// The created from. 
-        /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="uri">
-        /// The uri. 
+        ///     The uri.
         /// </param>
         /// <param name="name0">
-        /// The name 0. 
+        ///     The name 0.
         /// </param>
         /// <param name="description1">
-        /// The description 1. 
+        ///     The description 1.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type. 
+        ///     The annotations type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected NameableCore(
-            IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
             Uri uri, 
@@ -225,12 +208,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description1, 
             AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, annotationsType, parent)
+            : base(structureType, id, uri, annotationsType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV2(name0, this);
-            this.description = TextTypeUtil.WrapTextTypeV2(description1, this);
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV2(name0, this);
+            this._description = TextTypeUtil.WrapTextTypeV2(description1, this);
             this.ValidateNameableAttributes();
         }
 
@@ -239,140 +221,118 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableCore"/> class.
+        ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        /// The created from. 
-        /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="uri">
-        /// The uri. 
+        ///     The uri.
         /// </param>
         /// <param name="name0">
-        /// The name 0. 
+        ///     The name 0.
         /// </param>
         /// <param name="description1">
-        /// The description 1. 
+        ///     The description 1.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type. 
+        ///     The annotations type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        protected NameableCore(
-            IXmlSerializable createdFrom, 
-            SdmxStructureType structureType, 
+        protected NameableCore(SdmxStructureType structureType, 
             string id, 
             Uri uri, 
-            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> name0, 
-            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> description1, 
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType annotationsType, 
+            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name0, 
+            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> description1, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 
             IIdentifiableObject parent)
-            : base(createdFrom, structureType, id, uri, annotationsType, parent)
+            : base(structureType, id, uri, annotationsType, parent)
         {
-            this.name = new List<ITextTypeWrapper>();
-            this.description = new List<ITextTypeWrapper>();
-            this.name = TextTypeUtil.WrapTextTypeV1(name0, this);
-            this.description = TextTypeUtil.WrapTextTypeV1(description1, this);
+            this._description = new List<ITextTypeWrapper>();
+            this._name = TextTypeUtil.WrapTextTypeV1(name0, this);
+            this._description = TextTypeUtil.WrapTextTypeV1(description1, this);
             this.ValidateNameableAttributes();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the all text types.
+        ///     Gets the all text types.
         /// </summary>
         public override IList<ITextTypeWrapper> AllTextTypes
         {
             get
             {
                 IList<ITextTypeWrapper> returnList = base.AllTextTypes;
-                this.name.AddAll(returnList);
-                this.description.AddAll(returnList);
+                this._name.AddAll(returnList);
+                this._description.AddAll(returnList);
                 return returnList;
             }
         }
 
         /// <summary>
-        ///   Gets the description.
+        ///     Gets the description.
         /// </summary>
         public virtual string Description
         {
             get
             {
                 // HACK This does not work properly
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this.description);
+                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this._description);
                 return (ttw == null) ? null : ttw.Value;
             }
         }
 
         /// <summary>
-        ///   Gets the descriptions.
+        ///     Gets the descriptions.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Descriptions
         {
             get
             {
-                return new List<ITextTypeWrapper>(this.description);
+                return new List<ITextTypeWrapper>(this._description);
             }
         }
 
         /// <summary>
-        ///   Gets the name.
+        ///     Gets the name.
         /// </summary>
         public virtual string Name
         {
             get
             {
                 // HACK This does not work properly
-                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this.name);
+                ITextTypeWrapper ttw = TextTypeUtil.GetDefaultLocale(this._name);
                 return (ttw == null) ? null : ttw.Value;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the names.
+        ///     Gets the names.
         /// </summary>
         public IList<ITextTypeWrapper> Names
         {
             get
             {
-                return new ReadOnlyCollection<ITextTypeWrapper>(this.name);
-            }
-            
-            set
-            {
-                this.name = value;
+                return new ReadOnlyCollection<ITextTypeWrapper>(this._name);
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Perform a deep equal comparison against <paramref name="nameableObject"/>
+        ///     Perform a deep equal comparison against <paramref name="nameableObject" />
         /// </summary>
         /// <param name="nameableObject">
-        /// The maintainable object to compare against
+        ///     The maintainable object to compare against
         /// </param>
         /// <param name="includeFinalProperties">
-        /// Set to true to compare final properties. 
-        /// These are <see cref="name"/>, <see cref="description"/>. Otherwise those are ignored.
+        ///     Set to true to compare final properties.
+        ///     These are <see cref="_name" />, <see cref="_description" />. Otherwise those are ignored.
         /// </param>
         /// <returns>
-        /// True if the <paramref name="nameableObject"/> deep equals this instance; otherwise false
+        ///     True if the <paramref name="nameableObject" /> deep equals this instance; otherwise false
         /// </returns>
         protected internal bool DeepEqualsNameable(INameableObject nameableObject, bool includeFinalProperties)
         {
@@ -383,22 +343,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (includeFinalProperties)
             {
-                if (!this.Equivalent(this.name, nameableObject.Names, includeFinalProperties))
+                if (!this.Equivalent(this._name, nameableObject.Names, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.description, nameableObject.Descriptions, includeFinalProperties))
+                if (!this.Equivalent(this._description, nameableObject.Descriptions, includeFinalProperties))
                 {
                     return false;
                 }
             }
 
-            return this.DeepEqualsInternal(nameableObject, includeFinalProperties);
+            return this.DeepEqualsIdentifiable(nameableObject, includeFinalProperties);
         }
 
         /// <summary>
-        ///   The validate nameable attributes.
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._name, composites);
+            this.AddToCompositeSet(this._description, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate nameable attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected virtual void ValidateNameableAttributes()
@@ -406,32 +380,56 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (this.StructureType.EnumType != SdmxStructureEnumType.Subscription
                 && this.StructureType.EnumType != SdmxStructureEnumType.Registration)
             {
-                if (this.name == null || this.name.Count == 0)
+                if (this._name == null || this._name.Count == 0)
                 {
                     _log.WarnFormat("No names found for structure '{0}' with id '{1}'", this.StructureType, this.Id);
-                    throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingName, this.StructureType + "  "+ this.Id);
+                    throw new SdmxSemmanticException(
+                        ExceptionCode.StructureIdentifiableMissingName, 
+                        this.StructureType + "  " + this.Id);
                 }
 
-                ValidationUtil.ValidateTextType(this.name, null);
-                ValidationUtil.ValidateTextType(this.description, null);
+                ValidationUtil.ValidateTextType(this._name, null);
+                ValidationUtil.ValidateTextType(this._description, null);
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-	   ////////////COMPOSITES								 //////////////////////////////////////////////////
-	   ///////////////////////////////////////////////////////////////////////////////////////////////////	
+        /// <summary>
+        /// Adds the names.
+        /// </summary>
+        /// <param name="names">The names.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="names"/> is <see langword="null" />.</exception>
+        protected void AddNames(IEnumerable<ITextTypeWrapper> names)
+        {
+            if (names == null)
+            {
+                throw new ArgumentNullException("names");
+            }
 
-       /// <summary>
-       ///   The get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-		ISet<ISdmxObject> composites = base.GetCompositesInternal();
-		base.AddToCompositeSet(name, composites);
-		base.AddToCompositeSet(description, composites);
-		return composites;
-	   }
+            this._name.AddAll(names);
+        }
 
-        #endregion
+        /// <summary>
+        /// Adds the names.
+        /// </summary>
+        /// <param name="names">The names.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="names"/> is <see langword="null" />.</exception>
+        protected void AddNames(params ITextTypeWrapper[] names)
+        {
+            if (names == null)
+            {
+                throw new ArgumentNullException("names");
+            }
+
+            this._name.AddAll(names);
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CubeRegionCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,65 +35,61 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The cube region core.
+    ///     The cube region core.
     /// </summary>
     [Serializable]
     public class CubeRegionCore : SdmxStructureCore, ICubeRegion
     {
-        #region Fields
-
         /// <summary>
-        ///   The attribute values.
+        ///     The attribute values.
         /// </summary>
-        private readonly IList<IKeyValues> attributeValues;
+        private readonly IList<IKeyValues> _attributeValues;
 
         /// <summary>
-        ///   The key values.
+        ///     The key values.
         /// </summary>
-        private readonly IList<IKeyValues> keyValues;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM IMMUTABLE OBJECT                 //////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IList<IKeyValues> _keyValues;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CubeRegionCore"/> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public CubeRegionCore(ICubeRegionMutableObject mutable, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
         {
-            this.keyValues = new List<IKeyValues>();
-            this.attributeValues = new List<IKeyValues>();
-            this.keyValues = new List<IKeyValues>();
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
+            this._keyValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
+            this._keyValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.KeyValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.KeyValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                        this._keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
-                    
                 }
             }
 
-            this.attributeValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.AttributeValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.AttributeValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                        this._attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
@@ -110,40 +100,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CubeRegionCore"/> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
         /// </summary>
         /// <param name="cubeRegionType">
-        /// The cube region type. 
+        ///     The cube region type.
         /// </param>
         /// <param name="negate">
-        /// The negate. 
+        ///     The negate.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="cubeRegionType"/> is <see langword="null" />.</exception>
         public CubeRegionCore(CubeRegionType cubeRegionType, bool negate, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
         {
-            this.keyValues = new List<IKeyValues>();
-            this.attributeValues = new List<IKeyValues>();
-
+            if (cubeRegionType == null)
             {
-                var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
-                if (attributeValueSetTypes != null)
+                throw new ArgumentNullException("cubeRegionType");
+            }
+            
+            this._keyValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
+            var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
+            if (attributeValueSetTypes != null)
+            {
+                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
                 {
-                    foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
+                    if (!valueSetType.include)
                     {
-                        if (!valueSetType.include)
+                        if (negate)
                         {
-                            if (negate)
-                            {
-                                this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
-                            }
+                            this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
                         }
-                        else if (!negate)
-                        {
-                            this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
-                        }
+                    }
+                    else if (!negate)
+                    {
+                        this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
                     }
                 }
             }
@@ -157,89 +150,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         if (negate)
                         {
-                            this.keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                            this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
                         }
                     }
                     else if (!negate)
                     {
-                        this.keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                        this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
                     }
                 }
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attribute values.
+        ///     Gets the attribute values.
         /// </summary>
         public virtual IList<IKeyValues> AttributeValues
         {
             get
             {
-                return new List<IKeyValues>(this.attributeValues);
+                return new List<IKeyValues>(this._attributeValues);
             }
         }
 
         /// <summary>
-        ///   Gets the key values.
+        ///     Gets the key values.
         /// </summary>
         public virtual IList<IKeyValues> KeyValues
         {
             get
             {
-                return new List<IKeyValues>(this.keyValues);
+                return new List<IKeyValues>(this._keyValues);
             }
         }
 
-        public ISet<string> GetValues(string componentId)
-        {
-           foreach(IKeyValues kvs in keyValues) {
-			if(kvs.Id.Equals(componentId)) {
-				return new HashSet<string>(kvs.Values);
-			}
-		}
-		foreach(IKeyValues kvs in attributeValues) 
-        {
-			if(kvs.Id.Equals(componentId)) {
-				return new HashSet<String>(kvs.Values);
-			}
-		}
-		    return new HashSet<String>();
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICubeRegion)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.keyValues, that.KeyValues))
+                if (!ObjectUtil.EquivalentCollection(this._keyValues, that.KeyValues))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.attributeValues, that.AttributeValues))
+                if (!ObjectUtil.EquivalentCollection(this._attributeValues, that.AttributeValues))
                 {
                     return false;
                 }
@@ -250,25 +219,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        #endregion
-
-        #region Methods
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        /// The get composites internal.
+        ///     Gets a set of values for the given component id.  Returns an empty set if there are no values specified for the
+        ///     given component
         /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
+        /// <param name="componentId">The component Id.</param>
+        /// <returns>
+        ///     The set of values
+        /// </returns>
+        public ISet<string> GetValues(string componentId)
         {
-    	    ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.keyValues, composites);
-            base.AddToCompositeSet(this.attributeValues, composites);
-            return composites;
+            foreach (IKeyValues kvs in this._keyValues)
+            {
+                if (kvs.Id.Equals(componentId))
+                {
+                    return new HashSet<string>(kvs.Values);
+                }
+            }
+
+            foreach (IKeyValues kvs in this._attributeValues)
+            {
+                if (kvs.Id.Equals(componentId))
+                {
+                    return new HashSet<string>(kvs.Values);
+                }
+            }
+
+            return new HashSet<string>();
         }
 
-        #endregion
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._keyValues, composites);
+            this.AddToCompositeSet(this._attributeValues, composites);
+            return composites;
+        }
     }
 }

@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
-// <copyright file="SdmxStructureEnumType.cs" company="EUROSTAT">
+// <copyright file="SdmxStructureType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -103,9 +97,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         CodeListRef, 
 
         /// <summary>
-        /// Contact
+        ///     The Contact
         /// </summary>
-        Contact,
+        Contact, 
 
         /// <summary>
         ///     The component.
@@ -118,9 +112,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Dataset, 
 
         /// <summary>
-        /// Data reference
+        ///     Data reference
         /// </summary>
-        DatasetReference,
+        DatasetReference, 
 
         /// <summary>
         ///     The item map.
@@ -185,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The cube region.
         /// </summary>
-        CubeRegion,
+        CubeRegion, 
 
         /// <summary>
         ///     The constraint.
@@ -514,7 +508,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The representation map.
         /// </summary>
         RepresentationMap, // IMPORTANT WHAT IS THE OBJECT CLASS HERE?
-        
+
         /// <summary>
         ///     The category map.
         /// </summary>
@@ -568,17 +562,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The hybrid code.
         /// </summary>
-        HybridCode,
+        HybridCode, 
 
         /// <summary>
-        /// Target region
+        ///     Target region
         /// </summary>
-        MetadataTargetRegion,
+        MetadataTargetRegion, 
 
         /// <summary>
         ///     The organisation.
         /// </summary>
-        Organisation,
+        Organisation, 
 
         /// <summary>
         ///     The organisation scheme.
@@ -591,16 +585,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class SdmxStructureType : BaseConstantType<SdmxStructureEnumType>
     {
-        #region Constants
-
         /// <summary>
         ///     The default version.
         /// </summary>
         private const string DefaultVersion = "1.0";
-
-        #endregion
-
-        #region Static Fields
 
         /// <summary>
         ///     The all instances.
@@ -612,7 +600,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // NON-IDENTIFIABLES
                         SdmxStructureEnumType.Any, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Any, "Any")
+                        SdmxStructureEnumType.Any, 
+                        "Any")
                     }, 
                     {
                         SdmxStructureEnumType.Annotation, 
@@ -641,7 +630,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.TextType, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TextType, "Text Type")
+                        SdmxStructureEnumType.TextType, 
+                        "Text Type")
                     }, 
                     {
                         SdmxStructureEnumType.RelatedStructures, 
@@ -654,31 +644,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef, 
                         "CodelistRef")
-                    },
+                    }, 
                     {
-                      SdmxStructureEnumType.Contact,
-                      new SdmxStructureType(SdmxStructureEnumType.Contact,
-                          "Contact")
-                    },
+                        SdmxStructureEnumType.Contact, 
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.Contact, 
+                        "Contact")
+                    }, 
                     {
                         SdmxStructureEnumType.Component, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Component, "Component")
+                        SdmxStructureEnumType.Component, 
+                        "Component")
                     }, 
                     {
                         SdmxStructureEnumType.Dataset, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dataset, "DataSet")
+                        SdmxStructureEnumType.Dataset, 
+                        "DataSet")
                     }, 
-                     {
-                      SdmxStructureEnumType.DatasetReference,
-                      new SdmxStructureType(SdmxStructureEnumType.DatasetReference,
-                          "Dataset Reference")
-                    },
+                    {
+                        SdmxStructureEnumType.DatasetReference, 
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.DatasetReference, 
+                        "Dataset Reference")
+                    }, 
                     {
                         SdmxStructureEnumType.ItemMap, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ItemMap, "Item Map")
+                        SdmxStructureEnumType.ItemMap, 
+                        "Item Map")
                     }, 
                     {
                         SdmxStructureEnumType.LocalRepresentation, 
@@ -742,12 +737,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.TimeRange, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TimeRange, "Time Range")
+                        SdmxStructureEnumType.TimeRange, 
+                        "Time Range")
                     }, 
                     {
                         SdmxStructureEnumType.KeyValues, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.KeyValues, "Key Values")
+                        SdmxStructureEnumType.KeyValues, 
+                        "Key Values")
                     }, 
                     {
                         SdmxStructureEnumType.CubeRegion, 
@@ -755,12 +752,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.CubeRegion, 
                         "Cube Region")
                     }, 
-                     {
+                    {
                         SdmxStructureEnumType.Constraint, 
                         new SdmxStructureType(
                         SdmxStructureEnumType.Constraint, 
                         "Constraint")
-                    },
+                    }, 
                     {
                         SdmxStructureEnumType.MetadataDocument, 
                         new SdmxStructureType(
@@ -797,7 +794,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataReportAttribute, 
                         "Metadata Reported Attribute")
                     }, 
-                        {
+                    {
                         SdmxStructureEnumType.MetadataTargetRegion, 
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataTargetRegion, 
@@ -807,7 +804,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // BASE        
                         SdmxStructureEnumType.AgencyScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.AgencyScheme, typeof(IAgencyScheme), 
+                        SdmxStructureEnumType.AgencyScheme, 
+                        typeof(IAgencyScheme), 
                         "base", 
                         "AgencyScheme", 
                         "Agency Scheme")
@@ -824,7 +822,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.DataProviderScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataProviderScheme, typeof(IDataProviderScheme), 
+                        SdmxStructureEnumType.DataProviderScheme, 
+                        typeof(IDataProviderScheme), 
                         "base", 
                         "DataProviderScheme", 
                         "Data Provider Scheme")
@@ -841,7 +840,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.DataConsumerScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataConsumerScheme, typeof(IDataConsumerScheme), 
+                        SdmxStructureEnumType.DataConsumerScheme, 
+                        typeof(IDataConsumerScheme), 
                         "base", 
                         "DataConsumerScheme", 
                         "Data Consumer Scheme")
@@ -858,7 +858,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.OrganisationUnitScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationUnitScheme, typeof(IOrganisationUnitSchemeObject), 
+                        SdmxStructureEnumType.OrganisationUnitScheme, 
+                        typeof(IOrganisationUnitSchemeObject), 
                         "base", 
                         "OrganisationUnitScheme", 
                         "Organisation Unit Scheme")
@@ -876,7 +877,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // CODELIST        
                         SdmxStructureEnumType.CodeList, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CodeList, typeof(ICodelistObject), 
+                        SdmxStructureEnumType.CodeList, 
+                        typeof(ICodelistObject), 
                         "codelist", 
                         "CodeList", 
                         "codelist", 
@@ -895,7 +897,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.HierarchicalCodelist, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.HierarchicalCodelist, typeof(IHierarchicalCodelistObject), 
+                        SdmxStructureEnumType.HierarchicalCodelist, 
+                        typeof(IHierarchicalCodelistObject), 
                         "codelist", 
                         "HierarchicCodeList", 
                         "codelist", 
@@ -933,7 +936,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // CATEGORY SCHEME        
                         SdmxStructureEnumType.Categorisation, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Categorisation, typeof(ICategorisationObject), 
+                        SdmxStructureEnumType.Categorisation, 
+                        typeof(ICategorisationObject), 
                         "categoryscheme", 
                         "Categorisation", 
                         "Categorisation")
@@ -941,7 +945,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.CategoryScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CategoryScheme, typeof(ICategorySchemeObject), 
+                        SdmxStructureEnumType.CategoryScheme, 
+                        typeof(ICategorySchemeObject), 
                         "categoryscheme", 
                         "CategoryScheme", 
                         "Category Scheme")
@@ -958,7 +963,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.ReportingTaxonomy, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportingTaxonomy, typeof(IReportingTaxonomyObject), 
+                        SdmxStructureEnumType.ReportingTaxonomy, 
+                        typeof(IReportingTaxonomyObject), 
                         "categoryscheme", 
                         "ReportingTaxonomy", 
                         "Reporting Taxonomy")
@@ -976,7 +982,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // CONCEPT SCHEME        
                         SdmxStructureEnumType.ConceptScheme, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConceptScheme, typeof(IConceptSchemeObject), 
+                        SdmxStructureEnumType.ConceptScheme, 
+                        typeof(IConceptSchemeObject), 
                         "conceptscheme", 
                         "ConceptScheme", 
                         "Concept Scheme")
@@ -994,7 +1001,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // DATA STRUCTURE        
                         SdmxStructureEnumType.Dsd, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dsd, typeof(IDataStructureObject), 
+                        SdmxStructureEnumType.Dsd, 
+                        typeof(IDataStructureObject), 
                         "keyfamily", 
                         "KeyFamily", 
                         "datastructure", 
@@ -1017,13 +1025,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "datastructure", 
                         "AttributeDescriptor", 
                         "Attribute Descriptor", 
-                        SdmxStructureEnumType.Dsd,
+                        SdmxStructureEnumType.Dsd, 
                         AttributeListObject.FixedId)
                     }, 
                     {
                         SdmxStructureEnumType.Dataflow, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dataflow, typeof(IDataflowObject), 
+                        SdmxStructureEnumType.Dataflow, 
+                        typeof(IDataflowObject), 
                         "keyfamily", 
                         "Dataflow", 
                         "datastructure", 
@@ -1064,7 +1073,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "datastructure", 
                         "DimensionDescriptor", 
                         "Dimension Descriptor", 
-                        SdmxStructureEnumType.Dsd,
+                        SdmxStructureEnumType.Dsd, 
                         DimensionList.FixedId)
                     }, 
                     {
@@ -1083,7 +1092,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "datastructure", 
                         "MeasureDescriptor", 
                         "Measure Descriptor", 
-                        SdmxStructureEnumType.Dsd,
+                        SdmxStructureEnumType.Dsd, 
                         MeasureList.FixedId)
                     }, 
                     {
@@ -1093,7 +1102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "datastructure", 
                         "PrimaryMeasure", 
                         "Primary Measure", 
-                        SdmxStructureEnumType.MeasureDescriptor,
+                        SdmxStructureEnumType.MeasureDescriptor, 
                         PrimaryMeasure.FixedId)
                     }, 
                     {
@@ -1109,7 +1118,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // METADATA STRUCTURE        
                         SdmxStructureEnumType.Msd, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Msd, typeof(IMetadataStructureDefinitionObject), 
+                        SdmxStructureEnumType.Msd, 
+                        typeof(IMetadataStructureDefinitionObject), 
                         "metadatastructure", 
                         "MetadataStructure", 
                         "Metadata Structure")
@@ -1144,7 +1154,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.MetadataFlow, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataFlow, typeof(IMetadataFlow), 
+                        SdmxStructureEnumType.MetadataFlow, 
+                        typeof(IMetadataFlow), 
                         "metadatastructure", 
                         "Metadataflow", 
                         "Metadataflow")
@@ -1201,7 +1212,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // PROCESS        
                         SdmxStructureEnumType.Process, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Process, typeof(IProcessObject), 
+                        SdmxStructureEnumType.Process, 
+                        typeof(IProcessObject), 
                         "process", 
                         "Process", 
                         "Process")
@@ -1228,7 +1240,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // REGISTRY        
                         SdmxStructureEnumType.ProvisionAgreement, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ProvisionAgreement, typeof(IProvisionAgreementObject), 
+                        SdmxStructureEnumType.ProvisionAgreement, 
+                        typeof(IProvisionAgreementObject), 
                         "registry", 
                         "ProvisionAgreement", 
                         "Provision Agreement")
@@ -1236,7 +1249,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.Registration, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Registration, typeof(IRegistrationObject), 
+                        SdmxStructureEnumType.Registration, 
+                        typeof(IRegistrationObject), 
                         "registry", 
                         "Registration", 
                         "Registration")
@@ -1244,7 +1258,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.Subscription, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Subscription, typeof(ISubscriptionObject), 
+                        SdmxStructureEnumType.Subscription, 
+                        typeof(ISubscriptionObject), 
                         "registry", 
                         "Subscription", 
                         "Subscription")
@@ -1252,7 +1267,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.AttachmentConstraint, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.AttachmentConstraint, typeof(IAttachmentConstraintObject), 
+                        SdmxStructureEnumType.AttachmentConstraint, 
+                        typeof(IAttachmentConstraintObject), 
                         "registry", 
                         "AttachmentConstraint", 
                         "Attachment Constraint")
@@ -1260,7 +1276,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxStructureEnumType.ContentConstraint, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ContentConstraint, typeof(IContentConstraintObject), 
+                        SdmxStructureEnumType.ContentConstraint, 
+                        typeof(IContentConstraintObject), 
                         "registry", 
                         "ContentConstraint", 
                         "Content Constraint")
@@ -1269,7 +1286,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         // MAPPING        
                         SdmxStructureEnumType.StructureSet, 
                         new SdmxStructureType(
-                        SdmxStructureEnumType.StructureSet, typeof(IStructureSetObject), 
+                        SdmxStructureEnumType.StructureSet, 
+                        typeof(IStructureSetObject), 
                         "mapping", 
                         "StructureSet", 
                         "Structure Set")
@@ -1403,13 +1421,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "HybridCodeMap", 
                         "Hybrid Code Map", 
                         SdmxStructureEnumType.StructureSet)
-                    },
+                    }, 
                     {
                         SdmxStructureEnumType.Organisation, 
                         new SdmxStructureType(
                         SdmxStructureEnumType.Organisation, 
                         "Organisation")
-                    },
+                    }, 
                     {
                         SdmxStructureEnumType.OrganisationScheme, 
                         new SdmxStructureType(
@@ -1424,9 +1442,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static readonly IList<SdmxStructureType> _maintainableTypes =
             (from v in _instances.Values where v.IsMaintainable select v).ToList();
 
-        #endregion
-
-        #region Fields
+        /// <summary>
+        ///     The _fixed id.
+        /// </summary>
+        private readonly string _fixedId;
 
         /// <summary>
         ///     The _is identifiable.
@@ -1437,6 +1456,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The _is maintainable.
         /// </summary>
         private readonly bool _isMaintainable;
+
+        /// <summary>
+        ///     The maintainable type
+        /// </summary>
+        private readonly Type _maintainableType;
 
         /// <summary>
         ///     The parent structure as a <see cref="SdmxStructureEnumType" />
@@ -1464,11 +1488,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private readonly string _urnPrefix;
 
         /// <summary>
-        ///     The _fixed id.
-        /// </summary>
-        private readonly string _fixedId;
-
-        /// <summary>
         ///     The _v2 class.
         /// </summary>
         private readonly string _version2Class;
@@ -1484,28 +1503,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private readonly string _version2UrnPrefix;
 
         /// <summary>
-        /// The maintainable type
-        /// </summary>
-        private readonly Type _maintainableType;
-
-        /// <summary>
         ///     The _parent structure type.
         /// </summary>
         private SdmxStructureType _parentStructureType;
 
-        #endregion
-
-        /* !!! */
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The <see cref="SdmxStructureEnumType"/> type.
+        ///     The <see cref="SdmxStructureEnumType" /> type.
         /// </param>
         /// <param name="structureType">
-        /// The type.
+        ///     The type.
         /// </param>
         private SdmxStructureType(SdmxStructureEnumType enumType, string structureType)
             : base(enumType)
@@ -1514,12 +1523,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">
-        ///     The <see cref="SdmxStructureEnumType"/> type.
+        ///     The <see cref="SdmxStructureEnumType" /> type.
         /// </param>
-        /// <param name="maintainableType"></param>
+        /// <param name="maintainableType">The maintainable type</param>
         /// <param name="urnPackage">
         ///     The urn package.
         /// </param>
@@ -1529,14 +1538,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="type">
         ///     The type.
         /// </param>
-        private SdmxStructureType(SdmxStructureEnumType enumType, Type maintainableType, string urnPackage, string urnClass, string type)
+        private SdmxStructureType(
+            SdmxStructureEnumType enumType, 
+            Type maintainableType, 
+            string urnPackage, 
+            string urnClass, 
+            string type)
             : this(enumType, maintainableType, null, null, urnPackage, urnClass, type)
         {
             this._urnPackage = urnPackage;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType" /> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">The <see cref="SdmxStructureEnumType" /> type.</param>
         /// <param name="maintainableType">Type of the maintainable.</param>
@@ -1545,7 +1559,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="urnPackage">The urn package.</param>
         /// <param name="urnClass">The urn class.</param>
         /// <param name="type">The type.</param>
-        private SdmxStructureType(SdmxStructureEnumType enumType, Type maintainableType, string version2Package, string version2Class, string urnPackage, string urnClass, string type)
+        private SdmxStructureType(
+            SdmxStructureEnumType enumType, 
+            Type maintainableType, 
+            string version2Package, 
+            string version2Class, 
+            string urnPackage, 
+            string urnClass, 
+            string type)
             : this(enumType, urnPackage, urnClass, type, SdmxStructureEnumType.Null)
         {
             this._maintainableType = maintainableType;
@@ -1555,60 +1576,60 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The <see cref="SdmxStructureEnumType"/> type.
+        ///     The <see cref="SdmxStructureEnumType" /> type.
         /// </param>
         /// <param name="urnPackage">
-        /// The urn package.
+        ///     The urn package.
         /// </param>
         /// <param name="urnClass">
-        /// The urn class.
+        ///     The urn class.
         /// </param>
         /// <param name="structureType">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="parentStructureType">
-        /// The parent structure type.
+        ///     The parent structure type.
         /// </param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType,
-            string urnPackage,
-            string urnClass,
-            string structureType,
+            SdmxStructureEnumType enumType, 
+            string urnPackage, 
+            string urnClass, 
+            string structureType, 
             SdmxStructureEnumType parentStructureType)
             : this(enumType, urnPackage, urnClass, structureType, parentStructureType, null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The <see cref="SdmxStructureEnumType"/> type.
+        ///     The <see cref="SdmxStructureEnumType" /> type.
         /// </param>
         /// <param name="urnPackage">
-        /// The urn package.
+        ///     The urn package.
         /// </param>
         /// <param name="urnClass">
-        /// The urn class.
+        ///     The urn class.
         /// </param>
         /// <param name="structureType">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="parentStructureType">
-        /// The parent structure type.
+        ///     The parent structure type.
         /// </param>
         /// <param name="fixedId">
-        /// The fixed id.
+        ///     The fixed id.
         /// </param>
         private SdmxStructureType(
             SdmxStructureEnumType enumType, 
             string urnPackage, 
             string urnClass, 
-            string structureType,
-            SdmxStructureEnumType parentStructureType,
+            string structureType, 
+            SdmxStructureEnumType parentStructureType, 
             string fixedId)
             : base(enumType)
         {
@@ -1623,25 +1644,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureType"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The <see cref="SdmxStructureEnumType"/> type.
+        ///     The <see cref="SdmxStructureEnumType" /> type.
         /// </param>
         /// <param name="urnPackage">
-        /// The urn package.
+        ///     The urn package.
         /// </param>
         /// <param name="urnClass">
-        /// The urn class.
+        ///     The urn class.
         /// </param>
         /// <param name="structureType">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="parentStructureType">
-        /// The parent structure type.
+        ///     The parent structure type.
         /// </param>
         /// <param name="isIdentifiable">
-        /// The is identifiable.
+        ///     The is identifiable.
         /// </param>
         private SdmxStructureType(
             SdmxStructureEnumType enumType, 
@@ -1654,10 +1675,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             this._isIdentifiable = isIdentifiable;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the maintainable structure types.
@@ -1682,7 +1699,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Get the fixed id.
+        ///     Gets the fixed id.
         /// </summary>
         public string FixedId
         {
@@ -1693,8 +1710,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets a value indicating if a fixed id exists.
+        ///     Gets a value indicating whether a fixed id exists.
         /// </summary>
+        /// <value>
+        ///     <c>true</c> if this instance has fixed identifier; otherwise, <c>false</c>.
+        /// </value>
         public bool HasFixedId
         {
             get
@@ -1722,6 +1742,46 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 return this._isMaintainable;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the maintainable interface.
+        /// </summary>
+        /// <value>
+        ///     The maintainable interface.
+        /// </value>
+        public Type MaintainableInterface
+        {
+            get
+            {
+                var maintainableType = this.MaintainableStructureType;
+                return maintainableType == null ? null : maintainableType._maintainableType;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the type of the maintainable structure.
+        /// </summary>
+        /// <value>
+        ///     The type of the maintainable structure.
+        /// </value>
+        public SdmxStructureType MaintainableStructureType
+        {
+            get
+            {
+                SdmxStructureType type = this;
+                while (type != null)
+                {
+                    if (type.IsMaintainable)
+                    {
+                        return type;
+                    }
+
+                    type = type.ParentStructureType;
+                }
+
+                return null;
             }
         }
 
@@ -1768,7 +1828,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the type.
         /// </summary>
-        /// <remarks>This corresponds to the Java "getType()". Renamed to <c>StructureType</c> because of <c>FxCop</c> rule <c>CA1721</c></remarks>
+        /// <remarks>
+        ///     This corresponds to the Java "getType()". Renamed to <c>StructureType</c> because of <c>FxCop</c> rule
+        ///     <c>CA1721</c>
+        /// </remarks>
         public string StructureType
         {
             get
@@ -1844,76 +1907,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the maintainable interface.
-        /// </summary>
-        /// <value>
-        /// The maintainable interface.
-        /// </value>
-        public Type MaintainableInterface
-        {
-            get
-            {
-                var maintainableType = this.MaintainableStructureType;
-                return maintainableType == null ? null : maintainableType._maintainableType;
-            }
-        }
-
-        /// <summary>
-        /// Gets the type of the maintainable structure.
-        /// </summary>
-        /// <value>
-        /// The type of the maintainable structure.
-        /// </value>
-        public SdmxStructureType MaintainableStructureType
-        {
-            get
-            {
-                SdmxStructureType type = this;
-                while (type != null)
-                {
-                    if (type.IsMaintainable)
-                    {
-                        return type;
-                    }
-
-                    type = type.ParentStructureType;
-                }
-
-                return null;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Parses the specified <paramref name="structureType"/> and returns the corresponding SdmxStructureType.
-        /// </summary>
-        /// <param name="structureType"><see cref="StructureType"/> of the structure.</param>
-        /// <returns>The corresponding <see cref="SdmxStructureType"/></returns>
-        /// <exception cref="SdmxSyntaxException">Unknown Maintainable Type</exception>
-        public static SdmxStructureType ParseClass(Type structureType)
-        {
-            foreach (var sdmxStructureType in _maintainableTypes)
-            {
-                if (sdmxStructureType.MaintainableInterface == structureType)
-                {
-                    return sdmxStructureType;
-                }
-            }
-
-            throw new SdmxSyntaxException(string.Format(CultureInfo.InvariantCulture, "Unknown Maintainable Type:{0}", structureType));
-        }
-
-        /// <summary>
-        /// Gets a <see cref="SdmxStructureType"/> from the specified <paramref name="sdmxStructure"/>
+        ///     Gets a <see cref="SdmxStructureType" /> from the specified <paramref name="sdmxStructure" />
         /// </summary>
         /// <param name="sdmxStructure">
-        /// The <see cref="SdmxStructureEnumType"/>
+        ///     The <see cref="SdmxStructureEnumType" />
         /// </param>
         /// <returns>
-        /// a <see cref="SdmxStructureType"/> from the specified <paramref name="sdmxStructure"/>
+        ///     a <see cref="SdmxStructureType" /> from the specified <paramref name="sdmxStructure" />
         /// </returns>
         public static SdmxStructureType GetFromEnum(SdmxStructureEnumType sdmxStructure)
         {
@@ -1927,15 +1927,35 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Parses a string representation of the Object Class (ignores case) to return the Structure Type.
+        ///     Parses the specified <paramref name="structureType" /> and returns the corresponding SdmxStructureType.
+        /// </summary>
+        /// <param name="structureType"><see cref="StructureType" /> of the structure.</param>
+        /// <returns>The corresponding <see cref="SdmxStructureType" /></returns>
+        /// <exception cref="SdmxSyntaxException">Unknown Maintainable Type</exception>
+        public static SdmxStructureType ParseClass(Type structureType)
+        {
+            foreach (var sdmxStructureType in _maintainableTypes)
+            {
+                if (sdmxStructureType.MaintainableInterface == structureType)
+                {
+                    return sdmxStructureType;
+                }
+            }
+
+            throw new SdmxSyntaxException(
+                string.Format(CultureInfo.InvariantCulture, "Unknown Maintainable Type:{0}", structureType));
+        }
+
+        /// <summary>
+        ///     Parses a string representation of the Object Class (ignores case) to return the Structure Type.
         ///     Accepts SDMX v2.0 Class and 2.1 Class
-        ///     Example : <c>Metadataflow</c> would return <see cref="SdmxStructureEnumType.MetadataFlow"/>
+        ///     Example : <c>Metadataflow</c> would return <see cref="SdmxStructureEnumType.MetadataFlow" />
         /// </summary>
         /// <param name="structureClass">
-        /// The Structure Class
+        ///     The Structure Class
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> .
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
         public static SdmxStructureType ParseClass(string structureClass)
         {
@@ -1970,20 +1990,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Parses a string representation of the Object Class (ignores case) and package (ignores case) to return the Structure Type.
+        ///     Parses a string representation of the Object Class (ignores case) and package (ignores case) to return the
+        ///     Structure Type.
         ///     Accepts SDMX v2.0 and 2.1 package and class
         /// </summary>
         /// <param name="structurePackage">The package name. </param>
         /// <param name="structureClass">The structure class. </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> .
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
         public static SdmxStructureType ParsePackageAndClass(string structurePackage, string structureClass)
         {
-
             if (structureClass == null)
             {
-                throw new ArgumentException("SDMX_STRUCTURE_TYPE.parsePackageAndClass(..) can not be passed a null value");
+                throw new ArgumentException(
+                    "SDMX_STRUCTURE_TYPE.parsePackageAndClass(..) can not be passed a null value");
             }
 
             foreach (SdmxStructureType currentType in Values)
@@ -2016,14 +2037,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Parses a URN prefix (ignores case) to return the STRUCTURE_TYPE, throws an exception if the prefix does not belong to a structure type
+        ///     Parses a URN prefix (ignores case) to return the STRUCTURE_TYPE, throws an exception if the prefix does not belong
+        ///     to a structure type
         ///     Accepts SDMX v2.0 prefixes and 2.1 prefixes
         /// </summary>
         /// <param name="prefix">
-        /// The URN prefix
+        ///     The URN prefix
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> .
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
         public static SdmxStructureType ParsePrefix(string prefix)
         {
@@ -2063,23 +2085,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Generates a URN with the given agencyId, maintainable Id, and version, and additional identifiers (if this is not a maintainable type)
+        ///     Generates a URN with the given agencyId, maintainable Id, and version, and additional identifiers (if this is not a
+        ///     maintainable type)
         /// </summary>
         /// <param name="agencyId">
-        /// the agency Id required
+        ///     the agency Id required
         /// </param>
         /// <param name="maintainableId">
-        /// The maintainable Id required
+        ///     The maintainable Id required
         /// </param>
         /// <param name="version">
-        /// version defaults to MaintainableObject.DEFAULT_VERSION
+        ///     version defaults to MaintainableObject.DEFAULT_VERSION
         /// </param>
         /// <param name="identifiableIds">
-        /// identifiableIds required if this is an identifiable structure, otherwise not required
+        ///     identifiableIds required if this is an identifiable structure, otherwise not required
         /// </param>
         /// <returns>
-        /// SDMX urn
+        ///     SDMX urn
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="agencyId"/> is <see langword="null" />.</exception>
         public Uri GenerateUrn(string agencyId, string maintainableId, string version, params string[] identifiableIds)
         {
             if (string.IsNullOrEmpty(agencyId))
@@ -2101,12 +2125,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             if (this.EnumType == SdmxStructureEnumType.Agency && identifiableIds != null)
             {
-                if(agencyId.Equals(InterfaceConstant.AgencyScheme.DefaultScheme)) {
-				    return new Uri(this._urnPrefix + identifiableIds[0]);
-			    }
+                if (agencyId.Equals(AgencyScheme.DefaultScheme))
+                {
+                    return new Uri(this._urnPrefix + identifiableIds[0]);
+                }
 
-			    string id = identifiableIds.Aggregate("", (current, currentIdentId) => current + ("." + currentIdentId));
-                    return new Uri(this._urnPrefix + agencyId + id);
+                string id = identifiableIds.Aggregate(
+                    string.Empty, 
+                    (current, currentIdentId) => current + ("." + currentIdentId));
+                return new Uri(this._urnPrefix + agencyId + id);
             }
 
             if (identifiableIds != null && identifiableIds.Length > 0)
@@ -2127,7 +2154,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             string returnString = string.Format(
-                CultureInfo.InvariantCulture, "{0}{1}:{2}({3})", this._urnPrefix, agencyId, maintainableId, version);
+                CultureInfo.InvariantCulture, 
+                "{0}{1}:{2}({3})", 
+                this._urnPrefix, 
+                agencyId, 
+                maintainableId, 
+                version);
             if (identifiableIds != null)
             {
                 returnString = identifiableIds.Aggregate(
@@ -2151,6 +2183,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             return this._structureType;
         }
 
-        #endregion
+        /* !!! */
     }
 }

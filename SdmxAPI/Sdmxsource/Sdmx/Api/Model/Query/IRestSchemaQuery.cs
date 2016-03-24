@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="IRestSchemaQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,45 +32,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     #endregion
 
     /// <summary>
-    /// Defines a schema query that contains information defined by the RESTful API
+    ///     Defines a schema query that contains information defined by the REST API
     /// </summary>
-    public interface IRestSchemaQuery : IDisposable
+    public interface IRestSchemaQuery
     {
-        #region Public Properties
-
         /// <summary>
-        /// Returns the reference to the structure the query is for, this can be:
-        /// <ul>
-        ///  <li>Data Structure</li>
-        ///  <li>Dataflow</li>
-        ///  <li>Provision Agreement</li>
+        ///     Gets the dimension at observation
         /// </summary>
-        IStructureReference Reference
-        {
-            get;
-        }
+        string DimAtObs { get; }
 
         /// <summary>
-        /// Returns the dimension at observation
+        ///     Gets the reference to the structure the query is for, this can be:
+        ///     <li>Data Structure</li>
+        ///     <li>Dataflow</li>
+        ///     <li>Provision Agreement</li>
         /// </summary>
-        string DimAtObs
-        {
-            get;
-        }
-
-        #endregion
-
-
-        #region Public Methods and Operators
+        IStructureReference Reference { get; }
 
         /// <summary>
-        /// For cross-sectional data validation, indicates whether observations are strongly typed
+        ///     For cross-sectional data validation, indicates whether observations are strongly typed
         /// </summary>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         bool IsExplicitMeasure();
-
-        #endregion
     }
 }

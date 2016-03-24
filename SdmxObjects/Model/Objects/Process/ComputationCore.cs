@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ComputationCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,75 +37,72 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Util;
 
-    using ProcessStepType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ProcessStepType;
+    using ProcessStepType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType;
 
     /// <summary>
-    ///   The computation core.
+    ///     The computation core.
     /// </summary>
     [Serializable]
     public class ComputationCore : AnnotableCore, IComputationObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The description.
+        ///     The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapper> description;
+        private readonly IList<ITextTypeWrapper> _description;
 
         /// <summary>
-        ///   The local id.
+        ///     The local id.
         /// </summary>
-        private readonly string localId;
+        private readonly string _localId;
 
         /// <summary>
-        ///   The software language.
+        ///     The software language.
         /// </summary>
-        private readonly string softwareLanguage;
+        private readonly string _softwareLanguage;
 
         /// <summary>
-        ///   The software package.
+        ///     The software package.
         /// </summary>
-        private readonly string softwarePackage;
+        private readonly string _softwarePackage;
 
         /// <summary>
-        ///   The software version.
+        ///     The software version.
         /// </summary>
-        private readonly string softwareVersion;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly string _softwareVersion;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComputationCore"/> class.
+        ///     Initializes a new instance of the <see cref="ComputationCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="mutableObject">
-        /// The mutable object. 
+        ///     The mutable object.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="mutableObject"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, IComputationMutableObject mutableObject)
             : base(mutableObject, parent)
         {
-            this.description = new List<ITextTypeWrapper>();
-            this.localId = mutableObject.LocalId;
-            this.softwareLanguage = mutableObject.SoftwareLanguage;
-            this.softwarePackage = mutableObject.SoftwarePackage;
-            this.softwareVersion = mutableObject.SoftwareVersion;
+            if (mutableObject == null)
+            {
+                throw new ArgumentNullException("mutableObject");
+            }
+
+            this._description = new List<ITextTypeWrapper>();
+            this._localId = mutableObject.LocalId;
+            this._softwareLanguage = mutableObject.SoftwareLanguage;
+            this._softwarePackage = mutableObject.SoftwarePackage;
+            this._softwareVersion = mutableObject.SoftwareVersion;
             if (mutableObject.Descriptions != null)
             {
-                foreach (ITextTypeWrapperMutableObject currentTT in mutableObject.Descriptions)
+                foreach (ITextTypeWrapperMutableObject currentTt in mutableObject.Descriptions)
                 {
-                    if (!string.IsNullOrWhiteSpace(currentTT.Value))
+                    if (!string.IsNullOrWhiteSpace(currentTt.Value))
                     {
-                        this.description.Add(new TextTypeWrapperImpl(currentTT, this));
+                        this._description.Add(new TextTypeWrapperImpl(currentTt, this));
                     }
                 }
             }
@@ -135,26 +126,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComputationCore"/> class.
+        ///     Initializes a new instance of the <see cref="ComputationCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="xmlType">
-        /// The xml type. 
+        ///     The xml type.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="xmlType"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, ComputationType xmlType)
             : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
         {
-            this.description = new List<ITextTypeWrapper>();
-            this.localId = xmlType.localID;
-            this.softwareLanguage = xmlType.softwareLanguage;
-            this.softwarePackage = xmlType.softwarePackage;
-            this.softwareVersion = xmlType.softwareVersion;
-            this.description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
+            if (xmlType == null)
+            {
+                throw new ArgumentNullException("xmlType");
+            }
+
+            this._description = new List<ITextTypeWrapper>();
+            this._localId = xmlType.localID;
+            this._softwareLanguage = xmlType.softwareLanguage;
+            this._softwarePackage = xmlType.softwarePackage;
+            this._softwareVersion = xmlType.softwareVersion;
+            this._description = TextTypeUtil.WrapTextTypeV21(xmlType.Description, this);
             try
             {
                 this.Validate();
@@ -174,24 +171,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComputationCore"/> class.
+        ///     Initializes a new instance of the <see cref="ComputationCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="process">
-        /// The process. 
+        ///     The process.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, ProcessStepType process)
-            : base(null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
         {
-            this.description = new List<ITextTypeWrapper>();
+            if (process == null)
+            {
+                throw new ArgumentNullException("process");
+            }
+
+            this._description = new List<ITextTypeWrapper>();
             if (process.Computation != null)
             {
-                this.description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
+                this._description = TextTypeUtil.WrapTextTypeV2(process.Computation, this);
             }
 
             try
@@ -208,18 +211,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the description.
+        ///     Gets the description.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Description
         {
             get
             {
-                return new List<ITextTypeWrapper>(this.description);
+                return new List<ITextTypeWrapper>(this._description);
             }
         }
 
@@ -228,90 +227,90 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the local id.
+        ///     Gets the local id.
         /// </summary>
         public virtual string LocalId
         {
             get
             {
-                return this.localId;
+                return this._localId;
             }
         }
 
         /// <summary>
-        ///   Gets the software language.
+        ///     Gets the software language.
         /// </summary>
         public virtual string SoftwareLanguage
         {
             get
             {
-                return this.softwareLanguage;
+                return this._softwareLanguage;
             }
         }
 
         /// <summary>
-        ///   Gets the software package.
+        ///     Gets the software package.
         /// </summary>
         public virtual string SoftwarePackage
         {
             get
             {
-                return this.softwarePackage;
+                return this._softwarePackage;
             }
         }
 
         /// <summary>
-        ///   Gets the software version.
+        ///     Gets the software version.
         /// </summary>
         public virtual string SoftwareVersion
         {
             get
             {
-                return this.softwareVersion;
+                return this._softwareVersion;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComputationObject)sdmxObject;
-                if (!this.Equivalent(this.description, that.Description, includeFinalProperties))
+                if (!this.Equivalent(this._description, that.Description, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.localId, that.LocalId))
+                if (!ObjectUtil.Equivalent(this._localId, that.LocalId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwarePackage, that.SoftwarePackage))
+                if (!ObjectUtil.Equivalent(this._softwarePackage, that.SoftwarePackage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwareLanguage, that.SoftwareLanguage))
+                if (!ObjectUtil.Equivalent(this._softwareLanguage, that.SoftwareLanguage))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.softwareVersion, that.SoftwareVersion))
+                if (!ObjectUtil.Equivalent(this._softwareVersion, that.SoftwareVersion))
                 {
                     return false;
                 }
@@ -322,39 +321,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
+        /// <summary>
+        ///     Get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._description, composites);
+            return composites;
+        }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.description == null)
+            if (this._description == null)
             {
                 throw new SdmxSemmanticException("Computation missing mandatory field 'description'");
             }
         }
-
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES		                     //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       
-       /// <summary>
-       ///   Get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal()
-       {
-        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.description, composites);
-            return composites;
-       }
-
-        #endregion
     }
 }

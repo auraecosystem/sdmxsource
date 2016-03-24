@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitStructureResponseBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -45,8 +39,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class SubmitStructureResponseBuilder : ISubmitStructureResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The v 2 builder.
         /// </summary>
@@ -59,27 +51,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private readonly SubmitStructureResponseBuilderV21 _submitStructureResponseBuilderV21 =
             new SubmitStructureResponseBuilderV21();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Returns an error response based on the submitted beans and exception
+        ///     Returns an error response based on the submitted beans and exception
         /// </summary>
         /// <param name="exception">
-        /// - the error
+        ///     - the error
         /// </param>
         /// <param name="errorReference">
-        /// The error Reference.
+        ///     The error Reference.
         /// </param>
         /// <param name="schemaVersion">
-        /// - the version of the schema to output the response in
+        ///     - the version of the schema to output the response in
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(
-            Exception exception, IStructureReference errorReference, SdmxSchemaEnumType schemaVersion)
+            Exception exception, 
+            IStructureReference errorReference, 
+            SdmxSchemaEnumType schemaVersion)
         {
             switch (schemaVersion)
             {
@@ -89,21 +79,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     return this._submitStructureResponseBuilderV21.BuildErrorResponse(exception, errorReference);
                 default:
                     throw new SdmxNotImplementedException(
-                        ExceptionCode.Unsupported, "SubmitStructureResponseBuilder.buildErrorResponse" + schemaVersion);
+                        ExceptionCode.Unsupported, 
+                        "SubmitStructureResponseBuilder.buildErrorResponse" + schemaVersion);
             }
         }
 
         /// <summary>
-        /// Builds a success response based on the submitted beans
+        ///     Builds a success response based on the submitted beans
         /// </summary>
         /// <param name="beans">
-        /// - the beans that were successfully submitted
+        ///     - the beans that were successfully submitted
         /// </param>
         /// <param name="schemaVersion">
-        /// - the version of the schema to output the response in
+        ///     - the version of the schema to output the response in
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public virtual XTypedElement BuildSuccessResponse(ISdmxObjects beans, SdmxSchemaEnumType schemaVersion)
         {
@@ -117,7 +108,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
-
-        #endregion
     }
 }

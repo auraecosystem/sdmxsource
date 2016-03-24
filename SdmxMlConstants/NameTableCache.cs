@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="NameTableCache.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxMlConstants.
-// 
 //     SdmxMlConstants is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxMlConstants is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxMlConstants.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -36,16 +30,10 @@ namespace Estat.Sri.SdmxXmlConstants
     /// </summary>
     public sealed class NameTableCache
     {
-        #region Static Fields
-
         /// <summary>
         ///     The singleton instance
         /// </summary>
         private static readonly NameTableCache _instance = new NameTableCache();
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     An containing the <see cref="System.Xml.NameTable" /> string references and are indexed
@@ -57,10 +45,6 @@ namespace Estat.Sri.SdmxXmlConstants
         ///     A name table object that stores all the SDMX-ML elements
         /// </summary>
         private readonly ConcurrentNameTable _nameTable;
-
-        #endregion
-
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Prevents a default instance of the <see cref="NameTableCache" /> class from being created.
@@ -88,10 +72,6 @@ namespace Estat.Sri.SdmxXmlConstants
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets the singleton instance
         /// </summary>
@@ -114,18 +94,14 @@ namespace Estat.Sri.SdmxXmlConstants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the <paramref name="attributeName"/> name string
+        ///     Gets the <paramref name="attributeName" /> name string
         /// </summary>
         /// <param name="attributeName">
-        /// The element name
+        ///     The element name
         /// </param>
         /// <returns>
-        /// The atomized string of the <paramref name="attributeName"/>
+        ///     The atomized string of the <paramref name="attributeName" />
         /// </returns>
         public static string GetAttributeName(AttributeNameTable attributeName)
         {
@@ -133,13 +109,13 @@ namespace Estat.Sri.SdmxXmlConstants
         }
 
         /// <summary>
-        /// Gets the <paramref name="elementName"/> name string
+        ///     Gets the <paramref name="elementName" /> name string
         /// </summary>
         /// <param name="elementName">
-        /// The element name
+        ///     The element name
         /// </param>
         /// <returns>
-        /// The atomized string of the <paramref name="elementName"/>
+        ///     The atomized string of the <paramref name="elementName" />
         /// </returns>
         public static string GetElementName(ElementNameTable elementName)
         {
@@ -147,16 +123,16 @@ namespace Estat.Sri.SdmxXmlConstants
         }
 
         /// <summary>
-        /// Checks if the given <paramref name="localName"/> equals to the given <paramref name="attributeName"/>.
+        ///     Checks if the given <paramref name="localName" /> equals to the given <paramref name="attributeName" />.
         /// </summary>
         /// <param name="localName">
-        /// Objectified string containing the current local name
+        ///     Objectified string containing the current local name
         /// </param>
         /// <param name="attributeName">
-        /// The element name to check against
+        ///     The element name to check against
         /// </param>
         /// <returns>
-        /// True if the <paramref name="localName"/> is <paramref name="attributeName"/>
+        ///     True if the <paramref name="localName" /> is <paramref name="attributeName" />
         /// </returns>
         public static bool IsAttribute(object localName, AttributeNameTable attributeName)
         {
@@ -164,23 +140,21 @@ namespace Estat.Sri.SdmxXmlConstants
         }
 
         /// <summary>
-        /// Checks if the given <paramref name="localName"/> equals to the given <paramref name="elementName"/>.
+        ///     Checks if the given <paramref name="localName" /> equals to the given <paramref name="elementName" />.
         /// </summary>
         /// <param name="localName">
-        /// Objectified string containing the current local name
+        ///     Objectified string containing the current local name
         /// </param>
         /// <param name="elementName">
-        /// The element name to check against
+        ///     The element name to check against
         /// </param>
         /// <returns>
-        /// True if the <paramref name="localName"/> is <paramref name="elementName"/>
+        ///     True if the <paramref name="localName" /> is <paramref name="elementName" />
         /// </returns>
         public static bool IsElement(object localName, ElementNameTable elementName)
         {
             object objB = _instance._elementNameCache[(int)elementName];
             return ReferenceEquals(localName, objB);
         }
-
-        #endregion
     }
 }

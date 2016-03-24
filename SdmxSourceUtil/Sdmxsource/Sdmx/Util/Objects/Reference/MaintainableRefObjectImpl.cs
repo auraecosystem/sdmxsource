@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="MaintainableRefObjectImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -34,50 +28,44 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    /// The maintainable ref object impl.
+    ///     The maintainable ref object impl.
     /// </summary>
     [Serializable]
     public class MaintainableRefObjectImpl : IMaintainableRefObject
     {
-        #region Fields
-
         /// <summary>
-        /// The _agency id.
+        ///     The _agency id.
         /// </summary>
         private string _agencyId;
 
         /// <summary>
-        /// The _id.
+        ///     The _id.
         /// </summary>
         private string _id;
 
         /// <summary>
-        /// The _version.
+        ///     The _version.
         /// </summary>
         private string _version;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaintainableRefObjectImpl"/> class.
+        ///     Initializes a new instance of the <see cref="MaintainableRefObjectImpl" /> class.
         /// </summary>
         public MaintainableRefObjectImpl()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaintainableRefObjectImpl"/> class.
+        ///     Initializes a new instance of the <see cref="MaintainableRefObjectImpl" /> class.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="version">
-        /// The version1.
+        ///     The version1.
         /// </param>
         public MaintainableRefObjectImpl(string agencyId, string id, string version)
         {
@@ -98,12 +86,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets or sets the agency id.
+        ///     Gets or sets the agency id.
         /// </summary>
         public virtual string AgencyId
         {
@@ -119,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets or sets the maintainable id.
+        ///     Gets or sets the maintainable id.
         /// </summary>
         public virtual string MaintainableId
         {
@@ -135,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets or sets the version1.
+        ///     Gets or sets the version1.
         /// </summary>
         public virtual string Version
         {
@@ -150,17 +134,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Determines whether the specified <see cref="IMaintainableRefObject"/> is equal to the current <see cref="MaintainableRefObjectImpl"/>.
+        ///     Determines whether the specified <see cref="IMaintainableRefObject" /> is equal to the current
+        ///     <see cref="MaintainableRefObjectImpl" />.
         /// </summary>
         /// <returns>
-        /// true if the specified <see cref="IMaintainableRefObject"/> is equal to the current <see cref="MaintainableRefObjectImpl"/>; otherwise, false.
+        ///     true if the specified <see cref="IMaintainableRefObject" /> is equal to the current
+        ///     <see cref="MaintainableRefObjectImpl" />; otherwise, false.
         /// </returns>
-        /// <param name="obj">The <see cref="IMaintainableRefObject"/> to compare with the current <see cref="MaintainableRefObjectImpl"/>. </param><filterpriority>2</filterpriority>
+        /// <param name="obj">
+        ///     The <see cref="IMaintainableRefObject" /> to compare with the current
+        ///     <see cref="MaintainableRefObjectImpl" />.
+        /// </param>
+        /// <filterpriority>2</filterpriority>
         public override bool Equals(object obj)
         {
             var that = obj as IMaintainableRefObject;
@@ -169,16 +155,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 return false;
             }
 
-            return string.Equals(this._agencyId, that.AgencyId)
-                   && string.Equals(this._id, that.MaintainableId)
+            return string.Equals(this._agencyId, that.AgencyId) && string.Equals(this._id, that.MaintainableId)
                    && string.Equals(this._version, that.Version);
         }
 
         /// <summary>
-        /// Serves as a hash function for a particular type. 
+        ///     Serves as a hash function for a particular type.
         /// </summary>
         /// <returns>
-        /// A hash code for the current <see cref="MaintainableRefObjectImpl"/>.
+        ///     A hash code for the current <see cref="MaintainableRefObjectImpl" />.
         /// </returns>
         /// <filterpriority>2</filterpriority>
         public override int GetHashCode()
@@ -187,10 +172,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The has agency id.
+        ///     The has agency id.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public virtual bool HasAgencyId()
         {
@@ -198,10 +183,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The has maintainable id.
+        ///     The has maintainable id.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public virtual bool HasMaintainableId()
         {
@@ -209,10 +194,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Has version.
+        ///     Has version.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public virtual bool HasVersion()
         {
@@ -220,35 +205,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Returns a <see cref="T:System.String"/> that represents the current <see cref="MaintainableRefObjectImpl"/>.
+        ///     Returns a <see cref="T:System.String" /> that represents the current <see cref="MaintainableRefObjectImpl" />.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.String"/> that represents the current <see cref="MaintainableRefObjectImpl"/>.
+        ///     A <see cref="T:System.String" /> that represents the current <see cref="MaintainableRefObjectImpl" />.
         /// </returns>
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            string returnString = "";
-            string concat = "";
-            if (_agencyId != null)
+            string returnString = string.Empty;
+            string concat = string.Empty;
+            if (this._agencyId != null)
             {
-                returnString += "agency: " + _agencyId;
+                returnString += "agency: " + this._agencyId;
                 concat = ", ";
             }
-            if (_id != null)
+
+            if (this._id != null)
             {
-                returnString += concat + "id: " + _id;
+                returnString += concat + "id: " + this._id;
                 concat = ", ";
             }
-            if (_version != null)
-                returnString += concat + "version: " + _version;
+
+            if (this._version != null)
+            {
+                returnString += concat + "version: " + this._version;
+            }
 
             if (returnString.Length > 0)
+            {
                 return returnString;
+            }
 
             return "Empty Reference (no parameters defined)";
         }
-
-        #endregion
     }
 }

@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.common {
+namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common {
     using System;
     using System.Collections;
     using System.Collections.Generic;
@@ -450,11 +450,11 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact {
     using System.Xml.Schema;
     using System.Xml.Linq;
     using Xml.Schema.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.cross;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.query;
     
@@ -1160,9 +1160,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact {
         }
         
         private static void BuildTypeDictionary() {
-            typeDictionary.Add(XName.Get("TextType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            typeDictionary.Add(XName.Get("AnnotationType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationType));
-            typeDictionary.Add(XName.Get("AnnotationsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            typeDictionary.Add(XName.Get("TextType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            typeDictionary.Add(XName.Get("AnnotationType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType));
+            typeDictionary.Add(XName.Get("AnnotationsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/common"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
             typeDictionary.Add(XName.Get("DataSetType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/compact"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact.DataSetType));
             typeDictionary.Add(XName.Get("GroupType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/compact"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact.GroupType));
             typeDictionary.Add(XName.Get("SeriesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/compact"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact.SeriesType));
@@ -1190,24 +1190,24 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact {
             typeDictionary.Add(XName.Get("HeaderType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.HeaderType));
             typeDictionary.Add(XName.Get("PartyType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.PartyType));
             typeDictionary.Add(XName.Get("ContactType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.ContactType));
-            typeDictionary.Add(XName.Get("AgenciesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgenciesType));
-            typeDictionary.Add(XName.Get("AgencyType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgencyType));
-            typeDictionary.Add(XName.Get("ContactType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ContactType));
-            typeDictionary.Add(XName.Get("CodeListsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListsType));
-            typeDictionary.Add(XName.Get("CodeListType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListType));
-            typeDictionary.Add(XName.Get("CodeType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeType));
-            typeDictionary.Add(XName.Get("ConceptsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptsType));
-            typeDictionary.Add(XName.Get("ConceptType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptType));
-            typeDictionary.Add(XName.Get("KeyFamiliesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamiliesType));
-            typeDictionary.Add(XName.Get("KeyFamilyType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType));
-            typeDictionary.Add(XName.Get("ComponentsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ComponentsType));
-            typeDictionary.Add(XName.Get("DimensionType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.DimensionType));
-            typeDictionary.Add(XName.Get("TimeDimensionType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.TimeDimensionType));
-            typeDictionary.Add(XName.Get("GroupType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.GroupType));
-            typeDictionary.Add(XName.Get("AttributeType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AttributeType));
-            typeDictionary.Add(XName.Get("TextFormatType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.TextFormatType));
-            typeDictionary.Add(XName.Get("PrimaryMeasureType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.PrimaryMeasureType));
-            typeDictionary.Add(XName.Get("CrossSectionalMeasureType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CrossSectionalMeasureType));
+            typeDictionary.Add(XName.Get("AgenciesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgenciesType));
+            typeDictionary.Add(XName.Get("AgencyType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgencyType));
+            typeDictionary.Add(XName.Get("ContactType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ContactType));
+            typeDictionary.Add(XName.Get("CodeListsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListsType));
+            typeDictionary.Add(XName.Get("CodeListType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListType));
+            typeDictionary.Add(XName.Get("CodeType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeType));
+            typeDictionary.Add(XName.Get("ConceptsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptsType));
+            typeDictionary.Add(XName.Get("ConceptType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType));
+            typeDictionary.Add(XName.Get("KeyFamiliesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamiliesType));
+            typeDictionary.Add(XName.Get("KeyFamilyType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType));
+            typeDictionary.Add(XName.Get("ComponentsType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType));
+            typeDictionary.Add(XName.Get("DimensionType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.DimensionType));
+            typeDictionary.Add(XName.Get("TimeDimensionType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.TimeDimensionType));
+            typeDictionary.Add(XName.Get("GroupType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType));
+            typeDictionary.Add(XName.Get("AttributeType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttributeType));
+            typeDictionary.Add(XName.Get("TextFormatType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.TextFormatType));
+            typeDictionary.Add(XName.Get("PrimaryMeasureType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType));
+            typeDictionary.Add(XName.Get("CrossSectionalMeasureType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CrossSectionalMeasureType));
             typeDictionary.Add(XName.Get("DataSetType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/utility"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility.DataSetType));
             typeDictionary.Add(XName.Get("GroupType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/utility"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility.GroupType));
             typeDictionary.Add(XName.Get("SeriesType", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/utility"), typeof(global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility.SeriesType));
@@ -1791,10 +1791,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.cross {
         public object time {
             get {
                 XAttribute x = this.Attribute(XName.Get("time", ""));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
             set {
-                this.SetUnionAttribute(value, "time", this, XName.Get("time", ""), global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                this.SetUnionAttribute(value, "time", this, XName.Get("time", ""), global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
         }
         
@@ -2701,10 +2701,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         /// Regular expression: (KeyFamilyRef, Attributes?, (Group* | Series*)*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value);
@@ -2763,7 +2763,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
             localElementDictionary.Add(XName.Get("Attributes", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ValuesType));
             localElementDictionary.Add(XName.Get("Group", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(GroupType));
             localElementDictionary.Add(XName.Get("Series", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(SeriesType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -2884,10 +2884,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         /// Regular expression: (GroupKey?, Attributes?, Series*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value);
@@ -2945,7 +2945,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
             localElementDictionary.Add(XName.Get("GroupKey", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ValuesType));
             localElementDictionary.Add(XName.Get("Attributes", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ValuesType));
             localElementDictionary.Add(XName.Get("Series", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(SeriesType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -3066,10 +3066,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         /// Regular expression: (SeriesKey, Attributes?, Obs*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value);
@@ -3112,7 +3112,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
             localElementDictionary.Add(XName.Get("SeriesKey", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(SeriesKeyType));
             localElementDictionary.Add(XName.Get("Attributes", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ValuesType));
             localElementDictionary.Add(XName.Get("Obs", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ObsType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -3275,10 +3275,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         public object Time {
             get {
                 XElement x = this.GetElement(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
             set {
-                this.SetElementWithValidation(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value, "Time", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                this.SetElementWithValidation(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value, "Time", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
         }
         
@@ -3326,10 +3326,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         /// Regular expression: (Time, ObsValue?, Attributes?, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), value);
@@ -3372,7 +3372,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
             localElementDictionary.Add(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(object));
             localElementDictionary.Add(XName.Get("ObsValue", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ObsValueType));
             localElementDictionary.Add(XName.Get("Attributes", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(ValuesType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/generic"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -3759,7 +3759,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic {
         /// Regular expression: (KeyFamilyRef, Attributes?, (Group* | Series*)*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 return this.ContentField.Annotations;
             }
@@ -4121,10 +4121,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgenciesType Agencies {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgenciesType Agencies {
             get {
                 XElement x = this.GetElement(XName.Get("Agencies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgenciesType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgenciesType)(x));
             }
             set {
                 this.SetElement(XName.Get("Agencies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value);
@@ -4139,10 +4139,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListsType CodeLists {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListsType CodeLists {
             get {
                 XElement x = this.GetElement(XName.Get("CodeLists", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListsType)(x));
             }
             set {
                 this.SetElement(XName.Get("CodeLists", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value);
@@ -4157,10 +4157,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptsType Concepts {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptsType Concepts {
             get {
                 XElement x = this.GetElement(XName.Get("Concepts", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Concepts", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value);
@@ -4175,10 +4175,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamiliesType KeyFamilies {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamiliesType KeyFamilies {
             get {
                 XElement x = this.GetElement(XName.Get("KeyFamilies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamiliesType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamiliesType)(x));
             }
             set {
                 this.SetElement(XName.Get("KeyFamilies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value);
@@ -4219,10 +4219,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         
         private static void BuildElementDictionary() {
             localElementDictionary.Add(XName.Get("Header", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(HeaderType));
-            localElementDictionary.Add(XName.Get("Agencies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgenciesType));
-            localElementDictionary.Add(XName.Get("CodeLists", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListsType));
-            localElementDictionary.Add(XName.Get("Concepts", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptsType));
-            localElementDictionary.Add(XName.Get("KeyFamilies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamiliesType));
+            localElementDictionary.Add(XName.Get("Agencies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgenciesType));
+            localElementDictionary.Add(XName.Get("CodeLists", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListsType));
+            localElementDictionary.Add(XName.Get("Concepts", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptsType));
+            localElementDictionary.Add(XName.Get("KeyFamilies", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamiliesType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -4945,13 +4945,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
     public partial class HeaderType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XTypedList<PartyType> ReceiverField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> SourceField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> SourceField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         static Dictionary<XName, System.Type> localElementDictionary = new Dictionary<XName, System.Type>();
@@ -5042,10 +5042,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (ID, Test, Truncated?, Name*, Prepared, Sender, Receiver*, KeyFamilyRef?, KeyFamilyAgency?, DataSetAgency?, DataSetID?, DataSetAction?, Extracted?, ReportingBegin?, ReportingEnd?, Source*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.NameField;
             }
@@ -5055,10 +5055,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -5216,7 +5216,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 return XTypedServices.ParseValue<string>(x, XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.NmToken).Datatype);
             }
             set {
-                this.SetElementWithValidation(XName.Get("DataSetAction", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value, "DataSetAction", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.ActionType.TypeDefinition);
+                this.SetElementWithValidation(XName.Get("DataSetAction", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), value, "DataSetAction", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.ActionType.TypeDefinition);
             }
         }
         
@@ -5285,10 +5285,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (ID, Test, Truncated?, Name*, Prepared, Sender, Receiver*, KeyFamilyRef?, KeyFamilyAgency?, DataSetAgency?, DataSetID?, DataSetAction?, Extracted?, ReportingBegin?, ReportingEnd?, Source*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Source {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Source {
             get {
                 if ((this.SourceField == null)) {
-                    this.SourceField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.SourceField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.SourceField;
             }
@@ -5298,10 +5298,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.SourceField == null)) {
-                        this.SourceField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.SourceField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.SourceField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.SourceField, value);
                     }
                 }
             }
@@ -5343,7 +5343,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
             localElementDictionary.Add(XName.Get("ID", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(string));
             localElementDictionary.Add(XName.Get("Test", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(bool));
             localElementDictionary.Add(XName.Get("Truncated", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(bool));
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Prepared", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(object));
             localElementDictionary.Add(XName.Get("Sender", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(PartyType));
             localElementDictionary.Add(XName.Get("Receiver", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(PartyType));
@@ -5355,7 +5355,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
             localElementDictionary.Add(XName.Get("Extracted", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(System.DateTime));
             localElementDictionary.Add(XName.Get("ReportingBegin", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(object));
             localElementDictionary.Add(XName.Get("ReportingEnd", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(object));
-            localElementDictionary.Add(XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Source", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -5374,7 +5374,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
     public partial class PartyType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XTypedList<ContactType> ContactField;
@@ -5411,10 +5411,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Name*, Contact*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.NameField;
             }
@@ -5424,10 +5424,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -5511,7 +5511,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Contact", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(ContactType));
         }
         
@@ -5531,13 +5531,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
     public partial class ContactType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> DepartmentField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> DepartmentField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> RoleField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> RoleField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XSimpleList<string> TelephoneField;
@@ -5582,10 +5582,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Name*, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.NameField;
             }
@@ -5595,10 +5595,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -5612,10 +5612,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Name*, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Department {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Department {
             get {
                 if ((this.DepartmentField == null)) {
-                    this.DepartmentField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.DepartmentField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.DepartmentField;
             }
@@ -5625,10 +5625,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.DepartmentField == null)) {
-                        this.DepartmentField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.DepartmentField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.DepartmentField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.DepartmentField, value);
                     }
                 }
             }
@@ -5642,10 +5642,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Name*, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Role {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Role {
             get {
                 if ((this.RoleField == null)) {
-                    this.RoleField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                    this.RoleField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                 }
                 return this.RoleField;
             }
@@ -5655,10 +5655,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
                 }
                 else {
                     if ((this.RoleField == null)) {
-                        this.RoleField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
+                        this.RoleField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.RoleField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.RoleField, value);
                     }
                 }
             }
@@ -5862,9 +5862,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Telephone", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(string));
             localElementDictionary.Add(XName.Get("Fax", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(string));
             localElementDictionary.Add(XName.Get("X400", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/message"), typeof(string));
@@ -5947,7 +5947,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgenciesType Agencies {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AgenciesType Agencies {
             get {
                 return this.ContentField.Agencies;
             }
@@ -5964,7 +5964,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeListsType CodeLists {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeListsType CodeLists {
             get {
                 return this.ContentField.CodeLists;
             }
@@ -5981,7 +5981,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptsType Concepts {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptsType Concepts {
             get {
                 return this.ContentField.Concepts;
             }
@@ -5998,7 +5998,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (Header, Agencies?, CodeLists?, Concepts?, KeyFamilies?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamiliesType KeyFamilies {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamiliesType KeyFamilies {
             get {
                 return this.ContentField.KeyFamilies;
             }
@@ -7071,7 +7071,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (ID, Test, Truncated?, Name*, Prepared, Sender, Receiver*, KeyFamilyRef?, KeyFamilyAgency?, DataSetAgency?, DataSetID?, DataSetAction?, Extracted?, ReportingBegin?, ReportingEnd?, Source*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 return this.ContentField.Name;
             }
@@ -7275,7 +7275,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         /// Regular expression: (ID, Test, Truncated?, Name*, Prepared, Sender, Receiver*, KeyFamilyRef?, KeyFamilyAgency?, DataSetAgency?, DataSetID?, DataSetAction?, Extracted?, ReportingBegin?, ReportingEnd?, Source*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Source {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Source {
             get {
                 return this.ContentField.Source;
             }
@@ -7528,7 +7528,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.message {
         }
     }
 }
-namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
+namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure {
     using System;
     using System.Collections;
     using System.Collections.Generic;
@@ -7660,7 +7660,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class AgencyType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XTypedList<ContactType> OtherContactField;
@@ -7697,10 +7697,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, MaintenanceContact?, CollectorContact?, DisseminatorContact?, ReporterContact?, OtherContact*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.NameField;
             }
@@ -7710,10 +7710,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -7917,7 +7917,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("MaintenanceContact", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(ContactType));
             localElementDictionary.Add(XName.Get("CollectorContact", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(ContactType));
             localElementDictionary.Add(XName.Get("DisseminatorContact", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(ContactType));
@@ -7941,13 +7941,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class ContactType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> DepartmentField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> DepartmentField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> RoleField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> RoleField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XSimpleList<string> TelephoneField;
@@ -7992,10 +7992,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name*, id?, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.NameField;
             }
@@ -8005,10 +8005,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -8040,10 +8040,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name*, id?, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Department {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Department {
             get {
                 if ((this.DepartmentField == null)) {
-                    this.DepartmentField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.DepartmentField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.DepartmentField;
             }
@@ -8053,10 +8053,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.DepartmentField == null)) {
-                        this.DepartmentField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.DepartmentField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.DepartmentField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.DepartmentField, value);
                     }
                 }
             }
@@ -8070,10 +8070,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name*, id?, Department*, Role*, (Telephone | Fax | X400 | URI | Email)*)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Role {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Role {
             get {
                 if ((this.RoleField == null)) {
-                    this.RoleField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.RoleField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.RoleField;
             }
@@ -8083,10 +8083,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.RoleField == null)) {
-                        this.RoleField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.RoleField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.RoleField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.RoleField, value);
                     }
                 }
             }
@@ -8290,10 +8290,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("id", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
-            localElementDictionary.Add(XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Department", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Role", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Telephone", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
             localElementDictionary.Add(XName.Get("Fax", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
             localElementDictionary.Add(XName.Get("X400", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
@@ -8425,7 +8425,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class CodeListType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private XTypedList<CodeType> CodeField;
@@ -8462,10 +8462,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Code*, Annotations?)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.NameField;
             }
@@ -8475,10 +8475,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -8522,10 +8522,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Code*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -8643,9 +8643,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Code", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(CodeType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -8664,7 +8664,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class CodeType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> DescriptionField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> DescriptionField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         static Dictionary<XName, System.Type> localElementDictionary = new Dictionary<XName, System.Type>();
@@ -8698,10 +8698,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Description+, Annotations?)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Description {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Description {
             get {
                 if ((this.DescriptionField == null)) {
-                    this.DescriptionField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.DescriptionField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.DescriptionField;
             }
@@ -8711,10 +8711,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.DescriptionField == null)) {
-                        this.DescriptionField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.DescriptionField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.DescriptionField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.DescriptionField, value);
                     }
                 }
             }
@@ -8728,10 +8728,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Description+, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -8786,8 +8786,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -8914,7 +8914,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class ConceptType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         static Dictionary<XName, System.Type> localElementDictionary = new Dictionary<XName, System.Type>();
@@ -8948,10 +8948,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Annotations?)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.NameField;
             }
@@ -8961,10 +8961,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -8978,10 +8978,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -9099,8 +9099,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -9227,7 +9227,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
     public partial class KeyFamilyType : XTypedElement, IXMetaData {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> NameField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> NameField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         static Dictionary<XName, System.Type> localElementDictionary = new Dictionary<XName, System.Type>();
@@ -9261,10 +9261,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Components, Annotations?)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Name {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Name {
             get {
                 if ((this.NameField == null)) {
-                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.NameField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.NameField;
             }
@@ -9274,10 +9274,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.NameField == null)) {
-                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.NameField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.NameField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.NameField, value);
                     }
                 }
             }
@@ -9309,10 +9309,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Name+, Components, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -9412,9 +9412,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
+            localElementDictionary.Add(XName.Get("Name", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
             localElementDictionary.Add(XName.Get("Components", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(ComponentsType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -9718,10 +9718,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -9893,7 +9893,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -9961,10 +9961,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (TextFormat?, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -10035,7 +10035,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         
         private static void BuildElementDictionary() {
             localElementDictionary.Add(XName.Get("TextFormat", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(TextFormatType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -10057,7 +10057,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         private XSimpleList<string> DimensionRefField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> DescriptionField;
+        private XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> DescriptionField;
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         static Dictionary<XName, System.Type> localElementDictionary = new Dictionary<XName, System.Type>();
@@ -10121,10 +10121,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (DimensionRef+, Description*, Annotations?)
         /// </para>
         /// </summary>
-        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> Description {
+        public IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> Description {
             get {
                 if ((this.DescriptionField == null)) {
-                    this.DescriptionField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                    this.DescriptionField = new XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this, LinqToXsdTypeManager.Instance, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                 }
                 return this.DescriptionField;
             }
@@ -10134,10 +10134,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
                 }
                 else {
                     if ((this.DescriptionField == null)) {
-                        this.DescriptionField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
+                        this.DescriptionField = XTypedList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>.Initialize(this, LinqToXsdTypeManager.Instance, value, XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
                     }
                     else {
-                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType>(this.DescriptionField, value);
+                        XTypedServices.SetList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>(this.DescriptionField, value);
                     }
                 }
             }
@@ -10151,10 +10151,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (DimensionRef+, Description*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -10210,8 +10210,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         
         private static void BuildElementDictionary() {
             localElementDictionary.Add(XName.Get("DimensionRef", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
-            localElementDictionary.Add(XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Description", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -10348,10 +10348,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (TextFormat?, AttachmentGroup*, AttachmentMeasure*, Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -10541,7 +10541,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
             localElementDictionary.Add(XName.Get("TextFormat", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(TextFormatType));
             localElementDictionary.Add(XName.Get("AttachmentGroup", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
             localElementDictionary.Add(XName.Get("AttachmentMeasure", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(string));
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -10733,10 +10733,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -10791,7 +10791,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -10841,10 +10841,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         /// Regular expression: (Annotations?)
         /// </para>
         /// </summary>
-        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType Annotations {
+        public Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType Annotations {
             get {
                 XElement x = this.GetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"));
-                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType)(x));
+                return ((Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType)(x));
             }
             set {
                 this.SetElement(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), value);
@@ -10929,7 +10929,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure {
         }
         
         private static void BuildElementDictionary() {
-            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType));
+            localElementDictionary.Add(XName.Get("Annotations", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/structure"), typeof(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType));
         }
         
         ContentModelEntity IXMetaData.GetContentModel() {
@@ -14651,10 +14651,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.query {
         public object StartTime {
             get {
                 XElement x = this.GetElement(XName.Get("StartTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
             set {
-                this.SetElementWithValidation(XName.Get("StartTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "StartTime", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                this.SetElementWithValidation(XName.Get("StartTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "StartTime", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
         }
         
@@ -14672,10 +14672,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.query {
         public object EndTime {
             get {
                 XElement x = this.GetElement(XName.Get("EndTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
             set {
-                this.SetElementWithValidation(XName.Get("EndTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "EndTime", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                this.SetElementWithValidation(XName.Get("EndTime", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "EndTime", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
         }
         
@@ -14690,10 +14690,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10.query {
         public object Time {
             get {
                 XElement x = this.GetElement(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
             set {
-                this.SetElementWithValidation(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "Time", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TimePeriodType.TypeDefinition);
+                this.SetElementWithValidation(XName.Get("Time", "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/query"), value, "Time", global::Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TimePeriodType.TypeDefinition);
             }
         }
         

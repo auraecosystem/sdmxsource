@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxException.cs" company="EUROSTAT">
 //   Date Created : 2013-03-25
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -44,53 +38,64 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #endregion
 
     /// <summary>
-    ///  Abstract class to be sub-classed by all custom Exceptions in the system.
+    ///     Abstract class to be sub-classed by all custom Exceptions in the system.
     /// </summary>
     [Serializable]
     public class SdmxException : Exception
     {
-        #region Static Fields
-
-        /// <summary>
-        /// The log.
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxException));
-
         /// <summary>
         ///     The default locale.
         /// </summary>
         private static readonly CultureInfo _defaultLocale = CultureInfo.CreateSpecificCulture("en");
 
-        #endregion
-
-
-        #region Fields
-
-        private static IMessageResolver _messageResolver;
-        private readonly ExceptionCode _code;
-        private readonly string _codeStr;
-        private readonly object[] _args;
-        private readonly Exception _exception;
-        private readonly SdmxErrorCode _errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
-
-        #endregion
-
-
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The log.
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxException));
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
+        ///     The _message resolver
+        /// </summary>
+        private static IMessageResolver _messageResolver;
+
+        /// <summary>
+        ///     The _args
+        /// </summary>
+        private readonly object[] _args;
+
+        /// <summary>
+        ///     The _code
+        /// </summary>
+        private readonly ExceptionCode _code;
+
+        /// <summary>
+        ///     The _code string
+        /// </summary>
+        private readonly string _codeStr;
+
+        /// <summary>
+        ///     The _error code
+        /// </summary>
+        private readonly SdmxErrorCode _errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
+
+        /// <summary>
+        ///     The _exception
+        /// </summary>
+        private readonly Exception _exception;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
         /// </summary>
         public SdmxException()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         public SdmxException(ExceptionCode code)
             : this(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError), code, null)
@@ -98,14 +103,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message
+        ///     The error message
         /// </param>
         /// <param name="errorCode">
-        /// The error code
+        ///     The error code
         /// </param>
         public SdmxException(string errorMessage, SdmxErrorCode errorCode)
             : this(null, errorCode, errorMessage)
@@ -113,15 +118,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// If the <paramref name="innerException"/> is a SdmxException - then the
-        /// error code will be used, if it is not, then InternalServerError will be used
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     If the <paramref name="innerException" /> is a SdmxException - then the
+        ///     error code will be used, if it is not, then InternalServerError will be used
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message that explains the reason for the exception.
+        ///     The error message that explains the reason for the exception.
         /// </param>
         /// <param name="innerException">
-        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
+        ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
+        ///     exception is specified.
         /// </param>
         public SdmxException(string errorMessage, Exception innerException)
             : this(innerException, null, errorMessage)
@@ -129,17 +135,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="nestedException">
-        /// The exception
+        ///     The exception
         /// </param>
         /// <param name="errorCode">
-        /// The error code
+        ///     The error code
         /// </param>
         /// <param name="message">
-        /// the message
+        ///     the message
         /// </param>
         public SdmxException(Exception nestedException, SdmxErrorCode errorCode, string message)
             : base(message, nestedException)
@@ -155,7 +161,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 Console.Error.WriteLine(nestedException.StackTrace);
                 if (errorCode == null)
                 {
-
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
@@ -171,19 +176,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             _log.Error(message, this);
         }
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="exception">
-        /// The exception
+        ///     The exception
         /// </param>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
         public SdmxException(Exception exception, ExceptionCode code, params object[] args)
             : this(exception, null, code, args)
@@ -191,17 +195,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="errorCode">
-        /// The error code
+        ///     The error code
         /// </param>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
         public SdmxException(SdmxErrorCode errorCode, ExceptionCode code, params object[] args)
             : this(null, errorCode, code, args)
@@ -209,23 +213,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Creates Exception from an error String and an Error code
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Creates Exception from an error String and an Error code
         /// </summary>
         /// <param name="nestedException">
-        /// The exception
+        ///     The exception
         /// </param>
         /// <param name="errorCode">
-        /// The error code
+        ///     The error code
         /// </param>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
-        public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, params object[] args)
-            : base(nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null, nestedException)
+        public SdmxException(
+            Exception nestedException, 
+            SdmxErrorCode errorCode, 
+            ExceptionCode code, 
+            params object[] args)
+            : base(
+                nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null, 
+                nestedException)
         {
             this._exception = nestedException;
             this._errorCode = errorCode;
@@ -246,6 +256,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             {
                 Console.Error.WriteLine(this);
             }
+
             if (code != null)
             {
                 this._code = code;
@@ -255,38 +266,35 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             _log.Error("Error ", this);
         }
 
-        #endregion
-
-
-        #region Public Properties
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with a specified error message.
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Initializes a new instance of the <see cref="T:System.Exception" /> class with a specified error message.
         /// </summary>
         /// <param name="message">
-        /// The message that describes the error. 
+        ///     The message that describes the error.
         /// </param>
         public SdmxException(string message)
             : this(null, null, message)
         {
         }
-     
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
-        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with serialized data.
+        ///     Initializes a new instance of the <see cref="SdmxException" /> class.
+        ///     Initializes a new instance of the <see cref="T:System.Exception" /> class with serialized data.
         /// </summary>
         /// <param name="info">
-        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        ///     The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object data about the
+        ///     exception being thrown.
         /// </param>
         /// <param name="context">
-        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        ///     The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual information about the
+        ///     source or destination.
         /// </param>
         /// <exception cref="T:System.ArgumentNullException">
-        /// The <paramref name="info"/> parameter is null. 
+        ///     The <paramref name="info" /> parameter is null.
         /// </exception>
         /// <exception cref="T:System.Runtime.Serialization.SerializationException">
-        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        ///     The class name is null or <see cref="P:System.Exception.HResult" /> is zero (0).
         /// </exception>
         protected SdmxException(SerializationInfo info, StreamingContext context)
             : base(info, context)
@@ -296,72 +304,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             this._codeStr = info.GetString("_codeStr");
             this._code = (ExceptionCode)info.GetValue("_code", typeof(ExceptionCode));
         }
-
-        /// <summary>
-        /// Gets the error code
-        /// </summary>
-        public virtual SdmxErrorCode SdmxErrorCode
-        {
-            get
-            {
-                return this._errorCode;
-            }
-        }
-
-        /// <summary>
-        /// Gets the HTTP REST error code
-        /// </summary>
-        public int HttpRestErrorCode
-        {
-            get
-            {
-                return this._errorCode.HttpRestErrorCode;
-            }
-        }
-
-
-        /// <summary>
-        ///     Gets the message.
-        /// </summary>
-        public override string Message
-        {
-            get
-            {
-                if (this._codeStr == null)
-                {
-                    return base.Message;
-                }
-
-                return string.Format(CultureInfo.InvariantCulture, "{0} - {1}", base.Message, this.GetMessage(this._exception, this._codeStr, this._args));
-            }
-        }
-
-
-
-        /// <summary>
-        ///     Gets the full message.
-        /// </summary>
-        public string FullMessage
-        {
-            get
-            {
-                if (this._codeStr == null)
-                {
-                    var sb = new StringBuilder();
-                    sb.Append(base.Message);
-                    if (this.InnerException != null)
-                    {
-                        sb.AppendLine("  - caused by ");
-                        var exception = this.InnerException as SdmxException;
-                        sb.Append(exception != null ? exception.FullMessage : this.InnerException.Message);
-                    }
-                    return sb.ToString();
-                }
-
-                return this.GetFullMessage(this._exception, this._codeStr, this._args);
-            }
-        }
-
 
         /// <summary>
         ///     Gets the code.
@@ -380,9 +322,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
         }
 
-
         /// <summary>
-        /// Gets the error type.
+        ///     Gets the error type.
         /// </summary>
         public virtual string ErrorType
         {
@@ -392,25 +333,96 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Gets the full message.
+        /// </summary>
+        public string FullMessage
+        {
+            get
+            {
+                if (this._codeStr == null)
+                {
+                    var sb = new StringBuilder();
+                    sb.Append(base.Message);
+                    if (this.InnerException != null)
+                    {
+                        sb.AppendLine("  - caused by ");
+                        var exception = this.InnerException as SdmxException;
+                        sb.Append(exception != null ? exception.FullMessage : this.InnerException.Message);
+                    }
 
+                    return sb.ToString();
+                }
 
-        #region Public Methods and Operators
+                return this.GetFullMessage(this._exception, this._codeStr, this._args);
+            }
+        }
 
         /// <summary>
-        /// The get full message.
+        ///     Gets the HTTP REST error code
+        /// </summary>
+        public int HttpRestErrorCode
+        {
+            get
+            {
+                return this._errorCode.HttpRestErrorCode;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the message.
+        /// </summary>
+        public override string Message
+        {
+            get
+            {
+                if (this._codeStr == null)
+                {
+                    return base.Message;
+                }
+
+                return string.Format(
+                    CultureInfo.InvariantCulture, 
+                    "{0} - {1}", 
+                    base.Message, 
+                    this.GetMessage(this._exception, this._codeStr, this._args));
+            }
+        }
+
+        /// <summary>
+        ///     Gets the error code
+        /// </summary>
+        public virtual SdmxErrorCode SdmxErrorCode
+        {
+            get
+            {
+                return this._errorCode;
+            }
+        }
+
+        /// <summary>
+        ///     Sets the message resolver.
+        /// </summary>
+        /// <param name="messageResolver">The Message resolver</param>
+        public static void SetMessageResolver(IMessageResolver messageResolver)
+        {
+            _messageResolver = messageResolver;
+        }
+
+        /// <summary>
+        ///     The get full message.
         /// </summary>
         /// <param name="nestedException">
-        /// The nestedException.
+        ///     The nestedException.
         /// </param>
         /// <param name="code">
-        /// The code.
+        ///     The code.
         /// </param>
         /// <param name="args">
-        /// The args.
+        ///     The args.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        ///     The <see cref="string" /> .
         /// </returns>
         public string GetFullMessage(Exception nestedException, string code, object[] args)
         {
@@ -435,43 +447,42 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
 
             return nestedMessage.Length > 0
-                        ? string.Format(
-                            CultureInfo.InvariantCulture,
-                            "{0}\n\n{1}",
-                            this.ResolveMessage(code, args, CultureInfo.InvariantCulture),
-                            nestedMessage)
-                        : this.ResolveMessage(code, args, CultureInfo.InvariantCulture);
+                       ? string.Format(
+                           CultureInfo.InvariantCulture, 
+                           "{0}\n\n{1}", 
+                           this.ResolveMessage(code, args, CultureInfo.InvariantCulture), 
+                           nestedMessage)
+                       : this.ResolveMessage(code, args, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
-        /// Returns the message.
+        ///     Returns the message.
         /// </summary>
         /// <param name="locale">
-        /// The locale.
+        ///     The locale.
         /// </param>
         /// <returns>
-        /// The message.
+        ///     The message.
         /// </returns>
         public virtual string GetMessage(CultureInfo locale)
         {
             return this.GetMessage(this._exception, this._codeStr, this._args, locale);
         }
 
-
         /// <summary>
-        /// Returns the exception message
+        ///     Returns the exception message
         /// </summary>
         /// <param name="nestedException">
-        /// The nested Exception.
+        ///     The nested Exception.
         /// </param>
         /// <param name="code">
-        /// The code.
+        ///     The code.
         /// </param>
         /// <param name="args">
-        /// The args.
+        ///     The args.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        ///     The <see cref="string" /> .
         /// </returns>
         public virtual string GetMessage(Exception nestedException, string code, object[] args)
         {
@@ -491,16 +502,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             return this.ResolveMessage(code, args, _defaultLocale);
         }
 
-
         /// <summary>
-        /// Returns the message.
+        ///     Returns the message.
         /// </summary>
         /// <param name="nestedException">The nestedException.</param>
         /// <param name="code">The code.</param>
         /// <param name="args">The arguments.</param>
         /// <param name="locale">The locale.</param>
         /// <returns>
-        /// The message.
+        ///     The message.
         /// </returns>
         public virtual string GetMessage(Exception nestedException, string code, object[] args, CultureInfo locale)
         {
@@ -524,9 +534,41 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             return this.ResolveMessage(code, args, locale);
         }
 
+        /// <summary>
+        ///     When overridden in a derived class, sets the <see cref="T:System.Runtime.Serialization.SerializationInfo" /> with
+        ///     information about the exception.
+        /// </summary>
+        /// <param name="info">
+        ///     The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object
+        ///     data about the exception being thrown.
+        /// </param>
+        /// <param name="context">
+        ///     The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual
+        ///     information about the source or destination.
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        ///     The <paramref name="info" /> parameter is a null reference (Nothing in
+        ///     Visual Basic).
+        /// </exception>
+        /// <PermissionSet>
+        ///     <IPermission
+        ///         class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+        ///         version="1" Read="*AllFiles*" PathDiscovery="*AllFiles*" />
+        ///     <IPermission
+        ///         class="System.Security.Permissions.SecurityPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+        ///         version="1" Flags="SerializationFormatter" />
+        /// </PermissionSet>
+        public override void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            base.GetObjectData(info, context);
+            info.AddValue("_errorCode", this._errorCode);
+            info.AddValue("_code", this._code);
+            info.AddValue("_codeStr", this._codeStr);
+            info.AddValue("_args", this._args);
+        }
 
         /// <summary>
-        /// Resolves the message.
+        ///     Resolves the message.
         /// </summary>
         /// <param name="code">The code.</param>
         /// <param name="args">The arguments.</param>
@@ -552,12 +594,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
 
             return "Exception message could not be resolved for code : " + code
-                    + " the following locales were checked: " + sb;
+                   + " the following locales were checked: " + sb;
         }
 
-
         /// <summary>
-        /// Resolves the message.
+        ///     Resolves the message.
         /// </summary>
         /// <param name="code">The code.</param>
         /// <param name="args">The arguments.</param>
@@ -578,33 +619,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             return "Exception message could not be resolved for code : " + code + " for the following locale " + locale;
         }
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="messageResolver">
-        /// The Message resolver
-        /// </param>
-        public static void SetMessageResolver(IMessageResolver messageResolver)
-        {
-            SdmxException._messageResolver = messageResolver;
-        }
-
-        /// <summary>
-        /// When overridden in a derived class, sets the <see cref="T:System.Runtime.Serialization.SerializationInfo"/> with information about the exception.
-        /// </summary>
-        /// <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. </param><param name="context">The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. </param><exception cref="T:System.ArgumentNullException">The <paramref name="info"/> parameter is a null reference (Nothing in Visual Basic). </exception><PermissionSet><IPermission class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Read="*AllFiles*" PathDiscovery="*AllFiles*"/><IPermission class="System.Security.Permissions.SecurityPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Flags="SerializationFormatter"/></PermissionSet>
-        public override void GetObjectData(SerializationInfo info, StreamingContext context)
-        {
-            base.GetObjectData(info, context);
-            info.AddValue("_errorCode", this._errorCode);
-            info.AddValue("_code", this._code);
-            info.AddValue("_codeStr", this._codeStr);
-            info.AddValue("_args", this._args);
-        }
-
-        #endregion
     }
 }
-

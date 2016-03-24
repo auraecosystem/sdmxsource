@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="LoggingUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -35,18 +29,16 @@ namespace Org.Sdmxsource.Util.Log
     ///     The logging util.
     /// </summary>
     /// TODO remove this as direct use of log4net is better.
-    public class LoggingUtil
+    public static class LoggingUtil
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The debug.
+        ///     The debug.
         /// </summary>
         /// <param name="log">
-        /// The log.
+        ///     The log.
         /// </param>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
         public static void Debug(ILog log, string message)
         {
@@ -57,13 +49,13 @@ namespace Org.Sdmxsource.Util.Log
         }
 
         /// <summary>
-        /// The error.
+        ///     The error.
         /// </summary>
         /// <param name="log">
-        /// The log.
+        ///     The log.
         /// </param>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
         public static void Error(ILog log, string message)
         {
@@ -74,13 +66,13 @@ namespace Org.Sdmxsource.Util.Log
         }
 
         /// <summary>
-        /// The info.
+        ///     The info.
         /// </summary>
         /// <param name="log">
-        /// The log.
+        ///     The log.
         /// </param>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
         public static void Info(ILog log, string message)
         {
@@ -91,13 +83,13 @@ namespace Org.Sdmxsource.Util.Log
         }
 
         /// <summary>
-        /// The warn.
+        ///     The warn.
         /// </summary>
         /// <param name="log">
-        /// The log.
+        ///     The log.
         /// </param>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
         public static void Warn(ILog log, string message)
         {
@@ -106,7 +98,5 @@ namespace Org.Sdmxsource.Util.Log
                 log.Warn(message);
             }
         }
-
-        #endregion
     }
 }

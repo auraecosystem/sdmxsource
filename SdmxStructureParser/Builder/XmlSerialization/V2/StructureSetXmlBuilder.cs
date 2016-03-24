@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureSetXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
@@ -44,97 +38,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// </summary>
     public class StructureSetXmlBuilder : AbstractBuilder
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="StructureSetType"/> from <paramref name="buildFrom"/>.
+        ///     Build <see cref="StructureSetType" /> from <paramref name="buildFrom" />.
         /// </summary>
         /// <param name="buildFrom">
-        /// The source SDMX Object.
+        ///     The source SDMX Object.
         /// </param>
         /// <returns>
-        /// The <see cref="StructureSetType"/> from <paramref name="buildFrom"/> .
+        ///     The <see cref="StructureSetType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public StructureSetType Build(IStructureSetObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new StructureSetType();
-
-            // MAINTAINABLE ATTRIBUTES
-            string str0 = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(str0))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
-
-            string str1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(str1))
-            {
-                builtObj.id = buildFrom.Id;
-            }
-
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            
-            builtObj.urn = buildFrom.Urn;
-
-            string str3 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(str3))
-            {
-                builtObj.version = buildFrom.Version;
-            }
-
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
-
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
-
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
-            }
-
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
             // MAPS
             ProcessRelatedStructures(builtObj, buildFrom);
             if (buildFrom.StructureMapList != null)
             {
-                /* foreach */
                 foreach (IStructureMapObject each in buildFrom.StructureMapList)
                 {
                     this.ProcessStructureMap(builtObj, each);
@@ -143,7 +70,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.CodelistMapList != null)
             {
-                /* foreach */
                 foreach (ICodelistMapObject each0 in buildFrom.CodelistMapList)
                 {
                     this.ProcessCodelistMap(builtObj, each0);
@@ -152,7 +78,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.CategorySchemeMapList != null)
             {
-                /* foreach */
                 foreach (ICategorySchemeMapObject each1 in buildFrom.CategorySchemeMapList)
                 {
                     this.ProcessCategorySchemeMap(builtObj, each1);
@@ -161,7 +86,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.ConceptSchemeMapList != null)
             {
-                /* foreach */
                 foreach (IConceptSchemeMapObject each2 in buildFrom.ConceptSchemeMapList)
                 {
                     this.ProcessConceptSchemeMap(builtObj, each2);
@@ -170,7 +94,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.OrganisationSchemeMapList != null)
             {
-                /* foreach */
                 foreach (IOrganisationSchemeMapObject each3 in buildFrom.OrganisationSchemeMapList)
                 {
                     this.ProcessOrganisationSchemeMap(builtObj, each3);
@@ -180,18 +103,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return builtObj;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Process related structures.
+        ///     Process related structures.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private static void ProcessRelatedStructures(StructureSetType structureSetType, IStructureSetObject buildFrom)
         {
@@ -252,13 +171,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets category id attributes.
+        ///     Sets category id attributes.
         /// </summary>
         /// <param name="categoryIdType">
-        /// The category id type.
+        ///     The category id type.
         /// </param>
         /// <param name="categoryIds">
-        /// The category id list.
+        ///     The category id list.
         /// </param>
         private static void SetCategoryIdAttributes(CategoryIDType categoryIdType, IList<string> categoryIds)
         {
@@ -299,13 +218,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The set category scheme ref attributes.
+        ///     The set category scheme ref attributes.
         /// </summary>
         /// <param name="refType">
-        /// The ref type.
+        ///     The ref type.
         /// </param>
         /// <param name="xref">
-        /// The crossReference.
+        ///     The crossReference.
         /// </param>
         private static void SetCategorySchemeRefAttributes(CategorySchemeRefType refType, IStructureReference xref)
         {
@@ -332,13 +251,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The set codelist ref attributes.
+        ///     The set codelist ref attributes.
         /// </summary>
         /// <param name="refType">
-        /// The ref type.
+        ///     The ref type.
         /// </param>
         /// <param name="xref">
-        /// The crossReference.
+        ///     The crossReference.
         /// </param>
         private static void SetCodelistRefAttributes(CodelistRefType refType, IStructureReference xref)
         {
@@ -365,13 +284,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The set concept scheme ref attributes.
+        ///     The set concept scheme ref attributes.
         /// </summary>
         /// <param name="refType">
-        /// The ref type.
+        ///     The ref type.
         /// </param>
         /// <param name="xref">
-        /// The crossReference.
+        ///     The crossReference.
         /// </param>
         private static void SetConceptSchemeRefAttributes(ConceptSchemeRefType refType, IStructureReference xref)
         {
@@ -398,13 +317,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets the attributes of <paramref name="refType"/>
+        ///     Sets the attributes of <paramref name="refType" />
         /// </summary>
         /// <param name="refType">
-        /// The reference type
+        ///     The reference type
         /// </param>
         /// <param name="crossReference">
-        /// The cross-reference
+        ///     The cross-reference
         /// </param>
         private static void SetDataStructureRefAttributes(KeyFamilyRefType refType, IStructureReference crossReference)
         {
@@ -431,13 +350,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets the attributes of <paramref name="refType"/>
+        ///     Sets the attributes of <paramref name="refType" />
         /// </summary>
         /// <param name="refType">
-        /// The reference type
+        ///     The reference type
         /// </param>
         /// <param name="crossReference">
-        /// The cross-reference
+        ///     The cross-reference
         /// </param>
         private static void SetHclRefAttributes(HierarchicalCodelistRefType refType, IStructureReference crossReference)
         {
@@ -467,16 +386,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets the attributes of <paramref name="refType"/>
+        ///     Sets the attributes of <paramref name="refType" />
         /// </summary>
         /// <param name="refType">
-        /// The reference type
+        ///     The reference type
         /// </param>
         /// <param name="crossReference">
-        /// The cross-reference
+        ///     The cross-reference
         /// </param>
         private static void SetMetadataStructureRefAttributes(
-            MetadataStructureRefType refType, IStructureReference crossReference)
+            MetadataStructureRefType refType, 
+            IStructureReference crossReference)
         {
             IMaintainableRefObject maintainableReference = crossReference.MaintainableReference;
             string str0 = maintainableReference.AgencyId;
@@ -501,16 +421,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets the attributes of <paramref name="refType"/>
+        ///     Sets the attributes of <paramref name="refType" />
         /// </summary>
         /// <param name="refType">
-        /// The reference type
+        ///     The reference type
         /// </param>
         /// <param name="crossReference">
-        /// The cross-reference
+        ///     The cross-reference
         /// </param>
         private static void SetOrganisationSchemeRefAttributes(
-            OrganisationSchemeRefType refType, IStructureReference crossReference)
+            OrganisationSchemeRefType refType, 
+            IStructureReference crossReference)
         {
             IMaintainableRefObject maintainableReference = crossReference.MaintainableReference;
             string str0 = maintainableReference.AgencyId;
@@ -535,13 +456,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process category scheme map.
+        ///     The process category scheme map.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private void ProcessCategorySchemeMap(StructureSetType structureSetType, ICategorySchemeMapObject buildFrom)
         {
@@ -618,13 +539,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process codelist map.
+        ///     The process codelist map.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private void ProcessCodelistMap(StructureSetType structureSetType, IItemSchemeMapObject buildFrom)
         {
@@ -710,13 +631,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process component.
+        ///     The process component.
         /// </summary>
         /// <param name="componentMapType">
-        /// The component map type.
+        ///     The component map type.
         /// </param>
         /// <param name="componentMapBean">
-        /// The component map bean.
+        ///     The component map bean.
         /// </param>
         private void ProcessComponent(ComponentMapType componentMapType, IComponentMapObject componentMapBean)
         {
@@ -755,13 +676,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process concept scheme map.
+        ///     The process concept scheme map.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private void ProcessConceptSchemeMap(StructureSetType structureSetType, IItemSchemeMapObject buildFrom)
         {
@@ -829,13 +750,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process organisation scheme map.
+        ///     The process organisation scheme map.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private void ProcessOrganisationSchemeMap(StructureSetType structureSetType, IItemSchemeMapObject buildFrom)
         {
@@ -903,13 +824,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The process structure map.
+        ///     The process structure map.
         /// </summary>
         /// <param name="structureSetType">
-        /// The structure set type.
+        ///     The structure set type.
         /// </param>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         private void ProcessStructureMap(StructureSetType structureSetType, IStructureMapObject buildFrom)
         {
@@ -985,7 +906,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 structureMapType.Annotations = this.GetAnnotationsType(buildFrom);
             }
         }
-
-        #endregion
     }
 }

@@ -16,12 +16,14 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DocumentationFile>bin\Debug\Org.Sdmx.Resources.SdmxMl.Schemas.V20.XML</DocumentationFile>
+    <WarningLevel>0</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>0</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugTest|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
@@ -31,6 +33,7 @@
     <DebugType>full</DebugType>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <WarningLevel>0</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -43,10 +46,16 @@
     <Compile Include="structure\AttributeType.cs" />
     <Compile Include="structure\ConceptType.cs" />
     <Compile Include="structure\CrossSectionalMeasureType.cs" />
+    <Compile Include="structure\DataflowType.cs" />
+    <Compile Include="structure\IMaintainableType.cs" />
+    <Compile Include="structure\KeyFamilyType.cs" />
     <Compile Include="structure\MetadataAttributeType.cs" />
+    <Compile Include="structure\MetadataflowType.cs" />
+    <Compile Include="structure\MetadataStructureDefinitionType.cs" />
     <Compile Include="structure\PrimaryMeasureType.cs" />
     <Compile Include="structure\RepresentationSchemeType.cs" />
     <Compile Include="structure\RepresentationSchemeTypeTypeConstants.cs" />
+    <Compile Include="structure\StructureSetType.cs" />
     <Compile Include="structure\TimeDimensionType.cs" />
     <Compile Include="structure\DimensionType.cs" />
     <Compile Include="structure\UsageStatusTypeConstants.cs" />

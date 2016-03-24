@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReadableDataLocationTmp.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -33,12 +27,11 @@ namespace Org.Sdmxsource.Util.Io
     using System.IO;
 
     /// <summary>
-    ///     Built from an InputStream - copies the data to a local temporary file, and allocates the information out as new input streams on demand
+    ///     Built from an InputStream - copies the data to a local temporary file, and allocates the information out as new
+    ///     input streams on demand
     /// </summary>
     public class ReadableDataLocationTmp : BaseReadableDataLocation
     {
-        #region Fields
-
         /// <summary>
         ///     The file.
         /// </summary>
@@ -50,22 +43,18 @@ namespace Org.Sdmxsource.Util.Io
         private bool _deleteOnClose;
 
         /// <summary>
-        /// The _disposed
+        ///     The _disposed
         /// </summary>
         private bool _disposed;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReadableDataLocationTmp"/> class.
+        ///     Initializes a new instance of the <see cref="ReadableDataLocationTmp" /> class.
         /// </summary>
         /// <param name="uriStr">
-        /// The uri str.
+        ///     The uri str.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="uriStr"/> is null
+        ///     <paramref name="uriStr" /> is null
         /// </exception>
         public ReadableDataLocationTmp(string uriStr)
         {
@@ -94,17 +83,18 @@ namespace Org.Sdmxsource.Util.Io
             {
                 throw new ArgumentException(this.InstanceFile.FullName, "uriStr");
             }
+
             this.Name = this._file.Name;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReadableDataLocationTmp"/> class.
+        ///     Initializes a new instance of the <see cref="ReadableDataLocationTmp" /> class.
         /// </summary>
         /// <param name="inputFile">
-        /// The input file.
+        ///     The input file.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="inputFile"/> is null
+        ///     <paramref name="inputFile" /> is null
         /// </exception>
         public ReadableDataLocationTmp(FileInfo inputFile)
         {
@@ -119,13 +109,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReadableDataLocationTmp"/> class.
+        ///     Initializes a new instance of the <see cref="ReadableDataLocationTmp" /> class.
         /// </summary>
         /// <param name="url">
-        /// The url.
+        ///     The url.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// Throws ArgumentNullException
+        ///     Throws ArgumentNullException
         /// </exception>
         public ReadableDataLocationTmp(Uri url)
         {
@@ -141,10 +131,10 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReadableDataLocationTmp"/> class.
+        ///     Initializes a new instance of the <see cref="ReadableDataLocationTmp" /> class.
         /// </summary>
         /// <param name="inputStream">
-        /// The input stream.
+        ///     The input stream.
         /// </param>
         public ReadableDataLocationTmp(Stream inputStream)
         {
@@ -153,10 +143,6 @@ namespace Org.Sdmxsource.Util.Io
             this.Name = this._file.Name;
             this._deleteOnClose = true;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the input stream.
@@ -169,16 +155,12 @@ namespace Org.Sdmxsource.Util.Io
                 {
                     throw new ObjectDisposedException(this.ToString());
                 }
-            
+
                 FileStream fileStream = this._file.OpenRead();
                 this.AddDisposable(fileStream);
                 return fileStream;
             }
         }
-
-        #endregion
-
-        #region Properties
 
         /// <summary>
         ///     Gets or sets a value indicating whether to delete on close.
@@ -197,17 +179,6 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        ///     Gets the uri.
-        /// </summary>
-        protected Uri Uri
-        {
-            get
-            {
-                return URIUtil.GetUriFromFile(this._file);
-            }
-        }
-
-        /// <summary>
         ///     Gets the file.
         /// </summary>
         protected FileInfo InstanceFile
@@ -218,9 +189,16 @@ namespace Org.Sdmxsource.Util.Io
             }
         }
 
-         #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the uri.
+        /// </summary>
+        protected Uri Uri
+        {
+            get
+            {
+                return URIUtil.GetUriFromFile(this._file);
+            }
+        }
 
         /// <summary>
         ///     Returns a <see cref="T:System.String" /> that represents the current <see cref="ReadableDataLocationTmp" />.
@@ -234,15 +212,11 @@ namespace Org.Sdmxsource.Util.Io
             return this.Uri.ToString();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         /// <param name="dispose">
-        /// If set to true managed resources will be disposed as well.
+        ///     If set to true managed resources will be disposed as well.
         /// </param>
         /// <filterpriority>2</filterpriority>
         protected override void Dispose(bool dispose)
@@ -259,7 +233,5 @@ namespace Org.Sdmxsource.Util.Io
                 this._disposed = true;
             }
         }
-
-        #endregion
     }
 }

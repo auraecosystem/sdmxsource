@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="MetadataStructureCrossReferenceUpdaterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -37,32 +31,43 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///   TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
-    public class MetadataStructureCrossReferenceUpdaterEngine : RepresentationCrossReferenceUpdater,
+    public class MetadataStructureCrossReferenceUpdaterEngine : RepresentationCrossReferenceUpdater, 
                                                                 IMetadataStructureCrossReferenceUpdaterEngine
     {
         /// <summary>
-        /// The update references.
+        ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        /// The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
-        /// The update references.
+        ///     The update references.
         /// </param>
         /// <param name="newVersionNumber">
-        /// The new version number.
+        ///     The new version number.
         /// </param>
         /// <returns>
-        /// The <see cref="IMetadataStructureDefinitionObject"/>.
+        ///     The <see cref="IMetadataStructureDefinitionObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public IMetadataStructureDefinitionObject UpdateReferences(
-            IMetadataStructureDefinitionObject maintianable,
-            IDictionary<IStructureReference, IStructureReference> updateReferences,
+            IMetadataStructureDefinitionObject maintainable, 
+            IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IMetadataStructureDefinitionMutableObject msdMutable = maintianable.MutableInstance;
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            if (updateReferences == null)
+            {
+                throw new ArgumentNullException("updateReferences");
+            }
+
+            IMetadataStructureDefinitionMutableObject msdMutable = maintainable.MutableInstance;
             msdMutable.Version = newVersionNumber;
 
             if (msdMutable.MetadataTargets != null)
@@ -71,11 +76,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                 {
                     if (metadataTarget.IdentifiableTarget != null)
                     {
-                        foreach (
-                            IIdentifiableTargetMutableObject identifiableTarget in
-                                metadataTarget.IdentifiableTarget)
+                        foreach (IIdentifiableTargetMutableObject identifiableTarget in
+                            metadataTarget.IdentifiableTarget)
                         {
-                            UpdateRepresentationReference(identifiableTarget.Representation, updateReferences);
+                            this.UpdateRepresentationReference(identifiableTarget.Representation, updateReferences);
 
                             if (identifiableTarget.ConceptRef != null)
                             {
@@ -89,6 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     }
                 }
             }
+
             if (msdMutable.ReportStructures != null)
             {
                 foreach (IReportStructureMutableObject rs in msdMutable.ReportStructures)
@@ -96,27 +101,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                     this.UpdateMetadataAttributes(rs.MetadataAttributes, updateReferences);
                 }
             }
+
             return msdMutable.ImmutableInstance;
         }
 
         /// <summary>
-        /// The update metadata attributes.
+        ///     The update metadata attributes.
         /// </summary>
         /// <param name="metadataAttributes">
-        /// The metadata attributes.
+        ///     The metadata attributes.
         /// </param>
         /// <param name="updateReferences">
-        /// The update references.
+        ///     The update references.
         /// </param>
         private void UpdateMetadataAttributes(
-            IList<IMetadataAttributeMutableObject> metadataAttributes,
+            IList<IMetadataAttributeMutableObject> metadataAttributes, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
             if (metadataAttributes != null)
             {
                 foreach (IMetadataAttributeMutableObject currentMa in metadataAttributes)
                 {
-                    UpdateRepresentationReference(currentMa.Representation, updateReferences);
+                    this.UpdateRepresentationReference(currentMa.Representation, updateReferences);
 
                     if (currentMa.ConceptRef != null)
                     {

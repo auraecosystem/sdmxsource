@@ -1,34 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchicalCodeListWriterV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Xml;
@@ -46,47 +41,43 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class HierarchicalCodeListWriterV2 : StructureWriterBaseV2, IMutableWriter
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodeListWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodeListWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public HierarchicalCodeListWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Write.the specified <paramref name="structure"/>
+        ///     Write.the specified <paramref name="structure" />
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structure"/> is <see langword="null" />.</exception>
         public void Write(IMutableObjects structure)
         {
+            if (structure == null)
+            {
+                throw new ArgumentNullException("structure");
+            }
+
             this.WriteHierarchicalCodeLists(structure.HierarchicalCodelists);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Traverse the HCL CodeRef hierarchy tree and write each CodeRef starting from
+        ///     Traverse the HCL CodeRef hierarchy tree and write each CodeRef starting from
         ///     the given ICodeRefMutableObject object.
         /// </summary>
         /// <param name="item">
-        /// The root ICategoryMutableObject object
+        ///     The root ICategoryMutableObject object
         /// </param>
         private void TraverseCodeRefTree(ICodeRefMutableObject item)
         {
@@ -118,24 +109,51 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// The write code ref.
+        ///     The write codelist ref.
+        /// </summary>
+        /// <param name="codelistRef">
+        ///     The codelist ref.
+        /// </param>
+        private void WriteCodelistRef(ICodelistRefMutableObject codelistRef)
+        {
+            this.WriteStartElement(this.DefaultNS, ElementNameTable.CodelistRef);
+            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codelistRef.CodelistReference.MaintainableUrn);
+            this.TryToWriteElement(
+                this.DefaultNS, 
+                ElementNameTable.AgencyID, 
+                codelistRef.CodelistReference.MaintainableReference.AgencyId);
+            this.TryToWriteElement(
+                this.DefaultNS, 
+                ElementNameTable.CodelistID, 
+                codelistRef.CodelistReference.MaintainableReference.MaintainableId);
+            this.TryToWriteElement(
+                this.DefaultNS, 
+                ElementNameTable.Version, 
+                codelistRef.CodelistReference.MaintainableReference.Version);
+            this.TryToWriteElement(this.DefaultNS, ElementNameTable.Alias, codelistRef.Alias);
+            this.WriteEndElement();
+        }
+
+        /// <summary>
+        ///     The write code ref.
         /// </summary>
         /// <param name="codeRef">
-        /// The code ref.
+        ///     The code ref.
         /// </param>
         private void WriteCodeRef(ICodeRefMutableObject codeRef)
         {
             this.WriteStartElement(this.DefaultNS, ElementNameTable.CodeRef);
+
             // this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodelistAliasRef, codeRef.CodelistAliasRef);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodeID, codeRef.Id);
         }
 
         /// <summary>
-        /// The write code ref trailing elements.
+        ///     The write code ref trailing elements.
         /// </summary>
         /// <param name="codeRef">
-        /// The code ref.
+        ///     The code ref.
         /// </param>
         private void WriteCodeRefTrailingElements(ICodeRefMutableObject codeRef)
         {
@@ -149,32 +167,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// The write codelist ref.
-        /// </summary>
-        /// <param name="codelistRef">
-        /// The codelist ref.
-        /// </param>
-        private void WriteCodelistRef(ICodelistRefMutableObject codelistRef)
-        {
-            this.WriteStartElement(this.DefaultNS, ElementNameTable.CodelistRef);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codelistRef.CodelistReference.MaintainableUrn);
-            this.TryToWriteElement(
-                this.DefaultNS, ElementNameTable.AgencyID, codelistRef.CodelistReference.MaintainableReference.AgencyId);
-            this.TryToWriteElement(
-                this.DefaultNS, 
-                ElementNameTable.CodelistID, 
-                codelistRef.CodelistReference.MaintainableReference.MaintainableId);
-            this.TryToWriteElement(
-                this.DefaultNS, ElementNameTable.Version, codelistRef.CodelistReference.MaintainableReference.Version);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.Alias, codelistRef.Alias);
-            this.WriteEndElement();
-        }
-
-        /// <summary>
-        /// Write the codelists inside the <see cref="StructureWriterBaseV2._structure"/>
+        ///     Write the codelists inside the <paramref name="hierarchicalCodelists"/>
         /// </summary>
         /// <param name="hierarchicalCodelists">
-        /// The collection of <c>Hierarchical Codelists</c>
+        ///     The collection of <c>Hierarchical Codelists</c>
         /// </param>
         private void WriteHierarchicalCodeLists(IEnumerable<IHierarchicalCodelistMutableObject> hierarchicalCodelists)
         {
@@ -200,10 +196,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Writes the hierarchy.
+        ///     Writes the hierarchy.
         /// </summary>
         /// <param name="hierarchy">
-        /// The hierarchy.
+        ///     The hierarchy.
         /// </param>
         private void WriteHierarchy(IHierarchyMutableObject hierarchy)
         {
@@ -233,13 +229,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// The write level.
+        ///     The write level.
         /// </summary>
         /// <param name="level">
-        /// The level.
+        ///     The level.
         /// </param>
         /// <param name="order">
-        /// The level order
+        ///     The level order
         /// </param>
         private void WriteLevel(ILevelMutableObject level, int order)
         {
@@ -255,7 +251,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             this.WriteAnnotations(ElementNameTable.Annotations, level.Annotations);
             this.WriteEndElement();
         }
-
-        #endregion
     }
 }

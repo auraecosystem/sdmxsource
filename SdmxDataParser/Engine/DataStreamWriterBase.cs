@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataStreamWriterBase.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParser.
-// 
 //     SdmxDataParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -44,13 +38,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes XML files.
     /// </summary>
     public abstract class DataStreamWriterBase : Writer
     {
-        #region Fields
+        /// <summary>
+        ///     Contains a mapping from component id - to concept id
+        /// </summary>
+        private IDictionary<string, string> _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The dataset namespace
@@ -115,49 +114,36 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private bool _startedHeader;
 
         /// <summary>
-        ///    Contains a mapping from component id - to concept id
-        /// </summary>
-        private IDictionary<string, string> _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DataStreamWriterBase"/> class.
+        ///     Initializes a new instance of the <see cref="DataStreamWriterBase" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         protected DataStreamWriterBase(XmlWriter writer, SdmxSchema schema)
-            : this(writer, CreateDataNamespaces(schema.EnumType), schema)
+            : this(writer, CreateDataNamespaces(schema), schema)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStreamWriterBase"/> class.
+        ///     Initializes a new instance of the <see cref="DataStreamWriterBase" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
-        protected DataStreamWriterBase(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+        protected DataStreamWriterBase([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces, [ValidatedNotNull]SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
             Validate(namespaces);
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets or sets the comment to add to the generated file
@@ -207,10 +193,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        #endregion
-
-        #region Properties
-
         /// <summary>
         ///     Gets the data format namespace Suffix e.g. compact
         /// </summary>
@@ -237,6 +219,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return this._dimensionAtObservation;
             }
         }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether to enable schema location.
+        /// </summary>
+        /// <value><c>true</c> if schema location is enabled; otherwise, <c>false</c>.</value>
+        protected bool EnabledSchemaLocation { get; set; }
 
         /// <summary>
         ///     Gets a value indicating whether this is a delete message
@@ -271,12 +259,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected abstract string MessageElement { get; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether to enable schema location.
-        /// </summary>
-        /// <value><c>true</c> if schema location is enabled; otherwise, <c>false</c>.</value>
-        protected bool EnabledSchemaLocation { get; set; }
-
-        /// <summary>
         ///     Gets or sets a value indicating whether the
         ///     <see cref="DataWriterEngineBase.StartDataset" />
         ///     has been called
@@ -295,34 +277,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the message tag <see cref="MessageElement"/> has been written
+        ///     Gets or sets a value indicating whether the message tag <see cref="MessageElement" /> has been written
         /// </summary>
         /// <value><c>true</c> if the message has been written; otherwise, <c>false</c>.</value>
         protected bool StartedMessage { get; set; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Starts a dataset with the data conforming to the DSD
+        ///     Starts a dataset with the data conforming to the DSD
         /// </summary>
         /// <param name="dataflow">
-        /// dataflow (optional) The dataflow can be provided to give extra information about the dataset
+        ///     dataflow (optional) The dataflow can be provided to give extra information about the dataset
         /// </param>
         /// <param name="dataStructure">
-        /// The <see cref="IDataStructureObject"/> for which the dataset will be created
+        ///     The <see cref="IDataStructureObject" /> for which the dataset will be created
         /// </param>
         /// <param name="header">
-        /// The <see cref="IDatasetHeader"/> of the dataset
+        ///     The <see cref="IDatasetHeader" /> of the dataset
         /// </param>
         /// <param name="annotations">
-        /// The annotations.
+        ///     The annotations.
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// if the <paramref name="dataflow"/> is null
+        ///     if the <paramref name="dataflow" /> is null
         /// </exception>
-        public virtual void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
+        public virtual void StartDataset(
+            IDataflowObject dataflow, 
+            IDataStructureObject dataStructure, 
+            IDatasetHeader header, 
+            params IAnnotation[] annotations)
         {
             if (dataStructure == null)
             {
@@ -360,28 +342,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="header"/>
+        ///     Write the specified <paramref name="header" />
         /// </summary>
         /// <param name="header">
-        /// The SDMX header.
+        ///     The SDMX header.
         /// </param>
         public virtual void WriteHeader(IHeader header)
         {
             this._header = header;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build the DSD specific URN and set <see cref="_namespace"/>
+        ///     Build the DSD specific URN and set <see cref="_namespace" />
         /// </summary>
         /// <param name="namespacePrefix">
-        /// The namespace prefix
+        ///     The namespace prefix
         /// </param>
         /// <returns>
-        /// The <see cref="NamespacePrefixPair"/>.
+        ///     The <see cref="NamespacePrefixPair" />.
         /// </returns>
         protected virtual NamespacePrefixPair BuildDSDSpecificUrn(string namespacePrefix)
         {
@@ -416,13 +394,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Checks if Dataset has started
+        ///     Checks if Dataset has started
         /// </summary>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
         /// <exception cref="InvalidOperationException">
-        /// <see cref="StartDataset"/>
+        ///     <see cref="StartDataset" />
         ///     has not been called
         /// </exception>
         protected void CheckDataSet(string message)
@@ -458,124 +436,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Gets the dimension at observation.
-        /// </summary>
-        /// <param name="header">
-        /// The dataset header.
-        /// </param>
-        /// <returns>
-        /// The dimension at observation
-        /// </returns>
-        protected virtual string GetDimensionAtObservation(IDatasetHeader header)
-        {
-            string dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            if (header != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
-                && (header.DataStructureReference != null
-                    && !string.IsNullOrWhiteSpace(header.DataStructureReference.DimensionAtObservation)))
-            {
-                dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
-            }
-
-            return dimensionAtObservation;
-        }
-
-        /// <summary>
-        /// Gets schema location for the Structure Specific datasets; otherwise returns an empty string
-        /// </summary>
-        /// <param name="sdmxSchema">
-        /// The sdmx schema.
-        /// </param>
-        /// <returns>
-        /// The schema location for the Structure Specific datasets; otherwise returns an empty string
-        /// </returns>
-        protected virtual string GetSchemaLocation(SdmxSchemaEnumType sdmxSchema)
-        {
-            return string.Empty;
-        }
-
-        /// <summary>
-        /// Parse the Header.DataSetAction and update the <see cref="IsDeleteMessage"/>
-        /// </summary>
-        /// <param name="header">
-        /// The SDMX Header
-        /// </param>
-        protected void ParseAction(IHeader header)
-        {
-            this._isDeleteMessage = header != null && header.Action != null
-                                    && header.Action.EnumType == DatasetActionEnumType.Delete;
-        }
-
-        /// <summary>
-        /// Writes the DataSet element
-        /// </summary>
-        /// <param name="header">
-        /// The dataset header
-        /// </param>
-        protected abstract void WriteFormatDataSet(IDatasetHeader header);
-
-        /// <summary>
-        /// Writes the dataset attributes.
-        /// </summary>
-        /// <param name="header">
-        /// The dataset header.
-        /// </param>
-        protected void WriteDataSetHeader(IDatasetHeader header)
-        {
-            // populate dataset header
-            if (header != null)
-            {
-                this.TryWriteAttribute(AttributeNameTable.publicationPeriod, header.PublicationPeriod);
-
-                // PublicationYear seems to default to -1.
-                if (header.PublicationYear > 0)
-                {
-                    this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
-                }
-
-                this.TryWriteAttribute(AttributeNameTable.validFrom, header.ValidFrom);
-                this.TryWriteAttribute(AttributeNameTable.validTo, header.ValidTo);
-                this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
-                //// TODO MessageGroup support
-            }
-
-            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
-            {
-                switch (this.DataFormatType)
-                {
-                    case BaseDataFormatEnumType.Compact:
-                        this.WriteAttributeString(
-                            this.Namespaces.StructureSpecific21, AttributeNameTable.dataScope, "DataStructure");
-                        this.WriteAttributeString(
-                            this.Namespaces.Xsi, 
-                            AttributeNameTable.type, 
-                            this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
-                        this.WriteAttributeString(
-                            this.Namespaces.StructureSpecific21, AttributeNameTable.structureRef, GetRef(this.KeyFamily));
-                        break;
-                    case BaseDataFormatEnumType.Generic:
-                        this.WriteAttributeString(AttributeNameTable.structureRef, GetRef(this.KeyFamily));
-                        break;
-                }
-            }
-        }
-
-        /// <summary>
-        ///     This method is used to write the root xml tag and *Data tag
-        ///     with their corresponding attributes
-        /// </summary>
-        protected void WriteMessageTag()
-        {
-            this.WriteMessageTag(this.MessageElement, this.Namespaces);
-        }
-
-        /// <summary>
-        /// Returns the id that should be output for a component Id.  For a 1.0 and 2.0 data message this is the Id of the Concept.
+        ///     Returns the id that should be output for a component Id.  For a 1.0 and 2.0 data message this is the Id of the
+        ///     Concept.
         /// </summary>
         /// <param name="componentId">
-        /// The component id.
+        ///     The component id.
         /// </param>
         /// <returns>
-        /// The id that should be output for a component Id.
+        ///     The id that should be output for a component Id.
         /// </returns>
         protected string GetComponentId(string componentId)
         {
@@ -594,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Gets the component identifier.
+        ///     Gets the component identifier.
         /// </summary>
         /// <param name="component">The component.</param>
         /// <returns>The component identifier.</returns>
@@ -614,17 +482,130 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// This method is used to write the root xml tag and *Data tag
+        ///     Gets the dimension at observation.
+        /// </summary>
+        /// <param name="header">
+        ///     The dataset header.
+        /// </param>
+        /// <returns>
+        ///     The dimension at observation
+        /// </returns>
+        protected virtual string GetDimensionAtObservation(IDatasetHeader header)
+        {
+            string dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            if (header != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                && (header.DataStructureReference != null
+                    && !string.IsNullOrWhiteSpace(header.DataStructureReference.DimensionAtObservation)))
+            {
+                dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+            }
+
+            return dimensionAtObservation;
+        }
+
+        /// <summary>
+        ///     Gets schema location for the Structure Specific datasets; otherwise returns an empty string
+        /// </summary>
+        /// <param name="sdmxSchema">
+        ///     The sdmx schema.
+        /// </param>
+        /// <returns>
+        ///     The schema location for the Structure Specific datasets; otherwise returns an empty string
+        /// </returns>
+        protected virtual string GetSchemaLocation(SdmxSchemaEnumType sdmxSchema)
+        {
+            return string.Empty;
+        }
+
+        /// <summary>
+        ///     Parse the Header.DataSetAction and update the <see cref="IsDeleteMessage" />
+        /// </summary>
+        /// <param name="header">
+        ///     The SDMX Header
+        /// </param>
+        protected void ParseAction(IHeader header)
+        {
+            this._isDeleteMessage = header != null && header.Action != null
+                                    && header.Action.EnumType == DatasetActionEnumType.Delete;
+        }
+
+        /// <summary>
+        ///     Writes the dataset attributes.
+        /// </summary>
+        /// <param name="header">
+        ///     The dataset header.
+        /// </param>
+        protected void WriteDataSetHeader(IDatasetHeader header)
+        {
+            // populate dataset header
+            if (header != null)
+            {
+                this.TryWriteAttribute(AttributeNameTable.publicationPeriod, header.PublicationPeriod);
+
+                // PublicationYear seems to default to -1.
+                if (header.PublicationYear > 0)
+                {
+                    this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
+                }
+
+                this.TryWriteAttribute(AttributeNameTable.validFrom, header.ValidFrom);
+                this.TryWriteAttribute(AttributeNameTable.validTo, header.ValidTo);
+                this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
+
+                //// TODO MessageGroup support
+            }
+
+            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            {
+                switch (this.DataFormatType)
+                {
+                    case BaseDataFormatEnumType.Compact:
+                        this.WriteAttributeString(
+                            this.Namespaces.StructureSpecific21, 
+                            AttributeNameTable.dataScope, 
+                            "DataStructure");
+                        this.WriteAttributeString(
+                            this.Namespaces.Xsi, 
+                            AttributeNameTable.type, 
+                            this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
+                        this.WriteAttributeString(
+                            this.Namespaces.StructureSpecific21, 
+                            AttributeNameTable.structureRef, 
+                            GetRef(this.KeyFamily));
+                        break;
+                    case BaseDataFormatEnumType.Generic:
+                        this.WriteAttributeString(AttributeNameTable.structureRef, GetRef(this.KeyFamily));
+                        break;
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Writes the DataSet element
+        /// </summary>
+        /// <param name="header">
+        ///     The dataset header
+        /// </param>
+        protected abstract void WriteFormatDataSet(IDatasetHeader header);
+
+        /// <summary>
+        ///     This method is used to write the root xml tag and *Data tag
+        ///     with their corresponding attributes
+        /// </summary>
+        protected void WriteMessageTag()
+        {
+            this.WriteMessageTag(this.MessageElement);
+        }
+
+        /// <summary>
+        ///     This method is used to write the root xml tag and *Data tag
         ///     with their corresponding attributes
         /// </summary>
         /// <param name="element">
-        /// The first element tag name
+        ///     The first element tag name
         /// </param>
-        /// <param name="namespaces">
-        /// The namespaces used by sdmx that are
-        ///     appended by this method as attributes of the *Data tag
-        /// </param>
-        protected void WriteMessageTag(string element, SdmxNamespaces namespaces)
+        /// <exception cref="ArgumentNullException"><paramref name="element"/> is <see langword="null" />.</exception>
+        protected void WriteMessageTag(string element)
         {
             if (element == null)
             {
@@ -657,10 +638,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 this.WriteNamespaceDecl(this.Namespaces.Footer);
             }
+
             if (string.IsNullOrEmpty(this._namespacePrefix))
             {
                 this._namespacePrefix = string.Format(
-                    CultureInfo.InvariantCulture, "{0}{1}", PrefixConstants.DataSetStructureSpecific, this._prefixCount);
+                    CultureInfo.InvariantCulture, 
+                    "{0}{1}", 
+                    PrefixConstants.DataSetStructureSpecific, 
+                    this._prefixCount);
                 this._prefixCount++;
             }
 
@@ -695,7 +680,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 string structureSpecific = this.GetSchemaLocation(this.TargetSchema.EnumType);
                 if (!string.IsNullOrWhiteSpace(structureSpecific))
                 {
-                    schemaLocation = string.Format(CultureInfo.InvariantCulture, "{0} {1}", schemaLocation, structureSpecific);
+                    schemaLocation = string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "{0} {1}", 
+                        schemaLocation, 
+                        structureSpecific);
                 }
 
                 if (!string.IsNullOrWhiteSpace(schemaLocation))
@@ -706,13 +695,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// The create namespaces.
+        ///     The create namespaces.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The SDMX version
+        ///     The SDMX version
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxNamespaces"/>.
+        ///     The <see cref="SdmxNamespaces" />.
         /// </returns>
         private static SdmxNamespaces CreateDataNamespaces(SdmxSchemaEnumType sdmxSchema)
         {
@@ -720,8 +709,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                  {
                                      Xsi =
                                          new NamespacePrefixPair(
-                                         XmlConstants.XmlSchemaNS, XmlConstants.XmlSchemaPrefix),
-                                         Xml = new NamespacePrefixPair(XmlConstants.XmlNamespace, XmlConstants.XmlPrefix)
+                                         XmlConstants.XmlSchemaNS, 
+                                         XmlConstants.XmlSchemaPrefix), 
+                                     Xml =
+                                         new NamespacePrefixPair(
+                                         XmlConstants.XmlNamespace, 
+                                         XmlConstants.XmlPrefix)
                                  };
             switch (sdmxSchema)
             {
@@ -730,14 +723,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     namespaces.Message = new NamespacePrefixPair(SdmxConstants.MessageNs10, string.Empty);
                     namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs10, PrefixConstants.Generic);
                     namespaces.SchemaLocation = string.Format(
-                        CultureInfo.InvariantCulture, "{0} SDMXMessage.xsd", SdmxConstants.MessageNs10);
+                        CultureInfo.InvariantCulture, 
+                        "{0} SDMXMessage.xsd", 
+                        SdmxConstants.MessageNs10);
                     break;
                 case SdmxSchemaEnumType.VersionTwo:
                     namespaces.Common = new NamespacePrefixPair(SdmxConstants.CommonNs20, PrefixConstants.Common);
                     namespaces.Message = new NamespacePrefixPair(SdmxConstants.MessageNs20, string.Empty);
                     namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs20, PrefixConstants.Generic);
                     namespaces.SchemaLocation = string.Format(
-                        CultureInfo.InvariantCulture, "{0} SDMXMessage.xsd", SdmxConstants.MessageNs20);
+                        CultureInfo.InvariantCulture, 
+                        "{0} SDMXMessage.xsd", 
+                        SdmxConstants.MessageNs20);
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     namespaces.Common = new NamespacePrefixPair(SdmxConstants.CommonNs21, PrefixConstants.Common);
@@ -745,9 +742,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs21, PrefixConstants.Generic);
                     namespaces.Footer = new NamespacePrefixPair(SdmxConstants.FooterNs21, PrefixConstants.Footer);
                     namespaces.StructureSpecific21 = new NamespacePrefixPair(
-                        SdmxConstants.StructureSpecificNs21, PrefixConstants.StructureSpecific21);
+                        SdmxConstants.StructureSpecificNs21, 
+                        PrefixConstants.StructureSpecific21);
                     namespaces.SchemaLocation = string.Format(
-                        CultureInfo.InvariantCulture, "{0} SDMXMessage.xsd", SdmxConstants.MessageNs21);
+                        CultureInfo.InvariantCulture, 
+                        "{0} SDMXMessage.xsd", 
+                        SdmxConstants.MessageNs21);
                     break;
             }
 
@@ -755,13 +755,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Convert <see cref="BaseDataFormatEnumType"/> field to lower
+        ///     Convert <see cref="BaseDataFormatEnumType" /> field to lower
         /// </summary>
         /// <param name="type">
-        /// The  <see cref="BaseDataFormatEnumType"/> field
+        ///     The  <see cref="BaseDataFormatEnumType" /> field
         /// </param>
         /// <returns>
-        /// The  <see cref="BaseDataFormatEnumType"/> field as string
+        ///     The  <see cref="BaseDataFormatEnumType" /> field as string
         /// </returns>
         private static string GetDataFormat(BaseDataFormatEnumType type)
         {
@@ -777,13 +777,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// The validate.
+        ///     The validate.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <exception cref="ArgumentException">
-        /// <paramref name="namespaces"/> is not configured correctly
+        ///     <paramref name="namespaces" /> is not configured correctly
         /// </exception>
         private static void Validate(SdmxNamespaces namespaces)
         {
@@ -799,7 +799,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "One or more of the required namespaces are not set. Please set Message, Common, Xsi and either DataSetStructureSpecific or Generic namespaces. Else use another ctor to use the defaults.");
             }
         }
-
-        #endregion
     }
 }

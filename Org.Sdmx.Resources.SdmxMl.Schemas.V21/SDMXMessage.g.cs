@@ -20431,7 +20431,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common {
     
     /// <summary>
     /// <para>
-    /// DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as the enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.
+    /// DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as The enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.
     /// </para>
     /// </summary>
     public partial class DataStructureEnumerationSchemeReferenceType : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.ItemSchemeReferenceType, IXMetaData {
@@ -20440,7 +20440,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common {
         
         /// <summary>
         /// <para>
-        /// DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as the enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.
+        /// DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as The enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.
         /// </para>
         /// </summary>
         public DataStructureEnumerationSchemeReferenceType() {
@@ -20478,7 +20478,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common {
     
     /// <summary>
     /// <para>
-    /// DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as the enumeration of the representation of a data structure definition component.
+    /// DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as The enumeration of the representation of a data structure definition component.
     /// </para>
     /// </summary>
     public partial class DataStructureEnumerationSchemeRefType : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.ItemSchemeRefType, IXMetaData {
@@ -20487,7 +20487,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common {
         
         /// <summary>
         /// <para>
-        /// DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as the enumeration of the representation of a data structure definition component.
+        /// DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as The enumeration of the representation of a data structure definition component.
         /// </para>
         /// </summary>
         public DataStructureEnumerationSchemeRefType() {
@@ -39389,7 +39389,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
     
     /// <summary>
     /// <para>
-    /// RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that the enumeration reference be restricted to the proper type of item scheme reference.
+    /// RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that The enumeration reference be restricted to the proper type of item scheme reference.
     /// </para>
     /// <para>
     /// Regular expression: (TextFormat | (Enumeration, EnumerationFormat?))
@@ -39408,7 +39408,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         
         /// <summary>
         /// <para>
-        /// RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that the enumeration reference be restricted to the proper type of item scheme reference.
+        /// RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that The enumeration reference be restricted to the proper type of item scheme reference.
         /// </para>
         /// <para>
         /// Regular expression: (TextFormat | (Enumeration, EnumerationFormat?))
@@ -43724,7 +43724,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
     
     /// <summary>
     /// <para>
-    /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See the enumerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
+    /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See The enumerationerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
     /// </para>
     /// </summary>
     public partial class TimeDimensionType : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.BaseDimensionType, IXMetaData {
@@ -43733,7 +43733,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         
         /// <summary>
         /// <para>
-        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See the enumerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
+        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See The enumerationerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
         /// </para>
         /// </summary>
         public TimeDimensionType() {
@@ -51543,7 +51543,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         
         /// <summary>
         /// <para>
-        /// CodelistMap references a codelist map defined in the same structure set which maps the enumeration of the representation of the source component to the enumeration of the representation of the target component.
+        /// CodelistMap references a codelist map defined in the same structure set which maps The enumeration of the representation of the source component to The enumeration of the representation of the target component.
         /// </para>
         /// <para>
         /// Occurrence: required, choice
@@ -55955,7 +55955,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
     
     /// <summary>
     /// <para>
-    /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See the enumerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
+    /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See The enumerationerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
     /// </para>
     /// </summary>
     public partial class TimeDimension : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Component, IXMetaData {
@@ -55967,7 +55967,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         
         /// <summary>
         /// <para>
-        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See the enumerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
+        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See The enumerationerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
         /// </para>
         /// </summary>
         public TimeDimension() : 
@@ -55977,7 +55977,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         
         /// <summary>
         /// <para>
-        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See the enumerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
+        /// TimeDimensionType describes the structure of a time dimension. The time dimension takes its semantic from its concept identity (usually the TIME_PERIOD concept), yet is always has a fixed identifier (TIME_PERIOD). The time dimension always has a fixed text format, which specifies that its format is always the in the value set of the observational time period (see common:ObservationalTimePeriodType). It is possible that the format may be a sub-set of the observational time period value set. For example, it is possible to state that the representation might always be a calendar year. See The enumerationerations of the textType attribute in the LocalRepresentation/TextFormat for more details of the possible sub-sets. It is also possible to facet this representation with start and end dates. The purpose of such facts is to restrict the value of the time dimension to occur within the specified range. If the time dimension is expected to allow for the standard reporting periods (see common:ReportingTimePeriodType) to be used, then it is strongly recommended that the reporting year start day attribute also be included in the data structure definition. When the reporting year start day attribute is used, any standard reporting period values will be assumed to be based on the start day contained in this attribute. If the reporting year start day attribute is not included and standard reporting periods are used, these values will be assumed to be based on a reporting year which begins January 1.
         /// </para>
         /// </summary>
         public TimeDimension(TimeDimensionType content) : 
@@ -60832,7 +60832,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// MaintainableReturnDetailType contains a sub set of the enumerations defined in the ReturnDetailType. Enumerations relating specifically to item schemes are not included
+    /// MaintainableReturnDetailType contains a sub set of The enumerationerations defined in the ReturnDetailType. Enumerations relating specifically to item schemes are not included
     /// </para>
     /// </summary>
     public sealed class MaintainableReturnDetailType {
@@ -62244,7 +62244,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// Enumeration is used to query for a structure component based on the item scheme that is used as the enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).
+        /// Enumeration is used to query for a structure component based on the item scheme that is used as The enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).
         /// </para>
         /// <para>
         /// Occurrence: optional
@@ -64058,7 +64058,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// Enumeration is used to query for a concept based on the codelist that is uses as the enumeration for its core representation.
+        /// Enumeration is used to query for a concept based on the codelist that is uses as The enumeration for its core representation.
         /// </para>
         /// <para>
         /// Occurrence: optional
@@ -67202,7 +67202,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// <para>
     /// Regular expression: (Annotation?, ID?, ConceptIdentity?, Enumeration?, Role*)
@@ -67228,7 +67228,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// <para>
         /// Regular expression: (Annotation?, ID?, ConceptIdentity?, Enumeration?, Role*)
@@ -67317,7 +67317,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// <para>
     /// Regular expression: (Annotation?, ID?, ConceptIdentity?, Enumeration?, Role*)
@@ -67343,7 +67343,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// <para>
         /// Regular expression: (Annotation?, ID?, ConceptIdentity?, Enumeration?, Role*)
@@ -67637,7 +67637,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// </summary>
     public partial class PrimaryMeasureWhereType : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.DataStructureComponentWhereType, IXMetaData {
@@ -67646,7 +67646,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public PrimaryMeasureWhereType() {
@@ -73015,7 +73015,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// Enumeration is used to query for a structure component based on the item scheme that is used as the enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).
+        /// Enumeration is used to query for a structure component based on the item scheme that is used as The enumeration for its representation. This enumeration may be explicit defined by the component (i.e. its local representation), or inherited from the concept from which the component takes its semantic (i.e. the concept core representation).
         /// </para>
         /// <para>
         /// Occurrence: optional
@@ -74473,7 +74473,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// Enumeration is used to query for a concept based on the codelist that is uses as the enumeration for its core representation.
+        /// Enumeration is used to query for a concept based on the codelist that is uses as The enumeration for its core representation.
         /// </para>
         /// <para>
         /// Occurrence: optional
@@ -75132,7 +75132,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// </summary>
     public partial class GroupDimensionWhere : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ComponentWhere, IXMetaData {
@@ -75144,7 +75144,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public GroupDimensionWhere() : 
@@ -75154,7 +75154,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public GroupDimensionWhere(DimensionWhereType content) : 
@@ -75261,7 +75261,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// </summary>
     public partial class AttributeWhere : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ComponentWhere, IXMetaData {
@@ -75273,7 +75273,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public AttributeWhere() : 
@@ -75283,7 +75283,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public AttributeWhere(AttributeWhereType content) : 
@@ -75390,7 +75390,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// </summary>
     public partial class DimensionWhere : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ComponentWhere, IXMetaData {
@@ -75402,7 +75402,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public DimensionWhere() : 
@@ -75412,7 +75412,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public DimensionWhere(DimensionWhereType content) : 
@@ -75628,7 +75628,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
     
     /// <summary>
     /// <para>
-    /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+    /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
     /// </para>
     /// </summary>
     public partial class PrimaryMeasureWhere : global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ComponentWhere, IXMetaData {
@@ -75640,7 +75640,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public PrimaryMeasureWhere() : 
@@ -75650,7 +75650,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query {
         
         /// <summary>
         /// <para>
-        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
+        /// MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.
         /// </para>
         /// </summary>
         public PrimaryMeasureWhere(PrimaryMeasureWhereType content) : 

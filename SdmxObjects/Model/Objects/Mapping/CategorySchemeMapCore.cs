@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorySchemeMapCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,53 +35,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
-    using CategoryMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategoryMapType;
+    using CategoryMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryMapType;
 
     /// <summary>
-    ///   The category scheme map core.
+    ///     The category scheme map core.
     /// </summary>
     [Serializable]
     public class CategorySchemeMapCore : SchemeMapCore, ICategorySchemeMapObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The category maps.
+        ///     The category maps.
         /// </summary>
-        private readonly IList<ICategoryMap> categoryMaps;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IList<ICategoryMap> _categoryMaps;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeMapCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
         public CategorySchemeMapCore(ICategorySchemeMapMutableObject itemMutableObject, IStructureSetObject parent)
             : base(itemMutableObject, parent)
         {
-            this.categoryMaps = new List<ICategoryMap>();
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
+            this._categoryMaps = new List<ICategoryMap>();
             if (itemMutableObject.CategoryMaps != null)
             {
-                this.categoryMaps = new List<ICategoryMap>();
+                this._categoryMaps = new List<ICategoryMap>();
 
                 foreach (ICategoryMapMutableObject catMap in itemMutableObject.CategoryMaps)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -106,21 +98,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeMapCore" /> class.
         /// </summary>
         /// <param name="catMapType">
-        /// The cat map type. 
+        ///     The cat map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="catMapType"/> is <see langword="null" />.</exception>
         public CategorySchemeMapCore(CategorySchemeMapType catMapType, IStructureSetObject parent)
             : base(catMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap), parent)
         {
-            this.categoryMaps = new List<ICategoryMap>();
+            if (catMapType == null)
+            {
+                throw new ArgumentNullException("catMapType");
+            }
+
+            this._categoryMaps = new List<ICategoryMap>();
 
             this.SourceRef = RefUtil.CreateReference(this, catMapType.GetTypedSource<CategorySchemeReferenceType>());
             this.TargetRef = RefUtil.CreateReference(this, catMapType.GetTypedTarget<CategorySchemeReferenceType>());
@@ -130,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (CategoryMap catMap in catMapType.ItemAssociation)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap.Content, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -149,30 +147,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeMapCore" /> class.
         /// </summary>
         /// <param name="catMapType">
-        /// The cat map type. 
+        ///     The cat map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CategorySchemeMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategorySchemeMapType catMapType, IStructureSetObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeMapType catMapType, 
+            IStructureSetObject parent)
             : base(
                 catMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap), 
-                catMapType.id, 
+                catMapType.PassNoNull("catMapType").id, 
                 null, 
-                catMapType.Name, 
-                catMapType.Description, 
-                catMapType.Annotations, 
+                catMapType.PassNoNull("catMapType").Name, 
+                catMapType.PassNoNull("catMapType").Description, 
+                catMapType.PassNoNull("catMapType").Annotations, 
                 parent)
         {
-            this.categoryMaps = new List<ICategoryMap>();
+            this._categoryMaps = new List<ICategoryMap>();
 
             if (catMapType.CategorySchemeRef != null)
             {
@@ -213,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (CategoryMapType catMap in catMapType.CategoryMap)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
-                    this.categoryMaps.Add(categoryMap);
+                    this._categoryMaps.Add(categoryMap);
                 }
             }
 
@@ -227,45 +226,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the category maps.
+        ///     Gets the category maps.
         /// </summary>
         public virtual IList<ICategoryMap> CategoryMaps
         {
             get
             {
-                return new List<ICategoryMap>(this.categoryMaps);
+                return new List<ICategoryMap>(this._categoryMaps);
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorySchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps, includeFinalProperties))
+                if (!this.Equivalent(this._categoryMaps, that.CategoryMaps, includeFinalProperties))
                 {
                     return false;
                 }
@@ -276,15 +268,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
@@ -292,36 +277,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (this.SourceRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategorySchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "CategorySchemeRef");
             }
 
             if (this.TargetRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "TargetCategorySchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "TargetCategorySchemeRef");
             }
 
-            if (this.categoryMaps == null)
+            if (this._categoryMaps == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategoryMap");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "CategoryMap");
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///   Get composites internal.
+        ///     Get composites internal.
         /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.categoryMaps, composites);
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._categoryMaps, composites);
             return composites;
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

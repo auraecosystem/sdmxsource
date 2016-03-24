@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ErrorReport.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,202 +33,150 @@ namespace Org.Sdmxsource.Util.Model.Impl
 
     #endregion
 
-
     /// <summary>
-    /// The error report.
+    ///     The error report.
     /// </summary>
     [Serializable]
     public class ErrorReport
     {
-        // TODO private static readonly SerializeUtil<List<String>> su = new SerializeUtil<List<String>>();
-        #region Constants
-
         /// <summary>
-        /// The chun k_ size.
+        ///     The error message.
         /// </summary>
-        private const int ChunkSize = 1024;
-
-        #endregion
-
-        #region Fields
+        private readonly List<string> _errorMessage;
 
         /// <summary>
-        /// The error message.
+        ///     The exception.
         /// </summary>
-        private readonly List<string> errorMessage;
+        private readonly Exception _ex;
 
         /// <summary>
-        /// The error messages as byte array.
+        ///     The error type.
         /// </summary>
-        private IList<byte[]> errorMessagesAsByteArray;
+        private string _errorType;
 
         /// <summary>
-        /// The error type.
+        ///     The id.
         /// </summary>
-        private string errorType;
+        private int _id;
 
         /// <summary>
-        /// The id.
-        /// </summary>
-        private int id;
-
-        /// <summary>
-        /// The exception.
-        /// </summary>
-        private Exception ex;
-
-        #endregion
-
-        // DEFAULT CONSTRUCTOR
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         public ErrorReport()
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private ErrorReport(Exception e)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(e);
-            this.ex = e;
-            this.errorMessage.Reverse();
+            this._ex = e;
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         private ErrorReport(string msg)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(msg);
-            this.errorMessage.Reverse();
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private ErrorReport(string msg, Exception e)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(msg, e);
-            this.ex = e;
-            this.errorMessage.Reverse();
+            this._ex = e;
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the error message.
+        ///     Gets the error message.
         /// </summary>
         public IList<string> ErrorMessage
         {
             get
             {
-                return this.errorMessage;
+                return this._errorMessage;
             }
         }
 
         /// <summary>
-        /// Gets or sets the error type.
+        ///     Gets or sets the error type.
         /// </summary>
         public string ErrorType
         {
             get
             {
-                return this.errorType;
+                return this._errorType;
             }
 
             set
             {
-                this.errorType = value;
+                this._errorType = value;
             }
         }
 
         /// <summary>
-        /// Gets or sets the id.
-        /// </summary>
-        public int Id
-        {
-            get
-            {
-                return this.id;
-            }
-
-            set
-            {
-                this.id = value;
-            }
-        }
-
-        /// <summary>
-        /// Gets the exception.
+        ///     Gets the exception.
         /// </summary>
         public Exception Exception
         {
             get
             {
-                return this.ex;
+                return this._ex;
             }
         }
 
         /// <summary>
-        /// Gets or sets the serialized error message.
+        ///     Gets or sets the id.
         /// </summary>
-        public IList<byte[]> SerializedErrorMessage
+        public int Id
         {
             get
             {
-                return this.errorMessagesAsByteArray;
+                return this._id;
             }
 
             set
             {
-                this.errorMessagesAsByteArray = value;
-
-                if (this.errorMessagesAsByteArray.Count > 0)
-                {
-                    // TODO errorMessage = su.DeSerializeChunkedByteArray(value);
-                }
+                this._id = value;
             }
         }
 
         /// <summary>
-        /// Gets a santized error message so that all illegal characters are replaced by valid characters.
-        /// NOTE. XmlWriter already does this! DO NOT USE with XmlWriter
+        ///     Gets a santized error message so that all illegal characters are replaced by valid characters.
+        ///     NOTE. XmlWriter already does this! DO NOT USE with XmlWriter
         /// </summary>
         public string StringForHtml
         {
@@ -244,7 +186,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 // valid characters.
                 var sb = new StringBuilder();
 
-                foreach (string currentMessage in this.errorMessage)
+                foreach (string currentMessage in this._errorMessage)
                 {
                     sb.Append("Caused By " + HttpUtility.HtmlEncode(currentMessage));
                 }
@@ -253,18 +195,14 @@ namespace Org.Sdmxsource.Util.Model.Impl
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(Exception e)
         {
@@ -273,13 +211,13 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(string msg)
         {
@@ -288,16 +226,18 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        /// Builds the <see cref="ErrorReport"/> specified <paramref name="msg"/>
         /// </summary>
-        /// <param name="msg">
-        /// The msgs.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ErrorReport"/>.
-        /// </returns>
+        /// <param name="msg">The message.</param>
+        /// <returns>The <see cref="ErrorReport" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="msg" /> is <see langword="null" />.</exception>
         public static ErrorReport Build(IList<string> msg)
         {
+            if (msg == null)
+            {
+                throw new ArgumentNullException("msg");
+            }
+
             var report = new ErrorReport();
 
             foreach (string currentMsg in msg)
@@ -309,16 +249,16 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(string msg, Exception e)
         {
@@ -327,16 +267,16 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The to string.
+        ///     The to string.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public override string ToString()
         {
             var sb = new StringBuilder();
 
-            foreach (string currentMessage in this.errorMessage)
+            foreach (string currentMessage in this._errorMessage)
             {
                 sb.Append(currentMessage);
             }
@@ -344,15 +284,11 @@ namespace Org.Sdmxsource.Util.Model.Impl
             return sb.ToString();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private void AddErrorMessage(Exception e)
         {
@@ -361,51 +297,52 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 string errorMessageStr = e.Message;
                 if (string.IsNullOrEmpty(errorMessageStr))
                 {
-                    this.errorMessage.Add("Error message is empty");
+                    this._errorMessage.Add("Error message is empty");
                 }
                 else
                 {
                     string[] currentErrors = Regex.Split(errorMessageStr, Environment.NewLine);
                     foreach (string currentError in currentErrors)
                     {
-                        this.errorMessage.Add(currentError);
+                        this._errorMessage.Add(currentError);
                     }
                 }
-
 
                 this.AddErrorMessage(e.InnerException);
             }
         }
 
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         private void AddErrorMessage(string msg)
         {
-            this.errorMessage.Add(msg);
+            this._errorMessage.Add(msg);
         }
 
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private void AddErrorMessage(string msg, Exception e)
         {
             if (e != null)
             {
-                this.errorMessage.Add(msg + ": " + e.Message);
+                this._errorMessage.Add(msg + ": " + e.Message);
                 this.AddErrorMessage(e.InnerException);
             }
         }
 
-        #endregion
+        // TODO private static readonly SerializeUtil<List<String>> su = new SerializeUtil<List<String>>();
+
+        // DEFAULT CONSTRUCTOR
     }
 }

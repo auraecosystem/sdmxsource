@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureHeaderXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -37,37 +31,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
-    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    /// The structure header xml bean builder.
+    ///     The structure header xml bean builder.
     /// </summary>
     /// <typeparam name="T">
-    /// The type of the header
+    ///     The type of the header
     /// </typeparam>
     public class StructureHeaderXmlBuilder<T> : AbstractAssembler, IBuilder<T, IHeader>
         where T : BaseHeaderType, new()
     {
-        #region Constants
-
         /// <summary>
         ///     The unknown id.
         /// </summary>
         private const string UnknownId = "unknown";
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build a <see cref="StructureHeaderType"/> from <paramref name="buildFrom"/> and return it
+        ///     Build a <see cref="StructureHeaderType" /> from <paramref name="buildFrom" /> and return it
         /// </summary>
         /// <param name="buildFrom">
-        /// The <see cref="IHeader"/>
+        ///     The <see cref="IHeader" />
         /// </param>
         /// <returns>
-        /// The <see cref="StructureHeaderType"/>.
+        ///     The <see cref="StructureHeaderType" />.
         /// </returns>
         public virtual T Build(IHeader buildFrom)
         {
@@ -75,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             if (buildFrom == null)
             {
-                headerType.ID = "IDREF" + Guid.NewGuid().ToString();
+                headerType.ID = "IDREF" + Guid.NewGuid();
                 headerType.Test = false;
                 headerType.Prepared = DateTime.Now;
                 SenderType senderType = new SenderType();
@@ -189,22 +176,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
 
-
             return headerType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The build contact.
+        ///     The build contact.
         /// </summary>
         /// <param name="contactType">
-        /// The contact type.
+        ///     The contact type.
         /// </param>
         /// <param name="contact">
-        /// The contact.
+        ///     The contact.
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
@@ -286,7 +268,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
         }
-
-        #endregion
     }
 }

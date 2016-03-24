@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodelistMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,19 +33,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The codelist mutable core.
+    ///     The codelist mutable core.
     /// </summary>
     [Serializable]
-    public class CodelistMutableCore : ItemSchemeMutableCore<ICodeMutableObject, ICode, ICodelistObject>,
+    public class CodelistMutableCore : ItemSchemeMutableCore<ICodeMutableObject, ICode, ICodelistObject>, 
                                        ICodelistMutableObject
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
         /// </summary>
         public CodelistMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
@@ -59,14 +50,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public CodelistMutableCore(ISdmxReader reader)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             ValidateRootElement(reader);
             this.BuildMaintainableAttributes(reader);
 
@@ -78,10 +75,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         public CodelistMutableCore(SdmxStructureType structureType)
             : base(structureType)
@@ -89,10 +86,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
         /// </summary>
         /// <param name="codelist">
-        /// The codelist. 
+        ///     The codelist.
         /// </param>
         public CodelistMutableCore(ICodelistObject codelist)
             : base(codelist)
@@ -107,12 +104,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override ICodelistObject ImmutableInstance
         {
@@ -122,27 +115,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
+        /// <summary>
+        ///     Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        ///     The created item
+        /// </returns>
+        public override ICodeMutableObject CreateItem(string id, string name)
+        {
+            ICodeMutableObject code = new CodeMutableCore();
+            code.Id = id;
+            code.AddName("en", name);
+            this.AddItem(code);
+            return code;
+        }
+
+        /// <summary>
+        ///     Returns the code with the given id, returns null if no such code exists
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <returns>
+        ///     The code mutable object
+        /// </returns>
         public ICodeMutableObject GetCodeById(string id)
         {
             return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The process reader.
+        ///     The process reader.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
-        protected new bool ProcessReader(ISdmxReader reader)
+        protected internal bool ProcessReader(ISdmxReader reader)
         {
-            if (base.ProcessReader(reader))
+            if (this.ProcessReaderNameable(reader))
             {
                 return true;
             }
@@ -156,13 +169,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// The validate root element.
+        ///     The validate root element.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private static void ValidateRootElement(ISdmxReader reader)
         {
@@ -175,39 +188,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// The process codes.
+        ///     The process codes.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         private void ProcessCodes(ISdmxReader reader)
         {
             while (reader.CurrentElement.Equals("Code"))
             {
                 ICodeMutableObject newCode = new CodeMutableCore(reader);
+
                 ////if (newCode.Name == null || newCode.Name.Count == 0 || string.IsNullOrWhiteSpace(newCode.Name[0].Value))
                 ////{
                 ////    // Remove console output
                 ////    ////Console.Out.WriteLine("HERE");
                 ////}
-
                 this.AddItem(newCode);
             }
         }
-
-        #endregion
-
-        #region Overrides of ItemSchemeMutableCore<ICodeMutableObject,ICode,ICodelistObject>
-
-        public override ICodeMutableObject CreateItem(string id, string name)
-        {
-            ICodeMutableObject code = new CodeMutableCore();
-            code.Id = id;
-            code.AddName("en", name);
-            AddItem(code);
-            return code;
-        }
-
-        #endregion
     }
 }

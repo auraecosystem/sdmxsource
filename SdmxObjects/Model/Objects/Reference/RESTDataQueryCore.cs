@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="RESTDataQueryCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -33,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -48,70 +43,255 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     #endregion
 
     /// <summary>
-    /// The rest data query.
+    ///     The rest data query.
     /// </summary>
     public class RESTDataQueryCore : IRestDataQuery
     {
         /// <summary>
-        /// All
+        ///     All elements
         /// </summary>
-        public static readonly string ALL = "all";
+        public static readonly string All = "all";
 
         /// <summary>
-        /// The flow ref
+        ///     The query list
         /// </summary>
-        private IStructureReference flowRef;
+        private readonly IList<ISet<string>> _queryList;
 
         /// <summary>
-        /// The provider ref
+        ///     The dimension at observation
         /// </summary>
-        private IStructureReference providerRef;
+        private string _dimensionAtObservation;
 
         /// <summary>
-        /// The start period
+        ///     The end period
         /// </summary>
-        private ISdmxDate startPeriod;
+        private ISdmxDate _endPeriod;
 
         /// <summary>
-        /// The end period
+        ///     The first n observation
         /// </summary>
-        private ISdmxDate endPeriod;
+        private int? _firstNObs;
 
         /// <summary>
-        /// The updated after
+        ///     The flow ref
         /// </summary>
-        private ISdmxDate updatedAfter;
+        private IStructureReference _flowRef;
 
         /// <summary>
-        /// The first n observation
+        ///     The last n observation
         /// </summary>
-        private int? firstNObs;
+        private int? _lastNObs;
 
         /// <summary>
-        /// The last n observation
+        ///     The provider ref
         /// </summary>
-        private int? lastNObs;
+        private IStructureReference _providerRef;
 
         /// <summary>
-        /// The query detail
+        ///     The query detail
         /// </summary>
-        private DataQueryDetail queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+        private DataQueryDetail _queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
         /// <summary>
-        /// The dimension at observation
+        ///     The start period
         /// </summary>
-        private string dimensionAtObservation;
+        private ISdmxDate _startPeriod;
 
         /// <summary>
-        /// The query list
+        ///     The updated after
         /// </summary>
-        private readonly IList<ISet<string>> queryList;
+        private ISdmxDate _updatedAfter;
 
         /// <summary>
-        /// Gets a String representation of this query, in SDMX REST format starting from Data/.
-        /// <example>
-        /// Example Data/ACY,FLOW,1.0/M.Q+P....L/ALL?detail=seriesKeysOnly
-        /// </example>
+        ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
+        ///     Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be
+        ///     complete, example input:
+        ///     /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
+        /// </summary>
+        /// <param name="restString">The rest string.</param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Incomplete assignment in data query!
+        /// </exception>
+        public RESTDataQueryCore(string restString)
+            : this(restString, null)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
+        ///     Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be
+        ///     complete, example input:
+        ///     /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
+        /// </summary>
+        /// <param name="reststring">
+        ///     The rest query string.
+        /// </param>
+        /// <param name="queryParameters">
+        ///     The query parameters.
+        /// </param>
+        /// <exception cref="System.ArgumentException">
+        ///     Data query expected to start with 'data/'
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Incomplete assignment in data query!
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="reststring"/> is <see langword="null" />.</exception>
+        public RESTDataQueryCore(string reststring, IDictionary<string, string> queryParameters)
+        {
+            if (reststring == null)
+            {
+                throw new ArgumentNullException("reststring");
+            }
+
+            this._queryList = new List<ISet<string>>();
+            int dataIndex = reststring.IndexOf("data/", StringComparison.Ordinal);
+            if (dataIndex < 0)
+            {
+                throw new ArgumentException("Data query expected to start with 'data/'");
+            }
+
+            string querystring = reststring.Substring(dataIndex);
+            if (queryParameters == null)
+            {
+                queryParameters = new Dictionary<string, string>();
+            }
+
+            // Parse any additional parameters
+            int indexOfQuestionMark = querystring.IndexOf('?');
+            if (indexOfQuestionMark > 0)
+            {
+                string paras = querystring.Substring(indexOfQuestionMark + 1);
+                querystring = querystring.Substring(0, indexOfQuestionMark);
+
+                /* foreach */
+                string[] currentParams = paras.Split('&');
+                foreach (string currentParam in currentParams)
+                {
+                    string[] param = currentParam.Split('=');
+                    if (param.Length < 2)
+                    {
+                        throw new SdmxSemmanticException(
+                            "Incomplete assignment in data query! Parameter at fault: " + param);
+                    }
+
+                    queryParameters.Add(param[0], param[1]);
+                }
+            }
+
+            this.ParserQuerystring(querystring.Split('/'));
+            this.ParserQueryParameters(queryParameters);
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
+        /// </summary>
+        /// <param name="querystring">The querystring.</param>
+        /// <param name="queryParameters">The query parameters.</param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Data query expected to contain Flow as the second argument
+        ///     or
+        ///     Data query expected unexpected 4th argument
+        /// </exception>
+        public RESTDataQueryCore(IList<string> querystring, IDictionary<string, string> queryParameters)
+        {
+            this._queryList = new List<ISet<string>>();
+            this.ParserQuerystring(querystring);
+            this.ParserQueryParameters(queryParameters);
+        }
+
+        /// <summary>
+        ///     Gets the dimension to , or null if undefined
+        /// </summary>
+        public virtual string DimensionAtObservation
+        {
+            get
+            {
+                return this._dimensionAtObservation;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the end date to  the data from, or null if undefined
+        /// </summary>
+        public virtual ISdmxDate EndPeriod
+        {
+            get
+            {
+                return this._endPeriod;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the last 'n' observations, for each series key,  to return as a result of a data query
+        /// </summary>
+        public virtual int? FirstNObservations
+        {
+            get
+            {
+                return this._firstNObs;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the dataflow reference
+        /// </summary>
+        public virtual IStructureReference FlowRef
+        {
+            get
+            {
+                return this._flowRef;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the first 'n' observations, for each series key, to return as a result of a data query.
+        /// </summary>
+        public virtual int? LastNObsertations
+        {
+            get
+            {
+                return this._lastNObs;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the data provider reference, or null if ALL
+        /// </summary>
+        public virtual IStructureReference ProviderRef
+        {
+            get
+            {
+                return this._providerRef;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the level of detail for the returned data, or null if undefined
+        /// </summary>
+        public virtual DataQueryDetail QueryDetail
+        {
+            get
+            {
+                return this._queryDetail;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the list of dimension code id filters, in the same order as the dimensions are defined by the DataStructure
+        /// </summary>
+        public virtual IList<ISet<string>> QueryList
+        {
+            get
+            {
+                return this._queryList;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a String representation of this query, in SDMX REST format starting from Data/.
+        ///     <example>
+        ///         Example Data/ACY,FLOW,1.0/M.Q+P....L/ALL?detail=seriesKeysOnly
+        ///     </example>
         /// </summary>
         public virtual string RestQuery
         {
@@ -122,190 +302,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
-        /// Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be complete, example input:
-        /// /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
-        /// </summary>
-        /// <param name="restString">The rest string.</param>
-        public RESTDataQueryCore(string restString)
-            : this(restString, null)
-        {
-            
-	    }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="RESTDataQueryCore"/> class. 
-        /// Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be complete, example input:
-        /// /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
-        /// </summary>
-        /// <param name="reststring">
-        /// The rest query string.
-        /// </param>
-        /// <param name="queryParameters">
-        /// The query parameters.
-        /// </param>
-        /// <exception cref="System.ArgumentException">
-        /// Data query expected to start with 'data/'
-        /// </exception>
-        /// <exception cref="SdmxSemmanticException">
-        /// Incomplete assignment in data query!
-        /// </exception>
-	     public RESTDataQueryCore(String reststring, IDictionary<string, string> queryParameters) {
-            this.queryList = new List<ISet<string>>();
-            int dataIndex = reststring.IndexOf("data/", StringComparison.Ordinal);
-            if (dataIndex < 0)
-            {
-                throw new ArgumentException("Data query expected to start with 'data/'");
-            }
-            string querystring = reststring.Substring(dataIndex);
-            if(queryParameters == null)
-            {
-                 queryParameters = new Dictionary<string, string>();
-            }
-
-	        //Parse any additional parameters
-	        int indexOfQuestionMark = querystring.IndexOf('?');
-	        if (indexOfQuestionMark > 0)
-            {
-                string paras = querystring.Substring(indexOfQuestionMark + 1);
-                querystring = querystring.Substring(0, indexOfQuestionMark);
-
-                /* foreach */
-                string[] currentParams = paras.Split('&');
-                foreach (string currentParam  in currentParams)
-                {
-                    string[] param = currentParam.Split('=');
-                  	if (param.Length < 2) 
-                    {
-					   throw new SdmxSemmanticException("Incomplete assignment in data query! Parameter at fault: " + param);
-				    }
-                    queryParameters.Add(param[0], param[1]);
-                }
-            }
-
-            ParserQuerystring(querystring.Split('/'));
-            ParserQueryParameters(queryParameters);
-        }
-
-        public RESTDataQueryCore(string[] querystring, IDictionary<string, string> queryParameters)
-        {
-            this.queryList = new List<ISet<string>>();
-            ParserQuerystring(querystring);
-            ParserQueryParameters(queryParameters);
-        }
-
-        /// <summary>
-        /// Parsers the query string.
-        /// </summary>
-        /// <param name="querystring">The query string.</param>
-        /// <exception cref="SdmxSemmanticException">
-        /// Data query expected to contain Flow as the second argument
-        /// or
-        /// Data query expected unexpected 4th argument
-        /// </exception>
-        private void ParserQuerystring(IList<string> querystring)
-        {
-            if (querystring.Count < 2)
-            {
-                throw new SdmxSemmanticException("Data query expected to contain Flow as the second argument");
-            }
-            this.SetFlowRef(querystring[1]);
-
-            if (querystring.Count < 3)
-            {
-                SetKey(ALL);
-	    	}
-            else
-            {
-                SetKey(querystring[2]);
-		    }
-         
-            if (querystring.Count > 3)
-            {
-                SetProvider(querystring[3]);
-            }
-            if (querystring.Count > 4 && !string.IsNullOrWhiteSpace(querystring[4]))
-            {
-                throw new SdmxSemmanticException("Data query expected unexpected 4th argument");
-            }
-        }
-
-        /// <summary>
-        /// Gets the dataflow reference
-        /// </summary>
-        public virtual IStructureReference FlowRef
-        {
-            get
-            {
-                return flowRef;
-            }
-        }
-
-        /// <summary>
-        /// Sets the flow ref.
-        /// </summary>
-        /// <param name="flowRef">The flow ref.</param>
-        public void SetFlowRef(string flowRef)
-        {
-            if (!flowRef.Equals(ALL, StringComparison.OrdinalIgnoreCase))
-            {
-                this.flowRef = ParseFlowRef(flowRef);
-            }
-        }
-
-        /// <summary>
-        /// Gets the data provider reference, or null if ALL
-        /// </summary>
-        public virtual IStructureReference ProviderRef
-        {
-            get
-            {
-                return providerRef;
-            }
-        }
-
-        /// <summary>
-        /// Gets the start date to  the data from, or null if undefined
+        ///     Gets the start date to  the data from, or null if undefined
         /// </summary>
         public virtual ISdmxDate StartPeriod
         {
             get
             {
-                return startPeriod;
+                return this._startPeriod;
             }
         }
 
         /// <summary>
-        /// Sets the detail.
+        ///     Gets the updated after date to  the data from, or null if undefined
         /// </summary>
-        /// <param name="detail">The detail.</param>
-        private void SetDetail(string detail)
+        public virtual ISdmxDate UpdatedAfter
         {
-            if (detail != null)
+            get
             {
-                queryDetail = DataQueryDetail.ParseString(detail);
+                return this._updatedAfter;
             }
         }
 
         /// <summary>
-        /// Sets the start period.
-        /// </summary>
-        /// <param name="startPeriod">The start period.</param>
-        /// <exception cref="SdmxSemmanticException">Could not format 'startPeriod' value  + startPeriod +  as a date</exception>
-        public void SetStartPeriod(string startPeriod)
-        {
-            try
-            {
-                this.startPeriod = new SdmxDateCore(startPeriod);
-            }
-            catch (FormatException e)
-            {
-                throw new SdmxSemmanticException("Could not format 'startPeriod' value " + startPeriod + " as a date", e);
-            }
-        }
-
-        /// <summary>
-        /// Sets the end period.
+        ///     Sets the end period.
         /// </summary>
         /// <param name="endPeriod">The end period.</param>
         /// <exception cref="SdmxSemmanticException">Could not format 'endPeriod' value  + endPeriod +  as a date</exception>
@@ -313,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this.endPeriod = new SdmxDateCore(endPeriod);
+                this._endPeriod = new SdmxDateCore(endPeriod);
             }
             catch (FormatException e)
             {
@@ -322,7 +341,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Sets the updated after.
+        ///     Sets the flow ref.
+        /// </summary>
+        /// <param name="flowRef">The flow ref.</param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Unexpected number of reference arguments (, separated) for reference:
+        ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="flowRef"/> is <see langword="null" />.</exception>
+        public void SetFlowRef(string flowRef)
+        {
+            if (flowRef == null)
+            {
+                throw new ArgumentNullException("flowRef");
+            }
+
+            if (!flowRef.Equals(All, StringComparison.OrdinalIgnoreCase))
+            {
+                this._flowRef = ParseFlowRef(flowRef);
+            }
+        }
+
+        /// <summary>
+        ///     Sets the start period.
+        /// </summary>
+        /// <param name="startPeriod">The start period.</param>
+        /// <exception cref="SdmxSemmanticException">Could not format 'startPeriod' value  + startPeriod +  as a date</exception>
+        public void SetStartPeriod(string startPeriod)
+        {
+            try
+            {
+                this._startPeriod = new SdmxDateCore(startPeriod);
+            }
+            catch (FormatException e)
+            {
+                throw new SdmxSemmanticException(
+                    "Could not format 'startPeriod' value " + startPeriod + " as a date", 
+                    e);
+            }
+        }
+
+        /// <summary>
+        ///     Sets the updated after.
         /// </summary>
         /// <param name="updatedAfter">The updated after.</param>
         /// <exception cref="SdmxSemmanticException">Could not format 'updatedAfter' value  + updatedAfter +  as a date</exception>
@@ -330,141 +390,134 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this.updatedAfter = new SdmxDateCore(updatedAfter);
+                this._updatedAfter = new SdmxDateCore(updatedAfter);
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException("Could not format 'updatedAfter' value " + updatedAfter + " as a date", e);
-            }
-        }
-
-        /// <summary>
-        /// Gets the end date to  the data from, or null if undefined
-        /// </summary>
-        public virtual ISdmxDate EndPeriod
-        {
-            get
-            {
-                return endPeriod;
-            }
-        }
-
-        /// <summary>
-        /// Gets the updated after date to  the data from, or null if undefined
-        /// </summary>
-        public virtual ISdmxDate UpdatedAfter
-        {
-            get
-            {
-                return updatedAfter;
-            }
-        }
-
-        /// <summary>
-        /// Gets the first 'n' observations, for each series key, to return as a result of a data query.
-        /// </summary>
-        public virtual int? LastNObsertations
-        {
-            get
-            {
-                return lastNObs;
-            }
-        }
-
-        /// <summary>
-        /// Gets the last 'n' observations, for each series key,  to return as a result of a data query
-        /// </summary>
-        public virtual int? FirstNObservations
-        {
-            get
-            {
-                return firstNObs;
-            }
-        }
-
-        /// <summary>
-        /// Gets the level of detail for the returned data, or null if undefined
-        /// </summary>
-        public virtual DataQueryDetail QueryDetail
-        {
-            get
-            {
-                return queryDetail;
-            }
-        }
-
-        /// <summary>
-        /// Gets the dimension to , or null if undefined
-        /// </summary>
-        public virtual string DimensionAtObservation
-        {
-            get
-            {
-                return dimensionAtObservation;
-            }
-        }
-
-        /// <summary>
-        /// Gets the list of dimension code id filters, in the same order as the dimensions are defined by the DataStructure
-        /// </summary>
-        public virtual IList<ISet<string>> QueryList
-        {
-            get
-            {
-                return queryList;
-            }
-        }
-
-        /// <summary>
-        /// Sets the provider.
-        /// </summary>
-        /// <param name="value">The value.</param>
-        private void SetProvider(string value)
-        {
-            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
-            {
-                this.providerRef = ParseProviderRef(value);
-            }
-        }
-
-        /// <summary>
-        /// Parses the provider ref.
-        /// </summary>
-        /// <param name="str">The STR.</param>
-        /// <returns>
-        /// The <see cref="IStructureReference"/>
-        /// </returns>
-        /// <exception cref="SdmxSemmanticException">Unexpected number of data provider reference arguments (, separated) for reference: 
-        ///  expecting a maximum of two arguments (Agency Id, Id)</exception>
-        private static IStructureReference ParseProviderRef(string str)
-        {
-            string[] split = str.Split(',');
-            if (split.Length > 2)
-            {
                 throw new SdmxSemmanticException(
-                    "Unexpected number of data provider reference arguments (, separated) for reference: " + str
-                    + " - expecting a maximum of two arguments (Agency Id, Id)");
+                    "Could not format 'updatedAfter' value " + updatedAfter + " as a date", 
+                    e);
             }
-            if (split.Length == 2)
-            {
-                return new StructureReferenceImpl(
-                    split[0], DataProviderScheme.FixedId, DataProviderScheme.FixedVersion,
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), split[1]);
-            }
-            return new StructureReferenceImpl(
-                null, DataProviderScheme.FixedId, DataProviderScheme.FixedVersion,
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), split[0]);
         }
 
         /// <summary>
-        /// Parses the flow ref.
+        ///     Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <returns>
+        ///     A <see cref="System.String" /> that represents this instance.
+        /// </returns>
+        public override string ToString()
+        {
+            var sb = new StringBuilder();
+
+            sb.Append("data/");
+            if (this._flowRef == null)
+            {
+                sb.Append("ALL");
+            }
+            else
+            {
+                IMaintainableRefObject flowRefMaint = this._flowRef.MaintainableReference;
+                string flowAgency = flowRefMaint.AgencyId ?? "ALL";
+                string flowId = flowRefMaint.MaintainableId ?? "ALL";
+                string flowVersion = flowRefMaint.Version ?? "ALL";
+                sb.Append(flowAgency + "," + flowId + "," + flowVersion);
+            }
+
+            sb.Append("/");
+            string concat = string.Empty;
+            if (!ObjectUtil.ValidCollection(this._queryList))
+            {
+                sb.Append("ALL");
+            }
+            else
+            {
+                foreach (ISet<string> currentQuery in this._queryList)
+                {
+                    sb.Append(concat);
+                    concat = string.Empty;
+
+                    foreach (string code in currentQuery)
+                    {
+                        sb.Append(concat);
+                        sb.Append(code);
+                        concat = "+";
+                    }
+
+                    concat = ".";
+                }
+            }
+
+            sb.Append("/");
+            if (this._providerRef == null)
+            {
+                sb.Append("ALL");
+            }
+            else
+            {
+                IMaintainableRefObject provRefMaint = this._providerRef.MaintainableReference;
+
+                string provAgency = provRefMaint.AgencyId ?? "ALL";
+                string provId = (this._providerRef.ChildReference == null) ? "ALL" : this._providerRef.ChildReference.Id;
+                sb.Append(provAgency + "," + provId);
+            }
+
+            concat = "?";
+            if (this._startPeriod != null)
+            {
+                sb.Append(concat + "startPeriod=" + this._startPeriod.DateInSdmxFormat);
+                concat = "&";
+            }
+
+            if (this._endPeriod != null)
+            {
+                sb.Append(concat + "endPeriod=" + this._endPeriod.DateInSdmxFormat);
+                concat = "&";
+            }
+
+            if (this._updatedAfter != null)
+            {
+                sb.Append(concat + "updatedAfter=" + this._updatedAfter.DateInSdmxFormat);
+                concat = "&";
+            }
+
+            if (this._firstNObs != null)
+            {
+                sb.Append(concat + "firstNObservations=" + this._firstNObs);
+                concat = "&";
+            }
+
+            if (this._lastNObs != null)
+            {
+                sb.Append(concat + "lastNObservations=" + this._lastNObs);
+                concat = "&";
+            }
+
+            if (this._queryDetail != null)
+            {
+                sb.Append(concat + "detail=" + this._queryDetail.RestParam);
+                concat = "&";
+            }
+
+            if (ObjectUtil.ValidString(this._dimensionAtObservation))
+            {
+                sb.Append(concat + "dimensionAtObservation=" + this._dimensionAtObservation);
+            }
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        ///     Parses the flow ref.
         /// </summary>
         /// <param name="str">The STR.</param>
         /// <returns>
-        /// The <see cref="IStructureReference"/>
+        ///     The <see cref="IStructureReference" />
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">Unexpected number of reference arguments (, separated) for reference: 
-        ///  expecting a maximum of three arguments (Agency Id, Id, and Version)</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Unexpected number of reference arguments (, separated) for reference:
+        ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
+        /// </exception>
         private static IStructureReference ParseFlowRef(string str)
         {
             string[] split = str.Split(',');
@@ -474,99 +527,94 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     "Unexpected number of reference arguments (, separated) for reference: " + str
                     + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
-            if(split.Length > 2 && split[2].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+
+            if (split.Length > 2 && split[2].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
-			   split[2] = null;
-		    }
-		    if(split.Length > 1 && split[1].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+                split[2] = null;
+            }
+
+            if (split.Length > 1 && split[1].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
-			   split[1] = null;
-		    }
-		    if(split.Length > 0 && split[0].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+                split[1] = null;
+            }
+
+            if (split.Length > 0 && split[0].Equals(All, StringComparison.OrdinalIgnoreCase))
             {
-			   split[0] = null;
- 		    }
+                split[0] = null;
+            }
+
             if (split.Length == 3)
             {
                 return new StructureReferenceImpl(
-                    split[0], split[1], split[2], SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    split[0], 
+                    split[1], 
+                    split[2], 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
+
             if (split.Length == 2)
             {
                 return new StructureReferenceImpl(
-                    split[0], split[1], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    split[0], 
+                    split[1], 
+                    null, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
+
             return new StructureReferenceImpl(
-                null, split[0], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                null, 
+                split[0], 
+                null, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
         }
 
         /// <summary>
-        /// Sets the key.
+        ///     Parses the provider ref.
         /// </summary>
-        /// <param name="value">The value.</param>
-        private void SetKey(string value)
+        /// <param name="str">The STR.</param>
+        /// <returns>
+        ///     The <see cref="IStructureReference" />
+        /// </returns>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Unexpected number of data provider reference arguments (, separated) for reference:
+        ///     expecting a maximum of two arguments (Agency Id, Id)
+        /// </exception>
+        private static IStructureReference ParseProviderRef(string str)
         {
-            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            string[] split = str.Split(',');
+            if (split.Length > 2)
             {
-                // NOTE in .NET Split does not accept regex like in Java.
-                string[] split = value.Split('.');
-
-                foreach (string currentKey  in  split)
-                {
-                    ISet<string> selectionsList = new HashSet<string>();
-                    this.queryList.Add(selectionsList);
-
-                    // NOTE in .NET Split does not accept regex like in Java.
-                    foreach (string currentSelection in currentKey.Split('+'))
-                    {
-                        if (ObjectUtil.ValidString(currentSelection))
-                        {
-                            selectionsList.Add(currentSelection);
-                        }
-                    }
-                }
+                throw new SdmxSemmanticException(
+                    "Unexpected number of data provider reference arguments (, separated) for reference: " + str
+                    + " - expecting a maximum of two arguments (Agency Id, Id)");
             }
+
+            if (split.Length == 2)
+            {
+                return new StructureReferenceImpl(
+                    split[0], 
+                    DataProviderScheme.FixedId, 
+                    DataProviderScheme.FixedVersion, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                    split[1]);
+            }
+
+            return new StructureReferenceImpl(
+                null, 
+                DataProviderScheme.FixedId, 
+                DataProviderScheme.FixedVersion, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                split[0]);
         }
 
         /// <summary>
-        /// Sets the last x obs.
-        /// </summary>
-        /// <param name="value">The value.</param>
-        /// <exception cref="SdmxSemmanticException">Query parameter 'lastNObservations' expects an Integer, was given:  + value</exception>
-        private void SetLastXObs(string value)
-        {
-            try
-            {
-                this.lastNObs = int.Parse(value);
-            }
-            catch (FormatException e)
-            {
-                throw new SdmxSemmanticException("Query parameter 'lastNObservations' expects an Integer, was given: " + value, e);
-            }
-        }
-
-        /// <summary>
-        /// Sets the first x obs.
-        /// </summary>
-        /// <param name="value">The value.</param>
-        /// <exception cref="SdmxSemmanticException">Query parameter 'firstNObservations' expects an Integer, was given:  + value</exception>
-        private void SetFirstXObs(string value)
-        {
-            try
-            {
-                this.firstNObs = int.Parse(value);
-            }
-            catch (FormatException e)
-            {
-                throw new SdmxSemmanticException("Query parameter 'firstNObservations' expects an Integer, was given: " + value, e);
-            }
-        }
-
-        /// <summary>
-        /// Parsers the query parameters.
+        ///     Parsers the query parameters.
         /// </summary>
         /// <param name="paramsDict">The query parameters dictionary.</param>
-        /// <exception cref="SdmxSemmanticException">Unknown query parameter allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Unknown query parameter allowed parameters [startPeriod, endPeriod,
+        ///     updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]
+        /// </exception>
         private void ParserQueryParameters(IEnumerable<KeyValuePair<string, string>> paramsDict)
         {
             if (paramsDict != null)
@@ -597,7 +645,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this.dimensionAtObservation = value;
+                        this._dimensionAtObservation = value;
                     }
                     else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
@@ -607,108 +655,138 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         throw new SdmxSemmanticException(
                             "Unknown query parameter  '" + key
-                            +
-                            "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
+                            + "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
                     }
                 }
             }
         }
 
         /// <summary>
-        /// Returns a <see cref="System.String" /> that represents this instance.
+        ///     Parsers the query string.
         /// </summary>
-        /// <returns>
-        /// A <see cref="System.String" /> that represents this instance.
-        /// </returns>
-        public override string ToString()
+        /// <param name="querystring">The query string.</param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Data query expected to contain Flow as the second argument
+        ///     or
+        ///     Data query expected unexpected 4th argument
+        /// </exception>
+        private void ParserQuerystring(IList<string> querystring)
         {
-            var sb = new StringBuilder();
+            if (querystring.Count < 2)
+            {
+                throw new SdmxSemmanticException("Data query expected to contain Flow as the second argument");
+            }
 
-            sb.Append("data/");
-            if (flowRef == null)
+            this.SetFlowRef(querystring[1]);
+
+            if (querystring.Count < 3)
             {
-                sb.Append("ALL");
+                this.SetKey(All);
             }
             else
             {
-                IMaintainableRefObject flowRefMaint = flowRef.MaintainableReference;
-                string flowAgency = flowRefMaint.AgencyId ?? "ALL";
-                string flowId = flowRefMaint.MaintainableId ?? "ALL";
-                string flowVersion = flowRefMaint.Version ?? "ALL";
-                sb.Append(flowAgency + "," + flowId + "," + flowVersion);
+                this.SetKey(querystring[2]);
             }
-            sb.Append("/");
-            string concat = string.Empty;
-            if (!ObjectUtil.ValidCollection(queryList))
+
+            if (querystring.Count > 3)
             {
-                sb.Append("ALL");
+                this.SetProvider(querystring[3]);
             }
-            else
+
+            if (querystring.Count > 4 && !string.IsNullOrWhiteSpace(querystring[4]))
             {
-                foreach (ISet<string> currentQuery  in  queryList)
+                throw new SdmxSemmanticException("Data query expected unexpected 4th argument");
+            }
+        }
+
+        /// <summary>
+        ///     Sets the detail.
+        /// </summary>
+        /// <param name="detail">The detail.</param>
+        private void SetDetail(string detail)
+        {
+            if (detail != null)
+            {
+                this._queryDetail = DataQueryDetail.ParseString(detail);
+            }
+        }
+
+        /// <summary>
+        ///     Sets the first x obs.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <exception cref="SdmxSemmanticException">Query parameter 'firstNObservations' expects an Integer, was given:  + value</exception>
+        private void SetFirstXObs(string value)
+        {
+            try
+            {
+                this._firstNObs = int.Parse(value, CultureInfo.InvariantCulture);
+            }
+            catch (FormatException e)
+            {
+                throw new SdmxSemmanticException(
+                    "Query parameter 'firstNObservations' expects an Integer, was given: " + value, 
+                    e);
+            }
+        }
+
+        /// <summary>
+        ///     Sets the key.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SetKey(string value)
+        {
+            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase))
+            {
+                // NOTE in .NET Split does not accept regex like in Java.
+                string[] split = value.Split('.');
+
+                foreach (string currentKey in split)
                 {
-                    sb.Append(concat);
-                    concat = string.Empty;
+                    ISet<string> selectionsList = new HashSet<string>();
+                    this._queryList.Add(selectionsList);
 
-                    foreach (string code  in  currentQuery)
+                    // NOTE in .NET Split does not accept regex like in Java.
+                    foreach (string currentSelection in currentKey.Split('+'))
                     {
-                        sb.Append(concat);
-                        sb.Append(code);
-                        concat = "+";
+                        if (ObjectUtil.ValidString(currentSelection))
+                        {
+                            selectionsList.Add(currentSelection);
+                        }
                     }
-                    concat = ".";
                 }
             }
-            sb.Append("/");
-            if (providerRef == null)
-            {
-                sb.Append("ALL");
-            }
-            else
-            {
-                IMaintainableRefObject provRefMaint = providerRef.MaintainableReference;
+        }
 
-                string provAgency = provRefMaint.AgencyId ?? "ALL";
-                string provId = (providerRef.ChildReference == null) ? "ALL" : providerRef.ChildReference.Id;
-                sb.Append(provAgency + "," + provId);
-            }
-            concat = "?";
-            if (startPeriod != null)
+        /// <summary>
+        ///     Sets the last x obs.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <exception cref="SdmxSemmanticException">Query parameter 'lastNObservations' expects an Integer, was given:  + value</exception>
+        private void SetLastXObs(string value)
+        {
+            try
             {
-                sb.Append(concat + "startPeriod=" + startPeriod.DateInSdmxFormat);
-                concat = "&";
+                this._lastNObs = int.Parse(value, CultureInfo.InvariantCulture);
             }
-            if (endPeriod != null)
+            catch (FormatException e)
             {
-                sb.Append(concat + "endPeriod=" + endPeriod.DateInSdmxFormat);
-                concat = "&";
+                throw new SdmxSemmanticException(
+                    "Query parameter 'lastNObservations' expects an Integer, was given: " + value, 
+                    e);
             }
-            if (updatedAfter != null)
+        }
+
+        /// <summary>
+        ///     Sets the provider.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SetProvider(string value)
+        {
+            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
             {
-                sb.Append(concat + "updatedAfter=" + updatedAfter.DateInSdmxFormat);
-                concat = "&";
+                this._providerRef = ParseProviderRef(value);
             }
-            if (firstNObs != null)
-            {
-                sb.Append(concat + "firstNObservations=" + firstNObs);
-                concat = "&";
-            }
-            if (lastNObs != null)
-            {
-                sb.Append(concat + "lastNObservations=" + lastNObs);
-                concat = "&";
-            }
-            if (queryDetail != null)
-            {
-                sb.Append(concat + "detail=" + queryDetail.RestParam);
-                concat = "&";
-            }
-            if (ObjectUtil.ValidString(dimensionAtObservation))
-            {
-                sb.Append(concat + "dimensionAtObservation=" + dimensionAtObservation);
-                concat = "&";
-            }
-            return sb.ToString();
         }
     }
 }

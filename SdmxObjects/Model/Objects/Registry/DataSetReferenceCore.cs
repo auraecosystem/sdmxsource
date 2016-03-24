@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataSetReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -30,6 +24,8 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     #region Using directives
+
+    using System;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -46,14 +42,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///   TODO: Update summary.
+    ///     DataSetReferenceCore class
     /// </summary>
     public class DataSetReferenceCore : SdmxStructureCore, IDataSetReference
     {
-        private readonly string _datasetId;
-
+        /// <summary>
+        ///     The _data provider reference
+        /// </summary>
         private readonly ICrossReference _dataProviderReference;
 
+        /// <summary>
+        ///     The _dataset identifier
+        /// </summary>
+        private readonly string _datasetId;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataSetReferenceCore" /> class.
+        /// </summary>
+        /// <param name="mutableObject">The mutable object.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public DataSetReferenceCore(IDataSetReferenceMutableObject mutableObject, IMetadataTargetKeyValues parent)
             : base(mutableObject, parent)
         {
@@ -63,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._dataProviderReference = new CrossReferenceImpl(this, mutableObject.DataProviderReference);
                 try
                 {
-                    Validate();
+                    this.Validate();
                 }
                 catch (SdmxSemmanticException e)
                 {
@@ -72,14 +80,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public DataSetReferenceCore(SetReferenceType sRefType, IMetadataTargetKeyValues parent)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataSetReferenceCore" /> class.
+        /// </summary>
+        /// <param name="refType">Type of the reference.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="refType"/> is <see langword="null" />.</exception>
+        public DataSetReferenceCore(SetReferenceType refType, IMetadataTargetKeyValues parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetReference), parent)
         {
-            this._datasetId = sRefType.ID;
-            this._dataProviderReference = RefUtil.CreateReference(this, sRefType.DataProvider);
+            if (refType == null)
+            {
+                throw new ArgumentNullException("refType");
+            }
+
+            this._datasetId = refType.ID;
+            this._dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
             try
             {
-                Validate();
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -87,24 +107,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        private void Validate()
+        /// <summary>
+        ///     Gets the Data Provider Reference
+        /// </summary>
+        public ICrossReference DataProviderReference
         {
-            if (!ObjectUtil.ValidString(_datasetId))
+            get
             {
-                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'id' identifier");
-            }
-            if (_dataProviderReference == null)
-            {
-                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'data provider reference'");
+                return this._dataProviderReference;
             }
         }
 
+        /// <summary>
+        ///     Gets the dataset id
+        /// </summary>
+        public string DatasetId
+        {
+            get
+            {
+                return this._datasetId;
+            }
+        }
+
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
             {
                 return false;
             }
+
             var that = sdmxObject as IDataSetReference;
             if (that != null)
             {
@@ -112,32 +151,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     return false;
                 }
+
                 if (!ObjectUtil.Equivalent(this.DatasetId, that.DatasetId))
                 {
                     return false;
                 }
             }
+
             return false;
         }
 
-        #region Implementation of IDataSetReference
-
-        public string DatasetId
+        /// <summary>
+        ///     Validates this instance.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Dataset Reference missing mandatory 'id' identifier
+        ///     or
+        ///     Dataset Reference missing mandatory 'data provider reference'
+        /// </exception>
+        private void Validate()
         {
-            get
+            if (!ObjectUtil.ValidString(this._datasetId))
             {
-                return _datasetId;
+                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'id' identifier");
+            }
+
+            if (this._dataProviderReference == null)
+            {
+                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'data provider reference'");
             }
         }
-
-        public ICrossReference DataProviderReference
-        {
-            get
-            {
-                return _dataProviderReference;
-            }
-        }
-
-        #endregion
     }
 }

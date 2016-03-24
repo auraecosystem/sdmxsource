@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TestStructureWritingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-07-19
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParserTests.
-// 
 //     SdmxStructureParserTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParserTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParserTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -128,7 +122,7 @@ namespace SdmxStructureParserTests
         public void TestWriteProvisionAgreement()
         {
             // load DSD and deps
-            var sdmxObjects = new FileInfo(@"tests\v21\Structure`\test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(this._parsingManager);
+            var sdmxObjects = new FileInfo(@"tests\v21\Structure\test-sdmxv2.1-ESTAT+STS+2.0.xml").GetSdmxObjects(this._parsingManager);
 
             // build PA
             IProvisionAgreementMutableObject provisionAgreement = new ProvisionAgreementMutableCore();
@@ -176,6 +170,7 @@ namespace SdmxStructureParserTests
                 var structureWorkspace = this._parsingManager.ParseStructures(fileReadableDataLocation);
                 loaded = structureWorkspace.GetStructureObjects(false);
             }
+
             Assert.IsNotEmpty(loaded.ProvisionAgreements);
             Assert.That(provisionAgreement.ImmutableInstance.DeepEquals(loaded.ProvisionAgreements.First(), false));
         }
@@ -234,9 +229,9 @@ namespace SdmxStructureParserTests
 
             processStepNext.Computation = new ComputationMutableCore()
                                               {
-                                                  LocalId = "TestComputation",
-                                                  SoftwareLanguage = "csharp",
-                                                  SoftwarePackage = "SDMX-RI",
+                                                  LocalId = "TestComputation", 
+                                                  SoftwareLanguage = "csharp", 
+                                                  SoftwarePackage = "SDMX-RI", 
                                                   SoftwareVersion = "0.7.4"
                                               };
             processStepNext.AddName("en", "The second step");
@@ -247,7 +242,7 @@ namespace SdmxStructureParserTests
             processStep3.AddName("en", "Test step 3");
             processStep3.Computation = new ComputationMutableCore()
                                            {
-                                               LocalId = "Test3",
+                                               LocalId = "Test3", 
                                                SoftwarePackage = "TestPackage"
                                            };
             processStep3.Computation.Descriptions.Add(new TextTypeWrapperMutableCore("en", "Test Description"));
@@ -320,7 +315,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 this._writerManager.WriteStructures(objects, sdmxStructureFormat, stream);    
@@ -370,7 +365,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -387,6 +382,7 @@ namespace SdmxStructureParserTests
                 XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwo);
             }
         }
+
         /// <summary>
         /// Builds the data structure object.
         /// </summary>
@@ -440,7 +436,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -507,7 +503,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -566,7 +562,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };

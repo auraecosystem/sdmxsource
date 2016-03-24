@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-07-23
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -57,37 +51,73 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
     /// </summary>
     public class EdiDataReaderEngine : IDataReaderEngine
     {
-        #region Fields
-
         /// <summary>
-        /// The bean retrieval manager.
-        /// </summary>
-        private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
-
-        /// <summary>
-        /// The dataflow bean.
+        ///     The dataflow bean.
         /// </summary>
         private readonly IDataflowObject _dataflowObject;
 
         /// <summary>
-        /// The date map.
+        ///     The date map.
         /// </summary>
-        private readonly IDictionary<string, string> _dateMap = new Dictionary<string, string>(StringComparer.Ordinal); // EDI date string to date
+        private readonly IDictionary<string, string> _dateMap = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        // EDI date string to date
 
         /// <summary>
-        /// The edi data readers.
+        ///     The edi data readers.
         /// </summary>
         private readonly IList<IEdiDataReader> _ediDataReaders = new List<IEdiDataReader>();
 
         /// <summary>
-        /// The header.
+        ///     The header.
         /// </summary>
         private readonly IHeader _header;
 
         /// <summary>
-        /// The time range cache.
+        ///     The bean retrieval manager.
         /// </summary>
-        private readonly IDictionary<TimeFormat, CachedTimeRanges> _timeRangeCache = new Dictionary<TimeFormat, CachedTimeRanges>();
+        private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
+
+        /// <summary>
+        ///     The time range cache.
+        /// </summary>
+        private readonly IDictionary<TimeFormat, CachedTimeRanges> _timeRangeCache =
+            new Dictionary<TimeFormat, CachedTimeRanges>();
+
+        /// <summary>
+        ///     The current key.
+        /// </summary>
+        private IKeyable _currentKey;
+
+        /// <summary>
+        ///     The currently processing reader index.
+        /// </summary>
+        private int _currentlyProcessingReaderIndex = -1;
+
+        /// <summary>
+        ///     The current OBS.
+        /// </summary>
+        private IObservation _currentObs;
+
+        /// <summary>
+        ///     The current OBS position.
+        /// </summary>
+        private int _currentObsPos = -1;
+
+        /// <summary>
+        ///     The dataset attributes.
+        /// </summary>
+        private IList<IKeyValue> _datasetAttributes = new List<IKeyValue>();
+
+        /// <summary>
+        ///     The data structure object.
+        /// </summary>
+        private IDataStructureObject _dataStructureObject;
+
+        /// <summary>
+        ///     The dimensions.
+        /// </summary>
+        private string[] _dimensions;
 
         /// <summary>
         ///     The _disposed
@@ -95,9 +125,72 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         private bool _disposed;
 
         /// <summary>
+        ///     The EDI data reader.
+        /// </summary>
+        private IEdiDataReader _ediDataReader;
+
+        /// <summary>
+        ///     The EDI time format.
+        /// </summary>
+        private EdiTimeFormat _ediTimeFormat;
+
+        /// <summary>
+        ///     The has current key.
+        /// </summary>
+        private bool _hasCurrentKey;
+
+        /// <summary>
+        ///     The has OBS confidentiality flag.
+        /// </summary>
+        private bool _hasObsConf;
+
+        /// <summary>
+        ///     The has OBS PRE beak.
+        /// </summary>
+        private bool _hasObsPreBeak;
+
+        /// <summary>
+        ///     The has OBS status.
+        /// </summary>
+        private bool _hasObsStatus;
+
+        /// <summary>
+        ///     The in foot note section.
+        /// </summary>
+        private bool _inFootNoteSection;
+
+        /// <summary>
+        ///     The key-able position.
+        /// </summary>
+        private int _keyablePosition = -1;
+
+        /// <summary>
+        ///     This is true when the reader has read the next key to see if it was the same as the previous
+        ///     In this instance we do not want the user's call to <see cref="MoveNextKeyable" /> to actually do anything other
+        ///     then set this
+        ///     back to false, as the next key has already been read
+        /// </summary>
+        private bool _lookedAhead;
+
+        /// <summary>
+        ///     The missing value.
+        /// </summary>
+        private string _missingValue;
+
+        /// <summary>
         ///     The observation confidentiality concept
         /// </summary>
         private string _obsConf = EdiConstants.ObsConf;
+
+        /// <summary>
+        ///     The OBS dates.
+        /// </summary>
+        private IList<string> _obsDates;
+
+        /// <summary>
+        ///     The observations.
+        /// </summary>
+        private string[] _observations;
 
         /// <summary>
         ///     The sibling group
@@ -105,122 +198,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         private string _siblingGroup = EDIUtil.SiblingGroupId;
 
         /// <summary>
-        /// The current key.
-        /// </summary>
-        private IKeyable _currentKey;
-
-        /// <summary>
-        /// The current OBS.
-        /// </summary>
-        private IObservation _currentObs;
-
-        /// <summary>
-        /// The current OBS position.
-        /// </summary>
-        private int _currentObsPos = -1;
-
-        /// <summary>
-        /// The currently processing reader index.
-        /// </summary>
-        private int _currentlyProcessingReaderIndex = -1;
-
-        /// <summary>
-        /// The data structure object.
-        /// </summary>
-        private IDataStructureObject _dataStructureObject;
-
-        /// <summary>
-        /// The dataset attributes.
-        /// </summary>
-        private IList<IKeyValue> _datasetAttributes = new List<IKeyValue>();
-
-        /// <summary>
-        /// The dimensions.
-        /// </summary>
-        private string[] _dimensions;
-
-        /// <summary>
-        /// The EDI data reader.
-        /// </summary>
-        private IEdiDataReader _ediDataReader;
-
-        /// <summary>
-        /// The EDI time format.
-        /// </summary>
-        private EdiTimeFormat _ediTimeFormat;
-
-        /// <summary>
-        /// The has current key.
-        /// </summary>
-        private bool _hasCurrentKey;
-
-        /// <summary>
-        /// The has OBS confidentiality flag.
-        /// </summary>
-        private bool _hasObsConf;
-
-        /// <summary>
-        /// The has OBS PRE beak.
-        /// </summary>
-        private bool _hasObsPreBeak;
-
-        /// <summary>
-        /// The has OBS status.
-        /// </summary>
-        private bool _hasObsStatus;
-
-        /// <summary>
-        /// The in foot note section.
-        /// </summary>
-        private bool _inFootNoteSection;
-
-        /// <summary>
-        /// The key-able position.
-        /// </summary>
-        private int _keyablePosition = -1;
-
-        /// <summary>
-        ///     This is true when the reader has read the next key to see if it was the same as the previous
-        ///     In this instance we do not want the user's call to <see cref="MoveNextKeyable"/> to actually do anything other then set this
-        ///     back to false, as the next key has already been read
-        /// </summary>
-        private bool _lookedAhead;
-
-        /// <summary>
-        /// The missing value.
-        /// </summary>
-        private string _missingValue;
-
-        /// <summary>
-        /// The OBS dates.
-        /// </summary>
-        private IList<string> _obsDates;
-
-        /// <summary>
-        /// The observations.
-        /// </summary>
-        private string[] _observations;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="EdiDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="EdiDataReaderEngine" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="dataflow">
-        /// The dataflow.
+        ///     The dataflow.
         /// </param>
         /// <param name="dataStructureObject">
-        /// The data structure bean.
+        ///     The data structure bean.
         /// </param>
         /// <param name="ediDataReaders">
-        /// The EDI data readers.
+        ///     The EDI data readers.
         /// </param>
-        public EdiDataReaderEngine(IHeader header, IDataflowObject dataflow, IDataStructureObject dataStructureObject, IList<IEdiDataReader> ediDataReaders)
+        public EdiDataReaderEngine(
+            IHeader header, 
+            IDataflowObject dataflow, 
+            IDataStructureObject dataStructureObject, 
+            IList<IEdiDataReader> ediDataReaders)
         {
             this._header = header;
             this._dataStructureObject = dataStructureObject;
@@ -229,22 +225,26 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiDataReaderEngine"/> class. 
-        /// Initializes a new instance of the <see cref="T:System.Object"/> class.
+        ///     Initializes a new instance of the <see cref="EdiDataReaderEngine" /> class.
+        ///     Initializes a new instance of the <see cref="T:System.Object" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="dataflow">
-        /// The dataflow.
+        ///     The dataflow.
         /// </param>
         /// <param name="dataStructureObject">
-        /// The data Structure Bean.
+        ///     The data Structure Bean.
         /// </param>
         /// <param name="ediDataReader">
-        /// The edi Data Reader.
+        ///     The edi Data Reader.
         /// </param>
-        public EdiDataReaderEngine(IHeader header, IDataflowObject dataflow, IDataStructureObject dataStructureObject, IEdiDataReader ediDataReader)
+        public EdiDataReaderEngine(
+            IHeader header, 
+            IDataflowObject dataflow, 
+            IDataStructureObject dataStructureObject, 
+            IEdiDataReader ediDataReader)
         {
             this._header = header;
             this._dataStructureObject = dataStructureObject;
@@ -253,27 +253,26 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="EdiDataReaderEngine" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="objectRetrievalManager">
-        /// The bean retrieval manager.
+        ///     The bean retrieval manager.
         /// </param>
         /// <param name="ediDataReaders">
-        /// The edi data readers.
+        ///     The edi data readers.
         /// </param>
-        public EdiDataReaderEngine(IHeader header, ISdmxObjectRetrievalManager objectRetrievalManager, IList<IEdiDataReader> ediDataReaders)
+        public EdiDataReaderEngine(
+            IHeader header, 
+            ISdmxObjectRetrievalManager objectRetrievalManager, 
+            IList<IEdiDataReader> ediDataReaders)
         {
             this._objectRetrievalManager = objectRetrievalManager;
             this._header = header;
             this._ediDataReaders = ediDataReaders;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the cross sectional concept.
@@ -307,8 +306,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the current Key-able entry in the dataset, if there has been no initial call to <see cref="MoveNextKeyable"/>, then null will
-        /// be returned.
+        ///     Gets the current Key-able entry in the dataset, if there has been no initial call to <see cref="MoveNextKeyable" />
+        ///     , then null will
+        ///     be returned.
         /// </summary>
         public IKeyable CurrentKey
         {
@@ -338,35 +338,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             get
             {
                 return this._currentObs;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the data structure definition that this reader engine is currently reading data for
-        ///     <p />
-        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
-        ///     method call may change when reading a new dataset
-        /// </summary>
-        /// <value> </value>
-        public IDataStructureObject DataStructure
-        {
-            get
-            {
-                return this._dataStructureObject;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the type of the data.
-        /// </summary>
-        /// <value>
-        ///     The type of the data.
-        /// </value>
-        public DataType DataType
-        {
-            get
-            {
-                return DataType.GetFromEnum(DataEnumType.EdiTs);
             }
         }
 
@@ -408,6 +379,35 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             get
             {
                 return this._currentlyProcessingReaderIndex;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the data structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        public IDataStructureObject DataStructure
+        {
+            get
+            {
+                return this._dataStructureObject;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the type of the data.
+        /// </summary>
+        /// <value>
+        ///     The type of the data.
+        /// </value>
+        public DataType DataType
+        {
+            get
+            {
+                return DataType.GetFromEnum(DataEnumType.EdiTs);
             }
         }
 
@@ -485,10 +485,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Closes the reader engine, and releases all resources.
         /// </summary>
@@ -498,10 +494,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
+        ///     Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
         /// </summary>
         /// <param name="outputStream">
-        /// output stream to copy data to
+        ///     output stream to copy data to
         /// </param>
         public void CopyToOutputStream(Stream outputStream)
         {
@@ -521,7 +517,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 return new EdiDataReaderEngine(this._header, this._objectRetrievalManager, this._ediDataReaders);
             }
 
-            return new EdiDataReaderEngine(this._header, this._dataflowObject, this._dataStructureObject, this._ediDataReaders);
+            return new EdiDataReaderEngine(
+                this._header, 
+                this._dataflowObject, 
+                this._dataStructureObject, 
+                this._ediDataReaders);
         }
 
         /// <summary>
@@ -530,6 +530,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         public void Dispose()
         {
             this.Dispose(true);
+            GC.SuppressFinalize(this);
+
         }
 
         /// <summary>
@@ -598,7 +600,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                         case EdiPrefix.DatasetDataAttribute:
                             if (!this._inFootNoteSection)
                             {
-                                throw new SdmxSemmanticException("Can not process attributes, no foot note section declared (FNS)");
+                                throw new SdmxSemmanticException(
+                                    "Can not process attributes, no foot note section declared (FNS)");
                             }
 
                             this.ProcessEDIAttributeSegment();
@@ -614,10 +617,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             {
                 if (this._ediDataReader.LineType == EdiPrefix.Null)
                 {
-                    throw new SdmxException("Error while processing EDI Segment (unknown prefix):  " + this._ediDataReader.CurrentLine, e);
+                    throw new SdmxException(
+                        "Error while processing EDI Segment (unknown prefix):  " + this._ediDataReader.CurrentLine, 
+                        e);
                 }
 
-                throw new SdmxException("Error while processing EDI Segment:  " + this._ediDataReader.LineType.GetPrefix() + this._ediDataReader.CurrentLine, e);
+                throw new SdmxException(
+                    "Error while processing EDI Segment:  " + this._ediDataReader.LineType.GetPrefix()
+                    + this._ediDataReader.CurrentLine, 
+                    e);
             }
         }
 
@@ -650,15 +658,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             this._currentObs = null;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="managed">
-        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
         ///     unmanaged resources.
         /// </param>
         protected virtual void Dispose(bool managed)
@@ -690,19 +694,63 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Checks the attribute value validity.
+        ///     Builds the OBS date as SDMX string.
+        /// </summary>
+        /// <param name="keySplit">The key split.</param>
+        /// <param name="key">The key.</param>
+        /// <param name="isGroup">if set to <c>true</c> is group.</param>
+        /// <returns>the OBS date as SDMX string.</returns>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Reported attributes ' <c> key </c> ' unexpected information, expecting length '
+        ///     <c> (this._dimensions.Length + 2 </c>'
+        ///     or
+        ///     Illegal observation level attribute reported against a wild carded series key ' <c> key </c> '.  Observation
+        ///     attributes must be reported against the full key.
+        /// </exception>
+        private string BuildObsDateAsSdmxString(IList<string> keySplit, string key, bool isGroup)
+        {
+            string obsDateAsSdmxString = null;
+            if (keySplit.Count > this._dimensions.Length)
+            {
+                if (keySplit.Count != this._dimensions.Length + 2)
+                {
+                    throw new SdmxSemmanticException(
+                        "Reported attributes '" + key + "' unexpected information, expecting length '"
+                        + (this._dimensions.Length + 2) + "' ");
+                }
+
+                if (isGroup)
+                {
+                    throw new SdmxSemmanticException(
+                        "Illegal observation level attribute reported against a wild carded series key '" + key
+                        + "'.  Observation attributes must be reported against the full key.");
+                }
+
+                string timeFormatString = keySplit[this._dimensions.Length + 1];
+                string dateString = keySplit[this._dimensions.Length];
+                EdiTimeFormat timeFormat = EdiTimeFormatExtension.ParseString(timeFormatString);
+                DateTime obsDate = timeFormat.ParseDate(dateString);
+                obsDateAsSdmxString = DateUtil.FormatDate(obsDate, timeFormat.GetSdmxTimeFormat());
+            }
+
+            return obsDateAsSdmxString;
+        }
+
+        /// <summary>
+        ///     Checks the attribute value validity.
         /// </summary>
         /// <param name="attributeConceptId">
-        /// The attribute concept identifier.
+        ///     The attribute concept identifier.
         /// </param>
         /// <param name="attributeValue">
-        /// The attribute value.
+        ///     The attribute value.
         /// </param>
         /// <param name="ediPrefix">
-        /// The EDI prefix.
+        ///     The EDI prefix.
         /// </param>
         /// <exception cref="SdmxSyntaxException">
-        /// Processing Un-coded Dataset Attribute (IDE+Z11) encountered illegal empty value for attribute:  + attributeConceptId
+        ///     Processing Un-coded Dataset Attribute (IDE+Z11) encountered illegal empty value for attribute:  +
+        ///     attributeConceptId
         ///     or
         ///     Processing Coded Dataset Attribute (IDE+Z10) encountered illegal empty code for attribute:  + attributeConceptId
         /// </exception>
@@ -727,10 +775,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 {
                     if (ediPrefix.Equals(EdiPrefix.DatasetAttributeUncoded))
                     {
-                        throw new SdmxSyntaxException("Processing Uncoded Dataset Attribute (IDE+Z11) encountered illegal empty value for attribute: " + attributeConceptId);
+                        throw new SdmxSyntaxException(
+                            "Processing Uncoded Dataset Attribute (IDE+Z11) encountered illegal empty value for attribute: "
+                            + attributeConceptId);
                     }
 
-                    throw new SdmxSyntaxException("Processing Coded Dataset Attribute (IDE+Z10) encountered illegal empty code for attribute: " + attributeConceptId);
+                    throw new SdmxSyntaxException(
+                        "Processing Coded Dataset Attribute (IDE+Z10) encountered illegal empty code for attribute: "
+                        + attributeConceptId);
                 }
             }
         }
@@ -780,10 +832,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             {
                 // Move to the coded (IDE+Z10)/Uncoded(IDE+Z11) attribute line
                 this.AssertMoveNext();
-                if (this._ediDataReader.LineType != EdiPrefix.DatasetAttributeCoded && this._ediDataReader.LineType != EdiPrefix.DatasetAttributeUncoded)
+                if (this._ediDataReader.LineType != EdiPrefix.DatasetAttributeCoded
+                    && this._ediDataReader.LineType != EdiPrefix.DatasetAttributeUncoded)
                 {
                     this._ediDataReader.MoveBackLine();
-                    returnList.Sort((keyValue1, keyValue2) => string.Compare(keyValue1.Concept, keyValue2.Concept, StringComparison.Ordinal));
+                    returnList.Sort(
+                        (keyValue1, keyValue2) =>
+                        string.Compare(keyValue1.Concept, keyValue2.Concept, StringComparison.Ordinal));
                     return returnList;
                 }
 
@@ -804,7 +859,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                         this._ediDataReader.MoveBackLine();
                     }
 
-                    this.CheckAttributeValueValidity(attributeConceptId, attributeValue, EdiPrefix.DatasetAttributeCoded);
+                    this.CheckAttributeValueValidity(
+                        attributeConceptId, 
+                        attributeValue, 
+                        EdiPrefix.DatasetAttributeCoded);
                 }
                 else if (this._ediDataReader.LineType == EdiPrefix.DatasetAttributeUncoded)
                 {
@@ -823,7 +881,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                         }
                     }
 
-                    this.CheckAttributeValueValidity(attributeConceptId, compositeValue, EdiPrefix.DatasetAttributeUncoded);
+                    this.CheckAttributeValueValidity(
+                        attributeConceptId, 
+                        compositeValue, 
+                        EdiPrefix.DatasetAttributeUncoded);
 
                     attributeValue = compositeValue;
                     this._ediDataReader.MoveBackLine();
@@ -873,7 +934,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             if (posKeySplit.Length != 2)
             {
                 // TODO Exception should be caught and full line + line position put on
-                throw new SdmxSyntaxException("Can not parse current line '" + currentLine + "' expecting integer+key example 5+A:B:C:D");
+                throw new SdmxSyntaxException(
+                    "Can not parse current line '" + currentLine + "' expecting integer+key example 5+A:B:C:D");
             }
 
             // TODO These two attributes gives the key of the attribute attachment, if the key is not a full key then it is a group key and the group muse be 
@@ -885,7 +947,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             IList<IKeyValue> keyableKey = new List<IKeyValue>();
             if (keySplit.Length < this._dimensions.Length)
             {
-                throw new SdmxSemmanticException("Reported attributes '" + key + "' are less then key length '" + this._dimensions.Length + "' ");
+                throw new SdmxSemmanticException(
+                    "Reported attributes '" + key + "' are less then key length '" + this._dimensions.Length + "' ");
             }
 
             bool isGroup = false;
@@ -911,11 +974,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             {
                 if (obsDateAsSdmxString != null)
                 {
-                    this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, keyableKey, null, this._siblingGroup);
+                    this._currentKey = new KeyableImpl(
+                        this._dataflowObject, 
+                        this._dataStructureObject, 
+                        keyableKey, 
+                        null, 
+                        this._siblingGroup);
                 }
                 else
                 {
-                    this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, keyableKey, attributes, this._siblingGroup);
+                    this._currentKey = new KeyableImpl(
+                        this._dataflowObject, 
+                        this._dataStructureObject, 
+                        keyableKey, 
+                        attributes, 
+                        this._siblingGroup);
                 }
             }
             else
@@ -923,195 +996,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 if (obsDateAsSdmxString != null)
                 {
                     // TODO It is not 100% sure what ctor is used in Java. There is a warning there also.
-                    this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, keyableKey, null);
+                    this._currentKey = new KeyableImpl(
+                        this._dataflowObject, 
+                        this._dataStructureObject, 
+                        keyableKey, 
+                        null);
                     this._currentObs = new ObservationImpl(this._currentKey, obsDateAsSdmxString, null, attributes);
                 }
                 else
                 {
                     // TODO It is not 100% sure what ctor is used in Java. There is a warning there also.
-                    this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, keyableKey, attributes);
+                    this._currentKey = new KeyableImpl(
+                        this._dataflowObject, 
+                        this._dataStructureObject, 
+                        keyableKey, 
+                        attributes);
                 }
             }
 
             return true;
-        }
-
-        /// <summary>
-        /// Builds the OBS date as SDMX string.
-        /// </summary>
-        /// <param name="keySplit">The key split.</param>
-        /// <param name="key">The key.</param>
-        /// <param name="isGroup">if set to <c>true</c> is group.</param>
-        /// <returns>the OBS date as SDMX string.</returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Reported attributes ' <c> key </c> ' unexpected information, expecting length ' <c> (this._dimensions.Length + 2 </c>' 
-        /// or
-        /// Illegal observation level attribute reported against a wild carded series key ' <c> key </c> '.  Observation attributes must be reported against the full key.
-        /// </exception>
-        private string BuildObsDateAsSdmxString(IList<string> keySplit, string key, bool isGroup)
-        {
-            string obsDateAsSdmxString = null;
-            if (keySplit.Count > this._dimensions.Length)
-            {
-                if (keySplit.Count != this._dimensions.Length + 2)
-                {
-                    throw new SdmxSemmanticException("Reported attributes '" + key + "' unexpected information, expecting length '" + (this._dimensions.Length + 2) + "' ");
-                }
-
-                if (isGroup)
-                {
-                    throw new SdmxSemmanticException(
-                        "Illegal observation level attribute reported against a wild carded series key '" + key + "'.  Observation attributes must be reported against the full key.");
-                }
-
-                string timeFormatString = keySplit[this._dimensions.Length + 1];
-                string dateString = keySplit[this._dimensions.Length];
-                EdiTimeFormat timeFormat = EdiTimeFormatExtension.ParseString(timeFormatString);
-                DateTime obsDate = timeFormat.ParseDate(dateString);
-                obsDateAsSdmxString = DateUtil.FormatDate(obsDate, timeFormat.GetSdmxTimeFormat());
-            }
-
-            return obsDateAsSdmxString;
-        }
-
-        /// <summary>
-        ///     Processes the EDI observation.
-        /// </summary>
-        /// <exception cref="System.ArgumentException">
-        ///     No observation attribute ' <c> GesmesConstants.ObsStatus </c> ' present on DSD, but the data contains a value for
-        ///     this attribute
-        ///     or
-        ///     No observation attribute ' <c> _obsConf </c> ' present on DSD, but the data contains a value for this attribute
-        ///     or
-        ///     No observation attribute ' <c> GesmesConstants.ObsPreBreak </c> ' present on DSD, but the data contains a value for
-        ///     this attribute
-        /// </exception>
-        private void ProcessEDIObservation()
-        {
-            while (true)
-            {
-                this._currentObsPos++;
-                this._currentObs = null;
-                if (this._observations == null)
-                {
-                    if (this._obsDates.Count > this._currentObsPos)
-                    {
-                        // Observations is null, but this does not mean that there was not a reported date, or dates.  
-                        // In this case, the observation is just a date, with no reported value.  This can be the case in delete messages
-                        string obsDate = this._obsDates.Count > this._currentObsPos ? this._obsDates[this._currentObsPos] : null;
-                        this._currentObs = new ObservationImpl(this._currentKey, obsDate, null, null);
-                    }
-                }
-                else if (this._observations.Length > this._currentObsPos)
-                {
-                    string currentObsLine = this._observations[this._currentObsPos];
-
-                    // 1. Set up variables
-                    string obsDate = this._obsDates.Count > this._currentObsPos ? this._obsDates[this._currentObsPos] : null;
-                    IList<IKeyValue> attributes = new List<IKeyValue>();
-
-                    // If there is no observation, and no date, don't output anything.
-                    if (!ObjectUtil.ValidString(currentObsLine))
-                    {
-                        if (!ObjectUtil.ValidString(obsDate))
-                        {
-                            this._currentObsPos++;
-                            continue;
-                        }
-                    }
-
-                    string[] obsArr = EDIUtil.SplitOnColon(currentObsLine);
-
-                    // 0 = ObsValue
-                    // 1 = ObsStatus
-                    // 2 = ObsConf
-                    // 3 = ObsPreBreak
-                    string obsVal = obsArr[0];
-
-                    bool obsStatusPresent = obsArr.Length > 1 && ObjectUtil.ValidString(obsArr[1]);
-                    bool obsConfPresent = obsArr.Length > 2 && ObjectUtil.ValidString(obsArr[2]);
-                    bool obsPreBreakPresent = obsArr.Length > 3 && ObjectUtil.ValidString(obsArr[3]);
-
-                    if (obsStatusPresent)
-                    {
-                        if (this._hasObsStatus)
-                        {
-                            attributes.Add(new KeyValueImpl(obsArr[1], EdiConstants.ObsStatus));
-                        }
-                        else
-                        {
-                            throw new ArgumentException("No observation attribute '" + EdiConstants.ObsStatus + "' present on Dsd, but the data contains a value for this attribute");
-                        }
-                    }
-                    else
-                    {
-                        // If there is no ObsStatus and no ObsValue skip to the next entry
-                        if (!ObjectUtil.ValidString(obsVal))
-                        {
-                            continue;
-                        }
-                    }
-
-                    if (obsConfPresent)
-                    {
-                        if (this._hasObsConf)
-                        {
-                            attributes.Add(new KeyValueImpl(obsArr[2], this._obsConf));
-                        }
-                        else
-                        {
-                            throw new ArgumentException("No observation attribute '" + this._obsConf + "' present on Dsd, but the data contains a value for this attribute");
-                        }
-                    }
-
-                    if (obsPreBreakPresent)
-                    {
-                        if (this._hasObsPreBeak)
-                        {
-                            string obsAttr = obsArr[3].Equals(this._missingValue) ? SdmxConstants.MissingDataValue : obsArr[3];
-                            attributes.Add(new KeyValueImpl(obsAttr, EdiConstants.ObsPreBreak));
-                        }
-                        else
-                        {
-                            throw new ArgumentException("No observation attribute '" + EdiConstants.ObsPreBreak + "' present on Dsd, but the data contains a value for this attribute");
-                        }
-                    }
-
-                    if (obsVal == null)
-                    {
-                        obsVal = string.Empty;
-                    }
-
-                    if (obsVal.Equals(this._missingValue))
-                    {
-                        obsVal = SdmxConstants.MissingDataValue;
-                    }
-
-                    this._currentObs = new ObservationImpl(this._currentKey, obsDate, obsVal, attributes);
-                }
-                else
-                {
-                    // Check if the next key is the same as the last key
-                    IKeyable prevKey = this._currentKey;
-                    if (this.MoveNextKeyable())
-                    {
-                        if (this._inFootNoteSection)
-                        {
-                            this._lookedAhead = true;
-                            break;
-                        }
-
-                        if (this._currentKey.Equals(prevKey))
-                        {
-                            continue;
-                        }
-
-                        this._lookedAhead = true;
-                    }
-                }
-
-                break;
-            }
         }
 
         /// <summary>
@@ -1144,7 +1047,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             var seriesKey = new List<IKeyValue>();
             if (dataLineSplit.Length < this._dimensions.Length)
             {
-                throw new SdmxSemmanticException("Reported key '" + firstDataLine + "' is less then key length '" + this._dimensions.Length + "' ");
+                throw new SdmxSemmanticException(
+                    "Reported key '" + firstDataLine + "' is less then key length '" + this._dimensions.Length + "' ");
             }
 
             bool isGroup = false;
@@ -1188,25 +1092,189 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
             this.ProcessObservations(dataLineSplit);
 
-            TimeFormat timeFormat = this._ediTimeFormat == EdiTimeFormat.None ? null : this._ediTimeFormat.GetSdmxTimeFormat();
+            TimeFormat timeFormat = this._ediTimeFormat == EdiTimeFormat.None
+                                        ? null
+                                        : this._ediTimeFormat.GetSdmxTimeFormat();
             if (isGroup)
             {
-                this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, seriesKey, null, this._siblingGroup);
+                this._currentKey = new KeyableImpl(
+                    this._dataflowObject, 
+                    this._dataStructureObject, 
+                    seriesKey, 
+                    null, 
+                    this._siblingGroup);
             }
             else
             {
-                this._currentKey = new KeyableImpl(this._dataflowObject, this._dataStructureObject, seriesKey, null, timeFormat);
+                this._currentKey = new KeyableImpl(
+                    this._dataflowObject, 
+                    this._dataStructureObject, 
+                    seriesKey, 
+                    null, 
+                    timeFormat);
             }
         }
 
         /// <summary>
-        /// Processes the observation range.
+        ///     Processes the EDI observation.
+        /// </summary>
+        /// <exception cref="System.ArgumentException">
+        ///     No observation attribute ' <c> GesmesConstants.ObsStatus </c> ' present on DSD, but the data contains a value for
+        ///     this attribute
+        ///     or
+        ///     No observation attribute ' <c> _obsConf </c> ' present on DSD, but the data contains a value for this attribute
+        ///     or
+        ///     No observation attribute ' <c> GesmesConstants.ObsPreBreak </c> ' present on DSD, but the data contains a value for
+        ///     this attribute
+        /// </exception>
+        private void ProcessEDIObservation()
+        {
+            while (true)
+            {
+                this._currentObsPos++;
+                this._currentObs = null;
+                if (this._observations == null)
+                {
+                    if (this._obsDates.Count > this._currentObsPos)
+                    {
+                        // Observations is null, but this does not mean that there was not a reported date, or dates.  
+                        // In this case, the observation is just a date, with no reported value.  This can be the case in delete messages
+                        string obsDate = this._obsDates.Count > this._currentObsPos
+                                             ? this._obsDates[this._currentObsPos]
+                                             : null;
+                        this._currentObs = new ObservationImpl(this._currentKey, obsDate, null, null);
+                    }
+                }
+                else if (this._observations.Length > this._currentObsPos)
+                {
+                    string currentObsLine = this._observations[this._currentObsPos];
+
+                    // 1. Set up variables
+                    string obsDate = this._obsDates.Count > this._currentObsPos
+                                         ? this._obsDates[this._currentObsPos]
+                                         : null;
+                    IList<IKeyValue> attributes = new List<IKeyValue>();
+
+                    // If there is no observation, and no date, don't output anything.
+                    if (!ObjectUtil.ValidString(currentObsLine))
+                    {
+                        if (!ObjectUtil.ValidString(obsDate))
+                        {
+                            this._currentObsPos++;
+                            continue;
+                        }
+                    }
+
+                    string[] obsArr = EDIUtil.SplitOnColon(currentObsLine);
+
+                    // 0 = ObsValue
+                    // 1 = ObsStatus
+                    // 2 = ObsConf
+                    // 3 = ObsPreBreak
+                    string obsVal = obsArr[0];
+
+                    bool obsStatusPresent = obsArr.Length > 1 && ObjectUtil.ValidString(obsArr[1]);
+                    bool obsConfPresent = obsArr.Length > 2 && ObjectUtil.ValidString(obsArr[2]);
+                    bool obsPreBreakPresent = obsArr.Length > 3 && ObjectUtil.ValidString(obsArr[3]);
+
+                    if (obsStatusPresent)
+                    {
+                        if (this._hasObsStatus)
+                        {
+                            attributes.Add(new KeyValueImpl(obsArr[1], EdiConstants.ObsStatus));
+                        }
+                        else
+                        {
+                            throw new ArgumentException(
+                                "No observation attribute '" + EdiConstants.ObsStatus
+                                + "' present on Dsd, but the data contains a value for this attribute");
+                        }
+                    }
+                    else
+                    {
+                        // If there is no ObsStatus and no ObsValue skip to the next entry
+                        if (!ObjectUtil.ValidString(obsVal))
+                        {
+                            continue;
+                        }
+                    }
+
+                    if (obsConfPresent)
+                    {
+                        if (this._hasObsConf)
+                        {
+                            attributes.Add(new KeyValueImpl(obsArr[2], this._obsConf));
+                        }
+                        else
+                        {
+                            throw new ArgumentException(
+                                "No observation attribute '" + this._obsConf
+                                + "' present on Dsd, but the data contains a value for this attribute");
+                        }
+                    }
+
+                    if (obsPreBreakPresent)
+                    {
+                        if (this._hasObsPreBeak)
+                        {
+                            string obsAttr = obsArr[3].Equals(this._missingValue)
+                                                 ? SdmxConstants.MissingDataValue
+                                                 : obsArr[3];
+                            attributes.Add(new KeyValueImpl(obsAttr, EdiConstants.ObsPreBreak));
+                        }
+                        else
+                        {
+                            throw new ArgumentException(
+                                "No observation attribute '" + EdiConstants.ObsPreBreak
+                                + "' present on Dsd, but the data contains a value for this attribute");
+                        }
+                    }
+
+                    if (obsVal == null)
+                    {
+                        obsVal = string.Empty;
+                    }
+
+                    if (obsVal.Equals(this._missingValue))
+                    {
+                        obsVal = SdmxConstants.MissingDataValue;
+                    }
+
+                    this._currentObs = new ObservationImpl(this._currentKey, obsDate, obsVal, attributes);
+                }
+                else
+                {
+                    // Check if the next key is the same as the last key
+                    IKeyable prevKey = this._currentKey;
+                    if (this.MoveNextKeyable())
+                    {
+                        if (this._inFootNoteSection)
+                        {
+                            this._lookedAhead = true;
+                            break;
+                        }
+
+                        if (this._currentKey.Equals(prevKey))
+                        {
+                            continue;
+                        }
+
+                        this._lookedAhead = true;
+                    }
+                }
+
+                break;
+            }
+        }
+
+        /// <summary>
+        ///     Processes the observation range.
         /// </summary>
         /// <param name="reportedDate">
-        /// The reported date.
+        ///     The reported date.
         /// </param>
         /// <exception cref="SdmxSyntaxException">
-        /// More than one observation found for a ARR segment declaring a single time period
+        ///     More than one observation found for a ARR segment declaring a single time period
         ///     or
         ///     Expecting ' <c> obsDates.Count </c> ' observations for time range ' <c> reportedDate </c> ' in format '
         ///     <c> ediTimeFormat </c> ' but got ' <c> observations.Length </c> '
@@ -1218,7 +1286,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         {
             if (!this._ediTimeFormat.IsRange())
             {
-                throw new SdmxSyntaxException("More than one observation found for a Arr segment declaring a single time period");
+                throw new SdmxSyntaxException(
+                    "More than one observation found for a Arr segment declaring a single time period");
             }
 
             CachedTimeRanges timeRanges;
@@ -1238,7 +1307,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 if (this._obsDates.Count != this._observations.Length)
                 {
                     throw new SdmxSyntaxException(
-                        "Expecting '" + this._obsDates.Count + "' observations for time range '" + reportedDate + "' in format '" + this._ediTimeFormat + "' but got '" + this._observations.Length + "'");
+                        "Expecting '" + this._obsDates.Count + "' observations for time range '" + reportedDate
+                        + "' in format '" + this._ediTimeFormat + "' but got '" + this._observations.Length + "'");
                 }
 
                 timeRangeMap.Add(reportedDate, this._obsDates);
@@ -1246,19 +1316,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
             if (this._obsDates.Count != this._observations.Length)
             {
-                throw new SdmxSyntaxException("Arr segment declares time range requiring " + this._obsDates.Count + " observations, only " + this._observations.Length + " observations reported");
+                throw new SdmxSyntaxException(
+                    "Arr segment declares time range requiring " + this._obsDates.Count + " observations, only "
+                    + this._observations.Length + " observations reported");
             }
         }
 
         /// <summary>
-        /// Processes the observations by storing the observation dates in a list in the order in which the observations are
+        ///     Processes the observations by storing the observation dates in a list in the order in which the observations are
         ///     reported.
-        ///     <p/>
+        ///     <p />
         ///     If there are no observations to process (as this could be a delete message deleting a series, or a group of series)
         ///     then the <c>obsDates</c> list will be empty
         /// </summary>
         /// <param name="dataLineSplit">
-        /// The data line split.
+        ///     The data line split.
         /// </param>
         private void ProcessObservations(IList<string> dataLineSplit)
         {
@@ -1271,11 +1343,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
                 // If there are no observations but we have a time range and this is a delete message,
                 // then create observations with no value for each of the entries in the time range.
-                if (this._observations == null && this._ediTimeFormat.IsRange() && this.CurrentDatasetHeader.Action.EnumType == DatasetActionEnumType.Delete)
+                if (this._observations == null && this._ediTimeFormat.IsRange()
+                    && this.CurrentDatasetHeader.Action.EnumType == DatasetActionEnumType.Delete)
                 {
                     var startDate = this._ediTimeFormat.ParseDate(reportedDate);
                     var endDate = this._ediTimeFormat.ParseEndDate(reportedDate);
-                    this._obsDates = DateUtil.CreateTimeValues(startDate, endDate, this._ediTimeFormat.GetSdmxTimeFormat());
+                    this._obsDates = DateUtil.CreateTimeValues(
+                        startDate, 
+                        endDate, 
+                        this._ediTimeFormat.GetSdmxTimeFormat());
                 }
                 else
                 {
@@ -1292,10 +1368,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the single observation.
+        ///     Processes the single observation.
         /// </summary>
         /// <param name="reportedDate">
-        /// The reported date.
+        ///     The reported date.
         /// </param>
         private void ProcessSingleObservation(string reportedDate)
         {
@@ -1327,15 +1403,18 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             this._ediDataReader.ResetReader();
             this._inFootNoteSection = false;
             this._missingValue = this._ediDataReader.MissingValue;
-            IMaintainableRefObject maintainableRefObject = this._ediDataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference;
+            IMaintainableRefObject maintainableRefObject =
+                this._ediDataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference;
             if (this._objectRetrievalManager != null)
             {
-                this._dataStructureObject = this._objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(maintainableRefObject);
+                this._dataStructureObject =
+                    this._objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(maintainableRefObject);
             }
 
             if (this._dataStructureObject == null)
             {
-                throw new SdmxNoResultsException("Can not read EDI Data File - Data Structure can not be found:" + maintainableRefObject);
+                throw new SdmxNoResultsException(
+                    "Can not read EDI Data File - Data Structure can not be found:" + maintainableRefObject);
             }
 
             // metadata specific convention ?
@@ -1352,13 +1431,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        /// Validates the observation.
+        ///     Validates the observation.
         /// </summary>
         /// <param name="observations">
-        /// The observations.
+        ///     The observations.
         /// </param>
         /// <exception cref="SdmxSyntaxException">
-        /// Illegal observation value - it exceeds 15 characters. Observation value:  <c> aVal </c> . Line being processed:
+        ///     Illegal observation value - it exceeds 15 characters. Observation value:  <c> aVal </c> . Line being processed:
         ///     <c> ediDataReader.CurrentLine </c>  within  currentKey
         ///     or
         ///     Illegal observation value. The observation:  <c> aVal </c>  is invalid. Observations must be valid numeric. Line
@@ -1380,41 +1459,39 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 if (value.Length > 15)
                 {
                     throw new SdmxSyntaxException(
-                        "Illegal observation value - it exceeds 15 characters. Observation value: " + value + ". Line being processed: " + this._ediDataReader.CurrentLine + " within " + this._currentKey);
+                        "Illegal observation value - it exceeds 15 characters. Observation value: " + value
+                        + ". Line being processed: " + this._ediDataReader.CurrentLine + " within " + this._currentKey);
                 }
 
                 // Ensure that the value passed in is legal.
                 // Legal values are: blank; a dash (indicates the absence of a value (EDI guide line 2035)); or a legal numeric.
                 // Legal numerics means catering for decimals, negatives and the use of exponent (E)
                 decimal obsValue;
-                if (!(value.Equals("-") || value.Equals(string.Empty)) && !decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out obsValue))
+                if (!(value.Equals("-") || string.IsNullOrWhiteSpace(value))
+                    && !decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out obsValue))
                 {
                     throw new SdmxSyntaxException(
-                        "Illegal observation value. The observation: " + value + " is invalid. Observations must be valid numerics. Line being processed: " + this._ediDataReader.CurrentLine);
+                        "Illegal observation value. The observation: " + value
+                        + " is invalid. Observations must be valid numerics. Line being processed: "
+                        + this._ediDataReader.CurrentLine);
                 }
             }
         }
 
-        #endregion
-
         /// <summary>
-        /// The cached time ranges.
+        ///     The cached time ranges.
         /// </summary>
         private class CachedTimeRanges
         {
-            #region Fields
-
             /// <summary>
-            /// The time range map.
+            ///     The time range map.
             /// </summary>
-            private readonly IDictionary<string, IList<string>> _timeRangeMap = new Dictionary<string, IList<string>>(); // Edi Time period map to dates
+            private readonly IDictionary<string, IList<string>> _timeRangeMap = new Dictionary<string, IList<string>>();
 
-            #endregion
-
-            #region Public Properties
+            // Edi Time period map to dates
 
             /// <summary>
-            /// Gets the time range map.
+            ///     Gets the time range map.
             /// </summary>
             public IDictionary<string, IList<string>> TimeRangeMap
             {
@@ -1423,8 +1500,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                     return this._timeRangeMap;
                 }
             }
-
-            #endregion
         }
     }
 }

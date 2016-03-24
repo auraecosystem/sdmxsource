@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureSetMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,50 +34,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
 
     /// <summary>
-    ///   The structure set mutable core.
+    ///     The structure set mutable core.
     /// </summary>
     [Serializable]
     public class StructureSetMutableCore : MaintainableMutableCore<IStructureSetObject>, IStructureSetMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The category scheme map list.
+        ///     The category scheme map list.
         /// </summary>
-        private IList<ICategorySchemeMapMutableObject> categorySchemeMapList;
+        private IList<ICategorySchemeMapMutableObject> _categorySchemeMapList;
 
         /// <summary>
-        ///   The codelist map list.
+        ///     The codelist map list.
         /// </summary>
-        private IList<ICodelistMapMutableObject> codelistMapList;
+        private IList<ICodelistMapMutableObject> _codelistMapList;
 
         /// <summary>
-        ///   The concept scheme map list.
+        ///     The concept scheme map list.
         /// </summary>
-        private IList<IConceptSchemeMapMutableObject> conceptSchemeMapList;
+        private IList<IConceptSchemeMapMutableObject> _conceptSchemeMapList;
 
         /// <summary>
-        ///   The organisation scheme map list.
+        ///     The organisation scheme map list.
         /// </summary>
-        private IList<IOrganisationSchemeMapMutableObject> organisationSchemeMapList;
+        private IList<IOrganisationSchemeMapMutableObject> _organisationSchemeMapList;
 
         /// <summary>
-        ///   The related structures.
+        ///     The related structures.
         /// </summary>
-        private IRelatedStructuresMutableObject relatedStructures;
+        private IRelatedStructuresMutableObject _relatedStructures;
 
         /// <summary>
-        ///   The structure map list.
+        ///     The structure map list.
         /// </summary>
-        private IList<IStructureMapMutableObject> structureMapList;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private IList<IStructureMapMutableObject> _structureMapList;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="StructureSetMutableCore" /> class. 
-        ///   Constructor.
+        ///     Initializes a new instance of the <see cref="StructureSetMutableCore" /> class.
+        ///     Constructor.
         /// </summary>
         public StructureSetMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet))
@@ -91,18 +79,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureSetMutableCore"/> class. 
-        ///   Copy constructor
+        ///     Initializes a new instance of the <see cref="StructureSetMutableCore" /> class.
+        ///     Copy constructor
         /// </summary>
         /// <param name="objTarget">
-        /// immutable variant to copy from 
+        ///     immutable variant to copy from
         /// </param>
         public StructureSetMutableCore(IStructureSetObject objTarget)
             : base(objTarget)
         {
             if (objTarget.RelatedStructures != null)
             {
-                this.relatedStructures = new RelatedStructuresMutableCore(objTarget.RelatedStructures);
+                this._relatedStructures = new RelatedStructuresMutableCore(objTarget.RelatedStructures);
             }
 
             foreach (IStructureMapObject each in objTarget.StructureMapList)
@@ -131,55 +119,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the category scheme map list.
+        ///     Gets the category scheme map list.
         /// </summary>
         public IList<ICategorySchemeMapMutableObject> CategorySchemeMapList
         {
             get
             {
-                if (this.categorySchemeMapList == null)
+                if (this._categorySchemeMapList == null)
                 {
-                    this.categorySchemeMapList = new List<ICategorySchemeMapMutableObject>();
+                    this._categorySchemeMapList = new List<ICategorySchemeMapMutableObject>();
                 }
 
-                return this.categorySchemeMapList;
+                return this._categorySchemeMapList;
             }
         }
 
         /// <summary>
-        ///   Gets the codelist map list.
+        ///     Gets the codelist map list.
         /// </summary>
         public IList<ICodelistMapMutableObject> CodelistMapList
         {
             get
             {
-                return this.codelistMapList ?? (this.codelistMapList = new List<ICodelistMapMutableObject>());
+                return this._codelistMapList ?? (this._codelistMapList = new List<ICodelistMapMutableObject>());
             }
         }
 
         /// <summary>
-        ///   Gets the concept scheme map list.
+        ///     Gets the concept scheme map list.
         /// </summary>
         public IList<IConceptSchemeMapMutableObject> ConceptSchemeMapList
         {
             get
             {
-                if (this.conceptSchemeMapList == null)
+                if (this._conceptSchemeMapList == null)
                 {
-                    this.conceptSchemeMapList = new List<IConceptSchemeMapMutableObject>();
+                    this._conceptSchemeMapList = new List<IConceptSchemeMapMutableObject>();
                 }
 
-                return this.conceptSchemeMapList;
+                return this._conceptSchemeMapList;
             }
         }
 
         /// <summary>
-        ///   Create immutable variant
+        ///     Create immutable variant
         /// </summary>
         public override IStructureSetObject ImmutableInstance
         {
@@ -190,61 +174,54 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///   Gets the organisation scheme map list.
+        ///     Gets the organisation scheme map list.
         /// </summary>
         public IList<IOrganisationSchemeMapMutableObject> OrganisationSchemeMapList
         {
             get
             {
-                return this.organisationSchemeMapList
-                       ?? (this.organisationSchemeMapList = new List<IOrganisationSchemeMapMutableObject>());
+                return this._organisationSchemeMapList
+                       ?? (this._organisationSchemeMapList = new List<IOrganisationSchemeMapMutableObject>());
             }
         }
 
         /// <summary>
-        ///   Gets or sets the related structures.
+        ///     Gets or sets the related structures.
         /// </summary>
         public IRelatedStructuresMutableObject RelatedStructures
         {
             get
             {
-                return this.relatedStructures;
+                return this._relatedStructures;
             }
 
             set
             {
-                this.relatedStructures = value;
+                this._relatedStructures = value;
             }
         }
 
         /// <summary>
-        ///   Gets the structure map list.
+        ///     Gets the structure map list.
         /// </summary>
         public IList<IStructureMapMutableObject> StructureMapList
         {
             get
             {
-                if (this.structureMapList == null)
+                if (this._structureMapList == null)
                 {
-                    this.structureMapList = new List<IStructureMapMutableObject>();
+                    this._structureMapList = new List<IStructureMapMutableObject>();
                 }
 
-                return this.structureMapList;
+                return this._structureMapList;
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////ADDERS                                  //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add category scheme map.
+        ///     The add category scheme map.
         /// </summary>
         /// <param name="categorySchemeMap">
-        /// The category scheme map. 
+        ///     The category scheme map.
         /// </param>
         public void AddCategorySchemeMap(ICategorySchemeMapMutableObject categorySchemeMap)
         {
@@ -252,10 +229,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// The add codelist map.
+        ///     The add codelist map.
         /// </summary>
         /// <param name="codelistMap">
-        /// The codelist map. 
+        ///     The codelist map.
         /// </param>
         public void AddCodelistMap(ICodelistMapMutableObject codelistMap)
         {
@@ -263,10 +240,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// The add concept scheme map.
+        ///     The add concept scheme map.
         /// </summary>
         /// <param name="conceptSchemeMap">
-        /// The concept scheme map. 
+        ///     The concept scheme map.
         /// </param>
         public void AddConceptSchemeMap(IConceptSchemeMapMutableObject conceptSchemeMap)
         {
@@ -274,10 +251,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// The add organisation scheme map.
+        ///     The add organisation scheme map.
         /// </summary>
         /// <param name="organisationSchemeMap">
-        /// The organisation scheme map. 
+        ///     The organisation scheme map.
         /// </param>
         public void AddOrganisationSchemeMap(IOrganisationSchemeMapMutableObject organisationSchemeMap)
         {
@@ -285,16 +262,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// The add structure map.
+        ///     The add structure map.
         /// </summary>
         /// <param name="structureMap">
-        /// The structure map. 
+        ///     The structure map.
         /// </param>
         public void AddStructureMap(IStructureMapMutableObject structureMap)
         {
             this.StructureMapList.Add(structureMap);
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////ADDERS                                  //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

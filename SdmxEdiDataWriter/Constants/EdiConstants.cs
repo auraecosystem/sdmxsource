@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiConstants.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -36,8 +30,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
     /// </summary>
     public static class EdiConstants
     {
-        #region Constants
-
         /// <summary>
         ///     The ARR Tag.
         /// </summary>
@@ -64,14 +56,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         public const string Colon = ":";
 
         /// <summary>
-        ///     The COM+ tag
-        /// </summary>
-        public const string ComTag = "COM+";
-
-        /// <summary>
         ///     A common string format for appending colon separated sections
         /// </summary>
         public const string ComponentColonFormat = "{0}:";
+
+        /// <summary>
+        ///     The COM+ tag
+        /// </summary>
+        public const string ComTag = "COM+";
 
         /// <summary>
         ///     The CTA+ tag
@@ -87,6 +79,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         ///     Data Set Action Update code
         /// </summary>
         public const int DataSetActionUpdateCode = 7;
+
+        /// <summary>
+        ///     The _default field length coded
+        /// </summary>
+        public const string DefaultFieldLengthCoded = "AN..18";
+
+        /// <summary>
+        ///     The _default field length primary measure
+        /// </summary>
+        public const string DefaultFieldLengthPrimaryMeasure = "AN..15";
+
+        /// <summary>
+        ///     The _default field length uncoded
+        /// </summary>
+        public const string DefaultFieldLengthUncoded = "AN..35";
 
         /// <summary>
         ///     Default Sender or Receiver id
@@ -334,40 +341,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         public const string Z02Code = "Z02";
 
         /// <summary>
-        ///     The _default field length coded
-        /// </summary>
-        public const string DefaultFieldLengthCoded = "AN..18";
-
-        /// <summary>
-        ///     The _default field length primary measure
-        /// </summary>
-        public const string DefaultFieldLengthPrimaryMeasure = "AN..15";
-
-        /// <summary>
-        ///     The _default field length uncoded
-        /// </summary>
-        public const string DefaultFieldLengthUncoded = "AN..35";
-
-        #endregion
-
-        #region Static Fields
-
-        /// <summary>
-        /// The _charset encoding
+        ///     The _charset encoding
         /// </summary>
         private static readonly Encoding _charsetEncoding;
-       
-        #endregion
 
         /// <summary>
-        /// Initializes static members of the <see cref="EdiConstants"/> class.
+        ///     Initializes static members of the <see cref="EdiConstants" /> class.
         /// </summary>
         static EdiConstants()
         {
             _charsetEncoding = Encoding.GetEncoding("ISO-8859-1");
         }
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the char set encoding.
@@ -382,7 +366,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
                 return _charsetEncoding;
             }
         }
-
-        #endregion
     }
 }

@@ -1,34 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextTypeUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
+    using System;
     using System.Collections.Generic;
     using System.Threading;
 
@@ -42,27 +37,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using TextType = Org.Sdmxsource.Sdmx.Api.Constants.TextType;
 
     /// <summary>
-    ///   The text type util.
+    ///     The text type util.
     /// </summary>
-    public class TextTypeUtil
+    public static class TextTypeUtil
     {
         /// <summary>
-        /// Prevents a default instance of the <see cref="TextTypeUtil"/> class from being created. 
-        /// </summary>
-        private TextTypeUtil()
-        {
-        }
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// The get default locale.
+        ///     The get default locale.
         /// </summary>
         /// <param name="textTypes">
-        /// The text types. 
+        ///     The text types.
         /// </param>
         /// <returns>
-        /// The <see cref="ITextTypeWrapper"/> . 
+        ///     The <see cref="ITextTypeWrapper" /> .
         /// </returns>
         public static ITextTypeWrapper GetDefaultLocale(IList<ITextTypeWrapper> textTypes)
         {
@@ -91,18 +77,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The get text type.
+        ///     The get text type.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         /// <returns>
-        /// The <see cref="Api.Constants.TextType"/> . 
+        ///     The <see cref="Api.Constants.TextType" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     <paramref name="type"/> is not supported.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static TextType GetTextType(string type)
         {
             if (type == null)
@@ -205,22 +192,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The unwrap text type.
+        ///     The unwrap text type.
         /// </summary>
         /// <param name="text">
-        /// The text. 
+        ///     The text.
         /// </param>
         /// <returns>
-        /// The <see cref="TextType"/> array. 
+        ///     The <see cref="TextType" /> array.
         /// </returns>
-        public static Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType[] UnwrapTextType(
+        /// <exception cref="ArgumentNullException"><paramref name="text"/> is <see langword="null" />.</exception>
+        public static Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType[] UnwrapTextType(
             IList<ITextTypeWrapper> text)
         {
-            var textType = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType[text.Count];
+            if (text == null)
+            {
+                throw new ArgumentNullException("text");
+            }
+
+            var textType = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType[text.Count];
             for (int i = 0; i < text.Count; i++)
             {
                 ITextTypeWrapper currentWrapper = text[i];
-                var type = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType(); // $$$ null ???
+                var type = new Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType(); // $$$ null ???
                 type.lang = currentWrapper.Locale;
                 type.TypedValue = currentWrapper.Value;
                 textType[i] = type;
@@ -230,25 +223,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The wrap text type v 1.
+        ///     The wrap text type v 1.
         /// </summary>
         /// <param name="textTypeList">
-        /// The text type list. 
+        ///     The text type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{ITextTypeWrapper}"/> . 
+        ///     The <see cref="IList{ITextTypeWrapper}" /> .
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV1(
-            IEnumerable<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> textTypeList, ISdmxObject parent)
+            IEnumerable<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> textTypeList, 
+            ISdmxObject parent)
         {
             IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType currentTextType in textTypeList)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType currentTextType in textTypeList)
                 {
                     if (!string.IsNullOrWhiteSpace(currentTextType.TypedValue))
                     {
@@ -261,25 +255,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The wrap text type v 2.
+        ///     The wrap text type v 2.
         /// </summary>
         /// <param name="textTypeList">
-        /// The text type list. 
+        ///     The text type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{ITextTypeWrapper}"/> . 
+        ///     The <see cref="IList{ITextTypeWrapper}" /> .
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV2(
-            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType> textTypeList, ISdmxObject parent)
+            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType> textTypeList, 
+            ISdmxObject parent)
         {
             IList<ITextTypeWrapper> returnList = new List<ITextTypeWrapper>();
 
             if (textTypeList != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType currentTextType in textTypeList)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType currentTextType in textTypeList)
                 {
                     if (!string.IsNullOrWhiteSpace(currentTextType.TypedValue))
                     {
@@ -292,18 +287,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The wrap text type v 21.
+        ///     The wrap text type v 21.
         /// </summary>
         /// <param name="textTypeList">
-        /// The text type list. 
+        ///     The text type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        /// <typeparam name="T">Generic type param of type TextType
+        /// <typeparam name="T">
+        ///     Generic type param of type TextType
         /// </typeparam>
         /// <returns>
-        /// The <see cref="IList{ITextTypeWrapper}"/> . 
+        ///     The <see cref="IList{ITextTypeWrapper}" /> .
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21<T>(IEnumerable<T> textTypeList, ISdmxObject parent)
             where T : Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType
@@ -325,16 +321,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The wrap text type v 21.
+        ///     The wrap text type v 21.
         /// </summary>
         /// <param name="textTypeList">
-        /// The text type list. 
+        ///     The text type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{ITextTypeWrapper}"/> . 
+        ///     The <see cref="IList{ITextTypeWrapper}" /> .
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Name> textTypeList, ISdmxObject parent)
         {
@@ -355,16 +351,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The wrap text type v 21.
+        ///     The wrap text type v 21.
         /// </summary>
         /// <param name="textTypeList">
-        /// The text type list. 
+        ///     The text type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{ITextTypeWrapper}"/> . 
+        ///     The <see cref="IList{ITextTypeWrapper}" /> .
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Description> textTypeList, ISdmxObject parent)
         {
@@ -383,7 +379,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 
             return returnList;
         }
-
-        #endregion
     }
 }

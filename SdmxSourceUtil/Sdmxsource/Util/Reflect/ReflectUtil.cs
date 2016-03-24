@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReflectUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -37,29 +31,36 @@ namespace Org.Sdmxsource.Util.Reflect
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    /// The reflect util.
+    ///     The reflect util.
     /// </summary>
-    /// <typeparam name="T">Generic type param
+    /// <typeparam name="T">
+    ///     Generic type param
     /// </typeparam>
     public class ReflectUtil<T>
         where T : class
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets composite objects from the properties of <paramref name="inputObject"/> excluding <paramref name="ignoreProperties"/>
+        ///     Gets composite objects from the properties of <paramref name="inputObject" /> excluding
+        ///     <paramref name="ignoreProperties" />
         /// </summary>
         /// <param name="inputObject">
-        /// The input <see cref="object"/> . 
+        ///     The input <see cref="object" /> .
         /// </param>
         /// <param name="ignoreProperties">
-        /// The ignored properties. 
+        ///     The ignored properties.
         /// </param>
         /// <returns>
-        ///  Returns a <see cref="ISet{T}"/> of the composite objects from the properties of <paramref name="inputObject"/> excluding <paramref name="ignoreProperties"/>
+        ///     Returns a <see cref="ISet{T}" /> of the composite objects from the properties of <paramref name="inputObject" />
+        ///     excluding <paramref name="ignoreProperties" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="inputObject"/> is <see langword="null" />.</exception>
         public ISet<T> GetCompositeObjects(object inputObject, params PropertyInfo[] ignoreProperties)
         {
+            if (inputObject == null)
+            {
+                throw new ArgumentNullException("inputObject");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
             Type referencedClass = typeof(T);
 
@@ -110,21 +111,18 @@ namespace Org.Sdmxsource.Util.Reflect
             return returnSet;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Checks if a property with the name of <paramref name="property"/> is contained in <paramref name="properties"/>
+        ///     Checks if a property with the name of <paramref name="property" /> is contained in <paramref name="properties" />
         /// </summary>
         /// <param name="property">
-        /// The property. 
+        ///     The property.
         /// </param>
         /// <param name="properties">
-        /// The properties. 
+        ///     The properties.
         /// </param>
         /// <returns>
-        /// True if a property with the name of <paramref name="property"/> is contained in <paramref name="properties"/> ; otherwise false 
+        ///     True if a property with the name of <paramref name="property" /> is contained in <paramref name="properties" /> ;
+        ///     otherwise false
         /// </returns>
         private static bool Contains(PropertyInfo property, IEnumerable<PropertyInfo> properties)
         {
@@ -144,9 +142,8 @@ namespace Org.Sdmxsource.Util.Reflect
             return false;
         }
 
-        #endregion
-
         ////public static bool IsGetter(MethodInfo method)
+
         ////{
         ////  if (!method.Name.StartsWith("get")) return false;
         ////  if (new ILOG.J2CsMapping.Reflect.IlrMethodInfoAdapter(method.GetParameters()).GetTypes().Length != 0) return false;

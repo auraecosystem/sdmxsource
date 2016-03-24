@@ -23,6 +23,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Debug\SdmxStructureParser.XML</DocumentationFile>
+    <CodeAnalysisRuleSet>..\codeanalysis.sdmxsource.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -333,6 +335,10 @@
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiParser.csproj">
+      <Project>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</Project>
+      <Name>SdmxEdiParser</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
       <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>

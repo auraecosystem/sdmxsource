@@ -1,34 +1,30 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeReaderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
+
     using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
@@ -45,35 +41,34 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class ConceptSchemeReaderV2 : StructureReaderBaseV20
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public ConceptSchemeReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Concept Scheme
         /// </summary>
-        /// <param name="parent">
-        ///     The parent <see cref="IMutableObjects"/>
-        /// </param>
-        /// <param name="localName">
-        ///     The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent <see cref="IMutableObjects" /></param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.ConceptScheme))
             {
@@ -87,14 +82,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the ConceptScheme element child elements
+        ///     Handles the ConceptScheme element child elements
         /// </summary>
-        /// <param name="parent">
-        /// The parent IConceptSchemeMutableObject object
-        /// </param>
-        /// <param name="localName">
-        /// The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent IConceptSchemeMutableObject object</param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>The child element</returns>
         private ElementActions HandleChildElements(IConceptSchemeMutableObject parent, object localName)
         {
             ElementActions actions = null;
@@ -104,14 +96,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 ParseAttributes(concept, this.Attributes);
 
                 string representation = Helper.TrySetFromAttribute(
-                    this.Attributes, AttributeNameTable.coreRepresentation, string.Empty);
+                    this.Attributes, 
+                    AttributeNameTable.coreRepresentation, 
+                    string.Empty);
                 if (!string.IsNullOrWhiteSpace(representation))
                 {
                     concept.CoreRepresentation = new RepresentationMutableCore();
                     string coreRepresentationAgency = Helper.TrySetFromAttribute(
-                        this.Attributes, AttributeNameTable.coreRepresentationAgency, string.Empty);
+                        this.Attributes, 
+                        AttributeNameTable.coreRepresentationAgency, 
+                        string.Empty);
                     concept.CoreRepresentation.Representation = new StructureReferenceImpl(
-                        coreRepresentationAgency, representation, null, SdmxStructureEnumType.CodeList);
+                        coreRepresentationAgency, 
+                        representation, 
+                        null, 
+                        SdmxStructureEnumType.CodeList);
 
                     /* TODO check if coreRepresentationVersion was used somewhere.
                      * var coreRepresentationVersion = Helper.TrySetFromAttribute(
@@ -119,9 +118,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
 
                 concept.ParentConcept = Helper.TrySetFromAttribute(
-                    this.Attributes, AttributeNameTable.parent, concept.ParentConcept);
+                    this.Attributes, 
+                    AttributeNameTable.parent, 
+                    concept.ParentConcept);
                 concept.ParentAgency = Helper.TrySetFromAttribute(
-                    this.Attributes, AttributeNameTable.parentAgency, concept.ParentAgency);
+                    this.Attributes, 
+                    AttributeNameTable.parentAgency, 
+                    concept.ParentAgency);
                 parent.AddItem(concept);
 
                 actions = this.AddNameableAction(concept, this.HandleChildElements);
@@ -131,14 +134,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Concept element child elements
+        ///     Handles the Concept element child elements
         /// </summary>
-        /// <param name="parent">
-        /// The parent IConceptMutableObject object
-        /// </param>
-        /// <param name="localName">
-        /// The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent IConceptMutableObject object</param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>The child element</returns>
         private ElementActions HandleChildElements(IConceptMutableObject parent, object localName)
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.TextFormat))
@@ -153,25 +153,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             return null;
         }
-
-        #endregion
-
-        ///////// <summary>
-        /////////     Initialize handlers based on parent type for Elements and element text
-        ///////// </summary>
-        //////private void InitializeTypeSwitch()
-        //////{
-        //////    // add element text handlers
-        //////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
-        //////    this.AddHandleText<INameableMutableObject>(
-        //////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));
-
-        //////    // add element handlers
-        //////    this.AddHandleElement<IConceptMutableObject>(this.HandleChildElements);
-        //////    this.AddHandleElement<IConceptSchemeMutableObject>(this.HandleChildElements);
-        //////    this.AddHandleElement<IMutableObjects>(this.HandleTopLevel);
-        //////    this.AddHandleElement<ICollection<IAnnotationMutableObject>>(HandleChildElements);
-        //////    this.AddHandleElement<IdentifiableMutableCore>(HandleChildElements); // super type move last
-        //////}
     }
 }

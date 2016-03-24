@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ISdmxStructureDocumentSplitter.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -30,22 +24,22 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
 {
     using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
-    /// TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public interface ISdmxStructureDocumentSplitter
     {
         /// <summary>
-        /// Splits an SDMX Structure Document into 2 documents, the first containing a structure document with all structures that are not included in the second
-        /// (splitTypes) the second document containing all the structures in splitTypes.  Both documents will contain the same header information.  If
-        /// there are no structures in the input document that match the split types, then the returned array will be of size 1.
+        ///     Splits an SDMX Structure Document into 2 documents, the first containing a structure document with all structures
+        ///     that are not included in the second
+        ///     (splitTypes) the second document containing all the structures in splitTypes.  Both documents will contain the same
+        ///     header information.  If
+        ///     there are no structures in the input document that match the split types, then the returned array will be of size
+        ///     1.
         /// </summary>
         /// <param name="uri"></param>
         /// <param name="splitTypes"></param>

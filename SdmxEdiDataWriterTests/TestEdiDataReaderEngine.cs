@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TestEdiDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-07-30
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiDataWriterTests.
-// 
 //     SdmxEdiDataWriterTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiDataWriterTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiDataWriterTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -219,6 +213,7 @@ namespace SdmxEdiDataWriterTests
                 IStructureParsingManager parsingManager = new StructureParsingManager();
                 objects = parsingManager.ParseStructures(dataLocation).GetStructureObjects(false);
             }
+
             var retrievalManager = new InMemoryRetrievalManager(objects); 
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
@@ -379,15 +374,15 @@ namespace SdmxEdiDataWriterTests
         {
             IDataStructureMutableObject dsdMutableObject = new DataStructureMutableCore
                                                                {
-                                                                   AgencyId = dsdRef.AgencyId,
-                                                                   Id = dsdRef.MaintainableId,
+                                                                   AgencyId = dsdRef.AgencyId, 
+                                                                   Id = dsdRef.MaintainableId, 
                                                                    Version = dsdRef.HasVersion() ? dsdRef.Version : "1.0"
                                                                };
             dsdMutableObject.AddName("en", "Test data");
 
             // FREQ="Q" ADJUSTMENT="N" STS_ACTIVITY="A" 
             dsdMutableObject.AddDimension(
-                new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "FREQ"),
+                new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "FREQ"), 
                 new StructureReferenceImpl("SDMX", "CL_FREQ", "1.0", SdmxStructureEnumType.CodeList));
 
             var groupMutableCore = new GroupMutableCore() { Id = "Sibling" };
@@ -397,10 +392,10 @@ namespace SdmxEdiDataWriterTests
                 string id = "DIM" + i.ToString(CultureInfo.InvariantCulture);
                 var dim = dsdMutableObject.AddDimension(
                     new StructureReferenceImpl(
-                        agencyId: dsdRef.AgencyId,
-                        maintainableId: "TEST_CS",
-                        version: "1.0",
-                        targetStructureEnum: SdmxStructureEnumType.Concept,
+                        agencyId: dsdRef.AgencyId, 
+                        maintainableId: "TEST_CS", 
+                        version: "1.0", 
+                        targetStructureEnum: SdmxStructureEnumType.Concept, 
                         identfiableIds: id), codelistRef: new StructureReferenceImpl(dsdRef.AgencyId, "CL_" + id, "1.0", SdmxStructureEnumType.CodeList));
                 groupMutableCore.DimensionRef.Add(id);
             }
@@ -410,11 +405,11 @@ namespace SdmxEdiDataWriterTests
                     {
                         ConceptRef =
                             new StructureReferenceImpl(
-                            agencyId: dsdRef.AgencyId,
-                            maintainableId: "TEST_CS",
-                            version: "1.0",
-                            targetStructureEnum: SdmxStructureEnumType.Concept,
-                            identfiableIds: "TIME_PERIOD"),
+                            agencyId: dsdRef.AgencyId, 
+                            maintainableId: "TEST_CS", 
+                            version: "1.0", 
+                            targetStructureEnum: SdmxStructureEnumType.Concept, 
+                            identfiableIds: "TIME_PERIOD"), 
                         TimeDimension = true
                     });
 
@@ -423,14 +418,14 @@ namespace SdmxEdiDataWriterTests
             
             var obsStatus =
                 dsdMutableObject.AddAttribute(
-                    new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "OBS_STATUS"),
+                    new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "OBS_STATUS"), 
                     new StructureReferenceImpl(dsdRef.AgencyId, "CL_OBS_STATUS", "1.0", SdmxStructureEnumType.CodeList));
             obsStatus.AttachmentLevel = AttributeAttachmentLevel.Observation;
             obsStatus.AssignmentStatus = "Mandatory";
 
             var obsConf =
                 dsdMutableObject.AddAttribute(
-                    new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "OBS_CONF"),
+                    new StructureReferenceImpl(agencyId: dsdRef.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "OBS_CONF"), 
                     new StructureReferenceImpl(dsdRef.AgencyId, "CL_OBS_CONF", "1.0", SdmxStructureEnumType.CodeList));
             obsConf.AttachmentLevel = AttributeAttachmentLevel.Observation;
             obsConf.AssignmentStatus = "Conditional";
@@ -446,7 +441,7 @@ namespace SdmxEdiDataWriterTests
         {
             var attributeMutableObject =
                 dsdMutableObject.AddAttribute(
-                    new StructureReferenceImpl(agencyId: dsdMutableObject.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: conceptId),
+                    new StructureReferenceImpl(agencyId: dsdMutableObject.AgencyId, maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: conceptId), 
                     new StructureReferenceImpl(dsdMutableObject.AgencyId, "CL_" + conceptId, "1.0", SdmxStructureEnumType.CodeList));
             attributeMutableObject.AttachmentLevel = AttributeAttachmentLevel.Group;
             attributeMutableObject.AttachmentGroup = "Sibling";
@@ -470,8 +465,8 @@ namespace SdmxEdiDataWriterTests
         {
             IDataStructureMutableObject dsdMutableObject = new DataStructureMutableCore
                                                                {
-                                                                   AgencyId = "TEST",
-                                                                   Id = "TEST_DSD",
+                                                                   AgencyId = "TEST", 
+                                                                   Id = "TEST_DSD", 
                                                                    Version = "1.0"
                                                                };
             dsdMutableObject.AddName("en", "Test data");
@@ -485,11 +480,11 @@ namespace SdmxEdiDataWriterTests
                     {
                         ConceptRef =
                             new StructureReferenceImpl(
-                            agencyId: "TEST",
-                            maintainableId: "TEST_CS",
-                            version: "1.0",
-                            targetStructureEnum: SdmxStructureEnumType.Concept,
-                            identfiableIds: "TIME_PERIOD"),
+                            agencyId: "TEST", 
+                            maintainableId: "TEST_CS", 
+                            version: "1.0", 
+                            targetStructureEnum: SdmxStructureEnumType.Concept, 
+                            identfiableIds: "TIME_PERIOD"), 
                         TimeDimension = true
                     });
 

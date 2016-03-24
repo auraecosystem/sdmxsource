@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProvisionAgreementObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -37,7 +31,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -47,61 +40,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
-    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.DataflowRefType;
-    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.DataProviderRefType;
+    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
+    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
     using DataProviderScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DataProviderScheme;
-    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.MetadataflowRefType;
+    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
 
     /// <summary>
-    ///   The provision agreement object core.
+    ///     The provision agreement object core.
     /// </summary>
     [Serializable]
     public class ProvisionAgreementObjectCore :
         MaintainableObjectCore<IProvisionAgreementObject, IProvisionAgreementMutableObject>, 
         IProvisionAgreementObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog LOG = LogManager.GetLogger(typeof(ProvisionAgreementObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _dataprovider ref.
+        ///     The _dataprovider ref.
         /// </summary>
         private readonly ICrossReference _dataproviderRef;
 
         /// <summary>
-        ///   The _structure useage.
+        ///     The _structure useage.
         /// </summary>
         private readonly ICrossReference _structureUseage;
 
-        #endregion
-
-      
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProvisionAgreementObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProvisionAgreementObjectCore" /> class.
         /// </summary>
         /// <param name="provisionAgreementMutable">
-        /// The provision agreement mutable. 
+        ///     The provision agreement mutable.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws CategorisationStructure exception.
+        ///     Throws CategorisationStructure exception.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProvisionAgreementObjectCore(IProvisionAgreementMutableObject provisionAgreementMutable)
             : base(provisionAgreementMutable)
@@ -135,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
@@ -144,15 +123,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProvisionAgreementObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProvisionAgreementObjectCore" /> class.
         /// </summary>
         /// <param name="provisionAgreementType">
-        /// The provision agreement type. 
+        ///     The provision agreement type.
         /// </param>
-        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProvisionAgreementObjectCore(ProvisionAgreementType provisionAgreementType)
             : base(provisionAgreementType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
@@ -188,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
@@ -197,33 +177,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProvisionAgreementObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProvisionAgreementObjectCore" /> class.
         /// </summary>
         /// <param name="provisionAgreementType">
-        /// The provision agreement type. 
+        ///     The provision agreement type.
         /// </param>
-        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="provisionAgreementType"/> is <see langword="null" />.</exception>
         public ProvisionAgreementObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.ProvisionAgreementType provisionAgreementType)
-            : base(
-                provisionAgreementType, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
-                provisionAgreementType.validTo, 
-                provisionAgreementType.validFrom, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.ProvisionAgreementType provisionAgreementType)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
+                provisionAgreementType.PassNoNull("provisionAgreementType").validTo, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").validFrom, 
                 null, 
                 null, 
                 null, 
-                provisionAgreementType.id, 
-                provisionAgreementType.uri, 
-                provisionAgreementType.Name, 
-                provisionAgreementType.Description, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").id, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").uri, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").Name, 
+                provisionAgreementType.PassNoNull("provisionAgreementType").Description, 
                 null, 
-                provisionAgreementType.Annotations)
+                provisionAgreementType.PassNoNull("provisionAgreementType").Annotations)
         {
+            if (provisionAgreementType == null)
+            {
+                throw new ArgumentNullException("provisionAgreementType");
+            }
+
             LOG.Debug("Building IProvisionAgreementObject from 2.0 SDMX");
             try
             {
@@ -243,7 +228,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             dataflowRef.Version, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                     }
-
                 }
                 else if (provisionAgreementType.MetadataflowRef != null)
                 {
@@ -254,14 +238,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     }
                     else
                     {
-                        this._structureUseage = new CrossReferenceImpl(
-                            this, 
-                            mdfRef.AgencyID, 
-                            mdfRef.MetadataflowID, 
-                            mdfRef.Version, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                        this._structureUseage = new CrossReferenceImpl(this, mdfRef.AgencyID, mdfRef.MetadataflowID, mdfRef.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                     }
-
                 }
 
                 if (provisionAgreementType.DataProviderRef != null)
@@ -282,17 +260,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             dataProviderRef.DataProviderID);
                     }
                 }
-                //Set Agency ID, Id and Name
-                base.AgencyId = _structureUseage.MaintainableReference.AgencyId;
 
-                if (this.OriginalId== null)
+                // Set Agency ID, Id and Name
+                this.BaseAgencyId = this._structureUseage.MaintainableReference.AgencyId;
+
+                if (this.OriginalId == null)
                 {
                     this.OriginalId = Guid.NewGuid().ToString();
                 }
-                if (base.name == null)
+
+                if (this.Names.Count == 0)
                 {
-                    base.name = new List<ITextTypeWrapper>(); 
-                    base.name.Add(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
+                    this.AddNames(new TextTypeWrapperImpl("en", this._dataproviderRef.ChildReference.Id + " provising for " + this._structureUseage.MaintainableId, this));
                 }
             }
             catch (Exception th)
@@ -311,30 +290,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
-            }
-        }
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
-        /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
         /// <summary>
-        ///   Gets the cross referenced constrainables.
+        ///     Gets the cross referenced constrainables.
         /// </summary>
         public virtual IList<ICrossReference> CrossReferencedConstrainables
         {
@@ -348,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the dataprovider ref.
+        ///     Gets the dataprovider ref.
         /// </summary>
         public virtual ICrossReference DataproviderRef
         {
@@ -359,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IProvisionAgreementMutableObject MutableInstance
         {
@@ -370,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the structure useage.
+        ///     Gets the structure useage.
         /// </summary>
         public virtual ICrossReference StructureUseage
         {
@@ -381,38 +342,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// Gets or sets the agency Id
-        /// </summary>
-        public sealed override string AgencyId
-        {
-            get
-            {
-                return base.AgencyId;
-            }
-
-            set
-            {
-                base.AgencyId = value;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProvisionAgreementObject)sdmxObject;
@@ -426,49 +371,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
             return false;
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IProvisionAgreementObject"/> . 
+        ///     The <see cref="IProvisionAgreementObject" /> .
         /// </returns>
         public override IProvisionAgreementObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
-           if(actualLocation == null)
-           {
-	         return this;
-	       }
-		   IProvisionAgreementMutableObject mutable = this.MutableInstance;
-           mutable.ExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
-		   if (isServiceUrl)
-           {
-			  mutable.ServiceURL= actualLocation;
-		   } 
-           else
-           {
-		      mutable.StructureURL = actualLocation;
-		   }
-		   return mutable.ImmutableInstance; 
+            if (actualLocation == null)
+            {
+                return this;
+            }
+
+            IProvisionAgreementMutableObject mutable = this.MutableInstance;
+            mutable.ExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
+            if (isServiceUrl)
+            {
+                mutable.ServiceURL = actualLocation;
+            }
+            else
+            {
+                mutable.StructureURL = actualLocation;
+            }
+
+            return mutable.ImmutableInstance;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The validate agency id.
+        ///     The validate agency id.
         /// </summary>
         protected internal override void ValidateAgencyId()
         {
@@ -476,7 +419,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate identifiable attributes.
+        /// </summary>
+        protected internal override void ValidateIdentifiableAttributes()
+        {
+            // Do nothing yet, not yet fully built
+        }
+
+        /// <summary>
+        ///     The validate nameable attributes.
+        /// </summary>
+        protected override void ValidateNameableAttributes()
+        {
+            // Do nothing yet, not yet fully built
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -486,9 +445,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new SdmxSemmanticException("Provision Agreement missing reference to a data provider");
             }
 
-            if (
-                !this._dataproviderRef.MaintainableReference.Version.Equals(
-                    DataProviderScheme.FixedVersion))
+            if (!this._dataproviderRef.MaintainableReference.Version.Equals(DataProviderScheme.FixedVersion))
             {
                 throw new SdmxSemmanticException(
                     "Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
@@ -504,15 +461,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             base.ValidateNameableAttributes();
         }
 
-        protected  override void ValidateNameableAttributes()
-        {
-            //Do nothing yet, not yet fully built
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-        protected internal override  void ValidateIdentifiableAttributes()
-        {
-            //Do nothing yet, not yet fully built
-        }
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

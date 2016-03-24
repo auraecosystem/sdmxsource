@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureReferenceDetail.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,116 +34,140 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     #endregion
 
     /// <summary>
-    ///   For a 2.1 REST structure query, this enumeration contains a list of all the possible reference parameters
+    ///     For a 2.1 REST structure query, this enumeration contains a list of all the possible reference parameters
     /// </summary>
     public enum StructureReferenceDetailEnumType
     {
         /// <summary>
-        ///   Null value; Can be used to check if the value is not set;
+        ///     Null value; Can be used to check if the value is not set;
         /// </summary>
         Null = 0, 
 
         /// <summary>
-        ///   The none.
+        ///     The none.
         /// </summary>
         None, 
 
         /// <summary>
-        ///   The parents.
+        ///     The parents.
         /// </summary>
         Parents, 
 
         /// <summary>
-        ///   The parents siblings.
+        ///     The parents siblings.
         /// </summary>
         ParentsSiblings, 
 
         /// <summary>
-        ///   The children.
+        ///     The children.
         /// </summary>
         Children, 
 
         /// <summary>
-        ///   The descendants.
+        ///     The descendants.
         /// </summary>
         Descendants, 
 
         /// <summary>
-        ///   The all.
+        ///     The all.
         /// </summary>
         All, 
 
         /// <summary>
-        ///   The specific.
+        ///     The specific.
         /// </summary>
         Specific
     }
 
     /// <summary>
-    ///   For a 2.1 REST structure query, this enumeration contains a list of all the possible reference parameters
+    ///     For a 2.1 REST structure query, this enumeration contains a list of all the possible reference parameters
     /// </summary>
     public class StructureReferenceDetail : BaseConstantType<StructureReferenceDetailEnumType>
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _instances.
+        ///     The _instances.
         /// </summary>
         private static readonly Dictionary<StructureReferenceDetailEnumType, StructureReferenceDetail> _instances =
             new Dictionary<StructureReferenceDetailEnumType, StructureReferenceDetail>
                 {
                     {
-                        StructureReferenceDetailEnumType.None, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.None, "none")
+                        StructureReferenceDetailEnumType
+                        .None, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .None, 
+                        "none")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.Parents, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.Parents, "parents")
+                        StructureReferenceDetailEnumType
+                        .Parents, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .Parents, 
+                        "parents")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.ParentsSiblings, 
-                        new StructureReferenceDetail(
-                        StructureReferenceDetailEnumType.ParentsSiblings, "parentsandsiblings")
+                        StructureReferenceDetailEnumType
+                        .ParentsSiblings, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .ParentsSiblings, 
+                        "parentsandsiblings")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.Children, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.Children, "children")
+                        StructureReferenceDetailEnumType
+                        .Children, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .Children, 
+                        "children")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.Descendants, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.Descendants, "descendants")
+                        StructureReferenceDetailEnumType
+                        .Descendants, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .Descendants, 
+                        "descendants")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.All, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.All, "all")
+                        StructureReferenceDetailEnumType
+                        .All, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .All, 
+                        "all")
                     }, 
                     {
-                        StructureReferenceDetailEnumType.Specific, 
-                        new StructureReferenceDetail(StructureReferenceDetailEnumType.Specific, string.Empty)
-                    }, 
+                        StructureReferenceDetailEnumType
+                        .Specific, 
+                        new StructureReferenceDetail
+                        (
+                        StructureReferenceDetailEnumType
+                        .Specific, 
+                        string.Empty)
+                    }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _value.
+        ///     The _value.
         /// </summary>
         private readonly string _value;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureReferenceDetail"/> class.
+        ///     Initializes a new instance of the <see cref="StructureReferenceDetail" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The structure reference type. 
+        ///     The structure reference type.
         /// </param>
         /// <param name="name">
-        /// The name. 
+        ///     The name.
         /// </param>
         private StructureReferenceDetail(StructureReferenceDetailEnumType enumType, string name)
             : base(enumType)
@@ -157,12 +175,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._value = name;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets all instances for this type
+        ///     Gets all instances for this type
         /// </summary>
         public static IEnumerable<StructureReferenceDetail> Values
         {
@@ -173,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the value.
+        ///     Gets the value.
         /// </summary>
         public string Value
         {
@@ -183,18 +197,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="StructureReferenceDetail"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="StructureReferenceDetail" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type 
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="StructureReferenceDetail"/> mapped to <paramref name="enumType"/> 
+        ///     the instance of <see cref="StructureReferenceDetail" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static StructureReferenceDetail GetFromEnum(StructureReferenceDetailEnumType enumType)
         {
@@ -208,20 +218,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the STRUCTURE_REFERENCE_DETAIL equivalent of the input string (ignores case):
-        ///   <ul>
-        ///     <li>none - STRUCTURE_REFERENCE_DETAIL.NONE</li>
-        ///     <li>parents - STRUCTURE_REFERENCE_DETAIL.PARENTS</li>
-        ///     <li><c>parentsandsiblings</c> - STRUCTURE_REFERENCE_DETAIL.PARENTS_SIBLINGS</li>
-        ///     <li>children - STRUCTURE_REFERENCE_DETAIL.CHILDREN</li>
-        ///     <li>descendants - STRUCTURE_REFERENCE_DETAIL.DESCENDANTS</li>
-        ///     <li>all - STRUCTURE_REFERENCE_DETAIL.ALL</li>
-        ///     <li>(empty string) - STRUCTURE_REFERENCE_DETAIL.SPECIFIC</li>
-        ///   </ul>
+        ///     Gets the STRUCTURE_REFERENCE_DETAIL equivalent of the input string (ignores case):
+        ///     <ul>
+        ///         <li>none - STRUCTURE_REFERENCE_DETAIL.NONE</li>
+        ///         <li>parents - STRUCTURE_REFERENCE_DETAIL.PARENTS</li>
+        ///         <li><c>parentsandsiblings</c> - STRUCTURE_REFERENCE_DETAIL.PARENTS_SIBLINGS</li>
+        ///         <li>children - STRUCTURE_REFERENCE_DETAIL.CHILDREN</li>
+        ///         <li>descendants - STRUCTURE_REFERENCE_DETAIL.DESCENDANTS</li>
+        ///         <li>all - STRUCTURE_REFERENCE_DETAIL.ALL</li>
+        ///         <li>(empty string) - STRUCTURE_REFERENCE_DETAIL.SPECIFIC</li>
+        ///     </ul>
         /// </summary>
         /// <param name="value">String value. </param>
         /// <returns>
-        /// The <see cref="StructureReferenceDetail"/> . 
+        ///     The <see cref="StructureReferenceDetail" /> .
         /// </returns>
         public static StructureReferenceDetail ParseString(string value)
         {
@@ -250,7 +260,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
 
                     throw new SdmxSemmanticException(
-                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant() + " allowed parameters: " + sb.ToString());
+                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant()
+                        + " allowed parameters: " + sb);
                 }
             }
             catch (Exception)
@@ -262,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
 
                 throw new SdmxSemmanticException(
-                    "Unknown Parameter " + value + " allowed parameters: " + sb.ToString()
+                    "Unknown Parameter " + value + " allowed parameters: " + sb
                     + " or a specific structure reference such as 'codelist'");
             }
 
@@ -270,14 +281,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
         {
             return this.Value;
         }
-
-        #endregion
     }
 }

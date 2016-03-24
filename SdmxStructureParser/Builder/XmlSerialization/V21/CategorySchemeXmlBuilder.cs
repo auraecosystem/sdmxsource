@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorySchemeXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,25 +35,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// </summary>
     public class CategorySchemeXmlBuilder : ItemSchemeAssembler, IBuilder<CategorySchemeType, ICategorySchemeObject>
     {
-        #region Fields
-
         /// <summary>
         ///     The category bean assembler bean.
         /// </summary>
         private readonly CategoryAssembler _categoryAssemblerBean = new CategoryAssembler();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="CategorySchemeType"/>.
+        ///     The <see cref="CategorySchemeType" />.
         /// </returns>
         public virtual CategorySchemeType Build(ICategorySchemeObject buildFrom)
         {
@@ -81,18 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             return builtObj;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Recursively pickup and assemble child Categories of Categories
+        ///     Recursively pickup and assemble child Categories of Categories
         /// </summary>
         /// <param name="catType">
-        /// parent destination Category xml bean
+        ///     parent destination Category xml bean
         /// </param>
         /// <param name="catBean">
-        /// parent source Category bean
+        ///     parent source Category bean
         /// </param>
         private void AssembleChildCategories(CategoryType catType, ICategoryObject catBean)
         {
@@ -101,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             while (stack.Count > 0)
             {
-                 var current = stack.Pop();
+                var current = stack.Pop();
                 catType = current.Key;
                 catBean = current.Value;
                 foreach (ICategoryObject eachCat in catBean.Items)
@@ -115,7 +99,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
         }
-
-        #endregion
     }
 }

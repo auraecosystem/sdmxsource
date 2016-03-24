@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DateUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,89 +35,81 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
     #endregion
 
-
-    /*
-     * Class provided to perform date operations 
-     */
-    //TODO: Timezone + UTC
     /// <summary>
-    /// The date util.
+    ///     The date util.
     /// </summary>
-    public class DateUtil
+    public static class DateUtil
     {
-        // Regular expressions 
-        #region Constants
-
         /// <summary>
-        /// The xml date pattern string.
+        ///     The XML date pattern string.
         /// </summary>
         private const string XMLDatePatternString =
             "^[0-9][0-9][0-9][0-9]-" + "((01|03|05|07|08|10|12)-((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])"
             + "|02-((0[1-9])|(1[0-9])|(2[0-9]))" + "|(04|06|09|11)-((0[1-9])|(1[0-9])|(2[0-9])|30))";
 
+        /// <summary>
+        ///     The XML hour pattern string
+        /// </summary>
         private const string XMLHourPatternString = "([0-1][0-9]|2[0-3])";
 
         /// <summary>
-        /// The xml time pattern string.
+        ///     The XML time pattern string.
         /// </summary>
-        private const string XMLTimePatternString = XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
-
-        #endregion
-
-        #region Static Fields
+        private const string XMLTimePatternString =
+            XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
 
         /// <summary>
-        /// The _xml daily pattern.
+        ///     The XML daily pattern.
         /// </summary>
         private static readonly Regex _xmlDailyPattern = new Regex(XMLDatePatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        /// The xml hourly pattern.
+        ///     The XML hourly pattern.
         /// </summary>
         private static readonly Regex _xmlHourlyPattern =
             new Regex(XMLDatePatternString + "T" + XMLHourPatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        /// The xml minutely pattern.
+        ///     The XML minutely pattern.
         /// </summary>
         private static readonly Regex _xmlMinutelyPattern =
             new Regex(XMLDatePatternString + "T" + XMLTimePatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        /// The _xml monthly pattern.
+        ///     The XML monthly pattern.
         /// </summary>
         private static readonly Regex _xmlMonthlyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])$", RegexOptions.Compiled);
+            "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])$", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _xml quarterly pattern.
+        ///     The XML quarterly pattern.
         /// </summary>
         private static readonly Regex _xmlQuarterlyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-Q[1-4]$", RegexOptions.Compiled);
+            "^[0-9][0-9][0-9][0-9]-Q[1-4]$", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _xml semi annual pattern.
+        ///     The XML semi annual pattern.
         /// </summary>
         private static readonly Regex _xmlSemiAnnualPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-B[1-2]$", RegexOptions.Compiled);
+            "^[0-9][0-9][0-9][0-9]-B[1-2]$", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _xml weekly pattern.
+        ///     The XML weekly pattern.
         /// </summary>
         private static readonly Regex _xmlWeeklyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-W([1-9]|[1-4][0-9]|5[0-3])$", RegexOptions.Compiled);
+            "^[0-9][0-9][0-9][0-9]-W([1-9]|[1-4][0-9]|5[0-3])$", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _xml yearly pattern.
+        ///     The XML yearly pattern.
         /// </summary>
         private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]$", RegexOptions.Compiled);
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the date format.
+        ///     Gets the date format.
         /// </summary>
         public static string DateFormat
         {
@@ -134,11 +120,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets a DateFormat object that can be used to format a date 
-        /// string as a date object. The hour only format: "yyyy-MM-dd'T'HH" 
-        /// <p />
-        /// For a String to be successfully formatted as a Date using the 
-        /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
+        ///     Gets a DateFormat object that can be used to format a date
+        ///     string as a date object.
+        ///     <p />
+        ///     For a String to be successfully formatted as a Date using the
+        ///     returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
+        /// </summary>
+        /// <value> DateFormat object </value>
+        public static string DateTimeFormat
+        {
+            get
+            {
+                // ISO8601 Standard Date/Time format
+                return Hourly.SdmxDateTimeFormat;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the date time string now.
+        /// </summary>
+        public static string DateTimeStringNow
+        {
+            get
+            {
+                return DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.SSS", System.Globalization.CultureInfo.InvariantCulture);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a DateFormat object that can be used to format a date
+        ///     string as a date object. The hour only format: "yyyy-MM-dd'T'HH"
+        ///     <p />
+        ///     For a String to be successfully formatted as a Date using the
+        ///     returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
         /// </summary>
         /// <value> DateFormat object </value>
         public static string HourDateTimeFormat
@@ -151,11 +165,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets a DateFormat object that can be used to format a date 
-        /// string as a date object. The hour:minute format: "yyyy-MM-dd'T'HH:mm"
-        /// <p />
-        /// For a String to be successfully formatted as a Date using the 
-        /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
+        ///     Gets a DateFormat object that can be used to format a date
+        ///     string as a date object. The hour:minute format: "yyyy-MM-dd'T'HH:mm"
+        ///     <p />
+        ///     For a String to be successfully formatted as a Date using the
+        ///     returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
         /// </summary>
         /// <value> DateFormat object </value>
         public static string HourMinuteDateTimeFormat
@@ -168,34 +182,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets a DateFormat object that can be used to format a date 
-        /// string as a date object.  
-        /// <p />
-        /// For a String to be successfully formatted as a Date using the 
-        /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
-        /// </summary>
-        /// <value> DateFormat object </value>
-        public static string DateTimeFormat
-        {
-            get
-            {
-                // ISO8601 Standard Date/Time format
-                return Hourly.SdmxDateTimeFormat;
-            }
-        }
-        /// <summary>
-        /// Gets the date time string now.
-        /// </summary>
-        public static string DateTimeStringNow
-        {
-            get
-            {
-                return DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.SSS");
-            }
-        }
-
-        /// <summary>
-        /// Gets the month format.
+        ///     Gets the month format.
         /// </summary>
         public static string MonthFormat
         {
@@ -206,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the year format.
+        ///     Gets the year format.
         /// </summary>
         public static string YearFormat
         {
@@ -216,46 +203,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The create calendar.
+        ///     Creates a list of all the date values between the from and to dates.  The dates are iterated by the
+        ///     time format.  The format of the dates is also dependant on the time format.
         /// </summary>
-        /// <param name="date">
-        /// The date.
+        /// <param name="dateFrom">
+        ///     Date From
+        /// </param>
+        /// <param name="dateTo">
+        ///     Date To
+        /// </param>
+        /// <param name="format">
+        ///     Date Format
         /// </param>
         /// <returns>
-        /// The <see cref="Calendar"/>.
+        ///     The <see cref="IList{String}" />.
         /// </returns>
-        /// <exception cref="NotImplementedException">Throws NotImplementedException
-        /// </exception>
-        public static Calendar CreateCalendar(DateTime date)
-        {
-            throw new NotImplementedException(
-                "Java calendar is not the same as .NET calendar. We might not need to implement this.");
-
-            ////Calendar cal = CultureInfo.InvariantCulture.Calendar;
-            // . cal.setTime(date); // JAVA
-            ////return cal;
-        }
-
-        /// <summary>
-        /// Creates a list of all the date values between the from and to dates.  The dates are iterated by the 
-        ///  time format.  The format of the dates is also dependant on the time format.
-        /// </summary>
-        /// <param name="dateFrom">Date From
-        /// </param>
-        /// <param name="dateTo">Date To
-        /// </param>
-        /// <param name="format">Date Format
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList{String}"/>.
-        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="format"/> is <see langword="null" />.</exception>
         public static IList<string> CreateTimeValues(DateTime dateFrom, DateTime dateTo, TimeFormat format)
         {
+            if (format == null)
+            {
+                throw new ArgumentNullException("format");
+            }
+
             IList<string> returnList = new List<string>();
 
             switch (format.EnumType)
@@ -282,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     break;
 
                 default:
-                    throw new Exception("Unsupported time format : " + format);
+                    throw new SdmxException("Unsupported time format : " + format);
             }
 
             return returnList;
@@ -309,22 +280,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     */
 
         /// <summary>
-        /// Formats a String as a date.
-        /// <p/>
-        /// The expected string must be in either of the two following formats.
-        /// <ol>
-        ///   <li>yyyy-MM-dd'T'HH:mm:ss.SSSz</li>
-        ///   <li>yyyy-MM-dd</li>
-        /// </ol>
+        ///     Formats a String as a date.
+        ///     <p />
+        ///     The expected string must be in either of the two following formats.
+        ///     <ol>
+        ///         <li>yyyy-MM-dd'T'HH:mm:ss.SSSz</li>
+        ///         <li>yyyy-MM-dd</li>
+        ///     </ol>
         /// </summary>
-        /// <param name="dateObject">Date object
+        /// <param name="dateObject">
+        ///     Date object
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="dateObject"/>
-        /// is null
+        ///     <paramref name="dateObject" />
+        ///     is null
         /// </exception>
         /// <returns>
-        /// The <see cref="DateTime"/> 
+        ///     The <see cref="DateTime" />
         /// </returns>
         public static DateTime FormatDate(object dateObject)
         {
@@ -332,25 +304,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Formats a String as a date.
-        /// <p/>
-        /// The expected string must be in either of the two following formats.
-        /// <ol>
-        ///   <li>yyyy-MM-dd'T'HH:mm:ss.SSSz</li>
-        ///   <li>yyyy-MM-dd</li>
-        /// </ol>
+        ///     Formats a String as a date.
+        ///     <p />
+        ///     The expected string must be in either of the two following formats.
+        ///     <ol>
+        ///         <li>yyyy-MM-dd'T'HH:mm:ss.SSSz</li>
+        ///         <li>yyyy-MM-dd</li>
+        ///     </ol>
         /// </summary>
-        /// <param name="dateObject">Date object
+        /// <param name="dateObject">
+        ///     Date object
         /// </param>
         /// <param name="startOfPeriod">
-        /// The start Of Period. 
+        ///     The start Of Period.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="dateObject"/>
-        /// is null
+        ///     <paramref name="dateObject" />
+        ///     is null
         /// </exception>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         public static DateTime FormatDate(object dateObject, bool startOfPeriod)
         {
@@ -408,13 +381,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// The format date.
+        ///     The format date.
         /// </summary>
         /// <param name="dt">
-        /// The dt.
+        ///     The dt.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string FormatDate(DateTime dt)
         {
@@ -422,26 +395,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Return an SDMX-ML formatted time period, based on the frequency supplied. The value
-        ///  returned from this method will be determined based on the frequency and the date value
-        ///  supplied as follows:
-        ///  Annual: The year of the date
-        ///  Biannual: January 1 - June 30 = 1st half, July 1 - December 31 = 2nd half
-        ///  Triannual: January 1 - April 30 = 1st third, May 1 - August 30 = 2nd third, September 1 - December 31 = 3rd third
-        ///  Quarterly: January 1 - March 31 = 1st quarter, April 1 - June 30 = 2nd quarter, July 1 - September 30 = 3rd quarter, October 1 - December 31 = 4th quarter
-        ///  Mothly: The month of the date
-        ///  Weekly: The week of the year according to ISO 8601.
-        ///  Daily: The date only
-        ///  Hourly: The full date time representation.
+        ///     Return an SDMX-ML formatted time period, based on the frequency supplied. The value
+        ///     returned from this method will be determined based on the frequency and the date value
+        ///     supplied as follows:
+        ///     Annual: The year of the date
+        ///     Biannual: January 1 - June 30 = 1st half, July 1 - December 31 = 2nd half
+        ///     Triannual: January 1 - April 30 = 1st third, May 1 - August 30 = 2nd third, September 1 - December 31 = 3rd third
+        ///     Quarterly: January 1 - March 31 = 1st quarter, April 1 - June 30 = 2nd quarter, July 1 - September 30 = 3rd
+        ///     quarter, October 1 - December 31 = 4th quarter
+        ///     Mothly: The month of the date
+        ///     Weekly: The week of the year according to ISO 8601.
+        ///     Daily: The date only
+        ///     Hourly: The full date time representation.
         /// </summary>
         /// <param name="date">
-        /// the date to convert 
+        ///     the date to convert
         /// </param>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <returns>
-        /// The date in SDMX-ML <c>TimePeriodType</c> format. 
+        ///     The date in SDMX-ML <c>TimePeriodType</c> format.
         /// </returns>
         public static string FormatDate(DateTime date, TimeFormatEnumType format)
         {
@@ -540,15 +514,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Validates the date is in SDMX date/time format, and returns the Time Format for the date
+        ///     Gets the date formatter.
         /// </summary>
-        /// <param name="dateStr">Date string
+        /// <param name="pattern">The pattern.</param>
+        /// <returns>The date format.</returns>
+        /// <remarks>
+        ///     Note the <see cref="DateFormat" /> is a very simple port from JDK DateFormat because no such class exists in
+        ///     .NET framework. It only supports Parse and Format.
+        /// </remarks>
+        public static DateFormat GetDateFormatter(string pattern)
+        {
+            return new DateFormat(pattern);
+        }
+
+        /// <summary>
+        ///     Validates the date is in SDMX date/time format, and returns the Time Format for the date
+        /// </summary>
+        /// <param name="dateStr">
+        ///     Date string
         /// </param>
         /// <returns>
-        /// The <see cref="TimeFormat"/>.
+        ///     The <see cref="TimeFormat" />.
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// if the data format is invalid, with regards to the allowed SDMX date formats
+        ///     if the data format is invalid, with regards to the allowed SDMX date formats
         /// </exception>
         public static TimeFormat GetTimeFormatOfDate(string dateStr)
         {
@@ -559,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             //// TODO Regex will be very slow.
             TimeFormatEnumType returnTimeFormatEnumType;
-            if (dateStr.EndsWith("Z"))
+            if (dateStr.EndsWith("Z", StringComparison.Ordinal))
             {
                 dateStr = dateStr.Substring(0, dateStr.Length - 1);
             }
@@ -605,10 +594,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// The week format.
+        ///     Moves to end of the specified period.
+        /// </summary>
+        /// <param name="date">The date.</param>
+        /// <param name="timeFormat">The time format.</param>
+        /// <returns>the date at the end</returns>
+        public static DateTime MoveToEndofPeriod(DateTime date, TimeFormat timeFormat)
+        {
+            string dateAsString = FormatDate(date, timeFormat);
+            return FormatDateEndPeriod(dateAsString);
+        }
+
+        /// <summary>
+        ///     The week format.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string WeekFormat()
         {
@@ -616,43 +617,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the date formatter.
-        /// </summary>
-        /// <param name="pattern">The pattern.</param>
-        /// <returns>The date format.</returns>
-        /// <remarks>Note the <see cref="DateFormat"/> is a very simple port from JDK DateFormat because no such class exists in .NET framework. It only supports Parse and Format.</remarks>
-        public static DateFormat GetDateFormatter(string pattern)
-        {
-            return new DateFormat(pattern);
-        }
-
-        /// <summary>
-        /// Moves to end of the specified period.
-        /// </summary>
-        /// <param name="date">The date.</param>
-        /// <param name="timeFormat">The time format.</param>
-        /// <returns></returns>
-        public static DateTime MoveToEndofPeriod(DateTime date, TimeFormat timeFormat)
-        {
-            string dateAsString = FormatDate(date, timeFormat);
-            return FormatDateEndPeriod(dateAsString);
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// The format date.
+        ///     The format date.
         /// </summary>
         /// <param name="valueRen">
-        /// The value ren.
+        ///     The value ren.
         /// </param>
         /// <param name="startOfPeriod">
-        /// The start of period.
+        ///     The start of period.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         private static DateTime FormatDate(string valueRen, bool startOfPeriod)
         {
@@ -745,22 +719,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// The iterate date values.
+        ///     Formats the date end period.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns>The end period</returns>
+        private static DateTime FormatDateEndPeriod(string value)
+        {
+            TimeFormat timeFormat = GetTimeFormatOfDate(value);
+            IPeriodicity periodicity = PeriodicityFactory.Create(timeFormat);
+            return periodicity.ToDateTime(value, false);
+        }
+
+        /// <summary>
+        ///     The iterate date values.
         /// </summary>
         /// <param name="dateFrom">
-        /// The date from.
+        ///     The date from.
         /// </param>
         /// <param name="dateTo">
-        /// The date to.
+        ///     The date to.
         /// </param>
         /// <param name="returnList">
-        /// The return list.
+        ///     The return list.
         /// </param>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         private static void IterateDateValues(
-            DateTime dateFrom, DateTime dateTo, ICollection<string> returnList, TimeFormatEnumType format)
+            DateTime dateFrom, 
+            DateTime dateTo, 
+            ICollection<string> returnList, 
+            TimeFormatEnumType format)
         {
             IPeriodicity periodicity = PeriodicityFactory.Create(format);
 
@@ -772,18 +761,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
         }
 
-        #endregion
-
-        /// <summary>
-        /// Formats the date end period.
-        /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns>The end period</returns>
-        private static DateTime FormatDateEndPeriod(string value)
-        {
-            TimeFormat timeFormat = GetTimeFormatOfDate(value);
-            IPeriodicity periodicity = PeriodicityFactory.Create(timeFormat);
-            return periodicity.ToDateTime(value, false);
-        }
+        // Regular expressions 
     }
 }

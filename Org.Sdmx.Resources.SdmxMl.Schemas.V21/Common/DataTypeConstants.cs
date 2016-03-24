@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataTypeConstants.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of Org.Sdmx.Resources.SdmxMl.Schemas.V21.
-// 
 //     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with Org.Sdmx.Resources.SdmxMl.Schemas.V21.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -30,232 +24,228 @@
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
     /// <summary>
-    /// The <see cref="DataType"/> constants.
+    ///     The <see cref="DataType" /> constants.
     /// </summary>
     public class DataTypeConstants
     {
-        #region Constants
-
         /// <summary>
-        /// The alpha.
+        ///     The alpha.
         /// </summary>
         public const string Alpha = "Alpha";
 
         /// <summary>
-        /// The alpha numeric.
+        ///     The alpha numeric.
         /// </summary>
         public const string AlphaNumeric = "AlphaNumeric";
 
         /// <summary>
-        /// The attachment constraint reference.
+        ///     The attachment constraint reference.
         /// </summary>
         public const string AttachmentConstraintReference = "AttachmentConstraintReference";
 
         /// <summary>
-        /// The basic time period.
+        ///     The basic time period.
         /// </summary>
         public const string BasicTimePeriod = "BasicTimePeriod";
 
         /// <summary>
-        /// The big integer.
+        ///     The big integer.
         /// </summary>
         public const string BigInteger = "BigInteger";
 
         /// <summary>
-        /// The boolean.
+        ///     The boolean.
         /// </summary>
         public const string Boolean = "Boolean";
 
         /// <summary>
-        /// The count.
+        ///     The count.
         /// </summary>
         public const string Count = "Count";
 
         /// <summary>
-        /// The data set reference.
+        ///     The data set reference.
         /// </summary>
         public const string DataSetReference = "DataSetReference";
 
         /// <summary>
-        /// The date time.
+        ///     The date time.
         /// </summary>
         public const string DateTime = "DateTime";
 
         /// <summary>
-        /// The day.
+        ///     The day.
         /// </summary>
         public const string Day = "Day";
 
         /// <summary>
-        /// The decimal.
+        ///     The decimal.
         /// </summary>
         public const string Decimal = "Decimal";
 
         /// <summary>
-        /// The double.
+        ///     The double.
         /// </summary>
         public const string Double = "Double";
 
         /// <summary>
-        /// The duration.
+        ///     The duration.
         /// </summary>
         public const string Duration = "Duration";
 
         /// <summary>
-        /// The exclusive value range.
+        ///     The exclusive value range.
         /// </summary>
         public const string ExclusiveValueRange = "ExclusiveValueRange";
 
         /// <summary>
-        /// The float.
+        ///     The float.
         /// </summary>
         public const string Float = "Float";
 
         /// <summary>
-        /// The gregorian day.
+        ///     The gregorian day.
         /// </summary>
         public const string GregorianDay = "GregorianDay";
 
         /// <summary>
-        /// The gregorian time period.
+        ///     The gregorian time period.
         /// </summary>
         public const string GregorianTimePeriod = "GregorianTimePeriod";
 
         /// <summary>
-        /// The gregorian year.
+        ///     The gregorian year.
         /// </summary>
         public const string GregorianYear = "GregorianYear";
 
         /// <summary>
-        /// The gregorian year month.
+        ///     The gregorian year month.
         /// </summary>
         public const string GregorianYearMonth = "GregorianYearMonth";
 
         /// <summary>
-        /// The identifiable reference.
+        ///     The identifiable reference.
         /// </summary>
         public const string IdentifiableReference = "IdentifiableReference";
 
         /// <summary>
-        /// The inclusive value range.
+        ///     The inclusive value range.
         /// </summary>
         public const string InclusiveValueRange = "InclusiveValueRange";
 
         /// <summary>
-        /// The incremental.
+        ///     The incremental.
         /// </summary>
         public const string Incremental = "Incremental";
 
         /// <summary>
-        /// The integer.
+        ///     The integer.
         /// </summary>
         public const string Integer = "Integer";
 
         /// <summary>
-        /// The key values.
+        ///     The key values.
         /// </summary>
         public const string KeyValues = "KeyValues";
 
         /// <summary>
-        /// The long.
+        ///     The long.
         /// </summary>
         public const string Long = "Long";
 
         /// <summary>
-        /// The month.
+        ///     The month.
         /// </summary>
         public const string Month = "Month";
 
         /// <summary>
-        /// The month day.
+        ///     The month day.
         /// </summary>
         public const string MonthDay = "MonthDay";
 
         /// <summary>
-        /// The numeric.
+        ///     The numeric.
         /// </summary>
         public const string Numeric = "Numeric";
 
         /// <summary>
-        /// The observational time period.
+        ///     The observational time period.
         /// </summary>
         public const string ObservationalTimePeriod = "ObservationalTimePeriod";
 
         /// <summary>
-        /// The reporting day.
+        ///     The reporting day.
         /// </summary>
         public const string ReportingDay = "ReportingDay";
 
         /// <summary>
-        /// The reporting month.
+        ///     The reporting month.
         /// </summary>
         public const string ReportingMonth = "ReportingMonth";
 
         /// <summary>
-        /// The reporting quarter.
+        ///     The reporting quarter.
         /// </summary>
         public const string ReportingQuarter = "ReportingQuarter";
 
         /// <summary>
-        /// The reporting semester.
+        ///     The reporting semester.
         /// </summary>
         public const string ReportingSemester = "ReportingSemester";
 
         /// <summary>
-        /// The reporting time period.
+        ///     The reporting time period.
         /// </summary>
         public const string ReportingTimePeriod = "ReportingTimePeriod";
 
         /// <summary>
-        /// The reporting trimester.
+        ///     The reporting trimester.
         /// </summary>
         public const string ReportingTrimester = "ReportingTrimester";
 
         /// <summary>
-        /// The reporting week.
+        ///     The reporting week.
         /// </summary>
         public const string ReportingWeek = "ReportingWeek";
 
         /// <summary>
-        /// The reporting year.
+        ///     The reporting year.
         /// </summary>
         public const string ReportingYear = "ReportingYear";
 
         /// <summary>
-        /// The short.
+        ///     The short.
         /// </summary>
         public const string Short = "Short";
 
         /// <summary>
-        /// The standard time period.
+        ///     The standard time period.
         /// </summary>
         public const string StandardTimePeriod = "StandardTimePeriod";
 
         /// <summary>
-        /// The string.
+        ///     The string.
         /// </summary>
         public const string String = "String";
 
         /// <summary>
-        /// The time.
+        ///     The time.
         /// </summary>
         public const string Time = "Time";
 
         /// <summary>
-        /// The time range.
+        ///     The time range.
         /// </summary>
         public const string TimeRange = "TimeRange";
 
         /// <summary>
-        /// The uri.
+        ///     The uri.
         /// </summary>
         public const string URI = "URI";
 
         /// <summary>
-        /// The xhtml.
+        ///     The XHTML.
         /// </summary>
         public const string XHTML = "XHTML";
-
-        #endregion
     }
 }

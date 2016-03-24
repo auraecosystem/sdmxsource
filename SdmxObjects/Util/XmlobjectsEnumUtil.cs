@@ -1,69 +1,54 @@
 // -----------------------------------------------------------------------
 // <copyright file="XmlobjectsEnumUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using System;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
-    ///   The xml objects enum util.
+    ///     The xml objects enum util.
     /// </summary>
-    public class XmlobjectsEnumUtil
+    public static class XmlobjectsEnumUtil
     {
         /// <summary>
-        /// Prevents a default instance of the <see cref="XmlobjectsEnumUtil"/> class from being created. 
-        /// </summary>
-        private XmlobjectsEnumUtil()
-        {
-        }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////CONVERT FROM V2.1 SCHEMA            ///////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// The build v 21.
+        ///     The build v 21.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from. 
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static string BuildV21(SdmxStructureType buildFrom)
         {
             if (buildFrom == null)
@@ -208,20 +193,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The get sdmx object id type.
+        ///     The get sdmx object id type.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
-        /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static string GetSdmxObjectIdType(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.Agency:
@@ -316,20 +307,77 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The get sdmx representation type v 20.
+        ///     Gets the type of the SDMX representation scheme.
+        /// </summary>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <returns>The SDMX v2.0 representation scheme type.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
+        public static string GetSdmxRepresentationSchemeType(SdmxStructureType structureType)
+        {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CategoryScheme:
+                    return RepresentationSchemeTypeTypeConstants.Category;
+                case SdmxStructureEnumType.CodeList:
+                    return RepresentationSchemeTypeTypeConstants.Codelist;
+                case SdmxStructureEnumType.ConceptScheme:
+                    return RepresentationSchemeTypeTypeConstants.Concept;
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                case SdmxStructureEnumType.DataProviderScheme:
+                case SdmxStructureEnumType.DataConsumerScheme:
+                case SdmxStructureEnumType.AgencyScheme:
+                    return RepresentationSchemeTypeTypeConstants.Organisation;
+                default:
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the type of the SDMX representation.
+        /// </summary>
+        /// <param name="enumType">Type of The enumeration.</param>
+        /// <returns>The representation type</returns>
+        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType" /> not supported.</exception>
+        public static SdmxStructureType GetSdmxRepresentationType(string enumType)
+        {
+            switch (enumType)
+            {
+                case RepresentationTypeTypeConstants.CategoryScheme:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme);
+                case RepresentationTypeTypeConstants.Codelist:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
+                case RepresentationTypeTypeConstants.OrganisationScheme:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
+                default:
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
+            }
+        }
+
+        /// <summary>
+        ///     The get sdmx representation type v 20.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
-        /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public static string GetSdmxRepresentationTypeV20(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
             switch (structureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
@@ -344,32 +392,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The get sdmx structure type.
+        ///     The get sdmx structure type.
         /// </summary>
         /// <param name="xref">
-        /// The xref. 
+        ///     The xref.
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> . 
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="xref"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     Throws Unsupported Exception.
+        /// </exception>
         public static SdmxStructureType GetSdmxStructureType(MaintainableReferenceBaseType xref)
         {
+            if (xref == null)
+            {
+                throw new ArgumentNullException("xref");
+            }
+
             return GetSdmxStructureType(xref.GetTypedRef<MaintainableRefBaseType>().@class);
         }
 
         /// <summary>
-        /// The get sdmx structure type.
+        ///     The get sdmx structure type.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type. 
+        ///     The enumeration type.
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> . 
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static SdmxStructureType GetSdmxStructureType(string enumType)
         {
             switch (enumType)
@@ -468,33 +526,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             }
         }
 
-
         /// <summary>
-        /// Gets the type of the SDMX representation.
+        ///     Gets the SDMX structure type from representation scheme type V20.
         /// </summary>
-        /// <param name="enumType">Type of the ENUM.</param>
-        /// <returns></returns>
-        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType"/> not supported.</exception>
-        public static SdmxStructureType GetSdmxRepresentationType(string enumType)
-        {
-            switch (enumType)
-            {
-                case RepresentationTypeTypeConstants.CategoryScheme:
-                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme);
-                case RepresentationTypeTypeConstants.Codelist:
-                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
-                case RepresentationTypeTypeConstants.OrganisationScheme:
-                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
-                default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
-            }
-        }
-
-
-        /// <summary>
-        /// Gets the SDMX structure type from representation scheme type V20.
-        /// </summary>
-        /// <param name="enumType">Type of the ENUM.</param>
+        /// <param name="enumType">Type of The enumeration.</param>
         /// <returns>The <see cref="SdmxStructureType" /></returns>
         /// <exception cref="SdmxNotImplementedException"><paramref name="enumType" /> not supported.</exception>
         public static SdmxStructureType GetSdmxStructureTypeFromRepresentationSchemeTypeV20(string enumType)
@@ -515,18 +550,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         /// <summary>
-        /// The get sdmx structure type v 21.
+        ///     The get sdmx structure type v 21.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type. 
+        ///     The enumeration type.
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/> . 
+        ///     The <see cref="SdmxStructureType" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static SdmxStructureType GetSdmxStructureTypeV21(string enumType)
         {
             switch (enumType)
@@ -670,30 +706,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////CONVERT FROM V2.1 SCHEMA            ///////////////////////////////////////////////////
 
-        /// <summary>
-        /// Gets the type of the SDMX representation scheme.
-        /// </summary>
-        /// <param name="structureType">Type of the structure.</param>
-        /// <returns>The SDMX v2.0 representation scheme type.</returns>
-        public static string GetSdmxRepresentationSchemeType(SdmxStructureType structureType)
-        {
-            switch (structureType.EnumType)
-            {
-                case SdmxStructureEnumType.CategoryScheme:
-                    return RepresentationSchemeTypeTypeConstants.Category;
-                    case SdmxStructureEnumType.CodeList:
-                    return RepresentationSchemeTypeTypeConstants.Codelist;
-                    case SdmxStructureEnumType.ConceptScheme:
-                    return RepresentationSchemeTypeTypeConstants.Concept;
-                    case SdmxStructureEnumType.OrganisationUnitScheme:
-                    case SdmxStructureEnumType.DataProviderScheme:
-                    case SdmxStructureEnumType.DataConsumerScheme:
-                    case SdmxStructureEnumType.AgencyScheme:
-                    return RepresentationSchemeTypeTypeConstants.Organisation;
-                    default: throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType);
-            }   
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

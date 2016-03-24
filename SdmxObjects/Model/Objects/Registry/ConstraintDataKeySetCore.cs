@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintDataKeySetCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,45 +36,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The constraint data key set core.
+    ///     The constraint data key set core.
     /// </summary>
     [Serializable]
     public class ConstraintDataKeySetCore : SdmxStructureCore, IConstraintDataKeySet
     {
-        #region Fields
-
         /// <summary>
-        ///   The contstrained keys.
+        ///     The contstrained keys.
         /// </summary>
-        private readonly IList<IConstrainedDataKey> contstrainedKeys;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IList<IConstrainedDataKey> _contstrainedKeys;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintDataKeySetCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConstraintDataKeySetCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public ConstraintDataKeySetCore(IConstraintDataKeySetMutableObject mutable, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
-            this.contstrainedKeys = new List<IConstrainedDataKey>();
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
+            this._contstrainedKeys = new List<IConstrainedDataKey>();
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
             {
                 IConstrainedDataKey cdk = new ConstrainedDataKeyCore(each, this);
                 if (ObjectUtil.ValidCollection(cdk.KeyValues))
                 {
-                    this.contstrainedKeys.Add(cdk);
+                    this._contstrainedKeys.Add(cdk);
                 }
             }
         }
@@ -90,18 +81,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintDataKeySetCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConstraintDataKeySetCore" /> class.
         /// </summary>
         /// <param name="dataKeySetType">
-        /// The data key set type. 
+        ///     The data key set type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataKeySetType"/> is <see langword="null" />.</exception>
         public ConstraintDataKeySetCore(DataKeySetType dataKeySetType, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
-            this.contstrainedKeys = new List<IConstrainedDataKey>();
+            if (dataKeySetType == null)
+            {
+                throw new ArgumentNullException("dataKeySetType");
+            }
+
+            this._contstrainedKeys = new List<IConstrainedDataKey>();
             if (dataKeySetType.Key != null)
             {
                 foreach (DistinctKeyType currentKey in dataKeySetType.Key)
@@ -109,68 +106,70 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
-                        this.contstrainedKeys.Add(cdk);
+                        this._contstrainedKeys.Add(cdk);
                     }
                 }
             }
         }
 
-
-        public ConstraintDataKeySetCore(MetadataKeySetType mdKeySetType, IConstraintObject parent)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ConstraintDataKeySetCore" /> class.
+        /// </summary>
+        /// <param name="keySetType">Type of the meta data key set.</param>
+        /// <param name="parent">The parent.</param>
+        public ConstraintDataKeySetCore(MetadataKeySetType keySetType, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
-            if (mdKeySetType.Key != null)
+            if (keySetType == null)
             {
-                foreach (DistinctKeyType currentKey in mdKeySetType.Key)
+                throw new ArgumentNullException("keySetType");
+            }
+
+            if (keySetType.Key != null)
+            {
+                foreach (DistinctKeyType currentKey in keySetType.Key)
                 {
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
                     {
-                        contstrainedKeys.Add(cdk);
+                        this._contstrainedKeys.Add(cdk);
                     }
                 }
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the constrained data keys.
+        ///     Gets the constrained data keys.
         /// </summary>
         public virtual IList<IConstrainedDataKey> ConstrainedDataKeys
         {
             get
             {
-                return new List<IConstrainedDataKey>(this.contstrainedKeys);
+                return new List<IConstrainedDataKey>(this._contstrainedKeys);
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConstraintDataKeySet)sdmxObject;
-                if (!this.Equivalent(this.contstrainedKeys, that.ConstrainedDataKeys, includeFinalProperties))
+                if (!this.Equivalent(this._contstrainedKeys, that.ConstrainedDataKeys, includeFinalProperties))
                 {
                     return false;
                 }
@@ -181,24 +180,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        #endregion
-
-        #region Methods
-
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES		                     //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-       /// <summary>
-       /// The get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-    	   ISet<ISdmxObject> composites = base.GetCompositesInternal();
-           base.AddToCompositeSet(this.contstrainedKeys, composites);
-           return composites;
-       }
-
-       #endregion
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._contstrainedKeys, composites);
+            return composites;
+        }
     }
 }

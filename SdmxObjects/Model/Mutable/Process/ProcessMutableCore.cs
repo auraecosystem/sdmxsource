@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProcessMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,24 +33,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
 
     /// <summary>
-    ///   The process mutable core.
+    ///     The process mutable core.
     /// </summary>
     [Serializable]
     public class ProcessMutableCore : MaintainableMutableCore<IProcessObject>, IProcessMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The process steps.
+        ///     The process steps.
         /// </summary>
         private readonly IList<IProcessStepMutableObject> _processSteps;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ProcessMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="ProcessMutableCore" /> class.
         /// </summary>
         public ProcessMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
@@ -65,10 +53,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public ProcessMutableCore(IProcessObject objTarget)
             : base(objTarget)
@@ -85,12 +73,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override IProcessObject ImmutableInstance
         {
@@ -101,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets the process steps.
+        ///     Gets the process steps.
         /// </summary>
         public IList<IProcessStepMutableObject> ProcessSteps
         {
@@ -111,21 +95,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add process step.
+        ///     The add process step.
         /// </summary>
         /// <param name="processStep">
-        /// The process step. 
+        ///     The process step.
         /// </param>
         public void AddProcessStep(IProcessStepMutableObject processStep)
         {
             this._processSteps.Add(processStep);
         }
-
-        #endregion
     }
 }

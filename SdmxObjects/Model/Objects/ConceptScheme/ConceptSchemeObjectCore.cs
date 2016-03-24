@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -44,49 +38,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
-    using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    ///   The concept scheme object core.
+    ///     The concept scheme object core.
     /// </summary>
     [Serializable]
     public sealed class ConceptSchemeObjectCore :
         ItemSchemeObjectCore<IConceptObject, IConceptSchemeObject, IConceptSchemeMutableObject, IConceptMutableObject>, 
         IConceptSchemeObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(IConceptSchemeObject));
-        [NonSerialized()]
-        private IDictionary<string, IConceptObject> itemById = new Dictionary<string, IConceptObject>();
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class.
+        ///     The item by identifier
+        /// </summary>
+        [NonSerialized]
+        private IDictionary<string, IConceptObject> _itemById = new Dictionary<string, IConceptObject>();
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
         /// </summary>
         /// <param name="conceptScheme">
-        /// The concept scheme. 
+        ///     The concept scheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ConceptSchemeObjectCore(IConceptSchemeMutableObject conceptScheme)
             : base(conceptScheme)
@@ -110,7 +96,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
-		
 
             try
             {
@@ -136,15 +121,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
         /// </summary>
         /// <param name="conceptScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ConceptSchemeObjectCore(ConceptSchemeType conceptScheme)
             : base(conceptScheme, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme))
@@ -190,31 +176,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
         /// </summary>
         /// <param name="conceptScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public ConceptSchemeObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptSchemeType conceptScheme)
+        public ConceptSchemeObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeType conceptScheme)
             : base(
                 conceptScheme, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                conceptScheme.validTo, 
-                conceptScheme.validFrom, 
-                conceptScheme.version, 
-                CreateTertiary(conceptScheme.isFinal), 
-                conceptScheme.agencyID, 
-                conceptScheme.id, 
-                conceptScheme.uri, 
-                conceptScheme.Name, 
-                conceptScheme.Description, 
-                CreateTertiary(conceptScheme.isExternalReference), 
-                conceptScheme.Annotations)
+                conceptScheme.PassNoNull("conceptScheme").validTo, 
+                conceptScheme.PassNoNull("conceptScheme").validFrom, 
+                conceptScheme.PassNoNull("conceptScheme").version, 
+                CreateTertiary(conceptScheme.PassNoNull("conceptScheme").isFinal), 
+                conceptScheme.PassNoNull("conceptScheme").agencyID, 
+                conceptScheme.PassNoNull("conceptScheme").id, 
+                conceptScheme.PassNoNull("conceptScheme").uri, 
+                conceptScheme.PassNoNull("conceptScheme").Name, 
+                conceptScheme.PassNoNull("conceptScheme").Description, 
+                CreateTertiary(conceptScheme.PassNoNull("conceptScheme").isExternalReference), 
+                conceptScheme.PassNoNull("conceptScheme").Annotations)
         {
             Log.Debug("Building IConceptSchemeObject from 2.0 SDMX");
             try
@@ -253,18 +240,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class. 
-        ///   Default Scheme
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
+        ///     Default Scheme
         /// </summary>
         /// <param name="concepts">
-        /// The concepts. 
+        ///     The concepts.
         /// </param>
         /// <param name="agencyId">
-        /// The agency Id. 
+        ///     The agency Id.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="concepts"/> is <see langword="null" />.</exception>
         public ConceptSchemeObjectCore(IList<ConceptType> concepts, string agencyId)
             : base(
-                null, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
                 null, 
                 null, 
@@ -278,6 +265,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (concepts == null)
+            {
+                throw new ArgumentNullException("concepts");
+            }
+
             Log.Debug("Building IConceptSchemeObject from Stand Alone 2.0 Concepts");
             try
             {
@@ -285,7 +277,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 {
                     if (!currentItem.agencyID.Equals(this.AgencyId))
                     {
-                        var sb = new StringBuilder("Attempting to create Default Concept Scheme from v1.0 List of concepts, and was provided with ");
+                        var sb =
+                            new StringBuilder(
+                                "Attempting to create Default Concept Scheme from v1.0 List of concepts, and was provided with ");
                         sb.Append("a concept that reference different agency reference ('");
                         sb.Append(currentItem.agencyID);
                         sb.Append("') to the scheme agency ('");
@@ -330,19 +324,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class. 
-        ///   Default Scheme
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
+        ///     Default Scheme
         /// </summary>
         /// <param name="agencyId">
-        /// The agency Id. 
+        ///     The agency Id.
         /// </param>
         /// <param name="concepts">
-        /// The concepts. 
+        ///     The concepts.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="concepts"/> is <see langword="null" />.</exception>
         public ConceptSchemeObjectCore(
-            string agencyId, IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptType> concepts)
+            string agencyId, 
+            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType> concepts)
             : base(
-                null, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
                 null, 
                 null, 
@@ -356,14 +351,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (concepts == null)
+            {
+                throw new ArgumentNullException("concepts");
+            }
+
             Log.Debug("Building IConceptSchemeObject from 1.0 SDMX");
             try
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptType currentItem in concepts)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType currentItem in concepts)
                 {
                     if (!currentItem.agency.Equals(this.AgencyId))
                     {
-                        var sb = new StringBuilder("Attempting to create Default Concept Scheme from v1.0 List of concepts, and was provided with ");
+                        var sb =
+                            new StringBuilder(
+                                "Attempting to create Default Concept Scheme from v1.0 List of concepts, and was provided with ");
                         sb.Append("a concept that reference different agency reference ('");
                         sb.Append("') to the scheme agency ('");
                         sb.Append(this.AgencyId);
@@ -404,16 +406,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private ConceptSchemeObjectCore(IConceptSchemeObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -421,12 +423,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             Log.Debug("Stub IConceptSchemeObject Built");
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets a value indicating whether default scheme.
+        ///     Gets a value indicating whether default scheme.
         /// </summary>
         public bool DefaultScheme
         {
@@ -437,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IConceptSchemeMutableObject MutableInstance
         {
@@ -447,12 +445,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
-        #endregion
-
-        #region Properties
-
         /// <summary>
-        ///   Gets the default name.
+        ///     Gets the default name.
         /// </summary>
         private static IList<TextType> DefaultName
         {
@@ -466,26 +460,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -496,34 +486,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        /// The get stub.
+        ///     Get item by id.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns>
+        ///     Returns the concept by id, or null if there is no concept with the given id
+        /// </returns>
+        public IConceptObject GetItemById(string id)
+        {
+            if (this._itemById == null || this._itemById.Count == 0)
+            {
+                this._itemById = new Dictionary<string, IConceptObject>();
+                foreach (IConceptObject currentConcept in this.Items)
+                {
+                    this._itemById.Add(currentConcept.Id, currentConcept);
+                }
+            }
+
+            return this._itemById[id];
+        }
+
+        /// <summary>
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IConceptSchemeObject"/> . 
+        ///     The <see cref="IConceptSchemeObject" /> .
         /// </returns>
         public override IConceptSchemeObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new ConceptSchemeObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
@@ -532,41 +536,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        /// Get item by id.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        public IConceptObject GetItemById(string id)
-        {
-            if (itemById == null || itemById.Count == 0)
-            {
-                itemById = new Dictionary<string, IConceptObject>();
-                foreach (IConceptObject currentConcept in base.Items)
-                {
-                    itemById.Add(currentConcept.Id, currentConcept);
-                }
-            }
-
-            return itemById[id];
-        }
-
-        /// <summary>
-        /// The i get concept.
+        ///     The i get concept.
         /// </summary>
         /// <param name="concepts">
-        /// The concepts. 
+        ///     The concepts.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="IConceptObject"/> . 
+        ///     The <see cref="IConceptObject" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        private IConceptObject IGetConcept(IList<IConceptObject> concepts, string id)
+        private IConceptObject GetConcept(IList<IConceptObject> concepts, string id)
         {
             foreach (IConceptObject current in concepts)
             {
@@ -580,12 +564,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        /// Recurses the map checking the children of each child, if one of the children is the parent code, then an excetpion is thrown
+        ///     Recurses the map checking the children of each child, if one of the children is the parent code, then an excetpion
+        ///     is thrown
         /// </summary>
-        /// <param name="children">Set of children object.
+        /// <param name="children">
+        ///     Set of children object.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="parentChildMap">Parent list. </param>
         private void RecurseParentMap(
@@ -609,7 +595,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -620,8 +606,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 if (!this.Version.Equals(ConceptSchemeObject.DefaultSchemeVersion))
                 {
                     throw new SdmxSemmanticException(
-                        ExceptionCode.FailValidation,
-                        ConceptSchemeObject.DefaultSchemeId + " can only be version " + ConceptSchemeObject.DefaultSchemeVersion);
+                        ExceptionCode.FailValidation, 
+                        ConceptSchemeObject.DefaultSchemeId + " can only be version "
+                        + ConceptSchemeObject.DefaultSchemeVersion);
                 }
 
                 if (this.IsFinal.IsTrue)
@@ -648,7 +635,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     {
                         if (!string.IsNullOrWhiteSpace(concept.ParentConcept))
                         {
-                            IConceptObject parent = this.IGetConcept(this.Items, concept.ParentConcept);
+                            IConceptObject parent = this.GetConcept(this.Items, concept.ParentConcept);
                             ISet<IConceptObject> children;
                             if (parentChildMap.ContainsKey(parent))
                             {
@@ -665,9 +652,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                             if (parentChildMap.TryGetValue(concept, out childSet))
                             {
                                 // Check that the parent code is not directly or indirectly a child of the code it is parenting
-                                this.RecurseParentMap(childSet, parent, parentChildMap);    
+                                this.RecurseParentMap(childSet, parent, parentChildMap);
                             }
-                            
                         }
                     }
                     catch (SdmxSemmanticException ex)
@@ -682,10 +668,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
     }
 }

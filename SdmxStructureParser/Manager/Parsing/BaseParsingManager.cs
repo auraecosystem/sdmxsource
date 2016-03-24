@@ -1,39 +1,36 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="BaseParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
+    using System;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>
@@ -41,16 +38,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     /// </summary>
     public abstract class BaseParsingManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(BaseParsingManager));
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     If set to a value other than <see cref="MessageEnumType.Null" />, this message type will be assumed for all input
@@ -62,10 +53,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </summary>
         private readonly SdmxSchemaEnumType _sdmxSchema;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="BaseParsingManager" /> class.
         /// </summary>
@@ -75,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="BaseParsingManager" /> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        ///     The sdmx schema.
         /// </param>
         protected BaseParsingManager(SdmxSchemaEnumType sdmxSchema)
             : this(sdmxSchema, MessageEnumType.Null)
@@ -86,13 +73,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="BaseParsingManager" /> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        ///     The sdmx schema.
         /// </param>
         /// <param name="messageType">
-        /// The message Type.
+        ///     The message Type.
         /// </param>
         protected BaseParsingManager(SdmxSchemaEnumType sdmxSchema, MessageEnumType messageType)
         {
@@ -100,18 +87,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             this._messageType = messageType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets message type, if set from the constructor otherwise from the <paramref name="dataLocation"/>
+        ///     Gets message type, if set from the constructor otherwise from the <paramref name="dataLocation" />
         /// </summary>
         /// <param name="dataLocation">
-        /// The data location.
+        ///     The data location.
         /// </param>
         /// <returns>
-        /// The <see cref="MessageEnumType"/>.
+        ///     The <see cref="MessageEnumType" />.
         /// </returns>
         protected virtual MessageEnumType GetMessageType(IReadableDataLocation dataLocation)
         {
@@ -135,16 +118,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Gets schema version, if set from the constructor otherwise from the <paramref name="dataLocation"/>
+        ///     Gets schema version, if set from the constructor otherwise from the <paramref name="dataLocation" />
         /// </summary>
         /// <param name="dataLocation">
-        /// The data location.
+        ///     The data location.
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxSchemaEnumType"/>.
+        ///     The <see cref="SdmxSchemaEnumType" />.
         /// </returns>
-        protected virtual SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation dataLocation)
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        protected virtual SdmxSchemaEnumType GetSchemaVersion([ValidatedNotNull]IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             SdmxSchemaEnumType schemaVersion = this._sdmxSchema == SdmxSchemaEnumType.Null
                                                    ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
                                                    : this._sdmxSchema;
@@ -160,7 +149,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
             return schemaVersion;
         }
-
-        #endregion
     }
 }

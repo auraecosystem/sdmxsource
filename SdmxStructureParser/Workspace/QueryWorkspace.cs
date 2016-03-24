@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryWorkspace.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -39,7 +33,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     /// </summary>
     public class QueryWorkspace : IQueryWorkspace
     {
-        #region Fields
+        /// <summary>
+        ///     The complex structure query.
+        /// </summary>
+        private readonly IComplexStructureQuery _complexStructureQuery;
 
         /// <summary>
         ///     The provision references.
@@ -62,22 +59,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         private readonly IList<IStructureReference> _simpleStructureQueries;
 
         /// <summary>
-        ///     The complex structure query.
-        /// </summary>
-        private IComplexStructureQuery _complexStructureQuery;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="QueryWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="QueryWorkspace" /> class.
         /// </summary>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="resolveReferences0">
-        /// The resolve references 0.
+        ///     The resolve references 0.
         /// </param>
         public QueryWorkspace(IStructureReference structureReference, bool resolveReferences0)
         {
@@ -86,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="QueryWorkspace" /> class.
         /// </summary>
         /// <param name="complexStructureQuery">
-        /// The complex structure reference.
+        ///     The complex structure reference.
         /// </param>
         public QueryWorkspace(IComplexStructureQuery complexStructureQuery)
         {
@@ -97,24 +85,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="QueryWorkspace" /> class.
         /// </summary>
         /// <param name="provisionReferences0">
-        /// The provision references 0.
+        ///     The provision references 0.
         /// </param>
         /// <param name="registrationReferences1">
-        /// The registration references 1.
+        ///     The registration references 1.
         /// </param>
         /// <param name="structureReferences">
-        /// The structure references.
+        ///     The structure references.
         /// </param>
         /// <param name="resolveReferences2">
-        /// The resolve references 2.
+        ///     The resolve references 2.
         /// </param>
         public QueryWorkspace(
-            IStructureReference provisionReferences0,
-            IStructureReference registrationReferences1,
-            IList<IStructureReference> structureReferences,
+            IStructureReference provisionReferences0, 
+            IStructureReference registrationReferences1, 
+            IList<IStructureReference> structureReferences, 
             bool resolveReferences2)
         {
             this._provisionReferences = provisionReferences0;
@@ -123,9 +111,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             this._resolveReferences = resolveReferences2;
         }
 
-        #endregion
-
-        #region Public Properties
+        /// <summary>
+        /// Gets a ComplexStructureQuery
+        /// </summary>
+        /// <value>The complex structure query.</value>
+        public IComplexStructureQuery ComplexStructureQuery
+        {
+            get
+            {
+                return this._complexStructureQuery;
+            }
+        }
 
         /// <summary>
         ///     Gets the provision references.
@@ -135,14 +131,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             get
             {
                 return this._provisionReferences;
-            }
-        }
-
-        public IComplexStructureQuery ComplexStructureQuery
-        {
-            get
-            {
-                return this._complexStructureQuery;
             }
         }
 
@@ -179,10 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     The has provision queries.
         /// </summary>
@@ -215,7 +199,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             return this._simpleStructureQueries != null && this._simpleStructureQueries.Count > 0;
         }
-
-        #endregion
     }
 }

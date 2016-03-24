@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,16 +37,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// </summary>
     public class ConstraintAssembler : MaintainableAssembler, IAssembler<ConstraintType, IConstraintObject>
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
         public virtual void Assemble(ConstraintType assembleInto, IConstraintObject assembleFrom)
         {
@@ -104,25 +96,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     metadataType = new MetadataKeySetType();
                     assembleInto.MetadataKeySet.Add(metadataType);
                 }
+
                 BuildDataKeySet(metadataType, assembleFrom.ExcludedMetadataKeys, false);
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build <paramref name="outputKeySetType"/> from <paramref name="input"/>.
+        ///     Build <paramref name="outputKeySetType" /> from <paramref name="input" />.
         /// </summary>
         /// <param name="outputKeySetType">
-        /// The output key set type.
+        ///     The output key set type.
         /// </param>
         /// <param name="input">
-        /// The input.
+        ///     The input.
         /// </param>
         /// <param name="included">
-        /// The included.
+        ///     The included.
         /// </param>
         private static void BuildDataKeySet(KeySetType outputKeySetType, IConstraintDataKeySet input, bool included)
         {
@@ -147,35 +136,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Build constraint attachment.
+        /// Sets the data sources.
         /// </summary>
-        /// <param name="type">
-        /// The type.
-        /// </param>
-        /// <param name="bean">
-        /// The bean.
-        /// </param>
-        private void BuildConstraintAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private static void SetDataSources(ConstraintAttachmentType type, IConstraintAttachment bean)
         {
-            if (bean.DataOrMetadataSetReference != null)
-            {
-                var refType = new SetReferenceType();
-                if (bean.DataOrMetadataSetReference.IsDataSetReference)
-                {
-                    type.DataSet.Add(refType);
-                }
-                else
-                {
-                    type.MetadataSet.Add(refType);
-                }
-
-                refType.ID = bean.DataOrMetadataSetReference.SetId;
-                refType.DataProvider = new DataProviderReferenceType();
-                var dataProviderRefType = new DataProviderRefType();
-                refType.DataProvider.SetTypedRef(dataProviderRefType);
-                this.SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
-            }
-
             if (bean.DataSources != null)
             {
                 /* foreach */
@@ -211,74 +177,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     }
                 }
             }
-
-            ICrossReference attachment = null;
-            var attached = SdmxStructureEnumType.Null;
-
-            /* foreach */
-            foreach (ICrossReference currentRef in bean.StructureReference)
-            {
-                switch (currentRef.TargetReference.EnumType)
-                {
-                    case SdmxStructureEnumType.DataProvider:
-                        if (attached == SdmxStructureEnumType.Null)
-                        {
-                            attached = currentRef.TargetReference.EnumType;
-                            attachment = currentRef;
-                        }
-
-                        break;
-                    case SdmxStructureEnumType.Dsd:
-                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider)
-                        {
-                            attached = currentRef.TargetReference.EnumType;
-                            attachment = currentRef;
-                        }
-
-                        break;
-                    case SdmxStructureEnumType.Msd:
-                        break;
-                    case SdmxStructureEnumType.Dataflow:
-                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider
-                            || attached == SdmxStructureEnumType.Dsd)
-                        {
-                            attached = currentRef.TargetReference.EnumType;
-                            attachment = currentRef;
-                        }
-
-                        break;
-                    case SdmxStructureEnumType.MetadataFlow:
-                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider)
-                        {
-                            attached = currentRef.TargetReference.EnumType;
-                            attachment = currentRef;
-                        }
-
-                        break;
-                    case SdmxStructureEnumType.ProvisionAgreement:
-                        attached = currentRef.TargetReference.EnumType;
-                        attachment = currentRef;
-                        break;
-                    default:
-                        continue;
-                }
-                AddAttachment(type, attached, attachment);
-            }
         }
 
         /// <summary>
-        /// Adds constraint attachment.
+        ///     Adds constraint attachment.
         /// </summary>
         /// <param name="type">
-        /// The constraint attachment type.
+        ///     The constraint attachment type.
         /// </param>
         /// <param name="attachedTo">
-        /// The type of the destination to attach to.
+        ///     The type of the destination to attach to.
         /// </param>
         /// <param name="attachment">
-        /// The attachment.
+        ///     The attachment.
         /// </param>
-        private void AddAttachment(ConstraintAttachmentType type, SdmxStructureEnumType attachedTo, ICrossReference attachment)
+        private void AddAttachment(
+            ConstraintAttachmentType type, 
+            SdmxStructureEnumType attachedTo, 
+            ICrossReference attachment)
         {
             switch (attachedTo)
             {
@@ -345,6 +261,109 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Build constraint attachment.
+        /// </summary>
+        /// <param name="type">
+        ///     The type.
+        /// </param>
+        /// <param name="bean">
+        ///     The bean.
+        /// </param>
+        private void BuildConstraintAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
+            this.SetDataOrMetadataReference(type, bean);
+
+            SetDataSources(type, bean);
+
+            this.SetAttachment(type, bean);
+        }
+
+        /// <summary>
+        /// Sets the attachment.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private void SetAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
+            ICrossReference attachment = null;
+            var attached = SdmxStructureEnumType.Null;
+
+            foreach (ICrossReference currentRef in bean.StructureReference)
+            {
+                switch (currentRef.TargetReference.EnumType)
+                {
+                    case SdmxStructureEnumType.DataProvider:
+                        if (attached == SdmxStructureEnumType.Null)
+                        {
+                            attached = currentRef.TargetReference.EnumType;
+                            attachment = currentRef;
+                        }
+
+                        break;
+                    case SdmxStructureEnumType.Dsd:
+                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider)
+                        {
+                            attached = currentRef.TargetReference.EnumType;
+                            attachment = currentRef;
+                        }
+
+                        break;
+                    case SdmxStructureEnumType.Msd:
+                        break;
+                    case SdmxStructureEnumType.Dataflow:
+                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider || attached == SdmxStructureEnumType.Dsd)
+                        {
+                            attached = currentRef.TargetReference.EnumType;
+                            attachment = currentRef;
+                        }
+
+                        break;
+                    case SdmxStructureEnumType.MetadataFlow:
+                        if (attached == SdmxStructureEnumType.Null || attached == SdmxStructureEnumType.DataProvider)
+                        {
+                            attached = currentRef.TargetReference.EnumType;
+                            attachment = currentRef;
+                        }
+
+                        break;
+                    case SdmxStructureEnumType.ProvisionAgreement:
+                        attached = currentRef.TargetReference.EnumType;
+                        attachment = currentRef;
+                        break;
+                    default:
+                        continue;
+                }
+
+                this.AddAttachment(type, attached, attachment);
+            }
+        }
+
+        /// <summary>
+        /// Sets the data or metadata reference.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="bean">The bean.</param>
+        private void SetDataOrMetadataReference(ConstraintAttachmentType type, IConstraintAttachment bean)
+        {
+            if (bean.DataOrMetadataSetReference != null)
+            {
+                var refType = new SetReferenceType();
+                if (bean.DataOrMetadataSetReference.IsDataSetReference)
+                {
+                    type.DataSet.Add(refType);
+                }
+                else
+                {
+                    type.MetadataSet.Add(refType);
+                }
+
+                refType.ID = bean.DataOrMetadataSetReference.SetId;
+                refType.DataProvider = new DataProviderReferenceType();
+                var dataProviderRefType = new DataProviderRefType();
+                refType.DataProvider.SetTypedRef(dataProviderRefType);
+                this.SetReference(dataProviderRefType, bean.DataOrMetadataSetReference.DataSetReference);
+            }
+        }
     }
 }

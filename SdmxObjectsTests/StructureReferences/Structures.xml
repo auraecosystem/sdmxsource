@@ -34,16 +34,16 @@
           <Ref id="HC01" version="1.0" agencyID="ESTAT" package="datastructure" class="DataStructure" xmlns="" />
         </Structure>
       </Dataflow>
-	  <structure:Dataflow id="DEMO_TOT" agencyID="ESTAT" version="1.0">
-   			<common:Name xml:lang="en">Demography totals</common:Name>
-   			<structure:Structure>
-   				<Ref id="DEMOGRAPHY" agencyID="ESTAT" version="1.0"/>
-   			</structure:Structure>
-   		</structure:Dataflow>
+        <structure:Dataflow id="DEMO_TOT" agencyID="ESTAT" version="1.0">
+            <common:Name xml:lang="en">Demography totals</common:Name>
+            <structure:Structure>
+                <Ref id="DEMOGRAPHY" agencyID="ESTAT" version="1.0" xmlns=""/>
+            </structure:Structure>
+        </structure:Dataflow>
     </Dataflows>
-	  <str:CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
-      <str:CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
-        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A category scheme of Eurostat's dataflows</Name>
+    <str:CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+        <str:CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
+            <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A category scheme of Eurostat's dataflows</Name>
         <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A scheme to group dataflows used by Eurostat. At this version contains all STS related dataflows.</Description>
         <str:Category id="14" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14">
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Name>

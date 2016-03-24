@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProcessObjectCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,50 +36,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The process object core.
+    ///     The process object core.
     /// </summary>
     [Serializable]
     public class ProcessObjectCore : MaintainableObjectCore<IProcessObject, IProcessMutableObject>, IProcessObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(ProcessObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _process steps.
+        ///     The _process steps.
         /// </summary>
         private readonly IList<IProcessStepObject> _processSteps;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessObjectCore" /> class.
         /// </summary>
         /// <param name="processMutableObject">
-        /// The iprocess. 
+        ///     The iprocess.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProcessObjectCore(IProcessMutableObject processMutableObject)
             : base(processMutableObject)
@@ -127,15 +106,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessObjectCore" /> class.
         /// </summary>
         /// <param name="process">
-        /// The process. 
+        ///     The process.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProcessObjectCore(ProcessType process)
             : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
@@ -177,39 +157,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessObjectCore" /> class.
         /// </summary>
         /// <param name="process">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public ProcessObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ProcessType process)
-            : base(
-                process, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
-                process.validTo, 
-                process.validFrom, 
-                process.version, 
-                CreateTertiary(process.isFinal), 
-                process.agencyID, 
-                process.id, 
-                process.uri, 
-                process.Name, 
-                process.Description, 
-                CreateTertiary(process.isExternalReference), 
-                process.Annotations)
+        /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
+        public ProcessObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessType process)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
+                process.PassNoNull("process").validTo, 
+                process.PassNoNull("process").validFrom, 
+                process.PassNoNull("process").version, 
+                CreateTertiary(process.PassNoNull("process").isFinal), 
+                process.PassNoNull("process").agencyID, 
+                process.PassNoNull("process").id, 
+                process.PassNoNull("process").uri, 
+                process.PassNoNull("process").Name, 
+                process.PassNoNull("process").Description, 
+                CreateTertiary(process.PassNoNull("process").isExternalReference), 
+                process.PassNoNull("process").Annotations)
         {
+            if (process == null)
+            {
+                throw new ArgumentNullException("process");
+            }
+
             this._processSteps = new List<IProcessStepObject>();
             Log.Debug("Building IProcessObject from 2.0 SDMX");
             try
             {
                 if (process.ProcessStep != null)
                 {
-                    foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ProcessStepType processStep in
+                    foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType processStep in
                         process.ProcessStep)
                     {
                         this._processSteps.Add(new ProcessStepCore(this, processStep));
@@ -241,16 +226,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private ProcessObjectCore(IProcessObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -259,15 +244,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             Log.Debug("Stub IProcessObject Built");
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IProcessMutableObject MutableInstance
         {
@@ -278,18 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the process steps.
+        ///     Gets the process steps.
         /// </summary>
         public virtual IList<IProcessStepObject> ProcessSteps
         {
@@ -299,23 +266,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProcessObject)sdmxObject;
@@ -324,47 +302,58 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
             return false;
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IProcessObject"/> . 
+        ///     The <see cref="IProcessObject" /> .
         /// </returns>
         public override IProcessObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new ProcessObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
+        /// <summary>
+        ///     Get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._processSteps, composites);
+            return composites;
+        }
 
         /// <summary>
-        /// The populate process step sets.
+        ///     The populate process step sets.
         /// </summary>
         /// <param name="processSteps0">
-        /// The process steps 0. 
+        ///     The process steps 0.
         /// </param>
         /// <param name="processStepIds">
-        /// The process step ids. 
+        ///     The process step ids.
         /// </param>
         /// <param name="processStepReferences">
-        /// The process step references. 
+        ///     The process step references.
         /// </param>
         private static void PopulateProcessStepSets(
-            IList<IProcessStepObject> processSteps0, ISet<string> processStepIds, ISet<string> processStepReferences)
+            IList<IProcessStepObject> processSteps0, 
+            ISet<string> processStepIds, 
+            ISet<string> processStepReferences)
         {
             var stack = new Stack<IList<IProcessStepObject>>();
             stack.Push(processSteps0);
@@ -385,7 +374,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -407,20 +396,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES		                     //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-      
-       /// <summary>
-       ///   Get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal()
-       {
-    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
-          base.AddToCompositeSet(this._processSteps, composites);
-          return composites;
-       }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
     }
 }

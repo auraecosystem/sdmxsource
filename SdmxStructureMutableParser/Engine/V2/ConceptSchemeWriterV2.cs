@@ -1,34 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeWriterV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
+    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -45,46 +40,42 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class ConceptSchemeWriterV2 : StructureWriterBaseV2, IMutableWriter
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public ConceptSchemeWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Write.the specified <paramref name="structure"/>
+        ///     Write.the specified <paramref name="structure" />
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structure"/> is <see langword="null" />.</exception>
         public void Write(IMutableObjects structure)
         {
+            if (structure == null)
+            {
+                throw new ArgumentNullException("structure");
+            }
+
             this.WriteConcepts(structure.ConceptSchemes);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Write the element Concept using the given IConceptMutableObject object
+        ///     Write the element Concept using the given IConceptMutableObject object
         /// </summary>
         /// <param name="item">
-        /// The IConceptMutableObject object to write
+        ///     The IConceptMutableObject object to write
         /// </param>
         private void WriteConcept(IConceptMutableObject item)
         {
@@ -108,9 +99,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (representation != null)
             {
                 this.TryWriteAttribute(
-                    AttributeNameTable.coreRepresentation, representation.MaintainableReference.MaintainableId);
+                    AttributeNameTable.coreRepresentation, 
+                    representation.MaintainableReference.MaintainableId);
                 this.TryWriteAttribute(
-                    AttributeNameTable.coreRepresentationAgency, representation.MaintainableReference.AgencyId);
+                    AttributeNameTable.coreRepresentationAgency, 
+                    representation.MaintainableReference.AgencyId);
 
                 ////TryWriteAttribute(AttributeNameTable.coreRepresentationVersion, item.CoreRepresentation.Representation.MaintainableReference.Version);
             }
@@ -127,10 +120,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the concept schemes inside the <paramref name="conceptSchemes"/>
+        ///     Write the concept schemes inside the <paramref name="conceptSchemes" />
         /// </summary>
         /// <param name="conceptSchemes">
-        /// The <see cref="IConceptSchemeMutableObject"/> collection
+        ///     The <see cref="IConceptSchemeMutableObject" /> collection
         /// </param>
         private void WriteConcepts(IEnumerable<IConceptSchemeMutableObject> conceptSchemes)
         {
@@ -149,7 +142,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             this.WriteEndElement();
         }
-
-        #endregion
     }
 }

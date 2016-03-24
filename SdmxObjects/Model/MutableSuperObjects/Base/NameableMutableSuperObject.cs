@@ -1,121 +1,155 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
+// -----------------------------------------------------------------------
+// <copyright file="NameableMutableSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-02-16
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
-    /// <summary>
-    /// NameableMutableSuperObject
-    /// </summary>
-    public class NameableMutableSuperObject : IdentifiableMutableObject,INameableMutableSuperObject {
+    using System;
+    using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Attributes;
+
+    /// <summary>
+    ///     NameableMutableSuperObject class
+    /// </summary>
+    public class NameableMutableSuperObject : IdentifiableMutableObject, INameableMutableSuperObject
+    {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="NameableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public NameableMutableSuperObject(INameableSuperObject identifiable):base(identifiable) {
-            //HACK This is a hack
-            Descriptions = new List<ITextTypeWrapperMutableObject>();
-            Names = new List<ITextTypeWrapperMutableObject>();
-            if(identifiable.Descriptions != null) {
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        public NameableMutableSuperObject(INameableSuperObject identifiable)
+            : base(identifiable)
+        {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
 
+            // HACK This is a hack
+            this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+            this.Names = new List<ITextTypeWrapperMutableObject>();
+            if (identifiable.Descriptions != null)
+            {
                 foreach (var culture in identifiable.Descriptions.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore
-                    {
-                        Locale = culture.TwoLetterISOLanguageName,
-                        Value = identifiable.Descriptions[culture]
-                    };
-                    Descriptions.Add(mBean);
+                    var mmean = new TextTypeWrapperMutableCore
+                                    {
+                                        Locale = culture.TwoLetterISOLanguageName, 
+                                        Value = identifiable.Descriptions[culture]
+                                    };
+                    this.Descriptions.Add(mmean);
                 }
             }
-            if(identifiable.Names != null) {
 
+            if (identifiable.Names != null)
+            {
                 foreach (var cultureInfo in identifiable.Names.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore
-                    {
-                        Locale = cultureInfo.TwoLetterISOLanguageName,
-                        Value = identifiable.Names[cultureInfo]
-                    };
-                    Names.Add(mBean);
+                    var mbean = new TextTypeWrapperMutableCore
+                                    {
+                                        Locale = cultureInfo.TwoLetterISOLanguageName, 
+                                        Value = identifiable.Names[cultureInfo]
+                                    };
+                    this.Names.Add(mbean);
                 }
             }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="NameableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public NameableMutableSuperObject(INameableObject identifiable) : base(identifiable) {
-            if(identifiable.Description != null) {
-                Descriptions = new List<ITextTypeWrapperMutableObject>();
-                Names = new List<ITextTypeWrapperMutableObject>();
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        public NameableMutableSuperObject([ValidatedNotNull]INameableObject identifiable)
+            : base(identifiable)
+        {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
+            if (identifiable.Description != null)
+            {
+                this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+                this.Names = new List<ITextTypeWrapperMutableObject>();
 
                 foreach (var textTypeWrapper in identifiable.Descriptions)
                 {
-                    Descriptions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    this.Descriptions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
             }
-            if(identifiable.Name != null) {
+
+            if (identifiable.Name != null)
+            {
                 foreach (var textTypeWrapper in identifiable.Names)
                 {
-                    Names.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    this.Names.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
-            }	
+            }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NameableMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="NameableMutableSuperObject" /> class.
         /// </summary>
-        public NameableMutableSuperObject() {
-            Descriptions = new List<ITextTypeWrapperMutableObject>();
-            Names = new List<ITextTypeWrapperMutableObject>();
+        public NameableMutableSuperObject()
+        {
+            this.Descriptions = new List<ITextTypeWrapperMutableObject>();
+            this.Names = new List<ITextTypeWrapperMutableObject>();
         }
-	
-        public string Name {
+
+        /// <summary>
+        ///     Gets the descriptions.
+        /// </summary>
+        public IList<ITextTypeWrapperMutableObject> Descriptions { get; private set; }
+
+        /// <summary>
+        ///     Gets the name.
+        /// </summary>
+        /// <value>
+        ///     The name.
+        /// </value>
+        public string Name
+        {
             get
             {
-                if (Names != null && Names.Count > 0)
+                if (this.Names != null && this.Names.Count > 0)
                 {
-                    return Names[0].Value;
+                    return this.Names[0].Value;
                 }
+
                 return null;
             }
         }
 
-        public IList<ITextTypeWrapperMutableObject> Descriptions { get; private set; }
+        /// <summary>
+        ///     Gets the names.
+        /// </summary>
         public IList<ITextTypeWrapperMutableObject> Names { get; private set; }
     }
 }

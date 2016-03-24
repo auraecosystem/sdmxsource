@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReportPeriodTargetCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -33,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
@@ -46,64 +39,54 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using ReportPeriodTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.ReportPeriodTarget;
 
     /// <summary>
-    ///   The report period target core.
+    ///     The report period target core.
     /// </summary>
-    [Serializable]
     public class ReportPeriodTargetCore : IdentifiableCore, IReportPeriodTarget
     {
-        #region Fields
-
         /// <summary>
-        ///   The end time.
+        ///     The end time.
         /// </summary>
-        private readonly ISdmxDate endTime;
+        private readonly ISdmxDate _endTime;
 
         /// <summary>
-        ///   The start time.
+        ///     The start time.
         /// </summary>
-        private readonly ISdmxDate startTime;
+        private readonly ISdmxDate _startTime;
 
         /// <summary>
-        ///   The text type.
+        ///     The text type.
         /// </summary>
-        private readonly TextType textType;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
+        private readonly TextType _textType;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportPeriodTargetCore"/> class.
+        ///     Initializes a new instance of the <see cref="ReportPeriodTargetCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ReportPeriodTargetCore(IIdentifiableObject parent, IReportPeriodTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            this._textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
             if (itemMutableObject.StartTime != null)
             {
-                this.startTime = new SdmxDateCore(itemMutableObject.StartTime, TimeFormatEnumType.DateTime);
+                this._startTime = new SdmxDateCore(itemMutableObject.StartTime, TimeFormatEnumType.DateTime);
             }
 
             if (itemMutableObject.EndTime != null)
             {
-                this.endTime = new SdmxDateCore(itemMutableObject.EndTime, TimeFormatEnumType.DateTime);
+                this._endTime = new SdmxDateCore(itemMutableObject.EndTime, TimeFormatEnumType.DateTime);
             }
 
             if (itemMutableObject.TextType != null)
             {
-                this.textType = itemMutableObject.TextType;
+                this._textType = itemMutableObject.TextType;
             }
 
             try
@@ -121,22 +104,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportPeriodTargetCore"/> class.
+        ///     Initializes a new instance of the <see cref="ReportPeriodTargetCore" /> class.
         /// </summary>
         /// <param name="reportPeriodTargetType">
-        /// The report period target type. 
+        ///     The report period target type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         protected internal ReportPeriodTargetCore(ReportPeriodTargetType reportPeriodTargetType, IMetadataTarget parent)
             : base(
-                reportPeriodTargetType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportPeriodTarget), parent)
+                reportPeriodTargetType, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportPeriodTarget), 
+                parent)
         {
-            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            this._textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
             if (reportPeriodTargetType.LocalRepresentation != null)
             {
                 RepresentationType repType = reportPeriodTargetType.LocalRepresentation;
@@ -144,17 +129,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (repType.TextFormat.startTime != null)
                     {
-                        this.startTime = new SdmxDateCore(repType.TextFormat.startTime.ToString());
+                        this._startTime = new SdmxDateCore(repType.TextFormat.startTime.ToString());
                     }
 
                     if (repType.TextFormat.endTime != null)
                     {
-                        this.endTime = new SdmxDateCore(repType.TextFormat.endTime.ToString());
+                        this._endTime = new SdmxDateCore(repType.TextFormat.endTime.ToString());
                     }
 
                     if (repType.TextFormat.textType != null)
                     {
-                        this.textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
+                        this._textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
                     }
                 }
             }
@@ -169,26 +154,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the end time.
+        ///     Gets the end time.
         /// </summary>
         public virtual ISdmxDate EndTime
         {
             get
             {
-                return this.endTime;
+                return this._endTime;
             }
         }
 
         /// <summary>
-        ///   Gets the id.
+        ///     Gets the id.
         /// </summary>
         public override string Id
         {
@@ -199,85 +177,86 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        ///   Gets the start time.
+        ///     Gets the start time.
         /// </summary>
         public virtual ISdmxDate StartTime
         {
             get
             {
-                return this.startTime;
+                return this._startTime;
             }
         }
 
         /// <summary>
-        ///   Gets the text type.
+        ///     Gets the text type.
         /// </summary>
         public virtual TextType TextType
         {
             get
             {
-                return this.textType;
+                return this._textType;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportPeriodTarget)sdmxObject;
-                if (!ObjectUtil.Equivalent(this.startTime, that.StartTime))
+                if (!ObjectUtil.Equivalent(this._startTime, that.StartTime))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.endTime, that.EndTime))
+                if (!ObjectUtil.Equivalent(this._endTime, that.EndTime))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            this.Id = ReportPeriodTarget.FixedId;
-            if (this.startTime != null && this.endTime != null)
+            this.OriginalId = ReportPeriodTarget.FixedId;
+            if (this._startTime != null && this._endTime != null)
             {
-                if (this.startTime.IsLater(this.endTime))
+                if (this._startTime.IsLater(this._endTime))
                 {
                     throw new SdmxSemmanticException("Report Period Target - start time can not be later then end time");
                 }
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

@@ -138,13 +138,13 @@
 	
 	<xs:element name="AttributeWhere" type="AttributeWhereType" substitutionGroup="ComponentWhere">
 		<xs:annotation>
-			<xs:documentation>AttributeWhere is used to query for a data structure definition that contains an attribute meeting the conditions contained in this structure. The attribute can be queried based on its identification, the concept from which it takes its semantic, its attachment level, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>AttributeWhere is used to query for a data structure definition that contains an attribute meeting the conditions contained in this structure. The attribute can be queried based on its identification, the concept from which it takes its semantic, its attachment level, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 	
 	<xs:element name="DimensionWhere" type="DimensionWhereType" substitutionGroup="ComponentWhere">
 		<xs:annotation>
-			<xs:documentation>DimensionWhere is used to query for a data structure definition that contains a dimension meeting the conditions contained in this structure. The dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>DimensionWhere is used to query for a data structure definition that contains a dimension meeting the conditions contained in this structure. The dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 
@@ -156,19 +156,19 @@
 
 	<xs:element name="PrimaryMeasureWhere" type="PrimaryMeasureWhereType" substitutionGroup="ComponentWhere">
 		<xs:annotation>
-			<xs:documentation>PrimaryMeasureWhere is used to query for a data structure definition that contains a primary measure meeting the conditions contained in this structure. The primary measure can be queried based on its identification, the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>PrimaryMeasureWhere is used to query for a data structure definition that contains a primary measure meeting the conditions contained in this structure. The primary measure can be queried based on its identification, the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 
 	<xs:element name="MeasureDimensionWhere" type="MeasureDimensionWhereType" substitutionGroup="ComponentWhere">
 		<xs:annotation>
-			<xs:documentation>MeasureDimensionWhere is used to query for a data structure definition that contains a measure dimension meeting the conditions contained in this structure. The cross-sectional measure can be queried based on its identification, the concept from which it takes its semantic, and the concept scheme it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>MeasureDimensionWhere is used to query for a data structure definition that contains a measure dimension meeting the conditions contained in this structure. The cross-sectional measure can be queried based on its identification, the concept from which it takes its semantic, and the concept scheme it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 	</xs:element>
 
 	<xs:complexType name="AttributeWhereType">
 		<xs:annotation>
-			<xs:documentation>AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>AttributeWhereType describes the structure of an attribute query. An attribute can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="DataStructureComponentWhereType">
@@ -185,7 +185,7 @@
 
 	<xs:complexType name="DimensionWhereType">
 		<xs:annotation>
-			<xs:documentation>DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>DimensionWhereType describes the structure of a dimension query. A dimension can be queried based on its identification, the concept from which it takes its semantic, the role it plays, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:extension base="DataStructureComponentWhereType">
@@ -249,7 +249,7 @@
 	
 	<xs:complexType name="PrimaryMeasureWhereType">
 		<xs:annotation>
-			<xs:documentation>MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as the enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
+			<xs:documentation>MeasureWhereType describes the structure of a measure query. The primary measure can be queried based on the concept from which it takes its semantic, and the code list it uses as The enumeration of its representation. This is an implicit set of "and" parameters, that is the conditions within this must all be met in order to return a match.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:restriction base="DataStructureComponentWhereType">

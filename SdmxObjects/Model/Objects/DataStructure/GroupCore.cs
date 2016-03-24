@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="GroupCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -43,53 +37,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The group core.
+    ///     The group core.
     /// </summary>
     [Serializable]
     public class GroupCore : IdentifiableCore, IGroup
     {
-        #region Fields
-
         /// <summary>
-        ///   The attachment constraint ref.
+        ///     The attachment constraint ref.
         /// </summary>
-        private readonly ICrossReference attachmentConstraintRef;
+        private readonly ICrossReference _attachmentConstraintRef;
 
         /// <summary>
-        ///   The dimension ref.
+        ///     The dimension ref.
         /// </summary>
-        private readonly IList<string> dimensionRef;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly IList<string> _dimensionRef;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
         {
-            this.dimensionRef = new List<string>();
+            this._dimensionRef = new List<string>();
             if (itemMutableObject.AttachmentConstraintRef != null)
             {
-                this.attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
+                this._attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
             }
 
             if (itemMutableObject.DimensionRef != null)
             {
-                this.dimensionRef = new List<string>(itemMutableObject.DimensionRef);
+                this._dimensionRef = new List<string>(itemMutableObject.DimensionRef);
             }
 
             this.ValidateGroupAttributes();
@@ -100,29 +87,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(GroupType group, ISdmxStructure parent)
             : base(group, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), parent)
         {
-            this.dimensionRef = new List<string>();
+            this._dimensionRef = new List<string>();
             if (group.AttachmentConstraint != null)
             {
-                this.attachmentConstraintRef = RefUtil.CreateReference(this, group.AttachmentConstraint);
+                this._attachmentConstraintRef = RefUtil.CreateReference(this, group.AttachmentConstraint);
             }
 
             if (group.GroupDimension != null)
             {
-                this.dimensionRef = new List<string>();
+                this._dimensionRef = new List<string>();
                 foreach (GroupDimension each in group.GroupDimension)
                 {
-                    this.dimensionRef.Add(RefUtil.CreateLocalIdReference(each.DimensionReference));
+                    this._dimensionRef.Add(RefUtil.CreateLocalIdReference(each.DimensionReference));
                 }
             }
 
@@ -134,31 +122,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.GroupType group, ISdmxStructure parent)
+        /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType group, ISdmxStructure parent)
             : base(
-                group, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                group.id, 
+                group.PassNoNull("group").id, 
                 null, 
-                group.Annotations, 
+                group.PassNoNull("group").Annotations, 
                 parent)
         {
-            this.dimensionRef = new List<string>();
+            if (@group == null)
+            {
+                throw new ArgumentNullException("group");
+            }
+
+            this._dimensionRef = new List<string>();
 
             /*
              * We do NOT support Attachment Constraint References in Version 2 since they are essentially useless.
              */
             if (group.DimensionRef != null)
             {
-                this.dimensionRef = new List<string>(group.DimensionRef);
+                this._dimensionRef = new List<string>(group.DimensionRef);
             }
 
             this.ValidateGroupAttributes();
@@ -169,123 +163,132 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.GroupType group, ISdmxStructure parent)
+        /// <exception cref="ArgumentNullException"><paramref name="group"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType group, ISdmxStructure parent)
             : base(
-                group, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                group.id, 
+                group.PassNoNull("group").id, 
                 null, 
-                group.Annotations, 
+                group.PassNoNull("group").Annotations, 
                 parent)
         {
-            this.dimensionRef = new List<string>();
+            if (@group == null)
+            {
+                throw new ArgumentNullException("group");
+            }
+
+            this._dimensionRef = new List<string>();
             if (group.DimensionRef != null)
             {
-                this.dimensionRef = new List<string>(group.DimensionRef);
+                this._dimensionRef = new List<string>(group.DimensionRef);
             }
 
             this.ValidateGroupAttributes();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attachment constraint ref.
+        ///     Gets the attachment constraint ref.
         /// </summary>
         public virtual ICrossReference AttachmentConstraintRef
         {
             get
             {
-                return this.attachmentConstraintRef;
+                return this._attachmentConstraintRef;
             }
         }
 
         /// <summary>
-        ///   Gets the dimension ref.
+        ///     Gets the dimension ref.
         /// </summary>
         public virtual IList<string> DimensionRefs
         {
             get
             {
-                return new List<string>(this.dimensionRef);
+                return new List<string>(this._dimensionRef);
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IGroup)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.dimensionRef, that.DimensionRefs))
+                if (!ObjectUtil.EquivalentCollection(this._dimensionRef, that.DimensionRefs))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.attachmentConstraintRef, that.AttachmentConstraintRef))
+                if (!ObjectUtil.Equivalent(this._attachmentConstraintRef, that.AttachmentConstraintRef))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsIdentifiable(that, includeFinalProperties);
             }
 
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate group attributes.
+        ///     The validate group attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateGroupAttributes()
         {
-            if (this.attachmentConstraintRef == null && (this.dimensionRef == null || this.dimensionRef.Count == 0))
+            if (this._attachmentConstraintRef == null && (this._dimensionRef == null || this._dimensionRef.Count == 0))
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRefs/AttachmentConstraintRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    "Group", 
+                    "DimensionRefs/AttachmentConstraintRef");
             }
 
-            if (this.attachmentConstraintRef != null && this.dimensionRef.Count > 0)
+            if (this._attachmentConstraintRef != null && this._dimensionRef.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRefs", "AttachmentConstraintRef", "Group");
+                    ExceptionCode.ObjectMutuallyExclusive, 
+                    "DimensionRefs", 
+                    "AttachmentConstraintRef", 
+                    "Group");
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
     }
 }

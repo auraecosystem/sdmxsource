@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TestStructureReferenceImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtilTests.
-// 
 //     SdmxSourceUtilTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtilTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtilTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -239,25 +233,18 @@ namespace SdmxSourceUtilTests
         /// <param name="hasChildReference">
         /// The has Child Reference.
         /// </param>
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", 
-            SdmxStructureEnumType.Group, true)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", SdmxStructureEnumType.Dsd, 
-            false)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", 
-            SdmxStructureEnumType.Category, true)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", 
-            SdmxStructureEnumType.Category, true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Group, true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", SdmxStructureEnumType.Dsd, false)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", SdmxStructureEnumType.Category, true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", SdmxStructureEnumType.Category, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code, true)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", 
-            SdmxStructureEnumType.Dsd, false)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, false)]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", 
-            SdmxStructureEnumType.Category, true)]
-        [TestCase(
-            "urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME"
-            , SdmxStructureEnumType.MetadataAttribute, true)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", 
-            SdmxStructureEnumType.Dataflow, false)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category, true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute, 
+            true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", SdmxStructureEnumType.Dataflow, false)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", SdmxStructureEnumType.Agency, true)]
         public void TestStructureReference(string urn, SdmxStructureEnumType expectedResult, bool hasChildReference)
         {
@@ -288,7 +275,7 @@ namespace SdmxSourceUtilTests
         {
             var df = new DataflowMutableCore { AgencyId = "TFFS.ABC", Id = "EXTERNAL_DEBT", Version = "1.0" };
             df.AddName("en", "Test");
-            df.DataStructureRef = new StructureReferenceImpl("TEST_AG","TST", "1.0", SdmxStructureEnumType.Dsd);
+            df.DataStructureRef = new StructureReferenceImpl("TEST_AG", "TST", "1.0", SdmxStructureEnumType.Dsd);
             var impl = new StructureReferenceImpl(urn);
             IDataflowObject immutableInstance = df.ImmutableInstance;
             Assert.AreEqual(expectedResult, impl.IsMatch(immutableInstance));
@@ -309,6 +296,7 @@ namespace SdmxSourceUtilTests
         #endregion
 
         #region Methods
+
         /// <summary>
         /// Gets the unique identifier.
         /// </summary>

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstrainedDataKeyCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -46,37 +40,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The constrained data key core.
+    ///     The constrained data key core.
     /// </summary>
     [Serializable]
     public class ConstrainedDataKeyCore : SdmxStructureCore, IConstrainedDataKey
     {
-        #region Fields
-
         /// <summary>
-        ///   The _key values.
+        ///     The _key values.
         /// </summary>
         private readonly IList<IKeyValue> _keyValues;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstrainedDataKeyCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConstrainedDataKeyCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public ConstrainedDataKeyCore(IConstrainedDataKeyMutableObject mutable, IConstraintDataKeySet parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             this._keyValues = new List<IKeyValue>();
 
             foreach (IKeyValue each in mutable.KeyValues)
@@ -92,20 +83,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstrainedDataKeyCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConstrainedDataKeyCore" /> class.
         /// </summary>
         /// <param name="dataKeyType">
-        /// The data key type. 
+        ///     The data key type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataKeyType"/> is <see langword="null" />.</exception>
         public ConstrainedDataKeyCore(DistinctKeyType dataKeyType, IConstraintDataKeySet parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
         {
+            if (dataKeyType == null)
+            {
+                throw new ArgumentNullException("dataKeyType");
+            }
+
             this._keyValues = new List<IKeyValue>();
 
             foreach (DinstinctKeyValueType componentValueSet in dataKeyType.GetTypedKeyValue<DinstinctKeyValueType>())
@@ -124,15 +121,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the key values.
+        ///     Gets the key values.
         /// </summary>
         public virtual IList<IKeyValue> KeyValues
         {
@@ -142,23 +132,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencySchemeMutable. 
+        ///     The agencySchemeMutable.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -179,35 +168,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Determines whether the specified <see cref="System.Object"/> is equal to the current <see cref="ConstraintDataKeySetCore"/>.
+        ///     Determines whether the specified <see cref="System.Object" /> is equal to the current
+        ///     <see cref="ConstraintDataKeySetCore" />.
         /// </summary>
         /// <returns>
-        /// true if the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:System.Object"/> ; otherwise, false. 
+        ///     true if the specified <see cref="T:System.Object" /> is equal to the current <see cref="T:System.Object" /> ;
+        ///     otherwise, false.
         /// </returns>
         /// <param name="obj">
-        /// The <see cref="T:System.Object"/> to compare with the current <see cref="T:System.Object"/> . 
+        ///     The <see cref="T:System.Object" /> to compare with the current <see cref="T:System.Object" /> .
         /// </param>
         /// <filterpriority>2</filterpriority>
         public override bool Equals(object obj)
         {
-            if (obj == this)
+            if (ReferenceEquals(obj, this))
             {
                 return true;
             }
 
             // Can match another of same type
-            if (!(obj is IConstrainedDataKey))
+            var key = obj as IConstrainedDataKey;
+            if (key == null)
             {
                 return false;
             }
 
-            var other = (IConstrainedDataKey)obj;
-            if (other.KeyValues.Count != this.KeyValues.Count)
+            if (key.KeyValues.Count != this.KeyValues.Count)
             {
                 return false;
             }
 
-            foreach (IKeyValue otherKv in other.KeyValues)
+            foreach (IKeyValue otherKv in key.KeyValues)
             {
                 bool found = false;
 
@@ -230,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   The get hash code.
+        ///     The get hash code.
         /// </summary>
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
@@ -238,26 +229,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return this._keyValues != null ? this._keyValues.GetHashCode() : 0;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The equals.
+        ///     Gets the key value.
         /// </summary>
-        /// <param name="other">
-        /// The other. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> . 
-        /// </returns>
-        protected bool Equals(ConstrainedDataKeyCore other)
+        /// <param name="dimensionId">The dimension identifier.</param>
+        /// <returns>The key value.</returns>
+        public IKeyValue GetKeyValue(string dimensionId)
         {
-            return Equals(this._keyValues, other._keyValues);
+            return this.KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -275,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 idSet.Add(kv.Concept);
-                if (!kv.Code.Equals(ContentConstraintObject.WildcardCode, StringComparison.InvariantCultureIgnoreCase))
+                if (!kv.Code.Equals(ContentConstraintObject.WildcardCode, StringComparison.OrdinalIgnoreCase))
                 {
                     count++;
                 }
@@ -284,15 +267,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     coundWildCard++;
                 }
             }
-            if(count == 1 && coundWildCard == 1)
-                throw new SdmxSemmanticException("Can not define a datakey set with only one code.  Please use Cube Region instead to mark code for inclusion or exclusion");
+
+            if (count == 1 && coundWildCard == 1)
+            {
+                throw new SdmxSemmanticException(
+                    "Can not define a datakey set with only one code.  Please use Cube Region instead to mark code for inclusion or exclusion");
+            }
         }
 
-        public IKeyValue GetKeyValue(string dimensionId)
-        {
-            return this.KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

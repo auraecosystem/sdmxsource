@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="MetadataStructureXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -54,8 +48,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class MetadataStructureXmlBuilder : MaintainableAssembler, 
                                                IBuilder<MetadataStructureType, IMetadataStructureDefinitionObject>
     {
-        #region Fields
-
         /// <summary>
         ///     The component assembler.
         /// </summary>
@@ -67,18 +59,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </summary>
         private readonly DataTypeBuilder _dataTypeBuilder = new DataTypeBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="MetadataStructureType"/>.
+        ///     The <see cref="MetadataStructureType" />.
         /// </returns>
         public virtual MetadataStructureType Build(IMetadataStructureDefinitionObject buildFrom)
         {
@@ -114,48 +102,48 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             return builtObj;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The assemble constraint content target.
+        ///     The assemble constraint content target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleConstraintContentTarget(ConstraintContentTargetType type, IIdentifiableObject bean)
         {
             this.AssembleTarget<ConstraintRepresentationType, ConstraintTextFormatType>(
-                type, bean, DataTypeConstants.AttachmentConstraintReference);
+                type, 
+                bean, 
+                DataTypeConstants.AttachmentConstraintReference);
         }
 
         /// <summary>
-        /// The assemble data set target.
+        ///     The assemble data set target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleDataSetTarget(DataSetTargetType type, IDataSetTarget bean)
         {
             this.AssembleTarget<DataSetRepresentationType, DataSetTextFormatType>(
-                type, bean, DataTypeConstants.DataSetReference);
+                type, 
+                bean, 
+                DataTypeConstants.DataSetReference);
         }
 
         /// <summary>
-        /// The assemble identifiable object target.
+        ///     The assemble identifiable object target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleIdentifiableObjectTarget(IdentifiableObjectTargetType type, IIdentifiableTarget bean)
         {
@@ -164,29 +152,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The assemble key descriptor values target.
+        ///     The assemble key descriptor values target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleKeyDescriptorValuesTarget(
-            KeyDescriptorValuesTargetType type, IKeyDescriptorValuesTarget bean)
+            KeyDescriptorValuesTargetType type, 
+            IKeyDescriptorValuesTarget bean)
         {
             this.AssembleTarget<KeyDescriptorValuesRepresentationType, KeyDescriptorValuesTextFormatType>(
-                type, bean, DataTypeConstants.KeyValues);
+                type, 
+                bean, 
+                DataTypeConstants.KeyValues);
         }
 
         /// <summary>
-        /// The assemble metadata attributes.
+        ///     The assemble metadata attributes.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleMetadataAttributes(MetadataAttributeType type, IMetadataAttributeObject bean)
         {
@@ -217,16 +208,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The assemble metadata attributes.
+        ///     The assemble metadata attributes.
         /// </summary>
         /// <param name="metadaAttributeType">
-        /// The metadata attribute type.
+        ///     The metadata attribute type.
         /// </param>
         /// <param name="metadataAttributes">
-        /// The metadata attributes.
+        ///     The metadata attributes.
         /// </param>
         private void AssembleMetadataAttributes(
-            MetadataAttributeType metadaAttributeType, IEnumerable<IMetadataAttributeObject> metadataAttributes)
+            MetadataAttributeType metadaAttributeType, 
+            IEnumerable<IMetadataAttributeObject> metadataAttributes)
         {
             /* foreach */
             foreach (IMetadataAttributeObject currentMa in metadataAttributes)
@@ -238,13 +230,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The assemble metadata target type.
+        ///     The assemble metadata target type.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleMetadataTargetType(MetadataTargetType type, IMetadataTarget bean)
         {
@@ -290,13 +282,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The assemble report period target.
+        ///     The assemble report period target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleReportPeriodTarget(ReportPeriodTargetType type, IReportPeriodTarget bean)
         {
@@ -322,13 +314,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The assemble report structure.
+        ///     The assemble report structure.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         private void AssembleReportStructure(ReportStructureType type, IReportStructure bean)
         {
@@ -357,22 +349,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Assemble target.
+        ///     Assemble target.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The codelistRef.
+        ///     The codelistRef.
         /// </param>
         /// <param name="dataType">
-        /// The <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataType"/> value
+        ///     The <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataType" /> value
         /// </param>
         /// <typeparam name="TR">
-        /// The local representation type
+        ///     The local representation type
         /// </typeparam>
         /// <typeparam name="TT">
-        /// The TextFormatType type
+        ///     The TextFormatType type
         /// </typeparam>
         private void AssembleTarget<TR, TT>(ComponentType type, IIdentifiableObject bean, string dataType)
             where TR : RepresentationType, new() where TT : TextFormatType, new()
@@ -380,7 +372,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             this.AssembleIdentifiable(type, bean);
             type.LocalRepresentation = new TR { TextFormat = new TT { textType = dataType } };
         }
-
-        #endregion
     }
 }

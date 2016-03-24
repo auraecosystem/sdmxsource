@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="MaintainableUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,38 +34,79 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
     #endregion
 
-
     /// <summary>
-    ///   This class provides utility methods that can be performed on a IMaintainableObject
+    ///     This class provides utility methods that can be performed on a IMaintainableObject
     /// </summary>
     /// <typeparam name="T"> Generic type param </typeparam>
     public class MaintainableUtil<T>
         where T : IMaintainableObject
     {
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Filters the collection get latest.
+        /// </summary>
+        /// <param name="maintianables">The maintianables.</param>
+        /// <returns>The maintainables objects</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintianables"/> is <see langword="null" />.</exception>
+        public static ISet<IMaintainableObject> FilterCollectionGetLatest(
+            ICollection<IMaintainableObject> maintianables)
+        {
+            if (maintianables == null)
+            {
+                throw new ArgumentNullException("maintianables");
+            }
+
+            IDictionary<string, IMaintainableObject> resultMap = new Dictionary<string, IMaintainableObject>();
+            bool filteredResponse = false;
+            foreach (IMaintainableObject currentMaint in maintianables)
+            {
+                string key = currentMaint.StructureType.StructureType + "_" + currentMaint.AgencyId + "_"
+                             + currentMaint.Id;
+                if (resultMap.ContainsKey(key))
+                {
+                    filteredResponse = true;
+                    IMaintainableObject storedAgainstKey = resultMap[key];
+                    if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
+                    {
+                        resultMap.Add(key, currentMaint);
+                    }
+                }
+                else
+                {
+                    resultMap.Add(key, currentMaint);
+                }
+            }
+
+            if (filteredResponse)
+            {
+                return new HashSet<IMaintainableObject>(resultMap.Values);
+            }
+
+            return new HashSet<IMaintainableObject>(maintianables);
+        }
 
         /// <summary>
-        ///   For a set of maintainables, this method will return the maintainable that has the same urn as the ref bean.
-        ///   <p />
-        ///   If the ref bean does not have a urn, then it will return any matches for the agency id, id and version
-        ///   as the ref bean. 
-        ///   <p />
-        ///   If the ref bean does not have a urn OR agency id, id and version set then it will return all the beans.
-        ///   <p />
-        ///   <p />
+        ///     For a set of maintainables, this method will return the maintainable that has the same urn as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn, then it will return any matches for the agency id, id and version
+        ///     as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn OR agency id, id and version set then it will return all the beans.
+        ///     <p />
+        ///     <p />
         /// </summary>
         /// <typeparam name="TMaint"> Type param - IMaintainableObject </typeparam>
         /// <param name="populateCollection"> The populate Collection. </param>
         /// <param name="maintianables"> Collection of maintainable objects </param>
         /// <param name="structureReference"> The structure Reference. </param>
+        /// <exception cref="ArgumentNullException"><paramref name="populateCollection"/> is <see langword="null" />.</exception>
         public static void FindMatches<TMaint>(
-            ICollection<IMaintainableObject> populateCollection,
-            ICollection<TMaint> maintianables,
+            ICollection<IMaintainableObject> populateCollection, 
+            ICollection<TMaint> maintianables, 
             IStructureReference structureReference) where TMaint : IMaintainableObject
         {
-            if (structureReference == null)
+            if (populateCollection == null)
             {
-                throw new ArgumentNullException("structureReference");
+                throw new ArgumentNullException("populateCollection");
             }
 
             if (maintianables != null)
@@ -87,22 +122,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   For a set of maintainables, this method will return the maintainable that has the same urn as the ref bean.
-        ///   <p />
-        ///   If the ref bean does not have a urn, then it will return any matches for the agency id, id and version
-        ///   as the ref bean. 
-        ///   <p />
-        ///   If the ref bean does not have a urn OR agency id, id and version set then it will return all the beans.
-        ///   <p />
-        ///   <p />
+        ///     For a set of maintainables, this method will return the maintainable that has the same urn as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn, then it will return any matches for the agency id, id and version
+        ///     as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn OR agency id, id and version set then it will return all the beans.
+        ///     <p />
+        ///     <p />
         /// </summary>
         /// <typeparam name="TMaint"> Generic type parameter - IMaintainableObject </typeparam>
         /// <param name="maintianables"> Collection of maintainables </param>
         /// <param name="structureReference"> Structure reference </param>
-        /// <returns> The sub set of <paramref name="maintianables" /> that match the <paramref name="structureReference" /> </returns>
+        /// <returns>
+        ///     The sub set of <paramref name="maintianables" /> that match the <paramref name="structureReference" />
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public static ISet<IMaintainableObject> FindMatches<TMaint>(
-            ICollection<TMaint> maintianables, IStructureReference structureReference)
-            where TMaint : IMaintainableObject
+            ICollection<TMaint> maintianables, 
+            IStructureReference structureReference) where TMaint : IMaintainableObject
         {
             if (structureReference == null)
             {
@@ -117,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   The match.
+        ///     The match.
         /// </summary>
         /// <param name="maint"> The maint. </param>
         /// <param name="structureReference"> The structureReference. </param>
@@ -133,23 +171,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
-        ///   <p />
-        ///   If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and version
-        ///   as the ref bean. 
-        ///   <p />
-        ///   If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
-        ///   <p />
-        ///   This method will stop at the first match and return it, no checks are performed on the type of maintainables in the set.
-        ///   <p />
-        ///   If no match is found null is returned.
+        ///     For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and
+        ///     version
+        ///     as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
+        ///     <p />
+        ///     This method will stop at the first match and return it, no checks are performed on the type of maintainables in the
+        ///     set.
+        ///     <p />
+        ///     If no match is found null is returned.
         /// </summary>
-        /// <typeparam name="TMaint"> Genric type param - IMaintainableObject </typeparam>
-        /// <param name="maintianables"> Collection of maintianables objects </param>
-        /// <param name="structureReference"> The structure reference object. </param>
-        /// <returns> The <see cref="IMaintainableObject" /> . </returns>
+        /// <param name="maintianables">Collection of maintianables objects</param>
+        /// <param name="structureReference">The structure reference object.</param>
+        /// <returns>
+        ///     The <see cref="IMaintainableObject" /> .
+        /// </returns>
+        /// <exception cref="ArgumentNullException">the structure Reference exception</exception>
+        /// <exception cref="ArgumentException">Ref requires a URN or AgencyId, Maintainable Id and Version</exception>
         public static IMaintainableObject ResolveReference(
-            ICollection<T> maintianables, IStructureReference structureReference)
+            ICollection<T> maintianables, 
+            IStructureReference structureReference)
         {
             if (structureReference == null)
             {
@@ -158,10 +202,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
             IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
             if (structureReference.TargetUrn == null
-                &&
-                (string.IsNullOrWhiteSpace(maintainableReference.AgencyId)
-                 || string.IsNullOrWhiteSpace(maintainableReference.MaintainableId)
-                 || string.IsNullOrWhiteSpace(maintainableReference.Version)))
+                && (string.IsNullOrWhiteSpace(maintainableReference.AgencyId)
+                    || string.IsNullOrWhiteSpace(maintainableReference.MaintainableId)
+                    || string.IsNullOrWhiteSpace(maintainableReference.Version)))
             {
                 throw new ArgumentException("Ref requires a URN or AgencyId, Maintainable Id and Version");
             }
@@ -174,7 +217,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     {
                         return currentMaintainable;
                     }
-
                 }
             }
 
@@ -182,18 +224,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   Resolve reference.
+        /// Resolve reference.
         /// </summary>
-        /// <param name="maintainables"> The maintainables. </param>
-        /// <param name="maintainableRef"> The structure Reference. </param>
-        /// <typeparam name="TMaint"> Generic type param </typeparam>
-        /// <returns> The <see cref="IMaintainableObject" /> . </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException</exception>
+        /// <typeparam name="TMaint">The maintainable type</typeparam>
+        /// <param name="maintainables">The maintainable.</param>
+        /// <param name="maintainableRef">The structure Reference.</param>
+        /// <returns>The <see cref="IMaintainableObject" /> .</returns>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="maintainableRef"/> is null;Can not resolve reference, more then one bean supplied and no reference parameters passed in.</exception>
         public static IMaintainableObject ResolveReference<TMaint>(
-            ICollection<TMaint> maintainables, IMaintainableRefObject maintainableRef)
-            where TMaint : IMaintainableObject
+            ICollection<TMaint> maintainables, 
+            IMaintainableRefObject maintainableRef) where TMaint : IMaintainableObject
         {
-            if (!ObjectUtil.ValidCollection(maintainables))
+            if (maintainables == null || maintainables.Count == 0)
             {
                 return null;
             }
@@ -204,21 +246,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 {
                     return maintainables.GetEnumerator().Current;
                 }
-                throw new ArgumentNullException("Can not resolve reference, more then one bean supplied and no reference parameters passed in");
+
+                throw new ArgumentNullException("maintainableRef", "Can not resolve reference, more then one bean supplied and no reference parameters passed in");
             }
 
-            if (maintainables != null)
+            foreach (TMaint currentMaintainable in maintainables)
             {
-                foreach (TMaint currentMaintainable in maintainables)
+                if (maintainableRef.AgencyId == null || currentMaintainable.AgencyId.Equals(maintainableRef.AgencyId))
                 {
-                    if (maintainableRef.AgencyId == null || currentMaintainable.AgencyId.Equals(maintainableRef.AgencyId))
+                    if (maintainableRef.MaintainableId == null || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
                     {
-                        if (maintainableRef.MaintainableId == null || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
+                        if (maintainableRef.Version == null || currentMaintainable.Version.Equals(maintainableRef.Version))
                         {
-                            if (maintainableRef.Version == null || currentMaintainable.Version.Equals(maintainableRef.Version))
-                            {
-                                return currentMaintainable;
-                            }
+                            return currentMaintainable;
                         }
                     }
                 }
@@ -228,13 +268,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   Returns true if the <paramref name="superSet" /> is a subset of <paramref name="subSet" />
+        ///     Returns true if the <paramref name="superSet" /> is a subset of <paramref name="subSet" />
         /// </summary>
         /// <param name="superSet"> The super set reference </param>
         /// <param name="subSet"> The sub set reference </param>
         /// <returns> The true if the <paramref name="superSet" /> is a subset of <paramref name="subSet" /> ; otherwise false </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="superSet"/> is <see langword="null" />.</exception>
         public static bool SubsetOf(IMaintainableRefObject superSet, IMaintainableRefObject subSet)
         {
+            if (superSet == null)
+            {
+                throw new ArgumentNullException("superSet");
+            }
+
+            if (subSet == null)
+            {
+                throw new ArgumentNullException("subSet");
+            }
+
             bool match = true;
 
             if (string.IsNullOrWhiteSpace(superSet.AgencyId))
@@ -262,15 +313,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///   Returns a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" /> <see
-        ///    cref="IMaintainableRefObject.AgencyId" />, <see cref="IMaintainableRefObject.MaintainableId" /> and <see
-        ///    cref="IMaintainableRefObject.Version" />
+        ///     Returns a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" />
+        ///     <see
+        ///         cref="IMaintainableRefObject.AgencyId" />
+        ///     , <see cref="IMaintainableRefObject.MaintainableId" /> and
+        ///     <see
+        ///         cref="IMaintainableRefObject.Version" />
         /// </summary>
         /// <param name="maintianables"> The maintianables. </param>
         /// <param name="maintainableRef"> The maintainable reference. Null is consindered to be a wild card </param>
         /// <returns> The a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" /> </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintianables"/> is <see langword="null" />.</exception>
         public ISet<T> FilterCollection(ICollection<T> maintianables, IMaintainableRefObject maintainableRef)
         {
+            if (maintianables == null)
+            {
+                throw new ArgumentNullException("maintianables");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
 
             string agencyId = null;
@@ -302,53 +362,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns a collection keeping only the latest versions of each maintainable passed in.
-        /// Note, the returned Set is a new Set, no changes are made to the passed in collection.
-        /// </summary>
-        /// <param name="maintianables"></param>
-        /// <returns></returns>
-        public static ISet<IMaintainableObject> FilterCollectionGetLatest(
-            ICollection<IMaintainableObject> maintianables)
-        {
-            IDictionary<string, IMaintainableObject> resultMap = new Dictionary<string, IMaintainableObject>();
-            bool filteredResponse = false;
-            foreach (IMaintainableObject currentMaint in maintianables)
-            {
-                string key = currentMaint.StructureType.StructureType + "_" + currentMaint.AgencyId + "_" + currentMaint.Id;
-                if (resultMap.ContainsKey(key))
-                {
-                    filteredResponse = true;
-                    IMaintainableObject storedAgainstKey = resultMap[key];
-                    if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
-                    {
-                        resultMap.Add(key, currentMaint);
-                    }
-                }
-                else
-                {
-                    resultMap.Add(key, currentMaint);
-                }
-            }
-            if (filteredResponse)
-            {
-                return new HashSet<IMaintainableObject>(resultMap.Values);
-            }
-            return new HashSet<IMaintainableObject>(maintianables);
-        }
-
-        /// <summary>
-        /// Returns a collection keeping only the latest versions of each maintainable passed in.
-        /// <p/>
-        /// Note, the returned Set is a new Set, no changes are made to the passed in collection.
+        ///     Returns a collection keeping only the latest versions of each maintainable passed in.
+        ///     <p />
+        ///     Note, the returned Set is a new Set, no changes are made to the passed in collection.
         /// </summary>
         /// <param name="maintainables">
-        /// The maintainables.
+        ///     The maintainable.
         /// </param>
         /// <returns>
-        /// The a subset of <paramref name="maintainables" /> that match <paramref name="maintainableRef" />
+        ///     The a subset of <paramref name="maintainables" /> that match <paramref name="maintainables" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainables"/> is <see langword="null" />.</exception>
         public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables)
         {
+            if (maintainables == null)
+            {
+                throw new ArgumentNullException("maintainables");
+            }
+
             IDictionary<string, T> resultMap = new Dictionary<string, T>();
 
             bool filteredResponse = false;
@@ -366,7 +397,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     {
                         resultMap.Add(key, currentMaint);
                     }
-
                 }
                 else
                 {
@@ -381,7 +411,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
             return new HashSet<T>(maintainables);
         }
-
-        #endregion
     }
 }

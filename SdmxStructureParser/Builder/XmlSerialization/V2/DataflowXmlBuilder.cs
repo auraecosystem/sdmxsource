@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataflowXmlBuilder.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -32,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -44,99 +38,82 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// </summary>
     public class DataflowXmlBuilder : AbstractBuilder
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="DataflowType"/> from <paramref name="buildFrom"/>.
+        ///     Build <see cref="DataflowType" /> from <paramref name="buildFrom" />.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations 
+        ///     The categorisations
         /// </param>
         /// <returns>
-        /// The <see cref="DataflowType"/> from <paramref name="buildFrom"/> .
+        ///     The <see cref="DataflowType" /> from <paramref name="buildFrom" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public DataflowType Build(IDataflowObject buildFrom, ISet<ICategorisationObject> categorisations)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var builtObj = new DataflowType();
-            string value = buildFrom.AgencyId;
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                builtObj.agencyID = buildFrom.AgencyId;
-            }
+            this.HandleMaintainableInformation(buildFrom, builtObj);
 
-            string value1 = buildFrom.Id;
-            if (!string.IsNullOrWhiteSpace(value1))
-            {
-                builtObj.id = buildFrom.Id;
-            }
+            BuildCategorisations(categorisations, builtObj);
 
-            if (buildFrom.Uri != null)
-            {
-                builtObj.uri = buildFrom.Uri;
-            }
-            else if (buildFrom.StructureUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
-            else if (buildFrom.ServiceUrl != null)
-            {
-                builtObj.uri = buildFrom.StructureUrl;
-            }
+            BuildDataStructureReference(buildFrom, builtObj);
 
-            if (ObjectUtil.ValidString(buildFrom.Urn))
-            {
-                builtObj.urn = buildFrom.Urn;
-            }
+            return builtObj;
+        }
 
-            string value2 = buildFrom.Version;
-            if (!string.IsNullOrWhiteSpace(value2))
+        /// <summary>
+        /// Builds the data structure reference.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
+        private static void BuildDataStructureReference(IDataflowObject buildFrom, DataflowType builtObj)
+        {
+            if (buildFrom.DataStructureRef != null)
             {
-                builtObj.version = buildFrom.Version;
-            }
+                KeyFamilyRefType keyFamilyRefType = builtObj.KeyFamilyRef = new KeyFamilyRefType();
+                ICrossReference dataStructureRef = buildFrom.DataStructureRef;
+                IMaintainableRefObject refBean0 = dataStructureRef.MaintainableReference;
+                string value3 = refBean0.AgencyId;
+                if (!string.IsNullOrWhiteSpace(value3))
+                {
+                    keyFamilyRefType.KeyFamilyAgencyID = refBean0.AgencyId;
+                }
 
-            if (buildFrom.StartDate != null)
-            {
-                builtObj.validFrom = buildFrom.StartDate.Date;
-            }
+                string value4 = refBean0.MaintainableId;
+                if (!string.IsNullOrWhiteSpace(value4))
+                {
+                    keyFamilyRefType.KeyFamilyID = refBean0.MaintainableId;
+                }
 
-            if (buildFrom.EndDate != null)
-            {
-                builtObj.validTo = buildFrom.EndDate.Date;
-            }
+                string value5 = refBean0.Version;
+                if (!string.IsNullOrWhiteSpace(value5))
+                {
+                    keyFamilyRefType.Version = refBean0.Version;
+                }
 
-            IList<ITextTypeWrapper> names = buildFrom.Names;
-            if (ObjectUtil.ValidCollection(names))
-            {
-                builtObj.Name = this.GetTextType(names);
+                if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
+                {
+                    keyFamilyRefType.URN = dataStructureRef.TargetUrn;
+                }
             }
+        }
 
-            IList<ITextTypeWrapper> descriptions = buildFrom.Descriptions;
-            if (ObjectUtil.ValidCollection(descriptions))
-            {
-                builtObj.Description = this.GetTextType(descriptions);
-            }
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.IsExternalReference.IsSet())
-            {
-                builtObj.isExternalReference = buildFrom.IsExternalReference.IsTrue;
-            }
-
-            if (buildFrom.IsFinal.IsSet())
-            {
-                builtObj.isFinal = buildFrom.IsFinal.IsTrue;
-            }
-
+        /// <summary>
+        /// Builds the categorisations.
+        /// </summary>
+        /// <param name="categorisations">The categorisations.</param>
+        /// <param name="builtObj">The built object.</param>
+        private static void BuildCategorisations(ISet<ICategorisationObject> categorisations, DataflowType builtObj)
+        {
             if (ObjectUtil.ValidCollection(categorisations))
             {
-                /* foreach */
                 foreach (ICategorisationObject currentCategoryRef in categorisations)
                 {
                     var categoryRefType = new CategoryRefType();
@@ -190,39 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     }
                 }
             }
-
-            if (buildFrom.DataStructureRef != null)
-            {
-                KeyFamilyRefType keyFamilyRefType = builtObj.KeyFamilyRef = new KeyFamilyRefType();
-                ICrossReference dataStructureRef = buildFrom.DataStructureRef;
-                IMaintainableRefObject refBean0 = dataStructureRef.MaintainableReference;
-                string value3 = refBean0.AgencyId;
-                if (!string.IsNullOrWhiteSpace(value3))
-                {
-                    keyFamilyRefType.KeyFamilyAgencyID = refBean0.AgencyId;
-                }
-
-                string value4 = refBean0.MaintainableId;
-                if (!string.IsNullOrWhiteSpace(value4))
-                {
-                    keyFamilyRefType.KeyFamilyID = refBean0.MaintainableId;
-                }
-
-                string value5 = refBean0.Version;
-                if (!string.IsNullOrWhiteSpace(value5))
-                {
-                    keyFamilyRefType.Version = refBean0.Version;
-                }
-
-                if (ObjectUtil.ValidString(dataStructureRef.TargetUrn))
-                {
-                    keyFamilyRefType.URN = dataStructureRef.TargetUrn;
-                }
-            }
-
-            return builtObj;
         }
-
-        #endregion
     }
 }

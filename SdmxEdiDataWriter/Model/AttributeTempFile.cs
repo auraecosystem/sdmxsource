@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="AttributeTempFile.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxEdiParser.
-// 
 //     SdmxEdiParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxEdiParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -36,25 +30,20 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxEdiDataWriter.Engine;
-    using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Helper;
 
     /// <summary>
-    ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute value on-disk buffering
+    ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute
+    ///     value on-disk buffering
     /// </summary>
     internal class AttributeTempFile : IDisposable
     {
-        #region Constants
-
         /// <summary>
         ///     The buffer size
         /// </summary>
         private const int BufferSize = 32768;
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     The current <see cref="GesmesAttributeGroup" />
@@ -81,21 +70,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         private int _totalAttributeWritten;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AttributeTempFile"/> class.
+        ///     Initializes a new instance of the <see cref="AttributeTempFile" /> class.
         /// </summary>
         /// <param name="tempPath">
-        /// The temp path.
+        ///     The temp path.
         /// </param>
         /// <param name="map">
-        /// The dimension position in the ARR map
+        ///     The dimension position in the ARR map
         /// </param>
         /// <param name="level">
-        /// The level.
+        ///     The level.
         /// </param>
         public AttributeTempFile(string tempPath, GesmesKeyMap map, RelStatus level)
         {
@@ -104,10 +89,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             this._writer = new GesmesAttributeGroupWriter(this._fileStream);
             this._currentGroup = new GesmesAttributeGroup(map, level);
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the current <see cref="GesmesAttributeGroup" />
@@ -131,10 +112,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
@@ -146,16 +123,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         }
 
         /// <summary>
-        /// Stream file contents as GESMES attributes to <paramref name="gesmesWriter"/>.
+        ///     Stream file contents as GESMES attributes to <paramref name="gesmesWriter" />.
         /// </summary>
         /// <param name="gesmesWriter">
-        /// The output writer
+        ///     The output writer
         /// </param>
         /// <param name="codedAttributes">
-        /// The set of coded attributes
+        ///     The set of coded attributes
         /// </param>
         /// <returns>
-        /// The number of segments added
+        ///     The number of segments added
         /// </returns>
         public int StreamToGesmes(TextWriter gesmesWriter, IDictionary<string, object> codedAttributes)
         {
@@ -183,15 +160,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             this._totalAttributeWritten++;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         /// <param name="disposing">
-        /// Set to true to dispose managed disposable resources 
+        ///     Set to true to dispose managed disposable resources
         /// </param>
         protected virtual void Dispose(bool disposing)
         {
@@ -215,7 +188,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
             this._disposed = true;
         }
-
-        #endregion
     }
 }

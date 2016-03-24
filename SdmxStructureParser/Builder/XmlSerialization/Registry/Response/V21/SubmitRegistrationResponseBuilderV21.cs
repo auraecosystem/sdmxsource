@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitRegistrationResponseBuilderV21.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -47,18 +41,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class SubmitRegistrationResponseBuilderV21 : AbstractResponseBuilder
     {
-        #region Static Fields
-
         /// <summary>
         ///     The instance.
         /// </summary>
         private static readonly SubmitRegistrationResponseBuilderV21 _instance =
             new SubmitRegistrationResponseBuilderV21();
-
-        #endregion
-
-        // PRIVATE CONSTRUCTOR
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Prevents a default instance of the <see cref="SubmitRegistrationResponseBuilderV21" /> class from being created.
@@ -66,10 +53,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private SubmitRegistrationResponseBuilderV21()
         {
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instance.
@@ -82,18 +65,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build error response.
+        ///     The build error response.
         /// </summary>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildErrorResponse(Exception th)
         {
@@ -101,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitRegistrationsResponseType();
             regInterface.SubmitRegistrationsResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
             this.AddStatus(registrationStatusType.StatusMessage = new StatusMessageType(), th);
@@ -109,21 +88,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build response.
+        ///     The build response.
         /// </summary>
         /// <param name="response">
-        /// The response.
+        ///     The response.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="response"/> is <see langword="null" />.</exception>
         public RegistryInterface BuildResponse(IDictionary<IRegistrationObject, Exception> response)
         {
+            if (response == null)
+            {
+                throw new ArgumentNullException("response");
+            }
+
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
             var returnType = new SubmitRegistrationsResponseType();
             regInterface.SubmitRegistrationsResponse = returnType;
-            V21Helper.Header = regInterface;
+            V21Helper.SetHeader(regInterface);
 
             foreach (KeyValuePair<IRegistrationObject, Exception> registration in response)
             {
@@ -133,24 +118,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Process the response.
+        ///     Process the response.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="registrationBean">
-        /// The registration bean.
+        ///     The registration bean.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private void ProcessResponse(
-            SubmitRegistrationsResponseType returnType, IRegistrationObject registrationBean, Exception exception)
+            SubmitRegistrationsResponseType returnType, 
+            IRegistrationObject registrationBean, 
+            Exception exception)
         {
             var registrationStatusType = new RegistrationStatusType();
             returnType.RegistrationStatus.Add(registrationStatusType);
@@ -199,6 +182,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
+        // PRIVATE CONSTRUCTOR
     }
 }

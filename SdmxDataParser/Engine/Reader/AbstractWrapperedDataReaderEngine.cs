@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="AbstractWrapperedDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParser.
-// 
 //     SdmxDataParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,22 +32,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
-    /// Acts a a direct wrapper on top of a <see cref="IDataReaderEngine"/>.  The intention is to override this class if any specific methods are to be overridden.
+    ///     Acts a a direct wrapper on top of a <see cref="IDataReaderEngine" />.  The intention is to override this class if
+    ///     any specific methods are to be overridden.
     /// </summary>
     public class AbstractWrapperedDataReaderEngine : IDataReaderEngine
     {
         /// <summary>
-        /// The data reader engine
+        ///     The data reader engine
         /// </summary>
         private readonly IDataReaderEngine _dataReaderEngine;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractWrapperedDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="AbstractWrapperedDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataReaderEngine">The data reader engine.</param>
-        public AbstractWrapperedDataReaderEngine(IDataReaderEngine dataReaderEngine)
+        /// <exception cref="ArgumentNullException"><paramref name="dataReaderEngine"/> is <see langword="null" />.</exception>
+        public AbstractWrapperedDataReaderEngine([ValidatedNotNull]IDataReaderEngine dataReaderEngine)
         {
             if (dataReaderEngine == null)
             {
@@ -64,7 +61,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow, or provision agreement that this data is for
+        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow,
+        ///     or provision agreement that this data is for
         /// </summary>
         /// <value> </value>
         public virtual IDatasetHeader CurrentDatasetHeader
@@ -76,7 +74,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will be returned.
+        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will
+        ///     be returned.
         /// </summary>
         /// <value> </value>
         public virtual IKeyable CurrentKey
@@ -88,27 +87,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the dataflow that this reader engine is currently reading data for.
-        /// This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method call may change when reading a new dataset
-        /// </summary>
-        public virtual IDataflowObject Dataflow
-        {
-            get
-            {
-                return this._dataReaderEngine.Dataflow;
-            }
-        }
-
-        /// <summary>
         ///     Gets the current Observation for the current Key-able.
         ///     <p />
         ///     Gets null if any of the following conditions are met:
         ///     <ul>
-        ///         <li><see cref="IDataReaderEngine.CurrentKey"/> returns null</li>
-        ///         <li><see cref="IDataReaderEngine.CurrentKey"/> returns a Key-able which defines a GroupKey</li>
-        ///         <li><see cref="IDataReaderEngine.MoveNextKeyable"/> has been called with no subsequent call to <see cref="IDataReaderEngine.MoveNextObservation"/></li>
-        ///         <li><see cref="IDataReaderEngine.MoveNextObservation"/> was called and returned false</li>
+        ///         <li><see cref="IDataReaderEngine.CurrentKey" /> returns null</li>
+        ///         <li><see cref="IDataReaderEngine.CurrentKey" /> returns a Key-able which defines a GroupKey</li>
+        ///         <li>
+        ///             <see cref="IDataReaderEngine.MoveNextKeyable" /> has been called with no subsequent call to
+        ///             <see cref="IDataReaderEngine.MoveNextObservation" />
+        ///         </li>
+        ///         <li><see cref="IDataReaderEngine.MoveNextObservation" /> was called and returned false</li>
         ///     </ul>
         /// </summary>
         /// <value> the next observation value </value>
@@ -121,16 +110,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the data structure definition that this reader engine is currently reading data for
-        ///     <p />
-        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this method call may change when reading a new dataset
+        ///     Gets the dataflow that this reader engine is currently reading data for.
+        ///     This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be
+        ///     returned
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method
+        ///     call may change when reading a new dataset
         /// </summary>
-        /// <value> </value>
-        public virtual IDataStructureObject DataStructure
+        public virtual IDataflowObject Dataflow
         {
             get
             {
-                return this._dataReaderEngine.DataStructure;
+                return this._dataReaderEngine.Dataflow;
             }
         }
 
@@ -161,7 +151,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the header of the datasource that this reader engine is reading data for.  The header is related to the message and not an individual dataset
+        ///     Gets the data structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        public virtual IDataStructureObject DataStructure
+        {
+            get
+            {
+                return this._dataReaderEngine.DataStructure;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the header of the data source that this reader engine is reading data for.  The header is related to the
+        ///     message and not an individual dataset
         /// </summary>
         /// <value> </value>
         public virtual IHeader Header
@@ -200,13 +206,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the provision agreement that this data is for.
+        ///     Gets the provision agreement that this data is for.
         /// </summary>
         /// <value>
-        /// The provision agreement.
+        ///     The provision agreement.
         /// </value>
-        /// <remarks>This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to <see cref="IDataReaderEngine.MoveNextDataset"/>, this Provision Agreement returned by this method call may change when reading a new dataset
+        /// <remarks>
+        ///     This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case
+        ///     null will be returned
+        ///     Note this will return null unless there has been a call to <see cref="IDataReaderEngine.MoveNextDataset" />, this
+        ///     Provision Agreement returned by this method call may change when reading a new dataset
         /// </remarks>
         public virtual IProvisionAgreementObject ProvisionAgreement
         {
@@ -225,10 +234,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
+        ///     Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
         /// </summary>
         /// <param name="outputStream">
-        /// output stream to copy data to
+        ///     output stream to copy data to
         /// </param>
         public virtual void CopyToOutputStream(Stream outputStream)
         {
@@ -244,6 +253,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         public virtual IDataReaderEngine CreateCopy()
         {
             return this._dataReaderEngine.CreateCopy();
+        }
+
+        /// <summary>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
         }
 
         /// <summary>
@@ -278,7 +296,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition"/> moved back to -1)
+        ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
+        ///     back to -1)
         /// </summary>
         public virtual void Reset()
         {
@@ -286,11 +305,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
-        public virtual void Dispose()
+        /// <param name="disposed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool disposed)
         {
             this._dataReaderEngine.Dispose();
+            if (disposed)
+            {
+                // do nothing
+            }
         }
     }
 }

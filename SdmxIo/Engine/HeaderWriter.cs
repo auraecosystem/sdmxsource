@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="HeaderWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxParseBase.
-// 
 //     SdmxParseBase is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxParseBase is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxParseBase.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -46,6 +40,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     This class is used by all the other message writers classes to write the Sdmx Header
@@ -56,54 +51,48 @@ namespace Estat.Sri.SdmxParseBase.Engine
     public class HeaderWriter : Writer
     {
         /// <summary>
-        /// The _retrieval manager
-        /// </summary>
-        private readonly IHeaderRetrievalManager _retrievalManager;
-
-        #region Constants
-
-        /// <summary>
         ///     The default sender id.
         /// </summary>
         private const string DefaultSenderId = "ESTAT";
 
-        #endregion
-
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The _retrieval manager
+        /// </summary>
+        private readonly IHeaderRetrievalManager _retrievalManager;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderWriter"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderWriter" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
-        public HeaderWriter(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+        public HeaderWriter([ValidatedNotNull]XmlWriter writer, SdmxNamespaces namespaces, [ValidatedNotNull] SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderWriter" /> class.
+        ///     Initializes a new instance of the <see cref="HeaderWriter" /> class.
         /// </summary>
         /// <param name="writer">The writer.</param>
         /// <param name="namespaces">The namespaces.</param>
         /// <param name="schema">The schema.</param>
         /// <param name="retrievalManager">The header retrieval manager.</param>
-        public HeaderWriter(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema, IHeaderRetrievalManager retrievalManager)
+        public HeaderWriter(
+            [ValidatedNotNull]XmlWriter writer, 
+            SdmxNamespaces namespaces, 
+            [ValidatedNotNull]SdmxSchema schema, 
+            IHeaderRetrievalManager retrievalManager)
             : base(writer, namespaces, schema)
         {
             this._retrievalManager = retrievalManager;
         }
-
-        #endregion
-
-        #region Properties
 
         /// <summary>
         ///     Gets the default namespace
@@ -116,16 +105,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// This is the main method of the class that writes the <see cref="IHeader"/>
+        ///     This is the main method of the class that writes the <see cref="IHeader" />
         ///     The methods write the xml Header tag and add it's attributes.
         /// </summary>
         /// <param name="header">
-        /// The <see cref="IHeader"/> object containing the header data to be written
+        ///     The <see cref="IHeader" /> object containing the header data to be written
         /// </param>
         public void WriteHeader(IHeader header)
         {
@@ -133,20 +118,23 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// This is the main method of the class that writes the <see cref="IHeader"/>
+        ///     This is the main method of the class that writes the <see cref="IHeader" />
         ///     The methods write the xml Header tag and add it's attributes.
         /// </summary>
         /// <param name="header">
-        /// The <see cref="IHeader"/> object containing the header data to be written
+        ///     The <see cref="IHeader" /> object containing the header data to be written
         /// </param>
         /// <param name="dimensionAtObservation">
-        /// The dimension At Observation.
+        ///     The dimension At Observation.
         /// </param>
         /// <param name="dataStructureObjects">
-        /// The data Structure Objects.
+        ///     The data Structure Objects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObjects"/> is <see langword="null" />.</exception>
         public void WriteHeader(
-            IHeader header, string dimensionAtObservation, params IDataStructureObject[] dataStructureObjects)
+            IHeader header, 
+            string dimensionAtObservation, 
+            params IDataStructureObject[] dataStructureObjects)
         {
             IHeader providedHeader = header;
             SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
@@ -154,7 +142,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
             // TODO split to v2 and v2.1 to reduce complexity and more readable
             if (header == null)
             {
-                header = this._retrievalManager != null ? this._retrievalManager.Header : new HeaderImpl(string.Format("IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), DefaultSenderId);
+                header = this._retrievalManager != null
+                             ? this._retrievalManager.Header
+                             : new HeaderImpl(
+                                   string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), 
+                                   DefaultSenderId);
+            }
+
+            if (dataStructureObjects == null)
+            {
+                throw new ArgumentNullException("dataStructureObjects");
             }
 
             // start header
@@ -171,7 +168,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 // truncated (2.0)
                 string elementName = NameTableCache.GetElementName(ElementNameTable.Truncated);
-                bool isTruncated = header.HasAdditionalAttribtue(elementName)
+                bool isTruncated = header.HasAdditionalAttribute(elementName)
                                    && bool.TrueString.Equals(header.GetAdditionalAttribtue(elementName));
                 this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Truncated, isTruncated);
 
@@ -211,7 +208,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     if (this.Namespaces.DataSetStructureSpecific != null)
                     {
                         this.WriteAttributeString(
-                            AttributeNameTable.@namespace, this.Namespaces.DataSetStructureSpecific.NS);
+                            AttributeNameTable.@namespace, 
+                            this.Namespaces.DataSetStructureSpecific.NS);
                     }
 
                     // dimension at observation attribute
@@ -284,7 +282,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
                         // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
                         // TODO check also DataSetHeader 
                         this.TryToWriteElement(
-                            this.Namespaces.Message, ElementNameTable.DataSetAction, header.Action.Action);
+                            this.Namespaces.Message, 
+                            ElementNameTable.DataSetAction, 
+                            header.Action.Action);
                     }
 
                     // datasetId (2.1) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
@@ -295,7 +295,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 {
                     // dataset agency (2.0) 
                     string dataSetAgency = NameTableCache.GetElementName(ElementNameTable.DataSetAgency);
-                    if (providedHeader.HasAdditionalAttribtue(dataSetAgency))
+                    if (providedHeader.HasAdditionalAttribute(dataSetAgency))
                     {
                         this.TryToWriteElement(
                             this.Namespaces.Message, 
@@ -309,7 +309,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     {
                         // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
                         this.TryToWriteElement(
-                            this.Namespaces.Message, ElementNameTable.DataSetAction, header.Action.Action);
+                            this.Namespaces.Message, 
+                            ElementNameTable.DataSetAction, 
+                            header.Action.Action);
                     }
                 }
 
@@ -335,16 +337,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
             this.WriteEndElement();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// This is an internal method that is used to write a <see cref="IContact"/>
+        ///     This is an internal method that is used to write a <see cref="IContact" />
         ///     The method creates a xml Contact element
         /// </summary>
         /// <param name="contactObj">
-        /// The <see cref="IContact"/> object containing the data to be written
+        ///     The <see cref="IContact" /> object containing the data to be written
         /// </param>
         private void WriteContactType(IContact contactObj)
         {
@@ -362,19 +360,21 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Write the list contacts.
+        ///     Write the list contacts.
         /// </summary>
         /// <param name="namespacePrefixPair">
-        /// The namespace prefix pair.
+        ///     The namespace prefix pair.
         /// </param>
         /// <param name="element">
-        /// The element.
+        ///     The element.
         /// </param>
         /// <param name="list">
-        /// The list.
+        ///     The list.
         /// </param>
         private void WriteListContacts(
-            NamespacePrefixPair namespacePrefixPair, ElementNameTable element, IEnumerable<string> list)
+            NamespacePrefixPair namespacePrefixPair, 
+            ElementNameTable element, 
+            IEnumerable<string> list)
         {
             foreach (string value in list)
             {
@@ -386,13 +386,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// This is an internal method that is used to write the specified <paramref name="partyObj"/>
+        ///     This is an internal method that is used to write the specified <paramref name="partyObj" />
         /// </summary>
         /// <param name="partyObj">
-        /// The <see cref="IParty"/> object containing the data to be written
+        ///     The <see cref="IParty" /> object containing the data to be written
         /// </param>
         /// <param name="name">
-        /// The name of the xml element
+        ///     The name of the xml element
         /// </param>
         private void WritePartyType(IParty partyObj, ElementNameTable name)
         {
@@ -408,7 +408,5 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             this.WriteEndElement();
         }
-
-        #endregion
     }
 }

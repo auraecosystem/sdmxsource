@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="INameableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,8 +35,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
     /// </summary>
     public interface INameableSuperObject : IIdentifiableSuperObject
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets the Description of the Identifiable object for a the default Locale
         /// </summary>
@@ -67,30 +59,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
         /// </summary>
         IDictionary<CultureInfo, string> Names { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the description of the Identifiable Object for the given Locale
+        ///     Gets the description of the Identifiable Object for the given Locale
         /// </summary>
-        /// <param name="loc">The locale
+        /// <param name="loc">
+        ///     The locale
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        ///     The <see cref="string" /> .
         /// </returns>
         string GetDescription(CultureInfo loc);
 
         /// <summary>
-        /// Gets the Name of the Identifiable object for a given Locale
+        ///     Gets the Name of the Identifiable object for a given Locale
         /// </summary>
-        /// <param name="loc">The locale
+        /// <param name="loc">
+        ///     The locale
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        ///     The <see cref="string" /> .
         /// </returns>
         string GetName(CultureInfo loc);
-
-        #endregion
     }
 }

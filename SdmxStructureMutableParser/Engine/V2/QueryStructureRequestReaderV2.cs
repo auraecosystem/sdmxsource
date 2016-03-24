@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryStructureRequestReaderV2.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureMutableParser.
-// 
 //     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureMutableParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -42,31 +36,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class QueryStructureRequestReaderV2 : RegistryInterfaceReaderBaseV2
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryStructureRequestReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="QueryStructureRequestReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public QueryStructureRequestReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Read contents from <paramref name="reader"/> to <paramref name="registry"/>.
+        ///     Read contents from <paramref name="reader" /> to <paramref name="registry" />.
         /// </summary>
         /// <param name="reader">
-        /// The reader.
+        ///     The reader.
         /// </param>
         /// <param name="registry">
-        /// The registry.
+        ///     The registry.
         /// </param>
         protected override void ReadContents(XmlReader reader, IRegistryInfo registry)
         {
@@ -74,16 +62,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle QueryStructureRequest Child elements
+        ///     Handle QueryStructureRequest Child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IQueryStructureRequestInfo object
+        ///     The parent IQueryStructureRequestInfo object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IQueryStructureRequestInfo parent, object localName)
         {
@@ -93,7 +81,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 IDataflowReferenceInfo dataflowReferenceInfo = new DataflowReferenceInfo();
                 parent.References.Add(dataflowReferenceInfo);
-                return this.AddReferenceAction(dataflowReferenceInfo, this.HandleChildElements, this.HandleTextChildElement);
+                return this.AddReferenceAction(
+                    dataflowReferenceInfo, 
+                    this.HandleChildElements, 
+                    this.HandleTextChildElement);
             }
 
             if (NameTableCache.IsElement(localName, ElementNameTable.MetadataflowRef))
@@ -130,10 +121,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             return this.AddReferenceAction(referenceInfo, DoNothingComplex, this.HandleTextChildElement);
         }
 
-        #endregion
-
         /////// <summary>
         ///////     The initialize type switch.
+
         /////// </summary>
         ////private void InitializeTypeSwitch()
         ////{

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ICrossSectionalDataStructureObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,12 +35,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #endregion
 
     /// <summary>
-    ///     A Cross Sectional Data Structure extends DataStructure by adding cross sectional information as it was modelled in SDMX Version 2.0
+    ///     A Cross Sectional Data Structure extends DataStructure by adding cross sectional information as it was modeled in
+    ///     SDMX Version 2.0
     /// </summary>
     public interface ICrossSectionalDataStructureObject : IDataStructureObject
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets a list of the cross sectional measures
         /// </summary>
@@ -60,111 +53,111 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <value> </value>
         new ICrossSectionalDataStructureMutableObject MutableInstance { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Get the cross sectional measures that the attribute is linked to, returns an empty list if there is no cross sectional measures
-        ///     defined by the attribtue.
+        ///     Get the cross sectional measures that the attribute is linked to, returns an empty list if there is no cross
+        ///     sectional measures
+        ///     defined by the attribute.
         /// </summary>
         /// <param name="attribute">
-        /// The attribute.
+        ///     The attribute.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attribute);
 
         /// <summary>
-        /// Gets the codelist reference for the dimension with the given id
+        ///     Gets the codelist reference for the dimension with the given id
         /// </summary>
         /// <param name="dimensionId">
-        /// The dimension Id.
+        ///     The dimension Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ICrossReference"/> .
+        ///     The <see cref="ICrossReference" /> .
         /// </returns>
         ICrossReference GetCodelistForMeasureDimension(string dimensionId);
 
         /// <summary>
-        /// The get cross sectional attach data set.
+        ///     The get cross sectional attach data set.
         /// </summary>
         /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
+        ///     The return only if lowest level.
         /// </param>
         /// <param name="returnEnumTypes">
-        /// The return enum types.
+        ///     The return enumeration types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachDataSet(
-            bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);
+            bool returnOnlyIfLowestLevel, 
+            params SdmxStructureType[] returnEnumTypes);
 
         /// <summary>
-        /// The get cross sectional attach group.
+        ///     The get cross sectional attach group.
         /// </summary>
         /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
+        ///     The return only if lowest level.
         /// </param>
         /// <param name="returnEnumTypes">
-        /// The return enum types.
+        ///     The return enumeration types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachGroup(
-            bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);
+            bool returnOnlyIfLowestLevel, 
+            params SdmxStructureType[] returnEnumTypes);
 
         /// <summary>
-        /// The get cross sectional attach observation.
+        ///     The get cross sectional attach observation.
         /// </summary>
         /// <param name="returnEnumTypes">
-        /// The return enum types.
+        ///     The return enumeration types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnEnumTypes);
 
         /// <summary>
-        /// The get cross sectional attach section.
+        ///     The get cross sectional attach section.
         /// </summary>
         /// <param name="returnOnlyIfLowestLevel">
-        /// The return only if lowest level.
+        ///     The return only if lowest level.
         /// </param>
         /// <param name="returnEnumTypes">
-        /// The return enum types.
+        ///     The return enumeration types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachSection(
-            bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);
+            bool returnOnlyIfLowestLevel, 
+            params SdmxStructureType[] returnEnumTypes);
 
         /// <summary>
-        /// Gets the cross sectional measure with the given id.
-        ///     <p/>
+        ///     Gets the cross sectional measure with the given id.
+        ///     <p />
         ///     Gets null if no measure is found with the id.
         /// </summary>
-        /// <param name="id">The id.
+        /// <param name="id">
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="ICrossSectionalMeasure"/> .
+        ///     The <see cref="ICrossSectionalMeasure" /> .
         /// </returns>
         ICrossSectionalMeasure GetCrossSectionalMeasure(string id);
 
         /// <summary>
-        /// Gets a value indicating whether the the given dimension is to be treated as the measure dimension
+        ///     Gets a value indicating whether the the given dimension is to be treated as the measure dimension
         /// </summary>
-        /// <param name="dim">Dimensions object
+        /// <param name="dim">
+        ///     Dimensions object
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        ///     The <see cref="bool" /> .
         /// </returns>
         bool IsMeasureDimension(IDimension dim);
-
-        #endregion
     }
 }

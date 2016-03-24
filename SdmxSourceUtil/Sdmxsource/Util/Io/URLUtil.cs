@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="URLUtil.cs" company="EUROSTAT">
 //   Date Created : 2014-03-26
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtil.
-// 
 //     SdmxSourceUtil is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtil is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -34,107 +28,186 @@ namespace Org.Sdmxsource.Util.Io
     using System.IO.Compression;
     using System.Net;
     using System.Net.Sockets;
+    using System.Security;
 
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
-    class URLUtil
+    /// <summary>
+    ///     URLUtil class
+    /// </summary>
+    internal class URLUtil
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(URLUtil));
 
-        #endregion
-
-        #region Public Methods
-
         /// <summary>
-        /// Opens an input stream to the URL, accepts GZIP encoding
-        /// Gets a new file from <paramref name="sUrl"/>.
+        ///     Opens an input stream to the URL, accepts GZIP encoding
+        ///     Gets a new file from <paramref name="surl" />.
         /// </summary>
-        /// <param name="sUrl">
-        /// The input url.
-        /// </param>
+        /// <param name="surl">The input url.</param>
         /// <returns>
-        /// The <see cref="Stream"/>.
+        ///     The <see cref="Stream" />.
         /// </returns>
-        public static Stream GetInputStream(string sUrl)
+        public static Stream GetInputStream(string surl)
         {
-            _log.Debug("Get Input Stream from URL: " + sUrl);
-            WebResponse connection = GetConnection(sUrl);
+            _log.Debug("Get Input Stream from URL: " + surl);
+            WebResponse connection = GetConnection(surl);
             return GetInputStream(connection, null);
         }
 
         /// <summary>
-        /// Gets the input stream from <paramref name="sUrl"/>.
+        ///     Returns a WebRequest from a String, throws a SdmxException if the URL String is not a valid URL
+        ///     <paramref name="surl" />.
         /// </summary>
-        /// <param name="sUrl">
-        /// The input url.
+        /// <param name="surl">
+        ///     The url string.
         /// </param>
         /// <returns>
-        /// The web response <see cref="WebResponse"/>.
+        ///     The <see cref="WebRequest" />.
         /// </returns>
-        private static WebResponse GetConnection(string sUrl)
+        public static WebRequest GetURL(string surl)
         {
-            _log.Debug("Get URLConnection: " + sUrl);
-            // Make connection, use post mode, and send query   
-
-            WebRequest wReq = WebRequest.Create(sUrl);
-            HttpWebRequest httpReq = (HttpWebRequest)wReq;
-            httpReq.Method = "POST";
-            httpReq.Headers["Accept-Encoding"] = "gzip";
-
-            WebResponse wResp = null;
             try
             {
-                wResp = wReq.GetResponse();
-
+                return WebRequest.Create(surl);
             }
-            catch (IOException e)
+            catch (WebException)
             {
-                throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, sUrl);
+                throw new SdmxException("Malformed URL: " + surl);
             }
-            return wResp;
         }
 
         /// <summary>
-        /// Gets the input stream from <paramref name="sUrl"/>.
+        ///     Returns true if the HTTP Status is 200 (ok) from the given URL <paramref name="surl" />.
         /// </summary>
-        /// <param name="sUrl">
-        /// The input url path.
-        /// </param>
-        /// <param name="payload">
-        /// The payload object.
+        /// <param name="surl">
+        ///     The URL string.
         /// </param>
         /// <returns>
-        /// The <see cref="Stream"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
-        private static Stream GetInputStream(WebResponse wResp, Object payload)
+        /// <exception cref="ArgumentNullException"><paramref name="surl"/> is <see langword="null" />.</exception>
+        public static bool UrlExists(string surl)
+        {
+            if (surl == null)
+            {
+                throw new ArgumentNullException("surl");
+            }
+
+            try
+            {
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(surl);
+
+                req.AllowAutoRedirect = false;
+                req.Method = "HEAD";
+
+                HttpWebResponse resp = (HttpWebResponse)req.GetResponse();
+
+                // Does the HTTP Status start with 2, if so, it is okay
+                if (resp.StatusCode.ToString().StartsWith("2", StringComparison.Ordinal))
+                {
+                    return true;
+                }
+
+                _log.Warn("URL " + surl + " returns status code: " + resp.StatusCode);
+            }
+            catch (SecurityException securityException)
+            {
+                _log.Error("Security exception for URL" + surl, securityException);
+            }
+            catch (NotSupportedException notSupportedException)
+            {
+                _log.Error("Not supported URL" + surl, notSupportedException);
+            }
+            catch (UriFormatException uriFormatException)
+            {
+                _log.Error("Format URL" + surl, uriFormatException);
+            }
+            catch (WebException webException)
+            {
+                _log.Error("Cannot retrieve URL" + surl, webException);
+            }
+            catch (ProtocolViolationException protocolViolationException)
+            {
+                _log.Error("Protocol violation for URL" + surl, protocolViolationException);
+            }
+            catch (InvalidOperationException invalidOperationException)
+            {
+                _log.Error("Invalid operation for URL" + surl, invalidOperationException);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     Gets the input stream from <paramref name="url" />.
+        /// </summary>
+        /// <param name="url">
+        ///     The input url.
+        /// </param>
+        /// <returns>
+        ///     The web response <see cref="WebResponse" />.
+        /// </returns>
+        private static WebResponse GetConnection(string url)
+        {
+            _log.Debug("Get URLConnection: " + url);
+
+            // Make connection, use post mode, and send query   
+            WebRequest req = WebRequest.Create(url);
+            HttpWebRequest httpReq = (HttpWebRequest)req;
+            httpReq.Method = "POST";
+            httpReq.Headers["Accept-Encoding"] = "gzip";
+
+            WebResponse resp = null;
+            try
+            {
+                resp = req.GetResponse();
+            }
+            catch (IOException e)
+            {
+                throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, url);
+            }
+
+            return resp;
+        }
+
+        /// <summary>
+        ///     Gets the input stream from <paramref name="resp" />.
+        /// </summary>
+        /// <param name="resp">The resp.</param>
+        /// <param name="payload">The payload object.</param>
+        /// <returns>
+        ///     The <see cref="Stream" />.
+        /// </returns>
+        /// <exception cref="SdmxServiceUnavailableException">Service Unavailable Exception</exception>
+        /// <exception cref="SdmxException">I/O Exception while trying to unzip stream retrieved from service: + resp.ResponseUri</exception>
+        private static Stream GetInputStream(WebResponse resp, object payload)
         {
             Stream stream;
             try
             {
                 if (payload != null)
                 {
-                    //Send Payload
-                    StreamWriter sw = new StreamWriter(wResp.GetResponseStream());
+                    // Send Payload
+                    StreamWriter sw = new StreamWriter(resp.GetResponseStream());
                     sw.Write(payload);
                     sw.Close();
                 }
-                stream = GetInputStream(wResp);
+
+                stream = GetInputStream(resp);
             }
             catch (IOException e)
             {
                 throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, e.Message);
             }
 
-            string sEncoding = ((HttpWebResponse)wResp).ContentEncoding;
-            if (sEncoding != null && sEncoding.Equals("gzip"))
+            string encoding = ((HttpWebResponse)resp).ContentEncoding;
+            if (encoding.Equals("gzip"))
             {
                 _log.Debug("Response received as GZIP");
                 try
@@ -143,30 +216,36 @@ namespace Org.Sdmxsource.Util.Io
                 }
                 catch (IOException e)
                 {
-                    throw new SdmxException("I/O Ecception while trying to unzip stream retrieved from service:" + wResp.ResponseUri, e);
+                    throw new SdmxException(
+                        "I/O Ecception while trying to unzip stream retrieved from service:" + resp.ResponseUri, 
+                        e);
                 }
             }
+
             return stream;
         }
 
         /// <summary>
-        /// Gets the input stream from WebResponse <paramref name="wResp"/>.
+        ///     Gets the input stream from WebResponse <paramref name="resp" />.
         /// </summary>
-        /// <param name="wResp">
-        /// The web response.
+        /// <param name="resp">
+        ///     The web response.
         /// </param>
         /// <returns>
-        /// The <see cref="Stream"/>.
+        ///     The <see cref="Stream" />.
         /// </returns>
-        private static Stream GetInputStream(WebResponse wResp)
+        private static Stream GetInputStream(WebResponse resp)
         {
             try
             {
-                return wResp.GetResponseStream();
+                return resp.GetResponseStream();
             }
             catch (WebException c)
             {
-                throw new SdmxServiceUnavailableException(c, ExceptionCode.WebServiceBadConnection, ((HttpWebResponse)c.Response).StatusDescription);
+                throw new SdmxServiceUnavailableException(
+                    c, 
+                    ExceptionCode.WebServiceBadConnection, 
+                    ((HttpWebResponse)c.Response).StatusDescription);
             }
             catch (SocketException c)
             {
@@ -174,44 +253,43 @@ namespace Org.Sdmxsource.Util.Io
                 {
                     throw new SdmxServiceUnavailableException(c, ExceptionCode.WebServiceSocketTimeout, c.Message);
                 }
-                else
-                {
-                    throw new SdmxServiceUnavailableException(c, ExceptionCode.WebServiceBadConnection, c.Message);
-                }
+
+                throw new SdmxServiceUnavailableException(c, ExceptionCode.WebServiceBadConnection, c.Message);
             }
             catch (IOException e)
             {
-                if (wResp is HttpWebResponse)
+                var response = resp as HttpWebResponse;
+                if (response != null)
                 {
                     try
                     {
-                        if (((HttpWebResponse)wResp).StatusCode == HttpStatusCode.Unauthorized /*401*/)
+                        if (response.StatusCode == HttpStatusCode.Unauthorized /*401*/)
                         {
-                            throw new SdmxUnauthorisedException(e.Message);
+                            throw new SdmxUnauthorisedException(e.Message, e);
                         }
                     }
                     catch (IOException e1)
                     {
                         Console.WriteLine(e1.StackTrace);
                     }
-                    HttpWebResponse httpConnection = (HttpWebResponse)wResp;
+
+                    HttpWebResponse httpConnection = response;
                     Stream inputStream = httpConnection.GetResponseStream();
                     if (inputStream != null)
                     {
                         return inputStream;
                     }
                 }
+
                 string message = null;
                 if (e.Message.Contains("Server returned HTTP response code:"))
                 {
                     string split = e.Message.Split(':')[1];
                     split = split.Trim();
                     split = split.Substring(0, split.IndexOf(' '));
-
-                    try
+                    int responseCode;
+                    if (int.TryParse(split, out responseCode))
                     {
-                        int responseCode = Int32.Parse(split);
-
                         switch (responseCode)
                         {
                             case 400:
@@ -226,80 +304,21 @@ namespace Org.Sdmxsource.Util.Io
                             case 404:
                                 message = "Response Code 404 = Page not found";
                                 break;
-                            //TODO Do others
+
+                            // TODO Do others
                         }
-                        Console.Out.Write(responseCode);
                     }
-                    catch (Exception)
-                    {
-                        //DO NOTHING
-                    }
+
+                    Console.Out.Write(responseCode);
                 }
+
                 if (message != null)
                 {
                     throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, message);
                 }
-                else
-                {
-                    throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, wResp.ResponseUri);
-                }
+
+                throw new SdmxServiceUnavailableException(e, ExceptionCode.WebServiceBadConnection, resp.ResponseUri);
             }
         }
-
-        /// <summary>
-        /// Returns a WebRequest from a String, throws a SdmxException if the URL String is not a valid URL <paramref name="sUrl"/>.
-        /// </summary>
-        /// <param name="sUrl">
-        /// The url string.
-        /// </param>
-        /// <returns>
-        /// The <see cref="WebRequest"/>.
-        /// </returns>
-        public static WebRequest GetURL(string sUrl)
-        {
-            try
-            {
-                return WebRequest.Create(sUrl);
-            }
-            catch (WebException)
-            {
-                throw new SdmxException("Malformed URL: " + sUrl);
-            }
-        }
-
-        /// <summary>
-        /// Returns true if the HTTP Status is 200 (ok) from the given URL <paramref name="sUrl"/>.
-        /// </summary>
-        /// <param name="sUrl">
-        /// The url string.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        public static bool UrlExists(string sUrl)
-        {
-            try
-            {
-                HttpWebRequest wReq = (HttpWebRequest)WebRequest.Create(sUrl);
-                wReq.AllowAutoRedirect = false;
-                wReq.Method = "HEAD";
-
-                HttpWebResponse wResp = (HttpWebResponse)wReq.GetResponse();
-
-                //Does the HTTP Status start with 2, if so, it is okay
-                if (wResp.StatusCode.ToString().StartsWith("2"))
-                    return true;
-
-                _log.Warn("URL " + sUrl + " returns status code: " + wResp.StatusCode.ToString());
-                return false;
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.Message);
-                return false;
-            }
-        }
-
-        #endregion
     }
 }

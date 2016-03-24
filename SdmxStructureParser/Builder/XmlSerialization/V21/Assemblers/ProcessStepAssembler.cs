@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProcessStepAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxStructureParser.
-// 
 //     SdmxStructureParser is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxStructureParser is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -41,16 +35,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     /// </summary>
     public class ProcessStepAssembler : NameableAssembler, IAssembler<ProcessStepType, IProcessStepObject>
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
         public virtual void Assemble(ProcessStepType assembleInto, IProcessStepObject assembleFrom)
         {
@@ -109,18 +101,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The assemble computation.
+        ///     The assemble computation.
         /// </summary>
         /// <param name="computationBean">
-        /// The computation bean.
+        ///     The computation bean.
         /// </param>
         /// <param name="computationType">
-        /// The computation type.
+        ///     The computation type.
         /// </param>
         private void AssembleComputation(IComputationObject computationBean, ComputationType computationType)
         {
@@ -157,13 +145,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Assemble input output.
+        ///     Assemble input output.
         /// </summary>
         /// <param name="currentInput">
-        /// The current input.
+        ///     The current input.
         /// </param>
         /// <param name="inputOutputType">
-        /// The input output type.
+        ///     The input output type.
         /// </param>
         private void AssembleInputOutput(IInputOutputObject currentInput, InputOutputType inputOutputType)
         {
@@ -189,13 +177,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// The assemble transition.
+        ///     The assemble transition.
         /// </summary>
         /// <param name="transitionBean">
-        /// The transition bean.
+        ///     The transition bean.
         /// </param>
         /// <param name="transitionType">
-        /// The transition type.
+        ///     The transition type.
         /// </param>
         private void AssembleTransition(ITransition transitionBean, TransitionType transitionType)
         {
@@ -224,7 +212,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 transitionType.Condition.Add(new TextType());
             }
         }
-
-        #endregion
     }
 }

@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="LevelMutableCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -38,29 +32,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The level mutable core.
+    ///     The level mutable core.
     /// </summary>
     [Serializable]
     public class LevelMutableCore : NameableMutableCore, ILevelMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The child level.
+        ///     The child level.
         /// </summary>
-        private ILevelMutableObject childLevel;
+        private ILevelMutableObject _childLevel;
 
         /// <summary>
-        ///   The coding format.
+        ///     The coding format.
         /// </summary>
-        private ITextFormatMutableObject codingFormat;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private ITextFormatMutableObject _codingFormat;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="LevelMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="LevelMutableCore" /> class.
         /// </summary>
         public LevelMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Level))
@@ -68,61 +56,55 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LevelMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="LevelMutableCore" /> class.
         /// </summary>
         /// <param name="level">
-        /// The level. 
+        ///     The level.
         /// </param>
         public LevelMutableCore(ILevelObject level)
             : base(level)
         {
             if (level.HasChild())
             {
-                this.childLevel = new LevelMutableCore(level.ChildLevel);
+                this._childLevel = new LevelMutableCore(level.ChildLevel);
             }
 
             if (level.CodingFormat != null)
             {
-                this.codingFormat = new TextFormatMutableCore(level.CodingFormat);
+                this._codingFormat = new TextFormatMutableCore(level.CodingFormat);
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the child level.
+        ///     Gets or sets the child level.
         /// </summary>
         public virtual ILevelMutableObject ChildLevel
         {
             get
             {
-                return this.childLevel;
+                return this._childLevel;
             }
 
             set
             {
-                this.childLevel = value;
+                this._childLevel = value;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the coding format.
+        ///     Gets or sets the coding format.
         /// </summary>
         public virtual ITextFormatMutableObject CodingFormat
         {
             get
             {
-                return this.codingFormat;
+                return this._codingFormat;
             }
 
             set
             {
-                this.codingFormat = value;
+                this._codingFormat = value;
             }
         }
-
-        #endregion
     }
 }

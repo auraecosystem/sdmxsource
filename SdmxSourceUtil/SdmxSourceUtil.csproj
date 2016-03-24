@@ -23,6 +23,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Debug\SdmxSourceUtil.XML</DocumentationFile>
+    <CodeAnalysisRuleSet>..\codeanalysis.sdmxsource.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -98,7 +100,6 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\StructureReferenceImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SDMXObjectUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObjectRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\UrnUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ValidationUtil.cs" />
@@ -111,6 +112,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Sort\NameableComparator.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Xml\SoapUtils.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Xml\StaxUtil.cs" />
+    <Compile Include="Sdmxsource\Util\Attributes\ValidatedNotNullAttribute.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfLists.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfSets.cs" />
     <Compile Include="Sdmxsource\Util\Email\EmailValidation.cs">
@@ -119,6 +121,7 @@
     <Compile Include="Sdmxsource\Util\Extensions\CollectionsExtensionMethods.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Sdmxsource\Util\Extensions\NullCheckExtension.cs" />
     <Compile Include="Sdmxsource\Util\Extensions\ReflectionExtensionMethods.cs" />
     <Compile Include="Sdmxsource\Util\Io\BaseReadableDataLocation.cs">
       <SubType>Code</SubType>

@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ReUsingCrossWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of ReUsingExamples.
-// 
 //     ReUsingExamples is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     ReUsingExamples is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with ReUsingExamples.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -50,22 +44,16 @@ namespace ReUsingExamples.DataWriting
     /// </summary>
     public class ReUsingCrossWriter
     {
-        #region Static Fields
-
         /// <summary>
         ///     The parsing manager.
         /// </summary>
         private static readonly IStructureParsingManager _parsingManager = new StructureMutableParsingManager();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The main.
+        ///     The main.
         /// </summary>
         /// <param name="args">
-        /// The args.
+        ///     The args.
         /// </param>
         public static void Main(string[] args)
         {
@@ -84,10 +72,15 @@ namespace ReUsingExamples.DataWriting
                 throw new InvalidOperationException("Could not build dataStructure object");
             }
 
-            using (XmlWriter writer = XmlWriter.Create("re-using-cross-writer.xml", new XmlWriterSettings { Indent = true }))
+            using (
+                XmlWriter writer = XmlWriter.Create(
+                    "re-using-cross-writer.xml", 
+                    new XmlWriterSettings { Indent = true }))
             {
                 // initialize the data writing engine. It can be for SDMX versions 2.0 only.
-                var dataWriterEngine = new CrossSectionalWriterEngine(writer, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
+                var dataWriterEngine = new CrossSectionalWriterEngine(
+                    writer, 
+                    SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
 
                 // write header
                 dataWriterEngine.WriteHeader(new HeaderImpl("ZZ9", "ZZ9"));
@@ -169,7 +162,5 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.Close();
             }
         }
-
-        #endregion
     }
 }

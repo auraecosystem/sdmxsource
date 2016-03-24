@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="KeyValuesCore.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxObjects.
-// 
 //     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,73 +34,69 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The key values impl.
+    ///     The key values impl.
     /// </summary>
     [Serializable]
     public class KeyValuesCore : SdmxStructureCore, IKeyValues
     {
-        #region Fields
-
         /// <summary>
-        ///   The itime range.
+        ///     The case cade list.
         /// </summary>
-        private readonly ITimeRange timeRange;
+        private readonly IList<string> _caseCadeList;
 
         /// <summary>
-        ///   The case cade list.
+        ///     The id.
         /// </summary>
-        private readonly IList<string> caseCadeList;
+        private readonly string _id;
 
         /// <summary>
-        ///   The id.
+        ///     The itime range.
         /// </summary>
-        private readonly string id;
+        private readonly ITimeRange _timeRange;
 
         /// <summary>
-        ///   The values.
+        ///     The values.
         /// </summary>
-        private readonly List<string> values;
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        private readonly List<string> _values;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyValuesCore"/> class.
+        ///     Initializes a new instance of the <see cref="KeyValuesCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public KeyValuesCore(IKeyValuesMutable mutable, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
-            this.values = new List<string>();
-            this.caseCadeList = new List<string>();
-            this.id = mutable.Id;
-            this.values.AddRange(mutable.KeyValues);
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
 
-            foreach (string value in this.values)
+            this._values = new List<string>();
+            this._caseCadeList = new List<string>();
+            this._id = mutable.Id;
+            this._values.AddRange(mutable.KeyValues);
+
+            foreach (string value in this._values)
             {
                 if (mutable.IsCascadeValue(value))
                 {
-                    this.caseCadeList.Add(value);
+                    this._caseCadeList.Add(value);
                 }
             }
 
             if (mutable.TimeRange != null)
             {
-                this.timeRange = new TimeRangeCore(mutable.TimeRange, this);
+                this._timeRange = new TimeRangeCore(mutable.TimeRange, this);
             }
-            Validate();
+
+            this.Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -114,126 +104,121 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyValuesCore"/> class.
+        ///     Initializes a new instance of the <see cref="KeyValuesCore" /> class.
         /// </summary>
         /// <param name="keyValueType">
-        /// The key value type. 
+        ///     The key value type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyValueType"/> is <see langword="null" />.</exception>
         public KeyValuesCore(ComponentValueSetType keyValueType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
-            this.values = new List<string>();
-            this.caseCadeList = new List<string>();
+            if (keyValueType == null)
+            {
+                throw new ArgumentNullException("keyValueType");
+            }
 
-            this.id = keyValueType.id;
+            this._values = new List<string>();
+            this._caseCadeList = new List<string>();
+
+            this._id = keyValueType.id;
 
             if (keyValueType.Value != null)
             {
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
-                    this.values.Add(dataKeyType.TypedValue);
+                    this._values.Add(dataKeyType.TypedValue);
                     if (dataKeyType.cascadeValues)
                     {
-                        this.caseCadeList.Add(dataKeyType.TypedValue);
+                        this._caseCadeList.Add(dataKeyType.TypedValue);
                     }
                 }
             }
 
             if (keyValueType.TimeRange != null)
             {
-                this.timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
+                this._timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
             }
-            Validate();
+
+            this.Validate();
         }
-
-        private void Validate()
-        {
-            if(!ObjectUtil.ValidString(id))
-                throw new SdmxSemmanticException("KeyValues requires an id");
-        }
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
 
         /// <summary>
-        ///   Gets the id.
+        ///     Gets cascade values.
+        /// </summary>
+        /// <value>
+        ///     Returns a list of all the values which are cascade values
+        /// </value>
+        public virtual IList<string> CascadeValues
+        {
+            get
+            {
+                return new List<string>(this._caseCadeList);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the id.
         /// </summary>
         public virtual string Id
         {
             get
             {
-                return this.id;
+                return this._id;
             }
         }
 
         /// <summary>
-        ///   Gets the time range.
+        ///     Gets the time range.
         /// </summary>
         public virtual ITimeRange TimeRange
         {
             get
             {
-                return this.timeRange;
+                return this._timeRange;
             }
         }
 
         /// <summary>
-        ///   Gets the values.
+        ///     Gets the values.
         /// </summary>
         public virtual IList<string> Values
         {
             get
             {
-                return new List<string>(this.values);
+                return new List<string>(this._values);
             }
         }
 
         /// <summary>
-        /// Get cascade values.
-        /// </summary>
-        public virtual IList<string> CascadeValues
-        {
-            get
-            {
-                return new List<string>(caseCadeList);
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-
-        /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IKeyValues)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.values, that.Values))
+                if (!ObjectUtil.EquivalentCollection(this._values, that.Values))
                 {
                     return false;
                 }
 
-                foreach (string currentValue in this.values)
+                foreach (string currentValue in this._values)
                 {
                     if (that.IsCascadeValue(currentValue) != this.IsCascadeValue(currentValue))
                     {
@@ -241,12 +226,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     }
                 }
 
-                if (!ObjectUtil.Equivalent(this.id, that.Id))
+                if (!ObjectUtil.Equivalent(this._id, that.Id))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.timeRange, that.TimeRange, includeFinalProperties))
+                if (!this.Equivalent(this._timeRange, that.TimeRange, includeFinalProperties))
                 {
                     return false;
                 }
@@ -258,37 +243,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The is cascade value.
+        ///     The is cascade value.
         /// </summary>
         /// <param name="value">
-        /// The value. 
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public virtual bool IsCascadeValue(string value)
         {
-            return this.caseCadeList.Contains(value);
+            return this._caseCadeList.Contains(value);
         }
 
-        #endregion
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        /// <returns>
+        ///     The composites
+        /// </returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._timeRange, composites);
+            return composites;
+        }
 
-        #region Methods
-
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES		                     //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-       /// <summary>
-       /// The get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-    	   ISet<ISdmxObject> composites = base.GetCompositesInternal();
-           base.AddToCompositeSet(this.timeRange, composites);
-           return composites;
-       }
-
-        #endregion
+        /// <summary>
+        ///     Validates this instance.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">KeyValues requires an id</exception>
+        private void Validate()
+        {
+            if (!ObjectUtil.ValidString(this._id))
+            {
+                throw new SdmxSemmanticException("KeyValues requires an id");
+            }
+        }
     }
 }
