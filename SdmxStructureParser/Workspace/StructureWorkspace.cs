@@ -27,6 +27,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
 {
     using System;
@@ -37,11 +40,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
@@ -104,7 +107,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
 
-
+        private ISuperObjects _superObjects;
+        private readonly SuperObjectsBuilder superBeansBuilder = new SuperObjectsBuilder();
         #endregion
 
         #region Constructors and Destructors
@@ -210,13 +214,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         ///     Gets the super sdmxObjects.
         /// </summary>
         /// <exception cref="NotImplementedException">
-        ///     BaseObjects/BaseObjects are not supported in this implementation
+        ///     SuperObjects/SuperObjects are not supported in this implementation
         /// </exception>
-        public virtual IObjectsBase BaseObjects
+        public virtual ISuperObjects SuperObjects
         {
             get
             {
-                throw new NotImplementedException("BaseObjects/BaseObjects are not supported in this implementation");
+                if (_superObjects == null)
+                {
+                    _superObjects = superBeansBuilder.Build(_allSdmxObjects);
+                }
+                return _superObjects;
             }
         }
 
@@ -293,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         {
             this._allSdmxObjects = new SdmxObjectsImpl(this._allSdmxObjects, workspace.GetStructureObjects(true));
             this._sdmxObjects = new SdmxObjectsImpl(this._sdmxObjects, workspace.GetStructureObjects(false));
-
+            _superObjects = null;
             IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> localCrossReferencedBeans =
                 workspace.CrossReferences;
             if (localCrossReferencedBeans != null)
@@ -367,6 +375,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private void Init()
         {
+            if (superBeansBuilder == null)
+            {
+                throw new Exception("Required dependancy 'superBeansBuilder' is null");
+            }
+
             if (this._retrieveCrossRefefences)
             {
                 ICrossReferenceResolverEngine crossRefResolver = new CrossReferenceResolverEngineCore();

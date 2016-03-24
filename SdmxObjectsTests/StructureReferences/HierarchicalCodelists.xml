@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
+  <Header>
+    <ID>REGISTRY_RESPONSE</ID>
+    <Test>false</Test>
+    <Prepared>2013-09-10T09:08:17.0828+02:00</Prepared>
+    <Sender id="ESTAT" />
+    <Receiver id="unknown" />
+  </Header>
+  <Structures>
+    
+  </Structures>
+</Structure>
