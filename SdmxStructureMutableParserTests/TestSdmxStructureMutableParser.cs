@@ -353,7 +353,7 @@ namespace SdmxStructureMutableParserTests
         /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true)]
+        [TestCase(1000000, Ignore = true, IgnoreReason ="Enable only when profiling")]
         public void TestWriteReadBigCodeList(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);

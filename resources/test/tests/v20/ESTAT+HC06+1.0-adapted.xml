@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/common" xmlns:registry="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/registry" xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message http://katharma.agilis-sa.gr:8180/sdmx/xsd/SDMXMessage.xsd">
+<Header>
+<ID>REGISTRY_RESPONSE</ID>
+<Test>false</Test>
+<Prepared>2011-02-21T13:41:57</Prepared>
+<Sender id="ESTAT"/>
+</Header>
+<KeyFamilies>
+<structure:KeyFamily id="HC06" agencyID="ESTAT" version="1.0" isFinal="true" urn="urn:estat:sdmx.infomodel.keyfamily.KeyFamily=ESTAT:HC06:1.0">
+<structure:Name xml:lang="en">CensusHub Data Structure Definition hypercube 6</structure:Name>
+<structure:Components>
+<structure:Dimension conceptRef="GEO" codelist="CL_GEO" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="SEX" codelist="CL_SEX" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="FST" codelist="CL_FST" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="LMS" codelist="CL_LMS" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="CAS" codelist="CL_CAS" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="POB" codelist="CL_POB" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="COC" codelist="CL_COC" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="AGE" codelist="CL_AGE" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true">
+</structure:Dimension>
+<structure:Dimension conceptRef="FREQ" codelist="CL_FREQ" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachGroup="true" isFrequencyDimension="true">
+</structure:Dimension>
+<structure:TimeDimension  conceptRef="TIME" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachGroup="true">
+<structure:TextFormat textType="Year"/>
+</structure:TimeDimension>
+<structure:PrimaryMeasure  conceptRef="OBS_VALUE" conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptSchemeVersion="1.0">
+<structure:TextFormat textType="Long"/>
+</structure:PrimaryMeasure>
+<structure:Attribute conceptRef="OBS_LEVEL" codelist="CL_OBS_LEVEL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true" attachmentLevel="Observation" assignmentStatus="Conditional">
+</structure:Attribute>
+<structure:Attribute conceptRef="OBS_NOTE" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true" attachmentLevel="Observation" assignmentStatus="Conditional">
+</structure:Attribute>
+<structure:Attribute conceptRef="OBS_STATUS" codelist="CL_OBS_STATUS" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true" attachmentLevel="Observation" assignmentStatus="Conditional">
+</structure:Attribute>
+<structure:Attribute conceptRef="HC_NOTE" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachObservation="true" attachmentLevel="Observation" assignmentStatus="Conditional">
+<structure:TextFormat textType="String"/>
+</structure:Attribute>
+<structure:Attribute conceptRef="TIME_FORMAT" codelist="CL_TIME_FORMAT" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="CENSUSHUB_CONCEPTS" crossSectionalAttachGroup="true" attachmentLevel="Observation" assignmentStatus="Mandatory">
+</structure:Attribute>
+</structure:Components>
+</structure:KeyFamily>
+</KeyFamilies>
+</Structure>

@@ -1,0 +1,1096 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message https://registry.sdmx.org/schemas/v2_0/SDMXMessage.xsd" xmlns:mes="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:str="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+  <mes:Header>
+    <mes:ID>IDREF50937</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2016-03-02T13:53:34.044Z</mes:Prepared>
+    <mes:Sender id="SDMX"/>
+    <mes:Receiver id="unknown"/>
+  </mes:Header>
+  <mes:KeyFamilies>
+    <str:KeyFamily agencyID="ESTAT" id="NA_MAIN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_MAIN(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Main Aggregates</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ADJUSTMENT" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ADJUSTMENT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO" codelistAgency="ESTAT" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACTIVITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COICOP" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EXPENDITURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TRANSFORMATION" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TRANSFORMATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_YEAR_PRICE" conceptVersion="1.6">
+          <str:TextFormat textType="Integer" maxLength="4" minLength="4"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_MAIN93" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_MAIN93(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Main Aggregates - SNA93</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ADJUSTMENT" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ADJUSTMENT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="8" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET93" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY93" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACTIVITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COICOP" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EXPENDITURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TRANSFORMATION" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TRANSFORMATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_YEAR_PRICE" conceptVersion="1.6">
+          <str:TextFormat textType="Integer" maxLength="4" minLength="4"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_PENS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_PENS(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Pensions</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO" codelistAgency="ESTAT" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_PENS_FUNDTYPE" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PENSION_FUNDTYPE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_REG" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_REG(2.0)" version="2.0" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Regional Statistics</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.5" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_REGIONAL" codelistAgency="ESTAT" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="13" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACTIVITY" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="VALUATION" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TRANSFORMATION" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TRANSFORMATION" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.5">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.5">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.5">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.5" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.5">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.5">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.5"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_SEC" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_SEC(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Sector Accounts &amp; Government Finance</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ADJUSTMENT" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ADJUSTMENT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_CONSOLIDAT" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONSOLIDATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO" codelistAgency="ESTAT" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_MATURITY" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="MATURITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COFOG" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EXPENDITURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="8" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY_DENOM" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="VALUATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TRANSFORMATION" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TRANSFORMATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_CUST_BREAKDOWN" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="2"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN_LB" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_YEAR_PRICE" conceptVersion="1.6">
+          <str:TextFormat textType="Integer" maxLength="4" minLength="4"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" codelist="CL_EDP_WBB" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_EDP_WBB" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COLL_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod" maxLength="35"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_GFS_ECOFUNC" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="GFS_ECOFUNC" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_GFS_TAXCAT" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="GFS_TAXCAT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_SEC93" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_SEC93(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Sector Accounts - SNA93</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ADJUSTMENT" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ADJUSTMENT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_CONSOLIDAT" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONSOLIDATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO93" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="8" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET93" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_MATURITY" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="MATURITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COFOG" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EXPENDITURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="8" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY_DENOM" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="VALUATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TRANSFORMATION" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TRANSFORMATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_CUST_BREAKDOWN" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="2"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN_LB" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_YEAR_PRICE" conceptVersion="1.6">
+          <str:TextFormat textType="Integer" maxLength="4" minLength="4"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" codelist="CL_EDP_WBB" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_EDP_WBB" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COLL_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod" maxLength="35"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_GFS_ECOFUNC" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="GFS_ECOFUNC" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_GFS_TAXCAT" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="GFS_TAXCAT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="ESTAT" id="NA_SU" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:NA_SU(1.6)" version="1.6" isExternalReference="false" isFinal="true">
+      <str:Name xml:lang="en">NA Supply/Use and Input/Output</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_STO" codelistAgency="ESTAT" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACTIVITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="ACTIVITY_TO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_PRODUCT" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRODUCT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="10" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_PRODUCT" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRODUCT_TO" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="10" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="VALUATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_NA_PRICES" codelistAgency="ESTAT" codelistVersion="1.1" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRICES" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_CUST_BREAKDOWN" codelistAgency="ESTAT" codelistVersion="1.2" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="2"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EMBARGO_DATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.6">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CUST_BREAKDOWN_LB" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="DataSet" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_DSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="IMF" id="BOP" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF:BOP(1.6)" version="1.6" isFinal="true">
+      <str:Name xml:lang="en">Balance of Payments and International Investment Position</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="FREQ" conceptVersion="1.6" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ADJUSTMENT" codelistAgency="IMF" codelistVersion="1.4" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="ADJUSTMENT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="REF_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COUNTERPART_AREA" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="REF_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.4" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_FSENTRY" codelistAgency="IMF" codelistVersion="1.1" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="FLOW_STOCK_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNTS_ITEM" codelistAgency="IMF" codelistVersion="1.4" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="INT_ACC_ITEM" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="8" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_FUNCTIONAL_CAT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="FUNCTIONAL_CAT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="INSTR_ASSET" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_MATURITY" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="MATURITY" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.6" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="UNIT_MEASURE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_CURRENCY" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="CURRENCY_DENOM" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="VALUATION" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COMP_METHOD" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COMP_METHOD" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="TIME_PERIOD" conceptVersion="1.6">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="OBS_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="TIME_FORMAT" conceptVersion="1.6" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="OBS_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="CONF_STATUS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.6">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COMMENT_OBS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COMMENT_TS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="TITLE" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="UNIT_MULT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="DECIMALS" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_TIME_COLLECT" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="TIME_PER_COLLECT" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="COMPILING_ORG" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="DATA_COMP" conceptVersion="1.6">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="IMF" conceptSchemeRef="CS_BOP" conceptRef="DISS_ORG" conceptVersion="1.6"/>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="IMF" id="GFS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF:GFS(1.0)" version="1.0" isFinal="true">
+      <str:Name xml:lang="en">Government Finance - IMF</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="FREQ" conceptVersion="1.5" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_AREA" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_AREA" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_SECTOR" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COUNTERPART_SECTOR" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_GFSM_STO" codelistAgency="IMF" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="STO" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="8" minLength="3"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="INSTR_ASSET" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_MATURITY" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="MATURITY" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="6" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_COFOG" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="EXPENDITURE" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="8" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MEASURE" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="CURRENCY_DENOM" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="VALUATION" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TIME_PERIOD" conceptVersion="1.5">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_VALUE" conceptVersion="1.5">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="OBS_STATUS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DECIMALS" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TITLE" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="UNIT_MULT" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_NA_TABLEID" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="TABLE_IDENTIFIER" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="12" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="LAST_UPDATE" conceptVersion="1.5">
+          <str:TextFormat textType="DateTime" maxLength="25"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="COMPILING_ORG" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="ESTAT" conceptSchemeRef="CS_NA" conceptRef="DISS_ORG" conceptVersion="1.5">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+      </str:Components>
+    </str:KeyFamily>
+    <str:KeyFamily agencyID="OECD" id="FDI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=OECD:FDI(1.3)" version="1.3" isFinal="true">
+      <str:Name xml:lang="en">Foreign Direct Investment</str:Name>
+      <str:Components>
+        <str:Dimension codelist="CL_FREQ" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="FREQ" conceptVersion="1.3" isFrequencyDimension="true">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_MEASURE_PRINCIP" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="MEASURE_PRINCIPLE" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="REF_AREA" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_AREA" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="COUNTERPART_AREA" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="5" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_SECTOR" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="REF_SECTOR" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="7" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_LEV_COUNTERPART" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="LEVEL_COUNTERPART" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="3" minLength="3"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_FSENTRY" codelistAgency="IMF" codelistVersion="1.1" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="FLOW_STOCK_ENTRY" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNT_ENTRY" codelistAgency="IMF" codelistVersion="1.2" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="ACCOUNTING_ENTRY" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACCOUNTS_ITEM" codelistAgency="IMF" codelistVersion="1.4" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="INT_ACC_ITEM" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="8" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_FUNCTIONAL_CAT" codelistAgency="IMF" codelistVersion="1.4" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="FUNCTIONAL_CAT" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="5" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_INSTR_ASSET" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="INSTR_ASSET" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="7" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_TYPE_ENTITY" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="TYPE_ENTITY" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="3" minLength="3"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_UNIT" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="UNIT_MEASURE" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="15" minLength="2"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_FDI_RELATION" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="FDI_RELATIONSHIP" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_VALUATION" codelistAgency="ESTAT" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="VALUATION" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_STAT_UNIT" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="STAT_UNIT" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY" codelistAgency="ESTAT" codelistVersion="1.3" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="ACTIVITY" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="9" minLength="1"/>
+        </str:Dimension>
+        <str:Dimension codelist="CL_ACTIVITY_ALLOC" codelistAgency="OECD" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="ACTIVITY_ALLOC" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Dimension>
+        <str:TimeDimension conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="TIME_PERIOD" conceptVersion="1.3">
+          <str:TextFormat textType="ObservationalTimePeriod"/>
+        </str:TimeDimension>
+        <str:PrimaryMeasure conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="OBS_VALUE" conceptVersion="1.3">
+          <str:TextFormat textType="Double"/>
+        </str:PrimaryMeasure>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_TIME_FORMAT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="TIME_FORMAT" conceptVersion="1.3" isTimeFormat="true">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_OBS_STATUS" codelistAgency="SDMX" codelistVersion="2.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="OBS_STATUS" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Observation" codelist="CL_CONF_STATUS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="CONF_STATUS" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="1" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="PRE_BREAK_VALUE" conceptVersion="1.3">
+          <str:TextFormat textType="Double" maxLength="15"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Observation" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="COMMENT_OBS" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="4000"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="COMMENT_TS" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="1050"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="TITLE" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="200"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_UNIT_MULT" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="UNIT_MULT" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Mandatory" attachmentLevel="Series" codelist="CL_DECIMALS" codelistAgency="SDMX" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="DECIMALS" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="2" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_REF_PERIOD_DTL" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="REF_PERIOD_DETAIL" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="3" minLength="1"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="COMPILING_ORG" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+        <str:Attribute assignmentStatus="Conditional" attachmentLevel="Series" codelist="CL_ORGANISATION" codelistAgency="IMF" codelistVersion="1.5" conceptSchemeAgency="OECD" conceptSchemeRef="CS_FDI" conceptRef="DISS_ORG" conceptVersion="1.3">
+          <str:TextFormat textType="String" maxLength="4" minLength="3"/>
+        </str:Attribute>
+      </str:Components>
+    </str:KeyFamily>
+  </mes:KeyFamilies>
+</mes:Structure>

@@ -1,0 +1,16 @@
+﻿<NUnitProject>
+	<Settings activeconfig="Debug" processModel="Default" domainUsage="Default" />
+	<Config name="Debug" binpathtype="Auto">
+		<assembly path="GuideTests\bin\Release\GuideTests.dll" />
+		<assembly path="SdmxApiTests\bin\Release\SdmxApiTests.dll" />
+		<assembly path="SdmxDataParserTests\bin\Release\SdmxDataParserTests.dll" />
+		<assembly path="SdmxEdiDataWriterTests\bin\Release\SdmxEdiDataWriterTests.dll" />
+		<assembly path="SdmxMIConstantsTests\bin\Release\SdmxMlConstantsTests.dll" />
+		<assembly path="SdmxObjectsTests\bin\Release\SdmxObjectsTests.dll" />
+		<assembly path="SdmxQueryBuilderTests\bin\Release\SdmxQueryBuilderTests.dll" />
+		<assembly path="SdmxSourceUtilTests\bin\Release\SdmxSourceUtilTests.dll" />
+		<assembly path="SdmxStructureMutableParserTests\bin\Release\SdmxStructureMutableParserTests.dll" /> <assembly path="SdmxStructureRetrievalTests\bin\Release\SdmxStructureRetrievalTests.dll" />
+		<assembly path="SdmxStructurerParserTests\bin\Release\SdmxStructureParserTests.dll" />
+	</Config>
+	<Config name="Release" binpathtype="Auto" />
+</NUnitProject>
