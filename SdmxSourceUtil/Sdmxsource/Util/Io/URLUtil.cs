@@ -1,6 +1,6 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="URLUtil.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
+//   Date Created : 2014-03-26
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -98,6 +98,7 @@ namespace Org.Sdmxsource.Util.Io
             {
                 throw new ArgumentNullException("surl");
             }
+
             try
             {
                 HttpWebRequest req = (HttpWebRequest)WebRequest.Create(surl);

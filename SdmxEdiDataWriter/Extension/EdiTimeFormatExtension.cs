@@ -1,6 +1,6 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiTimeFormatExtension.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
+//   Date Created : 2014-07-24
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -648,7 +648,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
 
             string errorMessage =
                 string.Format(
-                    CultureInfo.InvariantCulture,
+                    CultureInfo.InvariantCulture, 
                     "Time Period not consistent with time format code. Time period \'{0}\'. Time format code \'{1}\'", 
                     dateString, 
                     ediTimeFormat);

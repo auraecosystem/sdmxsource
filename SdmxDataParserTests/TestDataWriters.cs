@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TestDataWriters.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxDataParserTests.
-// 
 //     SdmxDataParserTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxDataParserTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxDataParserTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -277,6 +271,7 @@ namespace SdmxDataParserTests
 
                     dataWriter.Close();
                 }
+
                 sw.Stop();
                 Trace.WriteLine(sw.Elapsed);
             }
@@ -365,8 +360,8 @@ namespace SdmxDataParserTests
                     dataWriter.WriteHeader(header);
 
                     IDatasetHeader dataSetHeader = new DatasetHeaderCore(
-                        "UPDATE",
-                        DatasetAction.GetFromEnum(DatasetActionEnumType.Replace),
+                        "UPDATE", 
+                        DatasetAction.GetFromEnum(DatasetActionEnumType.Replace), 
                         new DatasetStructureReferenceCore(dataStructureObject.AsReference));
                     dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
                     dataWriter.StartSeries();
@@ -388,8 +383,8 @@ namespace SdmxDataParserTests
                     }
 
                     IDatasetHeader dataSetHeaderDelete = new DatasetHeaderCore(
-                        "DELETE",
-                        DatasetAction.GetFromEnum(DatasetActionEnumType.Delete),
+                        "DELETE", 
+                        DatasetAction.GetFromEnum(DatasetActionEnumType.Delete), 
                         new DatasetStructureReferenceCore(dataStructureObject.AsReference));
                     dataWriter.StartDataset(null, dataStructureObject, dataSetHeaderDelete);
                     dataWriter.StartSeries();
@@ -505,6 +500,7 @@ namespace SdmxDataParserTests
                     Assert.Fail("Test bug. Check CL_FREQ codes");
                     break;
             }
+
             return getPeriod;
         }
 
@@ -519,21 +515,21 @@ namespace SdmxDataParserTests
             IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
             var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
             IHeader header = new HeaderImpl(
-                null,
-                structures,
-                null,
-                DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
-                "TEST_DATAFLOW",
-                "DATASET_ID",
-                null,
-                DateTime.Now,
-                DateTime.Now,
-                null,
-                null,
-                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) },
-                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) },
-                receiver,
-                sender,
+                null, 
+                structures, 
+                null, 
+                DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                "TEST_DATAFLOW", 
+                "DATASET_ID", 
+                null, 
+                DateTime.Now, 
+                DateTime.Now, 
+                null, 
+                null, 
+                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) }, 
+                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) }, 
+                receiver, 
+                sender, 
                 true);
             return header;
         }
@@ -552,6 +548,7 @@ namespace SdmxDataParserTests
                 IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
+
             return objects;
         }
 

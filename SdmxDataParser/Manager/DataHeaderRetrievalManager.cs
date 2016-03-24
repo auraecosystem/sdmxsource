@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataHeaderRetrievalManager.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
+//   Date Created : 2014-07-16
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -403,24 +403,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="test">if set to <c>true</c> [test].</param>
         /// <returns>The <see cref="IHeader"/>.</returns>
         private static IHeader BuildHeader(
-            IDataStructureObject defaultDataStructureObject,
-            string dsdId,
-            IList<IDatasetStructureReference> structure,
-            string dsdAgency,
-            IDictionary<string, string> additionalAttributes,
-            IStructureReference dataProviderReference,
-            DatasetAction datasetAction,
-            string id,
-            string datasetId,
-            DateTime? embargoDate,
-            DateTime? extracted,
-            DateTime? prepared,
-            DateTime? reportingBegin,
-            DateTime? reportingEnd,
-            IList<ITextTypeWrapper> name,
-            IList<ITextTypeWrapper> source,
-            IList<IParty> receiver,
-            IParty sender,
+            IDataStructureObject defaultDataStructureObject, 
+            string dsdId, 
+            IList<IDatasetStructureReference> structure, 
+            string dsdAgency, 
+            IDictionary<string, string> additionalAttributes, 
+            IStructureReference dataProviderReference, 
+            DatasetAction datasetAction, 
+            string id, 
+            string datasetId, 
+            DateTime? embargoDate, 
+            DateTime? extracted, 
+            DateTime? prepared, 
+            DateTime? reportingBegin, 
+            DateTime? reportingEnd, 
+            IList<ITextTypeWrapper> name, 
+            IList<ITextTypeWrapper> source, 
+            IList<IParty> receiver, 
+            IParty sender, 
             bool test)
         {
             if (!string.IsNullOrWhiteSpace(dsdId))
@@ -436,21 +436,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             }
 
             return new HeaderImpl(
-                additionalAttributes,
-                structure,
-                dataProviderReference,
-                datasetAction,
-                id,
-                datasetId,
-                embargoDate,
-                extracted,
-                prepared,
-                reportingBegin,
-                reportingEnd,
-                name,
-                source,
-                receiver,
-                sender,
+                additionalAttributes, 
+                structure, 
+                dataProviderReference, 
+                datasetAction, 
+                id, 
+                datasetId, 
+                embargoDate, 
+                extracted, 
+                prepared, 
+                reportingBegin, 
+                reportingEnd, 
+                name, 
+                source, 
+                receiver, 
+                sender, 
                 test);
         }
 

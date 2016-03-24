@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="GroupCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
+//   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -134,8 +134,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType group, ISdmxStructure parent)
             : base(
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group),
-                group.PassNoNull("group").id,
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
+                group.PassNoNull("group").id, 
                 null, 
                 group.PassNoNull("group").Annotations, 
                 parent)

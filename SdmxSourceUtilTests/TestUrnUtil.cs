@@ -1,28 +1,22 @@
 // -----------------------------------------------------------------------
 // <copyright file="TestUrnUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxSourceUtilTests.
-// 
 //     SdmxSourceUtilTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxSourceUtilTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxSourceUtilTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -59,14 +53,15 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Group)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", SdmxStructureEnumType.Dsd)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF:BOP(1.0):compact", SdmxStructureEnumType.Dsd)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS",SdmxStructureEnumType.Category)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", SdmxStructureEnumType.Category)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd)]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2",SdmxStructureEnumType.Category)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME",SdmxStructureEnumType.MetadataAttribute)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)",SdmxStructureEnumType.Dataflow)]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS",SdmxStructureEnumType.Agency)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", SdmxStructureEnumType.Dataflow)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", SdmxStructureEnumType.Agency)]
         public void TestGetIdentifiableType(string urn, SdmxStructureEnumType expectedResult)
         {
             SdmxStructureType sdmxStructureType = UrnUtil.GetIdentifiableType(urn);
@@ -74,6 +69,7 @@ namespace SdmxSourceUtilTests
             Assert.AreEqual(expectedResult, sdmxStructureType.EnumType);
         }
         
+
         /// <summary>
         /// Test unit for <see cref="UrnUtil.GetUrnComponents"/> 
         /// </summary>
@@ -83,16 +79,19 @@ namespace SdmxSourceUtilTests
         [Test]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", new[] { "ESTAT", "STS", "Sibling" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", new[] { "ESTAT", "STS" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", new [] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME", "SSTSCONS" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", new [] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME","14", "1440", "STS", "SSTSCONS" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", new [] { "ISO", "CL_3166A2", "AR" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", new [] { "TFFS", "CRED_EXT_DEBT" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", new[] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME", "SSTSCONS" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", 
+            new[] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME", "14", "1440", "STS", "SSTSCONS" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", new[] { "ISO", "CL_3166A2", "AR" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", new[] { "TFFS", "CRED_EXT_DEBT" })]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", new [] { "SDMX", "SUBJECT_MATTER_DOMAINS", "1", "2" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", new [] { "SDMX", "CONTACT_METADATA", "CONTACT_REPORT", "CONTACT_DETAILS", "CONTACT_NAME" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", new [] { "TFFS.ABC", "EXTERNAL_DEBT" })]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", new [] {AgencyScheme.DefaultScheme, AgencyScheme.FixedId, "TFFS"})]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS.ABC", new [] {"TFFS", AgencyScheme.FixedId, "ABC"})]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", new[] { "SDMX", "SUBJECT_MATTER_DOMAINS", "1", "2" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
+            new[] { "SDMX", "CONTACT_METADATA", "CONTACT_REPORT", "CONTACT_DETAILS", "CONTACT_NAME" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", new[] { "TFFS.ABC", "EXTERNAL_DEBT" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", new[] { AgencyScheme.DefaultScheme, AgencyScheme.FixedId, "TFFS" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS.ABC", new[] { "TFFS", AgencyScheme.FixedId, "ABC" })]
         public void TestGetUrnComponents(string urn, IList<string> expectedResult)
         {
             string[] urnComponents = UrnUtil.GetUrnComponents(urn);
@@ -113,16 +112,18 @@ namespace SdmxSourceUtilTests
         /// The result.
         /// </param>
         [Test]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling","ESTAT:STS(2.0).Sibling")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)","ESTAT:STS(2.0)")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", "ESTAT:STS(2.0).Sibling")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", "ESTAT:STS(2.0)")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", "ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "ISO:CL_3166A2(1.0).AR")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "TFFS:CRED_EXT_DEBT(1.0)")]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME","SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)","TFFS.ABC:EXTERNAL_DEBT(1.0)")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS","TFFS")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
+            "SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", "TFFS.ABC:EXTERNAL_DEBT(1.0)")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", "TFFS")]
         public void TestGetUrnPostfix(string urn, string result)
         {
             string urnPostfix = UrnUtil.GetUrnPostfix(urn);
@@ -145,7 +146,7 @@ namespace SdmxSourceUtilTests
         /// The result.
         /// </param>
         [Test]
-        [TestCase("AGENCY", "ID", "1.2","AGENCY:ID(1.2)")]
+        [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2)")]
         public void TestGetUrnPostfix(string agencyId, string id, string version, string result)
         {
             string urnPostfix = UrnUtil.GetUrnPostfix(agencyId, id, version);
@@ -172,11 +173,11 @@ namespace SdmxSourceUtilTests
         /// </param>
         [Test]
         [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2).ENA", new[] { "ENA" })]
-        [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2).ENA.DYO",new[] { "ENA", "DYO"})]
-        [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2).ENA.DYO.TRIA",new[] { "ENA", "DYO","TRIA"})]
+        [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2).ENA.DYO", new[] { "ENA", "DYO"})]
+        [TestCase("AGENCY", "ID", "1.2", "AGENCY:ID(1.2).ENA.DYO.TRIA", new[] { "ENA", "DYO", "TRIA"})]
         public void TestGetUrnPostfixIds(string agencyId, string id, string version, string result, string[] ids)
         {
-            string urnPostfix = UrnUtil.GetUrnPostfix(agencyId, id, version,ids);
+            string urnPostfix = UrnUtil.GetUrnPostfix(agencyId, id, version, ids);
             Assert.AreEqual(result, urnPostfix);
         }
 
@@ -195,10 +196,12 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "urn:sdmx:org.sdmx.infomodel.codelist.Code")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure")]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2","urn:sdmx:org.sdmx.infomodel.categoryscheme.Category")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME","urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)","urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
+            "urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", "urn:sdmx:org.sdmx.infomodel.base.Agency")]
         public void TestGetUrnPrefix(string urn, string expectedResult)
         {
@@ -219,12 +222,13 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", "2.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", "2.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", "1.1")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR","1.0")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "1.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "1.0")]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2","1.0")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME","1.0")]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)","1.0")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "1.0")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", "1.0")]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", "1.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.base.Agency=TFFS", null)]
         public void TestGetVersionFromUrn(string urn, string expectedResult)
         {
@@ -250,6 +254,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0)", SdmxStructureEnumType.Category, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd)]
+
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute)]

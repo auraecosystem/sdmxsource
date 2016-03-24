@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-// ReSharper disable InconsistentNaming
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
     using System;

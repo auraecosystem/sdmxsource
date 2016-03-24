@@ -1,28 +1,22 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TestQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2014-04-30
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
+//   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxQueryBuilderTests.
-// 
 //     SdmxQueryBuilderTests is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxQueryBuilderTests is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxQueryBuilderTests.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -97,6 +91,7 @@ namespace SdmxQueryBuilderTests
                 // call BuildDataQuery to process the query.xml and get a list of IDataQuery
                 buildDataQuery = parseManager.BuildDataQuery(readable, retrievalManager);
             }
+
             IList<IDataQuery> buildDataQuery1;
             foreach (var dataQuery in buildDataQuery)
             {
@@ -110,7 +105,8 @@ namespace SdmxQueryBuilderTests
                     // call BuildDataQuery to process the xmlStream and get a list of IDataQuery
                     buildDataQuery1 = parseManager.BuildDataQuery(readable, retrievalManager);
                 }
-                Assert.AreEqual(dataQuery.ToString(),buildDataQuery1[0].ToString());
+
+                Assert.AreEqual(dataQuery.ToString(), buildDataQuery1[0].ToString());
                 xmlStream.Flush();
             }
 
@@ -152,6 +148,7 @@ namespace SdmxQueryBuilderTests
                 // call BuildDataQuery to process the query.xml and get a list of IDataQuery
                 buildDataQuery = parseManager.BuildDataQuery(readable, retrievalManager);
             }
+
             IDataQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IDataQueryFactory dataQueryFactory = new DataQueryFactory();
             foreach (var dataQuery in buildDataQuery)
@@ -193,9 +190,9 @@ namespace SdmxQueryBuilderTests
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
-                MaintainableId = id,
-                AgencyId = agency,
-                Version =version,
+                MaintainableId = id, 
+                AgencyId = agency, 
+                Version =version, 
             };
             string request = GetStructureQueryFormat(dataflowRef, version, StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.None);
             Assert.IsNotNull(request);
@@ -282,9 +279,9 @@ namespace SdmxQueryBuilderTests
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
-                MaintainableId = id,
-                AgencyId = agency,
-                Version = version,
+                MaintainableId = id, 
+                AgencyId = agency, 
+                Version = version, 
             };
 
             string request = GetStructureQueryFormat(dataflowRef, version, structureQueryDetail, structureReferenceDetail);
@@ -299,9 +296,9 @@ namespace SdmxQueryBuilderTests
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
-                MaintainableId = id,
-                AgencyId = agency,
-                Version = version,
+                MaintainableId = id, 
+                AgencyId = agency, 
+                Version = version, 
             };
 
             bool returnLatest = version == null;
@@ -316,9 +313,9 @@ namespace SdmxQueryBuilderTests
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
-                MaintainableId = id,
-                AgencyId = agency,
-                Version = version,
+                MaintainableId = id, 
+                AgencyId = agency, 
+                Version = version, 
             };
 
             bool returnLatest = version == null;
@@ -341,7 +338,7 @@ namespace SdmxQueryBuilderTests
             Assert.IsTrue(buildStructureQuery.StartsWith(restQuery));
         }
 
-        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version,StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
+        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();
