@@ -140,7 +140,7 @@
   <Target Name="BeforeBuild">
   </Target>-->
   <ItemGroup>
-    <NuGetExeFile Include="$(SolutionDir)\.nuget\NuGet.exe" />
+    <NuGetExeFile Include="$(SolutionDir)\packages\NuGet.CommandLine.*\tools\NuGet.exe" />
   </ItemGroup>
   <ItemGroup>
     <Dirs Include="$(ProjectDir)\bin\" />
@@ -149,7 +149,7 @@
   <Target Name="BeforeBuild">
     <MakeDir Directories="@(Dirs)" />
     <MakeDir Directories="@(Folder)" />
-    <Copy SourceFiles="@(NuGetExeFile)" DestinationFolder="$(ProjectDir)" Condition="!Exists('$(ProjectDir)\NuGet.exe')" />
+    <Copy SourceFiles="@(NuGetExeFile)" DestinationFolder="$(ProjectDir)" SkipUnchangedFiles="true" Condition="!Exists('$(ProjectDir)\NuGet.exe')" />
   </Target>
   <Target Name="AfterBuild">
     <Delete Files=".\NuGet.log" />
