@@ -46,6 +46,7 @@ namespace SdmxStructureRetrievalTests
         /// Test unit for <see cref="RESTSdmxObjectRetrievalManager.GetMaintainableObjects(Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.IMaintainableRefObject,bool,bool)"/> 
         /// </summary>
         [Test]
+        [Category("RequiresInternet")]
         public void TestGetMaintainableObjects()
         {
             ISdmxObjectRetrievalManager retrievalManager = new RESTSdmxObjectRetrievalManager("https://registry.sdmx.org/ws/rest", new StructureQueryBuilderRest(), new StructureParsingManager(), new ReadableDataLocationFactory());

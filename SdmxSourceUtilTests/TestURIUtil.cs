@@ -64,6 +64,7 @@ namespace SdmxSourceUtilTests
         /// The location.
         /// </param>
         [TestCase("https://registry.sdmx.org/schemas/v2_0/SDMXMessage.xsd")]
+        [Category("RequiresInternet")]
         public void TestGetFileFromUri(string location)
         {
             URIUtil tempUriUtil = URIUtil.TempUriUtil;

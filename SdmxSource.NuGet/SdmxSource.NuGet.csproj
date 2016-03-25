@@ -140,7 +140,7 @@
   <Target Name="BeforeBuild">
   </Target>-->
   <ItemGroup>
-    <NuGetExeFile Include="$(SolutionDir)\Tools\NuGet.exe" />
+    <NuGetExeFile Include="$(SolutionDir)\.nuget\NuGet.exe" />
   </ItemGroup>
   <ItemGroup>
     <Dirs Include="$(ProjectDir)\bin\" />
