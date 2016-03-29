@@ -22,19 +22,19 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Globalization;
-using System.IO;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-
 namespace ReUsingExamples.Structure
 {
+    using System.Globalization;
+    using System.IO;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+
     /// <summary>
     ///     The re using structure writing manager.
     /// </summary>

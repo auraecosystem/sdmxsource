@@ -22,22 +22,22 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Linq;
-using System.Xml;
-using Estat.Sri.SdmxStructureMutableParser.Manager;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.DataParser.Engine;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-using Org.Sdmxsource.Util.Io;
-
 namespace ReUsingExamples.DataWriting
 {
+    using System;
+    using System.Linq;
+    using System.Xml;
+    using Estat.Sri.SdmxStructureMutableParser.Manager;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Util.Io;
+
     /// <summary>
     ///     The re using compact writer.
     /// </summary>
@@ -74,7 +74,7 @@ namespace ReUsingExamples.DataWriting
             using (
                 XmlWriter writer = XmlWriter.Create(
                     "re-using-cross-writer.xml", 
-                    new XmlWriterSettings {Indent = true}))
+                    new XmlWriterSettings { Indent = true }))
             {
                 // initialize the data writing engine. It can be for SDMX versions 2.0 only.
                 var dataWriterEngine = new CrossSectionalWriterEngine(

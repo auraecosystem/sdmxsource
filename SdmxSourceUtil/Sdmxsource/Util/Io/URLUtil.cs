@@ -98,6 +98,7 @@ namespace Org.Sdmxsource.Util.Io
             {
                 throw new ArgumentNullException("surl");
             }
+
             try
             {
                 HttpWebRequest req = (HttpWebRequest)WebRequest.Create(surl);

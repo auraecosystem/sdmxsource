@@ -22,15 +22,15 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
-using Estat.Sri.TabularWriters.Engine;
-
 namespace ReUsingExamples.DataWriting
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Diagnostics;
+    using System.Globalization;
+    using System.IO;
+    using Estat.Sri.TabularWriters.Engine;
+
     /// <summary>
     ///     Re-Using example for <see cref="BinaryTabularWriter" />
     /// </summary>
@@ -128,7 +128,7 @@ namespace ReUsingExamples.DataWriting
                 using (var dataFile = new BinaryReader(fileReader))
                 {
                     dataFile.BaseStream.Seek(startDataOffSet, SeekOrigin.Begin);
-                    buffer = dataFile.ReadBytes((int) (endDataOffSet - startDataOffSet));
+                    buffer = dataFile.ReadBytes((int)(endDataOffSet - startDataOffSet));
                 }
 
                 // get row from memory buffer

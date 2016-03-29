@@ -41,9 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// </summary>
     [Serializable]
     public class OrganisationUnitSchemeObjectCore :
-        ItemSchemeObjectCore
-            <IOrganisationUnit, IOrganisationUnitSchemeObject, IOrganisationUnitSchemeMutableObject, 
-            IOrganisationUnitMutableObject>, 
+        ItemSchemeObjectCore<IOrganisationUnit, IOrganisationUnitSchemeObject, IOrganisationUnitSchemeMutableObject, IOrganisationUnitMutableObject>, 
         IOrganisationUnitSchemeObject
     {
         /// <summary>
