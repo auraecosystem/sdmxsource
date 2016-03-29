@@ -30,8 +30,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
     ///     ProvisionAgreementSuperObject class

@@ -187,242 +187,162 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Generic10, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Generic10, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Generic)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Generic10, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Generic)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .CrossSectional10, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .CrossSectional10, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .CrossSectional)
+                                                                                           new DataType(
+                                                                                           DataEnumType.CrossSectional10, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.CrossSectional)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Utility10, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Utility10, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Utility)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Utility10, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Utility)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Compact10, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Compact10, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Compact)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Compact10, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Generic20, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Generic20, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Generic)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Generic20, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Generic)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .CrossSectional20, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .CrossSectional20, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .CrossSectional)
+                                                                                           new DataType(
+                                                                                           DataEnumType.CrossSectional20, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.CrossSectional)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Utility20, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Utility20, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Utility)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Utility20, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Utility)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Compact20, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Compact20, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Compact)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Compact20, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup10Compact, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup10Compact, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Compact)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup10Compact, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup10Generic, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup10Generic, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Generic)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup10Generic, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Generic)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup10Utility, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup10Utility, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Utility)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup10Utility, 
+                                                                                           SdmxSchemaEnumType.VersionOne, 
+                                                                                           BaseDataFormatEnumType.Utility)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup20Compact, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup20Compact, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Compact)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup20Compact, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup20Generic, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup20Generic, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Generic)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup20Generic, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Generic)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .MessageGroup20Utility, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .MessageGroup20Utility, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwo, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Utility)
+                                                                                           new DataType(
+                                                                                           DataEnumType.MessageGroup20Utility, 
+                                                                                           SdmxSchemaEnumType.VersionTwo, 
+                                                                                           BaseDataFormatEnumType.Utility)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Generic21, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Generic21, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwoPointOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Generic)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Generic21, 
+                                                                                           SdmxSchemaEnumType.VersionTwoPointOne, 
+                                                                                           BaseDataFormatEnumType.Generic)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Compact21, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Compact21, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwoPointOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Compact)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Compact21, 
+                                                                                           SdmxSchemaEnumType.VersionTwoPointOne, 
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Generic21Xs, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Generic21Xs, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwoPointOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .CrossSectional)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Generic21Xs, 
+                                                                                           SdmxSchemaEnumType.VersionTwoPointOne, 
+                                                                                           BaseDataFormatEnumType.CrossSectional)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Compact21Xs, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Compact21Xs, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .VersionTwoPointOne, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .CrossSectional)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Compact21Xs, 
+                                                                                           SdmxSchemaEnumType.VersionTwoPointOne, 
+                                                                                           BaseDataFormatEnumType.CrossSectional)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .EdiTs, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .EdiTs, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .Edi, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Edi)
+                                                                                           new DataType(
+                                                                                           DataEnumType.EdiTs, 
+                                                                                           SdmxSchemaEnumType.Edi, 
+                                                                                           BaseDataFormatEnumType.Edi)
                                                                                        }, 
                                                                                        {
                                                                                            DataEnumType
                                                                                            .Json, 
-                                                                                           new DataType
-                                                                                           (
-                                                                                           DataEnumType
-                                                                                           .Json, 
-                                                                                           SdmxSchemaEnumType
-                                                                                           .Json, 
-                                                                                           BaseDataFormatEnumType
-                                                                                           .Json)
+                                                                                           new DataType(
+                                                                                           DataEnumType.Json, 
+                                                                                           SdmxSchemaEnumType.Json, 
+                                                                                           BaseDataFormatEnumType.Json)
                                                                                        }
                                                                                    };
 

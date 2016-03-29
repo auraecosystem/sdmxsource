@@ -39,12 +39,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     public class DataQueryBuilder : IDataQueryBuilder
     {
         /// <summary>
-        ///     The data query builder v 2.
+        /// The data query builder v 2.
         /// </summary>
         private readonly DataQueryBuilderV2 _dataQueryBuilderV2 = new DataQueryBuilderV2();
 
+        /// <summary>
+        /// The _data query builder V21
+        /// </summary>
         private readonly DataQueryBuilderV21 _dataQueryBuilderV21 = new DataQueryBuilderV21();
 
+        /// <summary>
+        /// Builds the complex data query.
+        /// </summary>
+        /// <param name="dataQueryType">Type of the data query.</param>
+        /// <param name="structureRetrievalManager">The structure retrieval manager.</param>
+        /// <returns>The list of queries</returns>
         public virtual IList<IComplexDataQuery> BuildComplexDataQuery(
             DataQueryType dataQueryType, 
             ISdmxObjectRetrievalManager structureRetrievalManager)

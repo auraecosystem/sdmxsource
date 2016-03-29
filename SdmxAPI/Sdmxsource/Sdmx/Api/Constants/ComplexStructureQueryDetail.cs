@@ -92,47 +92,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         ComplexStructureQueryDetailEnumType
                         .Full, 
-                        new ComplexStructureQueryDetail
-                        (
-                        ComplexStructureQueryDetailEnumType
-                        .Full, 
-                        "full")
+                        new ComplexStructureQueryDetail(ComplexStructureQueryDetailEnumType.Full, "full")
                     }, 
                     {
                         ComplexStructureQueryDetailEnumType
                         .Stub, 
-                        new ComplexStructureQueryDetail
-                        (
-                        ComplexStructureQueryDetailEnumType
-                        .Stub, 
-                        "stub")
+                        new ComplexStructureQueryDetail(ComplexStructureQueryDetailEnumType.Stub, "stub")
                     }, 
                     {
                         ComplexStructureQueryDetailEnumType
                         .CompleteStub, 
-                        new ComplexStructureQueryDetail
-                        (
-                        ComplexStructureQueryDetailEnumType
-                        .CompleteStub, 
-                        "completestub")
+                        new ComplexStructureQueryDetail(ComplexStructureQueryDetailEnumType.CompleteStub, "completestub")
                     }, 
                     {
                         ComplexStructureQueryDetailEnumType
                         .MatchedItems, 
-                        new ComplexStructureQueryDetail
-                        (
-                        ComplexStructureQueryDetailEnumType
-                        .MatchedItems, 
-                        "matcheditems")
+                        new ComplexStructureQueryDetail(ComplexStructureQueryDetailEnumType.MatchedItems, "matcheditems")
                     }, 
                     {
                         ComplexStructureQueryDetailEnumType
                         .CascadedMatchedItems, 
-                        new ComplexStructureQueryDetail
-                        (
-                        ComplexStructureQueryDetailEnumType
-                        .CascadedMatchedItems, 
-                        "cascadedmatcheditems")
+                        new ComplexStructureQueryDetail(ComplexStructureQueryDetailEnumType.CascadedMatchedItems, "cascadedmatcheditems")
                     }
                 };
 

@@ -38,13 +38,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     /// </summary>
     public interface IDataQueryBuilder
     {
-        /**
-         * Builds a data query from a dataQueryType
-         * @param dataQueryType - the XMLBean to build the domain object (DataQuery) from
-         * @param structureRetrievalManager optional, if supplied the retrieval manager to use to retrieve the DSD, which is stored on the query,
-         * if not supplied then the DSD will not be stored on the query
-         * @return
-         */
+        /// <summary>
+        /// Builds the complex data query from a dataQueryType.
+        /// </summary>
+        /// <param name="dataQueryType">Type of the data query.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
+        /// <returns>The list of queries</returns>
         IList<IComplexDataQuery> BuildComplexDataQuery(
             DataQueryType dataQueryType, 
             ISdmxObjectRetrievalManager beanRetrievalManager);

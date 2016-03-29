@@ -596,8 +596,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.FailValidation, 
-                        ConceptSchemeObject.DefaultSchemeId + " can only be version "
-                        + ConceptSchemeObject.DefaultSchemeVersion);
+                        ConceptSchemeObject.DefaultSchemeId + " can only be version " + ConceptSchemeObject.DefaultSchemeVersion);
                 }
 
                 if (this.IsFinal.IsTrue)

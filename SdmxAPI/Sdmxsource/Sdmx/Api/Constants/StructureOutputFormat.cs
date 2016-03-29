@@ -147,8 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new StructureOutputFormat(
                         StructureOutputFormatEnumType
                         .SdmxV21StructureDocument, 
-                        SdmxSchemaEnumType
-                        .VersionTwoPointOne, 
+                        SdmxSchemaEnumType.VersionTwoPointOne, 
                         false, 
                         false)
                     }, 
@@ -158,8 +157,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new StructureOutputFormat(
                         StructureOutputFormatEnumType
                         .SdmxV21RegistrySubmitDocument, 
-                        SdmxSchemaEnumType
-                        .VersionTwoPointOne, 
+                        SdmxSchemaEnumType.VersionTwoPointOne, 
                         false, 
                         true)
                     }, 
@@ -169,8 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new StructureOutputFormat(
                         StructureOutputFormatEnumType
                         .SdmxV21QueryResponseDocument, 
-                        SdmxSchemaEnumType
-                        .VersionTwoPointOne, 
+                        SdmxSchemaEnumType.VersionTwoPointOne, 
                         true, 
                         false)
                     }, 

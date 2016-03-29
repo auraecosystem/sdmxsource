@@ -93,8 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .None, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .None, 
                         "none")
@@ -102,8 +101,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .Parents, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .Parents, 
                         "parents")
@@ -111,8 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .ParentsSiblings, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .ParentsSiblings, 
                         "parentsandsiblings")
@@ -120,8 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .Children, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .Children, 
                         "children")
@@ -129,8 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .Descendants, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .Descendants, 
                         "descendants")
@@ -138,8 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .All, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .All, 
                         "all")
@@ -147,8 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureReferenceDetailEnumType
                         .Specific, 
-                        new StructureReferenceDetail
-                        (
+                        new StructureReferenceDetail(
                         StructureReferenceDetailEnumType
                         .Specific, 
                         string.Empty)

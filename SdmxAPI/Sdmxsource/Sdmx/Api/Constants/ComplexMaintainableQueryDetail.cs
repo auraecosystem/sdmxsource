@@ -79,29 +79,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                 {
                                     ComplexMaintainableQueryDetailEnumType
                                     .Full, 
-                                    new ComplexMaintainableQueryDetail
-                                    (
-                                    ComplexMaintainableQueryDetailEnumType
-                                    .Full, 
-                                    "full")
+                                    new ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType.Full, "full")
                                 }, 
                                 {
-                                    ComplexMaintainableQueryDetailEnumType
-                                    .Stub, 
-                                    new ComplexMaintainableQueryDetail
-                                    (
-                                    ComplexMaintainableQueryDetailEnumType
-                                    .Stub, 
-                                    "stub")
+                                    ComplexMaintainableQueryDetailEnumType.Stub, 
+                                    new ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType.Stub, "stub")
                                 }, 
                                 {
                                     ComplexMaintainableQueryDetailEnumType
                                     .CompleteStub, 
-                                    new ComplexMaintainableQueryDetail
-                                    (
-                                    ComplexMaintainableQueryDetailEnumType
-                                    .CompleteStub, 
-                                    "completestub")
+                                    new ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType.CompleteStub, "completestub")
                                 }
                             };
 
