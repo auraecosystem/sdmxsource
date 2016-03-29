@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
     using System.Xml.Linq;
     using System.Xml.Schema;
-
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -43,7 +43,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
         {
             get
             {
-                XAttribute x = this.Attribute(XName.Get("conceptSchemeVersion", string.Empty));
+                XAttribute x = Attribute(XName.Get("conceptSchemeVersion", string.Empty));
                 return XTypedServices.ParseValue<string>(
                     x, 
                     XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.String).Datatype);
@@ -51,7 +51,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 
             set
             {
-                this.SetAttribute(
+                SetAttribute(
                     XName.Get("conceptSchemeVersion", string.Empty), 
                     value, 
                     XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.String).Datatype);

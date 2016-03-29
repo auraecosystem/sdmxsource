@@ -21,24 +21,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+using System.IO;
+using System.Linq;
+using Estat.Sri.SdmxEdiDataWriter.Engine;
+using Estat.Sri.SdmxStructureMutableParser.Manager;
+using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+using Org.Sdmxsource.Sdmx.Api.Model;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Util;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Util.Io;
+
 namespace ReUsingExamples.DataWriting
 {
-    using System;
-    using System.IO;
-    using System.Linq;
-
-    using Estat.Sri.SdmxEdiDataWriter.Engine;
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
-
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Util.Io;
-
     /// <summary>
     ///     The re using compact writer.
     /// </summary>

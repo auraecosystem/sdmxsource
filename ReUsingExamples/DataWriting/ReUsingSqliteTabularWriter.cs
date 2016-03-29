@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+using System.Data.Common;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using Estat.Sri.TabularWriters.Engine;
+
 namespace ReUsingExamples.DataWriting
 {
-    using System;
-    using System.Data.Common;
-    using System.Diagnostics;
-    using System.Globalization;
-    using System.IO;
-
-    using Estat.Sri.TabularWriters.Engine;
-
     /// <summary>
     ///     Re-Using example for <see cref="SqliteTabularWriter" />
     /// </summary>

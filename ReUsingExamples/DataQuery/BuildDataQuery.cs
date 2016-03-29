@@ -21,16 +21,16 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace ReUsingExamples.DataQuery
 {
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The build data query class
     /// </summary>
@@ -47,7 +47,7 @@ namespace ReUsingExamples.DataQuery
             IDataQuerySelection dataQuerySelection = new DataQueryDimensionSelectionImpl("FREQ", "M", "A");
             IDataQuerySelectionGroup dataQuerySelectionGroup =
                 new DataQuerySelectionGroupImpl(
-                    new HashSet<IDataQuerySelection> { dataQuerySelection }, 
+                    new HashSet<IDataQuerySelection> {dataQuerySelection}, 
                     new SdmxDateCore("2000-01"), 
                     new SdmxDateCore("2005-03"));
             return new DataQueryImpl(
@@ -59,7 +59,7 @@ namespace ReUsingExamples.DataQuery
                 null, 
                 dataflowObject, 
                 "TIME_PERIOD", 
-                new[] { dataQuerySelectionGroup });
+                new[] {dataQuerySelectionGroup});
         }
     }
 }

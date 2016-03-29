@@ -21,13 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V10
 {
     using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-
+    using compact;
+    using message;
     using Xml.Schema.Linq;
 
     /// <summary>

@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Xml.Linq;
-
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -62,8 +62,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         /// <summary>
         ///     The local element dictionary.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private static readonly Dictionary<XName, Type> _localElementDictionary = new Dictionary<XName, Type>();
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)] private static readonly Dictionary<XName, Type> _localElementDictionary = new Dictionary<XName, Type>();
 
         /// <summary> NotifyRegistryEvent element name </summary>
         private static readonly XName _nameNotifyRegistryEvent = XName.Get(
@@ -139,7 +138,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         private static readonly Type _typeSubmitRegistrationsRequest = typeof(Registry.SubmitRegistrationsRequestType);
 
         /// <summary> SubmitRegistrationsResponse type </summary>
-        private static readonly Type _typeSubmitRegistrationsResponse = typeof(Registry.SubmitRegistrationsResponseType);
+        private static readonly Type _typeSubmitRegistrationsResponse =
+            typeof(Registry.SubmitRegistrationsResponseType);
 
         /// <summary> SubmitStructureRequest type </summary>
         private static readonly Type _typeSubmitStructureRequest = typeof(Registry.SubmitStructureRequestType);
@@ -151,13 +151,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         private static readonly Type _typeSubmitSubscriptionsRequest = typeof(Registry.SubmitSubscriptionsRequestType);
 
         /// <summary> SubmitSubscriptionsResponse type </summary>
-        private static readonly Type _typeSubmitSubscriptionsResponse = typeof(Registry.SubmitSubscriptionsResponseType);
+        private static readonly Type _typeSubmitSubscriptionsResponse =
+            typeof(Registry.SubmitSubscriptionsResponseType);
 
         /// <summary>
         ///     The validation states.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private static FSM validationStates;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)] private static FSM validationStates;
 
         /// <summary>
         ///     Initializes static members of the <see cref="RegistryInterfaceType" /> class.
@@ -175,13 +175,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (BasicHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 
@@ -195,13 +195,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameNotifyRegistryEvent);
+                XElement x = GetElement(_nameNotifyRegistryEvent);
                 return (Registry.NotifyRegistryEventType)x;
             }
 
             set
             {
-                this.SetElement(_nameNotifyRegistryEvent, value);
+                SetElement(_nameNotifyRegistryEvent, value);
             }
         }
 
@@ -215,13 +215,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQueryRegistrationRequest);
+                XElement x = GetElement(_nameQueryRegistrationRequest);
                 return (Registry.QueryRegistrationRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameQueryRegistrationRequest, value);
+                SetElement(_nameQueryRegistrationRequest, value);
             }
         }
 
@@ -234,13 +234,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQueryRegistrationResponse);
+                XElement x = GetElement(_nameQueryRegistrationResponse);
                 return (Registry.QueryRegistrationResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameQueryRegistrationResponse, value);
+                SetElement(_nameQueryRegistrationResponse, value);
             }
         }
 
@@ -252,13 +252,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQuerySubscriptionRequest);
+                XElement x = GetElement(_nameQuerySubscriptionRequest);
                 return (Registry.QuerySubscriptionRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameQuerySubscriptionRequest, value);
+                SetElement(_nameQuerySubscriptionRequest, value);
             }
         }
 
@@ -270,13 +270,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameQuerySubscriptionResponse);
+                XElement x = GetElement(_nameQuerySubscriptionResponse);
                 return (Registry.QuerySubscriptionResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameQuerySubscriptionResponse, value);
+                SetElement(_nameQuerySubscriptionResponse, value);
             }
         }
 
@@ -290,13 +290,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitRegistrationsRequest);
+                XElement x = GetElement(_nameSubmitRegistrationsRequest);
                 return (Registry.SubmitRegistrationsRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitRegistrationsRequest, value);
+                SetElement(_nameSubmitRegistrationsRequest, value);
             }
         }
 
@@ -309,13 +309,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitRegistrationsResponse);
+                XElement x = GetElement(_nameSubmitRegistrationsResponse);
                 return (Registry.SubmitRegistrationsResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitRegistrationsResponse, value);
+                SetElement(_nameSubmitRegistrationsResponse, value);
             }
         }
 
@@ -329,13 +329,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitStructureRequest);
+                XElement x = GetElement(_nameSubmitStructureRequest);
                 return (Registry.SubmitStructureRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitStructureRequest, value);
+                SetElement(_nameSubmitStructureRequest, value);
             }
         }
 
@@ -348,13 +348,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitStructureResponse);
+                XElement x = GetElement(_nameSubmitStructureResponse);
                 return (Registry.SubmitStructureResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitStructureResponse, value);
+                SetElement(_nameSubmitStructureResponse, value);
             }
         }
 
@@ -366,13 +366,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitSubscriptionsRequest);
+                XElement x = GetElement(_nameSubmitSubscriptionsRequest);
                 return (Registry.SubmitSubscriptionsRequestType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitSubscriptionsRequest, value);
+                SetElement(_nameSubmitSubscriptionsRequest, value);
             }
         }
 
@@ -386,13 +386,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_nameSubmitSubscriptionsResponse);
+                XElement x = GetElement(_nameSubmitSubscriptionsResponse);
                 return (Registry.SubmitSubscriptionsResponseType)x;
             }
 
             set
             {
-                this.SetElement(_nameSubmitSubscriptionsResponse, value);
+                SetElement(_nameSubmitSubscriptionsResponse, value);
             }
         }
 
@@ -402,10 +402,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Dictionary<XName, Type> IXMetaData.LocalElementsDictionary
         {
-            get
-            {
-                return _localElementDictionary;
-            }
+            get { return _localElementDictionary; }
         }
 
         /// <summary>
@@ -447,58 +444,58 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             // TODO check if the transition numbers just need to be in order or need to have specific values ?!? 
             var transitions = new Dictionary<int, Transitions>
-                                  {
-                                      {
-                                          1, 
-                                          new Transitions(
-                                          new SingleTransition(_headerXName, 2))
-                                      }, 
-                                      {
-                                          2, 
-                                          new Transitions(
-                                          new SingleTransition(
-                                          _nameSubmitRegistrationsRequest, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameSubmitRegistrationsResponse, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameQueryRegistrationRequest, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameQueryRegistrationResponse, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameSubmitStructureRequest, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameSubmitStructureResponse, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameSubmitSubscriptionsRequest, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameSubmitSubscriptionsResponse, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameQuerySubscriptionRequest, 
-                                          4), 
-                                          new SingleTransition(
-                                          _nameQuerySubscriptionResponse, 
-                                          4), 
-                                          new SingleTransition(_nameNotifyRegistryEvent, 4))
-                                      }, 
-                                      {
-                                          4, 
-                                          new Transitions(
-                                          new SingleTransition(_footerXName, 6), 
-                                          new SingleTransition(
-                                          new WildCard(
-                                          "##targetNamespace", 
-                                          "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 
-                                          2))
-                                      }
-                                  };
+            {
+                {
+                    1, 
+                    new Transitions(
+                        new SingleTransition(_headerXName, 2))
+                }, 
+                {
+                    2, 
+                    new Transitions(
+                        new SingleTransition(
+                            _nameSubmitRegistrationsRequest, 
+                            4), 
+                        new SingleTransition(
+                            _nameSubmitRegistrationsResponse, 
+                            4), 
+                        new SingleTransition(
+                            _nameQueryRegistrationRequest, 
+                            4), 
+                        new SingleTransition(
+                            _nameQueryRegistrationResponse, 
+                            4), 
+                        new SingleTransition(
+                            _nameSubmitStructureRequest, 
+                            4), 
+                        new SingleTransition(
+                            _nameSubmitStructureResponse, 
+                            4), 
+                        new SingleTransition(
+                            _nameSubmitSubscriptionsRequest, 
+                            4), 
+                        new SingleTransition(
+                            _nameSubmitSubscriptionsResponse, 
+                            4), 
+                        new SingleTransition(
+                            _nameQuerySubscriptionRequest, 
+                            4), 
+                        new SingleTransition(
+                            _nameQuerySubscriptionResponse, 
+                            4), 
+                        new SingleTransition(_nameNotifyRegistryEvent, 4))
+                }, 
+                {
+                    4, 
+                    new Transitions(
+                        new SingleTransition(_footerXName, 6), 
+                        new SingleTransition(
+                            new WildCard(
+                                "##targetNamespace", 
+                                "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 
+                            2))
+                }
+            };
             validationStates = new FSM(1, new Set<int>(new[] { 2, 4, 6 }), transitions);
         }
     }

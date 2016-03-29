@@ -21,23 +21,22 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Xml;
+using Estat.Sri.SdmxStructureMutableParser.Manager;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+
 namespace ReUsingExamples.Structure
 {
-    using System.Globalization;
-    using System.IO;
-    using System.Text;
-    using System.Xml;
-
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-
     /// <summary>
     ///     The re using structure writing manager.
     /// </summary>
@@ -76,7 +75,7 @@ namespace ReUsingExamples.Structure
             using (
                 XmlWriter xmlWriter = XmlWriter.Create(
                     writer, 
-                    new XmlWriterSettings { Encoding = Encoding.UTF8, Indent = true }))
+                    new XmlWriterSettings {Encoding = Encoding.UTF8, Indent = true}))
             {
                 // 4. Create the StructureMutableWritingManager, a faster but limited to a subset of SDMX v2.0 writer. 
                 IStructureWriterManager writingManager = new StructureMutableWritingManager(xmlWriter);

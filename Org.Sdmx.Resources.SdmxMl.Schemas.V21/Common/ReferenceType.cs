@@ -21,12 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-
+    using Message;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -76,7 +75,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
         /// </returns>
         public T GetTypedRef<T>() where T : RefBaseType
         {
-            XElement x = this.GetElement(_referenceName);
+            XElement x = GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -107,7 +106,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
         /// </returns>
         public T SetTypedRef<T>(T value) where T : RefBaseType
         {
-            this.SetElement(_referenceName, value);
+            SetElement(_referenceName, value);
             return value;
         }
     }
