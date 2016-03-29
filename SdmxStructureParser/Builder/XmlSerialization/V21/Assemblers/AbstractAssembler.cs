@@ -45,8 +45,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </summary>
         private const string DefaultLang = "en";
 
-        // This character MUST be a character that is not a valid character in an ID.
-        private const string DELIMITER = "~";
+        /// <summary>
+        /// The delimiter. This character MUST be a character that is not a valid character in an ID.
+        /// </summary>
+        private const string Delimiter = "~";
 
         /// <summary>
         ///     Gets annotations type.
@@ -248,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 string fullId = GetFullIdentifiableId(crossReference);
 
-                int lastIndexOf = fullId.LastIndexOf(DELIMITER);
+                int lastIndexOf = fullId.LastIndexOf(Delimiter);
                 if (lastIndexOf > -1)
                 {
                     string containerId = fullId.Substring(0, lastIndexOf);
@@ -343,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 {
                     // Change the concat character into a symbol that is not in an ID.
                     // We do this so we can't hunt for it later
-                    concat = DELIMITER;
+                    concat = Delimiter;
                 }
 
                 returnString += concat + childReference.Id;

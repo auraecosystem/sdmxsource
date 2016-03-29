@@ -56,6 +56,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         private static readonly ResolutionSettings _retriervalSettings =
             new ResolutionSettings(ResolveExternalSetting.DoNotResolve, ResolveCrossReferences.DoNotResolve, 0);
 
+        /// <summary>
+        /// The _readable data location factory
+        /// </summary>
         private IReadableDataLocationFactory _readableDataLocationFactory;
 
         /// <summary>
@@ -64,7 +67,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         private IStructureParsingManager _structureParsingManager;
 
         /// <summary>
+        /// Sets the readable data location factory.
         /// </summary>
+        /// <value>
+        /// The readable data location factory.
+        /// </value>
         public IReadableDataLocationFactory ReadableDataLocationFactory
         {
             set

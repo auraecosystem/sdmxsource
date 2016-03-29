@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                                                             IConceptSchemeCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        ///     The update references method.
         /// </summary>
         /// <param name="maintainable">
         ///     The maintainable.

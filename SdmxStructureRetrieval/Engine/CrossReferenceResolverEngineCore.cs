@@ -100,9 +100,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
+        /// Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
         /// </summary>
-        /// <param name="structureRetrievalManager"> The structure retrieval manager. </param>
+        /// <param name="structureRetrievalManager">The structure retrieval manager.</param>
+        /// <param name="maintainableCrossReferenceRetrieverEngine">The maintainable cross reference retriever engine.</param>
         public CrossReferenceResolverEngineCore(
             IIdentifiableRetrievalManager structureRetrievalManager, 
             IMaintainableCrossReferenceRetrieverEngine maintainableCrossReferenceRetrieverEngine)
@@ -114,14 +115,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     For the included <paramref name="sdmxObjects" />, returns a map of agency URN to maintainable Bean that references
-        ///     the agency
+        /// For the included <paramref name="sdmxObjects" />, returns a map of agency URN to maintainable Bean that references
+        /// the agency
         /// </summary>
-        /// <param name="sdmxObjects"> The included <c>SDMX</c> objects </param>
-        /// <param name="retrievalManager"> The <see cref="ISdmxObjectRetrievalManager" /> </param>
+        /// <param name="sdmxObjects">The included <c>SDMX</c> objects</param>
+        /// <param name="identifiableRetrievalManager">The <see cref="IIdentifiableRetrievalManager" /></param>
         /// <returns>
-        ///     The included <paramref name="sdmxObjects" /> , returns a map of agency URN to maintainable Bean that
-        ///     references the agency
+        /// The included <paramref name="sdmxObjects" /> , returns a map of agency URN to maintainable Bean that
+        /// references the agency
         /// </returns>
         public virtual IDictionary<string, ISet<IMaintainableObject>> GetMissingAgencies(
             ISdmxObjects sdmxObjects, 
@@ -293,18 +294,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     Returns a set of IdentifiableBeans that are directly referenced from this registration
+        /// Returns a set of IdentifiableBeans that are directly referenced from this registration
         /// </summary>
-        /// <param name="registation"> - the registration to resolve the references for </param>
-        /// <param name="structRetrievalManager">
-        ///     - Used to resolve the structure references. can be null if level = 1 and
-        ///     registration is linked to a provision (as only the provision manager is needed)
-        /// </param>
-        /// <param name="provRetrievalManager">
-        ///     - Used to resolve the provision references. Can be null if registration is not
-        ///     linked to a provision
-        /// </param>
-        /// <returns> a set of IdentifiableBeans that are directly referenced from this registration </returns>
+        /// <param name="registation">- the registration to resolve the references for</param>
+        /// <param name="provRetrievalManager">- Used to resolve the provision references. Can be null if registration is not
+        /// linked to a provision</param>
+        /// <returns>
+        /// a set of IdentifiableBeans that are directly referenced from this registration
+        /// </returns>
+        /// <exception cref="ArgumentException">ProvisionRetrievalManager can not be null</exception>
+        /// <exception cref="CrossReferenceException"></exception>
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IRegistrationObject registation, 
             IProvisionRetrievalManager provRetrievalManager)
@@ -529,10 +528,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         //////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     The resolve agency.
+        /// The resolve agency.
         /// </summary>
-        /// <param name="maintainable"> The maintainable. </param>
-        /// <param name="sdmxObjectRetrievalManager"> </param>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="sdmxObjectRetrievalManager">The SDMX object retrieval manager.</param>
         private void ResolveAgency(
             IMaintainableObject maintainable, 
             IIdentifiableRetrievalManager sdmxObjectRetrievalManager)
@@ -553,13 +552,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     The resolve agency.
+        /// The resolve agency.
         /// </summary>
-        /// <param name="agencyId"> The agency id. </param>
-        /// <returns> The <see cref="IAgency" /> . </returns>
-        /// <exception cref="SdmxReferenceException">
-        ///     <see cref="ExceptionCode.ReferenceErrorUnresolvable" />
-        /// </exception>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="identifiableRetrievalManager">The identifiable retrieval manager.</param>
+        /// <returns>
+        /// The <see cref="IAgency" /> .
+        /// </returns>
+        /// <exception cref="SdmxReferenceException"><see cref="ExceptionCode.ReferenceErrorUnresolvable" /></exception>
         private IAgency ResolveAgency(string agencyId, IIdentifiableRetrievalManager identifiableRetrievalManager)
         {
             IAgency agency;

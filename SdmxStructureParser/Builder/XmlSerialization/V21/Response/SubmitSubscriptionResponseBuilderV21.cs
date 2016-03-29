@@ -69,8 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
                     if (subscriptionStatusType.StatusMessage.MessageText != null)
                     {
                         // TODO Message Codes and Multilingual
-                        foreach (StatusMessageType statusMessageType in subscriptionStatusType.StatusMessage.MessageText
-                            )
+                        foreach (StatusMessageType statusMessageType in subscriptionStatusType.StatusMessage.MessageText)
                         {
                             if (statusMessageType.Text != null)
                             {

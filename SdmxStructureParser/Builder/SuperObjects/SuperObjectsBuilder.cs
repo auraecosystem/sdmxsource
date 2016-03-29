@@ -34,37 +34,58 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    ///     SuperObjectsBuilder
+    /// SuperObjectsBuilder class
     /// </summary>
     public class SuperObjectsBuilder : ISuperObjectsBuilder
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(FileUtil));
 
-        // @Autowired
+        /// <summary>
+        /// The _category scheme super bean builder
+        /// </summary>
         private readonly CategorySchemeSuperBeanBuilder _categorySchemeSuperBeanBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private readonly CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _concept scheme super object builder
+        /// </summary>
         private readonly ConceptSchemeSuperObjectBuilder _conceptSchemeSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _dataflow super object builder
+        /// </summary>
         private readonly DataflowSuperObjectBuilder _dataflowSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _data structure super object builder
+        /// </summary>
         private readonly DataStructureSuperObjectBuilder _dataStructureSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _hierarchical codelist super object builder
+        /// </summary>
         private readonly HierarchicalCodelistSuperObjectBuilder _hierarchicalCodelistSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _process super object builder
+        /// </summary>
         private readonly ProcessSuperObjectBuilder _processSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _provision super object builder
+        /// </summary>
         private readonly ProvisionSuperObjectBuilder _provisionSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _registration super object builder
+        /// </summary>
         private readonly RegistrationSuperObjectBuilder _registrationSuperObjectBuilder;
 
         /// <summary>
@@ -118,11 +139,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
+        /// <summary>
+        /// Builds an object of type <typeparamref name="TK" />
+        /// </summary>
+        /// <param name="buildFrom">An Object to build the output object from</param>
+        /// <returns>
+        /// Object of type <typeparamref name="TK" />
+        /// </returns>
         public ISuperObjects Build(ISdmxObjects buildFrom)
         {
             return Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
         }
 
+        /// <summary>
+        /// Builds super objects from the input objects, obtains any additional required objects from the retrieval manager
+        /// </summary>
+        /// <param name="buildFrom">The source SDMX Object</param>
+        /// <param name="existingObjects">if any super objects exist then they should be passed in here in order to reuse - new objects will be added to this
+        /// container</param>
+        /// <param name="retrievalManager">The Retrieval Manager</param>
+        /// <returns>
+        /// The <see cref="ISuperObjects" /> .
+        /// </returns>
         public ISuperObjects Build(
             ISdmxObjects buildFrom, 
             ISuperObjects existingObjects, 

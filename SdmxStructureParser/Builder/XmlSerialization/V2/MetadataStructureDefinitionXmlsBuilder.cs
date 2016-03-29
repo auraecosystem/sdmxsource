@@ -41,9 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     ///     The metadata structure definition xml beans builder.
     /// </summary>
     public class MetadataStructureDefinitionXmlsBuilder : AbstractBuilder, 
-                                                          IBuilder
-                                                              <MetadataStructureDefinitionType, 
-                                                              IMetadataStructureDefinitionObject>
+                                                          IBuilder<MetadataStructureDefinitionType, IMetadataStructureDefinitionObject>
     {
         /// <summary>
         ///     The _report structure XML builder
@@ -198,7 +196,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return builtObj;
         }
 
-        private IdentifierComponentType buildIdentifierComponent(IIdentifiableTarget buildFrom)
+        /// <summary>
+        /// Builds the identifier component.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <returns>The component type</returns>
+        private IdentifierComponentType BuildIdentifierComponent(IIdentifiableTarget buildFrom)
         {
             var builtObj = new IdentifierComponentType();
 
@@ -308,6 +311,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return builtObj;
         }
 
+        /// <summary>
+        /// Populates the full target identifier.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
         private void PopulateFullTargetIdentifier(IMetadataTarget buildFrom, FullTargetIdentifierType builtObj)
         {
             if (!string.IsNullOrWhiteSpace(buildFrom.Id))
@@ -333,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 foreach (var identifiableTarget in buildFrom.IdentifiableTarget)
                 {
-                    builtObj.IdentifierComponent.Add(this.buildIdentifierComponent(identifiableTarget));
+                    builtObj.IdentifierComponent.Add(this.BuildIdentifierComponent(identifiableTarget));
                 }
             }
 

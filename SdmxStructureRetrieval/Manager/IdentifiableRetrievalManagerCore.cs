@@ -50,6 +50,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private ISdmxObjectRetrievalManager _retrievalManager;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore"/> class.
+        /// </summary>
         public IdentifiableRetrievalManagerCore()
         {
         }
@@ -80,8 +83,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The _retrieval manager
+        /// Gets or sets the retrieval manager.
         /// </summary>
+        /// <value>
+        /// The retrieval manager.
+        /// </value>
         protected ISdmxObjectRetrievalManager RetrievalManager
         {
             get

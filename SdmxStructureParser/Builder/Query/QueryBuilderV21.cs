@@ -111,6 +111,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return null;
         }
 
+        /// <summary>
+        /// Builds the specified dataflow query MSG.
+        /// </summary>
+        /// <param name="dataflowQueryMsg">The dataflow query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(DataflowQueryType dataflowQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.DataflowQueryType query = dataflowQueryMsg.SdmxQuery;
@@ -126,6 +131,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified metadataflow query MSG.
+        /// </summary>
+        /// <param name="metadataflowQueryMsg">The metadataflow query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.MetadataflowQueryType query = metadataflowQueryMsg.SdmxQuery;
@@ -141,6 +151,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified data structure query MSG.
+        /// </summary>
+        /// <param name="dataStructureQueryMsg">The data structure query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.DataStructureQueryType query = dataStructureQueryMsg.SdmxQuery;
@@ -156,6 +171,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified metadata structure query MSG.
+        /// </summary>
+        /// <param name="metadataStructureQueryMsg">The metadata structure query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.MetadataStructureQueryType query =
@@ -172,6 +192,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified category scheme query MSG.
+        /// </summary>
+        /// <param name="categorySchemeQueryMsg">The category scheme query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CategorySchemeQueryType query = categorySchemeQueryMsg.SdmxQuery;
@@ -205,6 +230,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified concept scheme query MSG.
+        /// </summary>
+        /// <param name="conceptSchemeQueryMsg">The concept scheme query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ConceptSchemeQueryType query = conceptSchemeQueryMsg.SdmxQuery;
@@ -238,11 +268,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a Codelist query 2.1 message
-         * @param codelistQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified codelist query MSG.
+        /// </summary>
+        /// <param name="codelistQueryMsg">The codelist query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(CodelistQueryType codelistQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CodelistQueryType query = codelistQueryMsg.SdmxQuery;
@@ -276,6 +306,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified hierarchical codelist query MSG.
+        /// </summary>
+        /// <param name="hierarchicalCodelistQueryMsg">The hierarchical codelist query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.HierarchicalCodelistQueryType query =
@@ -292,6 +327,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified organisation scheme query MSG.
+        /// </summary>
+        /// <param name="organisationSchemeQueryMsg">The organisation scheme query MSG.</param>
+        /// <returns>The complex structure query</returns>
+        /// <exception cref="ArgumentException">An organisation scheme type expected instead of:  + orgSchemeType</exception>
         public IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.OrganisationSchemeQueryType query =
@@ -356,6 +397,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified reporting taxonomy query MSG.
+        /// </summary>
+        /// <param name="reportingTaxonomyQueryMsg">The reporting taxonomy query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ReportingTaxonomyQueryType query =
@@ -389,6 +435,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified structure set query MSG.
+        /// </summary>
+        /// <param name="structureSetQueryMsg">The structure set query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.StructureSetQueryType query = structureSetQueryMsg.SdmxQuery;
@@ -404,6 +455,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified process query MSG.
+        /// </summary>
+        /// <param name="processQueryMsg">The process query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(ProcessQueryType processQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ProcessQueryType query = processQueryMsg.SdmxQuery;
@@ -419,6 +475,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified categorisation query MSG.
+        /// </summary>
+        /// <param name="categorisationQueryMsg">The categorisation query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.CategorisationQueryType query = categorisationQueryMsg.SdmxQuery;
@@ -434,6 +495,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified provision agreement query MSG.
+        /// </summary>
+        /// <param name="provisionAgreementQueryMsg">The provision agreement query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ProvisionAgreementQueryType query =
@@ -450,6 +516,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified constraint query MSG.
+        /// </summary>
+        /// <param name="constraintQueryMsg">The constraint query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(ConstraintQueryType constraintQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.ConstraintQueryType query = constraintQueryMsg.SdmxQuery;
@@ -465,6 +536,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
+        /// <summary>
+        /// Builds the specified structures query MSG.
+        /// </summary>
+        /// <param name="structuresQueryMsg">The structures query MSG.</param>
+        /// <returns>The complex structure query</returns>
         public IComplexStructureQuery Build(StructuresQueryType structuresQueryMsg)
         {
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query.StructuresQueryType query = structuresQueryMsg.SdmxQuery;
@@ -480,11 +556,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
-        /**
-         * Builds annotation reference from XML beans values.
-         * @param annotationWhereType
-         * @return null if annotationWhereType is null
-         */
+        /// <summary>
+        /// Builds the annotation reference from XML beans values.
+        /// </summary>
+        /// <param name="annotationWhereType">Type of the annotation where.</param>
+        /// <returns>The complex annotation reference</returns>
         private IComplexAnnotationReference BuildAnnotationReference(AnnotationWhereType annotationWhereType)
         {
             if (annotationWhereType == null)
@@ -516,12 +592,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexAnnotationReferenceCore(typeRef, titleRef, textRef);
         }
 
-        /**
-	     * builds an identifiable reference from XML bean values.
-	     * @param itemWhereType 
-	     * @param itemType the type of the item
-	     * @return null if the itemWhereType is null
-	     */
+        /// <summary>
+        /// Builds the identifiable reference from XML bean values.
+        /// </summary>
+        /// <param name="itemWhereType">Type of the item where.</param>
+        /// <param name="itemType">Type of the item.</param>
+        /// <returns>null if the item Where Type is null</returns>
         private IComplexIdentifiableReferenceObject BuildIdentifiableReference(
             ItemWhereType itemWhereType, 
             SdmxStructureType itemType)
@@ -573,12 +649,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new ComplexIdentifiableReferenceCore(id, itemType, annotationRef, nameRef, descriptionRef, childRef);
         }
 
-        /**
-         * builds a complex structure reference from XML beans values.
-         * @param maintainableWhere
-         * @param childRef if items in the where clauses (for ItemSchemes) otherwise null
-         * @return
-         */
+        /// <summary>
+        /// Builds the maintainable where from XML beans values.
+        /// </summary>
+        /// <param name="maintainableWhere">The maintainable where.</param>
+        /// <param name="childRef">The child reference.</param>
+        /// <returns>childRef if items in the where clauses (for ItemSchemes) otherwise null</returns>
         private IComplexStructureReferenceObject BuildMaintainableWhere(
             MaintainableWhereType maintainableWhere, 
             IComplexIdentifiableReferenceObject childRef)
@@ -652,11 +728,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 childRef);
         }
 
-        /**
-         * Builds {@link IComplexStructureQueryMetadata} from the return detail part of the query message
-         * @param returnDetails
-         * @return
-         */
+        /// <summary>
+        /// Builds the query details from the return detail part of the query message.
+        /// </summary>
+        /// <param name="returnDetails">The return details.</param>
+        /// <returns>The complex structure query</returns>
         private IComplexStructureQueryMetadata BuildQueryDetails(StructureReturnDetailsType returnDetails)
         {
             bool returnMatchedartefact = returnDetails.returnMatchedArtefact;
@@ -732,15 +808,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 referenceSpecificStructures);
         }
 
-        /**
-         * build the text reference from values acquired from XML beans.
-         * Check if empty or unset to check default values according to XSD.
-         * @param lang
-         * @param operator
-         * @param value
-         * @return the complex text reference for the given values.
-         */
-        private IComplexTextReference BuildTextReference(string lang, string sOperator, string value)
+        /// <summary>
+        /// Builds the text reference from values acquired from XML beans. Check if empty or unset to check default values according to XSD.
+        /// </summary>
+        /// <param name="lang">The language.</param>
+        /// <param name="soperator">The operator.</param>
+        /// <param name="value">The value.</param>
+        /// <returns>the complex text reference for the given values.</returns>
+        private IComplexTextReference BuildTextReference(string lang, string soperator, string value)
         {
             string emptyCheckedLang = "en";
             if (lang != null && lang.Trim().Length > 1)
@@ -749,19 +824,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             TextSearch defaultCheckedOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-            if (sOperator != null && sOperator.Trim().Length > 1)
+            if (soperator != null && soperator.Trim().Length > 1)
             {
-                defaultCheckedOperator = TextSearch.ParseString(sOperator);
+                defaultCheckedOperator = TextSearch.ParseString(soperator);
             }
 
             return new ComplexTextReferenceCore(emptyCheckedLang, defaultCheckedOperator, value);
         }
 
-        /**
-         * Builds a time range from time range value from XML
-         * @param timeRangeValueType
-         * @return
-         */
+        /// <summary>
+        /// Builds the time range from time range value from XML.
+        /// </summary>
+        /// <param name="timeRangeValueType">Type of the time range value.</param>
+        /// <returns>the time range</returns>
         private ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
         {
             if (timeRangeValueType == null)
@@ -803,13 +878,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return new TimeRangeCore(range, startDate, endDate, startInclusive, endInclusive);
         }
 
-        /**
-         * builds the version reference from the XML beans values
-         * @param version
-         * @param versionFromType
-         * @param versionToType
-         * @return
-         */
+        /// <summary>
+        /// Builds the version reference.
+        /// </summary>
+        /// <param name="version">The version.</param>
+        /// <param name="versionFromType">Type of the version from.</param>
+        /// <param name="versionToType">Type of the version to.</param>
+        /// <returns>The complex version reference</returns>
         private IComplexVersionReference BuildVersionReference(
             string version, 
             TimeRangeValueType versionFromType, 

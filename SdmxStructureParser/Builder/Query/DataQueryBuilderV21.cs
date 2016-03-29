@@ -47,6 +47,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
     using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
 
+    /// <summary>
+    /// DataQueryBuilderV21 class
+    /// </summary>
     internal class DataQueryBuilderV21
     {
         /// <summary>
@@ -89,6 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                            : false;
 
             /**process the DataParametersAndType*/
+
             // Get the Data Providers
             ISet<IDataProvider> dataProviders = GetDataWhereDataProviders(dataWhere, structureRetrievalManager);
 
@@ -205,6 +209,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             complexSelections.Add(newSelection);
         }
 
+        /// <summary>
+        /// Adds the component selection.
+        /// </summary>
+        /// <param name="complexSelections">The complex selections.</param>
+        /// <param name="conceptId">The concept identifier.</param>
+        /// <param name="comValue">The COM value.</param>
         private void AddComponentSelection(
             ISet<IComplexDataQuerySelection> complexSelections, 
             string conceptId, 
@@ -229,32 +239,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Id adds a selection group only if it has at least one of the following date from, date to, valid collection of
-        ///     primary measure values, valid collection of complex selections.
-        ///     <br>
-        ///         A collection is considered valid when it is not null and contains at least one element.
+        /// Adds the group if selections exist.
         /// </summary>
-        /// <param name="complexSelections">
-        ///     The selections.
-        /// </param>
-        /// <param name="dateFrom">
-        ///     The date from.
-        /// </param>
-        /// <param name="dateFromOperator">
-        ///     The date from operator.
-        /// </param>
-        /// <param name="dateTo">
-        ///     The date to.
-        /// </param>
-        /// <param name="dateToOperator">
-        ///     The date to operator.
-        /// </param>
-        /// <param name="primaryMeasureValues">
-        ///     The primary measure values.
-        /// </param>
-        /// <param name="complexDataQuerySelectionGroups">
-        ///     The complex data query selection groups.
-        /// </param>
+        /// <param name="complexSelections">The complex selections.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateFromOperator">The date from operator.</param>
+        /// <param name="dateTo">The date to.</param>
+        /// <param name="dateToOperator">The date to operator.</param>
+        /// <param name="primaryMeasureValues">The primary measure values.</param>
+        /// <param name="complexDataQuerySelectionGroups">The complex data query selection groups.</param>
         private void AddGroupIfSelectionsExist(
             ISet<IComplexDataQuerySelection> complexSelections, 
             ISdmxDate dateFrom, 
@@ -547,17 +540,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Parses the value types of the incoming component value type, and returns the complex component value to construct
-        ///     in the selection.
+        /// Parses the value types of the incoming component value type, and returns the complex component value to construct
+        /// in the selection.
         /// </summary>
-        /// <param name="compValue">
-        ///     The component value.
-        /// </param>
-        /// <param name="compType">
-        ///     The component type : either a dimension, time dimension, attribute or primary measure.
-        /// </param>
+        /// <param name="compValue">The component value.</param>
+        /// <param name="compType">The component type : either a dimension, time dimension, attribute or primary measure.</param>
         /// <returns>
-        ///     The set with the ComplexCompoentValue objects.
+        /// The set with the ComplexComponentValue objects.
         /// </returns>
         private IList<IComplexComponentValue> GetComplexComponentValues(
             DataStructureComponentValueQueryType compValue, 
@@ -720,8 +709,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 var @operator = dataWhere.DataSetID[0].@operator;
                 if (@operator != null)
                 {
-                    string sOperator = @operator.ToString();
-                    datasetIdOperator = sOperator;
+                    string soperator = @operator.ToString();
+                    datasetIdOperator = soperator;
                 }
                 else
                 {
@@ -792,13 +781,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Process the datawhere updated element to get the last updated information.
+        /// Process the data where updated element to get the last updated information.
         /// </summary>
-        /// <param name="dataWhere">
-        ///     The data where.
-        /// </param>
+        /// <param name="dataWhere">The data where.</param>
         /// <returns>
-        ///     A list of time range objects.
+        /// A list of time range objects.
         /// </returns>
         private IList<ITimeRange> GetDataWhereUpdatedDates(DataParametersAndType dataWhere)
         {
@@ -817,7 +804,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Processes the dataWhere element to get the Provisionn Agreeement reference and retrieve the respective artefact
+        ///     Processes the data Where element to get the Provision Agreement reference and retrieve the respective artefact
         ///     bean.
         ///     If the provision agreement cannot be found it throws an exception.
         /// </summary>
@@ -1051,14 +1038,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Builds complex selections from DataParametersOr from XML.
+        /// Builds complex selections from DataParametersOr from XML.
         /// </summary>
-        /// <param name="orType">
-        ///     The OrType.
-        /// </param>
-        /// <param name="complexSelections">
-        ///     The selections.
-        /// </param>
+        /// <param name="orType">The OrType.</param>
+        /// <param name="complexSelections">The selections.</param>
+        /// <param name="structureRetrievalManager">The structure retrieval manager.</param>
+        /// <param name="dataProviders">The data providers.</param>
         private void ProcessParametersOrType(
             DataParametersOrType orType, 
             ISet<IComplexDataQuerySelection> complexSelections, 
@@ -1119,14 +1104,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (TimeDimensionValueType timeValue in orType.TimeDimensionValue)
                 {
                     IList<IComplexComponentValue> comValues = GetComplexComponentValues(
-                        timeValue, 
+                        timeValue,
                         SdmxStructureEnumType.TimeDimension);
                     AddComponentSelection(complexSelections, timeValue.ID, comValues);
                 }
             }
-
-            // TODO analyse to support in the future 
-            // processParametersAndType(orType.getAndList(), complexSelections);		
         }
 
         /// <summary>

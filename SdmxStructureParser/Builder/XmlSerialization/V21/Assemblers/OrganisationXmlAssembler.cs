@@ -38,16 +38,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     public class OrganisationXmlAssembler : AbstractAssembler, IAssembler<Organisation, IOrganisation>
     {
         /// <summary>
-        ///     The assemble.
+        /// The assemble.
         /// </summary>
-        /// <param name="assembleInto">
-        ///     The assemble into.
-        /// </param>
-        /// <param name="assembleFrom">
-        ///     The assemble from.
-        /// </param>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
+        /// <param name="assembleInto">The assemble into.</param>
+        /// <param name="assembleFrom">The assemble from.</param>
+        /// <exception cref="NotImplementedException">The exception</exception>
         public virtual void Assemble(Organisation assembleInto, IOrganisation assembleFrom)
         {
             foreach (IContact currentContact in assembleFrom.Contacts)

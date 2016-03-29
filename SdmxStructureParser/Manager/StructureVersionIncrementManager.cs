@@ -252,17 +252,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Maps old versus new references.
+        /// Maps old versus new references.
         /// </summary>
-        /// <param name="oldVersionNumber">
-        ///     The old version number.
-        /// </param>
-        /// <param name="newVersion">
-        ///     The new version object.
-        /// </param>
-        /// <param name="oldVsNew">
-        ///     The old vs new map.
-        /// </param>
+        /// <param name="oldVersionNumber">The old version number.</param>
+        /// <param name="newVersion">The new version object.</param>
+        /// <param name="oldVsNew">The old versus new map.</param>
         private void AddOldVsNewReferences(
             string oldVersionNumber, 
             IMaintainableObject newVersion, 
@@ -285,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         ///     The new version object.
         /// </param>
         /// <param name="oldVsNew">
-        ///     The old vs new map.
+        ///     The old versus new map.
         /// </param>
         private void AddOldVsNewReferencesToMap(
             string oldVersionNumber, 
@@ -293,10 +287,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             IDictionary<IStructureReference, IStructureReference> oldVsNew)
         {
             IStructureReference asReference = newVersion.AsReference;
-            IMaintainableRefObject mRef = asReference.MaintainableReference;
+            IMaintainableRefObject mref = asReference.MaintainableReference;
             IStructureReference oldReference = new StructureReferenceImpl(
-                mRef.AgencyId, 
-                mRef.MaintainableId, 
+                mref.AgencyId, 
+                mref.MaintainableId, 
                 oldVersionNumber, 
                 asReference.TargetReference, 
                 asReference.IdentifiableIds);
@@ -304,14 +298,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Filters referencing structures
+        /// Filters referencing structures
         /// </summary>
-        /// <param name="refereningStructures">
-        ///     The collection of referencing structures.
-        /// </param>
-        /// <param name="alreadyReversionedMaintainables">
-        ///     The set of already reversioned maintainables.
-        /// </param>
+        /// <param name="refereningStructures">The collection of referencing structures.</param>
+        /// <param name="alreadyReversionedMaintainables">The set of already reversion maintainables.</param>
         private void FilterReferencingStructures(
             ICollection<IMaintainableObject> refereningStructures, 
             ISet<IMaintainableObject> alreadyReversionedMaintainables)
@@ -338,19 +328,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Increments the version of the old maintainable
+        /// Increments the version of the old maintainable
         /// </summary>
-        /// <param name="currentMaint">
-        ///     current maintainable
-        /// </param>
-        /// <param name="incrementFromVersion">
-        ///     the increment from version
-        /// </param>
-        /// <param name="majorIncrement">
-        ///     the major increment
-        /// </param>
+        /// <param name="currentMaint">current maintainable</param>
+        /// <param name="incrementFromVersion">the increment from version</param>
+        /// <param name="majorIncrement">the major increment</param>
         /// <returns>
-        ///     The mantainable object with incremented version
+        /// The maintainable object with incremented version
         /// </returns>
         private IMaintainableObject IncrmentVersion(
             IMaintainableObject currentMaint, 
@@ -366,20 +350,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Recurse all the way up the tree until all referenced structures are found - in the order in which they are found
+        /// Reverse all the way up the tree until all referenced structures are found - in the order in which they are found
         /// </summary>
-        /// <param name="getParentsFor">
-        ///     The list of structures to get the parents for.
-        /// </param>
-        /// <param name="ignoreParents">
-        ///     The list of structures to ignore the parents.
-        /// </param>
-        /// <param name="filterSet">
-        ///     The filter set.
-        /// </param>
-        /// ///
+        /// <param name="getParentsFor">The list of structures to get the parents for.</param>
+        /// <param name="ignoreParents">The list of structures to ignore the parents.</param>
+        /// <param name="filterSet">The filter set.</param>
         /// <returns>
-        ///     The referenced structures.
+        /// The referenced structures.
         /// </returns>
         private IEnumerable<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor, 

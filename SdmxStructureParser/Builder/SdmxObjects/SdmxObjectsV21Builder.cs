@@ -133,16 +133,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        ///     Build SDMX objects from v2.1 structures
+        /// Build SDMX objects from v2.1 structures
         /// </summary>
-        /// <param name="structures">
-        ///     The structures
-        /// </param>
-        /// <param name="header">
-        ///     The header.
-        /// </param>
+        /// <param name="structures">The structures</param>
+        /// <param name="header">The header.</param>
+        /// <param name="action">The action.</param>
         /// <returns>
-        ///     beans container of all beans built
+        /// beans container of all beans built
         /// </returns>
         private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
         {

@@ -83,6 +83,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
         }
 
+        /// <summary>
+        /// Builds the complex data query.
+        /// </summary>
+        /// <param name="dataQueryLocation">The data query location.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
+        /// <returns>The list of queries</returns>
+        /// <exception cref="ArgumentException">
+        /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
+        /// or
+        /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">buildComplexDataQuery in version  + schemaVersion</exception>
         public IList<IComplexDataQuery> BuildComplexDataQuery(
             IReadableDataLocation dataQueryLocation, 
             ISdmxObjectRetrievalManager beanRetrievalManager)

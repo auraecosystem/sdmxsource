@@ -39,6 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// StructureWriterManager class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Output.IStructureWriterManager" />
     public class StructureWriterManager : IStructureWriterManager
     {
         /// <summary>

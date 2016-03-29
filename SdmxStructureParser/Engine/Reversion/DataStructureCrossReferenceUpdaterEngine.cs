@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                                                             IDataStructureCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        ///     Update references.
         /// </summary>
         /// <param name="maintainable">
         ///     The maintainable.

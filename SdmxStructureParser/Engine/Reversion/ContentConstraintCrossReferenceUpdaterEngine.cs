@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public class ContentConstraintCrossReferenceUpdaterEngine : IContentConstraintCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        ///     Update references.
         /// </summary>
         /// <param name="maintainable">
         ///     The maintainable.

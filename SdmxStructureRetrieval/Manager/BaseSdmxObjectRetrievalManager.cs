@@ -559,17 +559,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
-        ///     IMaintainableRefObject.
-        ///     <p />
-        ///     Expects only ONE maintainable to be returned from this query
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
+        /// IMaintainableRefObject.
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     The reference object that must match on the returned structure. If version information is missing, then latest
-        ///     version is assumed
-        /// </param>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="maintainableReference">The reference object that must match on the returned structure. If version information is missing, then latest
+        /// version is assumed</param>
         /// <returns>
-        ///     The <see cref="IMaintainableObject" /> .
+        /// The <see cref="IMaintainableObject" /> .
         /// </returns>
         public virtual T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference)
             where T : IMaintainableObject
@@ -594,19 +593,17 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a maintainable defined by the StructureQueryObject parameter.
-        ///     <p />
-        ///     Expects only ONE maintainable to be returned from this query
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="structureReference">
-        ///     The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <param name="structureReference">The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
         /// <returns>
-        ///     The <see cref="IMaintainableObject" /> .
+        /// The <see cref="IMaintainableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentException">GetMaintainableObject was passed a null StructureReferenceBean this is not allowed</exception>
         public virtual IMaintainableObject GetMaintainableObject(
             IStructureReference structureReference, 
             bool returnStub, 
@@ -628,24 +625,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
-        ///     IMaintainableRefObject.
-        ///     <p />
-        ///     Expects only ONE maintainable to be returned from this query
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
+        /// IMaintainableRefObject.
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     The reference object that must match on the returned structure. If version information is missing, then latest
-        ///     version is assumed
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
-        /// ///
-        /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
+        /// <typeparam name="T">The generic type.</typeparam>
+        /// <param name="maintainableReference">The reference object that must match on the returned structure. If version information is missing, then latest
+        /// version is assumed</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">If true then the latest version is returned, regardless of whether version information is supplied</param>
         /// <returns>
-        ///     The <see cref="IMaintainableObject" /> .
+        /// The <see cref="IMaintainableObject" /> .
         /// </returns>
         public virtual T GetMaintainableObject<T>(
             IMaintainableRefObject maintainableReference, 
@@ -719,12 +710,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type T
-        ///     <p />
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects of type T
+        /// <p />
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
+        /// <typeparam name="T">The generic type.</typeparam>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         public virtual ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
         {
@@ -732,15 +724,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
-        ///     argument.
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
+        /// argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
-        /// </param>
+        /// <typeparam name="T">The generic type.</typeparam>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).</param>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         public virtual ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference)
             where T : IMaintainableObject
@@ -749,23 +740,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
-        ///     argument.
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
+        /// argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
-        /// ///
-        /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
+        /// <typeparam name="T">The generic type.</typeparam>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">If true then the latest version is returned, regardless of whether version information is supplied</param>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">The not implemented exception</exception>
         public virtual ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
@@ -782,8 +768,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
-            IStructureReference sRef = new StructureReferenceImpl(maintainableReference, type);
-            switch (sRef.TargetReference.EnumType)
+            IStructureReference sref = new StructureReferenceImpl(maintainableReference, type);
+            switch (sref.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                     returnSet = new HashSet<T>(this.GetAgencySchemeObjects(maintainableReference, returnStub).Cast<T>());
@@ -877,7 +863,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                             this.GetProvisionAgreementObjects(maintainableReference, returnLatest, returnStub).Cast<T>());
                     break;
                 default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, sRef.TargetReference);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, sref.TargetReference);
             }
 
             if (returnStub && _serviceRetrievalManager != null)
@@ -1314,15 +1300,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetStructureSetObjects");
         }
 
-        // <summary>
-        /// The get subscription agreement objects.
+        /// <summary>
+        /// Gets the subscription objects.
         /// </summary>
-        /// <param name="xref">
-        ///     The maintainable reference..
-        /// </param>
-        /// <returns>
-        ///     The <see cref="ISet{T}<ISubscriptionObject>"/>.
-        /// </returns>
+        /// <param name="xref">The reference.</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
+        /// <param name="returnStub">if set to <c>true</c> [return stub].</param>
+        /// <returns>The set of objects</returns>
+        /// <exception cref="SdmxNotImplementedException">GetSubscriptionObjects exception</exception>
         public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -1337,15 +1322,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets all the maintainable objects in this container, returns an empty set if no maintainable objects exist in this
-        ///     container
+        /// Gets all the maintainable objects in this container, returns an empty set if no maintainable objects exist in this
+        /// container
         /// </summary>
+        /// <param name="xref">The reference.</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
+        /// <param name="returnStubs">if set to <c>true</c> [return stubs].</param>
         /// <returns>
-        ///     set of all maintainable objects, minus any which match the optional exclude parameters
+        /// set of all maintainable objects, minus any which match the optional exclude parameters
         /// </returns>
-        /// <param name="exclude">
-        ///     do not return the maintainable objects which match the optional exclude parameters
-        /// </param>
         protected virtual ISet<IMaintainableObject> GetAllMaintainables(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -1403,28 +1388,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type xType that match the reference parameters in the
-        ///     IMaintainableRefObject argument.
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects that match the reference parameters in the
+        /// IMaintainableRefObject argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="xType">
-        ///     Contains sdmx structure enum type
-        /// </param>
-        /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
-        /// ///
-        /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
+        /// <typeparam name="T">the generic type</typeparam>
+        /// <param name="xtype">Contains sdmx structure enumeration type</param>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, 
+        /// can include wildcarded values (null indicates a wildcard).</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">If true then the latest version is returned, 
+        /// regardless of whether version information is supplied</param>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
+        /// <exception cref="SdmxNotImplementedException">The not implemented exception</exception>
         private ISet<T> GetMaintainablesOfType<T>(
-            SdmxStructureEnumType xType, 
+            SdmxStructureEnumType xtype, 
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
             bool returnLatest) where T : IMaintainableObject
@@ -1439,7 +1419,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                     null);
             }
 
-            switch (xType)
+            switch (xtype)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                     returnSet =
@@ -1578,7 +1558,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                                 returnLatest).Cast<T>());
                     break;
                 default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, xType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, xtype);
             }
 
             if (returnStub && _serviceRetrievalManager != null)
@@ -1603,17 +1583,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve children references.
+        /// The resolve children references.
         /// </summary>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <exception cref="SdmxNotImplementedException">Cannot resolve children because CrossReferenceRetrievalManager is not set</exception>
         private void ResolveChildren<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
             where T : IMaintainableObject
         {
@@ -1635,17 +1611,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve descendants references.
+        /// The resolve descendants references.
         /// </summary>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
         private void ResolveDescendants<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
             where T : IMaintainableObject
         {
@@ -1661,17 +1632,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve parents references.
+        /// The resolve parents references.
         /// </summary>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <exception cref="SdmxNotImplementedException">Resolve parents not supported</exception>
         private void ResolveParents<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
             where T : IMaintainableObject
         {
@@ -1721,20 +1688,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve specific references.
+        /// The resolve specific references.
         /// </summary>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="specificType">
-        ///     The specific type.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="specificType">The specific type.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
         private void ResolveSpecific<T>(
             ISet<T> resolveFor, 
             ISdmxObjects referencedBeans, 

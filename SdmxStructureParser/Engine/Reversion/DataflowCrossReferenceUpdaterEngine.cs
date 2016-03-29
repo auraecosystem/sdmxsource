@@ -35,19 +35,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public class DataflowCrossReferenceUpdaterEngine : IDataflowCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        /// Update references.
         /// </summary>
-        /// <param name="maintainable">
-        ///     The maintainable.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        ///     The new version number.
-        /// </param>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
         /// <returns>
-        ///     The <see cref="IDataflowObject" />.
+        /// The <see cref="IDataflowObject" />.
         /// </returns>
         public IDataflowObject UpdateReferences(
             IDataflowObject maintainable, 

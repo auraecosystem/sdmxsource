@@ -45,6 +45,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
     using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
 
+    /// <summary>
+    /// SdmxStructureParserFactory class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Factory.IStructureParserFactory" />
     internal class SdmxStructureParserFactory : IStructureParserFactory
     {
         /// <summary>
@@ -148,17 +152,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        ///     Returns the <see cref="ISdmxObjects" />.
+        /// Returns the <see cref="ISdmxObjects" />.
         /// </summary>
-        /// <param name="dataLocation">
-        ///     The data location.
-        /// </param>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
+        /// <param name="dataLocation">The data location.</param>
         /// <returns>
-        ///     The <see cref="ISdmxObjects" />.
+        /// The <see cref="ISdmxObjects" />.
         /// </returns>
+        /// <exception cref="SdmxException">
+        /// Error while attempting to process SDMX-ML Structure file
+        /// or
+        /// Error while attempting to process SDMX-ML Structure file
+        /// </exception>
         public ISdmxObjects GetSdmxObjects(IReadableDataLocation dataLocation)
         {
             SdmxSchema schemaVersion =
@@ -220,20 +224,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        ///     parses the sdmx structure message.
+        /// parses the sdmx structure message.
         /// </summary>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <param name="schemaVersion">
-        ///     The schema version type.
-        /// </param>
-        /// <param name="messageType">
-        ///     The message type.
-        /// </param>
+        /// <param name="reader">The reader.</param>
+        /// <param name="schemaVersion">The schema version type.</param>
+        /// <param name="messageType">The message type.</param>
         /// <returns>
-        ///     The <see cref="ISdmxObjects" />.
+        /// The <see cref="ISdmxObjects" />.
         /// </returns>
+        /// <exception cref="ArgumentException">Structure document or RegistryInterface document was expecting 
+        /// or Structure document or Error document was expecting 
+        /// </exception>
         private ISdmxObjects ParseSdmxStructureMessage(
             XmlReader reader, 
             SdmxSchemaEnumType schemaVersion, 
@@ -244,20 +245,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 case SdmxSchemaEnumType.VersionOne:
 
                     // Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure sdV1 = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure.Factory.Parse(stream);
-                    Structure sdV1 = MessageFactory.Load<Structure, StructureType>(reader);
-                    return _sdmxBeansBuilder.Build(sdV1);
+                    Structure sdv1 = MessageFactory.Load<Structure, StructureType>(reader);
+                    return _sdmxBeansBuilder.Build(sdv1);
                 case SdmxSchemaEnumType.VersionTwo:
                     switch (messageType)
                     {
                         case MessageEnumType.Structure:
-                            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure sdV2 =
+                            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure sdv2 =
                                 Org.Sdmx.Resources.SdmxMl.Schemas.V20.MessageFactory
-                                    .Load
-                                    <Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure, 
-                                        Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.StructureType>(reader);
+                                    .Load<Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.Structure, Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.StructureType>(reader);
 
                             // Structure sdV2 = Structure.Parse(stream);//.Factory.Parse(stream);
-                            return _sdmxBeansBuilder.Build(sdV2);
+                            return _sdmxBeansBuilder.Build(sdv2);
                         case MessageEnumType.RegistryInterface:
                             RegistryInterface rid = RegistryInterface.Load(reader);
                             return _sdmxBeansBuilder.Build(rid);
@@ -271,14 +270,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     switch (messageType)
                     {
                         case MessageEnumType.Structure:
-                            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure sdV2_1 =
+                            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure sdv21 =
                                 Org.Sdmx.Resources.SdmxMl.Schemas.V21.MessageFactory
-                                    .Load
-                                    <Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure, 
-                                        Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType>(reader);
+                                    .Load<Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure, Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType>(reader);
 
                             // Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure sdV2_1 = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure.Parse();//.Factory.Parse(stream);
-                            return _sdmxBeansBuilder.Build(sdV2_1);
+                            return _sdmxBeansBuilder.Build(sdv21);
                         case MessageEnumType.Error:
                             return new SdmxObjectsImpl();
                         default:

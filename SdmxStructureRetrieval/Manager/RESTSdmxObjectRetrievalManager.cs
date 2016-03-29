@@ -101,8 +101,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     gets the rest url
+        /// Gets the rest URL.
         /// </summary>
+        /// <value>
+        /// The rest URL.
+        /// </value>
         public string RestURL
         {
             get
@@ -112,22 +115,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
-        ///     argument.
-        ///     An empty Set will be returned if there are no matches to the query
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
+        /// argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="maintainableReference">
-        ///     Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
-        /// ///
-        /// <param name="returnLatest">
-        ///     If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
+        /// <typeparam name="T">The generic type.</typeparam>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wildcarded values (null indicates a wildcard).</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <param name="returnLatest">If true then the latest version is returned, regardless of whether version information is supplied</param>
         /// <returns>
-        ///     The set of <see cref="IMaintainableObject" /> .
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         public override ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
@@ -136,16 +133,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
 
-            IStructureReference sRef = new StructureReferenceImpl(maintainableReference, type);
+            IStructureReference sref = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = returnStub
                                                    ? StructureQueryDetail.GetFromEnum(
                                                        StructureQueryDetailEnumType.AllStubs)
                                                    : StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, returnLatest);
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sref, returnLatest);
             return new HashSet<T>(
-                GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+                GetMaintainables(query).GetMaintainables(sref.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -173,23 +170,25 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             // TODO implement.
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
 
-            IStructureReference sRef = new StructureReferenceImpl(maintainableReference, type);
+            IStructureReference sref = new StructureReferenceImpl(maintainableReference, type);
             StructureReferenceDetail refDetail =
                 StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sref, false);
             return new HashSet<T>(
-                GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
+                GetMaintainables(query).GetMaintainables(sref.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
-        ///     Get all the maintainable that match the <paramref name="restquery" />
+        /// Get all the maintainable that match the <paramref name="restquery" />
         /// </summary>
-        /// <param name="restquery">The REST structure query.</param>
-        /// <returns>the maintainable that match the <paramref name="restquery" /></returns>
-        public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
+        /// <param name="squery">The _s query.</param>
+        /// <returns>
+        /// the maintainable that match the <paramref name="restquery" />
+        /// </returns>
+        public override ISdmxObjects GetMaintainables(IRestStructureQuery squery)
         {
-            string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(_sQuery);
+            string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(squery);
 
             using (IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(restQuery))
             {
@@ -198,20 +197,18 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets the SDMX objects.
+        /// Gets the SDMX objects.
         /// </summary>
-        /// <param name="structureReference">The <see cref="IStructureReference" /> which must not be null.</param>
-        /// <param name="resolveCrossReferences">
-        ///     either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not
-        ///     set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned
-        ///     (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..
-        /// </param>
+        /// <param name="sref">The s reference.</param>
+        /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not
+        /// set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned
+        /// (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
         /// <returns>
-        ///     Returns a <see cref="ISdmxObjects" /> container containing all the Maintainable Objects that match the query
-        ///     parameters as defined by the <paramref name="structureReference" />.
+        /// Returns a <see cref="ISdmxObjects" /> container containing all the Maintainable Objects that match the query
+        /// parameters as defined by the <paramref name="structureReference" />.
         /// </returns>
         public override ISdmxObjects GetSdmxObjects(
-            IStructureReference sRef, 
+            IStructureReference sref, 
             ResolveCrossReferences resolveCrossReferences)
         {
             StructureReferenceDetail refDetail;
@@ -226,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
-            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
+            IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sref, false);
             return GetMaintainables(query);
         }
     }

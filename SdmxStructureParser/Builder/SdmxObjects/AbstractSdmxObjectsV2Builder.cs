@@ -332,14 +332,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        ///     Process the  metadata structure definitions.
+        /// Process the  metadata structure definitions.
         /// </summary>
-        /// <param name="metadataStructureDefinitionsType">
-        ///     The metadata structure definitions type.
-        /// </param>
-        /// <exception cref="UnsupportedException">
-        ///     Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
-        /// </exception>
+        /// <param name="metadataStructureDefinitionsType">The metadata structure definitions type.</param>
+        /// <param name="beans">The beans.</param>
+        /// <param name="urns">The urns.</param>
+        /// <exception cref="MaintainableObjectException">The exception</exception>
+        /// <exception cref="UnsupportedException">Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1</exception>
         protected internal void ProcessMetadataStructureDefinitions(
             MetadataStructureDefinitionsType metadataStructureDefinitionsType, 
             ISdmxObjects beans, 
