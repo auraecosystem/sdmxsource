@@ -34,9 +34,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public abstract class ComponentCrossReferenceUpdater : RepresentationCrossReferenceUpdater
     {
         /// <summary>
-        ///     The update component referneces.
+        ///     The update component references.
         /// </summary>
         /// <typeparam name="T">
+        /// Generic type
         /// </typeparam>
         /// <param name="components">
         ///     The components.
@@ -44,18 +45,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        public void UpdateComponentReferneces<T>(
+        public void UpdateComponentReferences<T>(
             IEnumerable<T> components, 
             IDictionary<IStructureReference, IStructureReference> updateReferences) where T : IComponentMutableObject
         {
             foreach (T currentComponent in components)
             {
-                UpdateComponentReferneces(currentComponent, updateReferences);
+                UpdateComponentReferences(currentComponent, updateReferences);
             }
         }
 
         /// <summary>
-        ///     The update component referneces.
+        ///     The update component references.
         /// </summary>
         /// <param name="component">
         ///     The component.
@@ -63,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="updateReferences">
         ///     The update references.
         /// </param>
-        public void UpdateComponentReferneces(
+        public void UpdateComponentReferences(
             IComponentMutableObject component, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

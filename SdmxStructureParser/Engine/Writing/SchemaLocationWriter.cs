@@ -31,21 +31,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
     using Xml.Schema.Linq;
 
+    /// <summary>
+    /// SchemaLocationWriter class
+    /// </summary>
     public class SchemaLocationWriter
     {
+        /// <summary>
+        /// The schema location map
+        /// </summary>
         private static readonly Dictionary<SdmxSchema, string> schemaLocationMap = new Dictionary<SdmxSchema, string>();
 
+        /// <summary>
+        /// Gets the schema location.
+        /// </summary>
+        /// <param name="schemaVersion">The schema version.</param>
+        /// <returns>The location string</returns>
         public string GetSchemaLocation(SdmxSchema schemaVersion)
         {
             return schemaLocationMap[schemaVersion];
         }
 
-        /**
-	     * Writes the schema location(s) to the XML Document
-	     * @param doc the XML document to write the schema location(s) to
-	     * @param schemaVersion the version of the schema to write in
-	     * @param namespaceUri the URI of the namespace to write
-	     */
+        /// <summary>
+        /// Writes the schema location(s) to the XML Document.
+        /// </summary>
+        /// <param name="doc">The XML document to write the schema location(s) to.</param>
+        /// <param name="namespaceUri">The namespace URI to write.</param>
         public void WriteSchemaLocation(XTypedElement doc, string[] namespaceUri)
         {
             if (namespaceUri == null)

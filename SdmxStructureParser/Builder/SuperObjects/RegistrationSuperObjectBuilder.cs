@@ -28,16 +28,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 
     /// <summary>
-    ///     RegistrationSuperObjectBuilder
+    ///     RegistrationSuperObjectBuilder class
     /// </summary>
     public class RegistrationSuperObjectBuilder : StructureBuilder<IRegistrationSuperObject, IRegistrationObject>
     {
-        // @Autowired 
+        /// <summary>
+        /// The _provision super object builder
+        /// </summary>
         private readonly ProvisionSuperObjectBuilder _provisionSuperObjectBuilder;
 
         /// <summary>
@@ -57,15 +59,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
-        // @Override
         /// <summary>
         ///     Builds the specified build from.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException"></exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         public IRegistrationSuperObject Build(
             IRegistrationObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

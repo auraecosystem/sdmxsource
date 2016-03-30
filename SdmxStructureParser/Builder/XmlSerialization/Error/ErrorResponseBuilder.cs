@@ -87,6 +87,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
             return errorDocument;
         }
 
+        /// <summary>
+        /// Processes the schema validation error.
+        /// </summary>
+        /// <param name="errorMessage">The error message.</param>
+        /// <param name="e">The schema validation exception</param>
         private void ProcessSchemaValidationError(CodedStatusMessageType errorMessage, SchemaValidationException e)
         {
             foreach (string error in e.GetValidationErrors())
@@ -97,6 +102,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
             }
         }
 
+        /// <summary>
+        /// Processes the exception.
+        /// </summary>
+        /// <param name="errorMessage">The error message.</param>
+        /// <param name="th">The exception.</param>
         private void ProcessThrowable(CodedStatusMessageType errorMessage, Exception th)
         {
             TextType text = new TextType();

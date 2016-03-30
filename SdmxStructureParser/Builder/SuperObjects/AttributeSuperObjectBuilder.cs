@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     AttributeSuperObjectBuilder
+    ///     AttributeSuperObjectBuilder  class
     /// </summary>
     public class AttributeSuperObjectBuilder : ComponentSuperObjectBuilder<IAttributeSuperObject, IAttributeObject>
     {
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
+        /// <returns>The super object</returns>
         public IAttributeSuperObject Build(
             IAttributeObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

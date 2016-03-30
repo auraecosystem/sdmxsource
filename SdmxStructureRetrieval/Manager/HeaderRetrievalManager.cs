@@ -29,6 +29,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 
+    /// <summary>
+    /// HeaderRetrievalManager class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.IHeaderRetrievalManager" />
     public class HeaderRetrievalManager : IHeaderRetrievalManager
     {
         /// <summary>
@@ -48,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     Gets and sets the sender id.
+        ///     Gets or sets the sender id.
         /// </summary>
         public string SenderId
         {

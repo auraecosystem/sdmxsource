@@ -37,6 +37,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class OrganisationUnitSchemeXmlBuilder : ItemSchemeAssembler, 
                                                     IBuilder<OrganisationUnitSchemeType, IOrganisationUnitSchemeObject>
     {
+        /// <summary>
+        /// The _organisation XML assembler
+        /// </summary>
         private readonly OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
 
         /// <summary>

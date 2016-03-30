@@ -33,6 +33,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
+    /// <summary>
+    /// ErrorWriterManager class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Output.IErrorWriterManager" />
     public class ErrorWriterManager : IErrorWriterManager
     {
         /// <summary>
@@ -41,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         private readonly IErrorWriterFactory _errorWriterFactory;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWritingManager" /> class.
+        /// Initializes a new instance of the <see cref="ErrorWriterManager"/> class.
         /// </summary>
         public ErrorWriterManager()
             : this(null)
@@ -49,22 +53,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWritingManager" /> class.
+        /// Initializes a new instance of the <see cref="ErrorWriterManager"/> class.
         /// </summary>
-        /// <param name="structureWriterFactory">
-        ///     The structure writer factory. If set to null the default factory will be used:
-        ///     <see cref="SdmxStructureWriterFactory" />
-        /// </param>
+        /// <param name="errorWriterFactory">The error writer factory.</param>
         public ErrorWriterManager(IErrorWriterFactory errorWriterFactory)
         {
             this._errorWriterFactory = errorWriterFactory ?? new SdmxErrorWriterFactory();
         }
 
+        /// <summary>
+        /// Writes the exception to the output stream
+        /// </summary>
+        /// <param name="ex">The exception</param>
+        /// <param name="outPutStream">The stream to write the error response to</param>
+        /// <param name="outputFormat">The format to write the error message in</param>
+        /// <returns>
+        /// The HTTP status code based on the error type
+        /// </returns>
         public int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat)
         {
             return GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);
         }
 
+        /// <summary>
+        /// Gets the error writer engine.
+        /// </summary>
+        /// <param name="outputFormat">The output format.</param>
+        /// <returns>The engine</returns>
+        /// <exception cref="SdmxNotImplementedException">Could not write error out in format:  + outputFormat</exception>
         private IErrorWriterEngine GetErrorWriterEngine(IErrorFormat outputFormat)
         {
             IErrorWriterEngine engine = this._errorWriterFactory.GetErrorWriterEngine(outputFormat);

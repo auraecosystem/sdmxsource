@@ -180,6 +180,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
         }
 
+        /// <summary>
+        /// Builds the key values.
+        /// </summary>
+        /// <param name="cvst">The CVST.</param>
+        /// <param name="keyValues">The key values.</param>
         private void BuildKeyValues(ComponentValueSetType cvst, IKeyValues keyValues)
         {
             cvst.id = keyValues.Id;

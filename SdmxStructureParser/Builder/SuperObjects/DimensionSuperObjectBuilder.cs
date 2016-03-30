@@ -27,14 +27,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 
     /// <summary>
-    ///     DimensionSuperObjectBuilder
+    ///     DimensionSuperObjectBuilder class
     /// </summary>
     public class DimensionSuperObjectBuilder : ComponentSuperObjectBuilder<IDimensionSuperObject, IDimension>
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
         public IDimensionSuperObject Build(
             IDimension buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

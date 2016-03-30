@@ -33,6 +33,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
     using Xml.Schema.Linq;
 
+    /// <summary>
+    /// ErrorWriterEngineV21 class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Engine.IErrorWriterEngine" />
     public class ErrorWriterEngineV21 : IErrorWriterEngine
     {
         /// <summary>

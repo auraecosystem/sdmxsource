@@ -62,6 +62,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         private readonly XmlWriter _writer;
 
+        /// <summary>
+        /// The _schema location writer
+        /// </summary>
         private SchemaLocationWriter _schemaLocationWriter;
 
         /// <summary>
@@ -84,17 +87,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="AbstractWritingEngine" /> class.
+        /// Initializes a new instance of the <see cref="AbstractWritingEngine" /> class.
         /// </summary>
-        /// <param name="outputStream">
-        ///     The output stream.
-        /// </param>
-        /// <param name="prettyfy">
-        ///     controls if output should be pretty (indented and no duplicate namespaces)
-        /// </param>
-        /// <exception cref="ArgumentNullException">
-        ///     <paramref name="outputStream" /> is null
-        /// </exception>
+        /// <param name="schemaVersion">The schema version.</param>
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="prettyfy">controls if output should be pretty (indented and no duplicate namespaces)</param>
+        /// <exception cref="ArgumentNullException"><paramref name="outputStream" /> is null</exception>
         protected AbstractWritingEngine(SdmxSchemaEnumType schemaVersion, Stream outputStream, bool prettyfy)
         {
             if (outputStream == null)

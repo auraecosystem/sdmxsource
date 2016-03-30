@@ -29,10 +29,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 
     /// <summary>
-    ///     CodelistSuperBeanBuilder
+    ///     CodelistSuperBeanBuilder class
     /// </summary>
     public class CodelistSuperBeanBuilder : IBuilder<ICodelistSuperObject, ICodelistObject>
     {
+        /// <summary>
+        /// Builds an object of type <typeparamref name="TK" />
+        /// </summary>
+        /// <param name="buildFrom">An Object to build the output object from</param>
+        /// <returns>
+        /// Object of type <typeparamref name="TK" />
+        /// </returns>
         public ICodelistSuperObject Build(ICodelistObject buildFrom)
         {
             return new CodelistSuperObject(buildFrom);

@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         ///     Updates the references of the given maintainable and reversions the maintainable structure
         /// </summary>
         /// <param name="maintianable">
-        ///     The maintianable.
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.

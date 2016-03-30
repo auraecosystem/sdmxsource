@@ -32,18 +32,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
 
     /// <summary>
-    ///     ConceptSuperObjectBuilder
+    ///     ConceptSuperObjectBuilder class
     /// </summary>
     public class ConceptSuperObjectBuilder : StructureBuilder<IConceptSuperObject, IConceptObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(ConceptSuperObjectBuilder));
 
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
         /// <summary>
@@ -63,6 +68,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         public IConceptSuperObject Build(
             IConceptObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

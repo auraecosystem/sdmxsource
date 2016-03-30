@@ -297,13 +297,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// Returns a set of IdentifiableBeans that are directly referenced from this registration
         /// </summary>
         /// <param name="registation">- the registration to resolve the references for</param>
-        /// <param name="provRetrievalManager">- Used to resolve the provision references. Can be null if registration is not
-        /// linked to a provision</param>
+        /// <param name="provRetrievalManager">- Used to resolve the provision references. Can be null if registration is not linked to a provision</param>
         /// <returns>
         /// a set of IdentifiableBeans that are directly referenced from this registration
         /// </returns>
         /// <exception cref="ArgumentException">ProvisionRetrievalManager can not be null</exception>
-        /// <exception cref="CrossReferenceException"></exception>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IRegistrationObject registation, 
             IProvisionRetrievalManager provRetrievalManager)
@@ -552,14 +551,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        /// The resolve agency.
+        /// Resolves the agency.
         /// </summary>
-        /// <param name="agencyId">The agency id.</param>
+        /// <param name="agencyId">The agency identifier.</param>
         /// <param name="identifiableRetrievalManager">The identifiable retrieval manager.</param>
-        /// <returns>
-        /// The <see cref="IAgency" /> .
-        /// </returns>
-        /// <exception cref="SdmxReferenceException"><see cref="ExceptionCode.ReferenceErrorUnresolvable" /></exception>
+        /// <returns>The agency</returns>
+        /// <exception cref="SdmxReferenceException">The exception</exception>
         private IAgency ResolveAgency(string agencyId, IIdentifiableRetrievalManager identifiableRetrievalManager)
         {
             IAgency agency;

@@ -317,14 +317,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///     Start a group with <paramref name="groupId" />
+        /// Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to
+        /// this group.  After
+        /// the group key is complete <c>writeAttributeValue</c> may be called to add attributes to this group.
+        /// <p /><b>Example Usage</b>
+        /// A group 'demo' is made up of 3 concepts (Country/Sex/Status), and has an attribute (Collection).
+        /// <code>
+        /// DataWriterEngine dre = //Create instance
+        /// dre.StartGroup("demo");
+        /// dre.WriteGroupKeyValue("Country", "FR");
+        /// dre.WriteGroupKeyValue("Sex", "M");
+        /// dre.WriteGroupKeyValue("Status", "U");
+        /// dre.WriteAttributeValue("Collection", "A");
+        /// </code>
+        /// Any subsequent calls, for example to start a series, or to start a new group, will close off this exiting group.
         /// </summary>
-        /// <param name="groupId">The group id and the element name</param>
-        /// <param name="annotations">
-        ///     Annotations any additional annotations that are attached to the group, can be null if no
-        ///     annotations exist
-        /// </param>
-        /// <exception cref="System.InvalidOperationException">Called after <see cref="StartSeries" /></exception>
+        /// <param name="groupId">The Group ID</param>
+        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no
+        /// annotations exist</param>
+        /// <exception cref="InvalidOperationException">The exception</exception>
         public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             base.StartGroup(groupId, annotations);

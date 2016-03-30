@@ -29,14 +29,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 
     /// <summary>
-    ///     HierarchicalCodelistSuperObjectBuilder
+    ///     HierarchicalCodelistSuperObjectBuilder class
     /// </summary>
     public class HierarchicalCodelistSuperObjectBuilder
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns>The super object</returns>
         public IHierarchicalCodelistSuperObject Build(
             IHierarchicalCodelistObject buildFrom, 
             IIdentifiableRetrievalManager retrievalManager)

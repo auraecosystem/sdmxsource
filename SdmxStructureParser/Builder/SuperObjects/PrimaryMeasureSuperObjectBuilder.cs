@@ -27,15 +27,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 
     /// <summary>
-    ///     PrimaryMeasureSuperObjectBuilder
+    ///     PrimaryMeasureSuperObjectBuilder class
     /// </summary>
     public class PrimaryMeasureSuperObjectBuilder :
         ComponentSuperObjectBuilder<IPrimaryMeasureSuperObject, IPrimaryMeasure>
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
         public IPrimaryMeasureSuperObject Build(
             IPrimaryMeasure buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

@@ -26,14 +26,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
 
     /// <summary>
-    ///     InputOutputSuperObjectBuilder
+    ///     InputOutputSuperObjectBuilder class
     /// </summary>
     public class InputOutputSuperObjectBuilder
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns>The super object</returns>
         public IInputOutputSuperObject Build(
             IInputOutputObject buildFrom, 
             IIdentifiableRetrievalManager retrievalManager)

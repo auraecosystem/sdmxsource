@@ -29,18 +29,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;  
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 
     /// <summary>
-    ///     DataflowSuperObjectBuilder
+    ///     DataflowSuperObjectBuilder class
     /// </summary>
     public class DataflowSuperObjectBuilder : StructureBuilder<IDataflowSuperObject, IDataflowObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(DataflowSuperObjectBuilder));
 
+        /// <summary>
+        /// The _data structure super object builder
+        /// </summary>
         private readonly DataStructureSuperObjectBuilder _dataStructureSuperObjectBuilder;
 
         /// <summary>
@@ -66,8 +72,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException"></exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         public IDataflowSuperObject Build(
             IDataflowObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
@@ -84,16 +90,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             _log.Debug("Build Dataflow SuperBean. Get DSD Superbean :" + dsdRef);
 
-            var kfSuperBean = superBeanRetrievalManager.GetDataStructureSuperBean(dsdRef);
+            var superBean = superBeanRetrievalManager.GetDataStructureSuperBean(dsdRef);
 
-            if (kfSuperBean == null)
+            if (superBean == null)
             {
                 _log.Debug("No existing dsd super bean found, build new");
                 var keyFamily = retrievalManager.GetIdentifiableObject<IDataStructureObject>(dsdRef);
                 if (keyFamily != null)
                 {
-                    kfSuperBean = _dataStructureSuperObjectBuilder.Build(keyFamily, retrievalManager, existingBeans);
-                    existingBeans.AddDataStructure(kfSuperBean);
+                    superBean = _dataStructureSuperObjectBuilder.Build(keyFamily, retrievalManager, existingBeans);
+                    existingBeans.AddDataStructure(superBean);
                 }
                 else
                 {
@@ -101,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 }
             }
 
-            return new DataflowSuperObject(buildFrom, kfSuperBean);
+            return new DataflowSuperObject(buildFrom, superBean);
         }
     }
 }

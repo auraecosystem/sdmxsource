@@ -32,19 +32,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 
     /// <summary>
-    ///     ProvisionSuperObjectBuilder
+    ///     ProvisionSuperObjectBuilder class
     /// </summary>
     public class ProvisionSuperObjectBuilder :
         StructureBuilder<IProvisionAgreementSuperObject, IProvisionAgreementObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(ProvisionSuperObjectBuilder));
 
-        // @Autowired 
+        /// <summary>
+        /// The _dataflow super object builder
+        /// </summary>
         private readonly DataflowSuperObjectBuilder _dataflowSuperObjectBuilder;
 
         /// <summary>
@@ -70,9 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException">
-        /// </exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception </exception>
         public IProvisionAgreementSuperObject Build(
             IProvisionAgreementObject buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 

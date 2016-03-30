@@ -82,6 +82,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
 
+        /// <summary>
+        /// The super beans builder
+        /// </summary>
         private readonly SuperObjectsBuilder superBeansBuilder = new SuperObjectsBuilder();
 
         /// <summary>
@@ -99,6 +102,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private ISdmxObjects _sdmxObjects;
 
+        /// <summary>
+        /// The _super objects
+        /// </summary>
         private ISuperObjects _superObjects;
 
         /// <summary>
@@ -294,9 +300,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             if (localCrossReferencedBeans != null)
             {
                 /* foreach */
-                foreach (
-                    KeyValuePair<IIdentifiableObject, ISet<IIdentifiableObject>> currentKey in localCrossReferencedBeans
-                    )
+                foreach (KeyValuePair<IIdentifiableObject, ISet<IIdentifiableObject>> currentKey in localCrossReferencedBeans)
                 {
                     ISet<IIdentifiableObject> currentSet;
                     if (!this._crossReferencedObjects.TryGetValue(currentKey.Key, out currentSet))

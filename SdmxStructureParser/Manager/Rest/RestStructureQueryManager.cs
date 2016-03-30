@@ -32,6 +32,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
+    /// <summary>
+    /// RestStructureQueryManager class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest.IRestStructureQueryManager" />
     public class RestStructureQueryManager : IRestStructureQueryManager
     {
         /// <summary>
@@ -45,15 +49,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         private ISdmxObjectRetrievalManager _beanRetrievalManager;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RestStructureQueryManager" /> class.
+        /// Initializes a new instance of the <see cref="RestStructureQueryManager" /> class.
         /// </summary>
-        /// <param name="structureWritingManager">
-        ///     The structure writer manager.
-        /// </param>
-        /// ///
-        /// <param name="structureSearchManager">
-        ///     The structure search manager.
-        /// </param>
+        /// <param name="structureWritingManager">The structure writer manager.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
         public RestStructureQueryManager(
             IStructureWriterManager structureWritingManager, 
             ISdmxObjectRetrievalManager beanRetrievalManager)
@@ -62,9 +61,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
             _beanRetrievalManager = beanRetrievalManager;
         }
 
-        // <summary>
-        // sets the sdmxobjects retrieval manager
-        // </summary>
+        /// <summary>
+        /// Sets the bean retrieval manager.
+        /// </summary>
+        /// <value>
+        /// The bean retrieval manager.
+        /// </value>
         public ISdmxObjectRetrievalManager BeanRetrievalManager
         {
             set
@@ -74,17 +76,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         }
 
         /// <summary>
-        ///     Gets the structures into an output stream
+        /// Gets the structures into an output stream
         /// </summary>
-        /// <param name="query">
-        ///     The rest structures query
-        /// </param>
-        /// <param name="outputStream">
-        ///     The output stream
-        /// </param>
-        /// <param name="outputFormat">
-        ///     The output fromat
-        /// </param>
+        /// <param name="query">The rest structures query</param>
+        /// <param name="outputStream">The output stream</param>
+        /// <param name="outputFormat">The output format</param>
         public void GetStructures(IRestStructureQuery query, Stream outputStream, IStructureFormat outputFormat)
         {
             ISdmxObjects beans = _beanRetrievalManager.GetMaintainables(query);

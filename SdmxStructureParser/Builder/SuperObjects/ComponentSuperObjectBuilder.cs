@@ -38,25 +38,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     ComponentSuperObjectBuilder
+    ///     ComponentSuperObjectBuilder class
     /// </summary>
-    /// <typeparam name="TK"></typeparam>
-    /// <typeparam name="TV"></typeparam>
+    /// <typeparam name="TK">Generic type</typeparam>
+    /// <typeparam name="TV">Second generic type</typeparam>
     public abstract class ComponentSuperObjectBuilder<TK, TV> : StructureBuilder<TK, TV>
         where TK : ISuperObject where TV : ISdmxObject
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(ComponentSuperObjectBuilder<TK, TV>));
 
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private readonly CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _concept super object builder
+        /// </summary>
         private readonly ConceptSuperObjectBuilder _conceptSuperObjectBuilder;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComponentSuperObjectBuilder{K, V}" /> class.
+        /// Initializes a new instance of the <see cref="ComponentSuperObjectBuilder{TK, TV}"/> class.
         /// </summary>
-        /// <param name="conceptSuperObjectBuilder">The concept super bean builder.</param>
+        /// <param name="conceptSuperObjectBuilder">The concept super object builder.</param>
         /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
         protected ComponentSuperObjectBuilder(
             ConceptSuperObjectBuilder conceptSuperObjectBuilder, 
@@ -67,13 +74,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComponentSuperObjectBuilder{K, V}" /> class.
+        /// Initializes a new instance of the <see cref="ComponentSuperObjectBuilder{TK, TV}"/> class.
         /// </summary>
         protected ComponentSuperObjectBuilder()
             : this(new ConceptSuperObjectBuilder(), new CodelistSuperBeanBuilder())
         {
         }
 
+        /// <summary>
+        /// Gets the codelist.
+        /// </summary>
+        /// <param name="componentBean">The component bean.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         internal ICodelistSuperObject GetCodelist(
             IComponent componentBean, 
             ISdmxObjectRetrievalManager retrievalManager, 
@@ -115,6 +130,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             return null;
         }
 
+        /// <summary>
+        /// Gets the concept.
+        /// </summary>
+        /// <param name="componentBean">The component bean.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         internal IConceptSuperObject GetConcept(
             IComponent componentBean, 
             ISdmxObjectRetrievalManager retrievalManager, 
@@ -134,11 +157,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             var conceptId = conceptRef.ChildReference.Id;
 
             // Return an existing super bean if you have one
-            var csSuperBean = superBeanRetrievalManager.GetConceptSchemeSuperBean(conceptRef);
-            if (csSuperBean != null)
+            var superBean = superBeanRetrievalManager.GetConceptSchemeSuperBean(conceptRef);
+            if (superBean != null)
             {
-                _log.Debug("check existing concept scheme super bean : " + csSuperBean.Urn);
-                foreach (var conceptSuperObject in csSuperBean.Concepts)
+                _log.Debug("check existing concept scheme super bean : " + superBean.Urn);
+                foreach (var conceptSuperObject in superBean.Concepts)
                 {
                     if (conceptSuperObject.Id.Equals(conceptId))
                     {
