@@ -49,6 +49,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ICodelistObject
     {
         /// <summary>
+        /// The _code set. Note this does not exist in Java but included in .NET for performance reasons.
+        /// </summary>
+        private IDictionary<string, ICode> _codeSet;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codelist">
@@ -363,12 +368,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public virtual ICode GetCodeById(string id)
         {
-            foreach (ICode currentCode in this.Items)
+            ICode currentCode;
+            if (id != null && this._codeSet.TryGetValue(id, out currentCode))
             {
-                if (currentCode.Id.Equals(id))
-                {
-                    return currentCode;
-                }
+                return currentCode;
             }
 
             return null;
@@ -489,7 +492,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 IDictionary<ICode, HashSet<ICode>> parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
 
                 // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
-                IDictionary<string, ICode> codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
+                this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
                 foreach (ICode code in this.Items)
                 {
                     if (urns.Contains(code.Urn))
@@ -501,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
                     {
-                        ICode parentCode = GetCode(codeSet, code.ParentCode);
+                        ICode parentCode = GetCode(this._codeSet, code.ParentCode);
                         HashSet<ICode> children;
 
                         if (!parentChildMap.TryGetValue(parentCode, out children))
