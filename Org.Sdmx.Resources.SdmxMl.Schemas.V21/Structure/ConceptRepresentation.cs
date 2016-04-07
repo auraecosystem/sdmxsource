@@ -21,10 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
+
     using Common;
 
     /// <summary>
@@ -54,15 +54,14 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                XElement x =
-                    GetElement(
+                XElement x = this.GetElement(
                         XName.Get("Enumeration", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
                 return (CodelistReferenceType)x;
             }
 
             set
             {
-                SetElement(
+                this.SetElement(
                     XName.Get("Enumeration", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"), 
                     value);
             }

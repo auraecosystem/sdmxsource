@@ -21,14 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Xml.Linq;
+
     using Data.Generic;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -103,8 +104,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return _dataSetType
-                       ?? (_dataSetType =
+                return this._dataSetType
+                       ?? (this._dataSetType =
                            new XTypedList<DataSetType>(this, LinqToXsdTypeManager.Instance, _contentsXName));
             }
 
@@ -112,13 +113,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             {
                 if (value == null)
                 {
-                    _dataSetType = null;
+                    this._dataSetType = null;
                 }
                 else
                 {
-                    if (_dataSetType == null)
+                    if (this._dataSetType == null)
                     {
-                        _dataSetType = XTypedList<DataSetType>.Initialize(
+                        this._dataSetType = XTypedList<DataSetType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -126,7 +127,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
                     }
                     else
                     {
-                        XTypedServices.SetList(_dataSetType, value);
+                        XTypedServices.SetList(this._dataSetType, value);
                     }
                 }
             }
@@ -139,13 +140,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_headerXName);
+                XElement x = this.GetElement(_headerXName);
                 return (GenericDataHeaderType)x;
             }
 
             set
             {
-                SetElement(_headerXName, value);
+                this.SetElement(_headerXName, value);
             }
         }
 

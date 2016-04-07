@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using Common;
@@ -39,7 +38,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The parent item of this item; otherwise null.</returns>
         public T GetTypedParent<T>() where T : LocalItemReferenceType
         {
-            return ContentField.GetTypedParent<T>();
+            return this.ContentField.GetTypedParent<T>();
         }
 
         /// <summary>
@@ -49,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <param name="value">The value.</param>
         public void SetTypedParent<T>(T value) where T : LocalItemReferenceType
         {
-            ContentField.SetTypedParent(value);
+            this.ContentField.SetTypedParent(value);
         }
     }
 }

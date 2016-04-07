@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Xml.Linq;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -175,13 +175,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_headerXName);
+                XElement x = this.GetElement(_headerXName);
                 return (BasicHeaderType)x;
             }
 
             set
             {
-                SetElement(_headerXName, value);
+                this.SetElement(_headerXName, value);
             }
         }
 
@@ -195,13 +195,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameNotifyRegistryEvent);
+                XElement x = this.GetElement(_nameNotifyRegistryEvent);
                 return (Registry.NotifyRegistryEventType)x;
             }
 
             set
             {
-                SetElement(_nameNotifyRegistryEvent, value);
+                this.SetElement(_nameNotifyRegistryEvent, value);
             }
         }
 
@@ -215,13 +215,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameQueryRegistrationRequest);
+                XElement x = this.GetElement(_nameQueryRegistrationRequest);
                 return (Registry.QueryRegistrationRequestType)x;
             }
 
             set
             {
-                SetElement(_nameQueryRegistrationRequest, value);
+                this.SetElement(_nameQueryRegistrationRequest, value);
             }
         }
 
@@ -234,13 +234,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameQueryRegistrationResponse);
+                XElement x = this.GetElement(_nameQueryRegistrationResponse);
                 return (Registry.QueryRegistrationResponseType)x;
             }
 
             set
             {
-                SetElement(_nameQueryRegistrationResponse, value);
+                this.SetElement(_nameQueryRegistrationResponse, value);
             }
         }
 
@@ -252,13 +252,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameQuerySubscriptionRequest);
+                XElement x = this.GetElement(_nameQuerySubscriptionRequest);
                 return (Registry.QuerySubscriptionRequestType)x;
             }
 
             set
             {
-                SetElement(_nameQuerySubscriptionRequest, value);
+                this.SetElement(_nameQuerySubscriptionRequest, value);
             }
         }
 
@@ -270,13 +270,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameQuerySubscriptionResponse);
+                XElement x = this.GetElement(_nameQuerySubscriptionResponse);
                 return (Registry.QuerySubscriptionResponseType)x;
             }
 
             set
             {
-                SetElement(_nameQuerySubscriptionResponse, value);
+                this.SetElement(_nameQuerySubscriptionResponse, value);
             }
         }
 
@@ -290,13 +290,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitRegistrationsRequest);
+                XElement x = this.GetElement(_nameSubmitRegistrationsRequest);
                 return (Registry.SubmitRegistrationsRequestType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitRegistrationsRequest, value);
+                this.SetElement(_nameSubmitRegistrationsRequest, value);
             }
         }
 
@@ -309,13 +309,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitRegistrationsResponse);
+                XElement x = this.GetElement(_nameSubmitRegistrationsResponse);
                 return (Registry.SubmitRegistrationsResponseType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitRegistrationsResponse, value);
+                this.SetElement(_nameSubmitRegistrationsResponse, value);
             }
         }
 
@@ -329,13 +329,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitStructureRequest);
+                XElement x = this.GetElement(_nameSubmitStructureRequest);
                 return (Registry.SubmitStructureRequestType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitStructureRequest, value);
+                this.SetElement(_nameSubmitStructureRequest, value);
             }
         }
 
@@ -348,13 +348,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitStructureResponse);
+                XElement x = this.GetElement(_nameSubmitStructureResponse);
                 return (Registry.SubmitStructureResponseType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitStructureResponse, value);
+                this.SetElement(_nameSubmitStructureResponse, value);
             }
         }
 
@@ -366,13 +366,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitSubscriptionsRequest);
+                XElement x = this.GetElement(_nameSubmitSubscriptionsRequest);
                 return (Registry.SubmitSubscriptionsRequestType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitSubscriptionsRequest, value);
+                this.SetElement(_nameSubmitSubscriptionsRequest, value);
             }
         }
 
@@ -386,13 +386,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_nameSubmitSubscriptionsResponse);
+                XElement x = this.GetElement(_nameSubmitSubscriptionsResponse);
                 return (Registry.SubmitSubscriptionsResponseType)x;
             }
 
             set
             {
-                SetElement(_nameSubmitSubscriptionsResponse, value);
+                this.SetElement(_nameSubmitSubscriptionsResponse, value);
             }
         }
 

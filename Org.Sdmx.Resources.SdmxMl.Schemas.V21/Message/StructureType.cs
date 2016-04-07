@@ -21,14 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Xml.Linq;
+
     using V21.Structure;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -98,13 +99,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_headerXName);
+                XElement x = this.GetElement(_headerXName);
                 return (StructureHeaderType)x;
             }
 
             set
             {
-                SetElement(_headerXName, value);
+                this.SetElement(_headerXName, value);
             }
         }
 
@@ -115,13 +116,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = GetElement(_contentsXName);
+                XElement x = this.GetElement(_contentsXName);
                 return (StructuresType)x;
             }
 
             set
             {
-                SetElement(_contentsXName, value);
+                this.SetElement(_contentsXName, value);
             }
         }
 

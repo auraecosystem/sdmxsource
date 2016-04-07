@@ -21,7 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using Common;
@@ -39,7 +38,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedSource<T>() where T : LocalItemReferenceType
         {
-            return ContentField.GetTypedSource<T>();
+            return this.ContentField.GetTypedSource<T>();
         }
 
         /// <summary>
@@ -49,7 +48,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedTarget<T>() where T : LocalItemReferenceType
         {
-            return ContentField.GetTypedTarget<T>();
+            return this.ContentField.GetTypedTarget<T>();
         }
     }
 }

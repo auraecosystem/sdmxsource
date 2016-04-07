@@ -39,7 +39,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public override TextFormatType AddNewTextFormatType()
         {
-            return TextFormat = new TimeTextFormatType();
+            return this.TextFormat = new TimeTextFormatType();
         }
     }
 }

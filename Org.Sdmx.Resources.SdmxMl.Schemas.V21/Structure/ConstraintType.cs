@@ -21,11 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
+
     using Message;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -66,7 +67,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>The <see cref="ConstraintAttachmentType" /> based instance.</returns>
         public T GetConstraintAttachmentType<T>() where T : ConstraintAttachmentType
         {
-            XElement x = GetElement(_constraintAttachment);
+            XElement x = this.GetElement(_constraintAttachment);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
     }

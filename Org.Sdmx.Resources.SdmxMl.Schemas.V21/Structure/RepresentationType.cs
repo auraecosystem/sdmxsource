@@ -21,12 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
+
     using Common;
+
     using Message;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -53,7 +55,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public CodelistReferenceType CodelistEnumeration
         {
-            get { return GetTypedEnumeration<CodelistReferenceType>(); }
+            get { return this.GetTypedEnumeration<CodelistReferenceType>(); }
         }
 
         /// <summary>
@@ -61,7 +63,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public ConceptSchemeReferenceType ConceptSchemeEnumeration
         {
-            get { return GetTypedEnumeration<ConceptSchemeReferenceType>(); }
+            get { return this.GetTypedEnumeration<ConceptSchemeReferenceType>(); }
         }
 
         /// <summary>
@@ -73,7 +75,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         public virtual TextFormatType AddNewTextFormatType()
         {
             var basicComponentTextFormatType = new BasicComponentTextFormatType();
-            TextFormat = basicComponentTextFormatType;
+            this.TextFormat = basicComponentTextFormatType;
             return basicComponentTextFormatType;
         }
 
@@ -99,7 +101,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetTypedEnumeration<T>() where T : ItemSchemeReferenceBaseType
         {
-            XElement x = GetElement(_referenceName);
+            XElement x = this.GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -125,7 +127,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetTypedEnumeration<T>(T value) where T : ItemSchemeReferenceBaseType
         {
-            SetElement(_referenceName, value);
+            this.SetElement(_referenceName, value);
         }
     }
 }

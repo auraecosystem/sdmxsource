@@ -21,12 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Collections.Generic;
     using System.Xml.Linq;
+
     using Message;
+
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -59,28 +60,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         {
             get
             {
-                if (_componentMaps == null)
+                if (this._componentMaps == null)
                 {
-                    _componentMaps = new XTypedList<ComponentMapType>(
+                    this._componentMaps = new XTypedList<ComponentMapType>(
                         this, 
                         LinqToXsdTypeManager.Instance, 
                         XName.Get("ComponentMap", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
                 }
 
-                return _componentMaps;
+                return this._componentMaps;
             }
 
             set
             {
                 if (value == null)
                 {
-                    _componentMaps = null;
+                    this._componentMaps = null;
                 }
                 else
                 {
-                    if (_componentMaps == null)
+                    if (this._componentMaps == null)
                     {
-                        _componentMaps = XTypedList<ComponentMapType>.Initialize(
+                        this._componentMaps = XTypedList<ComponentMapType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -88,7 +89,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
                     }
                     else
                     {
-                        XTypedServices.SetList(_componentMaps, value);
+                        XTypedServices.SetList(this._componentMaps, value);
                     }
                 }
             }
