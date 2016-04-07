@@ -332,8 +332,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             string version, 
             SdmxStructureEnumType targetStructureEnum, 
             params string[] identfiableIds)
-            : this(agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(targetStructureEnum), identfiableIds
-                )
+            : this(agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(targetStructureEnum), identfiableIds)
         {
         }
 

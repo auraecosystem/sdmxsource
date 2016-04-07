@@ -32,11 +32,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Process;
 
     /// <summary>
-    ///     ProcessStepSuperBeanBuilder
+    ///     ProcessStepSuperBeanBuilder class
     /// </summary>
     public class ProcessStepSuperBeanBuilder
     {
-        // @Autowired 
+        /// <summary>
+        /// The _input output super object builder
+        /// </summary>
         private readonly InputOutputSuperObjectBuilder _inputOutputSuperObjectBuilder;
 
         /// <summary>
@@ -61,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        /// <returns></returns>
+        /// <returns>The super object</returns>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public IProcessStepSuperObject Build(
             IProcessStepObject buildFrom, 

@@ -112,14 +112,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        ///     For the included <paramref name="sdmxObjects" />, returns a map of agency URN to maintainable Bean that references
-        ///     the agency
+        /// For the included <paramref name="sdmxObjects" />, returns a map of agency URN to maintainable Bean that references
+        /// the agency
         /// </summary>
-        /// <param name="sdmxObjects"> The included <c>SDMX</c> objects </param>
+        /// <param name="sdmxObjects">The included <c>SDMX</c> objects</param>
         /// <param name="identifiableRetrievalManager"> The <see cref="IIdentifiableRetrievalManager" /> </param>
         /// <returns>
-        ///     The included <paramref name="sdmxObjects" /> , returns a map of agency URN to maintainable Bean that
-        ///     references the agency
+        /// The included <paramref name="sdmxObjects" /> , returns a map of agency URN to maintainable Bean that
+        /// references the agency
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public virtual IDictionary<string, ISet<IMaintainableObject>> GetMissingAgencies(ISdmxObjects sdmxObjects, IIdentifiableRetrievalManager identifiableRetrievalManager)
@@ -535,12 +535,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         }
 
         /// <summary>
-        /// The resolve agency.
+        /// Resolves the agency.
         /// </summary>
-        /// <param name="agencyId">The agency id.</param>
+        /// <param name="agencyId">The agency identifier.</param>
         /// <param name="identifiableRetrievalManager">The identifiable retrieval manager.</param>
         /// <returns>The <see cref="IAgency" /> .</returns>
-        /// <exception cref="SdmxReferenceException"><see cref="ExceptionCode.ReferenceErrorUnresolvable" /></exception>
+        /// <exception cref="SdmxReferenceException">The <see cref="ExceptionCode.ReferenceErrorUnresolvable" /></exception>
         private IAgency ResolveAgency(string agencyId, IIdentifiableRetrievalManager identifiableRetrievalManager)
         {
             IAgency agency;

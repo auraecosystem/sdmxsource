@@ -39,14 +39,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     ProvisionSuperObjectBuilder
+    ///     ProvisionSuperObjectBuilder class
     /// </summary>
     public class ProvisionSuperObjectBuilder :
         StructureBuilder<IProvisionAgreementSuperObject, IProvisionAgreementObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(ProvisionSuperObjectBuilder));
 
-        // @Autowired 
+        /// <summary>
+        /// The _dataflow super object builder
+        /// </summary>
         private readonly DataflowSuperObjectBuilder _dataflowSuperObjectBuilder;
 
         /// <summary>
@@ -72,9 +77,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException">
-        /// </exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception </exception>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public override IProvisionAgreementSuperObject Build(
             IProvisionAgreementObject buildFrom, 

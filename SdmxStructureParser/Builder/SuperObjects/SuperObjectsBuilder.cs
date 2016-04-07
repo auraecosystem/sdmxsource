@@ -148,6 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">An Object to build the output object from</param>
         /// <returns>Object of type <see cref="ISuperObjects" /></returns>
         /// <exception cref="CrossReferenceException">If an artefact is not found.</exception>
+        /// </returns>
         public ISuperObjects Build(ISdmxObjects buildFrom)
         {
             return this.Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));

@@ -610,7 +610,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds the annotation reference.
+        /// Builds the annotation reference from XML beans values.
         /// </summary>
         /// <param name="annotationWhereType">Type of the annotation where.</param>
         /// <returns>The <see cref="IComplexAnnotationReference"/></returns>
@@ -711,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds the query details.
+        /// Builds the query details from the return detail part of the query message.
         /// </summary>
         /// <param name="returnDetails">The return details.</param>
         /// <returns>The <see cref="IComplexStructureQueryMetadata"/></returns>
@@ -788,7 +788,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds the text reference.
+        /// Builds the text reference from values acquired from XML beans. Check if empty or unset to check default values according to XSD.
         /// </summary>
         /// <param name="lang">The language.</param>
         /// <param name="textOperator">The s operator.</param>
@@ -812,7 +812,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds the time range.
+        /// Builds the time range from time range value from XML.
         /// </summary>
         /// <param name="timeRangeValueType">Type of the time range value.</param>
         /// <returns>The <see cref="ITimeRange"/></returns>

@@ -39,15 +39,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public MetadataStructureComponents MetadataStructureComponents
         {
-            get
-            {
-                return (MetadataStructureComponents)this.Grouping;
-            }
+            get { return (MetadataStructureComponents)Grouping; }
 
-            set
-            {
-                this.Grouping = value;
-            }
+            set { Grouping = value; }
         }
     }
 }

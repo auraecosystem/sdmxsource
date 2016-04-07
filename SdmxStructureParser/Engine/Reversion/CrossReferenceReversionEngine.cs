@@ -42,49 +42,86 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// CrossReferenceReversionEngine class
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Structureparser.Engine.ICrossReferenceReversionEngine" />
     public class CrossReferenceReversionEngine : ICrossReferenceReversionEngine
     {
+        /// <summary>
+        /// The categorisation cross reference updater engine
+        /// </summary>
         private readonly ICategorisationCrossReferenceUpdaterEngine categorisationCrossReferenceUpdaterEngine =
             new CategorisationCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The concept scheme cross reference updater engine
+        /// </summary>
         private readonly IConceptSchemeCrossReferenceUpdaterEngine conceptSchemeCrossReferenceUpdaterEngine =
             new ConceptSchemeCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The dataflow cross reference updater engine
+        /// </summary>
         private readonly IDataflowCrossReferenceUpdaterEngine dataflowCrossReferenceUpdaterEngine =
             new DataflowCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The data structure cross reference updater engine
+        /// </summary>
         private readonly IDataStructureCrossReferenceUpdaterEngine dataStructureCrossReferenceUpdaterEngine =
             new DataStructureCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The hierarchic codelist cross reference updater engine
+        /// </summary>
         private readonly IHierarchicCodelistCrossReferenceUpdaterEngine hierarchicCodelistCrossReferenceUpdaterEngine =
             new HierarchicCodelistCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The metadataflow cross reference updater engine
+        /// </summary>
         private readonly IMetadataflowCrossReferenceUpdaterEngine metadataflowCrossReferenceUpdaterEngine =
             new MetadataflowCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The metadata structure cross reference updater engine
+        /// </summary>
         private readonly IMetadataStructureCrossReferenceUpdaterEngine metadataStructureCrossReferenceUpdaterEngine =
             new MetadataStructureCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The process cross reference updater
+        /// </summary>
         private readonly IProcessCrossReferenceUpdater processCrossReferenceUpdater = new ProcessCrossReferenceUpdater();
 
+        /// <summary>
+        /// The provision cross reference updater engine
+        /// </summary>
         private readonly IProvisionCrossReferenceUpdaterEngine provisionCrossReferenceUpdaterEngine =
             new ProvisionCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The reporting taxonomy bean cross reference updater engine
+        /// </summary>
         private readonly IReportingTaxonomyBeanCrossReferenceUpdaterEngine
             reportingTaxonomyBeanCrossReferenceUpdaterEngine = new ReportingTaxonomyBeanCrossReferenceUpdaterEngine();
 
+        /// <summary>
+        /// The structure set cross reference updater engine
+        /// </summary>
         private readonly IStructureSetCrossReferenceUpdaterEngine structureSetCrossReferenceUpdaterEngine =
             new StructureSetCrossReferenceUpdaterEngine();
 
         /// <summary>
+        /// Resolves the references.
         /// </summary>
-        /// <param name="structures"> The structures</param>
-        /// <param name="resolveAgencies"> Flag indicating resolve agencies .</param>
-        /// <param name="resolutionDepth"> The resolution depth. </param>
-        /// <param name="retrievalManager"> The retrieval manager </param>
-        /// <returns> The references </returns>
+        /// <param name="structures">The structures</param>
+        /// <param name="resolveAgencies">Flag indicating resolve agencies .</param>
+        /// <param name="resolutionDepth">The resolution depth.</param>
+        /// <param name="retrievalManager">The retrieval manager</param>
+        /// <returns>
+        /// The references
+        /// </returns>
         public IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> ResolveReferences(
             ISdmxObjects structures, 
             bool resolveAgencies, 
@@ -102,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         /// Updates the references of the given maintainable and reversions the maintainable structure
         /// </summary>
-        /// <param name="maintianable">The maintianable.</param>
+        /// <param name="maintianable">The maintainable.</param>
         /// <param name="updateReferences">The update references.</param>
         /// <param name="newVersionNumber">The new version number.</param>
         /// <returns>The <see cref="IMaintainableObject" />.</returns>

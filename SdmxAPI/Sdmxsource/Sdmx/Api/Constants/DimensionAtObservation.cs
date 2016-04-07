@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     }
 
     /// <summary>
-    ///     The dimension at observation class
+    /// The dimension at observation class
     /// </summary>
     /// <seealso cref="DimensionAtObservationEnumType" />
     public sealed class DimensionAtObservation : BaseConstantType<DimensionAtObservationEnumType>
@@ -69,8 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new DimensionAtObservation(
                         DimensionAtObservationEnumType
                         .Time, 
-                        DimensionObject
-                        .TimeDimensionFixedId)
+                        DimensionObject.TimeDimensionFixedId)
                     }
                 };
 

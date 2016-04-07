@@ -48,8 +48,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         private ISdmxObjectRetrievalManager _beanRetrievalManager;
 
         /// <summary>
-        ///     Gets and sets the sdmx objects retrieval manager.
+        /// Gets or sets the sdmx objects retrieval manager.
         /// </summary>
+        /// <value>
+        /// The bean retrieval manager.
+        /// </value>
         public ISdmxObjectRetrievalManager BeanRetrievalManager
         {
             get

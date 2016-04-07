@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     ConceptSuperObjectBuilder
+    ///     ConceptSuperObjectBuilder class
     /// </summary>
     public class ConceptSuperObjectBuilder : StructureBuilder<IConceptSuperObject, IConceptObject>
     {
@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns>The <see cref="IConceptSuperObject"/>.</returns>
-        /// <exception cref="CrossReferenceException">Could not find artefact.</exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom" /> is <see langword="null" />.</exception>
         public override IConceptSuperObject Build(
             IConceptObject buildFrom, 

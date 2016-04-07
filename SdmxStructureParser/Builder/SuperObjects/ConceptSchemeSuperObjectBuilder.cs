@@ -38,11 +38,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     ConceptSchemeSuperObjectBuilder
+    ///     ConceptSchemeSuperObjectBuilder class
     /// </summary>
     public class ConceptSchemeSuperObjectBuilder : StructureBuilder<IConceptSchemeSuperObject, IConceptSchemeObject>
     {
-        // @Autowired
+        /// <summary>
+        /// The _codelist super bean builder
+        /// </summary>
         private CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
 
         /// <summary>
@@ -68,8 +70,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="existingBeans">The existing beans.</param>
-        /// <returns></returns>
-        /// <exception cref="CrossReferenceException"></exception>
+        /// <returns>The super object</returns>
+        /// <exception cref="CrossReferenceException">The exception</exception>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public override IConceptSchemeSuperObject Build(
             IConceptSchemeObject buildFrom, 
@@ -119,7 +121,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             return new ConceptSchemeSuperObject(buildFrom, codelistMap);
         }
 
-        // Spring Controlled
         /// <summary>
         ///     Sets the codelist super bean builder.
         /// </summary>

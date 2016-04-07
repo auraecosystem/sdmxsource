@@ -407,8 +407,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.AttachmentLevelTypeConstants.Series:
                     attachmentLevel0 = AttributeAttachmentLevel.DimensionGroup;
                     {
-                        foreach (IDimension currentDimension in parentDsd.GetDimensions(SdmxStructureEnumType.Dimension)
-                            )
+                        foreach (IDimension currentDimension in parentDsd.GetDimensions(SdmxStructureEnumType.Dimension))
                         {
                             if (!this._dimensionReferences.Contains(currentDimension.Id))
                             {

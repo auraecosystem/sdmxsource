@@ -542,9 +542,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         /// <summary>
         /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
-        ///     IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
+        /// IMaintainableRefObject.
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
         /// <typeparam name="T">
         /// The maintainable type.
@@ -554,7 +554,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     version is assumed
         /// </param>
         /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
+        /// The <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">Unsupported artefact.</exception>
         /// <exception cref="SdmxSyntaxException">Unknown Maintainable Type</exception>
@@ -613,13 +613,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         /// <summary>
         /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
-        ///     IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
+        /// IMaintainableRefObject.
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
         /// <typeparam name="T">The type of the maintainable
         /// </typeparam>
-        /// <param name="maintainableReference">
+        /// version is assumed</param>
         /// The reference object that must match on the returned structure. If version information is missing, then latest
         ///     version is assumed
         /// </param>
@@ -1443,18 +1443,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve children references.
+        /// The resolve children references.
         /// </summary>
         /// <typeparam name="T">The maintainable type</typeparam>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <exception cref="SdmxNotImplementedException">Cannot resolve children because CrossReferenceRetrievalManager is not set</exception>
         private void ResolveChildren<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
         {
             _log.Info("Resolving Child Structures");
@@ -1473,18 +1468,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve descendants references.
+        /// The resolve descendants references.
         /// </summary>
         /// <typeparam name="T">The maintainable type</typeparam>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
         private void ResolveDescendants<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
         {
             int numBeans = -2;
@@ -1499,18 +1488,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve parents references.
+        /// The resolve parents references.
         /// </summary>
         /// <typeparam name="T">The maintainable type</typeparam>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
+        /// <exception cref="SdmxNotImplementedException">Resolve parents not supported</exception>
         private void ResolveParents<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
         {
             _log.Info("Resolving Parents Structures");
@@ -1557,21 +1541,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     The resolve specific references.
+        /// The resolve specific references.
         /// </summary>
         /// <typeparam name="T">The maintainable type</typeparam>
-        /// <param name="resolveFor">
-        ///     The set of references.
-        /// </param>
-        /// <param name="referencedBeans">
-        ///     The referenced objects.
-        /// </param>
-        /// <param name="specificType">
-        ///     The specific type.
-        /// </param>
-        /// <param name="returnStub">
-        ///     If true then a stub object will be returned
-        /// </param>
+        /// <param name="resolveFor">The set of references.</param>
+        /// <param name="referencedBeans">The referenced objects.</param>
+        /// <param name="specificType">The specific type.</param>
+        /// <param name="returnStub">If true then a stub object will be returned</param>
         private void ResolveSpecific<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, SdmxStructureType specificType, bool returnStub) where T : IMaintainableObject
         {
             _log.Info("Resolving Child Structures");

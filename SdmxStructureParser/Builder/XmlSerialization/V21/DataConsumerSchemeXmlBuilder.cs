@@ -34,6 +34,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class DataConsumerSchemeXmlBuilder : ItemSchemeAssembler, 
                                                 IBuilder<DataConsumerSchemeType, IDataConsumerScheme>
     {
+        /// <summary>
+        /// The _organisation XML assembler
+        /// </summary>
         private readonly OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
 
         /// <summary>

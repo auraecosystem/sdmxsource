@@ -36,19 +36,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public class CategorisationCrossReferenceUpdaterEngine : ICategorisationCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        /// The update references method
         /// </summary>
-        /// <param name="maintainable">
-        ///     The maintainable.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        ///     The new version number.
-        /// </param>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
         /// <returns>
-        ///     The <see cref="ICategorisationObject" />.
+        /// The <see cref="ICategorisationObject" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
         public ICategorisationObject UpdateReferences(

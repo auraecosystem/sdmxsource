@@ -106,116 +106,116 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </returns>
         IList<IStructureReference> Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType queryMessage);
 
-        /**
-	     * Builds a {@link IComplexStructureQuery} from a version 2.1 Codelist query message
-	     * @param codelistQueryMsg
-	     * @return
-	     */
+        /// <summary>
+        /// Builds the specified codelist query MSG.
+        /// </summary>
+        /// <param name="codelistQueryMsg">The codelist query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(CodelistQueryType codelistQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Dataflow query message
-         * @param dataflowQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified dataflow query MSG.
+        /// </summary>
+        /// <param name="dataflowQueryMsg">The dataflow query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(DataflowQueryType dataflowQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Metadataflow query message
-         * @param metadataflowQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified metadataflow query MSG.
+        /// </summary>
+        /// <param name="metadataflowQueryMsg">The metadataflow query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Datastructure query message
-         * @param metadataflowQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified data structure query MSG.
+        /// </summary>
+        /// <param name="dataStructureQueryMsg">The data structure query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Metadatastructure query message
-         * @param metadataStructureQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified metadata structure query MSG.
+        /// </summary>
+        /// <param name="metadataStructureQueryMsg">The metadata structure query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 CategoryScheme query message
-         * @param categorySchemeQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified category scheme query MSG.
+        /// </summary>
+        /// <param name="categorySchemeQueryMsg">The category scheme query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 ConceptScheme query message
-         * @param conceptSchemeQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified concept scheme query MSG.
+        /// </summary>
+        /// <param name="conceptSchemeQueryMsg">The concept scheme query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 HierarchicalCodelist query message
-         * @param hierarchicalCodelistQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified hierarchical codelist query MSG.
+        /// </summary>
+        /// <param name="hierarchicalCodelistQueryMsg">The hierarchical codelist query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 OrganisationScheme query message
-         * @param organisationSchemeQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified organisation scheme query MSG.
+        /// </summary>
+        /// <param name="organisationSchemeQueryMsg">The organisation scheme query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 ReportingTaxonomy query message
-         * @param reportingTaxonomyQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified reporting taxonomy query MSG.
+        /// </summary>
+        /// <param name="reportingTaxonomyQueryMsg">The reporting taxonomy query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 StructureSet query message
-         * @param structureSetQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified structure set query MSG.
+        /// </summary>
+        /// <param name="structureSetQueryMsg">The structure set query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Process query message
-         * @param processQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified process query MSG.
+        /// </summary>
+        /// <param name="processQueryMsg">The process query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(ProcessQueryType processQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Categorisation query message
-         * @param categorisationQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified categorisation query MSG.
+        /// </summary>
+        /// <param name="categorisationQueryMsg">The categorisation query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 ProvisionAgreement query message
-         * @param provisionAgreementQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified provision agreement query MSG.
+        /// </summary>
+        /// <param name="provisionAgreementQueryMsg">The provision agreement query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Constraint query message
-         * @param constraintQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified constraint query MSG.
+        /// </summary>
+        /// <param name="constraintQueryMsg">The constraint query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(ConstraintQueryType constraintQueryMsg);
 
-        /**
-         * Builds a {@link IComplexStructureQuery} from a version 2.1 Structures query message
-         * @param structuresQueryMsg
-         * @return
-         */
+        /// <summary>
+        /// Builds the specified structures query MSG.
+        /// </summary>
+        /// <param name="structuresQueryMsg">The structures query MSG.</param>
+        /// <returns>The structure query</returns>
         IComplexStructureQuery Build(StructuresQueryType structuresQueryMsg);
     }
 }

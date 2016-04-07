@@ -73,6 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="outputFormat">The format to write the error message in</param>
         /// <returns>The HTTP status code based on the error type</returns>
         /// <exception cref="SdmxNotImplementedException">Could not write error out in format outputFormat</exception>
+        /// </returns>
         public int WriteError(Exception ex, Stream outPutStream, IErrorFormat outputFormat)
         {
             return this.GetErrorWriterEngine(outputFormat).WriteError(ex, outPutStream);

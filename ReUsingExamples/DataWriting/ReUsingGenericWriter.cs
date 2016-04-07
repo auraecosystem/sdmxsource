@@ -21,14 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace ReUsingExamples.DataWriting
 {
     using System;
     using System.Linq;
     using System.Xml;
-
     using Estat.Sri.SdmxStructureMutableParser.Manager;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;

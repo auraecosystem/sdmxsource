@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     public class DataQueryBuilder : IDataQueryBuilder
     {
         /// <summary>
-        ///     The data query builder v 2.
+        /// The data query builder v 2.
         /// </summary>
         private readonly DataQueryBuilderV2 _dataQueryBuilderV2 = new DataQueryBuilderV2();
 

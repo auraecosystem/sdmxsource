@@ -21,13 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-
+    using Common;
+    using Message;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -52,7 +51,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         public T GetStructure<T>() where T : StructureReferenceBaseType
         {
             XElement x =
-                this.GetElement(XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
+                GetElement(XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -72,7 +71,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetStructure<T>(T value) where T : StructureReferenceBaseType
         {
-            this.SetElement(
+            SetElement(
                 XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"), 
                 value);
         }

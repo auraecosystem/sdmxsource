@@ -85,7 +85,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// Gets or sets the retrieval manager.
         /// </summary>
-        /// <value>The retrieval manager.</value>
+        /// <value>
+        /// The retrieval manager.
+        /// </value>
         protected ISdmxObjectRetrievalManager RetrievalManager
         {
             get

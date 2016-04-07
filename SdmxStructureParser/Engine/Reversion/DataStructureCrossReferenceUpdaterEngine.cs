@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                                                             IDataStructureCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        ///     Update references.
         /// </summary>
         /// <param name="maintainable">
         ///     The maintainable.
@@ -67,17 +67,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             if (dsd.DimensionList != null && dsd.DimensionList.Dimensions != null)
             {
-                this.UpdateComponentReferneces(dsd.DimensionList.Dimensions, updateReferences);
+                this.UpdateComponentReferences(dsd.DimensionList.Dimensions, updateReferences);
             }
 
             if (dsd.AttributeList != null && dsd.AttributeList.Attributes != null)
             {
-                this.UpdateComponentReferneces(dsd.AttributeList.Attributes, updateReferences);
+                this.UpdateComponentReferences(dsd.AttributeList.Attributes, updateReferences);
             }
 
             if (dsd.MeasureList != null && dsd.MeasureList.PrimaryMeasure != null)
             {
-                this.UpdateComponentReferneces(dsd.MeasureList.PrimaryMeasure, updateReferences);
+                this.UpdateComponentReferences(dsd.MeasureList.PrimaryMeasure, updateReferences);
             }
 
             return dsd.ImmutableInstance;

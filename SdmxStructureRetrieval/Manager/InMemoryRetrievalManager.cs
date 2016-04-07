@@ -64,57 +64,111 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(InMemoryRetrievalManager));
 
+        /// <summary>
+        /// The _agency scheme extractor
+        /// </summary>
         private readonly ResultExtractor<IAgencyScheme> _agencySchemeExtractor = new ResultExtractor<IAgencyScheme>();
 
+        /// <summary>
+        /// The _attachment constraint extractor
+        /// </summary>
         private readonly ResultExtractor<IAttachmentConstraintObject> _attachmentConstraintExtractor =
             new ResultExtractor<IAttachmentConstraintObject>(new MaintainableUtil<IAttachmentConstraintObject>());
 
+        /// <summary>
+        /// The _categorisation extractor
+        /// </summary>
         private readonly ResultExtractor<ICategorisationObject> _categorisationExtractor =
             new ResultExtractor<ICategorisationObject>();
 
+        /// <summary>
+        /// The _category scheme extractor
+        /// </summary>
         private readonly ResultExtractor<ICategorySchemeObject> _categorySchemeExtractor =
             new ResultExtractor<ICategorySchemeObject>(new MaintainableUtil<ICategorySchemeObject>());
 
+        /// <summary>
+        /// The _codelist extractor
+        /// </summary>
         private readonly ResultExtractor<ICodelistObject> _codelistExtractor =
             new ResultExtractor<ICodelistObject>(new MaintainableUtil<ICodelistObject>());
 
+        /// <summary>
+        /// The _concept scheme extractor
+        /// </summary>
         private readonly ResultExtractor<IConceptSchemeObject> _conceptSchemeExtractor =
             new ResultExtractor<IConceptSchemeObject>(new MaintainableUtil<IConceptSchemeObject>());
 
+        /// <summary>
+        /// The _content constraint extractor
+        /// </summary>
         private readonly ResultExtractor<IContentConstraintObject> _contentConstraintExtractor =
             new ResultExtractor<IContentConstraintObject>(new MaintainableUtil<IContentConstraintObject>());
 
+        /// <summary>
+        /// The _data consumer scheme extractor
+        /// </summary>
         private readonly ResultExtractor<IDataConsumerScheme> _dataConsumerSchemeExtractor =
             new ResultExtractor<IDataConsumerScheme>();
 
+        /// <summary>
+        /// The _dataflow extractor
+        /// </summary>
         private readonly ResultExtractor<IDataflowObject> _dataflowExtractor =
             new ResultExtractor<IDataflowObject>(new MaintainableUtil<IDataflowObject>());
 
+        /// <summary>
+        /// The _data provider scheme extractor
+        /// </summary>
         private readonly ResultExtractor<IDataProviderScheme> _dataProviderSchemeExtractor =
             new ResultExtractor<IDataProviderScheme>();
 
+        /// <summary>
+        /// The _data structure extractor
+        /// </summary>
         private readonly ResultExtractor<IDataStructureObject> _dataStructureExtractor =
             new ResultExtractor<IDataStructureObject>(new MaintainableUtil<IDataStructureObject>());
 
+        /// <summary>
+        /// The _hierarchical codelist extractor
+        /// </summary>
         private readonly ResultExtractor<IHierarchicalCodelistObject> _hierarchicalCodelistExtractor =
             new ResultExtractor<IHierarchicalCodelistObject>(new MaintainableUtil<IHierarchicalCodelistObject>());
 
+        /// <summary>
+        /// The _metadata flow extractor
+        /// </summary>
         private readonly ResultExtractor<IMetadataFlow> _metadataFlowExtractor =
             new ResultExtractor<IMetadataFlow>(new MaintainableUtil<IMetadataFlow>());
 
+        /// <summary>
+        /// The _metadata structure definition extractor
+        /// </summary>
         private readonly ResultExtractor<IMetadataStructureDefinitionObject> _metadataStructureDefinitionExtractor =
             new ResultExtractor<IMetadataStructureDefinitionObject>(
                 new MaintainableUtil<IMetadataStructureDefinitionObject>());
 
+        /// <summary>
+        /// The _organisation unit scheme extractor
+        /// </summary>
         private readonly ResultExtractor<IOrganisationUnitSchemeObject> _organisationUnitSchemeExtractor =
             new ResultExtractor<IOrganisationUnitSchemeObject>(new MaintainableUtil<IOrganisationUnitSchemeObject>());
 
+        /// <summary>
+        /// The _process bean extractor
+        /// </summary>
         private readonly ResultExtractor<IProcessObject> _processBeanExtractor =
             new ResultExtractor<IProcessObject>(new MaintainableUtil<IProcessObject>());
 
+        /// <summary>
+        /// The _provision agreement extractor
+        /// </summary>
         private readonly ResultExtractor<IProvisionAgreementObject> _provisionAgreementExtractor =
             new ResultExtractor<IProvisionAgreementObject>(new MaintainableUtil<IProvisionAgreementObject>());
 
+        /// <summary>
+        /// The _reporting taxonomy extractor
+        /// </summary>
         private readonly ResultExtractor<IReportingTaxonomyObject> _reportingTaxonomyExtractor =
             new ResultExtractor<IReportingTaxonomyObject>(new MaintainableUtil<IReportingTaxonomyObject>());
 
@@ -123,9 +177,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         private readonly ISdmxObjects _sdmxObjects;
 
+        /// <summary>
+        /// The _structure set extractor
+        /// </summary>
         private readonly ResultExtractor<IStructureSetObject> _structureSetExtractor =
             new ResultExtractor<IStructureSetObject>(new MaintainableUtil<IStructureSetObject>());
 
+        /// <summary>
+        /// The _subscription extractor
+        /// </summary>
         private readonly ResultExtractor<ISubscriptionObject> _subscriptionExtractor =
             new ResultExtractor<ISubscriptionObject>(new MaintainableUtil<ISubscriptionObject>());
 
@@ -1028,7 +1088,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// is supplied
         /// then it will be ignored</param>
         /// <param name="returnStub">If true then a stub object will be returned</param>
-        /// <returns>Set of sdmxObjects that match the search criteria</returns>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
         public override ISet<IDataflowObject> GetDataflowObjects(
             IMaintainableRefObject xref, 
             bool returnLatest, 
@@ -2145,15 +2207,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        ///     TODO
+        /// ResultExtractor class
         /// </summary>
-        /// <typeparam name="T">
-        ///     The maintainable object
-        /// </typeparam>
-        /* @SuppressWarnings("deprecation")*/
+        /// <typeparam name="T">The maintainable object</typeparam>
         private class ResultExtractor<T>
             where T : IMaintainableObject
         {
+            /// <summary>
+            /// The _maintainable utility
+            /// </summary>
             private readonly MaintainableUtil<T> _maintainableUtil;
 
             /// <summary>
@@ -2170,11 +2232,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             /// <summary>
-            ///     Initializes a new instance of the <see cref="ResultExtractor{T}" /> class.
+            /// Initializes a new instance of the <see cref="ResultExtractor{T}" /> class.
             /// </summary>
-            /// <param name="maintainableUtil">
-            ///     The maintainable util
-            /// </param>
+            /// <param name="maintainableUtil">The maintainable</param>
             public ResultExtractor(MaintainableUtil<T> maintainableUtil)
             {
                 this._maintainableUtil = maintainableUtil;
@@ -2198,21 +2258,15 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             /// <summary>
-            ///     TODO
+            /// Filter Results
             /// </summary>
-            /// <param name="results">
-            ///     The results set
-            /// </param>
-            /// <param name="returnLatest">
-            ///     If true then the latest versions of the structures that match the query will be returned.  If version information
-            ///     is supplied
-            ///     then it will be ignored
-            /// </param>
-            /// <param name="returnStub">
-            ///     If true then a stub object will be returned
-            /// </param>
+            /// <param name="results">The results set</param>
+            /// <param name="returnLatest">If true then the latest versions of the structures that match the query will be returned.  If version information
+            /// is supplied
+            /// then it will be ignored</param>
+            /// <param name="returnStub">If true then a stub object will be returned</param>
             /// <returns>
-            ///     The set of maintainable objects
+            /// The set of maintainable objects
             /// </returns>
             public ISet<T> FilterResults(ISet<T> results, bool returnLatest, bool returnStub)
             {

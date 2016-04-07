@@ -62,6 +62,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         private readonly XmlWriter _writer;
 
+        /// <summary>
+        /// The _schema location writer
+        /// </summary>
         private SchemaLocationWriter _schemaLocationWriter;
 
         /// <summary>

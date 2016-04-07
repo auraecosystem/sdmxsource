@@ -40,7 +40,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <value>
         ///     The mutable instance.
         /// </value>
-        new IOrganisationSchemeMutableObject<IOrganisationScheme<T>, IOrganisationMutableObject> MutableInstance { get;
+        new IOrganisationSchemeMutableObject<IOrganisationScheme<T>, IOrganisationMutableObject> MutableInstance
+        {
+            get;
         }
     }
 }

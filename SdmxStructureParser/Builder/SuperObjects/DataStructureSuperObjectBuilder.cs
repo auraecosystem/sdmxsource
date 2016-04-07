@@ -36,19 +36,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     DataStructureSuperObjectBuilder
+    ///     DataStructureSuperObjectBuilder class
     /// </summary>
     public class DataStructureSuperObjectBuilder : StructureBuilder<IDataStructureSuperObject, IDataStructureObject>
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(DataStructureSuperObjectBuilder));
 
-        // @Autowired
+        /// <summary>
+        /// The _attribute super object builder
+        /// </summary>
         private readonly AttributeSuperObjectBuilder _attributeSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _dimension super object builder
+        /// </summary>
         private readonly DimensionSuperObjectBuilder _dimensionSuperObjectBuilder;
 
-        // @Autowired
+        /// <summary>
+        /// The _primary measure super object builder
+        /// </summary>
         private readonly PrimaryMeasureSuperObjectBuilder _primaryMeasureSuperObjectBuilder;
 
         /// <summary>
@@ -79,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         }
 
         /// <summary>
-        /// Builds the specified build from.
+        /// Build the DataStructure from an KeyFamilyType XML Bean
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>

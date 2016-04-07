@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <param name="components">The components.</param>
         /// <param name="updateReferences">The update references.</param>
         /// <exception cref="ArgumentNullException"><paramref name="components"/> is <see langword="null" />.</exception>
-        public void UpdateComponentReferneces<T>(
+        public void UpdateComponentReferences<T>(
             IEnumerable<T> components, 
             IDictionary<IStructureReference, IStructureReference> updateReferences) where T : IComponentMutableObject
         {
@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             foreach (T currentComponent in components)
             {
-                this.UpdateComponentReferneces(currentComponent, updateReferences);
+                this.UpdateComponentReferences(currentComponent, updateReferences);
             }
         }
 
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The update references.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="component"/> is <see langword="null" />.</exception>
-        public void UpdateComponentReferneces(
+        public void UpdateComponentReferences(
             IComponentMutableObject component, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {

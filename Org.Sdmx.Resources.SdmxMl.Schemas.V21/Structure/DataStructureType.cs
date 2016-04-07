@@ -51,15 +51,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </summary>
         public DataStructureComponents DataStructureComponents
         {
-            get
-            {
-                return (DataStructureComponents)this.Grouping;
-            }
+            get { return (DataStructureComponents)Grouping; }
 
-            set
-            {
-                this.Grouping = value;
-            }
+            set { Grouping = value; }
         }
     }
 }

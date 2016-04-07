@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         where TItemMutable : IItemMutableObject
     {
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="agencyScheme">The itemMutableObject.</param>
         /// <param name="actualLocation">The actual location.</param>
@@ -82,8 +82,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem, TMaint, TMaintMutable, TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem, TMaint, TMaintMutable, TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="itemMutableObject">The mutable object</param>
         protected internal OrganisationSchemeCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
@@ -102,8 +102,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
@@ -123,8 +123,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
@@ -181,8 +181,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>

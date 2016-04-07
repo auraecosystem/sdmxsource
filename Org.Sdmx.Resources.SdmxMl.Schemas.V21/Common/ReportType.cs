@@ -21,11 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 {
     using System.Xml.Linq;
     using System.Xml.Schema;
-
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -44,7 +44,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
             get
             {
                 XElement x =
-                    this.GetElement(
+                    GetElement(
                         XName.Get("metadataTarget", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"));
                 return XTypedServices.ParseValue<string>(
                     x, 
@@ -53,7 +53,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 
             set
             {
-                this.SetElementWithValidation(
+                SetElementWithValidation(
                     XName.Get("metadataTarget", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"), 
                     value, 
                     "metadataTarget", 
@@ -72,7 +72,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
             get
             {
                 XElement x =
-                    this.GetElement(XName.Get("report", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"));
+                    GetElement(XName.Get("report", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"));
                 return XTypedServices.ParseValue<string>(
                     x, 
                     XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.String).Datatype);
@@ -80,7 +80,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
 
             set
             {
-                this.SetElementWithValidation(
+                SetElementWithValidation(
                     XName.Get("report", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"), 
                     value, 
                     "report", 

@@ -21,12 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-
+    using Message;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -61,7 +60,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </returns>
         public T GetTypedLocalRepresentation<T>() where T : RepresentationType
         {
-            XElement x = this.GetElement(_referenceName);
+            XElement x = GetElement(_referenceName);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -85,7 +84,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// </param>
         public void SetTypedLocalRepresentation<T>(T value) where T : RepresentationType
         {
-            this.SetElement(_referenceName, value);
+            SetElement(_referenceName, value);
         }
     }
 }

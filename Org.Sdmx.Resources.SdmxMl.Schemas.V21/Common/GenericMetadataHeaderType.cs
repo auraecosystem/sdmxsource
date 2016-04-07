@@ -21,13 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System.Collections.Generic;
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-
+    using Common;
     using Xml.Schema.Linq;
 
     /// <summary>

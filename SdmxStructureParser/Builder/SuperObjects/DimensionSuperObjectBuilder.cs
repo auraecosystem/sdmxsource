@@ -33,12 +33,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    ///     DimensionSuperObjectBuilder
+    ///     DimensionSuperObjectBuilder class
     /// </summary>
     public class DimensionSuperObjectBuilder : ComponentSuperObjectBuilder<IDimensionSuperObject, IDimension>
     {
-        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
-        public override IDimensionSuperObject Build(
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns>The super object</returns>
             IDimension buildFrom, 
             ISdmxObjectRetrievalManager retrievalManager, 
             ISuperObjects existingBeans)

@@ -94,8 +94,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <exception cref="System.ArgumentNullException">The <paramref name="dataQueryLocation"/>   is null.</exception>
         /// <exception cref="System.ArgumentException">
         /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
-        /// or
-        /// Build Complex Data Query concerns sdmx messages of schema version 2.1 
         /// </exception>
         /// <exception cref="SdmxNotImplementedException">buildComplexDataQuery in version  + schemaVersion</exception>
         /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>

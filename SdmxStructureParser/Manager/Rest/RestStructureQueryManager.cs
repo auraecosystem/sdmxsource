@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
     /// <summary>
     /// The REST structure query manager implementation.
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest.IRestStructureQueryManager" />
     public class RestStructureQueryManager : IRestStructureQueryManager
     {
         /// <summary>
@@ -73,17 +74,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         }
 
         /// <summary>
-        ///     Gets the structures into an output stream
+        /// Gets the structures into an output stream
         /// </summary>
-        /// <param name="query">
-        ///     The rest structures query
-        /// </param>
-        /// <param name="outputStream">
-        ///     The output stream
-        /// </param>
-        /// <param name="outputFormat">
-        ///     The output format
-        /// </param>
+        /// <param name="query">The rest structures query</param>
+        /// <param name="outputStream">The output stream</param>
+        /// <param name="outputFormat">The output format</param>
         public void GetStructures(IRestStructureQuery query, Stream outputStream, IStructureFormat outputFormat)
         {
             ISdmxObjects beans = this._beanRetrievalManager.GetMaintainables(query);

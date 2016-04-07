@@ -71,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private readonly IList<TItem> _items = new List<TItem>();
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="agencyScheme">The dataStructureObject.</param>
         /// <param name="actualLocation">The actual location.</param>
@@ -87,8 +87,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="itemMutableObject">The dataStructureObject.</param>
         protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
@@ -123,8 +123,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>

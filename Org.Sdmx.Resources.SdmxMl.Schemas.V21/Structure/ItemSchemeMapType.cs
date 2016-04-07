@@ -21,13 +21,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
-
+    using Common;
+    using Message;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -62,7 +61,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedSource<T>() where T : ItemSchemeReferenceBaseType
         {
-            XElement x = this.GetElement(_source);
+            XElement x = GetElement(_source);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
@@ -73,7 +72,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         /// <returns>he <see cref="ItemSchemeReferenceBaseType" /> based instance.</returns>
         public T GetTypedTarget<T>() where T : ItemSchemeReferenceBaseType
         {
-            XElement x = this.GetElement(_target);
+            XElement x = GetElement(_target);
             return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
     }

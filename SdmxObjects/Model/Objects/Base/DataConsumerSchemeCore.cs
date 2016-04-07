@@ -46,8 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// </summary>
     [Serializable]
     public sealed class DataConsumerSchemeCore :
-        OrganisationSchemeCore
-            <IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
+        OrganisationSchemeCore<IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>,
         IDataConsumerScheme
     {
         /// <summary>

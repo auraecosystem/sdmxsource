@@ -21,12 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-
+    using V21.Structure;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -39,15 +38,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         /// </summary>
         public Footer.Footer Footer
         {
-            get
-            {
-                return this.ContentField.Footer;
-            }
+            get { return ContentField.Footer; }
 
-            set
-            {
-                this.ContentField.Footer = value;
-            }
+            set { ContentField.Footer = value; }
         }
 
         /// <summary>
@@ -55,15 +48,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         /// </summary>
         public StructureHeaderType Header
         {
-            get
-            {
-                return this.ContentField.Header;
-            }
+            get { return ContentField.Header; }
 
-            set
-            {
-                this.ContentField.Header = value;
-            }
+            set { ContentField.Header = value; }
         }
 
         /// <summary>
@@ -71,15 +58,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         /// </summary>
         public StructuresType Structures
         {
-            get
-            {
-                return this.ContentField.Structures;
-            }
+            get { return ContentField.Structures; }
 
-            set
-            {
-                this.ContentField.Structures = value;
-            }
+            set { ContentField.Structures = value; }
         }
 
         /// <summary>

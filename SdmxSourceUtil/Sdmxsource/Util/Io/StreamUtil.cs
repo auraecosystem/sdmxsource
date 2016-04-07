@@ -148,44 +148,5 @@ namespace Org.Sdmxsource.Util.Io
                 return bos.ToArray();
             }
         }
-
-        /*
-        private static void CopyNonUTF8InputStream(Stream inputStream, Stream outputStream) {
-            TextWriter bos = null;
-            BufferedStream bis = null;
-            try {
-    
-                bis = new BufferedStream(inputStream);
-                bos = ILOG.J2CsMapping.IO.IOUtility.NewStreamWriter(new BufferedStream(outputStream),System.Text.Encoding.GetEncoding("UTF-8"));
-    
-                byte[] bytes = new byte[1024];
-                int i;
-                while ((i = bis.Read(bytes,0,bytes.Length)) > 0) {
-                    bos.Write(new String(bytes, 0, i));
-                }
-                bos.Flush();
-    
-            } catch (Exception th) {
-                throw new Exception(th.Message, th);
-            } finally {
-                try {
-                    inputStream.Close();
-                    outputStream.Flush();
-                    outputStream.Close();
-                    if (bos != null) {
-                        bos.Close();
-                    }
-                    if (bis != null) {
-                        bis.Close();
-                    }
-                } catch (Exception th_0) {
-                    throw new Exception(th_0.Message, th_0);
-                }
-            }
-        }
-*/
-        // BY CONVERTING AN INT TO A CHAR
-
-        // HACK - THIS IS FOR INPUT STREAMS THAT ARE NOT UTF*, BUT IF THE STREAM IS UTF- THIS METHOD BREAKS THE ENCODING 
     }
 }

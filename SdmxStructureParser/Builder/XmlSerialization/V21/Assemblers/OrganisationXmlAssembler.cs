@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     public class OrganisationXmlAssembler : AbstractAssembler, IAssembler<Organisation, IOrganisation>
     {
         /// <summary>
-        ///     The assemble.
+        /// The assemble.
         /// </summary>
         /// <param name="assembleInto">
         ///     The assemble into.

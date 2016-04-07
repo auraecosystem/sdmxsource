@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace ReUsingExamples.DataWriting
 {
     using System;
@@ -28,7 +29,6 @@ namespace ReUsingExamples.DataWriting
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
-
     using Estat.Sri.TabularWriters.Engine;
 
     /// <summary>

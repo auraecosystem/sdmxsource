@@ -32,10 +32,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
 
     /// <summary>
-    ///     InputOutputSuperObjectBuilder
+    ///     InputOutputSuperObjectBuilder class
     /// </summary>
     public class InputOutputSuperObjectBuilder
     {
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns>The super object</returns>
         /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public IInputOutputSuperObject Build(
             IInputOutputObject buildFrom, 

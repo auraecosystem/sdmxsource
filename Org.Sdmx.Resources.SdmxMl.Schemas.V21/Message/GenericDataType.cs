@@ -21,15 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 {
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Xml.Linq;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Data.Generic;
-
+    using Data.Generic;
     using Xml.Schema.Linq;
 
     /// <summary>
@@ -76,20 +75,17 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         /// <summary>
         ///     The local element dictionary.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private static readonly Dictionary<XName, Type> _localElementDictionary = new Dictionary<XName, Type>();
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)] private static readonly Dictionary<XName, Type> _localElementDictionary = new Dictionary<XName, Type>();
 
         /// <summary>
         ///     The validation states.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private static FSM validationStates;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)] private static FSM validationStates;
 
         /// <summary>
         ///     The DataSet List.
         /// </summary>
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private XTypedList<DataSetType> _dataSetType;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)] private XTypedList<DataSetType> _dataSetType;
 
         /// <summary>
         ///     Initializes static members of the <see cref="GenericDataType" /> class.
@@ -107,8 +103,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                return this._dataSetType
-                       ?? (this._dataSetType =
+                return _dataSetType
+                       ?? (_dataSetType =
                            new XTypedList<DataSetType>(this, LinqToXsdTypeManager.Instance, _contentsXName));
             }
 
@@ -116,13 +112,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             {
                 if (value == null)
                 {
-                    this._dataSetType = null;
+                    _dataSetType = null;
                 }
                 else
                 {
-                    if (this._dataSetType == null)
+                    if (_dataSetType == null)
                     {
-                        this._dataSetType = XTypedList<DataSetType>.Initialize(
+                        _dataSetType = XTypedList<DataSetType>.Initialize(
                             this, 
                             LinqToXsdTypeManager.Instance, 
                             value, 
@@ -130,7 +126,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
                     }
                     else
                     {
-                        XTypedServices.SetList(this._dataSetType, value);
+                        XTypedServices.SetList(_dataSetType, value);
                     }
                 }
             }
@@ -143,13 +139,13 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             get
             {
-                XElement x = this.GetElement(_headerXName);
+                XElement x = GetElement(_headerXName);
                 return (GenericDataHeaderType)x;
             }
 
             set
             {
-                this.SetElement(_headerXName, value);
+                SetElement(_headerXName, value);
             }
         }
 
@@ -159,10 +155,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Dictionary<XName, Type> IXMetaData.LocalElementsDictionary
         {
-            get
-            {
-                return _localElementDictionary;
-            }
+            get { return _localElementDictionary; }
         }
 
         /// <summary>
@@ -193,28 +186,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         {
             // TODO check if the transition numbers just need to be in order or need to have specific values ?!? 
             var transitions = new Dictionary<int, Transitions>
-                                  {
-                                      {
-                                          1, 
-                                          new Transitions(
-                                          new SingleTransition(_headerXName, 2))
-                                      }, 
-                                      {
-                                          2, 
-                                          new Transitions(
-                                          new SingleTransition(_contentsXName, 4))
-                                      }, 
-                                      {
-                                          4, 
-                                          new Transitions(
-                                          new SingleTransition(_footerXName, 6), 
-                                          new SingleTransition(
-                                          new WildCard(
-                                          "##targetNamespace", 
-                                          "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 
-                                          2))
-                                      }
-                                  };
+            {
+                {
+                    1, 
+                    new Transitions(
+                        new SingleTransition(_headerXName, 2))
+                }, 
+                {
+                    2, 
+                    new Transitions(
+                        new SingleTransition(_contentsXName, 4))
+                }, 
+                {
+                    4, 
+                    new Transitions(
+                        new SingleTransition(_footerXName, 6), 
+                        new SingleTransition(
+                            new WildCard(
+                                "##targetNamespace", 
+                                "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 
+                            2))
+                }
+            };
             validationStates = new FSM(1, new Set<int>(new[] { 2, 4, 6 }), transitions);
         }
     }

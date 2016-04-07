@@ -90,6 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             /////**process the DataParametersAndType*/
 
+
             // Get the Data Providers
             ISet<IDataProvider> dataProviders = GetDataWhereDataProviders(dataWhere, structureRetrievalManager);
 
@@ -197,31 +198,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Id adds a selection group only if it has at least one of the following date from, date to, valid collection of
-        ///     primary measure values, valid collection of complex selections.
-        ///         A collection is considered valid when it is not null and contains at least one element.
+        /// Adds the component selection.
         /// </summary>
-        /// <param name="complexSelections">
-        ///     The selections.
-        /// </param>
-        /// <param name="dateFrom">
-        ///     The date from.
-        /// </param>
-        /// <param name="dateFromOperator">
-        ///     The date from operator.
-        /// </param>
-        /// <param name="dateTo">
-        ///     The date to.
-        /// </param>
-        /// <param name="dateToOperator">
-        ///     The date to operator.
-        /// </param>
-        /// <param name="primaryMeasureValues">
-        ///     The primary measure values.
-        /// </param>
-        /// <param name="complexDataQuerySelectionGroups">
-        ///     The complex data query selection groups.
-        /// </param>
+        /// <param name="complexSelections">The complex selections.</param>
+        /// <param name="conceptId">The concept identifier.</param>
+        /// <param name="comValue">The COM value.</param>
+        /// <summary>
+        /// Adds the group if selections exist.
+        /// </summary>
+        /// <param name="complexSelections">The complex selections.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateFromOperator">The date from operator.</param>
+        /// <param name="dateTo">The date to.</param>
+        /// <param name="dateToOperator">The date to operator.</param>
+        /// <param name="primaryMeasureValues">The primary measure values.</param>
+        /// <param name="complexDataQuerySelectionGroups">The complex data query selection groups.</param>
         private static void AddGroupIfSelectionsExist(
             ISet<IComplexDataQuerySelection> complexSelections, 
             ISdmxDate dateFrom, 
@@ -344,17 +335,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        ///     Parses the value types of the incoming component value type, and returns the complex component value to construct
-        ///     in the selection.
+        /// Parses the value types of the incoming component value type, and returns the complex component value to construct
+        /// in the selection.
         /// </summary>
-        /// <param name="compValue">
-        ///     The component value.
-        /// </param>
-        /// <param name="compType">
-        ///     The component type : either a dimension, time dimension, attribute or primary measure.
-        /// </param>
+        /// <param name="compValue">The component value.</param>
+        /// <param name="compType">The component type : either a dimension, time dimension, attribute or primary measure.</param>
         /// <returns>
-        ///     The set with the ComplexComponentValue objects.
+        /// The set with the ComplexComponentValue objects.
         /// </returns>
         private static ISet<IComplexComponentValue> GetComplexComponentValues(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
         {
@@ -541,11 +528,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <summary>
         ///     Process the DataWhere updated element to get the last updated information.
         /// </summary>
-        /// <param name="dataWhere">
-        ///     The data where.
-        /// </param>
+        /// <param name="dataWhere">The data where.</param>
         /// <returns>
-        ///     A list of time range objects.
+        /// A list of time range objects.
         /// </returns>
         private static IList<ITimeRange> GetDataWhereUpdatedDates(DataParametersAndType dataWhere)
         {
@@ -850,7 +835,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     AddComponentSelection(complexSelections, timeValue.ID, comValues);
                 }
             }
-
             //// TODO analyze to support in the future 
             //// processParametersAndType(orType.getAndList(), complexSelections);
         }

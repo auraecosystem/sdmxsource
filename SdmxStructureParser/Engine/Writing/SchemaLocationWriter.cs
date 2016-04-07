@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// Gets the schema location.
         /// </summary>
         /// <param name="schemaVersion">The schema version.</param>
-        /// <returns>The <see cref="System.String"/></returns>
+        /// <returns>The location string</returns>
         public string GetSchemaLocation(SdmxSchema schemaVersion)
         {
             string location;

@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     public class ProcessCrossReferenceUpdater : IProcessCrossReferenceUpdater
     {
         /// <summary>
-        ///     The update references.
+        ///     Update references.
         /// </summary>
         /// <param name="maintainable">
         ///     The maintainable.

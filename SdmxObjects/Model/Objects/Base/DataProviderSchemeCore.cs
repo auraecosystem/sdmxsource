@@ -46,8 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// </summary>
     [Serializable]
     public class DataProviderSchemeCore :
-        OrganisationSchemeCore
-            <IDataProvider, IDataProviderScheme, IDataProviderSchemeMutableObject, IDataProviderMutableObject>, 
+        OrganisationSchemeCore<IDataProvider, IDataProviderScheme, IDataProviderSchemeMutableObject, IDataProviderMutableObject>, 
         IDataProviderScheme
     {
         /// <summary>

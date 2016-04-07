@@ -44,8 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     /// </summary>
     [Serializable]
     public class ReportingTaxonomyObjectCore :
-        ItemSchemeObjectCore
-            <IReportingCategoryObject, IReportingTaxonomyObject, IReportingTaxonomyMutableObject, 
+        ItemSchemeObjectCore<IReportingCategoryObject, IReportingTaxonomyObject, IReportingTaxonomyMutableObject, 
             IReportingCategoryMutableObject>, 
         IReportingTaxonomyObject
     {

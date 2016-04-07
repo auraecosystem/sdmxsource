@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     /// </example>
     public interface IDataQueryParseManager
     {
-        /**
-	     * Builds Complex Data Queries for 2.1 data query messages
-	     * @param dataLocation
-	     * @param beanRetrievalManager, if given will retrieve the data structure bean the query is for
-	     * @return
-	     */
+        /// <summary>
+        /// Builds the complex data query for 2.1 data query messages.
+        /// </summary>
+        /// <param name="dataLocation">The data location.</param>
+        /// <param name="beanRetrievalManager">The bean retrieval manager. If given will retrieve the data structure bean the query is for.</param>
+        /// <returns>The list of queries.</returns>
         IList<IComplexDataQuery> BuildComplexDataQuery(
             IReadableDataLocation dataLocation, 
             ISdmxObjectRetrievalManager beanRetrievalManager);
