@@ -79,7 +79,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
         
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
@@ -159,7 +158,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="annotationType"> The annotation type. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
-        protected internal AnnotableCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
+        protected internal AnnotableCore(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
             SdmxStructureType structureType, 
             ISdmxStructure parent)
             : base(structureType, parent)

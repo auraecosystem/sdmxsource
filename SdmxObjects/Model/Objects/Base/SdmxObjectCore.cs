@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Gets or sets the composites.
+        ///     Gets the composites.
         /// </summary>
         public virtual ISet<ISdmxObject> Composites
         {
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Gets or sets the cross references.
+        ///     Gets the cross references.
         /// </summary>
         public virtual ISet<ICrossReference> CrossReferences
         {
@@ -273,7 +273,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             return returnSet;
         }
-
 
         /// <summary>
         /// Visits all items up the parent hierarchy to return the first occurrence of parent of the given type that this

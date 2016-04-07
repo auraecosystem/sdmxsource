@@ -531,7 +531,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         {
             this.Dispose(true);
             GC.SuppressFinalize(this);
-
         }
 
         /// <summary>

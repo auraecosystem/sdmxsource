@@ -607,6 +607,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return null;
         }
 
+        /// <summary>
+        /// Processes the generic data set.
+        /// </summary>
+        /// <returns><c>true</c> if it successful (always it is seems), <c>false</c> otherwise.</returns>
         private bool ProcessGenericDataSet()
         {
             this.DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;

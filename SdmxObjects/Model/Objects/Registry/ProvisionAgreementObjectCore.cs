@@ -191,7 +191,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="ArgumentNullException"><paramref name="provisionAgreementType"/> is <see langword="null" />.</exception>
         public ProvisionAgreementObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.ProvisionAgreementType provisionAgreementType)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
                 provisionAgreementType.PassNoNull("provisionAgreementType").validTo, 
                 provisionAgreementType.PassNoNull("provisionAgreementType").validFrom, 
                 null, 

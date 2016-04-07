@@ -121,7 +121,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="metadataflow"/> is <see langword="null" />.</exception>
         public MetadataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataflowType metadataflow)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), 
+            : base(
+                SdmxStructureType.GetFromEnum(
+                SdmxStructureEnumType.MetadataFlow), 
                 metadataflow.PassNoNull("metadataflow").validTo, 
                 metadataflow.PassNoNull("metadataflow").validFrom, 
                 metadataflow.PassNoNull("metadataflow").version, 

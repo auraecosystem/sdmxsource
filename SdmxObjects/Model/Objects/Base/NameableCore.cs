@@ -244,7 +244,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected NameableCore(SdmxStructureType structureType, 
+        protected NameableCore(
+            SdmxStructureType structureType, 
             string id, 
             Uri uri, 
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name0, 

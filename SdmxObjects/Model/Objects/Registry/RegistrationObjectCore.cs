@@ -180,7 +180,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="registrationType"/> is <see langword="null" />.</exception>
         public RegistrationObjectCore(RegistrationType registrationType)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -280,7 +281,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     Throws Unsupported Exception.
         /// </exception>
         public RegistrationObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.RegistrationType registrationType)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 
@@ -358,7 +360,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The datasource type.
         /// </param>
         public RegistrationObjectCore(ProvisionAgreementRefType provRef, DatasourceType datasourceType)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
                 null, 
                 null, 
                 null, 

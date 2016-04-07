@@ -188,7 +188,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public HierarchyCore(
             IHierarchicalCodelistObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchyType hierarchy)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), 
                 hierarchy.PassNoNull("hierarchy").id, 
                 null, 
                 hierarchy.PassNoNull("hierarchy").Name, 

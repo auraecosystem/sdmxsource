@@ -23,6 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
+    /// <summary>
+    /// Class StructureSetType.
+    /// </summary>
+    /// <seealso cref="Xml.Schema.Linq.XTypedElement" />
+    /// <seealso cref="Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.IMaintainableType" />
     public partial class StructureSetType : IMaintainableType
     {
     }

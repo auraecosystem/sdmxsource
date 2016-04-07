@@ -23,6 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure
 {
+    /// <summary>
+    /// Class MetadataStructureDefinitionType.
+    /// </summary>
+    /// <seealso cref="Xml.Schema.Linq.XTypedElement" />
+    /// <seealso cref="Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.IMaintainableType" />
     public partial class MetadataStructureDefinitionType : IMaintainableType
     {
     }

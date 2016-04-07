@@ -121,7 +121,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         
-
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
         /// class.
@@ -153,7 +152,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description, 
             TertiaryBool isExternalReference, 
             AnnotationsType annotationsType)
-            : base(structureType, 
+            : base(
+                structureType, 
                 endDate, 
                 startDate, 
                 version, 
@@ -238,7 +238,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IList<TextType> description, 
             TertiaryBool isExternalReference, 
             AnnotationsType annotationsType)
-            : base(structureType, 
+            : base(
+                structureType, 
                 endDate, 
                 startDate, 
                 version, 
@@ -253,7 +254,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             this._items = new List<TItem>();
         }
-
 
         /// <summary>
         ///     Gets the items.

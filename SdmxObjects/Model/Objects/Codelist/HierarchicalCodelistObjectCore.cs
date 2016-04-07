@@ -212,7 +212,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </exception>
         public HierarchicalCodelistObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistType hierarchicalCodelist)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
                 hierarchicalCodelist.PassNoNull("hierarchicalCodelist").validTo, 
                 hierarchicalCodelist.PassNoNull("hierarchicalCodelist").validFrom, 
                 hierarchicalCodelist.PassNoNull("hierarchicalCodelist").version, 

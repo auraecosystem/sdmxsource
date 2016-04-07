@@ -170,7 +170,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
         public ProcessObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessType process)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
                 process.PassNoNull("process").validTo, 
                 process.PassNoNull("process").validFrom, 
                 process.PassNoNull("process").version, 

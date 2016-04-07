@@ -184,7 +184,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public ReportStructureCore(
             IMetadataStructureDefinitionObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ReportStructureType rs)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure), 
                 rs.PassNoNull("rs").id, 
                 rs.PassNoNull("rs").uri, 
                 rs.PassNoNull("rs").Annotations, 

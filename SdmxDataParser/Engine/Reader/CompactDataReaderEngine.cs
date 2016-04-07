@@ -684,7 +684,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 timeFormat = this.CurrentObs.ObsTimeFormat;
                 if (timeFormat == null)
                 {
-                    
                 }
             }
 

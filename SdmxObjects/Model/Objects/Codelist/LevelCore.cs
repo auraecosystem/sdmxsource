@@ -89,7 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The pos.
         /// </param>
         public LevelCore(IIdentifiableObject parent, IList<LevelType> levels, int pos)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Level), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Level), 
                 GetLevel(levels, pos).id, 
                 null, 
                 GetLevel(levels, pos).Name, 

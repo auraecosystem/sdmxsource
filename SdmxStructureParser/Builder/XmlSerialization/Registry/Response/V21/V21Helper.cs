@@ -91,7 +91,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             if (header == null)
             {
                 throw new ArgumentNullException("header");
-            
             }
 
             header.ID = "IDREF" + refNumber;

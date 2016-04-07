@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets or sets the agency metadata.
+        ///     Gets the agency metadata.
         /// </summary>
         public IList<IAgencyMetadata> AgencyMetadata
         {
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets or sets the number maintainables.
+        ///     Gets the number of maintainables.
         /// </summary>
         public int NumberMaintainables
         {

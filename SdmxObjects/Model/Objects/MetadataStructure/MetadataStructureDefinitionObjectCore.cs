@@ -211,7 +211,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///     Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureDefinitionType metadataStructureDefinition)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
                 metadataStructureDefinition.PassNoNull("metadataStructureDefinition").validTo, 
                 metadataStructureDefinition.PassNoNull("metadataStructureDefinition").validFrom, 
                 metadataStructureDefinition.PassNoNull("metadataStructureDefinition").version, 

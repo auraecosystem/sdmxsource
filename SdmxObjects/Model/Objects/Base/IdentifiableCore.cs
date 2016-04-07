@@ -185,7 +185,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected IdentifiableCore(SdmxStructureType structureType, 
+        protected IdentifiableCore(
+            SdmxStructureType structureType, 
             string id0, 
             Uri uri1, 
             AnnotationsType annotationsType, 
@@ -208,10 +209,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The structure type.
         /// </param>
         /// <param name="id0">
-        ///     The id 0.
+        ///     The id .
         /// </param>
         /// <param name="uri1">
-        ///     The uri 1.
+        ///     The Uri.
         /// </param>
         /// <param name="annotationsType">
         ///     The annotations type.
@@ -219,7 +220,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected IdentifiableCore(SdmxStructureType structureType, 
+        protected IdentifiableCore(
+            SdmxStructureType structureType, 
             string id0, 
             Uri uri1, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 

@@ -1299,7 +1299,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         /// <param name="dimensionMap">The dimension map.</param>
         /// <param name="groupIds">The group ids.</param>
-        /// <exception cref="SdmxSemmanticException"></exception>
+        /// <exception cref="SdmxSemmanticException">Duplicate group found</exception>
         private void ValidateGroups(IDictionary<string, IDimension> dimensionMap, ISet<string> groupIds)
         {
             if (this._groups != null)
@@ -1328,6 +1328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="dimensionRef">The dimension reference.</param>
         /// <param name="sdmxGroup">The SDMX group.</param>
         /// <exception cref="SdmxSemmanticException">
+        /// Group cannot reference Time Dimension
         /// </exception>
         private void ValidateGroupDimensionRef(IDictionary<string, IDimension> dimensionMap, string dimensionRef, IGroup sdmxGroup)
         {
@@ -1354,7 +1355,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// Validates the primary measure.
         /// </summary>
         /// <param name="conceptIds">The concept ids.</param>
-        /// <exception cref="SdmxSemmanticException">PrimaryMeasure</exception>
+        /// <exception cref="SdmxSemmanticException">Missing PrimaryMeasure</exception>
         private void ValidatePrimaryMeasure(ISet<string> conceptIds)
         {
             if (this.PrimaryMeasure != null)
@@ -1372,8 +1373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         /// <param name="conceptIds">The concept ids.</param>
         /// <param name="groupIds">The group ids.</param>
-        /// <exception cref="SdmxSemmanticException">
-        /// </exception>
+        /// <exception cref="SdmxSemmanticException">Group attribute missing group id.</exception>
         private void ValidateAttributes(ISet<string> conceptIds, ISet<string> groupIds)
         {
             foreach (IAttributeObject current in this.Attributes)

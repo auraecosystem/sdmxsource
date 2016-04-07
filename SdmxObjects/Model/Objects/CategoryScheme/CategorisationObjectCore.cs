@@ -143,7 +143,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///     SDMX exception
         /// </exception>
         public CategorisationObjectCore(ICategoryObject category, MetadataflowRefType mdf)
-            : base(_sdmxStructure, 
+            : base(
+                _sdmxStructure, 
                 null, 
                 null, 
                 null, 
@@ -221,7 +222,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="category"/> is <see langword="null" />.</exception>
         public CategorisationObjectCore(ICategoryObject category, DataflowRefType df)
-            : base(_sdmxStructure, 
+            : base(
+                _sdmxStructure, 
                 null, 
                 null, 
                 null, 
@@ -299,7 +301,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="referencedFrom"/> is <see langword="null" />.</exception>
         public CategorisationObjectCore(IMaintainableObject referencedFrom, CategoryRefType currentRef)
-            : base(_sdmxStructure, 
+            : base(
+                _sdmxStructure, 
                 null, 
                 null, 
                 null, 

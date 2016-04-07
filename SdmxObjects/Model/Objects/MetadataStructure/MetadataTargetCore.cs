@@ -223,7 +223,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal MetadataTargetCore(
             FullTargetIdentifierType fullTarget, 
             IMetadataStructureDefinitionObject parent)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
+            : base(
+                SdmxStructureType.GetFromEnum(
+                SdmxStructureEnumType.MetadataTarget), 
                 fullTarget.PassNoNull("fullTarget").id, 
                 fullTarget.PassNoNull("fullTarget").uri, 
                 fullTarget.PassNoNull("fullTarget").Annotations, 
@@ -306,7 +308,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             PartialTargetIdentifierType partialTarget, 
             IMetadataTarget fullTarget, 
             MetadataStructureDefinitionObjectCore parent)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), 
                 partialTarget.PassNoNull("partialTarget").id, 
                 partialTarget.PassNoNull("partialTarget").uri, 
                 partialTarget.PassNoNull("partialTarget").Annotations, 

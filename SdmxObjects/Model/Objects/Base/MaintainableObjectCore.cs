@@ -424,7 +424,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Gets or sets the agency id.
+        ///     Gets the agency id.
         /// </summary>
         public virtual string AgencyId
         {

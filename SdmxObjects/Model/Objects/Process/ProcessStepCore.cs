@@ -232,7 +232,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         public ProcessStepCore(
             INameableObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType process)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), 
                 process.PassNoNull("process").id, 
                 default(Uri), 
                 process.PassNoNull("process").Name, 

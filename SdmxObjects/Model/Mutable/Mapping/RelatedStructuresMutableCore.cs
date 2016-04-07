@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///     Gets or sets the metadata structure ref.
+        ///     Gets the metadata structure ref.
         /// </summary>
         public virtual IList<IStructureReference> MetadataStructureRef
         {

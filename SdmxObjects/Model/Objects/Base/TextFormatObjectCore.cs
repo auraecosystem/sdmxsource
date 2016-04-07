@@ -353,7 +353,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.Validate();
         }
 
-
         /// <summary>
         ///     Gets the decimals.
         /// </summary>
@@ -643,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// Builds the type of the text.
         /// </summary>
         /// <param name="textType">Type of the text.</param>
-        /// <returns>TextType.</returns>
+        /// <returns>The <see cref="TextType" />.</returns>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch used.")]
         private static TextType BuildTextType(string textType)
         {

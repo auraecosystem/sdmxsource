@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         private IConstraintDataKeySet _includedSeriesKeys;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T, TK}" /> class.
         /// </summary>
         /// <param name="agencyScheme"> The agencySchemeMutable. </param>
         /// <param name="actualLocation"> The actual location. </param>
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,TK}" /> class.
         /// </summary>
         /// <param name="itemMutableObject"> The agencySchemeMutable. </param>
         /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,TK}" /> class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>

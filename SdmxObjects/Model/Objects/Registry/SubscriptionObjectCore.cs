@@ -148,7 +148,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The subscription.
         /// </param>
         public SubscriptionObjectCore(SubscriptionType subscription)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription), 
+            : base(
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription), 
                 null, 
                 null, 
                 MaintainableObject.DefaultVersion, 

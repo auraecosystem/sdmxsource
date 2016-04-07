@@ -482,7 +482,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-
         /// <summary>
         ///     The create cross reference list.
         /// </summary>

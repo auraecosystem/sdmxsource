@@ -207,7 +207,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             StructuresType structures = notification.StructuralEvent.Structures.Content;
 
-
             if (structures.Categorisations != null)
             {
                 foreach (CategorisationType type in structures.Categorisations.Categorisation)
@@ -348,11 +347,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
         }
-
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }
