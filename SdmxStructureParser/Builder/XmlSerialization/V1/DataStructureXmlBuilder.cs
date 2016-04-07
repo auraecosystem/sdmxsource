@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// Handles the attributes.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
-        /// <param name="currentAttrs">The current attrs.</param>
+        /// <param name="currentAttrs">The current attributes.</param>
         /// <param name="componentsType">Type of the components.</param>
         private void HandleAttributes(IDataStructureObject buildFrom, IList<IAttributeObject> currentAttrs, ComponentsType componentsType)
         {

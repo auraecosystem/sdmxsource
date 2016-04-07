@@ -247,8 +247,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 case SdmxSchemaEnumType.VersionOne:
 
                     // Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure sdV1 = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure.Factory.Parse(stream);
-                    Structure sdV1 = MessageFactory.Load<Structure, StructureType>(reader);
-                    return this._sdmxBeansBuilder.Build(sdV1);
+                    Structure structureVersionOne = MessageFactory.Load<Structure, StructureType>(reader);
+                    return this._sdmxBeansBuilder.Build(structureVersionOne);
                 case SdmxSchemaEnumType.VersionTwo:
                     switch (messageType)
                     {
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                     .Load<Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure, Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType>(reader);
 
                             // Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure sdV2_1 = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure.Parse();//.Factory.Parse(stream);
-                            return _sdmxBeansBuilder.Build(sdv21);
+                            return this._sdmxBeansBuilder.Build(sdv21);
                         case MessageEnumType.Error:
                             return new SdmxObjectsImpl();
                         default:

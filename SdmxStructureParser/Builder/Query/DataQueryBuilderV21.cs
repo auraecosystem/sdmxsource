@@ -89,8 +89,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             bool hasExplicitMeasures = (structureReferenceDetails != null && structureReferenceDetails.Count > 1) && (bool)structureReferenceDetails[1];
 
             /////**process the DataParametersAndType*/
-
-
             // Get the Data Providers
             ISet<IDataProvider> dataProviders = GetDataWhereDataProviders(dataWhere, structureRetrievalManager);
 
@@ -199,12 +197,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
         /// <summary>
         /// Adds the component selection.
-        /// </summary>
-        /// <param name="complexSelections">The complex selections.</param>
-        /// <param name="conceptId">The concept identifier.</param>
-        /// <param name="comValue">The COM value.</param>
-        /// <summary>
-        /// Adds the group if selections exist.
         /// </summary>
         /// <param name="complexSelections">The complex selections.</param>
         /// <param name="dateFrom">The date from.</param>

@@ -740,7 +740,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="returnType">Type of the return.</param>
-        /// <exception cref="SdmxNotImplementedException"></exception>
+        /// <exception cref="SdmxNotImplementedException">Organisation unit not supported for SDMX v2.0</exception>
         private void BuildOrganisationSchemes(ISdmxObjects buildFrom, StructureType returnType)
         {
             ISet<IOrganisationUnitSchemeObject> organisationUnitSchemeObjects = buildFrom.OrganisationUnitSchemes;

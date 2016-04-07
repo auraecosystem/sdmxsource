@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <typeparam name="T">The type of the maintainable
         /// </typeparam>
-        /// version is assumed</param>
+        /// <param name="maintainableReference">
         /// The reference object that must match on the returned structure. If version information is missing, then latest
         ///     version is assumed
         /// </param>

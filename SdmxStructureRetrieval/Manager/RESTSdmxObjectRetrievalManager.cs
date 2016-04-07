@@ -190,17 +190,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// Get all the maintainable that match the <paramref name="restquery" />
         /// </summary>
-        /// <param name="squery">The _s query.</param>
-        /// <returns>
-        /// <exception cref="SdmxSyntaxException">
-        ///     - If the structure message is syntactically invalid
-        /// </exception>
-        /// <exception cref="CrossReferenceException">
-        ///     - If the structure document references structures that can not be resolved
-        /// </exception>
-        /// <exception cref="SdmxSemmanticException">
-        ///     - If the structure message is syntactically correct, but the content is illegal
-        /// </exception>
+        /// <param name="restquery">The REST structure query.</param>
+        /// <returns>the maintainable that match the <paramref name="restquery" /></returns>
+        /// <exception cref="SdmxSyntaxException">- If the structure message is syntactically invalid</exception>
+        /// <exception cref="CrossReferenceException">- If the structure document references structures that can not be resolved</exception>
+        /// <exception cref="SdmxSemmanticException">- If the structure message is syntactically correct, but the content is illegal</exception>
         public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
             string restQuery = this._restUrl + "/" + this._restQueryBuilder.BuildStructureQuery(restquery);
@@ -214,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// Gets the SDMX objects.
         /// </summary>
-        /// <param name="sref">The s reference.</param>
+        /// <param name="structureReference">The structure reference.</param>
         /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not
         /// set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned
         /// (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>

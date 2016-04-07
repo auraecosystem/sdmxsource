@@ -338,6 +338,62 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
+            /// Handles the attribute.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <param name="selections">The selections.</param>
+            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
+            private static void HandleAttribute(AndType andType, ISet<IDataQuerySelection> selections)
+            {
+                if (andType.Attribute != null)
+                {
+                    /* foreach */
+                    foreach (AttributeType currentDimension in andType.Attribute)
+                    {
+                        /* foreach */
+                        foreach (IDataQuerySelection selection in selections)
+                        {
+                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
+                            if (selection.ComponentId.Equals(currentDimension.id))
+                            {
+                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                            }
+                        }
+
+                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Handles the dimension.
+            /// </summary>
+            /// <param name="andType">Type of the and.</param>
+            /// <param name="selections">The selections.</param>
+            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
+            private static void HandleDimension(AndType andType, ISet<IDataQuerySelection> selections)
+            {
+                if (andType.Dimension != null)
+                {
+                    /* foreach */
+                    foreach (DimensionType currentDimension in andType.Dimension)
+                    {
+                        /* foreach */
+                        foreach (IDataQuerySelection selection in selections)
+                        {
+                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
+                            if (selection.ComponentId.Equals(currentDimension.id))
+                            {
+                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                            }
+                        }
+
+                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                    }
+                }
+            }
+
+            /// <summary>
             ///     Add to <see cref="_dataQuerySelectionGroups" /> if selections exist.
             /// </summary>
             /// <param name="selections">
@@ -493,62 +549,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     }
 
                     this._agencyId = andType.AgencyID[0];
-                }
-            }
-
-            /// <summary>
-            /// Handles the attribute.
-            /// </summary>
-            /// <param name="andType">Type of the and.</param>
-            /// <param name="selections">The selections.</param>
-            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
-            private static void HandleAttribute(AndType andType, ISet<IDataQuerySelection> selections)
-            {
-                if (andType.Attribute != null)
-                {
-                    /* foreach */
-                    foreach (AttributeType currentDimension in andType.Attribute)
-                    {
-                        /* foreach */
-                        foreach (IDataQuerySelection selection in selections)
-                        {
-                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                            if (selection.ComponentId.Equals(currentDimension.id))
-                            {
-                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
-                            }
-                        }
-
-                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
-                    }
-                }
-            }
-
-            /// <summary>
-            /// Handles the dimension.
-            /// </summary>
-            /// <param name="andType">Type of the and.</param>
-            /// <param name="selections">The selections.</param>
-            /// <exception cref="SdmxSemmanticException">Query selection illegal and codes in the same dimension.</exception>
-            private static void HandleDimension(AndType andType, ISet<IDataQuerySelection> selections)
-            {
-                if (andType.Dimension != null)
-                {
-                    /* foreach */
-                    foreach (DimensionType currentDimension in andType.Dimension)
-                    {
-                        /* foreach */
-                        foreach (IDataQuerySelection selection in selections)
-                        {
-                            // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                            if (selection.ComponentId.Equals(currentDimension.id))
-                            {
-                                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
-                            }
-                        }
-
-                        AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
-                    }
                 }
             }
 
