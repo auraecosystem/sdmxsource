@@ -141,7 +141,7 @@
     <!--<Copy SourceFiles="@(NuGetExeFile)" DestinationFolder="$(ProjectDir)" SkipUnchangedFiles="true" Condition="!Exists('$(ProjectDir)\NuGet.exe')" />-->
   </Target>
   <Target Name="AfterBuild" Condition="'$(Configuration)' == 'Release'">
-    <Exec Command="$(ToolsHome)\NuGet.exe pack $(ProjectName).csproj -OutputDirectory $(SolutionDir)build -Symbols -Prop Configuration=$(Configuration) -IncludeReferencedProjects -Exclude bin\$(Configuration)\$(ProjectName).dll" />
+    <Exec Command="$(ToolsHome)\NuGet.exe pack $(ProjectName).csproj -OutputDirectory $(SolutionDir)build -Symbols -Prop Configuration=$(Configuration);TargetFrameworkProfile=full -IncludeReferencedProjects -Exclude bin\$(Configuration)\$(ProjectName).dll" />
     <!--<Delete Files=".\NuGet.log" />
     <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' " ContinueOnError="True" Command="PowerShell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Unrestricted -Command &quot;&amp; {.\NuGetPackage.ps1} &quot;" IgnoreExitCode="true">
       <Output TaskParameter="ExitCode" PropertyName="ExitCode" />
