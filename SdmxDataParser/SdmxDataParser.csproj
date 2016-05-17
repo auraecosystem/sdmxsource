@@ -48,6 +48,9 @@
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.2.0.5\lib\net40-full\log4net.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml" />
@@ -64,6 +67,7 @@
     <Compile Include="Engine\IDataValidationEngine.cs" />
     <Compile Include="Engine\IFixedConceptEngine.cs" />
     <Compile Include="Engine\IReportedDateEngine.cs" />
+    <Compile Include="Engine\JsonDataWriterEngine.cs" />
     <Compile Include="Engine\Reader\AbstractDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\AbstractSdmxDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\AbstractWrapperedDataReaderEngine.cs" />
@@ -72,6 +76,7 @@
     <Compile Include="Engine\ReportedDateEngine.cs" />
     <Compile Include="Factory\DataWriterFactory.cs" />
     <Compile Include="Factory\SdmxDataReaderFactory.cs" />
+    <Compile Include="Factory\SdmxJsonDataWriterFactory.cs" />
     <Compile Include="Manager\DataHeaderRetrievalManager.cs" />
     <Compile Include="Manager\DataInformationManager.cs" />
     <Compile Include="Manager\DataReaderManager.cs" />

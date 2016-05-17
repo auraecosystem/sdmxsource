@@ -29,6 +29,7 @@ namespace SdmxDataParserTests
     using System.Globalization;
     using System.IO;
     using System.Linq;
+    using System.Text;
     using System.Xml;
 
     using NUnit.Framework;
@@ -47,6 +48,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
@@ -912,6 +914,28 @@ namespace SdmxDataParserTests
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
             }
         }
+
+        [Test]
+        public void TestJsonDataWriterEngine()
+        {
+            DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
+            ISdmxObjects sdmxObjects = GetSdmxObjects();
+            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+
+            using (Stream writer = File.Create("test.json"))
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(fromEnum, Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}), 
+                    writer))
+                {
+                    dataWriter.WriteHeader(GetHeader(dataStructureObject));
+
+                    dataWriter.Close();
+                }
+            }
+        }
+
 
         #endregion
 

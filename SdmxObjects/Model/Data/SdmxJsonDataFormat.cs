@@ -1,0 +1,96 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="SdmxDataFormatCore.cs" company="EUROSTAT">
+//   Date Created : 2013-03-14
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Globalization;
+    using System.Text;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
+    /// <summary>
+    ///     The SDMX json data format.
+    /// </summary>
+    public class SdmxJsonDataFormat : SdmxDataFormatCore
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        private Encoding _encoding;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private IEnumerable<CultureInfo> _languages;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
+        /// </summary>
+        /// <param name="dataType">Type of the data.</param>
+        /// <param name="encoding">Encoding of the data.</param>
+        /// <param name="languages">A list of <c>CultureInfo</c>.</param>
+        /// <exception cref="ArgumentException">Encoding can not be null for SdmxJsonDataFormat.</exception>
+        /// <exception cref="ArgumentException">Languages can not be null for SdmxJsonDataFormat.</exception>
+        public SdmxJsonDataFormat(DataType dataType, Encoding encoding, IEnumerable<CultureInfo> languages)
+            : base(dataType)
+        {
+            if (encoding == null)
+            {
+                throw new ArgumentException("Encoding can not be null for SdmxJsonDataFormat");
+            }
+
+            if (languages == null)
+            {
+                throw new ArgumentException("Languages can not be null for SdmxJsonDataFormat");
+            }
+
+            this._encoding = encoding;
+            this._languages = languages;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public Encoding Encoding
+        {
+            get
+            {
+                return this._encoding;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public IEnumerable<CultureInfo> Languages
+        {
+            get
+            {
+                return this._languages;
+            }
+        }
+    }
+}
