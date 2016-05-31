@@ -21,6 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
+using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -923,13 +928,42 @@ namespace SdmxDataParserTests
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
-            using (Stream writer = File.Create("test.json"))
-            {
-                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
-                    new SdmxJsonDataFormat(fromEnum, Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}), 
-                    writer))
+            dynamic series = BuildSeries( sdmxObjects );
+
+            using (Stream writer = File.Create("test.json")) {
+
+                var superObjects = new SuperObjectsBuilder( ).Build( sdmxObjects );
+                //var x = new JsonDataWriterEngine( writer, new InMemorySdmxSuperObjectRetrievalManager2( superObjects ));
+
+                using (IDataWriterEngine dataWriter = new JsonDataWriterEngine( writer, new InMemorySdmxSuperObjectRetrievalManager2( superObjects ) ) )
+                //using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                //    new SdmxJsonDataFormat(fromEnum, Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}), 
+                //    writer))
                 {
-                    dataWriter.WriteHeader(GetHeader(dataStructureObject));
+
+                    var header = GetHeader( dataStructureObject );
+                    dataWriter.WriteHeader( header );
+
+                    dataWriter.StartDataset( null, dataStructureObject, null );
+
+                    foreach ( var key in series ) {
+                        dataWriter.StartSeries( );
+                        dataWriter.WriteSeriesKeyValue( "FREQ", key.f.Id );
+                        dataWriter.WriteSeriesKeyValue( "REF_AREA", "DE" );
+                        dataWriter.WriteSeriesKeyValue( "ADJUSTMENT", key.ad.Id );
+                        dataWriter.WriteSeriesKeyValue( "STS_INDICATOR", "PROD" );
+                        dataWriter.WriteSeriesKeyValue( "STS_ACTIVITY", key.ac.Id );
+                        dataWriter.WriteSeriesKeyValue( "STS_INSTITUTION", "1" );
+                        dataWriter.WriteSeriesKeyValue( "STS_BASE_YEAR", "2000" );
+                        var getPeriod = GetPeriodFunc( key.f.Id, DateTime.Now );
+                        dataWriter.WriteAttributeValue( "TIME_FORMAT", GetTimeFormat( key.f.Id ) );
+
+                        for ( int i = 0; i < 1; i++ ) {
+                            string period = getPeriod( i );
+                            dataWriter.WriteObservation( period, i.ToString( CultureInfo.InvariantCulture ) );
+                            dataWriter.WriteAttributeValue( "OBS_STATUS", "A" );
+                        }
+                    }
 
                     dataWriter.Close();
                 }

@@ -22,6 +22,11 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
@@ -66,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 SdmxJsonDataFormat sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
 
                 return sdmxJsonDataFormat != null
-                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.Languages, sdmxJsonDataFormat.Encoding)
+                    ? new JsonDataWriterEngine( outStream, new InMemorySdmxSuperObjectRetrievalManager2( null ) )//new InMemorySdmxSuperObjectRetrievalManager( new SuperObjects() ) ) //TODO: new JsonDataWriterEngine( outStream, sdmxJsonDataFormat.Languages, sdmxJsonDataFormat.Encoding)
                     : null;
             }
 

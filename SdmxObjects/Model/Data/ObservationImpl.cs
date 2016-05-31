@@ -388,9 +388,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns>
         ///     The <see cref="IKeyValue" /> .
         /// </returns>
-        public virtual IKeyValue GetAttribute(string concept)
-        {
-            return this._attributeMap[concept];
+        public virtual IKeyValue GetAttribute(string concept) {
+
+            IKeyValue ret;
+
+            this._attributeMap.TryGetValue( concept, out ret );
+
+            return ret;
         }
 
         /// <summary>
