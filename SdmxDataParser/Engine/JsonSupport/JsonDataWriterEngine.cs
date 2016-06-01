@@ -366,8 +366,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 if (disposable)
                 {
-                    this.EndDataSet();
-
                     if ( this._closeJsonWriter && _internalWriter != null)
                     {
                         this._internalWriter.Close();
@@ -377,12 +375,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this._disposed = true;
             }
         }
-
-        private void EndDataSet()
-        {
-            //TODO: this._internalWriter.Close(); //TODO: .WriteEndObject();
-        }
-
+        
         /// <summary>
         ///     Checks the disposed.
         /// </summary>
