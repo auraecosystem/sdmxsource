@@ -48,46 +48,41 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <summary>
         ///     The query structure response builder v 2.
         /// </summary>
-        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2 =
-            new QueryStructureResponseBuilderV2();
+        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        /// <exception cref="ArgumentNullException">
-        ///     <paramref name="writer" /> is null
-        /// </exception>
-        public RegistryQueryResponseWriterEngineV2(XmlWriter writer)
+        /// <param name="writer">The writer.</param>
+        /// <param name="queryStructureResponseBuilderV2">The query structure response builder v2.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="writer" /> is null</exception>
+        public RegistryQueryResponseWriterEngineV2(XmlWriter writer, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(writer)
         {
+            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="outputStream">
-        ///     The output stream.
-        /// </param>
-        /// <param name="prettyFy">
-        ///     controls if output should be pretty (indented and no duplicate namespaces)
-        /// </param>
-        public RegistryQueryResponseWriterEngineV2(Stream outputStream, bool prettyFy)
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="prettyFy">controls if output should be pretty (indented and no duplicate namespaces)</param>
+        /// <param name="queryStructureResponseBuilderV2">The query structure response builder v2.</param>
+        public RegistryQueryResponseWriterEngineV2(Stream outputStream, bool prettyFy, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
+            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="outputStream">
-        ///     The output stream.
-        /// </param>
-        public RegistryQueryResponseWriterEngineV2(Stream outputStream)
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="queryStructureResponseBuilderV2">The query structure response builder v2.</param>
+        public RegistryQueryResponseWriterEngineV2(Stream outputStream, QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
+            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
         }
 
         /// <summary>

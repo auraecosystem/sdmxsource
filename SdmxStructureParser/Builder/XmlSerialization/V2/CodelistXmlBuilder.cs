@@ -40,7 +40,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The code xml bean builder.
         /// </summary>
-        private readonly CodeXmlBuilder _codeXmlBuilder = new CodeXmlBuilder();
+        private readonly IBuilder<CodeType, ICode> _codeXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistXmlBuilder" /> class.
+        /// </summary>
+        /// <param name="codeXmlBuilder">The code XML builder.</param>
+        public CodelistXmlBuilder(IBuilder<CodeType, ICode> codeXmlBuilder)
+        {
+            this._codeXmlBuilder = codeXmlBuilder;
+        }
 
         /// <summary>
         ///     Build <see cref="CodeListType" /> from <paramref name="buildFrom" />.

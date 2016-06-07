@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -36,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The metadataflow xml bean builder.
     /// </summary>
-    public class MetadataflowXmlBuilder : AbstractBuilder
+    public class MetadataflowXmlBuilder : AbstractBuilder, ICategorisedBuilder<MetadataflowType, IMetadataFlow>
     {
         /// <summary>
         ///     Build <see cref="MetadataflowType" /> from <paramref name="buildFrom" />.

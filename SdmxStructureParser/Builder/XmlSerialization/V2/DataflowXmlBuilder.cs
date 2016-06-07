@@ -21,13 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The dataflow xml bean builder.
     /// </summary>
-    public class DataflowXmlBuilder : AbstractBuilder
+    public class DataflowXmlBuilder : AbstractBuilder, ICategorisedBuilder<DataflowType, IDataflowObject>
     {
         /// <summary>
         ///     Build <see cref="DataflowType" /> from <paramref name="buildFrom" />.

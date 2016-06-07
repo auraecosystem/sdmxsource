@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <summary>
         ///     The error response builder 21.
         /// </summary>
-        private readonly ErrorResponseBuilder _errorResponseBuilder21 = new ErrorResponseBuilder();
+        private readonly ErrorResponseBuilder _errorResponseBuilder21;
 
         /// <summary>
         ///     The v 2 builder.
@@ -54,8 +54,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <summary>
         ///     The query structure response builder.
         /// </summary>
-        private readonly IQueryStructureResponseBuilder _queryStructureResponseBuilder =
-            new QueryStructureResponseBuilder();
+        private readonly IQueryStructureResponseBuilder _queryStructureResponseBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryProvisionResponseBuilder"/> class.
+        /// </summary>
+        /// <param name="errorResponseBuilder21">The error response builder21.</param>
+        /// <param name="queryProvisionResponseBuilderV2">The query provision response builder v2.</param>
+        /// <param name="queryStructureResponseBuilder">The query structure response builder.</param>
+        public QueryProvisionResponseBuilder(ErrorResponseBuilder errorResponseBuilder21, QueryProvisionResponseBuilderV2 queryProvisionResponseBuilderV2, IQueryStructureResponseBuilder queryStructureResponseBuilder)
+        {
+            this._errorResponseBuilder21 = errorResponseBuilder21;
+            this._queryProvisionResponseBuilderV2 = queryProvisionResponseBuilderV2;
+            this._queryStructureResponseBuilder = queryStructureResponseBuilder;
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="QueryProvisionResponseBuilder" /> class.
@@ -63,6 +75,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         public QueryProvisionResponseBuilder()
         {
             this._queryProvisionResponseBuilderV2 = QueryProvisionResponseBuilderV2.Instance;
+            this._errorResponseBuilder21 = new ErrorResponseBuilder();
+            this._queryStructureResponseBuilder = new QueryStructureResponseBuilder();
         }
 
         /// <summary>

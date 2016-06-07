@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The metadata attribute XML bean builder.
         /// </summary>
-        private readonly MetadataAttributeXmlBuilder _metadataAttributeXmlBuilder;
+        private readonly IBuilder<MetadataAttributeType, IMetadataAttributeObject> _metadataAttributeXmlBuilder;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ReportStructureXmlBuilder" /> class.
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     Initializes a new instance of the <see cref="ReportStructureXmlBuilder" /> class.
         /// </summary>
         /// <param name="metadataAttributeXmlBuilder">The metadata attribute XML builder.</param>
-        public ReportStructureXmlBuilder(MetadataAttributeXmlBuilder metadataAttributeXmlBuilder)
+        public ReportStructureXmlBuilder(IBuilder<MetadataAttributeType, IMetadataAttributeObject> metadataAttributeXmlBuilder)
         {
             this._metadataAttributeXmlBuilder = metadataAttributeXmlBuilder ?? new MetadataAttributeXmlBuilder();
         }

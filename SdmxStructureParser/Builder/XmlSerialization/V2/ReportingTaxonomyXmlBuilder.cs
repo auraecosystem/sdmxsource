@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
@@ -34,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The reporting taxonomy xml bean builder.
     /// </summary>
-    public class ReportingTaxonomyXmlBuilder : AbstractBuilder
+    public class ReportingTaxonomyXmlBuilder : AbstractBuilder, IBuilder<ReportingTaxonomyType, IReportingTaxonomyObject>
     {
         /// <summary>
         ///     The category xml bean builder.

@@ -33,6 +33,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
 
@@ -47,12 +49,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         private readonly XmlWriter _writer;
 
         /// <summary>
+        /// The _structure XML builder
+        /// </summary>
+        private readonly StructureXmlBuilder _structureXmlBuilderBean;
+
+        /// <summary>
+        /// The _query structure response builder v2
+        /// </summary>
+        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureWriterFactory" /> class.
         /// </summary>
         /// <param name="writer">
         ///     The XML writer instance to use with SDMX-ML <see cref="IStructureWriterEngine" />.
         /// </param>
         public SdmxStructureWriterFactory(XmlWriter writer)
+            : this(writer, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxStructureWriterFactory" /> class.
+        /// </summary>
+        /// <param name="writer">The XML writer instance to use with SDMX-ML <see cref="IStructureWriterEngine" />.</param>
+        /// <param name="builderFactory">The builder factory.</param>
+        public SdmxStructureWriterFactory(XmlWriter writer, IBuilderFactory builderFactory)
+            : this(builderFactory)
         {
             this._writer = writer;
         }
@@ -61,7 +84,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         ///     Initializes a new instance of the <see cref="SdmxStructureWriterFactory" /> class.
         /// </summary>
         public SdmxStructureWriterFactory()
+            : this((IBuilderFactory)null)
         {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxStructureWriterFactory" /> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        public SdmxStructureWriterFactory(IBuilderFactory builderFactory)
+        {
+            builderFactory = builderFactory ?? new XmlBuilderFactoryV2();
+            this._structureXmlBuilderBean = new StructureXmlBuilder(builderFactory);
+            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactory);
         }
 
         /// <summary>
@@ -97,10 +132,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 {
                     if (this._writer != null)
                     {
-                        return new RegistryQueryResponseWriterEngineV2(this._writer);
+                        return new RegistryQueryResponseWriterEngineV2(this._writer, this._queryStructureResponseBuilderV2);
                     }
 
-                    return new RegistryQueryResponseWriterEngineV2(streamWriter);
+                    return new RegistryQueryResponseWriterEngineV2(streamWriter, this._queryStructureResponseBuilderV2);
                 }
             }
 
@@ -132,8 +167,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                : new StructureWriterEngineV1(stream);
                 case SdmxSchemaEnumType.VersionTwo:
                     return this._writer != null
-                               ? new StructureWriterEngineV2(this._writer)
-                               : new StructureWriterEngineV2(stream);
+                               ? new StructureWriterEngineV2(this._writer, this._structureXmlBuilderBean)
+                               : new StructureWriterEngineV2(stream, this._structureXmlBuilderBean);
                 case SdmxSchemaEnumType.Edi:
                     return new StructureWriterEngineEdi(stream, new EdiParseManager());
                 case SdmxSchemaEnumType.VersionTwoPointOne:

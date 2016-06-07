@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -35,12 +36,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The organisation scheme xml bean builder.
     /// </summary>
-    public class OrganisationSchemeXmlBuilder : AbstractBuilder
+    public class OrganisationSchemeXmlBuilder : AbstractBuilder, IBuilder<OrganisationSchemeType, IDataProviderScheme>, IBuilder<OrganisationSchemeType, IDataConsumerScheme>, IBuilder<OrganisationSchemeType, IAgencyScheme>, IBuilder<OrganisationSchemeType, IOrganisationUnitSchemeObject>
     {
         /// <summary>
         ///     The organisation role xml bean builder.
         /// </summary>
-        private readonly OrganisationRoleXmlBuilder _organisationRoleXmlBuilder = new OrganisationRoleXmlBuilder();
+        private readonly IBuilder<OrganisationType, IOrganisation> _organisationRoleXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationSchemeXmlBuilder" /> class.
+        /// </summary>
+        /// <param name="organisationRoleXmlBuilder">The organisation role XML builder.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="organisationRoleXmlBuilder"/> is null</exception>
+        public OrganisationSchemeXmlBuilder(IBuilder<OrganisationType, IOrganisation> organisationRoleXmlBuilder)
+        {
+            if (organisationRoleXmlBuilder == null)
+            {
+                throw new ArgumentNullException("organisationRoleXmlBuilder");
+            }
+
+            this._organisationRoleXmlBuilder = organisationRoleXmlBuilder;
+        }
 
         /// <summary>
         ///     Build <see cref="OrganisationSchemeType" /> from <paramref name="dataProviderSchemeBean" />.

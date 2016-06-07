@@ -47,13 +47,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The _report structure XML builder
         /// </summary>
-        private readonly ReportStructureXmlBuilder _reportStructureXmlBuilder;
+        private readonly IBuilder<ReportStructureType, IReportStructure> _reportStructureXmlBuilder;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionXmlsBuilder" /> class.
         /// </summary>
         /// <param name="reportStructureXmlBuilder">The report structure XML builder.</param>
-        public MetadataStructureDefinitionXmlsBuilder(ReportStructureXmlBuilder reportStructureXmlBuilder)
+        public MetadataStructureDefinitionXmlsBuilder(IBuilder<ReportStructureType, IReportStructure> reportStructureXmlBuilder)
         {
             this._reportStructureXmlBuilder = reportStructureXmlBuilder ?? new ReportStructureXmlBuilder();
         }
