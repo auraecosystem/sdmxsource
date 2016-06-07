@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     using Xml.Schema.Linq;
 
@@ -60,21 +61,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
          where TXmlTypeContainer : XTypedElement, new()
          where TSdmxObject : IMaintainableObject
         {
-            if (sdmxObjects.Count > 0)
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            if (addMethod == null)
+            {
+                throw new ArgumentNullException("addMethod");
+            }
+
+            if (sdmxObjects != null && sdmxObjects.Count > 0)
             {
                 var xmlTypeContainer = new TXmlTypeContainer();
                 foreach (var sdmxObject in sdmxObjects)
                 {
-                    var xmlType = builderFactory.GetCategorisedBuilder<TXmlType, TSdmxObject>().Build(sdmxObject, categorisationObjects);
+                    var xmlType = builderFactory.GetCategorisedBuilder<TXmlType, TSdmxObject>().Build(sdmxObject, GetCategorisations(sdmxObject, categorisationObjects));
                     addMethod(xmlTypeContainer, xmlType);
                 }
+
+                return xmlTypeContainer;
             }
 
             return null;
         }
 
         /// <summary>
-        /// Builds the specified SDMX objects.
+        /// Builds the XML Type container the specified SDMX objects.
         /// </summary>
         /// <typeparam name="TXmlTypeContainer">The type of the XML type container.</typeparam>
         /// <typeparam name="TXmlType">The type of the XML type.</typeparam>
@@ -82,21 +95,121 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
         /// <param name="sdmxObjects">The SDMX objects.</param>
         /// <param name="builderFactory">The builder factory.</param>
         /// <param name="addMethod">The add method.</param>
-        /// <returns>An instance of the type <typeparamref name="TXmlTypeContainer"/></returns>
+        /// <returns>
+        /// An instance of the type <typeparamref name="TXmlTypeContainer" />
+        /// </returns>
+        /// <exception cref="System.ArgumentNullException">
+        /// builderFactory
+        /// or
+        /// addMethod
+        /// </exception>
         public static TXmlTypeContainer Build<TXmlTypeContainer, TXmlType, TSdmxObject>(this ISet<TSdmxObject> sdmxObjects, IBuilderFactory builderFactory, Action<TXmlTypeContainer, TXmlType> addMethod) where TXmlTypeContainer : XTypedElement, new()
+            where TSdmxObject : IMaintainableObject
+        {
+            return Build(sdmxObjects, null, builderFactory, addMethod);
+        }
+
+        /// <summary>
+        /// Builds the XML Type container the specified SDMX objects.
+        /// </summary>
+        /// <typeparam name="TXmlTypeContainer">The type of the XML type container.</typeparam>
+        /// <typeparam name="TXmlType">The type of the XML type.</typeparam>
+        /// <typeparam name="TSdmxObject">The type of the SDMX object.</typeparam>
+        /// <param name="sdmxObjects">The SDMX objects.</param>
+        /// <param name="xmlTypeContainer">The XML type container.</param>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <param name="addMethod">The add method.</param>
+        /// <returns>
+        /// An instance of the type <typeparamref name="TXmlTypeContainer" />
+        /// </returns>
+        /// <exception cref="System.ArgumentNullException">
+        /// builderFactory
+        /// or
+        /// addMethod
+        /// </exception>
+        public static TXmlTypeContainer Build<TXmlTypeContainer, TXmlType, TSdmxObject>(this ISet<TSdmxObject> sdmxObjects, TXmlTypeContainer xmlTypeContainer, IBuilderFactory builderFactory, Action<TXmlTypeContainer, TXmlType> addMethod) where TXmlTypeContainer : XTypedElement, new()
          where TSdmxObject : IMaintainableObject
         {
-            if (sdmxObjects.Count > 0)
+            if (builderFactory == null)
             {
-                var xmlTypeContainer = new TXmlTypeContainer();
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            if (addMethod == null)
+            {
+                throw new ArgumentNullException("addMethod");
+            }
+
+            if (sdmxObjects != null && sdmxObjects.Count > 0)
+            {
+                xmlTypeContainer = xmlTypeContainer ?? new TXmlTypeContainer();
                 foreach (var sdmxObject in sdmxObjects)
                 {
-                    var xmlType = builderFactory.GetBuilder<TXmlType, TSdmxObject>().Build(sdmxObject);
+                    var xmlType = sdmxObject.Build<TXmlType, TSdmxObject>(builderFactory);
                     addMethod(xmlTypeContainer, xmlType);
                 }
+
+                return xmlTypeContainer;
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Builds XML Type from the specified factory.
+        /// </summary>
+        /// <typeparam name="TXmlType">The type of the XML type.</typeparam>
+        /// <typeparam name="TSdmxObject">The type of the SDMX object.</typeparam>
+        /// <param name="sdmxObject">The SDMX object.</param>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <returns>An instance of the type <typeparamref name="TXmlType"/></returns>
+        public static TXmlType Build<TXmlType, TSdmxObject>(this TSdmxObject sdmxObject, IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            return builderFactory.GetBuilder<TXmlType, TSdmxObject>().Build(sdmxObject);
+        }
+
+        /// <summary>
+        /// Gets the categorisations.
+        /// </summary>
+        /// <param name="maintainable">
+        /// The maintainable.
+        /// </param>
+        /// <param name="categorisations">
+        /// The categorisations.
+        /// </param>
+        /// <returns>
+        /// the set of categorisations
+        /// </returns>
+        private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
+        {
+            ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
+            if (maintainable.IsExternalReference.IsTrue)
+            {
+                return returnSet;
+            }
+
+            foreach (ICategorisationObject cat in categorisations)
+            {
+                if (cat.IsExternalReference.IsTrue)
+                {
+                    continue;
+                }
+
+                if (cat.StructureReference.TargetReference.EnumType == maintainable.StructureType.EnumType)
+                {
+                    if (MaintainableUtil<IMaintainableObject>.Match(maintainable, cat.StructureReference))
+                    {
+                        returnSet.Add(cat);
+                    }
+                }
+            }
+
+            return returnSet;
         }
     }
 }

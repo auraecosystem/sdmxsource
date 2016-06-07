@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             IBuilderFactory builderFactoryV20 = new XmlBuilderFactoryV2();
             this._structv2Builder = new XmlSerialization.V2.StructureXmlBuilder(builderFactoryV20);
-            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactoryV20);
+            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactoryV20, this._structv2Builder);
             this._structv1Builder = new StructureXmlBuilder();
             this._structV21Builder = new XmlSerialization.V21.StructureXmlBuilder();
         }

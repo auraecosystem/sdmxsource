@@ -45,7 +45,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     using Xml.Schema.Linq;
 
@@ -57,87 +56,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big number of SDMX v2.0 artefacts")]
     public class StructureXmlBuilder : IBuilder<Structure, ISdmxObjects>
     {
+        /// <summary>
+        /// The _builder factory
+        /// </summary>
         private readonly IBuilderFactory _builderFactory;
-
-        /// <summary>
-        /// The <c>AgencyScheme</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<OrganisationSchemeType, IAgencyScheme> _agnencySchemeXmlBuilder;
-
-        /// <summary>
-        /// The <c>CategoryScheme</c> XML Builder
-        /// </summary>
-        private readonly ICategorisedBuilder<CategorySchemeType, ICategorySchemeObject> _categorySchemeXmlBuilder;
-
-        /// <summary>
-        /// The <c>Codelist</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<CodeListType, ICodelistObject> _codelistXmlBuilder;
-
-        /// <summary>
-        /// The <c>ConceptScheme</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<ConceptSchemeType, IConceptSchemeObject> _conceptSchemeXmlBuilder;
-
-        /// <summary>
-        /// The <c>Concept</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<ConceptType, IConceptObject> _conceptXmlBuilder;
-
-        /// <summary>
-        /// The <c>DataConsumerScheme></c> XML Builder
-        /// </summary>
-        private readonly IBuilder<OrganisationSchemeType, IDataConsumerScheme> _dataConsumerXmlBuilder;
-
-        /// <summary>
-        /// The <c>Dataflow</c> XML Builder
-        /// </summary>
-        private readonly ICategorisedBuilder<DataflowType, IDataflowObject> _dataflowXmlBuilder;
-
-        /// <summary>
-        /// The <c>DataProviderScheme</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<OrganisationSchemeType, IDataProviderScheme> _dataProviderBuilderXmlBuilder;
-
-        /// <summary>
-        /// The <c>DataStructure</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<KeyFamilyType, IDataStructureObject> _dataStructureXmlBuilder;
-
-        /// <summary>
-        /// The <c>StructureHeader</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<HeaderType, IHeader> _headerXmlsBuilder;
-
-        /// <summary>
-        /// The <c>HierarchicalCodelist</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<HierarchicalCodelistType, IHierarchicalCodelistObject> _hierarchicalCodelistXmlBuilder;
-
-        /// <summary>
-        /// The <c>Metadataflow</c> XML Builder
-        /// </summary>
-        private readonly ICategorisedBuilder<MetadataflowType, IMetadataFlow> _metadataflowXmlBuilder;
-
-        /// <summary>
-        /// The <c>MetadataStructureDefinition</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<MetadataStructureDefinitionType, IMetadataStructureDefinitionObject> _metadataStructureDefinitionXmlsBuilder;
-
-        /// <summary>
-        /// The <c>Process</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<ProcessType, IProcessObject> _processXmlBuilder;
-
-        /// <summary>
-        /// The <c>ReportingTaxonomy</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<ReportingTaxonomyType, IReportingTaxonomyObject> _reportingTaxonomyXmlBuilder;
-
-        /// <summary>
-        /// The <c>StructureSet</c> XML Builder
-        /// </summary>
-        private readonly IBuilder<StructureSetType, IStructureSetObject> _structureSetXmlBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureXmlBuilder"/> class.
@@ -153,23 +75,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             this._builderFactory = builderFactory;
-
-            this._agnencySchemeXmlBuilder = builderFactory.GetBuilder<OrganisationSchemeType, IAgencyScheme>();
-            this._categorySchemeXmlBuilder = builderFactory.GetCategorisedBuilder<CategorySchemeType, ICategorySchemeObject>();
-            this._codelistXmlBuilder = builderFactory.GetBuilder<CodeListType, ICodelistObject>();
-            this._conceptSchemeXmlBuilder = builderFactory.GetBuilder<ConceptSchemeType, IConceptSchemeObject>();
-            this._dataConsumerXmlBuilder = builderFactory.GetBuilder<OrganisationSchemeType, IDataConsumerScheme>();
-            this._dataflowXmlBuilder = builderFactory.GetCategorisedBuilder<DataflowType, IDataflowObject>();
-            this._dataProviderBuilderXmlBuilder = builderFactory.GetBuilder<OrganisationSchemeType, IDataProviderScheme>();
-            this._dataStructureXmlBuilder = builderFactory.GetBuilder<KeyFamilyType, IDataStructureObject>();
-            this._headerXmlsBuilder = builderFactory.GetBuilder<HeaderType, IHeader>();
-            this._hierarchicalCodelistXmlBuilder = builderFactory.GetBuilder<HierarchicalCodelistType, IHierarchicalCodelistObject>();
-            this._metadataflowXmlBuilder = builderFactory.GetCategorisedBuilder<MetadataflowType, IMetadataFlow>();
-            this._metadataStructureDefinitionXmlsBuilder = builderFactory.GetBuilder<MetadataStructureDefinitionType, IMetadataStructureDefinitionObject>();
-            this._processXmlBuilder = builderFactory.GetBuilder<ProcessType, IProcessObject>();
-            this._reportingTaxonomyXmlBuilder = builderFactory.GetBuilder<ReportingTaxonomyType, IReportingTaxonomyObject>();
-            this._structureSetXmlBuilder = builderFactory.GetBuilder<StructureSetType, IStructureSetObject>();
-            this._conceptXmlBuilder = builderFactory.GetBuilder<ConceptType, IConceptObject>();
         }
 
         /// <summary>
@@ -198,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             HeaderType headerType;
             if (buildFrom.Header != null)
             {
-                headerType = this._headerXmlsBuilder.Build(buildFrom.Header);
+                headerType = this._builderFactory.GetBuilder<HeaderType, IHeader>().Build(buildFrom.Header);
                 returnType.Header = headerType;
             }
             else
@@ -213,10 +118,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             ISet<ICategorisationObject> categorisations = buildFrom.Categorisations;
 
             // GET CATEGORY SCHEMES
-            returnType.CategorySchemes = this.Build(categorisations, buildFrom.CategorySchemes);
+            var categorySchemeObjects = buildFrom.CategorySchemes;
+            returnType.CategorySchemes = this.Build(categorySchemeObjects, categorisations);
 
             // GET CODELISTS
-            ISet<ICodelistObject> codelistObjects = buildFrom.Codelists;
+            var codelistObjects = buildFrom.Codelists;
             returnType.CodeLists = this.Build(codelistObjects);
 
             // CONCEPT SCHEMES
@@ -344,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public CategorySchemeType Build(ICategorySchemeObject bean, ISet<ICategorisationObject> categorisations)
         {
-            return this._categorySchemeXmlBuilder.Build(bean, categorisations);
+            return this._builderFactory.GetCategorisedBuilder<CategorySchemeType, ICategorySchemeObject>().Build(bean, categorisations);
         }
 
         /// <summary>
@@ -358,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public CodeListType Build(ICodelistObject bean)
         {
-            return this._codelistXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<CodeListType, ICodelistObject>().Build(bean);
         }
 
         /// <summary>
@@ -372,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public ConceptSchemeType Build(IConceptSchemeObject bean)
         {
-            return this._conceptSchemeXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<ConceptSchemeType, IConceptSchemeObject>().Build(bean);
         }
 
         /// <summary>
@@ -386,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public ConceptType Build(IConceptObject bean)
         {
-            return this._conceptXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<ConceptType, IConceptObject>().Build(bean);
         }
 
         /// <summary>
@@ -403,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public DataflowType Build(IDataflowObject bean, ISet<ICategorisationObject> categorisations)
         {
-            return this._dataflowXmlBuilder.Build(bean, categorisations);
+            return this._builderFactory.GetCategorisedBuilder<DataflowType, IDataflowObject>().Build(bean, categorisations);
         }
 
         /// <summary>
@@ -417,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public HierarchicalCodelistType Build(IHierarchicalCodelistObject bean)
         {
-            return this._hierarchicalCodelistXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<HierarchicalCodelistType, IHierarchicalCodelistObject>().Build(bean);
         }
 
         /// <summary>
@@ -431,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public KeyFamilyType Build(IDataStructureObject bean)
         {
-            return this._dataStructureXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<KeyFamilyType, IDataStructureObject>().Build(bean);
         }
 
         /// <summary>
@@ -448,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public MetadataflowType Build(IMetadataFlow bean, ISet<ICategorisationObject> categorisations)
         {
-            return this._metadataflowXmlBuilder.Build(bean, categorisations);
+            return this._builderFactory.GetCategorisedBuilder<MetadataflowType, IMetadataFlow>().Build(bean, categorisations);
         }
 
         /// <summary>
@@ -462,7 +368,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public MetadataStructureDefinitionType Build(IMetadataStructureDefinitionObject bean)
         {
-            return this._metadataStructureDefinitionXmlsBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<MetadataStructureDefinitionType, IMetadataStructureDefinitionObject>().Build(bean);
         }
 
         /// <summary>
@@ -476,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public ProcessType Build(IProcessObject bean)
         {
-            return this._processXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<ProcessType, IProcessObject>().Build(bean);
         }
 
         /// <summary>
@@ -490,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public ReportingTaxonomyType Build(IReportingTaxonomyObject bean)
         {
-            return this._reportingTaxonomyXmlBuilder.Build(bean);
+            return this._builderFactory.GetBuilder<ReportingTaxonomyType, IReportingTaxonomyObject>().Build(bean);
         }
 
         /// <summary>
@@ -504,46 +410,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </returns>
         public StructureSetType Build(IStructureSetObject bean)
         {
-            return this._structureSetXmlBuilder.Build(bean);
-        }
-
-        /// <summary>
-        /// Gets the categorisations.
-        /// </summary>
-        /// <param name="maintainable">
-        /// The maintainable.
-        /// </param>
-        /// <param name="categorisations">
-        /// The categorisations.
-        /// </param>
-        /// <returns>
-        /// the set of categorisations
-        /// </returns>
-        private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
-        {
-            ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
-            if (maintainable.IsExternalReference.IsTrue)
-            {
-                return returnSet;
-            }
-
-            foreach (ICategorisationObject cat in categorisations)
-            {
-                if (cat.IsExternalReference.IsTrue)
-                {
-                    continue;
-                }
-
-                if (cat.StructureReference.TargetReference.EnumType == maintainable.StructureType.EnumType)
-                {
-                    if (MaintainableUtil<IMaintainableObject>.Match(maintainable, cat.StructureReference))
-                    {
-                        returnSet.Add(cat);
-                    }
-                }
-            }
-
-            return returnSet;
+            return this._builderFactory.GetBuilder<StructureSetType, IStructureSetObject>().Build(bean);
         }
 
         /// <summary>
@@ -555,21 +422,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="ReportingTaxonomiesType"/>.
         /// </returns>
-        private ReportingTaxonomiesType Build(ISet<IReportingTaxonomyObject> reportingTaxonomyObjects)
+        internal ReportingTaxonomiesType Build(ISet<IReportingTaxonomyObject> reportingTaxonomyObjects)
         {
-            if (reportingTaxonomyObjects.Count > 0)
-            {
-                var reportingTaxonomiesType = new ReportingTaxonomiesType();
-
-                foreach (IReportingTaxonomyObject currentBean9 in reportingTaxonomyObjects)
-                {
-                    reportingTaxonomiesType.ReportingTaxonomy.Add(this.Build(currentBean9));
-                }
-
-                return reportingTaxonomiesType;
-            }
-
-            return null;
+            return reportingTaxonomyObjects.Build<ReportingTaxonomiesType, ReportingTaxonomyType, IReportingTaxonomyObject>(this._builderFactory, (type, xmlType) => type.ReportingTaxonomy.Add(xmlType));
         }
 
         /// <summary>
@@ -581,21 +436,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="StructureSetsType"/>.
         /// </returns>
-        private StructureSetsType Build(ISet<IStructureSetObject> structureSetObjects)
+        internal StructureSetsType Build(ISet<IStructureSetObject> structureSetObjects)
         {
-            if (structureSetObjects.Count > 0)
-            {
-                var structureSetsType = new StructureSetsType();
-
-                foreach (IStructureSetObject currentBean8 in structureSetObjects)
-                {
-                    structureSetsType.StructureSet.Add(this.Build(currentBean8));
-                }
-
-                return structureSetsType;
-            }
-
-            return null;
+            return structureSetObjects.Build<StructureSetsType, StructureSetType, IStructureSetObject>(this._builderFactory, (type, xmlType) => type.StructureSet.Add(xmlType));
         }
 
         /// <summary>
@@ -607,21 +450,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="ProcessesType"/>.
         /// </returns>
-        private ProcessesType Build(ISet<IProcessObject> processObjects)
+        internal ProcessesType Build(ISet<IProcessObject> processObjects)
         {
-            if (processObjects.Count > 0)
-            {
-                var processesType = new ProcessesType();
-
-                foreach (IProcessObject currentBean7 in processObjects)
-                {
-                    processesType.Process.Add(this.Build(currentBean7));
-                }
-
-                return processesType;
-            }
-
-            return null;
+            return processObjects.Build<ProcessesType, ProcessType, IProcessObject>(this._builderFactory, (type, xmlType) => type.Process.Add(xmlType));
         }
 
         /// <summary>
@@ -633,21 +464,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="MetadataStructureDefinitionsType"/>.
         /// </returns>
-        private MetadataStructureDefinitionsType Build(ISet<IMetadataStructureDefinitionObject> metadataStructureDefinitionObjects)
+        internal MetadataStructureDefinitionsType Build(ISet<IMetadataStructureDefinitionObject> metadataStructureDefinitionObjects)
         {
-            if (metadataStructureDefinitionObjects.Count > 0)
-            {
-                var msdsType = new MetadataStructureDefinitionsType();
-
-                foreach (IMetadataStructureDefinitionObject currentBean3 in metadataStructureDefinitionObjects)
-                {
-                    msdsType.MetadataStructureDefinition.Add(this.Build(currentBean3));
-                }
-
-                return msdsType;
-            }
-
-            return null;
+            return metadataStructureDefinitionObjects.Build<MetadataStructureDefinitionsType, MetadataStructureDefinitionType, IMetadataStructureDefinitionObject>(
+                this._builderFactory,
+                (type, xmlType) => type.MetadataStructureDefinition.Add(xmlType));
         }
 
         /// <summary>
@@ -662,22 +483,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="MetadataflowsType"/>.
         /// </returns>
-        private MetadataflowsType Build(ISet<IMetadataFlow> metadataFlows, ISet<ICategorisationObject> categorisations)
+        internal MetadataflowsType Build(ISet<IMetadataFlow> metadataFlows, ISet<ICategorisationObject> categorisations)
         {
-            if (metadataFlows.Count > 0)
-            {
-                var metadataflowsType = new MetadataflowsType();
-
-                /* foreach */
-                foreach (IMetadataFlow currentBean2 in metadataFlows)
-                {
-                    metadataflowsType.Metadataflow.Add(this.Build(currentBean2, GetCategorisations(currentBean2, categorisations)));
-                }
-
-                return metadataflowsType;
-            }
-
-            return null;
+            return metadataFlows.BuildCategorised<MetadataflowsType, MetadataflowType, IMetadataFlow>(this._builderFactory, categorisations, (type, xmlType) => type.Metadataflow.Add(xmlType));
         }
 
         /// <summary>
@@ -689,21 +497,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="KeyFamiliesType"/>.
         /// </returns>
-        private KeyFamiliesType Build(ISet<IDataStructureObject> dataStructureObjects)
+        internal KeyFamiliesType Build(ISet<IDataStructureObject> dataStructureObjects)
         {
-            if (dataStructureObjects.Count > 0)
-            {
-                var keyFamiliesType = new KeyFamiliesType();
-
-                foreach (IDataStructureObject currentBean1 in dataStructureObjects)
-                {
-                    keyFamiliesType.KeyFamily.Add(this.Build(currentBean1));
-                }
-
-                return keyFamiliesType;
-            }
-
-            return null;
+            return dataStructureObjects.Build<KeyFamiliesType, KeyFamilyType, IDataStructureObject>(this._builderFactory, (type, xmlType) => type.KeyFamily.Add(xmlType));
         }
 
         /// <summary>
@@ -715,21 +511,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="HierarchicalCodelistsType"/>.
         /// </returns>
-        private HierarchicalCodelistsType Build(ISet<IHierarchicalCodelistObject> hierarchicalCodelistObjects)
+        internal HierarchicalCodelistsType Build(ISet<IHierarchicalCodelistObject> hierarchicalCodelistObjects)
         {
-            if (hierarchicalCodelistObjects.Count > 0)
-            {
-                var hierarchicalCodelistsType = new HierarchicalCodelistsType();
-
-                foreach (IHierarchicalCodelistObject currentBean0 in hierarchicalCodelistObjects)
-                {
-                    hierarchicalCodelistsType.HierarchicalCodelist.Add(this.Build(currentBean0));
-                }
-
-                return hierarchicalCodelistsType;
-            }
-
-            return null;
+            return hierarchicalCodelistObjects.Build<HierarchicalCodelistsType, HierarchicalCodelistType, IHierarchicalCodelistObject>(this._builderFactory, (type, xmlType) => type.HierarchicalCodelist.Add(xmlType));
         }
 
         /// <summary>
@@ -744,22 +528,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="DataflowsType"/>.
         /// </returns>
-        private DataflowsType Build(ISet<IDataflowObject> dataflowObjects, ISet<ICategorisationObject> categorisations)
+        internal DataflowsType Build(ISet<IDataflowObject> dataflowObjects, ISet<ICategorisationObject> categorisations)
         {
-            if (dataflowObjects.Count > 0)
-            {
-                var dataflowsType = new DataflowsType();
-
-                /* foreach */
-                foreach (IDataflowObject currentBean in dataflowObjects)
-                {
-                    dataflowsType.Dataflow.Add(this.Build(currentBean, GetCategorisations(currentBean, categorisations)));
-                }
-
-                return dataflowsType;
-            }
-
-            return null;
+            return dataflowObjects.BuildCategorised<DataflowsType, DataflowType, IDataflowObject>(this._builderFactory, categorisations, (type, xmlType) => type.Dataflow.Add(xmlType));
         }
 
         /// <summary>
@@ -771,21 +542,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="ConceptsType"/>.
         /// </returns>
-        private ConceptsType Build(ISet<IConceptSchemeObject> conceptSchemeObjects)
+        internal ConceptsType Build(ISet<IConceptSchemeObject> conceptSchemeObjects)
         {
-            if (conceptSchemeObjects.Count > 0)
-            {
-                var conceptsType = new ConceptsType();
-
-                foreach (IConceptSchemeObject conceptSchemeBean in conceptSchemeObjects)
-                {
-                    conceptsType.ConceptScheme.Add(this.Build(conceptSchemeBean));
-                }
-
-                return conceptsType;
-            }
-
-            return null;
+            return conceptSchemeObjects.Build<ConceptsType, ConceptSchemeType, IConceptSchemeObject>(this._builderFactory, (type, xmlType) => type.ConceptScheme.Add(xmlType));
         }
 
         /// <summary>
@@ -795,63 +554,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// The codelist objects.
         /// </param>
         /// <returns>
-        /// The <see cref="CodeListsType"/>
+        /// The <see cref="CodeListsType"/>.
         /// </returns>
-        private CodeListsType Build(ISet<ICodelistObject> codelistObjects)
+        internal CodeListsType Build(ISet<ICodelistObject> codelistObjects)
         {
-            if (codelistObjects.Count > 0)
-            {
-                var codeListsType = new CodeListsType();
-
-                foreach (ICodelistObject codelistBean in codelistObjects)
-                {
-                    codeListsType.CodeList.Add(this.Build(codelistBean));
-                }
-
-                return codeListsType;
-            }
-
-            return null;
+            return codelistObjects.Build<CodeListsType, CodeListType, ICodelistObject>(this._builderFactory, (type, xmlType) => type.CodeList.Add(xmlType));
         }
 
         /// <summary>
-        /// Builds the specified build from.
+        /// Builds the specified category scheme objects.
         /// </summary>
-        /// <param name="categorisations">The categorisations.</param>
         /// <param name="categorySchemeObjects">The category scheme objects.</param>
+        /// <param name="categorisations">The categorisations.</param>
         /// <returns>
         /// The <see cref="CategorySchemesType" />.
         /// </returns>
-        private CategorySchemesType Build(ISet<ICategorisationObject> categorisations, ISet<ICategorySchemeObject> categorySchemeObjects)
+        internal CategorySchemesType Build(ISet<ICategorySchemeObject> categorySchemeObjects, ISet<ICategorisationObject> categorisations)
         {
-            if (categorySchemeObjects.Count > 0)
-            {
-                var catSchemesType = new CategorySchemesType();
-
-                foreach (ICategorySchemeObject cateogrySchemeBean in categorySchemeObjects)
-                {
-                    ISet<ICategorisationObject> matchingCategorisations = new HashSet<ICategorisationObject>();
-
-                    foreach (ICategorisationObject cat in categorisations)
-                    {
-                        if (cat.IsExternalReference.IsTrue)
-                        {
-                            continue;
-                        }
-
-                        if (MaintainableUtil<ICategorySchemeObject>.Match(cateogrySchemeBean, cat.CategoryReference))
-                        {
-                            matchingCategorisations.Add(cat);
-                        }
-                    }
-
-                    catSchemesType.CategoryScheme.Add(this.Build(cateogrySchemeBean, categorisations));
-                }
-
-                return catSchemesType;
-            }
-
-            return null;
+            return categorySchemeObjects.BuildCategorised<CategorySchemesType, CategorySchemeType, ICategorySchemeObject>(this._builderFactory, categorisations, (type, xmlType) => type.CategoryScheme.Add(xmlType));
         }
 
         /// <summary>
@@ -866,7 +586,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         /// The <see cref="OrganisationSchemesType"/>.
         /// </returns>
-        private OrganisationSchemesType BuildOrganisationSchemes(ISdmxObjects buildFrom)
+        internal OrganisationSchemesType BuildOrganisationSchemes(ISdmxObjects buildFrom)
         {
             ISet<IOrganisationUnitSchemeObject> organisationUnitSchemeObjects = buildFrom.OrganisationUnitSchemes;
             if (organisationUnitSchemeObjects.Count > 0)
@@ -874,51 +594,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 throw new SdmxNotImplementedException(ExceptionCode.Unsupported, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).StructureType);
             }
 
-            OrganisationSchemesType orgSchemesType = null;
-
             // AGENCY SCHEMES
-            ISet<IAgencyScheme> agenciesSchemes = buildFrom.AgenciesSchemes;
-            if (agenciesSchemes.Count > 0)
-            {
-                orgSchemesType = new OrganisationSchemesType();
-
-                foreach (IAgencyScheme currentBean4 in agenciesSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._agnencySchemeXmlBuilder.Build(currentBean4));
-                }
-            }
+            OrganisationSchemesType orgSchemesType = buildFrom.AgenciesSchemes.Build<OrganisationSchemesType, OrganisationSchemeType, IAgencyScheme>(this._builderFactory, this.AddXmlObjectToContainer);
 
             // DATA CONSUMER SCHEMES
-            ISet<IDataConsumerScheme> dataConsumerSchemes = buildFrom.DataConsumerSchemes;
-            if (dataConsumerSchemes.Count > 0)
-            {
-                if (orgSchemesType == null)
-                {
-                    orgSchemesType = new OrganisationSchemesType();
-                }
-
-                foreach (IDataConsumerScheme currentBean5 in dataConsumerSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._dataConsumerXmlBuilder.Build(currentBean5));
-                }
-            }
+            orgSchemesType = buildFrom.DataConsumerSchemes.Build<OrganisationSchemesType, OrganisationSchemeType, IDataConsumerScheme>(orgSchemesType, this._builderFactory, this.AddXmlObjectToContainer);
 
             // DATA PROVIDER SCHEMES
-            ISet<IDataProviderScheme> dataProviderSchemes = buildFrom.DataProviderSchemes;
-            if (dataProviderSchemes.Count > 0)
-            {
-                if (orgSchemesType == null)
-                {
-                    orgSchemesType = new OrganisationSchemesType();
-                }
-
-                foreach (IDataProviderScheme currentBean6 in dataProviderSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._dataProviderBuilderXmlBuilder.Build(currentBean6));
-                }
-            }
+            orgSchemesType = buildFrom.DataProviderSchemes.Build<OrganisationSchemesType, OrganisationSchemeType, IDataProviderScheme>(orgSchemesType, this._builderFactory, this.AddXmlObjectToContainer);
 
             return orgSchemesType;
+        }
+
+        /// <summary>
+        /// Adds the XML object to container.
+        /// </summary>
+        /// <param name="container">
+        /// The container.
+        /// </param>
+        /// <param name="xmlObject">
+        /// The XML object.
+        /// </param>
+        private void AddXmlObjectToContainer(OrganisationSchemesType container, OrganisationSchemeType xmlObject)
+        {
+            container.OrganisationScheme.Add(xmlObject);
         }
     }
 }

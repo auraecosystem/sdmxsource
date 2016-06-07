@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         {
             builderFactory = builderFactory ?? new XmlBuilderFactoryV2();
             this._structureXmlBuilderBean = new StructureXmlBuilder(builderFactory);
-            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactory);
+            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactory, this._structureXmlBuilderBean);
         }
 
         /// <summary>
