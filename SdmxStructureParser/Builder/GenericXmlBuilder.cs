@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
@@ -185,12 +186,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder
         /// <returns>
         /// the set of categorisations
         /// </returns>
-        private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
+        private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, ISet<ICategorisationObject> categorisations)
         {
             ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
             if (maintainable.IsExternalReference.IsTrue)
             {
                 return returnSet;
+            }
+
+            if (maintainable.StructureType == SdmxStructureEnumType.CategoryScheme)
+            {
+                return categorisations;
             }
 
             foreach (ICategorisationObject cat in categorisations)
