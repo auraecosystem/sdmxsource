@@ -21,11 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
@@ -40,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     /// In Memory Sdmx Super Object Retrieval Manager
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.BaseSdmxObjectRetrievalManager" />
-    public class InMemorySdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager
+    public class InMemorySdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager, ISdmxSuperObjectRetrievalManager
     {
         /// <summary>
         /// The _super objects
@@ -70,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// Ref is missing AgencyId
         /// or
         /// Ref is missing Id</exception>
-        public ICategorySchemeSuperObject GetCategorySchemeSuperBean(IMaintainableRefObject maintainableRef)
+        public ICategorySchemeSuperObject GetCategorySchemeSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (ICategorySchemeSuperObject)SuperObjectRefUtil<ICategorySchemeSuperObject>.ResolveReference(this._superObjects.CategorySchemes, maintainableRef);
         }
@@ -80,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{ICategorySchemeSuperObject}" /></returns>
-        public ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<ICategorySchemeSuperObject>().ResolveReferences(this._superObjects.CategorySchemes, maintainableRef);
         }
@@ -90,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ICodelistSuperObject" /></returns>
-        public ICodelistSuperObject GetCodelistSuperBean(IMaintainableRefObject maintainableRef)
+        public ICodelistSuperObject GetCodelistSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (ICodelistSuperObject)SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.Codelists, maintainableRef);
         }
@@ -100,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{ICodelistSuperObject}" />.</returns>
-        public ISet<ICodelistSuperObject> GetCodelistSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<ICodelistSuperObject> GetCodelistSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<ICodelistSuperObject>().ResolveReferences(this._superObjects.Codelists, maintainableRef);
         }
@@ -110,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IConceptSchemeSuperObject" />.</returns>
-        public IConceptSchemeSuperObject GetConceptSchemeSuperBean(IMaintainableRefObject maintainableRef)
+        public IConceptSchemeSuperObject GetConceptSchemeSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (IConceptSchemeSuperObject)SuperObjectRefUtil<ICodelistSuperObject>.ResolveReference(this._superObjects.ConceptSchemes, maintainableRef);
         }
@@ -120,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IConceptSchemeSuperObject}" />.</returns>
-        public ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<IConceptSchemeSuperObject>().ResolveReferences(this._superObjects.ConceptSchemes, maintainableRef);
         }
@@ -130,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IDataflowSuperObject" />.</returns>
-        public IDataflowSuperObject GetDataflowSuperBean(IMaintainableRefObject maintainableRef)
+        public IDataflowSuperObject GetDataflowSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (IDataflowSuperObject)SuperObjectRefUtil<IDataflowSuperObject>.ResolveReference(this._superObjects.Dataflows, maintainableRef);
         }
@@ -140,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IDataflowSuperObject}" />.</returns>
-        public ISet<IDataflowSuperObject> GetDataflowSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<IDataflowSuperObject> GetDataflowSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<IDataflowSuperObject>().ResolveReferences(this._superObjects.Dataflows, maintainableRef);
         }
@@ -150,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IDataStructureSuperObject" />.</returns>
-        public IDataStructureSuperObject GetDataStructureSuperBean(IMaintainableRefObject maintainableRef)
+        public IDataStructureSuperObject GetDataStructureSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (IDataStructureSuperObject)SuperObjectRefUtil<IDataStructureSuperObject>.ResolveReference(this._superObjects.DataStructures, maintainableRef);
         }
@@ -160,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IDataStructureSuperObject}" />.</returns>
-        public ISet<IDataStructureSuperObject> GetDataStructureSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<IDataStructureSuperObject> GetDataStructureSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<IDataStructureSuperObject>().ResolveReferences(this._superObjects.DataStructures, maintainableRef);
         }
@@ -170,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IHierarchicalCodelistSuperObject" />.</returns>
-        public IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperBean(IMaintainableRefObject maintainableRef)
+        public IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (IHierarchicalCodelistSuperObject)SuperObjectRefUtil<IHierarchicalCodelistSuperObject>.ResolveReference(this._superObjects.HierarchicalCodelists, maintainableRef);
         }
@@ -180,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IHierarchicalCodelistSuperObject}" />.</returns>
-        public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<IHierarchicalCodelistSuperObject>().ResolveReferences(this._superObjects.HierarchicalCodelists, maintainableRef);
         }
@@ -190,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IProvisionAgreementSuperObject" />.</returns>
-        public IProvisionAgreementSuperObject GetProvisionAgreementSuperBean(IMaintainableRefObject maintainableRef)
+        public IProvisionAgreementSuperObject GetProvisionAgreementSuperObject(IMaintainableRefObject maintainableRef)
         {
             return (IProvisionAgreementSuperObject)SuperObjectRefUtil<IProvisionAgreementSuperObject>.ResolveReference(this._superObjects.Provisions, maintainableRef);
         }
@@ -200,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IProvisionAgreementSuperObject}" />.</returns>
-        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperBeans(IMaintainableRefObject maintainableRef)
+        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return new SuperObjectRefUtil<IProvisionAgreementSuperObject>().ResolveReferences(this._superObjects.Provisions, maintainableRef);
         }

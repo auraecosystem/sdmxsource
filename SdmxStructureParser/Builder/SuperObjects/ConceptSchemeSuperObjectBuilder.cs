@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 {
                     var codelistRef = conceptObject.CoreRepresentation.Representation;
 
-                    var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperBean(codelistRef);
+                    var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperObject(codelistRef);
                     if (codelistSuperBean == null)
                     {
                         if (retrievalManager != null)

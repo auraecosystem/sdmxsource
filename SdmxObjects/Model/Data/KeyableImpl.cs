@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
@@ -475,7 +476,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual IKeyValue GetAttribute(string concept)
         {
-            return this._attributeMap[concept];
+            IKeyValue ret;
+
+            this._attributeMap.TryGetValue(concept, out ret);
+
+            return ret;
         }
 
         /// <summary>
@@ -484,6 +489,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
+            // TODO fix this non-readonly field in GetHash.
             if (this._uniqueId == null)
             {
                 this.GenerateUniqueId();

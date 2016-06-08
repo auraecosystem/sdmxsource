@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///     The observation impl.
+    ///     The observation implementation.
     /// </summary>
     public class ObservationImpl : IObservation
     {
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="obsValue">The obs value 1.</param>
         /// <param name="attributes">The attributes 2.</param>
         /// <param name="crossSectionValue">The cross section value 3.</param>
-        /// <param name="annotations">The annotaions.</param>
+        /// <param name="annotations">The annotations.</param>
         /// <exception cref="ArgumentException">Series Key can not be null</exception>
         public ObservationImpl(
             IKeyable seriesKey, 
@@ -390,7 +390,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual IKeyValue GetAttribute(string concept)
         {
-            return this._attributeMap[concept];
+            IKeyValue ret;
+
+            if (this._attributeMap.TryGetValue(concept, out ret))
+            {
+                return ret;
+            }
+
+            return null;
         }
 
         /// <summary>
