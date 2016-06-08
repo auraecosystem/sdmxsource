@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
@@ -39,6 +41,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
+        private readonly ISdmxSuperObjectRetrievalManager _sdmxSuperObjectRetrievalManager;
+
+        /// <summary>
+        /// 
+        /// </summary>
         private Encoding _encoding;
 
         /// <summary>
@@ -49,12 +56,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
         /// </summary>
+        /// <param name="sdmxSuperObjectRetrievalManager"></param>
         /// <param name="dataType">Type of the data.</param>
         /// <param name="encoding">Encoding of the data.</param>
         /// <param name="languages">A list of <c>CultureInfo</c>.</param>
         /// <exception cref="ArgumentException">Encoding can not be null for SdmxJsonDataFormat.</exception>
         /// <exception cref="ArgumentException">Languages can not be null for SdmxJsonDataFormat.</exception>
-        public SdmxJsonDataFormat(DataType dataType, Encoding encoding, IEnumerable<CultureInfo> languages)
+        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, IEnumerable<CultureInfo> languages)
             : base(dataType)
         {
             if (encoding == null)
@@ -67,8 +75,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentException("Languages can not be null for SdmxJsonDataFormat");
             }
 
+            this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
             this._encoding = encoding;
             this._languages = languages;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager
+        {
+            get
+            {
+                return this._sdmxSuperObjectRetrievalManager;
+            }
         }
 
         /// <summary>
