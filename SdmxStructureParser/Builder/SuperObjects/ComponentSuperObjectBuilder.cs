@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
                 _log.Debug("get codelist super bean : " + codelistRef);
 
-                var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperBean(codelistRef);
+                var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperObject(codelistRef);
                 if (codelistSuperBean == null)
                 {
                     var codelistBean = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             var conceptId = conceptRef.ChildReference.Id;
 
             // Return an existing super bean if you have one
-            var superBean = superBeanRetrievalManager.GetConceptSchemeSuperBean(conceptRef);
+            var superBean = superBeanRetrievalManager.GetConceptSchemeSuperObject(conceptRef);
             if (superBean != null)
             {
                 _log.Debug("check existing concept scheme super bean : " + superBean.Urn);

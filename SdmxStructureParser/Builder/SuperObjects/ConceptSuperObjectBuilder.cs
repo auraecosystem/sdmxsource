@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
                 _log.Debug("get codelist super bean : " + codelistRef);
 
-                codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperBean(codelistRef);
+                codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperObject(codelistRef);
                 if (codelistSuperBean == null)
                 {
                     _log.Debug("no existing super bean found build new : " + codelistRef);
