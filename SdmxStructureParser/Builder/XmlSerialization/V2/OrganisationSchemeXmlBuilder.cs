@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -42,6 +43,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     The organisation role xml bean builder.
         /// </summary>
         private readonly IBuilder<OrganisationType, IOrganisation> _organisationRoleXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationSchemeXmlBuilder" /> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="builderFactory" /> is null.</exception>
+        /// <remarks>Used by <see cref="XmlBuilderFactoryV2"/></remarks>
+        public OrganisationSchemeXmlBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._organisationRoleXmlBuilder = builderFactory.GetBuilder<OrganisationType, IOrganisation>();
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OrganisationSchemeXmlBuilder" /> class.
