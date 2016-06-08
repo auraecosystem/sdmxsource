@@ -933,12 +933,10 @@ namespace SdmxDataParserTests
             using (Stream writer = File.Create("test.json")) {
 
                 var superObjects = new SuperObjectsBuilder( ).Build( sdmxObjects );
-                //var x = new JsonDataWriterEngine( writer, new InMemorySdmxSuperObjectRetrievalManager2( superObjects ));
 
-                using (IDataWriterEngine dataWriter = new JsonDataWriterEngine( writer, new InMemorySdmxSuperObjectRetrievalManager2( superObjects ) ) )
-                //using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
-                //    new SdmxJsonDataFormat(fromEnum, Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}), 
-                //    writer))
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager2(superObjects), fromEnum, Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}), 
+                    writer))
                 {
                     var header = GetHeader( dataStructureObject );
 
