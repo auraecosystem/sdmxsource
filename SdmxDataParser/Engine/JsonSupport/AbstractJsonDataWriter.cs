@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport {
                 else {
                     ICodelistSuperObject codelist = component.GetCodelist( true );
 
-                    ICodeSuperObject code = codelist?.GetCodeByValue( currentCode );
+                    ICodeSuperObject code = ( codelist != null ) ? codelist.GetCodeByValue( currentCode ) : null;
 
                     if ( code != null ) {
                         id = code.Id;

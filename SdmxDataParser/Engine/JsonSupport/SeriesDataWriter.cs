@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     if ( kv == null ) {
                         kv = obs.SeriesKey.GetAttribute( attr.Id );
                     }
-                    string attrValue = kv?.Code;
+                    string attrValue = ( kv != null ) ? kv.Code : null;
 
                     if ( attrValue == null ) {
                         obsAttrs.Add( null );
@@ -357,7 +357,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 		    JsonGenerator.WriteObjectFieldStart( "attributes" );
 
 		    JsonGenerator.WriteArrayFieldStart( "dataset" );
-		    JsonGenerator.WriteEndArray(); //End dataset array
+            JsonGenerator.WriteEndArray(); //End dataset array
 
 		    JsonGenerator.WriteArrayFieldStart("series");
 		    foreach ( IAttributeObject dimension in Dsd.GetSeriesAttributes( DimensionAtObservation ) ) {
@@ -374,19 +374,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 		    _log.Debug("[observation]");
 		    JsonGenerator.WriteArrayFieldStart("observation");
 
-            //TODO: what exactly should to be written here?
-            //foreach ( IAttributeSuperObject anAttr in CurrentDsdSuperObject.Attributes ) {
-            // IList<IAttributeSuperObject> seriesAttributes = CurrentDsdSuperObject.SeriesAttributes;
-
-            //          foreach ( IAttributeSuperObject seriesAttr in seriesAttributes ) {
-            //  if ( !anAttr.Id.Equals( seriesAttr.Id ) ) {
-            //                  WriteComponent( anAttr, -1);
-            //  }
-            // }
-            //}
-            //TODO: pontential fix of the commented section:
-            foreach( IAttributeSuperObject anAttr in CurrentDsdSuperObject.Attributes.Except( CurrentDsdSuperObject.SeriesAttributes ) ) { 
-                WriteComponent( anAttr, -1 );
+            foreach ( IAttributeObject attr in Dsd.GetObservationAttributes( DimensionAtObservation ) ) {
+                IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
+                if ( superAttr != null )
+                    WriteComponent( superAttr, -1 );
             }
 
             _log.Debug("[/observation]");

@@ -137,26 +137,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             // The header will be written by the JSON DataWriterEngines before the first Dataset is written
         }
 
-        //public void WriteHeader(IHeader header)
-        //{
-        //    this.CheckDisposed();
-
-        //    if (header == null)
-        //    {
-        //        throw new ArgumentNullException("header");
-        //    }
-
-        //    this._writer.WriteStartObject();
-
-        //    this._writer.WritePropertyName("header");
-        //    this._writer.WriteStartObject();
-        //    this._writer.WritePropertyName("id");
-        //    this._writer.WriteValue(header.Id);
-        //    this._writer.WriteEndObject();
-        //}
-
-
-
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
             try {
@@ -167,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     _headerWritten = true;
                     // Create the appropriate internal writer
                     String dimensionAtObservation = null;
-                    if ( header?.DataStructureReference != null ) {
+                    if ( header != null && header.DataStructureReference != null ) {
                         dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
                     }
 
@@ -175,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
                     }
 
-                    if ( dimensionAtObservation?.Equals( DatasetStructureReference.AllDimensions ) ?? false ) {
+                    if ( dimensionAtObservation == DatasetStructureReference.AllDimensions ) {
                         // FLAT
                         _internalWriter = new FlatDataWriter( _jsonGenerator, _superObjectRetrievalManager );
                     }
@@ -197,39 +177,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         protected void WriteDocumentHeader( )
         {
-            try {
-                string id;
-                DateTime prepared;
-                bool isTest;
+            string id;
+            DateTime prepared;
+            bool isTest;
 
-                if ( _header != null ) {
-                    id = _header.Id;
-                    prepared =  _header.Prepared.GetValueOrDefault( DateTime.Now ); //there is no option for null DateTime in C#
-                    isTest = _header.Test;
-                }
-                else {
-                    id =  Guid.NewGuid().ToString();
-                    prepared = DateTime.Now;
-                    isTest = false;
-                }
-                _log.Debug( "{Header}" );
-                _jsonGenerator.WriteObjectFieldStart( "header" );
-                _jsonGenerator.WriteStringField( "id", id );
-                _jsonGenerator.WriteStringField( "prepared", DateUtil.FormatDate( prepared, TimeFormatEnumType.DateTime) );
-                _jsonGenerator.WriteBooleanField( "test", isTest );
-
-                WriteSender( );
-                WriteReceiver( );
-                //			writeLinks();
-
-                _jsonGenerator.WriteEndObject( );
-                _log.Debug( "{/Header}" );
-
-                _headerWritten = true;
+            if ( _header != null ) {
+                id = _header.Id;
+                prepared =  _header.Prepared.GetValueOrDefault( DateTime.Now ); //there is no option for null DateTime in C#
+                isTest = _header.Test;
             }
-            catch ( IOException e ) {
-                throw;
+            else {
+                id =  Guid.NewGuid().ToString();
+                prepared = DateTime.Now;
+                isTest = false;
             }
+            _log.Debug( "{Header}" );
+            _jsonGenerator.WriteObjectFieldStart( "header" );
+            _jsonGenerator.WriteStringField( "id", id );
+            _jsonGenerator.WriteStringField( "prepared", DateUtil.FormatDate( prepared, TimeFormatEnumType.DateTime) );
+            _jsonGenerator.WriteBooleanField( "test", isTest );
+
+            WriteSender( );
+            WriteReceiver( );
+            //			writeLinks();
+
+            _jsonGenerator.WriteEndObject( );
+            _log.Debug( "{/Header}" );
+
+            _headerWritten = true;
         }
 
 

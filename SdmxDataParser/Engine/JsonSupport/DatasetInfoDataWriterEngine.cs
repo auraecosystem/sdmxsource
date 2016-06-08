@@ -32,20 +32,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         //The following is relevant for calculating index of series
 
         //To get the DSD SuperBean
-        protected ISdmxSuperObjectRetrievalManager BaseObjectRetrievalManager;
+        protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="superObjectRetrievalManager"></param>
         /// <exception cref="ArgumentException"></exception>
-        public DatasetInfoDataWriterEngine( ISdmxSuperObjectRetrievalManager baseObjectRetrievalManager ) : base( null )
+        public DatasetInfoDataWriterEngine( ISdmxSuperObjectRetrievalManager superObjectRetrievalManager ) : base( null )
         {
-            if ( baseObjectRetrievalManager == null ) {
+            if ( superObjectRetrievalManager == null ) {
                 throw new ArgumentException( "Cannot construct DatasetInfoDataWriterEngine, missing required argument: ISdmxSuperObjectRetrievalManager" );
             }
             //Store Variables
-            this.BaseObjectRetrievalManager = baseObjectRetrievalManager;
+            this.SuperObjectRetrievalManager = superObjectRetrievalManager;
         }
 
         /// <summary>
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             base.StartDataset( flow, dsd, header, null ); //TODO: super.StartDataset( prov, flow, dsd, header );
 
-            CurrentDsdSuperObject = BaseObjectRetrievalManager.GetDataStructureSuperObject( dsd.AsReference.MaintainableReference );
+            CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject( dsd.AsReference.MaintainableReference );
             Flow = flow;
 
             _codesForComponentMap = new Dictionary< string, IList< string > >( );

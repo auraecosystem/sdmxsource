@@ -130,7 +130,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     if ( kv == null ) {
                         kv = obs.SeriesKey.GetAttribute( attr.Id );
                     }
-                    string attrValue = kv?.Code; 
+                    string attrValue = ( kv != null ) ? kv.Code : null;
+
                     if ( attrValue == null ) {
                         JsonGenerator.WriteNull( );
                     }

@@ -921,7 +921,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            this.ObservationAttributes.AddAll(returnList);
+            returnList.AddAll( this.ObservationAttributes );
+
             return returnList;
         }
 
