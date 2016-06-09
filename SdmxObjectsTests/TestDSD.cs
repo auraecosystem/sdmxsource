@@ -23,15 +23,23 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects
 {
+    using System.IO;
+    using System.Linq;
+
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
+    using TextType = Org.Sdmxsource.Sdmx.Api.Constants.TextType;
 
     /// <summary>
     /// Tests for DSD
@@ -39,6 +47,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
     [TestFixture]
     public class TestDSD
     {
+        /// <summary>
+        /// Tests the get observations.
+        /// </summary>
+        [Test]
+        public void TestGetObservations()
+        {
+            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
+            var dataStructureObject = sdmxObjects.DataStructures.First();
+            Assert.IsNotEmpty(dataStructureObject.GetObservationAttributes(null));
+            Assert.AreEqual(1, dataStructureObject.GetObservationAttributes(null).Count);
+            Assert.IsTrue(dataStructureObject.GetObservationAttributes(null).Any(o => o.Id.Equals("OBS_STATUS")));
+        }
+
+        /// <summary>
+        /// Tests the get observations.
+        /// </summary>
+        [Test]
+        public void TestGetObservationsWithDimensionAtObservation()
+        {
+            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
+            var dataStructureObject = sdmxObjects.DataStructures.First();
+            Assert.IsNotEmpty(dataStructureObject.GetObservationAttributes("DEMO"));
+            Assert.AreEqual(4, dataStructureObject.GetObservationAttributes("DEMO").Count);
+            Assert.IsTrue(dataStructureObject.GetObservationAttributes("DEMO").Any(o => o.Id.Equals("OBS_STATUS")));
+            Assert.IsTrue(dataStructureObject.GetObservationAttributes("DEMO").Any(o => o.Id.Equals("DECIMALS")));
+            Assert.IsTrue(dataStructureObject.GetObservationAttributes("DEMO").Any(o => o.Id.Equals("UNIT_MEASURE")));
+            Assert.IsTrue(dataStructureObject.GetObservationAttributes("DEMO").Any(o => o.Id.Equals("UNIT_MULT")));
+        }
+
         /// <summary>
         /// Tests the freq with concept role.
         /// </summary>
@@ -51,6 +90,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
             dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "FREQ");
             var immutable = BuildDataStructureObject(dimension);
             Assert.NotNull(immutable.FrequencyDimension);
+        }
+
+        /// <summary>
+        /// Tests the dimension position without position.
+        /// </summary>
+        [Test]
+        public void TestDimensionPositionWithoutPosition()
+        {
+            var structureFile = new FileInfo(@"tests\v21\demography.xml");
+            var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
+            var dataStructureObject = sdmxObjects.DataStructures.First();
+            Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[0].Id);
+            Assert.AreEqual(1, dataStructureObject.DimensionList.Dimensions[0].Position);
+
+            Assert.AreEqual("COUNTRY", dataStructureObject.DimensionList.Dimensions[1].Id);
+            Assert.AreEqual(2, dataStructureObject.DimensionList.Dimensions[1].Position);
+
+            Assert.AreEqual("SEX", dataStructureObject.DimensionList.Dimensions[2].Id);
+            Assert.AreEqual(3, dataStructureObject.DimensionList.Dimensions[2].Position);
+
+            Assert.AreEqual("DEMO", dataStructureObject.DimensionList.Dimensions[3].Id);
+            Assert.AreEqual(4, dataStructureObject.DimensionList.Dimensions[3].Position);
+        }
+
+        /// <summary>
+        /// Tests the dimension position with position.
+        /// </summary>
+        /// <remarks>This behavior is not correct. See SDMXCONV-125</remarks>
+        [Test]
+        public void TestDimensionPositionWithPosition()
+        {
+            // TODO The following tests the existing behavior. But the behavior is not correct
+            // See SDMXCONV-125
+            var structureFile = new FileInfo(@"tests\v21\demography-with-position.xml");
+            var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
+            var dataStructureObject = sdmxObjects.DataStructures.First();
+            Assert.AreEqual("DEMO", dataStructureObject.DimensionList.Dimensions[0].Id);
+            Assert.AreEqual(1, dataStructureObject.DimensionList.Dimensions[0].Position);
+
+            Assert.AreEqual("SEX", dataStructureObject.DimensionList.Dimensions[1].Id);
+            Assert.AreEqual(2, dataStructureObject.DimensionList.Dimensions[1].Position);
+
+            Assert.AreEqual("COUNTRY", dataStructureObject.DimensionList.Dimensions[2].Id);
+            Assert.AreEqual(3, dataStructureObject.DimensionList.Dimensions[2].Position);
+
+            Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[3].Id);
+            Assert.AreEqual(4, dataStructureObject.DimensionList.Dimensions[3].Position);
         }
 
         /// <summary>
