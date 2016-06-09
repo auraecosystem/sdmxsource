@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Util.Extensions
         {
             if (dictionary == null)
             {
-                throw new ArgumentNullException(nameof(dictionary));
+                throw new ArgumentNullException("dictionary");
             }
 
             TValue val;
