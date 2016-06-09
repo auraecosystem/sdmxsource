@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Runtime.CompilerServices;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
@@ -476,10 +474,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns>
         ///     The <see cref="IKeyValue" /> .
         /// </returns>
-        public virtual IKeyValue GetAttribute(string concept) {
+        public virtual IKeyValue GetAttribute(string concept)
+        {
             IKeyValue ret;
 
-            this._attributeMap.TryGetValue( concept, out ret );
+            this._attributeMap.TryGetValue(concept, out ret);
 
             return ret;
         }
@@ -490,6 +489,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
+            // TODO fix this non-readonly field in GetHash.
             if (this._uniqueId == null)
             {
                 this.GenerateUniqueId();

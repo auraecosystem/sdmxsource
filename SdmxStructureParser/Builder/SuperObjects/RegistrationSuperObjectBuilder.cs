@@ -87,9 +87,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
 
             var provRef = buildFrom.ProvisionAgreementRef;
-            IProvisionAgreementSuperObject provisionSuperBean = null;
 
-            provisionSuperBean = superBeanRetrievalManager.GetProvisionAgreementSuperBean(provRef);
+            var provisionSuperBean = superBeanRetrievalManager.GetProvisionAgreementSuperObject(provRef);
 
             if (provisionSuperBean == null)
             {

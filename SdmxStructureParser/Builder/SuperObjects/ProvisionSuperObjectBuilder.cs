@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             _log.Debug("Build provision, resolve dataflow ref: " + dataflowRef);
 
-            var dataflowSuperBean = superBeanRetrievalManager.GetDataflowSuperBean(dataflowRef);
+            var dataflowSuperBean = superBeanRetrievalManager.GetDataflowSuperObject(dataflowRef);
 
             if (dataflowSuperBean == null)
             {

@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             _log.Debug("Build Dataflow SuperBean. Get DSD Superbean :" + dsdRef);
 
-            var superBean = superBeanRetrievalManager.GetDataStructureSuperBean(dsdRef);
+            var superBean = superBeanRetrievalManager.GetDataStructureSuperObject(dsdRef);
 
             if (superBean == null)
             {
