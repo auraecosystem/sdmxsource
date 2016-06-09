@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="GenericDataWriterEngine.cs" company="EUROSTAT">
+// <copyright file="JsoncDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
@@ -21,17 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using System.Linq;
-using System.Runtime.CompilerServices;
-using log4net;
-using Org.Sdmxsource.Json;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-using Org.Sdmxsource.Sdmx.Util.Date;
-using Org.Sdmxsource.Util;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
@@ -40,24 +29,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using System.IO;
     using System.Text;
 
-    using Newtonsoft.Json;
+    using log4net;
+
+    using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     This class is responsible for writing SDMX-JSON data messages.
     /// </summary>
     public class JsonDataWriterEngine : IDataWriterEngine
     {
-        private static readonly ILog _log = LogManager.GetLogger( System.Reflection.MethodBase.GetCurrentMethod( ).DeclaringType );
+        private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-	    private DatasetInfoDataWriterEngine _internalWriter;
-        private Stream _outStream;
-	    private IHeader  _header;
+        private DatasetInfoDataWriterEngine _internalWriter;
+        private IHeader _header;
         private bool _headerWritten = false;
         private ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
         private JsonGenerator _jsonGenerator;
@@ -78,18 +72,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private readonly bool _closeJsonWriter;
 
 
-        public JsonDataWriterEngine( Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager )
+        public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager)
         {
-            this._outStream = outStream;
-
-            try {
-                _jsonGenerator = new JsonGenerator( new StreamWriter( outStream, Encoding.UTF8 ) );
-                _jsonGenerator.WriteStartObject( );//The container for the message
-            }
-            catch ( IOException e ) {
-                throw;
-            }
+            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, Encoding.UTF8));
+            this._jsonGenerator.WriteStartObject(); //The container for the message
             this._superObjectRetrievalManager = superObjectRetrievalManager;
+
             this._closeJsonWriter = true;
         }
 
@@ -128,9 +116,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         //    this._closeJsonWriter = true;
         //}
 
-
-        
-        public void WriteHeader( IHeader header )
+        public void WriteHeader(IHeader header)
         {
             this._header = header;
             // Don't attempt to write the header yet, since the internalWriter object has not been set up.
@@ -139,184 +125,199 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            try {
-                if ( !_headerWritten ) {
-                    WriteDocumentHeader( );
+            if (!_headerWritten)
+            {
+                WriteDocumentHeader();
 
-                    //End Header
-                    _headerWritten = true;
-                    // Create the appropriate internal writer
-                    String dimensionAtObservation = null;
-                    if ( header != null && header.DataStructureReference != null ) {
-                        dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
-                    }
+                //End Header
+                _headerWritten = true;
+                // Create the appropriate internal writer
+                String dimensionAtObservation = null;
 
-                    if ( !ObjectUtil.ValidString( dimensionAtObservation ) ) {
-                        dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-                    }
-
-                    if ( dimensionAtObservation == DatasetStructureReference.AllDimensions ) {
-                        // FLAT
-                        _internalWriter = new FlatDataWriter( _jsonGenerator, _superObjectRetrievalManager );
-                    }
-                    else {
-                        // SERIES
-                        _internalWriter = new SeriesDataWriter( _jsonGenerator, _superObjectRetrievalManager );
-                    }
+                if (header != null && header.DataStructureReference != null)
+                {
+                    dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
                 }
-                else {
-                    _jsonGenerator.WriteEndObject( ); //end previous dataset
+
+                if (!ObjectUtil.ValidString(dimensionAtObservation))
+                {
+                    dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+                }
+
+                if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+                {
+                    // FLAT
+                    _internalWriter = new FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager);
+                }
+                else
+                {
+                    // SERIES
+                    _internalWriter = new SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager);
                 }
             }
-            catch ( IOException e ) {
-                throw;
+            else
+            {
+                _jsonGenerator.WriteEndObject(); //end previous dataset
             }
 
-            _internalWriter.StartDataset( dataflow, dataStructure, header, annotations );
+            _internalWriter.StartDataset(dataflow, dataStructure, header, annotations);
         }
 
-        protected void WriteDocumentHeader( )
+        protected void WriteDocumentHeader()
         {
             string id;
             DateTime prepared;
             bool isTest;
 
-            if ( _header != null ) {
+            if (_header != null)
+            {
                 id = _header.Id;
-                prepared =  _header.Prepared.GetValueOrDefault( DateTime.Now ); //there is no option for null DateTime in C#
+                prepared = _header.Prepared.GetValueOrDefault(DateTime.Now);
+                    //there is no option for null DateTime in C#
                 isTest = _header.Test;
             }
-            else {
-                id =  Guid.NewGuid().ToString();
+            else
+            {
+                id = Guid.NewGuid().ToString();
                 prepared = DateTime.Now;
                 isTest = false;
             }
-            _log.Debug( "{Header}" );
-            _jsonGenerator.WriteObjectFieldStart( "header" );
-            _jsonGenerator.WriteStringField( "id", id );
-            _jsonGenerator.WriteStringField( "prepared", DateUtil.FormatDate( prepared, TimeFormatEnumType.DateTime) );
-            _jsonGenerator.WriteBooleanField( "test", isTest );
 
-            WriteSender( );
-            WriteReceiver( );
-            //			writeLinks();
+            _log.Debug("{Header}");
+            _jsonGenerator.WriteObjectFieldStart("header");
+            _jsonGenerator.WriteStringField("id", id);
+            _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            _jsonGenerator.WriteBooleanField("test", isTest);
 
-            _jsonGenerator.WriteEndObject( );
-            _log.Debug( "{/Header}" );
+            WriteSender();
+            WriteReceiver();
+            //WriteLinks();
+
+            _jsonGenerator.WriteEndObject();
+            _log.Debug("{/Header}");
 
             _headerWritten = true;
         }
 
 
-        private void WriteSender( ) {
+        private void WriteSender()
+        {
             _log.Debug("{sender}");
-		    _jsonGenerator.WriteObjectFieldStart("sender");
+            _jsonGenerator.WriteObjectFieldStart("sender");
 
-		    IParty sender = null;
-		    if ( _header != null ) {
-			    sender = _header.Sender;
-		    }
-            WriteContactDetails( sender);
+            IParty sender = null;
+            if (_header != null)
+            {
+                sender = _header.Sender;
+            }
+
+            WriteContactDetails(sender);
 
             _log.Debug("{/sender}");
-		    _jsonGenerator.WriteEndObject();
-	    }
+            _jsonGenerator.WriteEndObject();
+        }
 
-        private void WriteReceiver( ) {
-		    if ( _header == null || !ObjectUtil.ValidCollection( _header.Receiver ) ) {
-			    // Do not write receiver since it's empty
-			    return;
-		    }
+        private void WriteReceiver()
+        {
+            if (_header == null || !ObjectUtil.ValidCollection(_header.Receiver))
+            {
+                // Do not write receiver since it's empty
+                return;
+            }
 
-		    _log.Debug("{receiver}");
+            _log.Debug("{receiver}");
 
-		    _jsonGenerator.WriteObjectFieldStart( "receiver" );
+            _jsonGenerator.WriteObjectFieldStart("receiver");
 
-		    // Simply use the first receiver
-		    IParty receiver = _header.Receiver[0];
-            WriteContactDetails( receiver);
+            // Simply use the first receiver
+            IParty receiver = _header.Receiver[0];
+            WriteContactDetails(receiver);
 
             _log.Debug("{/receiver}");
-		    _jsonGenerator.WriteEndObject();
-	    }
+            _jsonGenerator.WriteEndObject();
+        }
 
-        private void WriteContactDetails( IParty partyObject ) {
+        private void WriteContactDetails(IParty partyObject)
+        {
             string senderId = "unknown";
             string senderName = "unknown";
-		    if ( partyObject != null ) {
-			    senderId = partyObject.Id;
-			    if ( ObjectUtil.ValidCollection( partyObject.Name ) ) {
-				    senderName = partyObject.Name[0].Value;
+
+            if (partyObject != null)
+            {
+                senderId = partyObject.Id;
+                if (ObjectUtil.ValidCollection(partyObject.Name))
+                {
+                    senderName = partyObject.Name[0].Value;
                 }
             }
-            _jsonGenerator.WriteStringField( "id", senderId );
-		    _jsonGenerator.WriteStringField( "name", senderName );
-	    }
 
-        private void WriteLinks( )  {
+            _jsonGenerator.WriteStringField("id", senderId);
+            _jsonGenerator.WriteStringField("name", senderName);
+        }
+
+        private void WriteLinks()
+        {
             _log.Debug("[links]");
-		    _jsonGenerator.WriteArrayFieldStart( "links" );
-		    _log.Debug("{}");
-		    _jsonGenerator.WriteStartObject();
+            _jsonGenerator.WriteArrayFieldStart("links");
+            _log.Debug("{}");
+            _jsonGenerator.WriteStartObject();
 
             //jsonGenerator.WriteStringField("href", requestURL); //commented in original Java code
-		    _jsonGenerator.WriteStringField( "rel", "request" );
-		    _jsonGenerator.WriteStringField( "title", "The Title" );
-		    _jsonGenerator.WriteStringField( "type", "text/html" );
+            _jsonGenerator.WriteStringField("rel", "request");
+            _jsonGenerator.WriteStringField("title", "The Title");
+            _jsonGenerator.WriteStringField("type", "text/html");
 
-		    _log.Debug("{/}");
-		    _jsonGenerator.WriteEndObject();
-		    _log.Debug("[/links]}");
-		    _jsonGenerator.WriteEndArray();
-	    }
+            _log.Debug("{/}");
+            _jsonGenerator.WriteEndObject();
+            _log.Debug("[/links]}");
+            _jsonGenerator.WriteEndArray();
+        }
 
 
         public void StartGroup(string groupId, params IAnnotation[] annotations)
-        { 
-            _internalWriter.StartGroup( groupId, annotations );
+        {
+            _internalWriter.StartGroup(groupId, annotations);
         }
 
-        public void WriteGroupKeyValue( string id, string valueRen )
+        public void WriteGroupKeyValue(string id, string valueRen)
         {
-            _internalWriter.WriteGroupKeyValue( id, valueRen );
+            _internalWriter.WriteGroupKeyValue(id, valueRen);
         }
 
 
         public void StartSeries(params IAnnotation[] annotations)
         {
-            _internalWriter.StartSeries( annotations );
+            _internalWriter.StartSeries(annotations);
         }
 
-        public void WriteSeriesKeyValue( string id, string valueRen ) {
-            _internalWriter.WriteSeriesKeyValue( id, valueRen );
+        public void WriteSeriesKeyValue(string id, string valueRen)
+        {
+            _internalWriter.WriteSeriesKeyValue(id, valueRen);
         }
 
         public void WriteAttributeValue(string id, string valueRen)
         {
-            _internalWriter.WriteAttributeValue( id, valueRen );
+            _internalWriter.WriteAttributeValue(id, valueRen);
         }
-
-
 
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            _internalWriter.WriteObservation( obsConceptValue, obsValue, annotations );
+            _internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
         }
 
-        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue,
-            params IAnnotation[] annotations)
+        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            _internalWriter.WriteObservation( observationConceptId, obsConceptValue, obsValue, annotations );
+            _internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
         }
 
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            _internalWriter.WriteObservation( obsTime, obsValue, sdmxSwTimeFormat, annotations );
+            _internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
         }
 
-        public void Close( params IFooterMessage[] footer )
+        public void Close(params IFooterMessage[] footer)
         {
-            this.Dispose( );
+            this.Dispose();
         }
 
         /// <summary>
@@ -341,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 if (disposable)
                 {
-                    if ( this._closeJsonWriter && _internalWriter != null)
+                    if (this._closeJsonWriter && _internalWriter != null)
                     {
                         this._internalWriter.Close();
                     }
@@ -350,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this._disposed = true;
             }
         }
-        
+
         /// <summary>
         ///     Checks the disposed.
         /// </summary>

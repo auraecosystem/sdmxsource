@@ -1,25 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-
-namespace Org.Sdmxsource.Sdmx.DataParser.Model
+﻿namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+
     public enum DataTypeRepresentationEnumType
     {
         /// <summary>
         /// 
         /// </summary>
         Flat = 0,
-        
+
         /// <summary>
         /// 
         /// </summary>
         TimeSeries = 1,
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -30,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
     /// <summary>
     /// 
     /// </summary>
-    public class DataTypeRepresentation: BaseConstantType<DataTypeRepresentationEnumType>
+    public class DataTypeRepresentation : BaseConstantType<DataTypeRepresentationEnumType>
     {
         /// <summary>
         ///     The enumeration value of this instance.
@@ -46,8 +44,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// <param name="rootNode">
         ///     The root node.
         /// </param>
-        private DataTypeRepresentation( DataTypeRepresentationEnumType node )
-            : base( node )
+        private DataTypeRepresentation(DataTypeRepresentationEnumType node)
+            : base(node)
         {
             _node = node;
         }
@@ -57,26 +55,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// </summary>
         private static readonly Dictionary<DataTypeRepresentationEnumType, DataTypeRepresentation> Instances =
             new Dictionary<DataTypeRepresentationEnumType, DataTypeRepresentation>
+            {
                 {
-                    {
-                        DataTypeRepresentationEnumType.Flat,
-                        new DataTypeRepresentation( DataTypeRepresentationEnumType.Flat )
-                    },
-                                        {
-                        DataTypeRepresentationEnumType.TimeSeries,
-                        new DataTypeRepresentation( DataTypeRepresentationEnumType.TimeSeries )
-                    },
-                    {
-                        DataTypeRepresentationEnumType.CrossSectional,
-                        new DataTypeRepresentation( DataTypeRepresentationEnumType.CrossSectional )
-                    }
-                };
+                    DataTypeRepresentationEnumType.Flat,
+                    new DataTypeRepresentation(DataTypeRepresentationEnumType.Flat)
+                },
+                {
+                    DataTypeRepresentationEnumType.TimeSeries,
+                    new DataTypeRepresentation(DataTypeRepresentationEnumType.TimeSeries)
+                },
+                {
+                    DataTypeRepresentationEnumType.CrossSectional,
+                    new DataTypeRepresentation(DataTypeRepresentationEnumType.CrossSectional)
+                }
+            };
 
         /// <summary>
         ///     Gets the instances of <see cref="DataTypeRepresentation" />
         /// </summary>
-        public static IEnumerable<DataTypeRepresentation> Values => Instances.Values;
-
+        public static IEnumerable<DataTypeRepresentation> Values
+        {
+            get { return Instances.Values; }
+        }
 
         /// <summary>
         /// 
@@ -85,20 +85,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public static DataTypeRepresentation GetDataType(string dimensionAtObservation) {
-
+        public static DataTypeRepresentation GetDataType(string dimensionAtObservation)
+        {
             DataTypeRepresentationEnumType dataType;
 
-            if ( dimensionAtObservation.Equals( DimensionObject.TimeDimensionFixedId ) ) {
+            if (dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId))
+            {
                 dataType = DataTypeRepresentationEnumType.TimeSeries;
             }
-            else if ( dimensionAtObservation.Equals( DatasetStructureReference.AllDimensions ) ) {
+            else if (dimensionAtObservation.Equals(DatasetStructureReference.AllDimensions))
+            {
                 dataType = DataTypeRepresentationEnumType.Flat;
             }
-            else 
+            else
+            {
                 dataType = DataTypeRepresentationEnumType.CrossSectional;
+            }
 
-            return GetFromEnum( dataType );
+            return GetFromEnum(dataType);
         }
 
         /// <summary>
@@ -110,10 +114,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// <returns>
         ///     the instance of <see cref="DataQueryDetail" /> mapped to <paramref name="enumType" />
         /// </returns>
-        public static DataTypeRepresentation GetFromEnum( DataTypeRepresentationEnumType enumType )
+        public static DataTypeRepresentation GetFromEnum(DataTypeRepresentationEnumType enumType)
         {
             DataTypeRepresentation output;
-            if ( Instances.TryGetValue( enumType, out output ) ) {
+
+            if (Instances.TryGetValue(enumType, out output))
+            {
                 return output;
             }
 
@@ -125,9 +131,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// </summary>
         /// <param name="enumType"></param>
         /// <returns></returns>
-        public bool Equals( DataTypeRepresentationEnumType enumType ) {
-            return _node.Equals( enumType );
+        public bool Equals(DataTypeRepresentationEnumType enumType)
+        {
+            return _node.Equals(enumType);
         }
     }
-
 }

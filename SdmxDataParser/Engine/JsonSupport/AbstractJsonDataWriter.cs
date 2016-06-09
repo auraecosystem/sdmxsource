@@ -1,55 +1,45 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using log4net;
-using log4net.Repository.Hierarchy;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
+{
+    using System.Collections.Generic;
+    using System.Text;
 
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.Data;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-using Org.Sdmxsource.Json;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Util.Date;
+    using log4net;
 
+    using Org.Sdmxsource.Json;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Util.Date;
 
-namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport {
     /// <summary>
     /// 
     /// </summary>
     public abstract class AbstractJsonDataWriter : DatasetInfoDataWriterEngine
     {
-        private static readonly ILog _log = LogManager.GetLogger( System.Reflection.MethodBase.GetCurrentMethod( ).DeclaringType );
+        private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
         protected string CurrentKey;
         protected string PrevKey;
-
-        protected Org.Sdmxsource.Json.JsonGenerator JsonGenerator;
+        protected JsonGenerator JsonGenerator;
         protected IHeader Header;
-
         protected bool HeaderWritten = false;
-
-        protected IList<IAnnotation> Annotations = new List< IAnnotation >(); 
-
+        protected IList<IAnnotation> Annotations = new List<IAnnotation>();
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="jsonGenerator"></param>
         /// <param name="superObjectRetrievalManager"></param>
-        protected AbstractJsonDataWriter( JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager ) : base( superObjectRetrievalManager) {
+        protected AbstractJsonDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager) 
+            : base(superObjectRetrievalManager)
+        {
             JsonGenerator = jsonGenerator;
         }
 
@@ -60,119 +50,140 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport {
         /// <param name="dsd"></param>
         /// <param name="header"></param>
         /// <param name="annotations"></param>
-        public override void StartDataset( IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations ) {
-            base.StartDataset( dataflow, dsd, header, annotations );
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
+        {
+            base.StartDataset(dataflow, dsd, header, annotations);
 
-            foreach ( var annotationObject in annotations ) {
-                Annotations.Add( annotationObject );
+            foreach (var annotationObject in annotations)
+            {
+                Annotations.Add(annotationObject);
             }
 
-            WriteJsonDataSet( header );
+            WriteJsonDataSet(header);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="key"></param>
-        protected override void WriteKey( IKeyable key ) {
-            base.WriteKey( key );
-            StringBuilder sb = new StringBuilder( );
+        protected override void WriteKey(IKeyable key)
+        {
+            base.WriteKey(key);
+            StringBuilder sb = new StringBuilder();
 
             string delimiter = "";
-            foreach ( IKeyValue kv in key.Key ) {
-                int currentIndex = GetReportedIndex( kv.Concept, kv.Code); 
-                sb.Append( delimiter + currentIndex );
+            foreach (IKeyValue kv in key.Key)
+            {
+                int currentIndex = GetReportedIndex(kv.Concept, kv.Code);
+                sb.Append(delimiter + currentIndex);
                 delimiter = ":";
             }
-            if ( CurrentKey != null ) {
+
+            if (CurrentKey != null)
+            {
                 PrevKey = CurrentKey;
             }
-            CurrentKey = sb.ToString( );
+
+            CurrentKey = sb.ToString();
         }
 
-        private void WriteAnnotations( ) {
-            JsonGenerator.WriteArrayFieldStart( "annotations" );
+        private void WriteAnnotations()
+        {
+            JsonGenerator.WriteArrayFieldStart("annotations");
 
-            foreach ( IAnnotation annotation in Annotations ) {
-                WriteAnnotation( annotation );
+            foreach (IAnnotation annotation in Annotations)
+            {
+                WriteAnnotation(annotation);
             }
 
-            JsonGenerator.WriteEndArray( );
+            JsonGenerator.WriteEndArray();
         }
 
-        private void WriteAnnotation( IAnnotation annotation ) {
+        private void WriteAnnotation(IAnnotation annotation)
+        {
             _log.Debug("{}");
-            JsonGenerator.WriteStartObject( );
+            JsonGenerator.WriteStartObject();
 
-            if ( annotation.Id != null ) {
-                JsonGenerator.WriteStringField( "id", annotation.Id );
+            if (annotation.Id != null)
+            {
+                JsonGenerator.WriteStringField("id", annotation.Id);
             }
 
-            if ( annotation.Title != null ) {
-                JsonGenerator.WriteStringField( "title", annotation.Title );
+            if (annotation.Title != null)
+            {
+                JsonGenerator.WriteStringField("title", annotation.Title);
             }
 
-            if ( annotation.Type != null ) {
-                JsonGenerator.WriteStringField( "type", annotation.Type );
+            if (annotation.Type != null)
+            {
+                JsonGenerator.WriteStringField("type", annotation.Type);
             }
 
-            if ( annotation.Uri != null ) {
-                JsonGenerator.WriteStringField( "uri", annotation.Uri.ToString( ) );
+            if (annotation.Uri != null)
+            {
+                JsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
-            if ( annotation.Text.Count > 0 ) {
-                IList< ITextTypeWrapper > text = annotation.Text;
-                ITextTypeWrapper defaultLocale = TextTypeUtil.GetDefaultLocale( text );
-                JsonGenerator.WriteStringField( "text", defaultLocale.Value );
+            if (annotation.Text.Count > 0)
+            {
+                IList<ITextTypeWrapper> text = annotation.Text;
+                ITextTypeWrapper defaultLocale = TextTypeUtil.GetDefaultLocale(text);
+                JsonGenerator.WriteStringField("text", defaultLocale.Value);
             }
 
-            _log.Debug( "{/}" );
-            JsonGenerator.WriteEndObject( );
+            _log.Debug("{/}");
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
         /// 
         /// </summary>
-        protected void WriteStructure( ) {
-            _log.Debug( "{structure}" );
-            JsonGenerator.WriteObjectFieldStart( "structure" );
+        protected void WriteStructure()
+        {
+            _log.Debug("{structure}");
+            JsonGenerator.WriteObjectFieldStart("structure");
             IMaintainableObject maint = Flow;
-            if ( maint == null ) {
+            if (maint == null)
+            {
                 maint = CurrentDsdSuperObject.BuiltFrom;
             }
             //JsonGenerator.WriteStringField("uri", serviceRetrievalManager.getStructureOrServiceURL(maint).getUrl().toString()); //commented in original java code
-            JsonGenerator.WriteStringField( "name", maint.Name );
-            JsonGenerator.WriteStringField( "description", maint.Description );
+            JsonGenerator.WriteStringField("name", maint.Name);
+            JsonGenerator.WriteStringField("description", maint.Description);
 
-            WriteStructureDimensions( );
-            WriteAttributes( );
-            WriteAnnotations( );
+            WriteStructureDimensions();
+            WriteAttributes();
+            WriteAnnotations();
 
-            _log.Debug( "{/structure}" );
-            JsonGenerator.WriteEndObject( );
+            _log.Debug("{/structure}");
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="datasetHeader"></param>
-        protected abstract void WriteJsonDataSet( IDatasetHeader datasetHeader );
+        protected abstract void WriteJsonDataSet(IDatasetHeader datasetHeader);
+
         /// <summary>
         /// 
         /// </summary>
-        protected abstract void WriteAttributes( );
+        protected abstract void WriteAttributes();
+
         /// <summary>
         /// 
         /// </summary>
-        protected abstract void WriteDimensionsDataset( );
+        protected abstract void WriteDimensionsDataset();
+
         /// <summary>
         /// 
         /// </summary>
-        protected abstract void WriteDimensionsSeries( );
+        protected abstract void WriteDimensionsSeries();
+
         /// <summary>
         /// 
         /// </summary>
-        protected abstract void WriteDimensionsObservation( );
+        protected abstract void WriteDimensionsObservation();
 
         /**
         * Writing the JSON section:
@@ -182,16 +193,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport {
         /// <summary>
         /// 
         /// </summary>
-        protected void WriteStructureDimensions( ) {
-            _log.Debug( "{dimensions}" );
-            JsonGenerator.WriteObjectFieldStart( "dimensions" );
+        protected void WriteStructureDimensions()
+        {
+            _log.Debug("{dimensions}");
+            JsonGenerator.WriteObjectFieldStart("dimensions");
 
-            WriteDimensionsDataset( );
-            WriteDimensionsSeries( );
-            WriteDimensionsObservation( );
+            WriteDimensionsDataset();
+            WriteDimensionsSeries();
+            WriteDimensionsObservation();
 
-            _log.Debug( "{/dimensions}" );
-            JsonGenerator.WriteEndObject( );
+            _log.Debug("{/dimensions}");
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -199,61 +211,68 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport {
         /// </summary>
         /// <param name="component"></param>
         /// <param name="position"></param>
-        protected void WriteComponent( IComponentSuperObject component, int position ) {
-            _log.Debug( "{}" );
-            JsonGenerator.WriteStartObject( ); // Start component
-            JsonGenerator.WriteStringField( "id", component.Id );
-            JsonGenerator.WriteStringField( "name", component.Concept.Name );
+        protected void WriteComponent(IComponentSuperObject component, int position)
+        {
+            _log.Debug("{}");
+            JsonGenerator.WriteStartObject(); // Start component
+            JsonGenerator.WriteStringField("id", component.Id);
+            JsonGenerator.WriteStringField("name", component.Concept.Name);
 
-            if ( position >= 0 ) {
-                JsonGenerator.WriteNumberField( "keyPosition", position );
+            if (position >= 0)
+            {
+                JsonGenerator.WriteNumberField("keyPosition", position);
             }
 
-            bool isTime = component.Id.Equals( DimensionObject.TimeDimensionFixedId );
-            if ( isTime ) {
-                JsonGenerator.WriteStringField( "role", "time" );
+            bool isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
+            if (isTime)
+            {
+                JsonGenerator.WriteStringField("role", "time");
             }
-            else {
-                JsonGenerator.WriteNullField( "role" );
+            else
+            {
+                JsonGenerator.WriteNullField("role");
             }
 
-            _log.Debug( "[values]" );
-            JsonGenerator.WriteArrayFieldStart( "values" );
-            IList< string > allCodes = GetReportedValues( component.Id );
+            _log.Debug("[values]");
+            JsonGenerator.WriteArrayFieldStart("values");
+            IList<string> allCodes = GetReportedValues(component.Id);
 
-            foreach ( string currentCode in allCodes ) {
-                _log.Debug( "{}" );
-                JsonGenerator.WriteStartObject( ); //Start code
+            foreach (string currentCode in allCodes)
+            {
+                _log.Debug("{}");
+                JsonGenerator.WriteStartObject(); //Start code
                 string id = currentCode;
                 string name = currentCode;
-                if ( isTime ) {
-                    string start = DateUtil.FormatDate( DateUtil.FormatDate( currentCode, true ), TimeFormatEnumType.DateTime );
-                    string end = DateUtil.FormatDate( DateUtil.FormatDate( currentCode, false ), TimeFormatEnumType.DateTime );
-                    JsonGenerator.WriteStringField( "start", start );
-                    JsonGenerator.WriteStringField( "end", end );
+                if (isTime)
+                {
+                    string start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
+                    string end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
+                    JsonGenerator.WriteStringField("start", start);
+                    JsonGenerator.WriteStringField("end", end);
                 }
-                else {
-                    ICodelistSuperObject codelist = component.GetCodelist( true );
+                else
+                {
+                    ICodelistSuperObject codelist = component.GetCodelist(true);
 
-                    ICodeSuperObject code = ( codelist != null ) ? codelist.GetCodeByValue( currentCode ) : null;
+                    ICodeSuperObject code = (codelist != null) ? codelist.GetCodeByValue(currentCode) : null;
 
-                    if ( code != null ) {
+                    if (code != null)
+                    {
                         id = code.Id;
                         name = code.Name;
                     }
                 }
-                JsonGenerator.WriteStringField( "id", id );
-                JsonGenerator.WriteStringField( "name", name );
-                _log.Debug( "{/}" );
-                JsonGenerator.WriteEndObject( ); //End code
+                JsonGenerator.WriteStringField("id", id);
+                JsonGenerator.WriteStringField("name", name);
+                _log.Debug("{/}");
+                JsonGenerator.WriteEndObject(); //End code
             }
 
-            _log.Debug( "[/values]" );
-            JsonGenerator.WriteEndArray( );
+            _log.Debug("[/values]");
+            JsonGenerator.WriteEndArray();
 
-            _log.Debug( "{/}" );
-            JsonGenerator.WriteEndObject( ); // End component
+            _log.Debug("{/}");
+            JsonGenerator.WriteEndObject(); // End component
         }
     }
-
 }

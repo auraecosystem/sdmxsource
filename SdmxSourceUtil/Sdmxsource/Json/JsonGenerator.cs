@@ -1,42 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using Newtonsoft.Json;
-
-namespace Org.Sdmxsource.Json
+﻿namespace Org.Sdmxsource.Json
 {
+    using System.IO;
+    using Newtonsoft.Json;
+
     /// <summary>
     /// 
     /// </summary>
-    public class JsonGenerator: JsonTextWriter
+    public class JsonGenerator : JsonTextWriter
     {
         /// <summary>
         /// 
         /// </summary>
         /// <param name="textWriter"></param>
-        public JsonGenerator( TextWriter textWriter ): base( textWriter ) {
-            
+        public JsonGenerator(TextWriter textWriter) : base(textWriter)
+        {
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="name"></param>
-        public void WriteArrayFieldStart( string name ) {
-            WritePropertyName( name );
-            WriteStartArray( );
+        public void WriteArrayFieldStart(string name)
+        {
+            WritePropertyName(name);
+            WriteStartArray();
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="fieldName"></param>
-        public void WriteObjectFieldStart( string fieldName )
+        public void WriteObjectFieldStart(string fieldName)
         {
-            WritePropertyName( fieldName );
-            WriteStartObject( );
+            WritePropertyName(fieldName);
+            WriteStartObject();
         }
 
         /// <summary>
@@ -44,10 +41,10 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteStringField( string fieldName, string value )
+        public void WriteStringField(string fieldName, string value)
         {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -55,9 +52,10 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteNumberField( string fieldName, decimal value) {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+        public void WriteNumberField(string fieldName, decimal value)
+        {
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -65,10 +63,10 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteNumberField( string fieldName, double value )
+        public void WriteNumberField(string fieldName, double value)
         {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -76,10 +74,10 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteNumberField( string fieldName, float value )
+        public void WriteNumberField(string fieldName, float value)
         {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -87,10 +85,10 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteNumberField( string fieldName, int value )
+        public void WriteNumberField(string fieldName, int value)
         {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
@@ -98,87 +96,85 @@ namespace Org.Sdmxsource.Json
         /// </summary>
         /// <param name="fieldName"></param>
         /// <param name="value"></param>
-        public void WriteNumberField( string fieldName, long value )
+        public void WriteNumberField(string fieldName, long value)
         {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
-
-        public void WriteBooleanField( string fieldName, bool value ) {
-            WritePropertyName( fieldName );
-            WriteValue( value );
+        public void WriteBooleanField(string fieldName, bool value)
+        {
+            WritePropertyName(fieldName);
+            WriteValue(value);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="fieldName"></param>
-        public void WriteNullField( string fieldName ) {
-            WritePropertyName( fieldName );
+        public void WriteNullField(string fieldName)
+        {
+            WritePropertyName(fieldName);
             WriteNull();
         }
 
-
-
-        
-
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        public void WriteNumber( decimal value ) {
-            WriteValue( value );
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="value"></param>
-        public void WriteNumber( double value )
+        public void WriteNumber(decimal value)
         {
-            WriteValue( value );
+            WriteValue(value);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        public void WriteNumber( float value )
+        public void WriteNumber(double value)
         {
-            WriteValue( value );
+            WriteValue(value);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        public void WriteNumber( int value )
+        public void WriteNumber(float value)
         {
-            WriteValue( value );
+            WriteValue(value);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        public void WriteNumber( long value )
+        public void WriteNumber(int value)
         {
-            WriteValue( value );
+            WriteValue(value);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="value"></param>
-        public void WriteString( string value )
+        public void WriteNumber(long value)
         {
-            WriteValue( value );
+            WriteValue(value);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        public void WriteString(string value)
+        {
+            WriteValue(value);
+        }
 
-        public void WriteBoolean( bool value ) {
-            WriteValue( value );
+        public void WriteBoolean(bool value)
+        {
+            WriteValue(value);
         }
     }
 }

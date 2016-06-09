@@ -1,6 +1,5 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
-    
     /// <summary>
     /// 
     /// </summary>

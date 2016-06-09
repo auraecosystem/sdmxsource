@@ -21,9 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
@@ -32,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
 
     /// <summary>
     ///     The SDMX json data format.

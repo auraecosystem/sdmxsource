@@ -21,12 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
@@ -36,8 +30,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
-    using Org.Sdmxsource.Sdmx.EdiParser.Engine;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 
     /// <summary>
