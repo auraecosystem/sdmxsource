@@ -503,7 +503,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 }
             }
 
-            return this._itemById[id];
+            return this._itemById.GetOrDefault(id);
         }
 
         /// <summary>
@@ -589,7 +589,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 
                 foreach (IConceptObject currentChild in children)
                 {
-                    this.RecurseParentMap(parentChildMap[currentChild], parent, parentChildMap);
+                    this.RecurseParentMap(parentChildMap.GetOrDefault(currentChild), parent, parentChildMap);
                 }
             }
         }
@@ -636,11 +636,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                         {
                             IConceptObject parent = this.GetConcept(this.Items, concept.ParentConcept);
                             ISet<IConceptObject> children;
-                            if (parentChildMap.ContainsKey(parent))
-                            {
-                                children = parentChildMap[parent];
-                            }
-                            else
+                            if (!parentChildMap.TryGetValue(parent, out children))
                             {
                                 children = new HashSet<IConceptObject>();
                                 parentChildMap.Add(parent, children);

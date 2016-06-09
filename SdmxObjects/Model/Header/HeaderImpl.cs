@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Random;
 
     using Header = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.Header;
@@ -1041,7 +1042,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual string GetAdditionalAttribtue(string headerField)
         {
-            return this._additionalAttributes[headerField];
+            return this._additionalAttributes.GetOrDefault(headerField);
         }
 
         /// <summary>

@@ -61,9 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             IDataflowMutableObject df = maintainable.MutableInstance;
             df.Version = newVersionNumber;
 
-            IStructureReference newTarget = updateReferences[df.DataStructureRef];
-
-            if (newTarget != null)
+            IStructureReference newTarget;
+            if (updateReferences.TryGetValue(df.DataStructureRef, out newTarget))
             {
                 df.DataStructureRef = newTarget;
             }

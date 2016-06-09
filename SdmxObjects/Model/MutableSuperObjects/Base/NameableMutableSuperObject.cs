@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     NameableMutableSuperObject class
@@ -61,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                     var mmean = new TextTypeWrapperMutableCore
                                     {
                                         Locale = culture.TwoLetterISOLanguageName, 
-                                        Value = identifiable.Descriptions[culture]
+                                        Value = identifiable.Descriptions.GetOrDefault(culture)
                                     };
                     this.Descriptions.Add(mmean);
                 }
@@ -74,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                     var mbean = new TextTypeWrapperMutableCore
                                     {
                                         Locale = cultureInfo.TwoLetterISOLanguageName, 
-                                        Value = identifiable.Names[cultureInfo]
+                                        Value = identifiable.Names.GetOrDefault(cultureInfo)
                                     };
                     this.Names.Add(mbean);
                 }

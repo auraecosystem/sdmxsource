@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     AnnotableSuperObject class
@@ -113,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public IAnnotationSuperObject GetAnnotationByType(string type)
         {
-            return this._annotationByType[type];
+            return this._annotationByType.GetOrDefault(type);
         }
 
         /// <summary>

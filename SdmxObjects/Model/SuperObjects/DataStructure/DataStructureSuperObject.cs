@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     DataStructureSuperObject class
@@ -456,7 +457,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public ICodelistSuperObject GetCodelistByComponentId(string componentId)
         {
-            return this._conceptCodelistMap[componentId];
+            return this._conceptCodelistMap.GetOrDefault(componentId);
         }
 
         /// <summary>
@@ -469,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IComponentSuperObject GetComponentById(string componentId)
         {
-            return this._conceptComponentMap[componentId];
+            return this._conceptComponentMap.GetOrDefault(componentId);
         }
 
         /// <summary>
@@ -482,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string dimensionId)
         {
-            return this._conceptDimensionMap[dimensionId];
+            return this._conceptDimensionMap.GetOrDefault(dimensionId);
         }
 
         /// <summary>

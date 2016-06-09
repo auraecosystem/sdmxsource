@@ -81,8 +81,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             }
 
             // Update the concept reference
-            IStructureReference mapTo = updateReferences[component.ConceptRef];
-            if (mapTo != null)
+            IStructureReference mapTo;
+            if (updateReferences.TryGetValue(component.ConceptRef, out mapTo))
             {
                 component.ConceptRef = mapTo;
             }

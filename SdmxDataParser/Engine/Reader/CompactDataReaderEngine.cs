@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Xml;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The compact data reader engine.
@@ -385,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             try
             {
-                this.ProcessAttributes(this._groupAttributeConcepts[this.GroupId], attributes);
+                this.ProcessAttributes(this._groupAttributeConcepts.GetOrDefault(this.GroupId), attributes);
             }
             catch (SdmxSemmanticException e)
             {

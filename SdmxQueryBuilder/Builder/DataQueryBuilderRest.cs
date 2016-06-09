@@ -122,11 +122,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 sb.Append(concatPeriod);
                 string conceptId = dim.Id;
-                if (selections.ContainsKey(conceptId))
+                ISet<string> conceptSelections;
+                if (selections.TryGetValue(conceptId, out conceptSelections))
                 {
                     string concatPlus = string.Empty;
 
-                    foreach (string currentSelection in selections[conceptId])
+                    foreach (string currentSelection in conceptSelections)
                     {
                         sb.Append(concatPlus);
                         sb.Append(currentSelection);

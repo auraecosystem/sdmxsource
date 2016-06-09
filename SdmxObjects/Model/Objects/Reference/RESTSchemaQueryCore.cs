@@ -256,15 +256,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (parameters != null)
             {
-                foreach (string key in parameters.Keys)
+                foreach (var keyPair in parameters)
                 {
+                    var key = keyPair.Key;
                     if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this._dimAtObs = parameters[key];
+                        this._dimAtObs = keyPair.Value;
                     }
                     else if (key.Equals("explicitMeasure", StringComparison.OrdinalIgnoreCase))
                     {
-                        string val = parameters[key];
+                        string val = keyPair.Value;
                         this._explicitMeasure = bool.Parse(val);
                     }
                     else

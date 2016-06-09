@@ -61,9 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             IMetadataFlowMutableObject mdf = maintainable.MutableInstance;
             mdf.Version = newVersionNumber;
 
-            IStructureReference newTarget = updateReferences[mdf.MetadataStructureRef];
-
-            if (newTarget != null)
+            IStructureReference newTarget;
+            if (updateReferences.TryGetValue(mdf.MetadataStructureRef, out newTarget))
             {
                 mdf.MetadataStructureRef = newTarget;
             }

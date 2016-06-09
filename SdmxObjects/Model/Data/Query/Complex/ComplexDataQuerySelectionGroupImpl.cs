@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The complex data query selection group class
@@ -219,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         /// </returns>
         public IComplexDataQuerySelection GetSelectionsForConcept(string componentId)
         {
-            return this._complexSelectionForConcept[componentId];
+            return this._complexSelectionForConcept.GetOrDefault(componentId);
         }
 
         /// <summary>

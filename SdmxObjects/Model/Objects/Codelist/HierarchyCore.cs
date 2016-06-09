@@ -212,9 +212,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 for (int i = 1; i <= levelMap.Count; i++)
                 {
-                    if (levelMap.ContainsKey(i))
+                    LevelType val;
+                    if (levelMap.TryGetValue(i, out val))
                     {
-                        levelList.Add(levelMap[i]);
+                        levelList.Add(val);
                     }
                     else
                     {

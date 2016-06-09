@@ -69,14 +69,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             IProvisionAgreementMutableObject provision = maintainable.MutableInstance;
             provision.Version = newVersionNumber;
 
-            IStructureReference newTarget = updateReferences[provision.DataproviderRef];
-            if (newTarget != null)
+            IStructureReference newTarget;
+            if (updateReferences.TryGetValue(provision.DataproviderRef, out newTarget))
             {
                 provision.DataproviderRef = newTarget;
             }
 
-            newTarget = updateReferences[provision.StructureUsage];
-            if (newTarget != null)
+            if (updateReferences.TryGetValue(provision.StructureUsage, out newTarget))
             {
                 provision.StructureUsage = newTarget;
             }
