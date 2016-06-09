@@ -197,9 +197,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 if (oldMaintVsNew.ContainsKey(currentReferencingStructure))
                 {
                     // The old maintainable is also in the submission and has had it's version number incremented, use this version
-                    var tmp = oldMaintVsNew[currentReferencingStructure];
+                    var tmp = oldMaintVsNew.GetOrDefault(currentReferencingStructure);
 
-                    // currentReferencingStructure = oldMaintVsNew[currentReferencingStructure];
+                    // currentReferencingStructure = oldMaintVsNew.GetOrDefault(currentReferencingStructure);
                     updatedMaintainables.Remove(tmp);
                     newVersionNumber = currentReferencingStructure.Version;
                 }

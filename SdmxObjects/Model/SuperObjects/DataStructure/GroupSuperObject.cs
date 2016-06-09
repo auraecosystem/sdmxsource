@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     GroupSuperObject class
@@ -129,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string conceptId)
         {
-            return this._dimensionMap[conceptId];
+            return this._dimensionMap.GetOrDefault(conceptId);
         }
     }
 }

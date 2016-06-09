@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     /// Class Maintainable Cross Reference Retriever Engine.
@@ -231,8 +232,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             {
                 foreach (IKeyValue kv in cdk.KeyValues)
                 {
-                    ISet<string> componentCodes = componentCodeMap[kv.Concept];
-                    if (componentCodes == null)
+                    ISet<string> componentCodes;
+                    if (!componentCodeMap.TryGetValue(kv.Concept, out componentCodes))
                     {
                         componentCodes = new HashSet<string>();
                         componentCodeMap.Add(kv.Concept, componentCodes);
@@ -253,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     return;
                 }
 
-                this.AddCodeReferences(constraintBean, returnReferences, codelistRef, componentCodeMap[currentComponentId]);
+                this.AddCodeReferences(constraintBean, returnReferences, codelistRef, componentCodeMap.GetOrDefault(currentComponentId));
             }
         }
 
@@ -344,8 +345,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             string componentId, 
             IDictionary<string, IComponent> componentMap)
         {
-            IComponent component = componentMap[componentId];
-            if (component == null)
+            IComponent component;
+            if (!componentMap.TryGetValue(componentId, out component))
             {
                 throw new SdmxSemmanticException(
                     "Constraint '" + constraintBean + "' references component which can not be resolved: '"

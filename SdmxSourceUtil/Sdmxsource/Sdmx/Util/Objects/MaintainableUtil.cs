@@ -61,10 +61,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 string key = currentMaint.StructureType.StructureType + "_" + currentMaint.AgencyId + "_"
                              + currentMaint.Id;
-                if (resultMap.ContainsKey(key))
+                IMaintainableObject storedAgainstKey;
+                if (resultMap.TryGetValue(key, out storedAgainstKey))
                 {
                     filteredResponse = true;
-                    IMaintainableObject storedAgainstKey = resultMap[key];
                     if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
                     {
                         resultMap.Add(key, currentMaint);
@@ -388,10 +388,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 string key = currentMaint.AgencyId + "_" + currentMaint.Id;
 
-                if (resultMap.ContainsKey(key))
+                T storedAgainstKey;
+                if (resultMap.TryGetValue(key, out storedAgainstKey))
                 {
                     filteredResponse = true;
-                    T storedAgainstKey = resultMap[key];
 
                     if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
                     {

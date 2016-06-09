@@ -134,8 +134,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ValueMappingType vmt in representationMapType.ValueMap.ValueMapping)
                 {
-                    ISet<string> mappings = this._valueMappings[vmt.source];
-                    if (mappings == null)
+                    ISet<string> mappings;
+                    if (!this._valueMappings.TryGetValue(vmt.source, out mappings))
                     {
                         mappings = new HashSet<string>();
                         this._valueMappings.Add(vmt.source, mappings);

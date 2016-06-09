@@ -84,8 +84,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IInputOutputMutableObject currentInputOutput in inputOutput)
                 {
-                    IStructureReference updateTo = updateReferences[currentInputOutput.StructureReference];
-                    if (updateTo != null)
+                    IStructureReference updateTo;
+                    if (updateReferences.TryGetValue(currentInputOutput.StructureReference, out updateTo))
                     {
                         currentInputOutput.StructureReference = updateTo;
                     }

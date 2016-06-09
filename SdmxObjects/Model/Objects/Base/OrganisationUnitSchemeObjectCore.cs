@@ -278,11 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     IOrganisationUnit parentUnit = this.GetUnit(currentUnit.ParentUnit);
 
                     ISet<IOrganisationUnit> children;
-                    if (parentChildMap.ContainsKey(parentUnit))
-                    {
-                        children = parentChildMap[parentUnit];
-                    }
-                    else
+                    if (!parentChildMap.TryGetValue(parentUnit, out children))
                     {
                         children = new HashSet<IOrganisationUnit>();
                         parentChildMap.Add(parentUnit, children);

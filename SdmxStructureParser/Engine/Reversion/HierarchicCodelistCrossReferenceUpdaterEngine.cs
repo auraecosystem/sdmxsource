@@ -69,8 +69,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                 {
                     if (codelistRef.CodelistReference != null)
                     {
-                        IStructureReference structureReference = updateReferences[codelistRef.CodelistReference];
-                        if (structureReference != null)
+                        IStructureReference structureReference;
+                        if (updateReferences.TryGetValue(codelistRef.CodelistReference, out structureReference))
                         {
                             codelistRef.CodelistReference = structureReference;
                         }
@@ -110,8 +110,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
                     if (currentCodeRef.CodeReference != null)
                     {
-                        IStructureReference structureReference = updateReferences[currentCodeRef.CodeReference];
-                        if (structureReference != null)
+                        IStructureReference structureReference;
+                        if (updateReferences.TryGetValue(currentCodeRef.CodeReference, out structureReference))
                         {
                             currentCodeRef.CodeReference = structureReference;
                         }
