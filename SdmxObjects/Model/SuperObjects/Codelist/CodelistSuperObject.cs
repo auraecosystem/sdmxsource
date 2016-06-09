@@ -140,11 +140,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <returns>
         ///     the matching ICodeSuperObject or null if there was no match.
         /// </returns>
-        public ICodeSuperObject GetCodeByValue(string id) {
+        public ICodeSuperObject GetCodeByValue(string id)
+        {
             ICodeSuperObject ret;
 
-            if ( !_codeValueMap.TryGetValue( id, out ret ) )
+            if (!_codeValueMap.TryGetValue(id, out ret))
+            {
                 return null;
+            }
 
             return ret;
         }
