@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
 
                     crossRef = prov.StructureUseage; // Drop through to the next switch statement
-                    break;
+                    goto case SdmxStructureEnumType.Dataflow;
                 case SdmxStructureEnumType.Dataflow:
                     IDataflowObject flow = retrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
                     if (flow == null)
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
 
                     crossRef = flow.DataStructureRef; // Drop through to the next switch statement
-                    break;
+                    goto case SdmxStructureEnumType.Dsd;
                 case SdmxStructureEnumType.Dsd:
                     IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
                     if (dsd == null)
