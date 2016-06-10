@@ -30,12 +30,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
     /// <summary>
     ///     Builds a v2 AttributeType from a schema independent IAttributeObject
     /// </summary>
     public class AttributeXmlBuilder : AbstractBuilder, IBuilder<AttributeType, IAttributeObject>
     {
+        /// <summary>
+        /// The _component role builder
+        /// </summary>
+        private readonly IBuilder<ComponentRole, IStructureReference> _componentRoleBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttributeXmlBuilder"/> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <exception cref="System.ArgumentNullException">builderFactory</exception>
+        public AttributeXmlBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._componentRoleBuilder = builderFactory.GetBuilder<ComponentRole, IStructureReference>();
+        }
+
         /// <summary>
         ///     Build <see cref="AttributeType" /> from <paramref name="buildFrom" />.
         /// </summary>
@@ -148,6 +169,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
             }
 
+            this.BuildRoles(buildFrom, builtObj);
+
             if (buildFrom.Representation != null && buildFrom.Representation.TextFormat != null)
             {
                 var textFormatType = new TextFormatType();
@@ -161,6 +184,40 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
 
             return builtObj;
+        }
+
+        /// <summary>
+        /// Builds the data attribute roles.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="builtObj">The built object.</param>
+        private void BuildRoles(IAttributeObject buildFrom, AttributeType builtObj)
+        {
+            if (this._componentRoleBuilder != null)
+            {
+                foreach (var reference in buildFrom.ConceptRoles)
+                {
+                    var componentRole = this._componentRoleBuilder.Build(reference);
+                    switch (componentRole)
+                    {
+                        case ComponentRole.Count:
+                            builtObj.isCountAttribute = true;
+                            break;
+                        case ComponentRole.NonObservationalTime:
+                            builtObj.isNonObservationalTimeAttribute = true;
+                            break;
+                        case ComponentRole.Identity:
+                            builtObj.isIdentityAttribute = true;
+                            break;
+                        case ComponentRole.Entity:
+                            builtObj.isEntityAttribute = true;
+                            break;
+                        case ComponentRole.Frequency:
+                            builtObj.isFrequencyAttribute = true;
+                            break;
+                    }
+                }
+            }
         }
     }
 }

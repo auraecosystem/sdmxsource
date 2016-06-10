@@ -187,6 +187,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 var writer = new DataStructureWriterV2(this.SdmxMLWriter, this.Namespaces);
                 writer.SetTopElementsNS(this.RootNamespace);
+                writer.ComponentRoleBuilder = this.ComponentRoleBuilder;
                 writer.Write(structure);
             }
 

@@ -30,8 +30,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
@@ -88,6 +90,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #endregion
 
         #region Properties
+
+        /// <summary>
+        /// Gets or sets the component role builder.
+        /// </summary>
+        /// <value>
+        /// The component role builder.
+        /// </value>
+        public IBuilder<ComponentRole, IStructureReference> ComponentRoleBuilder { get; set; }
 
         /// <summary>
         ///     Gets the root namespace, e.g. for <c>CodeLists</c>

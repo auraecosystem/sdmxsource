@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
@@ -46,8 +47,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     /// A factory for SDMX v2.0 SdmxSource Objects to <c>LINQ2XSD</c> objects
@@ -218,13 +221,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         private void RegisterDsd()
         {
-            this._map.Add(Tuple.Create(typeof(AttributeType), typeof(IAttributeObject)), builderFactory => new AttributeXmlBuilder());
+            this._map.Add(Tuple.Create(typeof(AttributeType), typeof(IAttributeObject)), builderFactory => new AttributeXmlBuilder(builderFactory));
             this._map.Add(Tuple.Create(typeof(CrossSectionalMeasureType), typeof(ICrossSectionalMeasure)), builderFactory => new CrossSectionalMeasureXmlBuilder());
-            this._map.Add(Tuple.Create(typeof(DimensionType), typeof(IDimension)), builderFactory => new DimensionXmlBuilder());
+            this._map.Add(Tuple.Create(typeof(DimensionType), typeof(IDimension)), builderFactory => new DimensionXmlBuilder(builderFactory));
             this._map.Add(Tuple.Create(typeof(GroupType), typeof(IGroup)), builderFactory => new GroupXmlsBuilder());
             this._map.Add(Tuple.Create(typeof(PrimaryMeasureType), typeof(IPrimaryMeasure)), builderFactory => new PrimaryMeasureXmlBuilder());
             this._map.Add(Tuple.Create(typeof(TimeDimensionType), typeof(IDimension)), builderFactory => new TimeDimensionXmlBuilder());
             this._map.Add(Tuple.Create(typeof(KeyFamilyType), typeof(IDataStructureObject)), builderFactory => new DataStructureXmlBuilder(builderFactory));
+            this._map.Add(Tuple.Create(typeof(ComponentRole), typeof(IStructureReference)), builderFactory => new Sdmxv2ConceptRoleBuilder());
         }
 
         /// <summary>

@@ -137,6 +137,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (this._registryInterface.QueryStructureResponse != null)
             {
                 var writer = new QueryStructureResponseWriterV2(this.SdmxMLWriter, this.Namespaces);
+                writer.ComponentRoleBuilder = this.ComponentRoleBuilder;
                 writer.Write(registryInterface);
             }
 
@@ -167,7 +168,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             mutableObjects.AddIdentifiable(maintainableObject.MutableInstance);
             IRegistryInfo registry = new RegistryInfo();
-            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = mutableObjects };
+            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = mutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
             this.WriteRegistryInterface(registry);
         }
 

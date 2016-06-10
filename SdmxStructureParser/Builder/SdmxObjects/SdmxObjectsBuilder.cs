@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
 
@@ -81,8 +82,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// </summary>
         public SdmxObjectsBuilder()
         {
-            this._sdmxObjectsV2StrucDocBuilder = new SdmxObjectsV2StrucDocBuilder();
-            this._sdmxObjectsV2RegDocBuilder = new SdmxObjectsV2RegDocBuilder();
+            this._sdmxObjectsV2StrucDocBuilder = new SdmxObjectsV2StrucDocBuilder(new Sdmxv2ConceptRoleBuilder());
+            this._sdmxObjectsV2RegDocBuilder = new SdmxObjectsV2RegDocBuilder(new Sdmxv2ConceptRoleBuilder());
             this._sdmxObjectsV21Builder = new SdmxObjectsV21Builder();
             this._sdmxObjectsV21RegBuilder = new SdmxObjectsV21Builder();
             this._sdmxObjectsV1Builder = new SdmxObjectsV1Builder();

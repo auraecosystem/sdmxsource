@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -251,6 +252,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType"/> is <see langword="null" />.</exception>
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Data Structure is a complex artefact.")]
         public DataStructureObjectCore(KeyFamilyType keyFamilyType)
+            : this(keyFamilyType, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        /// </summary>
+        /// <param name="keyFamilyType">
+        /// The agencyScheme.
+        /// </param>
+        /// <param name="conceptRoleBuilder">
+        /// The concept Role Builder.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws SdmxSemmanticException.
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validate exception.
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="keyFamilyType"/> is <see langword="null"/>.
+        /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Data Structure is a complex artefact.")]
+        public DataStructureObjectCore(KeyFamilyType keyFamilyType, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
             : base(
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
                 keyFamilyType.PassNoNull("keyFamilyType").validTo, 
@@ -284,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (components.Dimension != null)
                     {
-                        this._dimensionList = new DimensionListCore(keyFamilyType, this);
+                        this._dimensionList = new DimensionListCore(keyFamilyType, this, conceptRoleBuilder);
                     }
 
                     if (components.PrimaryMeasure != null)
@@ -294,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (ObjectUtil.ValidCollection(components.Attribute))
                     {
-                        this._attributeList = new AttributeListCore(keyFamilyType, this);
+                        this._attributeList = new AttributeListCore(keyFamilyType, this, conceptRoleBuilder);
                     }
 
                     this.PopulateComponentDic();

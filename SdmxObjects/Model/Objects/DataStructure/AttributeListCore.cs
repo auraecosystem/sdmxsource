@@ -28,12 +28,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     using Attribute = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Attribute;
@@ -125,6 +127,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public AttributeListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
+            : this(keyFamily, parent, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttributeListCore"/> class.
+        /// </summary>
+        /// <param name="keyFamily">
+        /// The sdmxObject.
+        /// </param>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        /// <param name="conceptRoleBuilder">
+        /// The concept Role Builder.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="keyFamily"/> is <see langword="null"/>.
+        /// </exception>
+        public AttributeListCore(KeyFamilyType keyFamily, IMaintainableObject parent, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
             : base(
                 AttributeListObject.FixedId, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor), 
@@ -140,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 foreach (AttributeType currentAttribute in keyFamily.Components.Attribute)
                 {
-                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
+                    this._attributes.Add(new AttributeObjectCore(currentAttribute, this, conceptRoleBuilder));
                 }
             }
         }
