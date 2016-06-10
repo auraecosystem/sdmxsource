@@ -137,9 +137,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>Build the map from <see cref="ComponentRole"/></returns>
         private static Dictionary<ComponentRole, IStructureReference> BuildMap()
         {
-            return Enum.GetValues(typeof(ComponentRole))
-                .Cast<ComponentRole>().Where(roles => roles != ComponentRole.None)
-                .ToDictionary<ComponentRole, ComponentRole, IStructureReference>(name => name, name => new StructureReferenceImpl(AgencyId, MaintainableId, Version, SdmxStructureEnumType.Concept, name.ToString().ToUpperInvariant()));
+            Dictionary<ComponentRole, IStructureReference> dictionary = new Dictionary<ComponentRole, IStructureReference>();
+            foreach (var roles in Enum.GetValues(typeof(ComponentRole)).Cast<ComponentRole>())
+            {
+                if (roles == ComponentRole.NonObservationalTime)
+                {
+                    dictionary.Add(roles, new StructureReferenceImpl(AgencyId, MaintainableId, Version, SdmxStructureEnumType.Concept, "NON_OBS_TIME"));
+                }
+                else if (roles != ComponentRole.None)
+                {
+                    dictionary.Add(roles, new StructureReferenceImpl(AgencyId, MaintainableId, Version, SdmxStructureEnumType.Concept, roles.ToString().ToUpperInvariant()));
+                }
+            }
+
+            return dictionary;
         }
     }
 }
