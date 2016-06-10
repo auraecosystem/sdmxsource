@@ -140,9 +140,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                     IDictionary<string, ISet<string>> valueMappings = repMapRef.ValueMappings;
 
-                    foreach (string currentKey in valueMappings.Keys)
+                    foreach (var currentKeyPair in valueMappings)
                     {
-                        foreach (string currentValue in valueMappings[currentKey])
+                        var currentKey = currentKeyPair.Key;
+                        foreach (string currentValue in currentKeyPair.Value)
                         {
                             var valueMappingType = new ValueMappingType();
                             vmt.ValueMapping.Add(valueMappingType);

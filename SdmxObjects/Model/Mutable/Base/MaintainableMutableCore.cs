@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The maintainable mutable core.
@@ -341,27 +342,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             this.BuildIdentifiableAttributes(reader);
             IDictionary<string, string> attributes = reader.Attributes;
-            this._version = attributes["version"];
-            this._agencyId = attributes["agencyID"];
+            this._version = attributes.GetOrDefault("version");
+            this._agencyId = attributes.GetOrDefault("agencyID");
 
-            if (attributes.ContainsKey("validFrom"))
+            string validFrom;
+            if (attributes.TryGetValue("validFrom", out validFrom))
             {
-                this._startDate = new SdmxDateCore(attributes["validFrom"]).Date;
+                this._startDate = new SdmxDateCore(validFrom).Date;
             }
 
-            if (attributes.ContainsKey("validTo"))
+            string validTo;
+            if (attributes.TryGetValue("validTo", out validTo))
             {
-                this._endDate = new SdmxDateCore(attributes["validTo"]).Date;
+                this._endDate = new SdmxDateCore(validTo).Date;
             }
 
-            if (attributes.ContainsKey("serviceURL"))
+            string serviceUrl;
+            if (attributes.TryGetValue("serviceURL", out serviceUrl))
             {
-                this.ServiceURL = new Uri(attributes["serviceURL"]);
+                this.ServiceURL = new Uri(serviceUrl);
             }
 
-            if (attributes.ContainsKey("structureURL"))
+            string structureUrl;
+            if (attributes.TryGetValue("structureURL", out structureUrl))
             {
-                this.StructureURL = new Uri(attributes["structureURL"]);
+                this.StructureURL = new Uri(structureUrl);
             }
         }
 

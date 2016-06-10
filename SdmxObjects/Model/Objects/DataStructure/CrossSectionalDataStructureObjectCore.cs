@@ -264,9 +264,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attributeObject");
             }
 
-            if (this._attributeToMeasuresMap.ContainsKey(attributeObject.Id))
+            IList<ICrossSectionalMeasure> val;
+            if (this._attributeToMeasuresMap.TryGetValue(attributeObject.Id, out val))
             {
-                return this._attributeToMeasuresMap[attributeObject.Id];
+                return val;
             }
 
             return new List<ICrossSectionalMeasure>();

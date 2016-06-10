@@ -160,8 +160,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="componentValue">The component value.</param>
         public virtual void AddMapping(string componentId, string componentValue)
         {
-            ISet<string> mappings = this._valueMappings[componentId];
-            if (mappings == null)
+            ISet<string> mappings;
+            if (!this._valueMappings.TryGetValue(componentId, out mappings))
             {
                 mappings = new HashSet<string>();
                 this._valueMappings.Add(componentId, mappings);

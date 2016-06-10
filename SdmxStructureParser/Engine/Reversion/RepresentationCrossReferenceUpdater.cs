@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             if (representation != null && representation.Representation != null)
             {
-                IStructureReference mapTo = updateReferences[representation.Representation];
-                if (mapTo != null)
+                IStructureReference mapTo;
+                if (updateReferences.TryGetValue(representation.Representation, out mapTo))
                 {
                     representation.Representation = mapTo;
                 }

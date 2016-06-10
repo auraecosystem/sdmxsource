@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     NameableSuperObject class
@@ -116,8 +117,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetDescription(CultureInfo loc)
         {
-            var returnStr = this.Descriptions[loc];
-            if (returnStr == null && this.Descriptions.Count > 0)
+            string returnStr;
+            if (!this.Descriptions.TryGetValue(loc, out returnStr) && this.Descriptions.Count > 0)
             {
                 return this.Descriptions.Values.ElementAt(0);
             }
@@ -134,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetName(CultureInfo loc)
         {
-            return this.Names[loc];
+            return this.Names.GetOrDefault(loc);
         }
     }
 }

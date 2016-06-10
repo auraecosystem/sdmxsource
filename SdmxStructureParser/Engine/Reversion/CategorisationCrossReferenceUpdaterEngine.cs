@@ -62,14 +62,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
             ICategorisationMutableObject categorisationMutable = maintainable.MutableInstance;
 
-            IStructureReference target = updateReferences[categorisationMutable.CategoryReference];
-            if (target != null)
+            IStructureReference target;
+            if (updateReferences.TryGetValue(categorisationMutable.CategoryReference, out target))
             {
                 categorisationMutable.CategoryReference = target;
             }
 
-            target = updateReferences[categorisationMutable.StructureReference];
-            if (target != null)
+            if (updateReferences.TryGetValue(categorisationMutable.StructureReference, out target))
             {
                 categorisationMutable.StructureReference = target;
             }

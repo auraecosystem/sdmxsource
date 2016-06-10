@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The agency metadata impl.
@@ -134,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.AgencyScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.AgencyScheme);
             }
 
             set
@@ -150,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.AttachmentConstraint];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.AttachmentConstraint);
             }
 
             set
@@ -166,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.Categorisation];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Categorisation);
             }
 
             set
@@ -182,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.CategoryScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.CategoryScheme);
             }
 
             set
@@ -198,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.CodeList];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.CodeList);
             }
 
             set
@@ -214,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.ConceptScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ConceptScheme);
             }
 
             set
@@ -230,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.ContentConstraint];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ContentConstraint);
             }
 
             set
@@ -246,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.DataConsumerScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.DataConsumerScheme);
             }
 
             set
@@ -262,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.Dataflow];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Dataflow);
             }
 
             set
@@ -278,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.DataProviderScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.DataProviderScheme);
             }
 
             set
@@ -294,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.Dsd];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Dsd);
             }
 
             set
@@ -310,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.HierarchicalCodelist];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.HierarchicalCodelist);
             }
 
             set
@@ -349,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.MetadataFlow];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.MetadataFlow);
             }
 
             set
@@ -365,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.Msd];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Msd);
             }
 
             set
@@ -381,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.OrganisationUnitScheme];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.OrganisationUnitScheme);
             }
 
             set
@@ -397,7 +398,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.Process];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.Process);
             }
 
             set
@@ -413,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.ProvisionAgreement];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ProvisionAgreement);
             }
 
             set
@@ -429,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.ReportingTaxonomy];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.ReportingTaxonomy);
             }
 
             set
@@ -445,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return this._structureMap[SdmxStructureEnumType.StructureSet];
+                return this._structureMap.GetOrDefault(SdmxStructureEnumType.StructureSet);
             }
 
             set
@@ -467,7 +468,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             if (this._structureMap.ContainsKey(structureType))
             {
-                return this._structureMap[structureType];
+                return this._structureMap.GetOrDefault(structureType);
             }
 
             return 0;

@@ -26,11 +26,32 @@ namespace Org.Sdmxsource.Util.Extensions
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
     /// <summary>
     ///     Extension methods
     /// </summary>
     public static class CollectionsExtensionMethods
     {
+        /// <summary>
+        /// Gets the value associated with <paramref name="key"/> if it exists or default value for <typeparamref name="TValue"/>.
+        /// </summary>
+        /// <typeparam name="TKey">The type of the key.</typeparam>
+        /// <typeparam name="TValue">The type of the value.</typeparam>
+        /// <param name="dictionary">The dictionary.</param>
+        /// <param name="key">The key.</param>
+        /// <returns>The value associated with <paramref name="key"/> if it exists or default value for <typeparamref name="TValue"/>.</returns>
+        public static TValue GetOrDefault<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key)
+        {
+            if (dictionary == null)
+            {
+                throw new ArgumentNullException("dictionary");
+            }
+
+            TValue val;
+            return dictionary.TryGetValue(key, out val) ? val : default(TValue);
+        }
+
         /// <summary>
         /// Adds only if the <paramref name="item" /> is <typeparamref name="T" />
         /// </summary>

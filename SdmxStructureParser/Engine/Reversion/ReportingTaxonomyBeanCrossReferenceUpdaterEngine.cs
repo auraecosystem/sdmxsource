@@ -76,8 +76,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IStructureReference currentSRef in references)
                 {
-                    IStructureReference updatedRef = updateReferences[currentSRef];
-                    if (updatedRef != null)
+                    IStructureReference updatedRef;
+                    if (updateReferences.TryGetValue(currentSRef, out updatedRef))
                     {
                         newReferences.Add(updatedRef);
                     }

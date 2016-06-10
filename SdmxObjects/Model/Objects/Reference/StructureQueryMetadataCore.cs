@@ -180,9 +180,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (queryParameters != null)
             {
-                foreach (string key in queryParameters.Keys)
+                foreach (var keyPair in queryParameters)
                 {
-                    string value = queryParameters[key];
+                    string key = keyPair.Key;
+                    string value = keyPair.Value;
                     if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
                         var structureQueryDetailEnum = StructureQueryDetailEnumType.Full;

@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 /* foreach */
                 foreach (IMaintainableObject currentMatch in maintainableMatches)
                 {
-                    ISet<IIdentifiableObject> identifiables = (this._crossReferencedObjects == null) ? (new HashSet<IIdentifiableObject>()) : this._crossReferencedObjects[currentMatch];
+                    ISet<IIdentifiableObject> identifiables = (this._crossReferencedObjects == null) ? (new HashSet<IIdentifiableObject>()) : this._crossReferencedObjects.GetOrDefault(currentMatch);
                     if (identifiables != null)
                     {
                         crossReferencedSubset.Add(currentMatch, identifiables);

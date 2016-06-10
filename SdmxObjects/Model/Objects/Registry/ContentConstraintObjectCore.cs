@@ -655,8 +655,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         }
                         else if (!wildcardedConcepts.Contains(kv.Concept))
                         {
-                            ISet<string> includedCodes = includedCodesForKey[kv.Concept];
-                            if (includedCodes == null)
+                            ISet<string> includedCodes;
+                            if (!includedCodesForKey.TryGetValue(kv.Concept, out includedCodes))
                             {
                                 includedCodes = new HashSet<string>();
                                 includedCodesForKey.Add(kv.Concept, includedCodes);

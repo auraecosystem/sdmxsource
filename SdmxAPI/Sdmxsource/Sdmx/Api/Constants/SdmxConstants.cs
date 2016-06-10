@@ -725,7 +725,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         case SdmxSchemaEnumType.VersionOne:
                             return namespaceUri;
                         case SdmxSchemaEnumType.VersionTwo:
-                            return _version1ToVersion2Map[namespaceUri];
+                            {
+                                string val;
+                                if (_version1ToVersion2Map.TryGetValue(namespaceUri, out val))
+                                {
+                                    return val;
+                                }
+
+                                return null;
+                            }
+
                         case SdmxSchemaEnumType.VersionTwoPointOne:
                             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "2.1"); // TODO 2.1
                         default:
@@ -736,7 +745,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     switch (outputFormat)
                     {
                         case SdmxSchemaEnumType.VersionOne:
-                            return _version2ToVersion1Map[namespaceUri];
+                            {
+                                string val;
+                                if (_version2ToVersion1Map.TryGetValue(namespaceUri, out val))
+                                {
+                                    return val;
+                                }
+
+                                return null;
+                            }
+
                         case SdmxSchemaEnumType.VersionTwo:
                             return namespaceUri;
                         case SdmxSchemaEnumType.VersionTwoPointOne:

@@ -59,6 +59,13 @@ namespace SdmxObjectsTests
             }
 
             [Test]
+            public void Should_not_throw_an_exception_for_invalid_code_id()
+            {
+                var sut = CreateSUT();
+                sut.GetCodeByValue("DOES_NOT_EXIST").Should().BeNull();
+            }
+
+            [Test]
             public void Should_have_the_same_number_of_codes_without_parent_as_the_initial_codelist()
             {
                 var sut = CreateSUT();

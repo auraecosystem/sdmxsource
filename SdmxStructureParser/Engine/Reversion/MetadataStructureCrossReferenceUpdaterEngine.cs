@@ -83,8 +83,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
                             if (identifiableTarget.ConceptRef != null)
                             {
-                                IStructureReference structureReference = updateReferences[identifiableTarget.ConceptRef];
-                                if (structureReference != null)
+                                IStructureReference structureReference;
+                                if (updateReferences.TryGetValue(identifiableTarget.ConceptRef, out structureReference))
                                 {
                                     identifiableTarget.ConceptRef = structureReference;
                                 }
@@ -126,8 +126,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
                     if (currentMa.ConceptRef != null)
                     {
-                        IStructureReference structureReference = updateReferences[currentMa.ConceptRef];
-                        if (structureReference != null)
+                        IStructureReference structureReference;
+                        if (updateReferences.TryGetValue(currentMa.ConceptRef, out structureReference))
                         {
                             currentMa.ConceptRef = structureReference;
                         }
