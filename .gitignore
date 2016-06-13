@@ -47,3 +47,5 @@ _UpgradeReport_Files/*
 *.GhostDoc.user.dic
 *.cse
 .vs
+out
+*.*~
