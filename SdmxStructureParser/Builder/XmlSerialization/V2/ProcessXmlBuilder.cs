@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
@@ -36,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The process xml codelistRef builder.
     /// </summary>
-    public class ProcessXmlBuilder : AbstractBuilder
+    public class ProcessXmlBuilder : AbstractBuilder, IBuilder<ProcessType, IProcessObject>
     {
         /// <summary>
         ///     Build <see cref="ProcessType" /> from <paramref name="buildFrom" />.

@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -40,7 +41,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The code xml bean builder.
         /// </summary>
-        private readonly CodeXmlBuilder _codeXmlBuilder = new CodeXmlBuilder();
+        private readonly IBuilder<CodeType, ICode> _codeXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistXmlBuilder"/> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="builderFactory" /> is null.</exception>
+        /// <remarks>Used by <see cref="XmlBuilderFactoryV2"/></remarks>
+        public CodelistXmlBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._codeXmlBuilder = builderFactory.GetBuilder<CodeType, ICode>();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistXmlBuilder" /> class.
+        /// </summary>
+        /// <param name="codeXmlBuilder">The code XML builder.</param>
+        public CodelistXmlBuilder(IBuilder<CodeType, ICode> codeXmlBuilder)
+        {
+            this._codeXmlBuilder = codeXmlBuilder;
+        }
 
         /// <summary>
         ///     Build <see cref="CodeListType" /> from <paramref name="buildFrom" />.

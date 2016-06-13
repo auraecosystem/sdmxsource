@@ -177,6 +177,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 parent.QueryStructureResponse = new QueryStructureResponseInfo();
                 var responseReaderV2 = new QueryStructureResponseReaderV2(this.Namespaces);
+                responseReaderV2.ComponentRoleBuilder = this.ComponentRoleBuilder;
                 responseReaderV2.Read(parent, this.Reader);
             }
 

@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -66,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The concept role.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptRole;
+        private readonly IList<ICrossReference> _conceptRole = new List<ICrossReference>();
 
         /// <summary>
         ///     The freq dimension.
@@ -106,7 +107,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(IDimensionMutableObject itemMutableObject, int position0, IDimensionList parent)
             : base(itemMutableObject, parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             try
             {
                 this._position = position0;
@@ -147,7 +147,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(DimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             if (dimension.position.HasValue)
             {
                 this._position = dimension.position.Value;
@@ -187,7 +186,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension), 
                 parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             this._measureDimension = true;
             this._position = dimension.position.HasValue ? dimension.position.Value : position0;
 
@@ -217,7 +215,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(TimeDimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension), parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             this._timeDimension = true;
             if (dimension.position.HasValue)
             {
@@ -259,6 +256,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension, 
             IDimensionList parent, 
             int position0)
+            : this(dimension, parent, position0, null)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
+        /// </summary>
+        /// <param name="dimension">
+        ///     The dimension.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <param name="position0">
+        ///     The position 0.
+        /// </param>
+        /// <param name="componentRoleBuilder">The component role builder (Optional)</param>
+        public DimensionCore(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension,
+            IDimensionList parent,
+            int position0,
+            IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
             : base(
                 dimension, 
                 GetDimensionType(dimension), 
@@ -279,7 +298,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("parent");
             }
 
-            this._conceptRole = new List<ICrossReference>();
             if (parent.MaintainableParent is ICrossSectionalDataStructureObject)
             {
                 this._measureDimension = dimension.isMeasureDimension;
@@ -287,6 +305,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             this._position = position0;
             this._freqDimension = dimension.isFrequencyDimension;
+            this.BuildConceptRoles(dimension, componentRoleBuilder);
+
             this.ValidateDimension();
         }
 
@@ -321,7 +341,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").conceptRef, 
                 parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             this._timeDimension = true;
             this._position = position0;
             this.ValidateDimension();
@@ -355,7 +374,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").concept, 
                 parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             this._measureDimension = false;
             this._position = position0;
         }
@@ -384,7 +402,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 dimension.PassNoNull("dimension").concept, 
                 parent)
         {
-            this._conceptRole = new List<ICrossReference>();
             this._timeDimension = true;
             this._position = position0;
             this.ValidateDimension();
@@ -624,6 +641,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     dimension.isMeasureDimension
                         ? SdmxStructureEnumType.MeasureDimension
                         : SdmxStructureEnumType.Dimension);
+        }
+
+        /// <summary>
+        /// Builds the concept roles.
+        /// </summary>
+        /// <param name="dimension">The dimension.</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        private void BuildConceptRoles(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
+        {
+            if (componentRoleBuilder != null)
+            {
+                if (dimension.isCountDimension)
+                {
+                    this._conceptRole.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Count)));
+                }
+
+                if (dimension.isEntityDimension)
+                {
+                    this._conceptRole.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Entity)));
+                }
+
+                if (dimension.isIdentityDimension)
+                {
+                    this._conceptRole.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Identity)));
+                }
+
+                if (dimension.isNonObservationTimeDimension)
+                {
+                    this._conceptRole.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.NonObservationalTime)));
+                }
+            }
         }
 
         /// <summary>

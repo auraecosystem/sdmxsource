@@ -26,8 +26,6 @@ namespace Org.Sdmxsource.Util.Extensions
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     /// <summary>
     ///     Extension methods
     /// </summary>

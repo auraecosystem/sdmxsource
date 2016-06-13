@@ -31,11 +31,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
@@ -53,6 +55,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private static readonly IDataStructureFromCrossBuilder _builder = new DataStructureFromCrossBuilder();
 
         /// <summary>
+        /// The _component role builder
+        /// </summary>
+        private readonly IBuilder<IStructureReference, ComponentRole> _componentRoleBuilder;
+
+        /// <summary>
         ///     The _current DSD.
         /// </summary>
         private ICrossSectionalDataStructureMutableObject _currentDsd;
@@ -64,8 +71,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ///     The namespaces.
         /// </param>
         public DataStructureReaderV2(SdmxNamespaces namespaces)
+            : this(namespaces, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataStructureReaderV2" /> class.
+        /// </summary>
+        /// <param name="namespaces">The name spaces.</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        public DataStructureReaderV2(SdmxNamespaces namespaces, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
             : base(namespaces)
         {
+            this._componentRoleBuilder = componentRoleBuilder;
         }
 
         /// <summary>
@@ -246,21 +264,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         // }
 
         /// <summary>
-        ///     Populates the properties of the given IDimensionMutableObject object from the given xml attributes dictionary
+        /// Populates the properties of the given IDimensionMutableObject object from the given xml attributes dictionary
         /// </summary>
-        /// <param name="artefact">
-        ///     The <see cref="ICrossSectionalDataStructureMutableObject" />
-        /// </param>
-        /// <param name="dimension">
-        ///     The given IDimensionMutableObject object
-        /// </param>
-        /// <param name="attributes">
-        ///     The dictionary contains the attributes of the element
-        /// </param>
-        private static void ParseAttributes(
-            ICrossSectionalDataStructureMutableObject artefact, 
-            IDimensionMutableObject dimension, 
-            IDictionary<string, string> attributes)
+        /// <param name="artefact">The <see cref="ICrossSectionalDataStructureMutableObject" /></param>
+        /// <param name="dimension">The given IDimensionMutableObject object</param>
+        /// <param name="attributes">The dictionary contains the attributes of the element</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        private static void ParseAttributes(ICrossSectionalDataStructureMutableObject artefact, IDimensionMutableObject dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder = null)
         {
             //// TODO java not supported by the Common API as in Java version 0.9.9
             ////dimension.IsCountDimension = Helper.TrySetFromAttribute(
@@ -274,14 +284,55 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 AttributeNameTable.isFrequencyDimension, 
                 dimension.FrequencyDimension);
 
-            //// TODO java not supported by the Common API as in Java version 0.9.9
-            ////dimension.IsEntityDimension = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isEntityDimension, dimension.IsEntityDimension);
-            ////dimension.IsNonObservationTimeDimension = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isNonObservationTimeDimension, dimension.IsNonObservationTimeDimension);
-            ////dimension.IsIdentityDimension = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isIdentityAttribute, dimension.IsIdentityDimension);
+            if (componentRoleBuilder != null)
+            {
+                AddRole(dimension, attributes, componentRoleBuilder, AttributeNameTable.isCountDimension, ComponentRole.Count);
+                AddRole(dimension, attributes, componentRoleBuilder, AttributeNameTable.isEntityDimension, ComponentRole.Entity);
+                AddRole(dimension, attributes, componentRoleBuilder, AttributeNameTable.isNonObservationTimeDimension, ComponentRole.NonObservationalTime);
+                AddRole(dimension, attributes, componentRoleBuilder, AttributeNameTable.isIdentityDimension, ComponentRole.Identity);
+            }
+
             ParseComponentBaseAttributes(artefact, dimension, attributes);
+        }
+
+        /// <summary>
+        /// Adds a concept role to the <paramref name="dimension"/>.
+        /// </summary>
+        /// <param name="dimension">The dimension.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        /// <param name="attribute">The XML bool attribute name.</param>
+        /// <param name="componentRole">The component role.</param>
+        private static void AddRole(IDimensionMutableObject dimension, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
+        {
+            if (Helper.TrySetFromAttribute(attributes, attribute, false))
+            {
+                IStructureReference role = componentRoleBuilder.Build(componentRole);
+                if (role != null)
+                {
+                    dimension.ConceptRole.Add(role);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Adds a concept role to the <paramref name="sdmxAttribute"/>.
+        /// </summary>
+        /// <param name="sdmxAttribute">The DSD attribute.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        /// <param name="attribute">The XML bool attribute name.</param>
+        /// <param name="componentRole">The component role.</param>
+        private static void AddRole(IAttributeMutableObject sdmxAttribute, IDictionary<string, string> attributes, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder, AttributeNameTable attribute, ComponentRole componentRole)
+        {
+            if (Helper.TrySetFromAttribute(attributes, attribute, false))
+            {
+                IStructureReference role = componentRoleBuilder.Build(componentRole);
+                if (role != null)
+                {
+                    sdmxAttribute.ConceptRoles.Add(role);
+                }
+            }
         }
 
         /// <summary>
@@ -390,7 +441,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Dimension))
             {
                 var dimension = new DimensionMutableCore();
-                ParseAttributes(parent, dimension, this.Attributes);
+                ParseAttributes(parent, dimension, this.Attributes, this._componentRoleBuilder);
                 parent.AddDimension(dimension);
                 actions = this.BuildElementActions(dimension, this.HandleChildElements, DoNothing);
             }
@@ -401,7 +452,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                             TimeDimension = true, 
                                             Id = DimensionObject.TimeDimensionFixedId
                                         };
-                ParseAttributes(parent, timeDimension, this.Attributes);
+                ParseAttributes(parent, timeDimension, this.Attributes, null);
                 parent.AddDimension(timeDimension);
                 actions = this.BuildElementActions(timeDimension, this.HandleChildElements, DoNothing);
             }
@@ -576,17 +627,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 component.Id = "TIME_FORMAT";
             }
 
-            //// TODO java not supported by the Common API as in Java version 0.9.9
-            ////component.IsEntityAttribute = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isEntityAttribute, component.IsEntityAttribute);
-            ////component.IsNonObservationalTimeAttribute = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isNonObservationalTimeAttribute, component.IsNonObservationalTimeAttribute);
-            ////component.IsCountAttribute = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isCountAttribute, component.IsCountAttribute);
-            ////component.IsFrequencyAttribute = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isFrequencyAttribute, component.IsFrequencyAttribute);
-            ////component.IsIdentityAttribute = Helper.TrySetFromAttribute(
-            ////    attributes, AttributeNameTable.isIdentityAttribute, component.IsIdentityAttribute);
+            if (this._componentRoleBuilder != null)
+            {
+                AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isEntityAttribute, ComponentRole.Entity);
+                AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isNonObservationalTimeAttribute, ComponentRole.NonObservationalTime);
+                AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isCountAttribute, ComponentRole.Count);
+                AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isIdentityAttribute, ComponentRole.Identity);
+                AddRole(component, attributes, _componentRoleBuilder, AttributeNameTable.isFrequencyAttribute, ComponentRole.Frequency);
+            }
         }
     }
 }

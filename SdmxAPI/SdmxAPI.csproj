@@ -109,6 +109,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxErrorCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxSchema.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxStructureType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\ComponentRole.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\Severity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureOutputFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureQueryDetail.cs" />

@@ -36,6 +36,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
     using log4net;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -43,11 +44,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Sdmx.Util.Exception;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Io;
@@ -101,12 +104,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureMutableParsingManager"/> class.
+        /// Initializes a new instance of the <see cref="StructureMutableParsingManager" /> class.
         /// </summary>
         /// <param name="externalReferenceManager">The external reference manager.</param>
         public StructureMutableParsingManager(IExternalReferenceManager externalReferenceManager)
+            : this(externalReferenceManager, new Sdmxv2ConceptRoleBuilder())
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureMutableParsingManager" /> class.
+        /// </summary>
+        /// <param name="externalReferenceManager">The external reference manager.</param>
+        /// <param name="componentRoleBuilder">The component Role Builder.</param>
+        public StructureMutableParsingManager(IExternalReferenceManager externalReferenceManager, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
         {
             this._externalReferenceManager = externalReferenceManager;
+            if (componentRoleBuilder != null)
+            {
+                this._structureReader.ComponentRoleBuilder = componentRoleBuilder;
+                this._registryReader.ComponentRoleBuilder = componentRoleBuilder;
+            }
         }
 
         /// <summary>

@@ -194,14 +194,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                                               : this._messageType;
             _log.Debug("Message type: " + messageType);
 
-            RegistryMessageType registryMessage = RegistryMessageType.GetFromEnum(RegistryMessageEnumType.Null);
             if (messageType == MessageEnumType.RegistryInterface)
             {
-                registryMessage =
-                    RegistryMessageType.GetFromEnum(
-                        this._registryMessageType == RegistryMessageEnumType.Null
-                            ? SdmxMessageUtil.GetRegistryMessageType(dataLocation)
-                            : this._registryMessageType);
+                var registryMessage = RegistryMessageType.GetFromEnum(
+                    this._registryMessageType == RegistryMessageEnumType.Null
+                        ? SdmxMessageUtil.GetRegistryMessageType(dataLocation)
+                        : this._registryMessageType);
                 return this.ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType);
             }
 
@@ -339,17 +337,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 
                             return this._sdmxBeansBuilder.Build(rid);
                         case SdmxSchemaEnumType.VersionTwoPointOne:
-                            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface rid2_1;
+                            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface rid21;
                             using (Stream inputStream = dataLocation.InputStream)
                             {
                                 using (XmlReader reader = XMLParser.CreateSdmxMlReader(inputStream, schemaVersion))
                                 {
-                                    rid2_1 = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface.Load(
+                                    rid21 = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface.Load(
                                         reader);
                                 }
                             }
 
-                            return this._sdmxBeansBuilder.Build(rid2_1);
+                            return this._sdmxBeansBuilder.Build(rid21);
                         default:
                             throw new ArgumentException(
                                 "Schema version unsupported for RegistryInterfaceDocument: " + schemaVersion);

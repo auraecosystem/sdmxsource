@@ -24,15 +24,14 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
-    using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -47,13 +46,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The _report structure XML builder
         /// </summary>
-        private readonly ReportStructureXmlBuilder _reportStructureXmlBuilder;
+        private readonly IBuilder<ReportStructureType, IReportStructure> _reportStructureXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataStructureDefinitionXmlsBuilder"/> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="builderFactory" /> is null.</exception>
+        /// <remarks>Used by <see cref="XmlBuilderFactoryV2"/></remarks>
+        public MetadataStructureDefinitionXmlsBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._reportStructureXmlBuilder = builderFactory.GetBuilder<ReportStructureType, IReportStructure>();
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionXmlsBuilder" /> class.
         /// </summary>
         /// <param name="reportStructureXmlBuilder">The report structure XML builder.</param>
-        public MetadataStructureDefinitionXmlsBuilder(ReportStructureXmlBuilder reportStructureXmlBuilder)
+        public MetadataStructureDefinitionXmlsBuilder(IBuilder<ReportStructureType, IReportStructure> reportStructureXmlBuilder)
         {
             this._reportStructureXmlBuilder = reportStructureXmlBuilder ?? new ReportStructureXmlBuilder();
         }
@@ -62,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionXmlsBuilder" /> class.
         /// </summary>
         public MetadataStructureDefinitionXmlsBuilder()
-            : this(null)
+            : this((IBuilder<ReportStructureType, IReportStructure>)null)
         {
         }
 
