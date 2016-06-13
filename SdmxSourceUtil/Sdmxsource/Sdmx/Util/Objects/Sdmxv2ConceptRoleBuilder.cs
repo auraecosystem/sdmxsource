@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <summary>
         /// The maintainable id.
         /// </summary>
-        private const string MaintainableId = "CONCEPT_ROLES";
+        private const string MaintainableId = "COMPONENT_ROLES";
 
         /// <summary>
         /// The version.
