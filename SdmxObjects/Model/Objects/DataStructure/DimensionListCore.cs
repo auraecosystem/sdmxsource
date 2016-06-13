@@ -28,11 +28,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
@@ -147,6 +149,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public DimensionListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
+            : this(keyFamily, parent, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
+        /// </summary>
+        /// <param name="keyFamily">
+        /// The agencyScheme.
+        /// </param>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        /// <param name="conceptRoleBuilder">
+        /// The concept Role Builder.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws SdmxSemmanticException.
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="keyFamily"/> is <see langword="null"/>.
+        /// </exception>
+        public DimensionListCore(KeyFamilyType keyFamily, IMaintainableObject parent, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
             : base(
                 DimensionList.FixedId, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), 
@@ -166,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     foreach (DimensionType currentDimension in components.Dimension)
                     {
-                        this._dimensions.Add(new DimensionCore(currentDimension, this, pos));
+                        this._dimensions.Add(new DimensionCore(currentDimension, this, pos, conceptRoleBuilder));
                         pos++;
                     }
 
@@ -319,7 +344,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void ValidateDimensionList()
         {
+            // TODO The validation code doesn't work 
             IList<string> idList = new List<string>();
+
+            // TODO Apply SDMXCONV-125 fix.
             ((List<IDimension>)this._dimensions).Sort();
 
             foreach (IDimension dimension in this._dimensions)

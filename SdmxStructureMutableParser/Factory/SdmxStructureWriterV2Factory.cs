@@ -30,12 +30,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
     using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
     using Estat.Sri.SdmxStructureMutableParser.Properties;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     ///     The <c>SDMX</c> Structure writer engine factory that uses <see cref="StructureWriterV2" /> and
@@ -47,6 +50,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         ///     The XML writer instance. May be null.
         /// </summary>
         private readonly XmlWriter _writer;
+
+        /// <summary>
+        /// The _component role builder
+        /// </summary>
+        private IBuilder<ComponentRole, IStructureReference> _componentRoleBuilder = new Sdmxv2ConceptRoleBuilder();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureWriterV2Factory" /> class.
@@ -64,6 +72,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         /// </summary>
         public SdmxStructureWriterV2Factory()
         {
+        }
+
+        /// <summary>
+        /// Gets or sets the component role builder.
+        /// </summary>
+        /// <value>
+        /// The component role builder.
+        /// </value>
+        public IBuilder<ComponentRole, IStructureReference> ComponentRoleBuilder
+        {
+            get
+            {
+                return this._componentRoleBuilder;
+            }
+
+            set
+            {
+                this._componentRoleBuilder = value;
+            }
         }
 
         /// <summary>
@@ -105,10 +132,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 {
                     if (this._writer != null)
                     {
-                        return new RegistryInterfaceWriterV2(this._writer);
+                        return new RegistryInterfaceWriterV2(this._writer) { ComponentRoleBuilder = this._componentRoleBuilder };
                     }
 
-                    return new RegistryInterfaceWriterV2(streamWriter);
+                    return new RegistryInterfaceWriterV2(streamWriter) { ComponentRoleBuilder = this._componentRoleBuilder };
                 }
             }
 
@@ -141,7 +168,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                                ? new StructureWriterEngineV1(this._writer)
                                : new StructureWriterEngineV1(stream);
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._writer != null ? new StructureWriterV2(this._writer) : new StructureWriterV2(stream);
+                    return this._writer != null ? new StructureWriterV2(this._writer) { ComponentRoleBuilder = this._componentRoleBuilder } : new StructureWriterV2(stream) { ComponentRoleBuilder = this._componentRoleBuilder };
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._writer != null
                                ? new StructureWriterEngineV21(this._writer)

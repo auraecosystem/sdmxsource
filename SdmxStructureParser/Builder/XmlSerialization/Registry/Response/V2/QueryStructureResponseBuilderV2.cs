@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
 {
     using System;
@@ -28,11 +29,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
@@ -40,8 +41,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
@@ -49,84 +51,59 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     The query structure response builder v 2.
     /// </summary>
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. We need to handle a big number of SDMX v2.0 artefacts.")]
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling",
+        Justification = "It is OK. We need to handle a big number of SDMX v2.0 artefacts.")]
     public class QueryStructureResponseBuilderV2 : AbstractResponseBuilder
     {
         /// <summary>
-        ///     The category scheme xml bean builder.
+        /// The _structure XML builder
         /// </summary>
-        private readonly CategorySchemeXmlBuilder _categorySchemeXmlBuilder = new CategorySchemeXmlBuilder();
+        private readonly StructureXmlBuilder _structureXmlBuilder;
 
         /// <summary>
-        ///     The codelist xml bean builder.
+        /// The <c>StructureHeader</c> XML Builder
         /// </summary>
-        private readonly CodelistXmlBuilder _codelistXmlBuilder = new CodelistXmlBuilder();
+        private readonly IBuilder<HeaderType, IHeader> _headerXmlsBuilder;
 
         /// <summary>
-        ///     The concept scheme xml bean builder.
+        /// Initializes a new instance of the <see cref="QueryStructureResponseBuilderV2" /> class.
         /// </summary>
-        private readonly ConceptSchemeXmlBuilder _conceptSchemeXmlBuilder = new ConceptSchemeXmlBuilder();
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <param name="structureXmlBuilder">The structure XML builder.</param>
+        /// <exception cref="System.ArgumentNullException">
+        /// builderFactory
+        /// or
+        /// structureXmlBuilder
+        /// </exception>
+        public QueryStructureResponseBuilderV2(IBuilderFactory builderFactory, StructureXmlBuilder structureXmlBuilder)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            if (structureXmlBuilder == null)
+            {
+                throw new ArgumentNullException("structureXmlBuilder");
+            }
+
+            this._structureXmlBuilder = structureXmlBuilder;
+
+            this._headerXmlsBuilder = builderFactory.GetBuilder<HeaderType, IHeader>();
+        }
 
         /// <summary>
-        ///     The dataflow xml bean builder.
-        /// </summary>
-        private readonly DataflowXmlBuilder _dataflowXmlBuilder = new DataflowXmlBuilder();
-
-        /// <summary>
-        ///     The data structure xml bean builder.
-        /// </summary>
-        private readonly DataStructureXmlBuilder _dataStructureXmlBuilder = new DataStructureXmlBuilder();
-
-        /// <summary>
-        ///     The header xml beans builder.
-        /// </summary>
-        private readonly StructureHeaderXmlBuilder _headerXmlsBuilder = new StructureHeaderXmlBuilder();
-
-        /// <summary>
-        ///     The hierarchical codelist xml bean builder.
-        /// </summary>
-        private readonly HierarchicalCodelistXmlBuilder _hierarchicalCodelistXmlBuilder = new HierarchicalCodelistXmlBuilder();
-
-        /// <summary>
-        ///     The metadataflow xml bean builder.
-        /// </summary>
-        private readonly MetadataflowXmlBuilder _metadataflowXmlBuilder = new MetadataflowXmlBuilder();
-
-        /// <summary>
-        ///     The metadata structure definition xml beans builder.
-        /// </summary>
-        private readonly MetadataStructureDefinitionXmlsBuilder _metadataStructureDefinitionXmlsBuilder = new MetadataStructureDefinitionXmlsBuilder();
-
-        /// <summary>
-        ///     The organisation scheme xml bean builder.
-        /// </summary>
-        private readonly OrganisationSchemeXmlBuilder _organisationSchemeXmlBuilder = new OrganisationSchemeXmlBuilder();
-
-        /// <summary>
-        ///     The process xml bean builder.
-        /// </summary>
-        private readonly ProcessXmlBuilder _processXmlBuilder = new ProcessXmlBuilder();
-
-        /// <summary>
-        ///     The reporting taxonomy xml bean builder.
-        /// </summary>
-        private readonly ReportingTaxonomyXmlBuilder _reportingTaxonomyXmlBuilder = new ReportingTaxonomyXmlBuilder();
-
-        /// <summary>
-        ///     The structure set xml bean builder.
-        /// </summary>
-        private readonly StructureSetXmlBuilder _structureSetXmlBuilder = new StructureSetXmlBuilder();
-
-        /// <summary>
-        ///     The build error response.
+        /// The build error response.
         /// </summary>
         /// <param name="exception">
-        ///     The exception.
+        /// The exception.
         /// </param>
         /// <returns>
-        ///     The <see cref="RegistryInterface" />.
+        /// The <see cref="RegistryInterface"/>.
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="exception"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="exception"/> is <see langword="null"/>.
+        /// </exception>
         public RegistryInterface BuildErrorResponse(Exception exception)
         {
             if (exception == null)
@@ -155,34 +132,40 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        ///     The build success response.
+        /// The build success response.
         /// </summary>
         /// <param name="beans">
-        ///     The beans.
+        /// The beans.
         /// </param>
         /// <returns>
-        ///     The <see cref="RegistryInterface" />.
+        /// The <see cref="RegistryInterface"/>.
         /// </returns>
-        /// <exception cref="SdmxNotImplementedException">Unsupported artefact.</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        /// Unsupported artefact.
+        /// </exception>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
             return this.BuildSuccessResponse(beans, null);
         }
 
         /// <summary>
-        ///     Build success response.
+        /// Build success response.
         /// </summary>
         /// <param name="buildFrom">
-        ///     The source sdmx objects.
+        /// The source sdmx objects.
         /// </param>
         /// <param name="warningMessage">
-        ///     The warning message.
+        /// The warning message.
         /// </param>
         /// <returns>
-        ///     The <see cref="RegistryInterface" />.
+        /// The <see cref="RegistryInterface"/>.
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
-        /// <exception cref="SdmxNotImplementedException">Unsupported artefact.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="buildFrom"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">
+        /// Unsupported artefact.
+        /// </exception>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects buildFrom, string warningMessage)
         {
             if (buildFrom == null)
@@ -216,61 +199,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
 
-            if (!string.IsNullOrWhiteSpace(warningMessage) || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintainables()))
+            if (!string.IsNullOrWhiteSpace(warningMessage)
+                || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintainables()))
             {
                 statusMessage.status = StatusTypeConstants.Warning;
                 var tt = new TextType();
                 statusMessage.MessageText.Add(tt);
-                tt.TypedValue = !string.IsNullOrWhiteSpace(warningMessage) ? warningMessage : "No Structures Match The Query Parameters";
+                tt.TypedValue = !string.IsNullOrWhiteSpace(warningMessage)
+                                    ? warningMessage
+                                    : "No Structures Match The Query Parameters";
             }
             else
             {
                 statusMessage.status = StatusTypeConstants.Success;
             }
 
-            ISet<ICategorisationObject> categorisations = buildFrom.Categorisations;
+            this.BuildSupportedObjects(buildFrom, returnType);
 
-            // GET CATEGORY SCHEMES
-            this.BuildCategoryScheme(buildFrom, returnType, categorisations);
-
-            // GET CODELISTS
-            this.BuildCodelists(buildFrom, returnType);
-
-            // CONCEPT SCHEMES
-            this.BuildConceptSchemes(buildFrom, returnType);
-
-            // DATAFLOWS
-            this.BuildDataflows(buildFrom, returnType, categorisations);
-
-            // HIERARCIC CODELIST
-            this.BuildHierarchicalCodelist(buildFrom, returnType);
-
-            // KEY FAMILY
-            this.BuildDsd(buildFrom, returnType);
-
-            // METADATA FLOW
-            this.BuildMetadataflows(buildFrom, returnType, categorisations);
-
-            // METADATA STRUCTURE
-            this.BuildMetadataStructures(buildFrom, returnType);
-
-            this.BuildOrganisationSchemes(buildFrom, returnType);
-
-            // PROCESSES
-            this.BuildProcesses(buildFrom, returnType);
-
-            // STRUCTURE SETS
-            this.BuildStructureSets(buildFrom, returnType);
-
-            // REPORTING TAXONOMIES
-            this.BuildReportingTaxonomies(buildFrom, returnType);
-
-            if (buildFrom.AttachmentConstraints.Count > 0)
+            ISet<IAttachmentConstraintObject> attachmentConstraintObjects = buildFrom.AttachmentConstraints;
+            if (attachmentConstraintObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
-            if (buildFrom.ContentConstraintObjects.Count > 0)
+            ISet<IContentConstraintObject> contentConstraintObjects = buildFrom.ContentConstraintObjects;
+            if (contentConstraintObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
@@ -279,308 +232,61 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        ///     Gets the categorisations for <paramref name="maintainable" />
-        /// </summary>
-        /// <param name="maintainable">
-        ///     The maintainable.
-        /// </param>
-        /// <param name="categorisations">
-        ///     The categorisations.
-        /// </param>
-        /// <returns>
-        ///     The set of <see cref="ICategorisationObject" /> for <paramref name="maintainable" />
-        /// </returns>
-        private static ISet<ICategorisationObject> GetCategorisations(IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
-        {
-            ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
-
-            foreach (ICategorisationObject cat in categorisations)
-            {
-                if (cat.StructureReference.TargetReference.EnumType == maintainable.StructureType.EnumType)
-                {
-                    if (MaintainableUtil<IMaintainableObject>.Match(maintainable, cat.StructureReference))
-                    {
-                        returnSet.Add(cat);
-                    }
-                }
-            }
-
-            return returnSet;
-        }
-
-        /// <summary>
-        /// Builds the category scheme.
+        /// Builds the supported objects.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <param name="returnType">Type of the return.</param>
-        /// <param name="categorisations">The categorisations.</param>
-        private void BuildCategoryScheme(ISdmxObjects buildFrom, QueryStructureResponseType returnType, ISet<ICategorisationObject> categorisations)
+        private void BuildSupportedObjects(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
         {
-            if (buildFrom.CategorySchemes.Count > 0)
-            {
-                var catSchemesType = new CategorySchemesType();
-                returnType.CategorySchemes = catSchemesType;
+            // TOP LEVEL STRUCTURES ELEMENT
+            ISet<ICategorisationObject> categorisations = buildFrom.Categorisations;
 
-                foreach (ICategorySchemeObject cateogrySchemeBean in buildFrom.CategorySchemes)
-                {
-                    ISet<ICategorisationObject> matchingCategorisations = new HashSet<ICategorisationObject>();
+            // GET CATEGORY SCHEMES
+            var categorySchemeObjects = buildFrom.CategorySchemes;
+            returnType.CategorySchemes = this._structureXmlBuilder.Build(categorySchemeObjects, categorisations);
 
-                    foreach (ICategorisationObject cat in categorisations)
-                    {
-                        if (MaintainableUtil<ICategorySchemeObject>.Match(cateogrySchemeBean, cat.CategoryReference))
-                        {
-                            matchingCategorisations.Add(cat);
-                        }
-                    }
+            // GET CODELISTS
+            var codelistObjects = buildFrom.Codelists;
+            returnType.CodeLists = this._structureXmlBuilder.Build(codelistObjects);
 
-                    catSchemesType.CategoryScheme.Add(this._categorySchemeXmlBuilder.Build(cateogrySchemeBean, categorisations));
-                }
-            }
-        }
+            // CONCEPT SCHEMES
+            ISet<IConceptSchemeObject> conceptSchemeObjects = buildFrom.ConceptSchemes;
+            returnType.Concepts = this._structureXmlBuilder.Build(conceptSchemeObjects);
 
-        /// <summary>
-        /// Builds the codelists.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildCodelists(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.Codelists.Count > 0)
-            {
-                CodeListsType codeListsType = new CodeListsType();
-                returnType.CodeLists = codeListsType;
+            // DATAFLOWS
+            ISet<IDataflowObject> dataflowObjects = buildFrom.Dataflows;
+            returnType.Dataflows = this._structureXmlBuilder.Build(dataflowObjects, categorisations);
 
-                // CodeListsType codeListsType = returnType.CodeLists;
-                foreach (ICodelistObject codelistBean in buildFrom.Codelists)
-                {
-                    codeListsType.CodeList.Add(this._codelistXmlBuilder.Build(codelistBean));
-                }
-            }
-        }
+            // HIERARCIC CODELIST
+            ISet<IHierarchicalCodelistObject> hierarchicalCodelistObjects = buildFrom.HierarchicalCodelists;
+            returnType.HierarchicalCodelists = this._structureXmlBuilder.Build(hierarchicalCodelistObjects);
 
-        /// <summary>
-        /// Builds the concept schemes.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildConceptSchemes(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.ConceptSchemes.Count > 0)
-            {
-                ConceptsType conceptsType = new ConceptsType();
-                returnType.Concepts = conceptsType;
+            // KEY FAMILY
+            ISet<IDataStructureObject> dataStructureObjects = buildFrom.DataStructures;
+            returnType.KeyFamilies = this._structureXmlBuilder.Build(dataStructureObjects);
 
-                foreach (IConceptSchemeObject conceptSchemeBean in buildFrom.ConceptSchemes)
-                {
-                    conceptsType.ConceptScheme.Add(this._conceptSchemeXmlBuilder.Build(conceptSchemeBean));
-                }
-            }
-        }
+            // METADATA FLOW
+            ISet<IMetadataFlow> metadataFlows = buildFrom.Metadataflows;
+            returnType.Metadataflows = this._structureXmlBuilder.Build(metadataFlows, categorisations);
 
-        /// <summary>
-        /// Builds the dataflows.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        /// <param name="categorisations">The categorisations.</param>
-        private void BuildDataflows(ISdmxObjects buildFrom, QueryStructureResponseType returnType, ISet<ICategorisationObject> categorisations)
-        {
-            if (buildFrom.Dataflows.Count > 0)
-            {
-                var dataflowsType = new DataflowsType();
-                returnType.Dataflows = dataflowsType;
+            // METADATA STRUCTURE
+            ISet<IMetadataStructureDefinitionObject> metadataStructureDefinitionObjects = buildFrom.MetadataStructures;
+            returnType.MetadataStructureDefinitions = this._structureXmlBuilder.Build(metadataStructureDefinitionObjects);
 
-                foreach (IDataflowObject currentBean in buildFrom.Dataflows)
-                {
-                    dataflowsType.Dataflow.Add(this._dataflowXmlBuilder.Build(currentBean, GetCategorisations(currentBean, categorisations)));
-                }
-            }
-        }
+            // ORGAISATION SCHEME
+            returnType.OrganisationSchemes = this._structureXmlBuilder.BuildOrganisationSchemes(buildFrom);
 
-        /// <summary>
-        /// Builds the DSD.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildDsd(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.DataStructures.Count > 0)
-            {
-                var keyFamiliesType = new KeyFamiliesType();
-                returnType.KeyFamilies = keyFamiliesType;
+            // PROCESSES
+            ISet<IProcessObject> processObjects = buildFrom.Processes;
+            returnType.Processes = this._structureXmlBuilder.Build(processObjects);
 
-                foreach (IDataStructureObject currentBean1 in buildFrom.DataStructures)
-                {
-                    keyFamiliesType.KeyFamily.Add(this._dataStructureXmlBuilder.Build(currentBean1));
-                }
-            }
-        }
+            // STRUCTURE SETS
+            ISet<IStructureSetObject> structureSetObjects = buildFrom.StructureSets;
+            returnType.StructureSets = this._structureXmlBuilder.Build(structureSetObjects);
 
-        /// <summary>
-        /// Builds the hierarchical codelist.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildHierarchicalCodelist(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.HierarchicalCodelists.Count > 0)
-            {
-                HierarchicalCodelistsType hierarchicalCodelistsType = new HierarchicalCodelistsType();
-                returnType.HierarchicalCodelists = hierarchicalCodelistsType;
-
-                foreach (IHierarchicalCodelistObject currentBean0 in buildFrom.HierarchicalCodelists)
-                {
-                    hierarchicalCodelistsType.HierarchicalCodelist.Add(this._hierarchicalCodelistXmlBuilder.Build(currentBean0));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the metadataflows.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        /// <param name="categorisations">The categorisations.</param>
-        private void BuildMetadataflows(ISdmxObjects buildFrom, QueryStructureResponseType returnType, ISet<ICategorisationObject> categorisations)
-        {
-            if (buildFrom.Metadataflows.Count > 0)
-            {
-                var metadataflowsType = new MetadataflowsType();
-                returnType.Metadataflows = metadataflowsType;
-
-                foreach (IMetadataFlow currentBean2 in buildFrom.Metadataflows)
-                {
-                    metadataflowsType.Metadataflow.Add(this._metadataflowXmlBuilder.Build(currentBean2, GetCategorisations(currentBean2, categorisations)));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the metadata structures.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildMetadataStructures(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.MetadataStructures.Count > 0)
-            {
-                var msdsType = new MetadataStructureDefinitionsType();
-                returnType.MetadataStructureDefinitions = msdsType;
-
-                foreach (IMetadataStructureDefinitionObject currentBean3 in buildFrom.MetadataStructures)
-                {
-                    msdsType.MetadataStructureDefinition.Add(this._metadataStructureDefinitionXmlsBuilder.Build(currentBean3));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the organisation schemes.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildOrganisationSchemes(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            OrganisationSchemesType orgSchemesType = null;
-
-            // AGENCY SCHEMES
-            if (buildFrom.AgenciesSchemes.Count > 0)
-            {
-                orgSchemesType = new OrganisationSchemesType();
-                returnType.OrganisationSchemes = orgSchemesType;
-
-                foreach (IAgencyScheme currentBean4 in buildFrom.AgenciesSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._organisationSchemeXmlBuilder.Build(currentBean4));
-                }
-            }
-
-            // DATA CONSUMER SCHEMES
-            if (buildFrom.DataConsumerSchemes.Count > 0)
-            {
-                if (orgSchemesType == null)
-                {
-                    orgSchemesType = new OrganisationSchemesType();
-                    returnType.OrganisationSchemes = orgSchemesType;
-                }
-
-                foreach (IDataConsumerScheme currentBean5 in buildFrom.DataConsumerSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._organisationSchemeXmlBuilder.Build(currentBean5));
-                }
-            }
-
-            // DATA PROVIDER SCHEMES
-            if (buildFrom.DataProviderSchemes.Count > 0)
-            {
-                if (orgSchemesType == null)
-                {
-                    orgSchemesType = new OrganisationSchemesType();
-                    returnType.OrganisationSchemes = orgSchemesType;
-                }
-
-                foreach (IDataProviderScheme currentBean6 in buildFrom.DataProviderSchemes)
-                {
-                    orgSchemesType.OrganisationScheme.Add(this._organisationSchemeXmlBuilder.Build(currentBean6));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the processes.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildProcesses(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.Processes.Count > 0)
-            {
-                var processesType = new ProcessesType();
-                returnType.Processes = processesType;
-
-                foreach (IProcessObject currentBean7 in buildFrom.Processes)
-                {
-                    processesType.Process.Add(this._processXmlBuilder.Build(currentBean7));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the reporting taxonomies.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildReportingTaxonomies(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.ReportingTaxonomys.Count > 0)
-            {
-                var reportingTaxonomiesType = new ReportingTaxonomiesType();
-                returnType.ReportingTaxonomies = reportingTaxonomiesType;
-
-                foreach (IReportingTaxonomyObject currentBean9 in buildFrom.ReportingTaxonomys)
-                {
-                    reportingTaxonomiesType.ReportingTaxonomy.Add(this._reportingTaxonomyXmlBuilder.Build(currentBean9));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Builds the structure sets.
-        /// </summary>
-        /// <param name="buildFrom">The build from.</param>
-        /// <param name="returnType">Type of the return.</param>
-        private void BuildStructureSets(ISdmxObjects buildFrom, QueryStructureResponseType returnType)
-        {
-            if (buildFrom.StructureSets.Count > 0)
-            {
-                var structureSetsType = new StructureSetsType();
-                returnType.StructureSets = structureSetsType;
-
-                foreach (IStructureSetObject currentBean8 in buildFrom.StructureSets)
-                {
-                    structureSetsType.StructureSet.Add(this._structureSetXmlBuilder.Build(currentBean8));
-                }
-            }
+            // REPORTING TAXONOMIES
+            ISet<IReportingTaxonomyObject> reportingTaxonomyObjects = buildFrom.ReportingTaxonomys;
+            returnType.ReportingTaxonomies = this._structureXmlBuilder.Build(reportingTaxonomyObjects);
         }
     }
 }

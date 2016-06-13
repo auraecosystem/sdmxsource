@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
     using Xml.Schema.Linq;
 
@@ -47,25 +48,49 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <summary>
         ///     The Query structure request v 2 builder.
         /// </summary>
-        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2 =
-            new QueryStructureResponseBuilderV2();
+        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2;
 
         /// <summary>
         ///     The structure 1 builder.
         /// </summary>
-        private readonly StructureXmlBuilder _structv1Builder = new StructureXmlBuilder();
+        private readonly StructureXmlBuilder _structv1Builder;
 
         /// <summary>
         ///     The structure v 21 builder.
         /// </summary>
-        private readonly XmlSerialization.V21.StructureXmlBuilder _structV21Builder =
-            new XmlSerialization.V21.StructureXmlBuilder();
+        private readonly XmlSerialization.V21.StructureXmlBuilder _structV21Builder;
 
         /// <summary>
         ///     The structure v2 builder.
         /// </summary>
-        private readonly XmlSerialization.V2.StructureXmlBuilder _structv2Builder =
-            new XmlSerialization.V2.StructureXmlBuilder();
+        private readonly XmlSerialization.V2.StructureXmlBuilder _structv2Builder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryStructureResponseBuilder"/> class.
+        /// </summary>
+        /// <param name="queryStructureResponseBuilderV2">The query structure response builder for SDMX v2.0.</param>
+        /// <param name="structv1Builder">The structure SDMX v1.0 builder.</param>
+        /// <param name="structV21Builder">The structure SDMX v2.1 builder.</param>
+        /// <param name="structv2Builder">The structure SDMX v2.0 builder.</param>
+        public QueryStructureResponseBuilder(QueryStructureResponseBuilderV2 queryStructureResponseBuilderV2, StructureXmlBuilder structv1Builder, XmlSerialization.V21.StructureXmlBuilder structV21Builder, XmlSerialization.V2.StructureXmlBuilder structv2Builder)
+        {
+            this._queryStructureResponseBuilderV2 = queryStructureResponseBuilderV2;
+            this._structv1Builder = structv1Builder;
+            this._structV21Builder = structV21Builder;
+            this._structv2Builder = structv2Builder;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryStructureResponseBuilder"/> class.
+        /// </summary>
+        public QueryStructureResponseBuilder()
+        {
+            IBuilderFactory builderFactoryV20 = new XmlBuilderFactoryV2();
+            this._structv2Builder = new XmlSerialization.V2.StructureXmlBuilder(builderFactoryV20);
+            this._queryStructureResponseBuilderV2 = new QueryStructureResponseBuilderV2(builderFactoryV20, this._structv2Builder);
+            this._structv1Builder = new StructureXmlBuilder();
+            this._structV21Builder = new XmlSerialization.V21.StructureXmlBuilder();
+        }
 
         /// <summary>
         ///     Returns an error response based on the exception

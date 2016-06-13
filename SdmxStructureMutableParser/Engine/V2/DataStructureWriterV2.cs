@@ -31,6 +31,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -124,14 +125,72 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             helper.WriteCrossComponentAttributes(dimension, this.TryWriteAttribute);
 
-            //// TODO not supported by the Common API 0.9.9
-            ////this.TryWriteAttribute(AttributeNameTable.isCountDimension, dimension.CountDimension);
-            ////this.TryWriteAttribute(AttributeNameTable.isEntityDimension, dimension.IsEntityDimension);
-            ////this.TryWriteAttribute(AttributeNameTable.isIdentityDimension, dimension.IsIdentityDimension);
-            ////this.TryWriteAttribute(
-            ////    AttributeNameTable.isNonObservationTimeDimension, dimension.IsNonObservationTimeDimension);
+            this.ParseComponentRoles(dimension);
             this.WriteComponentContent(dimension);
             this.WriteEndElement();
+        }
+
+        /// <summary>
+        /// Parses the component roles.
+        /// </summary>
+        /// <param name="dimension">The dimension.</param>
+        private void ParseComponentRoles(IDimensionMutableObject dimension)
+        {
+            if (this.ComponentRoleBuilder != null)
+            {
+                foreach (var structureReference in dimension.ConceptRole)
+                {
+                    var componentRole = this.ComponentRoleBuilder.Build(structureReference);
+                    switch (componentRole)
+                    {
+                        case ComponentRole.Count:
+                            this.TryWriteAttribute(AttributeNameTable.isCountDimension, true);
+                            break;
+                        case ComponentRole.NonObservationalTime:
+                            this.TryWriteAttribute(AttributeNameTable.isNonObservationTimeDimension, true);
+                            break;
+                        case ComponentRole.Identity:
+                            this.TryWriteAttribute(AttributeNameTable.isIdentityDimension, true);
+                            break;
+                        case ComponentRole.Entity:
+                            this.TryWriteAttribute(AttributeNameTable.isEntityDimension, true);
+                            break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Parses the component roles.
+        /// </summary>
+        /// <param name="dataAttribute">The DSD attribute.</param>
+        private void ParseComponentRoles(IAttributeMutableObject dataAttribute)
+        {
+            if (this.ComponentRoleBuilder != null)
+            {
+                foreach (var structureReference in dataAttribute.ConceptRoles)
+                {
+                    var componentRole = this.ComponentRoleBuilder.Build(structureReference);
+                    switch (componentRole)
+                    {
+                        case ComponentRole.Count:
+                            this.TryWriteAttribute(AttributeNameTable.isCountAttribute, true);
+                            break;
+                        case ComponentRole.NonObservationalTime:
+                            this.TryWriteAttribute(AttributeNameTable.isNonObservationalTimeAttribute, true);
+                            break;
+                        case ComponentRole.Identity:
+                            this.TryWriteAttribute(AttributeNameTable.isIdentityAttribute, true);
+                            break;
+                        case ComponentRole.Entity:
+                            this.TryWriteAttribute(AttributeNameTable.isEntityAttribute, true);
+                            break;
+                        case ComponentRole.Frequency:
+                            this.TryWriteAttribute(AttributeNameTable.isFrequencyAttribute, true);
+                            break;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -160,18 +219,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 <xs:attribute name="isFrequencyAttribute" type="xs:boolean" default="false"/>
                 <xs:attribute name="isIdentityAttribute" type="xs:boolean" default="false"/>
              */
-            this.TryWriteAttribute(
-                AttributeNameTable.attachmentLevel, 
-                Helper.GetAttachmentLevelV2(attribute.AttachmentLevel));
+            this.TryWriteAttribute(AttributeNameTable.attachmentLevel, Helper.GetAttachmentLevelV2(attribute.AttachmentLevel));
             this.TryWriteAttribute(AttributeNameTable.assignmentStatus, attribute.AssignmentStatus);
             this.TryWriteAttribute(AttributeNameTable.isTimeFormat, "TimeFormat".Equals(attribute.Id));
 
-            //////this.TryWriteAttribute(AttributeNameTable.isEntityAttribute, attribute.IsEntityAttribute);
-            //////this.TryWriteAttribute(
-            //////    AttributeNameTable.isNonObservationalTimeAttribute, attribute.IsNonObservationalTimeAttribute);
-            //////this.TryWriteAttribute(AttributeNameTable.isCountAttribute, attribute.IsCountAttribute);
-            //////this.TryWriteAttribute(AttributeNameTable.isFrequencyAttribute, attribute.IsFrequencyAttribute);
-            //////this.TryWriteAttribute(AttributeNameTable.isIdentityAttribute, attribute.IsIdentityAttribute);
+            this.ParseComponentRoles(attribute);
+           
             this.WriteComponentContent(attribute);
 
             /*
@@ -180,10 +233,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
              */
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.AttachmentGroup, attribute.AttachmentGroup);
 
-            helper.WriteAttachementMeasures(
-                attachmentMeasure =>
-                this.TryToWriteElement(this.DefaultNS, ElementNameTable.AttachmentMeasure, attachmentMeasure), 
-                attribute.ConceptRef.ChildReference.Id);
+            helper.WriteAttachementMeasures(attachmentMeasure => this.TryToWriteElement(this.DefaultNS, ElementNameTable.AttachmentMeasure, attachmentMeasure), attribute.ConceptRef.ChildReference.Id);
 
             this.WriteEndElement();
         }
@@ -397,18 +447,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 this._crossSectional = dsd as ICrossSectionalDataStructureMutableObject;
                 if (this._crossSectional != null)
                 {
-                    this._crossDataSet = new HashSet<string>(
-                        this._crossSectional.CrossSectionalAttachDataSet, 
-                        StringComparer.Ordinal);
-                    this._crossGroup = new HashSet<string>(
-                        this._crossSectional.CrossSectionalAttachGroup, 
-                        StringComparer.Ordinal);
-                    this._crossSection = new HashSet<string>(
-                        this._crossSectional.CrossSectionalAttachSection, 
-                        StringComparer.Ordinal);
-                    this._crossObs = new HashSet<string>(
-                        this._crossSectional.CrossSectionalAttachObservation, 
-                        StringComparer.Ordinal);
+                    this._crossDataSet = new HashSet<string>(this._crossSectional.CrossSectionalAttachDataSet, StringComparer.Ordinal);
+                    this._crossGroup = new HashSet<string>(this._crossSectional.CrossSectionalAttachGroup, StringComparer.Ordinal);
+                    this._crossSection = new HashSet<string>(this._crossSectional.CrossSectionalAttachSection, StringComparer.Ordinal);
+                    this._crossObs = new HashSet<string>(this._crossSectional.CrossSectionalAttachObservation, StringComparer.Ordinal);
                     this._attributeMap = this._crossSectional.AttributeToMeasureMap;
                 }
             }
@@ -426,10 +468,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             public IRepresentationMutableObject GetRepresentation(IDimensionMutableObject dimension)
             {
                 IStructureReference codelistRef;
-                if (this._crossSectional == null || !dimension.MeasureDimension
-                    || !this._crossSectional.MeasureDimensionCodelistMapping.TryGetValue(
-                        dimension.ConceptRef.ChildReference.Id, 
-                        out codelistRef))
+                if (this._crossSectional == null || !dimension.MeasureDimension || !this._crossSectional.MeasureDimensionCodelistMapping.TryGetValue(dimension.ConceptRef.ChildReference.Id, out codelistRef))
                 {
                     return dimension.Representation;
                 }
@@ -492,9 +531,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             /// <param name="tryWriteAttribute">
             ///     The try write attribute.
             /// </param>
-            public void WriteCrossComponentAttributes(
-                IComponentMutableObject component, 
-                Action<AttributeNameTable, bool> tryWriteAttribute)
+            public void WriteCrossComponentAttributes(IComponentMutableObject component, Action<AttributeNameTable, bool> tryWriteAttribute)
             {
                 if (this._crossSectional == null)
                 {

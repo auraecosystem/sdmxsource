@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -57,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     ///     The sdmx beans v 21 builder.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big number of SDMX v2.1 artefacts")]
-    public class SdmxObjectsV21Builder : AbstractSdmxObjectsBuilder
+    public class SdmxObjectsV21Builder : AbstractSdmxObjectsBuilder, IBuilder<ISdmxObjects, RegistryInterface>, IBuilder<ISdmxObjects, Structure>
     {
         /// <summary>
         ///     Build beans from a v2.1 Registry Document

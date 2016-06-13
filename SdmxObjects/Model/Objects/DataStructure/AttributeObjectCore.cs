@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -64,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     The concept roles.
         /// </summary>
-        private readonly IList<ICrossReference> _conceptRoles;
+        private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         /// <summary>
         ///     The dimension reference.
         /// </summary>
-        private readonly IList<string> _dimensionReferences;
+        private readonly IList<string> _dimensionReferences = new List<string>();
 
         /// <summary>
         ///     The attachment level.
@@ -103,8 +104,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attribute");
             }
 
-            this._dimensionReferences = new List<string>();
-            this._conceptRoles = new List<ICrossReference>();
             try
             {
                 this._attachmentLevel = attribute.AttachmentLevel;
@@ -157,8 +156,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("attribute");
             }
 
-            this._dimensionReferences = new List<string>();
-            this._conceptRoles = new List<ICrossReference>();
             if (attribute.AttributeRelationship != null)
             {
                 AttributeRelationshipType attRelationShip = attribute.AttributeRelationship;
@@ -249,9 +246,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Throws Unsupported Exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
-        public AttributeObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType attribute, 
-            IAttributeList parent)
+        public AttributeObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType attribute, IAttributeList parent)
+            : this(attribute, parent, null)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
+        /// </summary>
+        /// <param name="attribute">
+        ///     The attributeObject.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <param name="conceptRoleBuilder">The concept role builder</param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     Throws Unsupported Exception.
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
+        public AttributeObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType attribute, IAttributeList parent, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
             : base(
                 attribute, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 
@@ -271,9 +288,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 throw new ArgumentNullException("attribute");
             }
-
-            this._dimensionReferences = new List<string>();
-            this._conceptRoles = new List<ICrossReference>();
 
             if (attribute.AttachmentGroup != null)
             {
@@ -330,6 +344,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this._attachmentLevel = attachmentLevel0;
             this._assignmentStatus = attribute.assignmentStatus;
 
+            this.BuildConceptRoles(attribute, conceptRoleBuilder);
+
             try
             {
                 this.ValidateAttributeAttributes();
@@ -371,9 +387,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 attribute.PassNoNull("attribute").concept, 
                 parent)
         {
-            this._dimensionReferences = new List<string>();
-            this._conceptRoles = new List<ICrossReference>();
-
             if (attribute.AttachmentGroup != null)
             {
                 if (attribute.AttachmentGroup.Count > 1)
@@ -389,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            AttributeAttachmentLevel attachmentLevel0 = default(AttributeAttachmentLevel);
+            AttributeAttachmentLevel attachmentLevel0;
             var parentDsd = (IDataStructureObject)this.MaintainableParent;
 
             switch (attribute.attachmentLevel)
@@ -719,6 +732,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return null;
         }
 
+        /// <summary>
+        /// Builds the concept roles.
+        /// </summary>
+        /// <param name="attribute">The attribute.</param>
+        /// <param name="componentRoleBuilder">The component role builder.</param>
+        private void BuildConceptRoles(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType attribute, IBuilder<IStructureReference, ComponentRole> componentRoleBuilder)
+        {
+            if (componentRoleBuilder != null)
+            {
+                if (attribute.isCountAttribute)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Count)));
+                }
+
+                if (attribute.isEntityAttribute)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Entity)));
+                }
+
+                if (attribute.isIdentityAttribute)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Identity)));
+                }
+
+                if (attribute.isNonObservationalTimeAttribute)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.NonObservationalTime)));
+                }
+
+                if (attribute.isFrequencyAttribute)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, componentRoleBuilder.Build(ComponentRole.Frequency)));
+                }
+            }
+        }
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
 

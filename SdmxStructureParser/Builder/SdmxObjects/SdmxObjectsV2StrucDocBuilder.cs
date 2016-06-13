@@ -28,16 +28,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+
+    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.StructureType;
 
     /// <summary>
     ///     The sdmx beans v 2 structure builder.
     /// </summary>
     public class SdmxObjectsV2StrucDocBuilder : AbstractSdmxObjectsV2Builder, IBuilder<ISdmxObjects, Structure>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxObjectsV2StrucDocBuilder"/> class.
+        /// </summary>
+        /// <param name="conceptRoleBuilder">The concept role builder.</param>
+        public SdmxObjectsV2StrucDocBuilder(IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
+            : base(conceptRoleBuilder)
+        {
+        }
+
         /// <summary>
         ///     Builds an <see cref="ISdmxObjects" /> object from the specified <paramref name="structuresDoc" />
         /// </summary>

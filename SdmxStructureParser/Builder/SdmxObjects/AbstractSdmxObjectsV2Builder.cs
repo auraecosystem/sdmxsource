@@ -26,8 +26,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Runtime.CompilerServices;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -60,6 +62,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         Justification = "It is OK. It tries to handle all SDMX v2.0 artefacts. Splitting into different classes would make sync to Java more difficult.")]
     public abstract class AbstractSdmxObjectsV2Builder : AbstractSdmxObjectsBuilder
     {
+        /// <summary>
+        /// The _concept role builder
+        /// </summary>
+        private IBuilder<IStructureReference, ComponentRole> _conceptRoleBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AbstractSdmxObjectsV2Builder"/> class.
+        /// </summary>
+        /// <param name="conceptRoleBuilder">The concept role builder.</param>
+        protected AbstractSdmxObjectsV2Builder(IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
+        {
+            this._conceptRoleBuilder = conceptRoleBuilder;
+        }
+
         /// <summary>
         ///     Create Categorisations from Version 2.0 categories, adds the categorisations to the sdmxObjects container
         /// </summary>
@@ -446,13 +462,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         //// Please do not change unless you are sure.
                         if (CrossSectionalUtil.IsCrossSectional(currentType))
                         {
-                            var mutable = BuildCrossSectionalDataStructure(currentType);
+                            var mutable = BuildCrossSectionalDataStructure(currentType, this._conceptRoleBuilder);
 
                             this.AddIfNotDuplicateURN(beans, urns, mutable.ImmutableInstance);
                         }
                         else
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType, this._conceptRoleBuilder));
                         }
                     }
                     catch (SdmxException th7)
@@ -653,10 +669,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// Builds the cross sectional data structure.
         /// </summary>
         /// <param name="currentType">Type of the current.</param>
-        /// <returns>The <see cref="ICrossSectionalDataStructureMutableObject"/></returns>
-        private static ICrossSectionalDataStructureMutableObject BuildCrossSectionalDataStructure(KeyFamilyType currentType)
+        /// <param name="conceptRoleBuilder">The concept Role Builder.</param>
+        /// <returns>
+        /// The <see cref="ICrossSectionalDataStructureMutableObject" />
+        /// </returns>
+        private static ICrossSectionalDataStructureMutableObject BuildCrossSectionalDataStructure(KeyFamilyType currentType, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
         {
-            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
+            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType, conceptRoleBuilder);
             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
             if (currentType.Components.CrossSectionalMeasure.Count > 0)
             {

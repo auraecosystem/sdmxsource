@@ -81,8 +81,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     The destination, to build
         /// </param>
         private static void PopulatedCategorisations(
-            IIdentifiableObject buildFrom, 
-            IEnumerable<ICategorisationObject> categorisations, 
+            IIdentifiableObject buildFrom,
+            IEnumerable<ICategorisationObject> categorisations,
             CategoryType builtObj)
         {
             if (categorisations != null)

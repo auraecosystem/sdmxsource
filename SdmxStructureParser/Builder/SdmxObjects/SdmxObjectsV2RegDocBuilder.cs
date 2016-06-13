@@ -29,8 +29,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
@@ -41,6 +43,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     /// </summary>
     public class SdmxObjectsV2RegDocBuilder : AbstractSdmxObjectsV2Builder, IBuilder<ISdmxObjects, RegistryInterface>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxObjectsV2RegDocBuilder"/> class.
+        /// </summary>
+        /// <param name="conceptRoleBuilder">The concept role builder.</param>
+        public SdmxObjectsV2RegDocBuilder(IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
+            : base(conceptRoleBuilder)
+        {
+        }
+
         /// <summary>
         ///     Builds an <see cref="ISdmxObjects" /> object from the specified <paramref name="registryInterface" />
         /// </summary>

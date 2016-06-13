@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     The <see cref="AnnotationsType" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="annotable"/> is <see langword="null" />.</exception>
-        internal AnnotationsType GetAnnotationsType(IAnnotableObject annotable)
+        protected AnnotationsType GetAnnotationsType(IAnnotableObject annotable)
         {
             if (annotable == null)
             {
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The array of <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType" /> .
         /// </returns>
-        internal TextType[] GetTextType(IList<ITextTypeWrapper> textTypeWrappers)
+        protected TextType[] GetTextType(IList<ITextTypeWrapper> textTypeWrappers)
         {
             if (!ObjectUtil.ValidCollection(textTypeWrappers))
             {
@@ -146,8 +146,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <returns>
         ///     The <see cref="TextType" /> from <paramref name="textTypeWrapper" /> .
         /// </returns>
-        internal TextType GetTextType(ITextTypeWrapper textTypeWrapper)
+        protected TextType GetTextType(ITextTypeWrapper textTypeWrapper)
         {
+            if (textTypeWrapper == null)
+            {
+                throw new ArgumentNullException("textTypeWrapper");
+            }
+
             var tt = new TextType { lang = textTypeWrapper.Locale, TypedValue = textTypeWrapper.Value };
             return tt;
         }
@@ -162,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         ///     True if <paramref name="annotable" /> has annotations; otherwise false
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="annotable"/> is <see langword="null" />.</exception>
-        internal bool HasAnnotations(IAnnotableObject annotable)
+        protected bool HasAnnotations(IAnnotableObject annotable)
         {
             if (annotable == null)
             {
@@ -187,8 +192,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="dataflowRef">
         ///     The reference to populate
         /// </param>
-        internal void PopulateDataflowRef(ICrossReference crossReference, DataflowRefType dataflowRef)
+        protected void PopulateDataflowRef(ICrossReference crossReference, DataflowRefType dataflowRef)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
+            if (dataflowRef == null)
+            {
+                throw new ArgumentNullException("dataflowRef");
+            }
+
             IMaintainableRefObject maintRef = crossReference.MaintainableReference;
             dataflowRef.URN = crossReference.TargetUrn;
 
@@ -220,9 +235,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="dataProviderRef">
         ///     The data Provider reference.
         /// </param>
-        internal void PopulateDataproviderRef(ICrossReference crossReference, DataProviderRefType dataProviderRef)
+        protected void PopulateDataproviderRef(ICrossReference crossReference, DataProviderRefType dataProviderRef)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
+            if (dataProviderRef == null)
+            {
+                throw new ArgumentNullException("dataProviderRef");
+            }
+
             IMaintainableRefObject maintRef = crossReference.MaintainableReference;
+            if (crossReference.TargetUrn != null)
             {
                 dataProviderRef.URN = crossReference.TargetUrn;
             }
@@ -261,9 +287,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="metadataflowRef">
         ///     The metadataflow reference.
         /// </param>
-        internal void PopulateMetadataflowRef(ICrossReference crossReference, MetadataflowRefType metadataflowRef)
+        protected void PopulateMetadataflowRef(ICrossReference crossReference, MetadataflowRefType metadataflowRef)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
+            if (metadataflowRef == null)
+            {
+                throw new ArgumentNullException("metadataflowRef");
+            }
+
             IMaintainableRefObject maintRef = crossReference.MaintainableReference;
+            if (crossReference.TargetUrn != null)
             {
                 metadataflowRef.URN = crossReference.TargetUrn;
             }
@@ -298,8 +335,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </param>
         /// <exception cref="OverflowException">One of the values represents a number that is less than <see cref="F:System.Double.MinValue" /> or greater than <see cref="F:System.Double.MaxValue" />. </exception>
         /// <exception cref="InvalidCastException">One of the values does not implement the <see cref="T:System.IConvertible" /> interface. </exception>
-        internal void PopulateTextFormatType(TextFormatType textFormatType, ITextFormat textFormat)
+        protected void PopulateTextFormatType(TextFormatType textFormatType, ITextFormat textFormat)
         {
+            if (textFormatType == null)
+            {
+                throw new ArgumentNullException("textFormatType");
+            }
+
+            if (textFormat == null)
+            {
+                throw new ArgumentNullException("textFormat");
+            }
+
             if (textFormat.TextType != null)
             {
                 SetTextType(textFormatType, textFormat);

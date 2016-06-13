@@ -44,6 +44,7 @@ namespace SdmxStructureMutableParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
@@ -228,7 +229,7 @@ namespace SdmxStructureMutableParserTests
         [TestCase("tests/v20/not_well_formed-structure.xml", ExpectedException = typeof(XmlException))]
         public void TestStructureReaderWriteV2(string file)
         {
-            var structureReader = new StructureReaderV2();
+            var structureReader = new StructureReaderV2() { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
             var fileInfo = new FileInfo(file);
             IMutableObjects mutableObjects;
             XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
@@ -249,7 +250,7 @@ namespace SdmxStructureMutableParserTests
             string output = string.Format(CultureInfo.InvariantCulture, "output-{0}", fileInfo.Name);
             using (XmlWriter writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
             {
-                var structureWriter = new StructureWriterV2(writer);
+                var structureWriter = new StructureWriterV2(writer) { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
                 structureWriter.WriteStructure(mutableObjects, new HeaderImpl("ZZ9", "ZZ9"));
             }
 
@@ -298,6 +299,81 @@ namespace SdmxStructureMutableParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the structure reader write v2 DSD.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
+        [TestCase("tests/v20/CL_SEX_v1.1.xml")]
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
+        [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
+        [TestCase("tests/v20/validation-error-structure.xml", ExpectedException = typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/not_well_formed-structure.xml", ExpectedException = typeof(XmlException))]
+        public void TestStructureReaderWriteV2Dsd(string file)
+        {
+            var structureReader = new StructureReaderV2() { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
+            var fileInfo = new FileInfo(file);
+            IMutableObjects mutableObjects;
+            XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
+            settings.ValidationEventHandler += OnValidationEventHandler;
+            ISdmxObjects structure;
+            using (FileStream stream = fileInfo.OpenRead())
+            {
+                settings.NameTable = NameTableCache.Instance.NameTable;
+                using (XmlReader reader = XmlReader.Create(stream, settings))
+                {
+                    mutableObjects = structureReader.Read(reader);
+                    Assert.NotNull(mutableObjects);
+                    structure = mutableObjects.ImmutableObjects;
+                    Assert.NotNull(structure);
+                }
+            }
+
+            string output = string.Format(CultureInfo.InvariantCulture, "TestStructureReaderWriteV2Dsd-output-{0}", fileInfo.Name);
+            using (XmlWriter writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
+            {
+                var structureWriter = new StructureWriterV2(writer) { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
+                structureWriter.WriteStructure(mutableObjects, new HeaderImpl("ZZ9", "ZZ9"));
+            }
+
+            using (XmlReader reader = XmlReader.Create(output, settings))
+            {
+                IMutableObjects newMutableObjects = structureReader.Read(reader);
+                Assert.NotNull(newMutableObjects);
+                ISdmxObjects newStructure = newMutableObjects.ImmutableObjects;
+                Assert.NotNull(newStructure);
+                Assert.AreEqual(newStructure.DataStructures.Count, structure.DataStructures.Count);
+                CompareArtefacts(newStructure.DataStructures, structure.GetDataStructures);
+            }
+
+            // compare against StructureWorkspace from SdmxStructureParser
+            var parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects newStructure = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(newStructure);
+
+                Assert.AreEqual(newStructure.DataStructures.Count, structure.DataStructures.Count);
+
+                CompareArtefacts(newStructure.DataStructures, structure.GetDataStructures);
+            }
+        }
+
+        /// <summary>
+        /// Tests the V20 annotations.
+        /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
         public void TestV20Annotations(string file)
         {
@@ -320,9 +396,7 @@ namespace SdmxStructureMutableParserTests
             {
                 Assert.IsNotEmpty(categoryScheme.Annotations, categoryScheme.Id);
             }
-
         }
-
 
         /// <summary>
         /// The test v 21.

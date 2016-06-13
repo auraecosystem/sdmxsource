@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Builder;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System;
@@ -36,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     The structure set xml bean builder.
     /// </summary>
-    public class StructureSetXmlBuilder : AbstractBuilder
+    public class StructureSetXmlBuilder : AbstractBuilder, IBuilder<StructureSetType, IStructureSetObject>
     {
         /// <summary>
         ///     Build <see cref="StructureSetType" /> from <paramref name="buildFrom" />.

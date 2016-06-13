@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -40,7 +41,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <summary>
         ///     The concept xml bean builder.
         /// </summary>
-        private readonly ConceptXmlBuilder _conceptXmlBuilder = new ConceptXmlBuilder();
+        private readonly IBuilder<ConceptType, IConceptObject> _conceptXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConceptSchemeXmlBuilder"/> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        /// <exception cref="System.ArgumentNullException">The <paramref name="builderFactory" /> is null.</exception>
+        /// <remarks>Used by <see cref="XmlBuilderFactoryV2"/></remarks>
+        public ConceptSchemeXmlBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._conceptXmlBuilder = builderFactory.GetBuilder<ConceptType, IConceptObject>();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConceptSchemeXmlBuilder" /> class.
+        /// </summary>
+        /// <param name="conceptXmlBuilder">The concept XML builder.</param>
+        public ConceptSchemeXmlBuilder(IBuilder<ConceptType, IConceptObject> conceptXmlBuilder)
+        {
+            this._conceptXmlBuilder = conceptXmlBuilder;
+        }
 
         /// <summary>
         ///     Build <see cref="ConceptSchemeType" /> from <paramref name="buildFrom" />.
