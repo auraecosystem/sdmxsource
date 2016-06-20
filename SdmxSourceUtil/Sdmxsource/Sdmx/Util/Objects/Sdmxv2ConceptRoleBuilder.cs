@@ -94,7 +94,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         {
         }
 
-
         /// <summary>
         /// Builds an object of type <see cref="ComponentRole"/>
         /// </summary>
