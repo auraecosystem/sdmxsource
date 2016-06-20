@@ -113,6 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
             LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
+            this._log.Debug("XML VALID");
 
             using (Stream inputStream = dataQueryLocation.InputStream)
             using (var textReader = new StreamReader(inputStream))
@@ -187,6 +188,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             ISdmxObjectRetrievalManager beanRetrievalManager)
         {
             this._log.Debug("DataParseManagerImpl.buildDataQuery");
+            SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
+            LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + schemaVersion);
+            XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
+            this._log.Debug("XML VALID");
             using (ISdmxXmlStream xmlStream = new SdmxXmlStream(dataQueryLocation))
             {
                 LoggingUtil.Debug(this._log, "Schema Version Determined to be : " + xmlStream.SdmxVersion);
