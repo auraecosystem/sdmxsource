@@ -28,6 +28,7 @@ namespace SdmxStructureParserTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
@@ -41,6 +42,28 @@ namespace SdmxStructureParserTests
     public class TestsQueryParsingManager
     {
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Tests the query parser manager V21.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        [TestCase("tests/v21/query_cl_all.xml")]
+        [TestCase("tests/v21/query_cl_regions.xml")]
+        [TestCase("tests/v21/query_demo_stub.xml")]
+        [TestCase("tests/v21/query_esms_children.xml")]
+        [TestCase("tests/v21/query_esms_descendants.xml")]
+        [TestCase("tests/v21/query_dataflow_nodataflowwhere.xml", ExpectedException = typeof(SdmxSyntaxException))]
+        [TestCase("tests/v21/query_structure_nostructurewhere.xml", ExpectedException = typeof(SdmxSyntaxException))]
+        public void TestQueryParserManagerV21(string file)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IQueryParsingManager queryParsingManager = new QueryParsingManager();
+                var queryWorkspace = queryParsingManager.ParseQueries(fileReadableDataLocation);
+                Assert.IsNotNull(queryWorkspace);
+                Assert.IsNotNull(queryWorkspace.ComplexStructureQuery);
+            }
+        }
 
         /// <summary>
         /// The test query parser manager v 20.
