@@ -87,7 +87,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The XLSX
         /// </summary>
-        Xlsx
+        Xlsx,
+
+        /// <summary>
+        ///     The Json
+        /// </summary>
+        Json
     }
 
     /// <summary>
@@ -197,6 +202,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         .Xlsx, 
                         SdmxSchemaEnumType.Xlsx, 
                         false, 
+                        false)
+                    },
+                    {
+                        StructureOutputFormatEnumType
+                        .Json,
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .Json,
+                        SdmxSchemaEnumType.Json,
+                        false,
                         false)
                     }
                 };

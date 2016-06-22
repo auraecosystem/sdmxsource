@@ -81,7 +81,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </param>
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
         {
-            this._structureParserFactories = new List<IStructureParserFactory>
+            if (sdmxSchema != SdmxSchemaEnumType.Json)
+                this._structureParserFactories = new List<IStructureParserFactory>
                                                  {
                                                      new SdmxStructureParserFactory(
                                                          MessageEnumType.Null, 
@@ -92,6 +93,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                                          null, 
                                                          null)
                                                  };
+            else
+                this._structureParserFactories = new List<IStructureParserFactory>
+                                                 {
+                                                     new SdmxJsonStructureParserFactory(
+                                                         MessageEnumType.Structure,
+                                                         sdmxSchema,
+                                                         null)
+                                                 };
+
             this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
