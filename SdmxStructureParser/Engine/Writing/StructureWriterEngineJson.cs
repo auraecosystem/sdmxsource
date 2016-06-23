@@ -72,7 +72,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         #region Private methods
         private void WriteDataflow(IDataflowObject dataflow)
         {
-
             /*
             
             dataflow.PassNoNull("dataflow").validTo, 
@@ -81,36 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             */
             _jsonGenerator.WriteStartObject();
 
-            if (dataflow.Id != null)
-                _jsonGenerator.WriteStringField("id", dataflow.Id);
-
-            if (dataflow.Name != null)
-                _jsonGenerator.WriteStringField("name", dataflow.Name);
-            if (dataflow.Description != null)
-                _jsonGenerator.WriteStringField("description", dataflow.Description);
-
-            if (dataflow.AgencyId != null)
-                _jsonGenerator.WriteStringField("agencyID", dataflow.AgencyId);
-
-            if (dataflow.Version != null)
-                _jsonGenerator.WriteStringField("version", dataflow.Version);
-
-            if (dataflow.IsFinal != null && dataflow.IsFinal.IsSet())
-                _jsonGenerator.WriteStringField("isFinal", dataflow.IsFinal.IsTrue.ToString());
-
-            if (dataflow.Urn != null)
-                _jsonGenerator.WriteStringField("urn", dataflow.Urn.ToString());
-
-            if (dataflow.Uri != null)
-                _jsonGenerator.WriteStringField("uri", dataflow.Uri.ToString());
-
-            WriteAnnotations(dataflow.Annotations);
-
-            if (dataflow.StartDate != null && dataflow.StartDate.Date.HasValue)
-                _jsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(dataflow.StartDate.Date.Value, TimeFormatEnumType.DateTime));
-
-            if (dataflow.EndDate != null && dataflow.EndDate.Date.HasValue)
-                _jsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(dataflow.EndDate.Date.Value, TimeFormatEnumType.DateTime));
+            WriteIMaintainableObject(dataflow);
 
             //Write DSD Ref
             _jsonGenerator.WriteObjectFieldStart("structure");
@@ -123,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteAnnotations(IList<IAnnotation> annotations)
         {
-            if (annotations != null && annotations.Count > 0)
+            if (ObjectUtil.ValidCollection(annotations))
             {
                 _jsonGenerator.WriteArrayFieldStart("annotations");
 
@@ -181,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 sender = header.Sender;
             }
 
-            WriteContact(sender);
+            WriteParty(sender);
 
             _log.Debug("{/sender}");
             _jsonGenerator.WriteEndObject();
@@ -199,15 +169,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _jsonGenerator.WriteObjectFieldStart("receiver");
 
-            // Simply use the first receiver
+            // todo: Simply use the first receiver?
             IParty receiver = header.Receiver[0];
-            WriteContact(receiver);
+            WriteParty(receiver);
 
             _log.Debug("{/receiver}");
             _jsonGenerator.WriteEndObject();
         }
 
-        private void WriteContact(IParty partyObject)
+        private void WriteParty(IParty partyObject)
         {
             string senderId = "unknown";
             string senderName = "unknown";
@@ -216,13 +186,173 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 senderId = partyObject.Id;
                 if (ObjectUtil.ValidCollection(partyObject.Name))
-                {
-                    senderName = partyObject.Name[0].Value;
-                }
+                    senderName = partyObject.Name[0].Value; //Todo: Why the first one only?
+
+                if (ObjectUtil.ValidCollection(partyObject.Contacts))
+                    WriteContact(partyObject.Contacts[0]);
             }
 
             _jsonGenerator.WriteStringField("id", senderId);
             _jsonGenerator.WriteStringField("name", senderName);
+        }
+
+        private void WriteContact(IContact contact)
+        {
+            _jsonGenerator.WriteObjectFieldStart("contact");
+
+            if (contact != null)
+            {
+                if (contact.Id != null)
+                    _jsonGenerator.WriteStringField("id", contact.Id);
+                if (ObjectUtil.ValidCollection(contact.Name))
+                    _jsonGenerator.WriteStringField("name", contact.Name[0].Value);
+                if (ObjectUtil.ValidCollection(contact.Departments))
+                    _jsonGenerator.WriteStringField("department", contact.Departments[0].Value);
+                if (ObjectUtil.ValidCollection(contact.Role))
+                    _jsonGenerator.WriteStringField("role", contact.Role[0].Value);
+                if (ObjectUtil.ValidCollection(contact.Email))
+                    _jsonGenerator.WriteStringField("email", contact.Email[0]);
+                if (ObjectUtil.ValidCollection(contact.Fax))
+                    _jsonGenerator.WriteStringField("fax", contact.Fax[0]);
+                if (ObjectUtil.ValidCollection(contact.Telephone))
+                    _jsonGenerator.WriteStringField("telephone", contact.Telephone[0]);
+                if (ObjectUtil.ValidCollection(contact.Uri))
+                    _jsonGenerator.WriteStringField("uri", contact.Uri[0]);
+                if (ObjectUtil.ValidCollection(contact.X400))
+                    _jsonGenerator.WriteStringField("x400", contact.X400[0]);
+                
+                //var obj = Org.Sdmxsource.Util.Extensions.ReflectionExtensionMethods.GetPublicProperties(contact.GetType());
+            }
+
+            _log.Debug("{/contact}");
+            _jsonGenerator.WriteEndObject();
+        }
+
+        private void WriteIMaintainableObject(IMaintainableObject maintainableObject)
+        {
+            if (maintainableObject !=null)
+            {
+                //todo: What about?
+                /*IsExternalReference
+                ServiceUrl
+                StructureUrl
+                */
+
+                if (maintainableObject.Id != null)
+                    _jsonGenerator.WriteStringField("id", maintainableObject.Id);
+
+                if (maintainableObject.Name != null)
+                    _jsonGenerator.WriteStringField("name", maintainableObject.Name);
+                if (maintainableObject.Description != null)
+                    _jsonGenerator.WriteStringField("description", maintainableObject.Description);
+
+                if (maintainableObject.AgencyId != null)
+                    _jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
+
+                if (maintainableObject.Version != null)
+                    _jsonGenerator.WriteStringField("version", maintainableObject.Version);
+
+                if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet())
+                    _jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
+
+                if (maintainableObject.Urn != null)
+                    _jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
+
+                if (maintainableObject.Uri != null)
+                    _jsonGenerator.WriteStringField("uri", maintainableObject.Uri.ToString());
+
+                WriteAnnotations(maintainableObject.Annotations);
+
+                if (maintainableObject.StartDate != null && maintainableObject.StartDate.Date.HasValue)
+                    _jsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(maintainableObject.StartDate.Date.Value, TimeFormatEnumType.DateTime));
+
+                if (maintainableObject.EndDate != null && maintainableObject.EndDate.Date.HasValue)
+                    _jsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
+            }
+        }
+
+        private void WriteCategorisation(ICategorisationObject categorisation)
+        {
+            if (categorisation != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart(categorisation.Urn.ToString());
+
+                WriteIMaintainableObject(categorisation);
+
+                _jsonGenerator.WriteObjectFieldStart("source");
+                _jsonGenerator.WriteStringField("urn", categorisation.StructureReference.TargetUrn.ToString());
+                _jsonGenerator.WriteEndObject();
+
+                _jsonGenerator.WriteObjectFieldStart("target");
+                _jsonGenerator.WriteStringField("urn", categorisation.CategoryReference.TargetUrn.ToString());
+                _jsonGenerator.WriteEndObject();
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+
+        private void WriteCategoryScheme(ICategorySchemeObject categoryScheme)
+        {
+            if (categoryScheme != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart(categoryScheme.Urn.ToString());
+
+                WriteIMaintainableObject(categoryScheme);
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+
+        private void WriteCategories(IList<ICategoryObject> categories)
+        {
+            if (categories != null)
+            {
+                foreach (ICategoryObject cat in categories)
+                    WriteCategory(cat);
+            }
+        }
+
+        private void WriteCategory(ICategoryObject category)
+        {
+            if (category != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart(category.Urn.ToString());
+
+                if (category.Id != null)
+                    _jsonGenerator.WriteStringField("id", category.Id);
+
+                if (category.Name != null)
+                    _jsonGenerator.WriteStringField("name", category.Name);
+                if (category.Description != null)
+                    _jsonGenerator.WriteStringField("description", category.Description);
+
+                if (category.Urn != null)
+                    _jsonGenerator.WriteStringField("urn", category.Urn.ToString());
+
+                if (category.Uri != null)
+                    _jsonGenerator.WriteStringField("uri", category.Uri.ToString());
+
+                WriteAnnotations(category.Annotations);
+
+                //Todo: Validate this approach!!!!
+                if (category.Parent != null && category.Parent is ICategoryObject)
+                {
+                    _jsonGenerator.WriteObjectFieldStart("parent");
+                    _jsonGenerator.WriteStringField("urn", ((ICategoryObject)category.Parent).Urn.ToString());
+                    _jsonGenerator.WriteEndObject();
+                }
+                /*else
+                {
+                    _jsonGenerator.WriteObjectFieldStart("parent");
+                    _jsonGenerator.WriteNullField("urn");
+                    _jsonGenerator.WriteEndObject();
+                }*/
+
+                _jsonGenerator.WriteEndObject();
+
+                foreach (ICategoryObject cat in category.Items)
+                    WriteCategory(cat);
+            }
         }
         #endregion
 
@@ -288,42 +418,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _log.Debug("{/resources}");
             }
 
-            if (sdmxObjects.HasCategorisations)
+            _log.Debug("{references}");
+            _jsonGenerator.WriteObjectFieldStart("references");
+
+            foreach (ICategorisationObject cat in sdmxObjects.Categorisations)
+                WriteCategorisation(cat);
+
+            foreach (ICategorySchemeObject catSch in sdmxObjects.CategorySchemes)
             {
-                _log.Debug("{references}");
-                //_jsonGenerator.WriteArrayFieldStart("references");
-                _jsonGenerator.WriteObjectFieldStart("references");
-
-                foreach (ICategorisationObject cat in sdmxObjects.Categorisations)
-                    WriteCategorisation(cat);
-
-                // _jsonGenerator.WriteEndArray();
-                _jsonGenerator.WriteEndObject();
-                _log.Debug("{/references}");
+                WriteCategoryScheme(catSch);
+                WriteCategories(catSch.Items);
             }
 
-                _jsonGenerator.Flush();
+            _jsonGenerator.WriteEndObject();
+            _log.Debug("{/references}");
+
+            _jsonGenerator.Flush();
             _jsonGenerator.Close(); //Todo: We should Close on Dispose?
         }
         #endregion
-
-        private void WriteCategorisation(ICategorisationObject categorisation)
-        {
-
-            _jsonGenerator.WriteObjectFieldStart(categorisation.Urn.ToString());
-            _jsonGenerator.WriteStringField("id", categorisation.Id);
-            _jsonGenerator.WriteStringField("urn", categorisation.Urn.ToString());
-            _jsonGenerator.WriteStringField("name", categorisation.Name);
-
-            _jsonGenerator.WriteObjectFieldStart("source");
-            _jsonGenerator.WriteStringField("urn", categorisation.StructureReference.TargetUrn.ToString());
-            _jsonGenerator.WriteEndObject();
-
-            _jsonGenerator.WriteObjectFieldStart("target");
-            _jsonGenerator.WriteStringField("urn", categorisation.CategoryReference.TargetUrn.ToString());
-            _jsonGenerator.WriteEndObject();
-
-            _jsonGenerator.WriteEndObject();
-        }
     }
 }
