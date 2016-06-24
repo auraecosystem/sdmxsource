@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The locale util.
     /// </summary>
-    //// TODO Not used anywhere. Do we need this ?
     public class LocaleUtil
     {
         /// <summary>
