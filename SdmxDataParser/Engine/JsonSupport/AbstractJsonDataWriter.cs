@@ -1,6 +1,8 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System.Collections.Generic;
+    using System.Globalization;
+    using System.Linq;
     using System.Text;
 
     using log4net;
@@ -31,16 +33,21 @@
         protected IHeader Header;
         protected bool HeaderWritten = false;
         protected IList<IAnnotation> Annotations = new List<IAnnotation>();
+        private readonly IList<CultureInfo> _languages;
+        private CultureInfo _selectedLanguage;
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="jsonGenerator"></param>
         /// <param name="superObjectRetrievalManager"></param>
-        protected AbstractJsonDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager) 
+        /// <param name="languages"></param>
+        protected AbstractJsonDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages) 
             : base(superObjectRetrievalManager)
         {
             JsonGenerator = jsonGenerator;
+
+            _languages = languages;
         }
 
         /// <summary>
@@ -148,7 +155,7 @@
                 maint = CurrentDsdSuperObject.BuiltFrom;
             }
             //JsonGenerator.WriteStringField("uri", serviceRetrievalManager.getStructureOrServiceURL(maint).getUrl().toString()); //commented in original java code
-            JsonGenerator.WriteStringField("name", maint.Name);
+            JsonGenerator.WriteStringField("name", GetTranslatedValue(maint.Names));
             JsonGenerator.WriteStringField("description", maint.Description);
 
             WriteStructureDimensions();
@@ -216,7 +223,7 @@
             _log.Debug("{}");
             JsonGenerator.WriteStartObject(); // Start component
             JsonGenerator.WriteStringField("id", component.Id);
-            JsonGenerator.WriteStringField("name", component.Concept.Name);
+            JsonGenerator.WriteStringField("name", GetTranslatedValue(component.Concept));
 
             if (position >= 0)
             {
@@ -224,6 +231,7 @@
             }
 
             bool isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
+
             if (isTime)
             {
                 JsonGenerator.WriteStringField("role", "time");
@@ -243,6 +251,7 @@
                 JsonGenerator.WriteStartObject(); //Start code
                 string id = currentCode;
                 string name = currentCode;
+
                 if (isTime)
                 {
                     string start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
@@ -259,9 +268,10 @@
                     if (code != null)
                     {
                         id = code.Id;
-                        name = code.Name;
+                        name = GetTranslatedValue(code);
                     }
                 }
+
                 JsonGenerator.WriteStringField("id", id);
                 JsonGenerator.WriteStringField("name", name);
                 _log.Debug("{/}");
@@ -273,6 +283,49 @@
 
             _log.Debug("{/}");
             JsonGenerator.WriteEndObject(); // End component
+        }
+
+        public string GetTranslatedValue(INameableSuperObject nameableSuperObject)
+        {
+            return nameableSuperObject == null ? string.Empty : GetTranslatedValue(nameableSuperObject.Names);
+        }
+
+        public string GetTranslatedValue(IList<ITextTypeWrapper> nameList)
+        {
+            return nameList == null ? string.Empty : GetTranslatedValue(nameList.ToDictionary(x => CultureInfo.CreateSpecificCulture(x.Locale), y => y.Value));
+        }
+
+        public string GetTranslatedValue(IDictionary<CultureInfo, string> names)
+        {
+            if (names == null || !names.Any())
+            {
+                return string.Empty;
+            }
+
+            if (_selectedLanguage == null)
+            {
+                _selectedLanguage = GetSelectedLanguage(names.Keys);
+            }
+
+            var cultureInfo = names.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName == _selectedLanguage.TwoLetterISOLanguageName) ??
+                names.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName == _languages.Last().TwoLetterISOLanguageName);
+
+            return cultureInfo != null ? names[cultureInfo] : string.Empty;
+        }
+
+        private CultureInfo GetSelectedLanguage(ICollection<CultureInfo> availableLanguages)
+        {
+            foreach (var language in _languages)
+            {
+                var selectedLanguage = availableLanguages.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(language.TwoLetterISOLanguageName));
+
+                if (selectedLanguage != null)
+                {
+                    return selectedLanguage;
+                }
+            }
+
+            return _languages.Last();
         }
     }
 }

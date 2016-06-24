@@ -2,6 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
 
     using log4net;
 
@@ -21,10 +22,9 @@
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager)
-            : base(jsonGenerator, superObjectRetrievalManager)
+        public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages)
+            : base(jsonGenerator, superObjectRetrievalManager, languages)
         {
-
         }
 
         protected override void WriteJsonDataSet(IDatasetHeader datasetHeader)

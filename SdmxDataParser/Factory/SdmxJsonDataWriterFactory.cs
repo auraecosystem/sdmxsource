@@ -57,6 +57,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 throw new ArgumentNullException("dataFormat");
             }
 
+            if (outStream == null)
+            {
+                throw new ArgumentNullException("outStream");
+            }
+
             if (dataFormat.SdmxDataFormat != null &&
                 dataFormat.SdmxDataFormat.BaseDataFormat != null &&
                 dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.Json)
@@ -64,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 SdmxJsonDataFormat sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
 
                 return sdmxJsonDataFormat != null
-                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager)
+                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Languages, sdmxJsonDataFormat.Encoding)
                     : null;
             }
 

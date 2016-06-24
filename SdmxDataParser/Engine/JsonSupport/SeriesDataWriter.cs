@@ -2,6 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
 
@@ -26,8 +27,8 @@
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager)
-            : base(jsonGenerator, superObjectRetrievalManager)
+        public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages)
+            : base(jsonGenerator, superObjectRetrievalManager, languages)
         {
         }
 
@@ -346,7 +347,7 @@
             _log.Debug("{}");
             JsonGenerator.WriteStartObject(); //Start component
             JsonGenerator.WriteStringField("id", component.Id);
-            JsonGenerator.WriteStringField("name", superObject.Concept.Name);
+            JsonGenerator.WriteStringField("name", GetTranslatedValue(superObject.Concept));
 
             if (position >= 0)
             {
@@ -388,10 +389,11 @@
                     if (codelist != null)
                     {
                         ICodeSuperObject code = codelist.GetCodeByValue(currentCode);
+
                         if (code != null)
                         {
                             id = code.Id;
-                            name = code.Name;
+                            name = GetTranslatedValue(code);
                         }
                     }
                 }

@@ -50,16 +50,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        private DatasetInfoDataWriterEngine _internalWriter;
+        private AbstractJsonDataWriter _internalWriter;
         private IHeader _header;
         private bool _headerWritten = false;
-        private ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
-        private JsonGenerator _jsonGenerator;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private readonly IEnumerable<CultureInfo> _languages;
+        private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
+        private readonly JsonGenerator _jsonGenerator;
+        private readonly IList<CultureInfo> _languages;
 
         /// <summary>
         ///     The disposed
@@ -71,50 +67,41 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly bool _closeJsonWriter;
 
-
-        public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager)
+        public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages, Encoding encoding)
         {
-            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, Encoding.UTF8));
+            if (outStream == null)
+            {
+                throw new ArgumentNullException("outStream");
+            }
+
+            if (superObjectRetrievalManager == null)
+            {
+                throw new ArgumentNullException("superObjectRetrievalManager");
+            }
+
+            if (languages == null)
+            {
+                throw new ArgumentNullException("languages");
+            }
+
+            if (languages.Count == 0)
+            {
+                throw new ArgumentException("The language list should contain at least the default language!", "languages");
+            }
+
+            if (encoding == null)
+            {
+                throw new ArgumentNullException("encoding");
+            }
+
+            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, encoding));
             this._jsonGenerator.WriteStartObject(); //The container for the message
+
             this._superObjectRetrievalManager = superObjectRetrievalManager;
+            this._languages = languages;
 
             this._closeJsonWriter = true;
         }
-
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="outStream"></param>
-        ///// <param name="languages"></param>
-        ///// <param name="encoding"></param>
-        //public JsonDataWriterEngine(Stream outStream, IEnumerable<CultureInfo> languages, Encoding encoding)
-        //    : this(new JsonGenerator(new StreamWriter(outStream, encoding)), languages)
-        //{
-        //}
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="writer"></param>
-        ///// <param name="languages"></param>
-        ///// <exception cref="ArgumentNullException"></exception>
-        //public JsonDataWriterEngine(JsonGenerator writer, IEnumerable<CultureInfo> languages)
-        //{
-        //    if (writer == null)
-        //    {
-        //        throw new ArgumentNullException("writer");
-        //    }
-
-        //    if (languages == null)
-        //    {
-        //        throw new ArgumentNullException("languages");
-        //    }
-
-        //    this.jsonGenerator = writer;
-        //    this._languages = languages;
-        //    this._closeJsonWriter = true;
-        //}
 
         public void WriteHeader(IHeader header)
         {
@@ -127,10 +114,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (!_headerWritten)
             {
-                WriteDocumentHeader();
-
-                //End Header
-                _headerWritten = true;
                 // Create the appropriate internal writer
                 String dimensionAtObservation = null;
 
@@ -147,13 +130,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
                 {
                     // FLAT
-                    _internalWriter = new FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager);
+                    _internalWriter = new FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager, _languages);
                 }
                 else
                 {
                     // SERIES
-                    _internalWriter = new SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager);
+                    _internalWriter = new SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager, _languages);
                 }
+
+                WriteDocumentHeader();
+
+                //End Header
+                _headerWritten = true;
             }
             else
             {
@@ -245,9 +233,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             if (partyObject != null)
             {
                 senderId = partyObject.Id;
+
                 if (ObjectUtil.ValidCollection(partyObject.Name))
                 {
-                    senderName = partyObject.Name[0].Value;
+                    senderName = _internalWriter.GetTranslatedValue(partyObject.Name);
                 }
             }
 

@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
-        private IEnumerable<CultureInfo> _languages;
+        private IList<CultureInfo> _preferedLanguages;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
@@ -57,25 +57,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="sdmxSuperObjectRetrievalManager"></param>
         /// <param name="dataType">Type of the data.</param>
         /// <param name="encoding">Encoding of the data.</param>
-        /// <param name="languages">A list of <c>CultureInfo</c>.</param>
+        /// <param name="preferedLanguages">A list of <c>CultureInfo</c>.</param>
+        /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentException">Encoding can not be null for SdmxJsonDataFormat.</exception>
         /// <exception cref="ArgumentException">Languages can not be null for SdmxJsonDataFormat.</exception>
-        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, IEnumerable<CultureInfo> languages)
+        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, IList<CultureInfo> preferedLanguages)
             : base(dataType)
         {
-            if (encoding == null)
+            if (sdmxSuperObjectRetrievalManager == null)
             {
-                throw new ArgumentException("Encoding can not be null for SdmxJsonDataFormat");
+                throw new ArgumentNullException("sdmxSuperObjectRetrievalManager");
             }
 
-            if (languages == null)
+            if (encoding == null)
             {
-                throw new ArgumentException("Languages can not be null for SdmxJsonDataFormat");
+                throw new ArgumentNullException("encoding");
+            }
+
+            if (preferedLanguages == null)
+            {
+                throw new ArgumentNullException("preferedLanguages");
+            }
+
+            if (preferedLanguages.Count == 0)
+            {
+                throw new ArgumentException("The preferedLanguage list should contain at least the default language!", "preferedLanguages");
             }
 
             this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
             this._encoding = encoding;
-            this._languages = languages;
+            this._preferedLanguages = preferedLanguages;
         }
 
         /// <summary>
@@ -103,11 +114,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
-        public IEnumerable<CultureInfo> Languages
+        public IList<CultureInfo> Languages
         {
             get
             {
-                return this._languages;
+                return this._preferedLanguages;
             }
         }
     }

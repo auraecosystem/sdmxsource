@@ -231,7 +231,7 @@ namespace SdmxDataParserTests
         {
             string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
-            var objects = GetSdmxObjects();
+            var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
             dynamic series = BuildSeries(objects);
             var dataWriterManager = new DataWriterManager();
@@ -352,7 +352,7 @@ namespace SdmxDataParserTests
         {
             string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-multi.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
-            var objects = GetSdmxObjects();
+            var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
             var dataWriterManager = new DataWriterManager();
             var startTime = new DateTime(2012, 1, 1);
@@ -543,10 +543,10 @@ namespace SdmxDataParserTests
         /// Gets the SDMX objects.
         /// </summary>
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
-        private static ISdmxObjects GetSdmxObjects()
+        private static ISdmxObjects GetSdmxObjects(string fileName)
         {
             ISdmxObjects objects;
-            var file = new FileInfo("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
+            var file = new FileInfo(fileName);
             IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
             using (var readable = new FileReadableDataLocation(file))
             {
@@ -919,51 +919,89 @@ namespace SdmxDataParserTests
         }
 
         [Test]
-        public void TestJsonDataWriterEngine()
+        public void TestFlatJsonDataWriterEngine()
         {
             DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
-            ISdmxObjects sdmxObjects = GetSdmxObjects();
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v21/Structure/GENERAL_DATASET_WITH_FLAG.xml");
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
-            dynamic series = BuildSeries(sdmxObjects);
-
-            using (Stream writer = File.Create("test.json"))
+            using (Stream writer = File.Create("testFlat.json"))
             {
-
                 var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
 
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
-                        Encoding.UTF8, new List<CultureInfo>() {CultureInfo.GetCultureInfo("en-US")}),
+                        Encoding.UTF8,
+                        new List<CultureInfo>()
+                        {
+                            CultureInfo.GetCultureInfo("it"),
+                            CultureInfo.GetCultureInfo("fr"),
+                            CultureInfo.GetCultureInfo("en")
+                        }),
                     writer))
                 {
-                    var header = GetHeader(dataStructureObject);
+                    dataWriter.WriteHeader(sdmxObjects.Header);
 
-                    dataWriter.WriteHeader(header);
+                    IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, DatasetStructureReference.AllDimensions);
+                    IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+                    dataWriter.StartDataset(null, dataStructureObject, datasetHeader);
+
+                    dataWriter.WriteSeriesKeyValue("TIME_PERIOD", "2000");
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB1");
+
+                    dataWriter.WriteObservation("TIME_PERIOD", "2000", "1");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2001", "2");
+                    dataWriter.WriteObservation("TIME_PERIOD", "2002", "3");
+
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "E");
+
+                    dataWriter.Close();
+                }
+            }
+        }
+
+        [Test]
+        public void TestSeriesJsonDataWriterEngine()
+        {
+            DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v21/Structure/GENERAL_DATASET_WITH_FLAG.xml");
+            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+
+            using (Stream writer = File.Create("testSeries.json"))
+            {
+                var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
+
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
+                        Encoding.UTF8,
+                        new List<CultureInfo>()
+                        {
+                            CultureInfo.GetCultureInfo("it"),
+                            CultureInfo.GetCultureInfo("fr"),
+                            CultureInfo.GetCultureInfo("en")
+                        }),
+                    writer))
+                {
+                    dataWriter.WriteHeader(sdmxObjects.Header);
 
                     dataWriter.StartDataset(null, dataStructureObject, null);
 
-                    foreach (var key in series)
-                    {
-                        dataWriter.StartSeries();
-                        dataWriter.WriteSeriesKeyValue("FREQ", key.f.Id);
-                        dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
-                        dataWriter.WriteSeriesKeyValue("ADJUSTMENT", key.ad.Id);
-                        dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-                        dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", key.ac.Id);
-                        dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-                        dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                        var getPeriod = GetPeriodFunc(key.f.Id, DateTime.Now);
-                        dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat(key.f.Id));
+                    dataWriter.StartSeries();
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB1");
+                    dataWriter.WriteObservation("2000", "1");
+                    dataWriter.WriteObservation("2001", "2");
 
-                        for (int i = 0; i < 1; i++)
-                        {
-                            string period = getPeriod(i);
-                            dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
-                            dataWriter.WriteAttributeValue("OBS_STATUS", "A");
-                        }
-                    }
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB2");
+                    dataWriter.WriteObservation("2000", "3");
+                    dataWriter.WriteObservation("2001", "4");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "E");
 
                     dataWriter.Close();
                 }
@@ -1044,12 +1082,17 @@ namespace SdmxDataParserTests
 
                 //var manager = new DataWriterManager( );
                 DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
-                ISdmxObjects sdmxObjects = GetSdmxObjects();
+                ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
                 IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
                 var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
                 var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
                 IDataWriterEngine dataWriter = new JsonDataWriterEngine(writer,
-                    new InMemorySdmxSuperObjectRetrievalManager(superObjects));
+                    new InMemorySdmxSuperObjectRetrievalManager(superObjects), new List<CultureInfo>()
+                    {
+                        CultureInfo.GetCultureInfo("it"),
+                        CultureInfo.GetCultureInfo("fr"),
+                        CultureInfo.GetCultureInfo("en")
+                    }, Encoding.UTF8);
 
                 //IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
                 IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference>
