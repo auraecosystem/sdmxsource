@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 string str;
                 if (localToStringMap.TryGetValue(currentLocale, out str))
                 {
-                    if (string.IsNullOrWhiteSpace(str))
+                    if (!string.IsNullOrWhiteSpace(str))
                     {
                         return str;
                     }
