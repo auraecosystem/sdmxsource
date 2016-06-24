@@ -82,6 +82,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             var structureWriter = new StructureWriterV2(this.SdmxMLWriter);
             structureWriter.SetTopElementsNS(this.Namespaces.Registry);
+            structureWriter.ComponentRoleBuilder = this.ComponentRoleBuilder;
             structureWriter.WriteStructure(response.Structure, null);
 
             this.WriteEndElement(); // </QueryStructureResponse>

@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// <summary>
     ///     Builds a v2 CategorySchemeType from a schema independent ICategorySchemeObject
     /// </summary>
-    public class CategorySchemeXmlBuilder : AbstractBuilder
+    public class CategorySchemeXmlBuilder : AbstractBuilder, ICategorisedBuilder<CategorySchemeType, ICategorySchemeObject>
     {
         /// <summary>
         ///     The category xml bean builder.

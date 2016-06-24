@@ -40,42 +40,40 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <summary>
         ///     The structure xml bean builder bean.
         /// </summary>
-        private readonly StructureXmlBuilder _structureXmlBuilderBean = new StructureXmlBuilder();
+        private readonly StructureXmlBuilder _structureXmlBuilderBean;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        public StructureWriterEngineV2(XmlWriter writer)
+        /// <param name="writer">The writer.</param>
+        /// <param name="structureXmlBuilderBean">The structure XML builder bean.</param>
+        public StructureWriterEngineV2(XmlWriter writer, StructureXmlBuilder structureXmlBuilderBean)
             : base(writer)
         {
+            this._structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="outputStream">
-        ///     The output stream.
-        /// </param>
-        /// <param name="prettyFy">
-        ///     controls if output should be pretty (indented and no duplicate namespaces)
-        /// </param>
-        public StructureWriterEngineV2(Stream outputStream, bool prettyFy)
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="prettyFy">controls if output should be pretty (indented and no duplicate namespaces)</param>
+        /// <param name="structureXmlBuilderBean">The structure XML builder bean.</param>
+        public StructureWriterEngineV2(Stream outputStream, bool prettyFy, StructureXmlBuilder structureXmlBuilderBean)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
+            this._structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV2" /> class.
         /// </summary>
-        /// <param name="outputStream">
-        ///     The output stream.
-        /// </param>
-        public StructureWriterEngineV2(Stream outputStream)
+        /// <param name="outputStream">The output stream.</param>
+        /// <param name="structureXmlBuilderBean">The structure XML builder bean.</param>
+        public StructureWriterEngineV2(Stream outputStream, StructureXmlBuilder structureXmlBuilderBean)
             : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
+            this._structureXmlBuilderBean = structureXmlBuilderBean;
         }
 
         /// <summary>

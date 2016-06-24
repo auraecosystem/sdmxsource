@@ -57,9 +57,6 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
@@ -86,6 +83,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Semester.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Triannual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Weekly.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Extension\ComponentRoleExtension.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Extension\ReadableDataLocationExtension.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Extension\StructureExtension.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\AnnotationConstant.cs" />
@@ -105,6 +103,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\StructureReferenceImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SDMXObjectUtil.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Sdmxv2ConceptRoleBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObjectRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\UrnUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ValidationUtil.cs" />

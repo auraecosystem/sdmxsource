@@ -33,6 +33,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Estat.Sri.SdmxStructureMutableParser.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -81,6 +82,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             : base(namespaces, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo))
         {
         }
+
+        /// <summary>
+        /// Gets or sets the component role builder.
+        /// </summary>
+        /// <value>
+        /// The component role builder.
+        /// </value>
+        public IBuilder<IStructureReference, ComponentRole> ComponentRoleBuilder { get; set; }
 
         /// <summary>
         ///     Gets the current XmlLang scope
@@ -929,7 +938,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilies))
             {
-                mutableReader = new DataStructureReaderV2(this.Namespaces);
+                mutableReader = new DataStructureReaderV2(this.Namespaces, this.ComponentRoleBuilder);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Concepts))
             {

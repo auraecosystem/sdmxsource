@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System.Text;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -150,7 +151,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType" /> is <see langword="null" />.</exception>
         /// <exception cref="SdmxException">Could not construct the object.</exception>
         public CrossSectionalDataStructureObjectCore(KeyFamilyType keyFamilyType)
-            : base(keyFamilyType)
+            : this(keyFamilyType, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore"/> class.
+        /// </summary>
+        /// <param name="keyFamilyType">
+        /// The itemMutableObject.
+        /// </param>
+        /// <param name="conceptRoleBuilder">
+        /// The concept Role Builder.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validate exception.
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="keyFamilyType"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SdmxException">
+        /// Could not construct the object.
+        /// </exception>
+        public CrossSectionalDataStructureObjectCore(KeyFamilyType keyFamilyType, IBuilder<IStructureReference, ComponentRole> conceptRoleBuilder)
+            : base(keyFamilyType, conceptRoleBuilder)
         {
             if (keyFamilyType == null)
             {

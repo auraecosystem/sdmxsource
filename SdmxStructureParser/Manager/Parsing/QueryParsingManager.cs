@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.Linq;
     using System.Xml;
     using System.Xml.Schema;
@@ -42,8 +43,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Sdmx.Util.Exception;
+    using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Log;
+    using Org.Sdmxsource.XmlHelper;
 
     using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
     using RegistryInterface = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.RegistryInterface;
@@ -118,6 +121,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public virtual IQueryWorkspace ParseQueries(IReadableDataLocation dataLocation)
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
+
+            var schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataLocation);
+            _log.DebugFormat(CultureInfo.InvariantCulture, "Schema Version Determined to be : {0}", schemaVersion);
+            XMLParser.ValidateXml(dataLocation, schemaVersion);
+            _log.Debug("XML VALID");
             using (ISdmxXmlStream xmlStream = new SdmxXmlStream(dataLocation))
             {
                 return this.ParseQueries(xmlStream);
@@ -149,12 +157,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
             SdmxSchemaEnumType schemaVersion = dataLocation.SdmxVersion;
 
-            // NOTE validation is performed by XmlReader from XMLParser.CreateSdmxMlReader
-            ////XMLParser.ValidateXml(dataLocation, schemaVersion);
-            LoggingUtil.Debug(_log, "XML VALID");
             MessageEnumType messageType = dataLocation.MessageType;
             using (XmlReader reader = dataLocation.Reader)
             {
+                if (reader.Settings != null)
+                {
+                    LoggingUtil.Debug(_log, "XML Validation type " + reader.Settings.ValidationType);
+                    LoggingUtil.Debug(_log, "XML Validation Flags: " + reader.Settings.ValidationFlags);
+                }
+
                 if (schemaVersion == SdmxSchemaEnumType.VersionOne || schemaVersion == SdmxSchemaEnumType.VersionTwo)
                 {
                     switch (messageType)
@@ -319,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     complexQuery = this._queryBuilder.Build(constraintQuery.Content);
                     break;
                 default:
-                    throw new ArgumentException("Not a structure query message:" + queryMessageType);
+                    throw new SdmxSemmanticException("Not a structure query message:" + queryMessageType);
             }
 
             return new QueryWorkspace(complexQuery);

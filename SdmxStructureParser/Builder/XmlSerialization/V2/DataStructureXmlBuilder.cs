@@ -32,44 +32,63 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///     The data structure xml bean builder.
+    ///     The data structure XML bean builder.
     /// </summary>
     public class DataStructureXmlBuilder : AbstractBuilder, IBuilder<KeyFamilyType, IDataStructureObject>
     {
         /// <summary>
         ///     The attribute xml bean builder.
         /// </summary>
-        private readonly AttributeXmlBuilder _attributeXmlBuilder = new AttributeXmlBuilder();
+        private readonly IBuilder<AttributeType, IAttributeObject> _attributeXmlBuilder;
 
         /// <summary>
         ///     The cross sectional xml bean builder.
         /// </summary>
-        private readonly CrossSectionalMeasureXmlBuilder _crossSectionalXmlBuilder =
-            new CrossSectionalMeasureXmlBuilder();
+        private readonly IBuilder<CrossSectionalMeasureType, ICrossSectionalMeasure> _crossSectionalXmlBuilder;
 
         /// <summary>
         ///     The dimension xml bean builder.
         /// </summary>
-        private readonly DimensionXmlBuilder _dimensionXmlBuilder = new DimensionXmlBuilder();
+        private readonly IBuilder<DimensionType, IDimension> _dimensionXmlBuilder;
 
         /// <summary>
         ///     The group xml beans builder.
         /// </summary>
-        private readonly GroupXmlsBuilder _groupXmlsBuilder = new GroupXmlsBuilder();
+        private readonly IBuilder<GroupType, IGroup> _groupXmlsBuilder;
 
         /// <summary>
         ///     The primary measure xml bean builder.
         /// </summary>
-        private readonly PrimaryMeasureXmlBuilder _primaryMeasureXmlBuilder = new PrimaryMeasureXmlBuilder();
+        private readonly IBuilder<PrimaryMeasureType, IPrimaryMeasure> _primaryMeasureXmlBuilder;
 
         /// <summary>
-        ///     The time dimension xml bean builder.
+        ///     The time dimension XML bean builder.
         /// </summary>
-        private readonly TimeDimensionXmlBuilder _timeDimensionXmlBuilder = new TimeDimensionXmlBuilder();
+        private readonly IBuilder<TimeDimensionType, IDimension> _timeDimensionXmlBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataStructureXmlBuilder"/> class.
+        /// </summary>
+        /// <param name="builderFactory">The builder factory.</param>
+        public DataStructureXmlBuilder(IBuilderFactory builderFactory)
+        {
+            if (builderFactory == null)
+            {
+                throw new ArgumentNullException("builderFactory");
+            }
+
+            this._attributeXmlBuilder = builderFactory.GetBuilder<AttributeType, IAttributeObject>();
+            this._crossSectionalXmlBuilder = builderFactory.GetBuilder<CrossSectionalMeasureType, ICrossSectionalMeasure>();
+            this._dimensionXmlBuilder = builderFactory.GetBuilder<DimensionType, IDimension>();
+            this._groupXmlsBuilder = builderFactory.GetBuilder<GroupType, IGroup>();
+            this._primaryMeasureXmlBuilder = builderFactory.GetBuilder<PrimaryMeasureType, IPrimaryMeasure>();
+            this._timeDimensionXmlBuilder = builderFactory.GetBuilder<TimeDimensionType, IDimension>();
+        }
 
         /// <summary>
         ///     Build <see cref="KeyFamilyType" /> from <paramref name="buildFrom" />.
