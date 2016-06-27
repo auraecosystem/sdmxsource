@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 SdmxJsonDataFormat sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
 
                 return sdmxJsonDataFormat != null
-                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Languages, sdmxJsonDataFormat.Encoding)
+                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, sdmxJsonDataFormat.Encoding)
                     : null;
             }
 

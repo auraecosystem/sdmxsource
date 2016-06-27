@@ -165,6 +165,8 @@
     <KeyFamily id="GENERAL_DATASET_WITH_FLAG" agencyID="OECD">
       <Name xml:lang="en">General public dataset with Flag</Name>
       <Name xml:lang="fr">Dataset general public avec Flag</Name>
+      <Description xml:lang="en">EN description</Description>
+      <Description xml:lang="fr">FR description</Description>
       <Components>
         <Dimension codelist="CL_GENERAL_DATASET_WITH_FLAG_LOCATION" conceptRef="LOCATION" />
         <Dimension codelist="CL_GENERAL_DATASET_WITH_FLAG_SUBJECT" conceptRef="SUBJECT" />

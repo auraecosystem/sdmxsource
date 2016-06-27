@@ -2,7 +2,6 @@
 {
     using System;
     using System.Collections.Generic;
-    using System.Globalization;
 
     using log4net;
 
@@ -16,14 +15,15 @@
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
 
     public class FlatDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages)
-            : base(jsonGenerator, superObjectRetrievalManager, languages)
+        public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
+            : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 

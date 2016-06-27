@@ -24,12 +24,11 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
-    using System.Collections.Generic;
-    using System.Globalization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Translator;
 
     /// <summary>
     ///     The SDMX json data format.
@@ -44,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
-        private Encoding _encoding;
+        private readonly Encoding _encoding;
 
         /// <summary>
         /// 
         /// </summary>
-        private IList<CultureInfo> _preferedLanguages;
+        private readonly ITranslator _translator;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
@@ -57,11 +56,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="sdmxSuperObjectRetrievalManager"></param>
         /// <param name="dataType">Type of the data.</param>
         /// <param name="encoding">Encoding of the data.</param>
-        /// <param name="preferedLanguages">A list of <c>CultureInfo</c>.</param>
+        /// <param name="translator"></param>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentException">Encoding can not be null for SdmxJsonDataFormat.</exception>
         /// <exception cref="ArgumentException">Languages can not be null for SdmxJsonDataFormat.</exception>
-        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, IList<CultureInfo> preferedLanguages)
+        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, ITranslator translator)
             : base(dataType)
         {
             if (sdmxSuperObjectRetrievalManager == null)
@@ -74,19 +73,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentNullException("encoding");
             }
 
-            if (preferedLanguages == null)
+            if (translator == null)
             {
-                throw new ArgumentNullException("preferedLanguages");
+                throw new ArgumentNullException("translator");
             }
 
-            if (preferedLanguages.Count == 0)
-            {
-                throw new ArgumentException("The preferedLanguage list should contain at least the default language!", "preferedLanguages");
-            }
 
             this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
             this._encoding = encoding;
-            this._preferedLanguages = preferedLanguages;
+            this._translator = translator;
         }
 
         /// <summary>
@@ -114,11 +109,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
-        public IList<CultureInfo> Languages
+        public ITranslator Translator
         {
             get
             {
-                return this._preferedLanguages;
+                return this._translator;
             }
         }
     }

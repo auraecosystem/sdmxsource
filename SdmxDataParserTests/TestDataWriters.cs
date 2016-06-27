@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Translator;
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -922,7 +925,7 @@ namespace SdmxDataParserTests
         public void TestFlatJsonDataWriterEngine()
         {
             DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
-            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v21/Structure/GENERAL_DATASET_WITH_FLAG.xml");
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
@@ -933,12 +936,12 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
                         Encoding.UTF8,
-                        new List<CultureInfo>()
+                        new PreferedLanguageTranslator(new List<CultureInfo>()
                         {
                             CultureInfo.GetCultureInfo("it"),
                             CultureInfo.GetCultureInfo("fr"),
                             CultureInfo.GetCultureInfo("en")
-                        }),
+                        })),
                     writer))
                 {
                     dataWriter.WriteHeader(sdmxObjects.Header);
@@ -946,6 +949,9 @@ namespace SdmxDataParserTests
                     IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, DatasetStructureReference.AllDimensions);
                     IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
                     dataWriter.StartDataset(null, dataStructureObject, datasetHeader);
+
+                    dataWriter.StartSeries();
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
 
                     dataWriter.WriteSeriesKeyValue("TIME_PERIOD", "2000");
                     dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
@@ -966,7 +972,7 @@ namespace SdmxDataParserTests
         public void TestSeriesJsonDataWriterEngine()
         {
             DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
-            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v21/Structure/GENERAL_DATASET_WITH_FLAG.xml");
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
@@ -977,12 +983,12 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
                         Encoding.UTF8,
-                        new List<CultureInfo>()
+                        new PreferedLanguageTranslator(new List<CultureInfo>()
                         {
                             CultureInfo.GetCultureInfo("it"),
                             CultureInfo.GetCultureInfo("fr"),
                             CultureInfo.GetCultureInfo("en")
-                        }),
+                        })),
                     writer))
                 {
                     dataWriter.WriteHeader(sdmxObjects.Header);
@@ -1087,12 +1093,14 @@ namespace SdmxDataParserTests
                 var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
                 var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
                 IDataWriterEngine dataWriter = new JsonDataWriterEngine(writer,
-                    new InMemorySdmxSuperObjectRetrievalManager(superObjects), new List<CultureInfo>()
+                    new InMemorySdmxSuperObjectRetrievalManager(superObjects),
+                    new PreferedLanguageTranslator(new List<CultureInfo>()
                     {
                         CultureInfo.GetCultureInfo("it"),
                         CultureInfo.GetCultureInfo("fr"),
                         CultureInfo.GetCultureInfo("en")
-                    }, Encoding.UTF8);
+                    }), 
+                    Encoding.UTF8);
 
                 //IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
                 IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference>

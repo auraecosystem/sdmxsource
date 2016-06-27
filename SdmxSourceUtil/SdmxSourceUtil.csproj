@@ -186,6 +186,8 @@
     </Compile>
     <Compile Include="Sdmxsource\XmlHelper\XmlEmbededResourceResolver.cs" />
     <Compile Include="Sdmxsource\XmlHelper\XMLParser.cs" />
+    <Compile Include="Sdmxsource\Translator\PreferedLanguageTranslator.cs" />
+    <Compile Include="Sdmxsource\Translator\ITranslator.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">

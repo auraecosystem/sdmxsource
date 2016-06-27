@@ -2,7 +2,6 @@
 {
     using System;
     using System.Collections.Generic;
-    using System.Globalization;
     using System.IO;
     using System.Linq;
 
@@ -21,14 +20,15 @@
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
 
     public class SeriesDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages)
-            : base(jsonGenerator, superObjectRetrievalManager, languages)
+        public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
+            : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 
@@ -347,7 +347,7 @@
             _log.Debug("{}");
             JsonGenerator.WriteStartObject(); //Start component
             JsonGenerator.WriteStringField("id", component.Id);
-            JsonGenerator.WriteStringField("name", GetTranslatedValue(superObject.Concept));
+            JsonGenerator.WriteStringField("name", Translator.GetTranslation(superObject.Concept.Names));
 
             if (position >= 0)
             {
@@ -393,7 +393,7 @@
                         if (code != null)
                         {
                             id = code.Id;
-                            name = GetTranslatedValue(code);
+                            name = Translator.GetTranslation(code.Names);
                         }
                     }
                 }

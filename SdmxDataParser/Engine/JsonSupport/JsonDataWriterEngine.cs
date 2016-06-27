@@ -24,8 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
-    using System.Collections.Generic;
-    using System.Globalization;
     using System.IO;
     using System.Text;
 
@@ -41,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -54,8 +53,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private IHeader _header;
         private bool _headerWritten = false;
         private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
+        private readonly ITranslator _translator;
         private readonly JsonGenerator _jsonGenerator;
-        private readonly IList<CultureInfo> _languages;
 
         /// <summary>
         ///     The disposed
@@ -67,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly bool _closeJsonWriter;
 
-        public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, IList<CultureInfo> languages, Encoding encoding)
+        public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, Encoding encoding)
         {
             if (outStream == null)
             {
@@ -79,14 +78,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentNullException("superObjectRetrievalManager");
             }
 
-            if (languages == null)
+            if (translator == null)
             {
-                throw new ArgumentNullException("languages");
-            }
-
-            if (languages.Count == 0)
-            {
-                throw new ArgumentException("The language list should contain at least the default language!", "languages");
+                throw new ArgumentNullException("translator");
             }
 
             if (encoding == null)
@@ -98,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._jsonGenerator.WriteStartObject(); //The container for the message
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
-            this._languages = languages;
+            this._translator = translator;
 
             this._closeJsonWriter = true;
         }
@@ -129,13 +123,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
                 {
-                    // FLAT
-                    _internalWriter = new FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager, _languages);
+                    _internalWriter = new FlatDataWriter(_jsonGenerator, _superObjectRetrievalManager, _translator);
                 }
                 else
                 {
-                    // SERIES
-                    _internalWriter = new SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager, _languages);
+                    _internalWriter = new SeriesDataWriter(_jsonGenerator, _superObjectRetrievalManager, _translator);
                 }
 
                 WriteDocumentHeader();
@@ -236,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (ObjectUtil.ValidCollection(partyObject.Name))
                 {
-                    senderName = _internalWriter.GetTranslatedValue(partyObject.Name);
+                    senderName = _internalWriter.Translator.GetTranslation(partyObject.Name);
                 }
             }
 

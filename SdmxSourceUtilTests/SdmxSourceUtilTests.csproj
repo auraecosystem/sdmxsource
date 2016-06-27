@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestPreferedLanguageTranslator.cs" />
     <Compile Include="TestConceptRefUtil.cs" />
     <Compile Include="TestDataStructureUtil.cs" />
     <Compile Include="TestDateUtil.cs" />
