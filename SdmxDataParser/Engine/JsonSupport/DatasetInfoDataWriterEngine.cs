@@ -1,4 +1,9 @@
-﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
+﻿using System.Linq;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.DataParser.Model;
+
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
@@ -55,7 +60,7 @@
         /// <param name="annotations"></param>
         public override void StartDataset(IDataflowObject flow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            base.StartDataset(flow, dsd, header, null); //TODO: super.StartDataset( prov, flow, dsd, header );
+            base.StartDataset(flow, dsd, header, null); 
 
             CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
             Flow = flow;
@@ -75,10 +80,36 @@
         }
 
 
-        public override void WriteAttributeValue(string attributeId, string attributeValue)
-        {
-            base.WriteAttributeValue(attributeId, attributeValue);
-            StoreComponentValue(attributeId, attributeValue);
+        public override void WriteAttributeValue(string attributeId, string attributeValue) {
+            var currentAttr = CurrentDsdSuperObject.Attributes.FirstOrDefault( a => a.Concept.Id == attributeId );
+
+            if ( currentAttr != null ) {
+                AttributeAttachmentLevel expectedAttachmentLevel = AttributeAttachmentLevel.Null;
+                switch ( CurrentPosition ) {
+                    case DataPosition.Dataset:
+                    case DataPosition.DatasetAttribute:
+                        expectedAttachmentLevel = AttributeAttachmentLevel.DataSet;
+                        break;
+                    case DataPosition.SeriesKey:
+                    case DataPosition.SeriesKeyAttribute:
+                        expectedAttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
+                        break;
+                    case DataPosition.Observation:
+                    case DataPosition.ObservationAttribute:
+                        expectedAttachmentLevel = AttributeAttachmentLevel.Observation;
+                        break;
+                }
+
+                if ( currentAttr.AttachmentLevel == expectedAttachmentLevel ) {
+                    base.WriteAttributeValue( attributeId, attributeValue );
+                    StoreComponentValue( attributeId, attributeValue );
+                }
+                else {
+                    //TODO: the exception below is hidden by an other exception occuring in Close method
+                    //TODO: throw new ArgumentException( String.Format("Attribute attachment level [{0}] is in confict with current data position [{1}] .", currentAttr.AttachmentLevel, CurrentPosition ) );
+
+                }
+            }
         }
 
 
