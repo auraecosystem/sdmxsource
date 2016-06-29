@@ -21,13 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
@@ -52,18 +53,34 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// Initializes a new instance of the <see cref="InMemorySdmxSuperObjectRetrievalManager" /> class.
         /// </summary>
-        /// <param name="superObjects">The super beans.</param>
+        /// <param name="superObjects">The super objects.</param>
         public InMemorySdmxSuperObjectRetrievalManager(ISuperObjects superObjects)
         {
-            this._superObjects = superObjects;
-            if (superObjects == null)
-            {
-                this._superObjects = new SuperObjects();
-            }
+            this._superObjects = superObjects ?? new SuperObjects();
         }
 
         /// <summary>
-        /// Gets the category scheme super bean.
+        /// Initializes a new instance of the <see cref="InMemorySdmxSuperObjectRetrievalManager" /> class.
+        /// </summary>
+        /// <param name="superObjectsBuilder">The super object builder.</param>
+        /// <param name="sdmxObjects">The sdmx objects.</param>
+        public InMemorySdmxSuperObjectRetrievalManager(ISuperObjectsBuilder superObjectsBuilder, ISdmxObjects sdmxObjects)
+        {
+            if (superObjectsBuilder == null)
+            {
+                throw new ArgumentNullException("superObjectsBuilder");
+            }
+
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
+            this._superObjects = superObjectsBuilder.Build(sdmxObjects);
+        }
+
+        /// <summary>
+        /// Gets the category scheme super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ICategorySchemeSuperObject" /></returns>
@@ -78,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the category scheme super beans.
+        /// Gets the category scheme super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{ICategorySchemeSuperObject}" /></returns>
@@ -88,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the codelist super bean.
+        /// Gets the codelist super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ICodelistSuperObject" /></returns>
@@ -98,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the codelist super beans.
+        /// Gets the codelist super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{ICodelistSuperObject}" />.</returns>
@@ -108,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the concept scheme super bean.
+        /// Gets the concept scheme super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IConceptSchemeSuperObject" />.</returns>
@@ -118,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the concept scheme super beans.
+        /// Gets the concept scheme super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IConceptSchemeSuperObject}" />.</returns>
@@ -128,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the dataflow super bean.
+        /// Gets the dataflow super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IDataflowSuperObject" />.</returns>
@@ -138,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the dataflow super beans.
+        /// Gets the dataflow super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IDataflowSuperObject}" />.</returns>
@@ -148,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the data structure super bean.
+        /// Gets the data structure super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IDataStructureSuperObject" />.</returns>
@@ -158,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the data structure super beans.
+        /// Gets the data structure super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IDataStructureSuperObject}" />.</returns>
@@ -168,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the hierarchic code list super bean.
+        /// Gets the hierarchic code list super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IHierarchicalCodelistSuperObject" />.</returns>
@@ -178,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the hierarchic code list super beans.
+        /// Gets the hierarchic code list super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IHierarchicalCodelistSuperObject}" />.</returns>
@@ -188,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the provision agreement super bean.
+        /// Gets the provision agreement super object.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="IProvisionAgreementSuperObject" />.</returns>
@@ -198,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
-        /// Gets the provision agreement super beans.
+        /// Gets the provision agreement super objects.
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IProvisionAgreementSuperObject}" />.</returns>

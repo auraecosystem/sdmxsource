@@ -21,9 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Translator;
-
 namespace SdmxDataParserTests
 {
     using System;
@@ -35,6 +32,7 @@ namespace SdmxDataParserTests
     using System.Text;
     using System.Xml;
 
+    using Newtonsoft.Json.Linq;
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -67,6 +65,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
@@ -924,17 +923,17 @@ namespace SdmxDataParserTests
         [Test]
         public void TestFlatJsonDataWriterEngine()
         {
-            DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
+            DataType dataType = DataType.GetFromEnum(DataEnumType.Json);
             ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var fileName = "testFlat.json";
 
-            using (Stream writer = File.Create("testFlat.json"))
+            using (Stream writer = File.Create(fileName))
             {
-                var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
-
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
-                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
+                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                        dataType,
                         Encoding.UTF8,
                         new PreferedLanguageTranslator(new List<CultureInfo>()
                         {
@@ -966,22 +965,43 @@ namespace SdmxDataParserTests
                     dataWriter.Close();
                 }
             }
+
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() {LineInfoHandling = LineInfoHandling.Ignore});
+
+            VerifyJsonResult(result);
+
+            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
+            Assert.AreEqual("[\"1\",null,0]", result.SelectToken("dataSets[0].observations.0:0:0:0").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("[\"2\",null,0]", result.SelectToken("dataSets[0].observations.0:0:0:1").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("[\"3\",0,0]", result.SelectToken("dataSets[0].observations.0:0:0:2").ToString(Newtonsoft.Json.Formatting.None));
+
+            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
+            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
+            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}", 
+                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
+                result.SelectToken("structure.dimensions.observation[1]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T00:00:00\",\"id\":\"2002\",\"name\":\"2002\"}]}",
+                result.SelectToken("structure.dimensions.observation[2]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+                result.SelectToken("structure.attributes.observation[1]").ToString(Newtonsoft.Json.Formatting.None));
         }
 
         [Test]
         public void TestSeriesJsonDataWriterEngine()
         {
-            DataType fromEnum = DataType.GetFromEnum(DataEnumType.Json);
+            DataType dataType = DataType.GetFromEnum(DataEnumType.Json);
             ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
-            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var fileName = "testSeries.json";
 
-            using (Stream writer = File.Create("testSeries.json"))
+            using (Stream writer = File.Create(fileName))
             {
-                var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
-
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
-                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(superObjects), fromEnum,
+                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                        dataType,
                         Encoding.UTF8,
                         new PreferedLanguageTranslator(new List<CultureInfo>()
                         {
@@ -993,7 +1013,7 @@ namespace SdmxDataParserTests
                 {
                     dataWriter.WriteHeader(sdmxObjects.Header);
 
-                    dataWriter.StartDataset(null, dataStructureObject, null);
+                    dataWriter.StartDataset(null, sdmxObjects.DataStructures.First(), null);
 
                     dataWriter.StartSeries();
                     dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
@@ -1012,6 +1032,41 @@ namespace SdmxDataParserTests
                     dataWriter.Close();
                 }
             }
+
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+
+            VerifyJsonResult(result);
+
+            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
+            Assert.AreEqual("0", result.SelectToken("dataSets[0].series.0:0.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"1\"", result.SelectToken("dataSets[0].series.0:0.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"2\"", result.SelectToken("dataSets[0].series.0:0.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("null", result.SelectToken("dataSets[0].series.0:1.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"3\"", result.SelectToken("dataSets[0].series.0:1.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"4\"", result.SelectToken("dataSets[0].series.0:1.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("0", result.SelectToken("dataSets[0].series.0:1.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+
+            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
+            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
+            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+                result.SelectToken("structure.dimensions.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+                result.SelectToken("structure.dimensions.series[1]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+                result.SelectToken("structure.attributes.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+        }
+
+        private void VerifyJsonResult(JObject result)
+        {
+            Assert.AreEqual("TEST", result.SelectToken("header.id").ToString());
+            Assert.IsNotNull(result.SelectToken("header.prepared").Value<DateTime>());
+            Assert.AreEqual(false, result.SelectToken("header.test").Value<bool>());
+            Assert.AreEqual("OECD", result.SelectToken("header.sender.id").ToString());
+            Assert.AreEqual("Organisation de coopération et de développement économiques", result.SelectToken("header.sender.name").ToString());
         }
 
         [Test]
