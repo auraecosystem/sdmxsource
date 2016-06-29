@@ -27,6 +27,8 @@
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
+        private bool _seriesArrayStarted = false;
+
         public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
             : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
@@ -103,15 +105,45 @@
                 _log.Debug("[/annotations]");
                 JsonGenerator.WriteEndArray();
             }
-
-            // Non-flat now needs the series tag
-            _log.Debug("{series}");
-            JsonGenerator.WriteObjectFieldStart("series");
         }
 
-        protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
+        protected override void WriteDatasetAttributes( IList<IKeyValue> datasetAttributes )
         {
+            base.WriteDatasetAttributes( datasetAttributes );
+
+            _log.Debug( "[attributes]" );
+            JsonGenerator.WriteArrayFieldStart( "attributes" );
+
+            foreach ( var attr in CurrentDsdSuperObject.DatasetAttributes ) {
+                var currentKeyValue = datasetAttributes.FirstOrDefault( a => attr.Concept.Id == a.Concept );
+
+                if ( currentKeyValue == null || string.IsNullOrWhiteSpace( currentKeyValue.Code ) ) {
+                    JsonGenerator.WriteNull( );
+                }
+                else {
+                    var reportedIndex = GetReportedIndex( currentKeyValue.Concept, currentKeyValue.Code );
+                    JsonGenerator.WriteNumber( reportedIndex );
+                }
+            }
+
+            _log.Debug( "[/attributes]" );
+            JsonGenerator.WriteEndArray();
+
         }
+
+        public override void StartSeries( params IAnnotation[] annotations )
+        {
+            base.StartSeries( annotations );
+
+            if ( !_seriesArrayStarted ) {
+                // Non-flat now needs the series tag
+                _log.Debug( "{series}" );
+                JsonGenerator.WriteObjectFieldStart( "series" );
+
+                _seriesArrayStarted = true;
+            }
+        }
+
 
         protected override void WriteKey(IKeyable key)
         {
@@ -416,6 +448,16 @@
             JsonGenerator.WriteObjectFieldStart("attributes");
 
             JsonGenerator.WriteArrayFieldStart("dataset");
+
+            foreach ( IAttributeObject attr in Dsd.DatasetAttributes ) {
+
+                IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
+
+                if ( superAttr != null ) {
+                    WriteComponent( superAttr, -1 );
+                }
+            }
+
             JsonGenerator.WriteEndArray(); //End dataset array
 
             JsonGenerator.WriteArrayFieldStart("series");

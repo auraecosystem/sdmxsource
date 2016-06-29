@@ -1,4 +1,7 @@
-﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
+﻿using System.Linq;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
@@ -21,6 +24,8 @@
     public class FlatDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
+        private bool _observationsArrayStarted = false;
 
         public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
             : base(jsonGenerator, superObjectRetrievalManager, translator)
@@ -100,13 +105,43 @@
                 JsonGenerator.WriteEndArray();
             }
 
-            // This is flat, so do not write a series tag but go straight into the observations tag
-            _log.Debug("{observations}");
-            JsonGenerator.WriteObjectFieldStart("observations");
+
+        }
+
+        public override void StartSeries( params IAnnotation[] annotations )
+        {
+            base.StartSeries( annotations );
+
+            if ( !_observationsArrayStarted ) {
+                // This is flat, so do not write a series tag but go straight into the observations tag
+                _log.Debug( "{observations}" );
+                JsonGenerator.WriteObjectFieldStart( "observations" );
+
+                _observationsArrayStarted = true;
+            }
         }
 
         protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
         {
+            base.WriteDatasetAttributes( datasetAttributes );
+
+            _log.Debug( "[attributes]" );
+            JsonGenerator.WriteArrayFieldStart( "attributes" );
+
+            foreach ( var attr in CurrentDsdSuperObject.DatasetAttributes ) {
+                var currentKeyValue = datasetAttributes.FirstOrDefault( a => attr.Concept.Id == a.Concept );
+
+                if ( currentKeyValue == null || string.IsNullOrWhiteSpace( currentKeyValue.Code ) ) {
+                    JsonGenerator.WriteNull( );
+                }
+                else {
+                    var reportedIndex = GetReportedIndex( currentKeyValue.Concept, currentKeyValue.Code );
+                    JsonGenerator.WriteNumber( reportedIndex );
+                }
+            }
+
+            _log.Debug( "[/attributes]" );
+            JsonGenerator.WriteEndArray();
         }
 
         protected override void WriteKey(IKeyable key)
@@ -137,7 +172,7 @@
             JsonGenerator.WriteString(obs.ObservationValue);
 
             // Write the attribute values (or null)
-            foreach (IAttributeSuperObject attr in CurrentDsdSuperObject.Attributes)
+            foreach ( IAttributeSuperObject attr in CurrentDsdSuperObject.Attributes.Where( a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet ) )
             {
                 IKeyValue kv = obs.GetAttribute(attr.Id);
                 if (kv == null)
@@ -270,17 +305,27 @@
         {
             _log.Debug("{attributes}");
             JsonGenerator.WriteObjectFieldStart("attributes");
+
             JsonGenerator.WriteArrayFieldStart("dataset");
+            foreach ( IAttributeObject attr in Dsd.DatasetAttributes ) {
+
+                IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
+
+                if ( superAttr != null ) {
+                    WriteComponent( superAttr, -1 );
+                }
+            }
             JsonGenerator.WriteEndArray(); //End dataset array
+
             JsonGenerator.WriteArrayFieldStart("series");
             JsonGenerator.WriteEndArray(); //End series array
 
             _log.Debug("[observation]");
             JsonGenerator.WriteArrayFieldStart("observation");
 
-            foreach (IAttributeSuperObject dimension in CurrentDsdSuperObject.Attributes)
+            foreach ( IAttributeSuperObject attribute in CurrentDsdSuperObject.Attributes.Where( a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet ) )
             {
-                WriteComponent(dimension, -1);
+                WriteComponent( attribute, -1);
             }
 
             _log.Debug("[/observation]");

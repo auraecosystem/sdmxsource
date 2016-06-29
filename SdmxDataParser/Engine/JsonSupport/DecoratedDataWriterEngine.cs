@@ -262,13 +262,13 @@
             _key.Add(new KeyValueImpl(valueRen, id));
         }
 
-        public void StartSeries(params IAnnotation[] annotations)
+        public virtual void StartSeries(params IAnnotation[] annotations)
         {
             CheckClosed();
-            CurrentPosition = DataPosition.SeriesKey;
             FlushDatasetAttributes();
             FlushKey();
             FlushObs();
+            CurrentPosition = DataPosition.SeriesKey;
             CurrentAnnotations = annotations;
         }
 

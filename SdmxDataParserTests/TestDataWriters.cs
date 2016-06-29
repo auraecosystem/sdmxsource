@@ -21,6 +21,8 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -1069,6 +1071,137 @@ namespace SdmxDataParserTests
             Assert.AreEqual("Organisation de coopération et de développement économiques", result.SelectToken("header.sender.name").ToString());
         }
 
+
+        [TestCase( "fr-FR" )]
+        [TestCase( "en-US" )]
+        [TestCase( "" )]
+        [TestCase( "hu-HU" )]
+        [Test]
+        public void TestJsonSeriesDataWithDatasetAttribute( string cultureName )
+        {
+            //set cultureInfo (locale)
+            CultureInfo currentCulture = CultureInfo.GetCultureInfo( cultureName );
+
+            //load sdmx structure info from xml
+            ISdmxObjects sdmxObjects = GetSdmxObjects( "tests/v20/AIR_WITH_DS_ATTR.xml" );
+
+            var outFileName = $"Test.AIR_WITH_DS.{( string.IsNullOrWhiteSpace( cultureName ) ? "null" : currentCulture.TwoLetterISOLanguageName )}.Series.json";
+
+            TestJsonDataWithDatasetAttribute( currentCulture, sdmxObjects, outFileName );
+
+        }
+
+        [TestCase( "fr-FR" )]
+        [TestCase( "en-US" )]
+        [TestCase( "" )]
+        [TestCase( "hu-HU" )]
+        [Test]
+        public void TestJsonFlatDataWithDatasetAttribute( string cultureName  )
+        {
+            //set cultureInfo (locale)
+            CultureInfo currentCulture = CultureInfo.GetCultureInfo( cultureName );
+
+            //load sdmx structure info from xml
+            ISdmxObjects sdmxObjects = GetSdmxObjects( "tests/v20/AIR_WITH_DS_ATTR.xml" );
+
+            var outFileName = $"Test.AIR_WITH_DS.{( string.IsNullOrWhiteSpace( cultureName ) ? "null" : currentCulture.TwoLetterISOLanguageName )}.Flat.json";
+
+            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore( 
+                                "Test", 
+                                sdmxObjects.DataStructures.First().AsReference, 
+                                null, 
+                                null, 
+                                DatasetStructureReference.AllDimensions );
+            IDatasetHeader datasetHeader = new DatasetHeaderCore( "DS12345", DatasetActionEnumType.Information, dsRef );
+
+            TestJsonDataWithDatasetAttribute( currentCulture, sdmxObjects, outFileName, datasetHeader );
+        }
+
+
+        private void TestJsonDataWithDatasetAttribute( 
+            CultureInfo currentCulture, 
+            ISdmxObjects sdmxObjects, 
+            string outFileName,
+            IDatasetHeader customDatasetHeader = null )
+        {
+            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First( );
+
+            var dataWriterManager = new DataWriterManager( new SdmxJsonDataWriterFactory() );
+
+            //generate series datapoint collection        
+            ICodelistObject yearCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_YEA", "1.0" ) ).First();
+            ICodelistObject polCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_POL", "1.0" ) ).First( );
+            ICodelistObject countryCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_COU", "1.0" ) ).First();
+            ICodelistObject varCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_VAR", "1.0" ) ).First();
+            var series = (from pol in polCl.Items from cou in countryCl.Items from var in varCl.Items.Where(code => code.Id.StartsWith("MOB")) select new { cou, pol, var }).ToArray();
+
+            //create a stream
+            using ( Stream writer = File.Create( outFileName ) ) {
+
+                DataType fromEnum = DataType.GetFromEnum( DataEnumType.Json );
+
+                var superObjects = new SuperObjectsBuilder( ).Build( sdmxObjects );
+
+                //create dataWriter 
+                using ( IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                            new SdmxJsonDataFormat( new InMemorySdmxSuperObjectRetrievalManager( superObjects ), 
+                            fromEnum,
+                            Encoding.UTF8, 
+                            new PreferedLanguageTranslator( new List<CultureInfo>( ) { currentCulture, CultureInfo.GetCultureInfo( "en") } ) ), 
+                            writer ) ) {
+                    //write header
+                    dataWriter.WriteHeader( sdmxObjects.Header );
+
+                    dataWriter.StartDataset( null, dataStructureObject, customDatasetHeader );
+
+                    var unitCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_UNIT", "1.0" ) ).First( );
+                    var powerCodeCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_POWERCODE", "1.0" ) ).First( );
+                    var timeFormatCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_TIME_FORMAT", "1.0" ) ).First( );
+                    var referencePeriodCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_REFERENCEPERIOD", "1.0" ) ).First( );
+                    var obsStatusCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_OBS_STATUS", "1.0" ) ).First( );
+
+                    dataWriter.WriteAttributeValue( "TIME_FORMAT", GetRandomCodeListItem( timeFormatCl ).Id );
+                    //The following two attributes should not appear in the result, as their attachment levels are different
+                    dataWriter.WriteAttributeValue( "UNIT", GetRandomCodeListItem( unitCl ).Id );
+                    dataWriter.WriteAttributeValue( "OBS_STATUS", GetRandomCodeListItem( obsStatusCl ).Id );
+
+                    var s = 0;
+
+                    foreach ( var key in series ) {
+                        dataWriter.StartSeries( );
+                        dataWriter.WriteSeriesKeyValue( "COU", key.cou.Id );
+                        dataWriter.WriteSeriesKeyValue( "POL", key.pol.Id );
+                        dataWriter.WriteSeriesKeyValue( "VAR", key.var.Id );
+
+
+                        dataWriter.WriteAttributeValue( "UNIT", "KG" ); //GetRandomCodeListItem( unitCl ).Id );
+                        
+                        //The following two attributes should not appear in the result, as their attachment levels are different
+                        dataWriter.WriteAttributeValue( "TIME_FORMAT", GetRandomCodeListItem( timeFormatCl ).Id );
+                        dataWriter.WriteAttributeValue( "OBS_STATUS", GetRandomCodeListItem( obsStatusCl ).Id );
+
+                        dataWriter.WriteAttributeValue( "REFERENCEPERIOD", GetRandomCodeListItem( referencePeriodCl ).Id );
+                        dataWriter.WriteAttributeValue( "POWERCODE", GetRandomCodeListItem(  powerCodeCl ).Id );
+
+                        for ( int i = 0; i < 5; i++ ) {
+                            dataWriter.WriteObservation( "TIME_PERIOD",  yearCl.Items[ i ].Id, ( s * 10 + i ).ToString( CultureInfo.InvariantCulture ) );
+
+                            dataWriter.WriteAttributeValue( "OBS_STATUS", "P" ); //GetRandomCodeListItem( obsStatusCl ).Id );
+                            
+                            //The following two attributes should not appear in the result, as their attachment levels are different
+                            dataWriter.WriteAttributeValue( "TIME_FORMAT", GetRandomCodeListItem( timeFormatCl ).Id );
+                            dataWriter.WriteAttributeValue( "UNIT", GetRandomCodeListItem( unitCl ).Id );
+                        }
+
+                        s++;
+                    }
+
+                    dataWriter.Close( );
+                }
+            }
+        }
+
+
         [Test]
         public void TestJsonDataWriterEngineAll()
         {
@@ -1409,6 +1542,11 @@ namespace SdmxDataParserTests
 
             //// parent.AddItem(concept);
             return new ConceptCore(parent, concept);
+        }
+
+        private static Random rnd = new Random();
+        private static ICode GetRandomCodeListItem( ICodelistObject codeList ) {
+            return codeList.Items[ rnd.Next( codeList.Items.Count )];
         }
 
         #endregion
