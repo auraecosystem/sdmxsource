@@ -584,6 +584,82 @@ namespace SdmxStructureParserTests
             Assert.AreEqual(objects.GetAllMaintainables().Count, objects2.GetAllMaintainables().Count);
         }
 
+        //[TestCase("tests/v20/dataflows.xml")]
+        //[TestCase("tests/v21/dataflow.xml")]
+        [TestCase("tests/v21/structures.xml")]
+        public void TestWriteDataflows_JsonFormat(string dataflow)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager();
+            ISdmxObjects objects = new SdmxObjectsImpl();
 
+            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
+            var sdmxStructureFormat = new SdmxStructureFormat(format);
+
+            using (IReadableDataLocation location = new FileReadableDataLocation(dataflow))
+            {
+                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+            }
+
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.json", dataflow);
+            if (File.Exists(outputFileName))
+                File.Delete(outputFileName);
+
+            using (FileStream stream = File.Create(outputFileName))
+            {
+                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
+                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
+            }
+        }
+
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
+        public void TestWriteCategoryScheme_DataflowsScheme_JsonFormat(string filePath)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager();
+            ISdmxObjects objects = new SdmxObjectsImpl();
+
+            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
+            var sdmxStructureFormat = new SdmxStructureFormat(format);
+
+            using (IReadableDataLocation location = new FileReadableDataLocation(filePath))
+            {
+                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+            }
+
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.json", filePath);
+            if (File.Exists(outputFileName))
+                File.Delete(outputFileName);
+
+            using (FileStream stream = File.Create(outputFileName))
+            {
+                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
+                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
+            }
+        }
+
+        //[TestCase("tests/v21/dataflow.xml-output.json")]
+        [TestCase("tests/v21/step4.json")]
+        public void TestRead_JsonFormat(string filePath)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.Json);
+            ISdmxObjects objects = new SdmxObjectsImpl();
+
+            using (IReadableDataLocation location = new FileReadableDataLocation(filePath))
+            {
+                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+            }
+
+            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
+            var sdmxStructureFormat = new SdmxStructureFormat(format);
+
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", filePath);
+            if (File.Exists(outputFileName))
+                File.Delete(outputFileName);
+
+            using (FileStream stream = File.Create(outputFileName))
+            {
+                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory());
+                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
+            }
+        }
     }
 }
