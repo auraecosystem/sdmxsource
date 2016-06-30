@@ -354,6 +354,49 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     WriteCategory(cat);
             }
         }
+        private void WriteAgencyScheme(IAgencyScheme agencyScheme)
+        {
+            if (agencyScheme != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
+
+                WriteIMaintainableObject(agencyScheme);
+
+                if (agencyScheme.Items != null)
+                    WriteItems<IAgency>(agencyScheme.Items);
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+
+        private void WriteItems<T>(IList<T> items)
+            where T : IItemObject
+        {
+            if (items.Count > 0)
+            {
+                _jsonGenerator.WriteArrayFieldStart("items");
+                foreach (T it in items)
+                {
+                    _jsonGenerator.WriteStartObject();
+
+                    if(it.Id != null)
+                        _jsonGenerator.WriteStringField("id", it.Id);
+                    if (it.Urn != null)
+                        _jsonGenerator.WriteStringField("urn", it.Urn.ToString());
+                    if (it.Name != null)
+                        _jsonGenerator.WriteStringField("name", it.Name);
+                    if (it.Description != null)
+                        _jsonGenerator.WriteStringField("description", it.Description);
+
+                    WriteAnnotations(it.Annotations);
+
+                    _jsonGenerator.WriteEndObject();
+                }
+
+                _jsonGenerator.WriteEndArray();
+            }
+        }
+
         #endregion
 
         #region Protected methods
@@ -430,6 +473,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 WriteCategories(catSch.Items);
             }
 
+            foreach (IAgencyScheme agSch in sdmxObjects.AgenciesSchemes)
+                WriteAgencyScheme(agSch);
+                
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/references}");
 
