@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Api.Model.Objects.Reference;
     using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -45,6 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util;
     using Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Sdmx.SdmxObjects.Model.Objects.Base;
     using Util.Objects.Reference;    //using DataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataStructureType;
@@ -59,6 +61,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         private static string locale = "en"; //Todo: How to define the Language.
 
         private const string AgencySchemeUrn = "urn:sdmx:org.sdmx.infomodel.base.AgencyScheme=";
+        private const string CategorisationUrn = "urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=";
+        private const string CategorySchemeUrn = "urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=";
+        private const string CategoryUrn = "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=";
 
         /// <summary>
         ///     Build beans from Json Structure Document
@@ -145,7 +150,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     sender = new PartyCore(senderName, joSender.Value<string>("id"), null, null);
                 }
-                    
             }
 
             if (baseHeaderType["reportingBegin"] != null)
@@ -177,89 +181,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 if (jp.Name.StartsWith(AgencySchemeUrn, StringComparison.OrdinalIgnoreCase))
                     this.ProcessAgencyScheme((JObject)jp.Value, beans);
+
+                if (jp.Name.StartsWith(CategorisationUrn, StringComparison.OrdinalIgnoreCase))
+                    this.ProcessCategorisations((JObject)jp.Value, beans);
+
+                if (jp.Name.StartsWith(CategorySchemeUrn, StringComparison.OrdinalIgnoreCase))
+                    this.ProcessCategoryScheme((JObject)jp.Value, beans);
+
+                //if (jp.Name.StartsWith(CategoryUrn, StringComparison.OrdinalIgnoreCase))
+                //    this.ProcessCategory((JObject)jp.Value, beans);
             }
 
-            //this.ProcessCategorySchemes(structures.CategorySchemes, beans);
-            //this.ProcessCategorisations(structures.Categorisations, beans);
-            //this.ProcessDataStructures(structures.DataStructures, beans);
-            //this.ProcessStructureSets(structures.StructureSets, beans);
             return beans;
         }
-
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////
-        //////////            VERSION 2.1 METHODS FOR STRUCTURES          ///////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////
-
-        ///// <summary>
-        /////     Creates categorisations based on the input categorisation schemes
-        ///// </summary>
-        ///// <param name="categorisations">
-        /////     - if null will not add anything to the beans container
-        ///// </param>
-        ///// <param name="beans">
-        /////     - to add categorisations to
-        ///// </param>
-        //private void ProcessCategorisations(CategorisationsType categorisations, ISdmxObjects beans)
-        //{
-        //    var urns = new HashSet<Uri>();
-        //    if (categorisations != null && ObjectUtil.ValidCollection(categorisations.Categorisation))
-        //    {
-        //        /* foreach */
-        //        foreach (CategorisationType currentCategorisation in categorisations.Categorisation)
-        //        {
-        //            try
-        //            {
-        //                ICategorisationObject categorisationObject = new CategorisationObjectCore(currentCategorisation);
-        //                this.AddIfNotDuplicateURN(beans, urns, categorisationObject);
-        //            }
-        //            catch (Exception th)
-        //            {
-        //                throw new MaintainableObjectException(
-        //                    th, 
-        //                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation), 
-        //                    currentCategorisation.agencyID, 
-        //                    currentCategorisation.id, 
-        //                    currentCategorisation.version);
-        //            }
-        //        }
-        //    }
-        //}
-
-        ///// <summary>
-        /////     Creates category schemes based on the input category schemes
-        ///// </summary>
-        ///// <param name="catSchemes">
-        /////     - if null will not add anything to the beans container
-        ///// </param>
-        ///// <param name="beans">
-        /////     - to add category schemes to
-        ///// </param>
-        //private void ProcessCategorySchemes(CategorySchemesType catSchemes, ISdmxObjects beans)
-        //{
-        //    var urns = new HashSet<Uri>();
-        //    if (catSchemes != null && ObjectUtil.ValidCollection(catSchemes.CategoryScheme))
-        //    {
-        //        /* foreach */
-        //        foreach (CategorySchemeType currentCatScheme in catSchemes.CategoryScheme)
-        //        {
-        //            try
-        //            {
-        //                ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentCatScheme);
-        //                this.AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
-        //            }
-        //            catch (Exception th)
-        //            {
-        //                throw new MaintainableObjectException(
-        //                    th, 
-        //                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), 
-        //                    currentCatScheme.agencyID, 
-        //                    currentCatScheme.id, 
-        //                    currentCatScheme.version);
-        //            }
-        //        }
-        //    }
-        //}
 
         private IList<IAnnotationMutableObject> GetAnnotations(JArray jaAnnotations)
         {
@@ -307,52 +241,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (JToken currentType in dataflows)
                 {
                     df = (JObject)currentType;
-                    Core core = new Core(df);
-                    Uri DsdUrn = null;
+                                       
+                    DataflowMutableCore dmc = new DataflowMutableCore();
+                    Core core = ProcessMaintainableMutableObject(dmc, df);
 
                     if (df["structure"] != null)
                     {
                         JObject joDsd = (JObject)df["structure"];
 
                         if (joDsd.HasValues && joDsd["urn"] != null)
-                            DsdUrn = new Uri(joDsd.Value<string>("urn"));
+                            dmc.DataStructureRef = new StructureReferenceImpl(joDsd.Value<string>("urn"));
                     }
 
-                   try
+                    try
                     {
-                        DataflowMutableCore dmc = new DataflowMutableCore();
-                        dmc.AgencyId = core.agencyId;
-
-                        if (df["annotations"] != null)
-                            foreach(IAnnotationMutableObject annotation in GetAnnotations((JArray)df["annotations"]))
-                                dmc.AddAnnotation(annotation);
-
-                        dmc.DataStructureRef = new StructureReferenceImpl(DsdUrn);
-                        dmc.AddDescription(locale, core.nameable.description);
-                        
-                        dmc.FinalStructure = TertiaryBool.ParseBoolean(core.isFinal);
-                        dmc.Id = core.nameable.id;
-                        dmc.AddName(locale, core.nameable.name);
-                        dmc.StartDate = core.startDate;
-                        dmc.EndDate = core.endDate;
-                        //dmc.ExternalReference
-                        //dmc.ServiceURL
-                        //dmc.StructureType
-                        //dmc.StructureURL
-                        dmc.Uri = core.nameable.uri;
-                        dmc.Urn = core.nameable.urn;
-                        dmc.Version = core.version;
-
-                        IDataflowObject currentDataflow = new DataflowObjectCore(dmc);
-
-                        this.AddIfNotDuplicateURN(beans, urns, currentDataflow);
+                        this.AddIfNotDuplicateURN(beans, urns, new DataflowObjectCore(dmc));
                     }
                     catch (Exception th)
                     {
                         throw new MaintainableObjectException(
                             th,
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow),
-                            core.agencyId,
+                            core.agencyID,
                             core.nameable.id,
                             core.version);
                     }
@@ -364,93 +274,198 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         private void ProcessAgencyScheme(JObject agencyScheme, ISdmxObjects beans)
         {
             var urns = new HashSet<Uri>();
-            Core core = new Core(agencyScheme);
+
+            AgencySchemeMutableCore asmc = new AgencySchemeMutableCore();
+            Core core = ProcessMaintainableMutableObject(asmc, agencyScheme);
+
+            if (agencyScheme["items"] != null)
+                foreach (JObject item in ((JArray)agencyScheme["items"]))
+                {
+                    NameableObject nameable = new NameableObject(item);
+                    IAgencyMutableObject agency = new AgencyMutableCore();
+                    agency.Id = nameable.id;
+                    agency.AddName(locale, nameable.name);
+                    agency.AddDescription(locale, nameable.description);
+                    agency.Uri = nameable.uri;
+                    asmc.AddItem(agency);
+                }
 
             try
             {
-                AgencySchemeMutableCore asmc = new AgencySchemeMutableCore();
-                asmc.AgencyId = core.agencyId;
-
-                if (agencyScheme["annotations"] != null)
-                    foreach (IAnnotationMutableObject annotation in GetAnnotations((JArray)agencyScheme["annotations"]))
-                        asmc.AddAnnotation(annotation);
-
-                asmc.AddDescription(locale, core.nameable.description);
-
-                asmc.FinalStructure = TertiaryBool.ParseBoolean(core.isFinal);
-                asmc.Id = core.nameable.id;
-                asmc.AddName(locale, core.nameable.name);
-                asmc.StartDate = core.startDate;
-                asmc.EndDate = core.endDate;
-                asmc.Uri = core.nameable.uri;
-                //dmc.ExternalReference
-                //dmc.ServiceURL
-                //dmc.StructureType
-                //dmc.StructureURL
-                asmc.Urn = core.nameable.urn;
-                asmc.Version = core.version;
-
-                if (agencyScheme["items"] != null)
-                    foreach (JObject item in ((JArray)agencyScheme["items"]))
-                    {
-                        NameableObject nameable = new NameableObject(item);
-                        IAgencyMutableObject agency = new AgencyMutableCore();
-                        agency.Id = nameable.id;
-                        agency.AddName(locale, nameable.name);
-                        agency.AddDescription(locale, nameable.description);
-                        agency.Uri = nameable.uri;
-                        asmc.AddItem(agency);
-                    }
-
-                IAgencyScheme currentAgencyScheme = new AgencySchemeCore(asmc);
-
-                this.AddIfNotDuplicateURN(beans, urns, currentAgencyScheme);
+                this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(asmc));
             }
             catch (Exception th)
             {
                 throw new MaintainableObjectException(
                     th,
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme),
-                    core.agencyId,
+                    core.agencyID,
                     core.nameable.id,
                     core.version);
             }
         }
 
+        /// <summary>
+        ///     Creates categorisations based on the input categorisation schemes
+        /// </summary>
+        /// <param name="categorisation">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add categorisations to
+        /// </param>
+        private void ProcessCategorisations(JObject categorisation, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            
+            if (categorisation != null)
+            {
+                CategorisationMutableCore cm = new CategorisationMutableCore();
+                Core core = ProcessMaintainableMutableObject(cm, categorisation);
 
-            ///// <summary>
-            /////     Creates DataStructures based on the input DataStructures
-            ///// </summary>
-            ///// <param name="keyfamilies">
-            /////     - if null will not add anything to the beans container
-            ///// </param>
-            ///// <param name="beans">
-            /////     - to add concepts to
-            ///// </param>
-            //private void ProcessDataStructures(DataStructuresType keyfamilies, ISdmxObjects beans)
-            //{
-            //    var urns = new HashSet<Uri>();
-            //    if (keyfamilies != null && keyfamilies.DataStructure != null)
-            //    {
-            //        /* foreach */
-            //        foreach (DataStructureType currentType in keyfamilies.DataStructure)
-            //        {
-            //            try
-            //            {
-            //                this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
-            //            }
-            //            catch (Exception th)
-            //            {
-            //                throw new MaintainableObjectException(
-            //                    th, 
-            //                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-            //                    currentType.agencyID, 
-            //                    currentType.id, 
-            //                    currentType.version);
-            //            }
-            //        }
-            //    }
-            //}
+                if (categorisation["target"] != null)
+                {
+                    JObject joCatTarget = (JObject)categorisation["target"];
+
+                    if (joCatTarget.HasValues && joCatTarget["urn"] != null)
+                        cm.CategoryReference = new StructureReferenceImpl(joCatTarget.Value<string>("urn"));
+                }
+
+                if (categorisation["source"] != null)
+                {
+                    JObject joCatSource = (JObject)categorisation["source"];
+
+                    if (joCatSource.HasValues && joCatSource["urn"] != null)
+                        cm.StructureReference = new StructureReferenceImpl(joCatSource.Value<string>("urn"));
+                }
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategorisationObjectCore(cm));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation),
+                        core.agencyID,
+                        core.nameable.id,
+                        core.version);
+                }
+
+            }
+        }
+
+        /// <summary>
+        ///     Creates category schemes based on the input category schemes
+        /// </summary>
+        /// <param name="catScheme">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add category schemes to
+        /// </param>
+        private void ProcessCategoryScheme(JObject catScheme, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            if (catScheme != null )
+            {
+                CategorySchemeMutableCore csmc = new CategorySchemeMutableCore();
+                Core core = ProcessMaintainableMutableObject(csmc, catScheme);
+
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategorySchemeObjectCore(csmc));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme),
+                        core.agencyID,
+                        core.nameable.id,
+                        core.version);
+                }
+            }
+        }
+
+        /*private void ProcessCategory(JObject cat, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            if (cat != null)
+            {
+                CategoryMutableCore cmc = new CategoryMutableCore();
+                //Core core = ProcessMaintainableMutableObject(cmc, cat);
+
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategoryCore(null, cmc));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category),
+                        core.agencyID,
+                        core.nameable.id,
+                        core.version);
+                }
+            }
+        }*/
+
+        private Core ProcessMaintainableMutableObject(IMaintainableMutableObject mutableCore, JObject data)
+        {
+            Core core = new Core(data);
+            mutableCore.AgencyId = core.agencyID;
+
+            if (data["annotations"] != null)
+                foreach (IAnnotationMutableObject annotation in GetAnnotations((JArray)data["annotations"]))
+                    mutableCore.AddAnnotation(annotation);
+
+            mutableCore.FinalStructure = TertiaryBool.ParseBoolean(core.isFinal);
+            mutableCore.Id = core.nameable.id;
+            mutableCore.AddName(locale, core.nameable.name);
+            mutableCore.AddDescription(locale, core.nameable.description);
+            mutableCore.StartDate = core.startDate;
+            mutableCore.EndDate = core.endDate;
+            mutableCore.Uri = core.nameable.uri;
+            mutableCore.Version = core.version;
+
+            return core;
+        }
+
+        ///// <summary>
+        /////     Creates DataStructures based on the input DataStructures
+        ///// </summary>
+        ///// <param name="keyfamilies">
+        /////     - if null will not add anything to the beans container
+        ///// </param>
+        ///// <param name="beans">
+        /////     - to add concepts to
+        ///// </param>
+        //private void ProcessDataStructures(DataStructuresType keyfamilies, ISdmxObjects beans)
+        //{
+        //    var urns = new HashSet<Uri>();
+        //    if (keyfamilies != null && keyfamilies.DataStructure != null)
+        //    {
+        //        /* foreach */
+        //        foreach (DataStructureType currentType in keyfamilies.DataStructure)
+        //        {
+        //            try
+        //            {
+        //                this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
+        //            }
+        //            catch (Exception th)
+        //            {
+        //                throw new MaintainableObjectException(
+        //                    th, 
+        //                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
+        //                    currentType.agencyID, 
+        //                    currentType.id, 
+        //                    currentType.version);
+        //            }
+        //        }
+        //    }
+        //}
 
         private class IdentifiableObject
         {
@@ -489,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
         private class Core
         {
-            public string agencyId = null;
+            public string agencyID = null;
             public bool? isFinal = null;
             public string version = null;
             public NameableObject nameable = null;
@@ -499,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public Core(JObject jo)
             {
                 if (jo["agencyID"] != null)
-                    agencyId = jo.Value<string>("agencyID");
+                    agencyID = jo.Value<string>("agencyID");
 
                 if (jo["isFinal"] != null)
                     isFinal = jo.Value<bool>("isFinal");

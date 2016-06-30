@@ -341,12 +341,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteStringField("urn", ((ICategoryObject)category.Parent).Urn.ToString());
                     _jsonGenerator.WriteEndObject();
                 }
-                /*else
+                else
                 {
                     _jsonGenerator.WriteObjectFieldStart("parent");
                     _jsonGenerator.WriteNullField("urn");
                     _jsonGenerator.WriteEndObject();
-                }*/
+                }
 
                 _jsonGenerator.WriteEndObject();
 
