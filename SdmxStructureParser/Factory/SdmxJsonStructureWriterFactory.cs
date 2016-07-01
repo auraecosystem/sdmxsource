@@ -30,9 +30,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Api.Model.Format;
-    //using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-
+    using SdmxObjects.Model;
     /// <summary>
     ///     The data writer factory.
     /// </summary>
@@ -45,8 +44,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 throw new ArgumentNullException("structureFormat");
             }
 
+            /*
+                SdmxStructureJsonFormat sdmxStructureJsonFormat = structureFormat as SdmxStructureJsonFormat;
+
+                return sdmxStructureJsonFormat != null
+                    ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat.Translator, sdmxStructureJsonFormat.Encoding)
+                    : null;
+            */
+
             if (structureFormat.SdmxOutputFormat != null && structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
-                return new StructureWriterEngineJson(streamWriter);
+            {
+                SdmxStructureJsonFormat sdmxStructureJsonFormat = structureFormat as SdmxStructureJsonFormat;
+
+                return sdmxStructureJsonFormat != null
+                    ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat.Translator, sdmxStructureJsonFormat.Encoding)
+                    : null;
+            }
+                //return new StructureWriterEngineJson(streamWriter);
             else
                 return null;
         }

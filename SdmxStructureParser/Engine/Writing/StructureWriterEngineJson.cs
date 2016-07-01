@@ -42,13 +42,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Api.Model.Objects.Reference;
-    using Api.Model.Objects.CategoryScheme;    /// <summary>
-                                               ///     The structure writing engine for SDMX Json.
-                                               /// </summary>
+    using Api.Model.Objects.CategoryScheme;
+    using Translator;/// <summary>
+                     ///     The structure writing engine for SDMX Json.
+                     /// </summary>
     public class StructureWriterEngineJson : IStructureWriterEngine
     {
         #region Internal fields
         private JsonGenerator _jsonGenerator;
+        private readonly ITranslator _translator;
+        private readonly Encoding _encoding;
         #endregion
 
         #region Internal static readonly fields
@@ -60,12 +63,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         ///     Initializes a new instance of the <see cref="StructureWriterEngineJson" /> class.
         /// </summary>
         /// <param name="outputStream">
+        /// <param name="translator">
+        /// <param name="encoding">
         ///     The output stream.
         /// </param>
-        public StructureWriterEngineJson(Stream outputStream)
+        public StructureWriterEngineJson(Stream outputStream, ITranslator translator, Encoding encoding)
         {
+            if (outputStream == null)
+            {
+                throw new ArgumentNullException("outputStream");
+            }
+
+            if (translator == null)
+            {
+                throw new ArgumentNullException("translator");
+            }
+
+            if (encoding == null)
+            {
+                throw new ArgumentNullException("encoding");
+            }
+
             _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
             _jsonGenerator.WriteStartObject(); //The container for the message
+
+            _translator = translator;
+            _encoding = encoding;
         }
         #endregion
 
@@ -131,9 +154,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (annotation.Text.Count > 0)
             {
-                IList<ITextTypeWrapper> text = annotation.Text;
-                ITextTypeWrapper defaultLocale = TextTypeUtil.GetDefaultLocale(text);
-                _jsonGenerator.WriteStringField("text", defaultLocale.Value);
+                //IList<ITextTypeWrapper> text = annotation.Text;
+                //ITextTypeWrapper defaultLocale = TextTypeUtil.GetDefaultLocale(text);
+                //_jsonGenerator.WriteStringField("text", defaultLocale.Value);
+                _jsonGenerator.WriteStringField("text", _translator.GetTranslation(annotation.Text));
             }
 
             _log.Debug("{/}");
@@ -167,14 +191,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _log.Debug("{receiver}");
 
-            _jsonGenerator.WriteObjectFieldStart("receiver");
+            _jsonGenerator.WriteArrayFieldStart("receiver");
 
-            // todo: Simply use the first receiver?
-            IParty receiver = header.Receiver[0];
-            WriteParty(receiver);
+            foreach (IParty receiver in header.Receiver)
+            {
+                _jsonGenerator.WriteStartObject();
+                WriteParty(receiver);
+                _jsonGenerator.WriteEndObject();
+            }
+                
 
             _log.Debug("{/receiver}");
-            _jsonGenerator.WriteEndObject();
+            _jsonGenerator.WriteEndArray();
         }
 
         private void WriteParty(IParty partyObject)
@@ -189,7 +217,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     senderName = partyObject.Name[0].Value; //Todo: Why the first one only?
 
                 if (ObjectUtil.ValidCollection(partyObject.Contacts))
-                    WriteContact(partyObject.Contacts[0]);
+                {
+                    _jsonGenerator.WriteArrayFieldStart("contacts");
+                    foreach (IContact contact in partyObject.Contacts)
+                        WriteContact(contact);
+
+                    _jsonGenerator.WriteEndArray();
+                }
             }
 
             _jsonGenerator.WriteStringField("id", senderId);
@@ -198,10 +232,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteContact(IContact contact)
         {
-            _jsonGenerator.WriteObjectFieldStart("contact");
-
             if (contact != null)
             {
+                _jsonGenerator.WriteStartObject();
+                _log.Debug("{contact}");
+
                 if (contact.Id != null)
                     _jsonGenerator.WriteStringField("id", contact.Id);
                 if (ObjectUtil.ValidCollection(contact.Name))
@@ -220,12 +255,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteStringField("uri", contact.Uri[0]);
                 if (ObjectUtil.ValidCollection(contact.X400))
                     _jsonGenerator.WriteStringField("x400", contact.X400[0]);
-                
-                //var obj = Org.Sdmxsource.Util.Extensions.ReflectionExtensionMethods.GetPublicProperties(contact.GetType());
-            }
 
-            _log.Debug("{/contact}");
-            _jsonGenerator.WriteEndObject();
+                _log.Debug("{/contact}");
+                _jsonGenerator.WriteEndObject();
+            }
         }
 
         private void WriteIMaintainableObject(IMaintainableObject maintainableObject)
@@ -242,9 +275,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteStringField("id", maintainableObject.Id);
 
                 if (maintainableObject.Name != null)
-                    _jsonGenerator.WriteStringField("name", maintainableObject.Name);
+                    _jsonGenerator.WriteStringField("name", _translator.GetTranslation(maintainableObject.Names));
                 if (maintainableObject.Description != null)
-                    _jsonGenerator.WriteStringField("description", maintainableObject.Description);
+                    _jsonGenerator.WriteStringField("description", _translator.GetTranslation(maintainableObject.Descriptions));
 
                 if (maintainableObject.AgencyId != null)
                     _jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
@@ -307,8 +340,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (categories != null)
             {
+                _jsonGenerator.WriteArrayFieldStart("categories");
                 foreach (ICategoryObject cat in categories)
                     WriteCategory(cat);
+
+                _jsonGenerator.WriteEndArray();
             }
         }
 
@@ -316,15 +352,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (category != null)
             {
-                _jsonGenerator.WriteObjectFieldStart(category.Urn.ToString());
+                //_jsonGenerator.WriteObjectFieldStart(category.Urn.ToString());
+                _jsonGenerator.WriteStartObject();
 
                 if (category.Id != null)
                     _jsonGenerator.WriteStringField("id", category.Id);
 
                 if (category.Name != null)
-                    _jsonGenerator.WriteStringField("name", category.Name);
+                    _jsonGenerator.WriteStringField("name", _translator.GetTranslation(category.Names));
                 if (category.Description != null)
-                    _jsonGenerator.WriteStringField("description", category.Description);
+                    _jsonGenerator.WriteStringField("description", _translator.GetTranslation(category.Descriptions));
 
                 if (category.Urn != null)
                     _jsonGenerator.WriteStringField("urn", category.Urn.ToString());
@@ -334,24 +371,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 WriteAnnotations(category.Annotations);
 
-                //Todo: Validate this approach!!!!
-                if (category.Parent != null && category.Parent is ICategoryObject)
+                ////Todo: Validate this approach!!!!
+                //if (category.Parent != null && category.Parent is ICategoryObject)
+                //{
+                //    _jsonGenerator.WriteObjectFieldStart("parent");
+                //    _jsonGenerator.WriteStringField("urn", ((ICategoryObject)category.Parent).Urn.ToString());
+                //    _jsonGenerator.WriteEndObject();
+                //}
+                //else
+                //{
+                //    _jsonGenerator.WriteObjectFieldStart("parent");
+                //    _jsonGenerator.WriteNullField("urn");
+                //    _jsonGenerator.WriteEndObject();
+                //}
+
+                
+
+                if (category.Items.Count > 0)
                 {
-                    _jsonGenerator.WriteObjectFieldStart("parent");
-                    _jsonGenerator.WriteStringField("urn", ((ICategoryObject)category.Parent).Urn.ToString());
-                    _jsonGenerator.WriteEndObject();
-                }
-                else
-                {
-                    _jsonGenerator.WriteObjectFieldStart("parent");
-                    _jsonGenerator.WriteNullField("urn");
-                    _jsonGenerator.WriteEndObject();
+                    _jsonGenerator.WriteArrayFieldStart("subCategories");
+                    foreach (ICategoryObject cat in category.Items)
+                        WriteCategory(cat);
+                    _jsonGenerator.WriteEndArray();
                 }
 
                 _jsonGenerator.WriteEndObject();
-
-                foreach (ICategoryObject cat in category.Items)
-                    WriteCategory(cat);
             }
         }
         private void WriteAgencyScheme(IAgencyScheme agencyScheme)
@@ -384,9 +428,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     if (it.Urn != null)
                         _jsonGenerator.WriteStringField("urn", it.Urn.ToString());
                     if (it.Name != null)
-                        _jsonGenerator.WriteStringField("name", it.Name);
+                        _jsonGenerator.WriteStringField("name", _translator.GetTranslation(it.Names));
                     if (it.Description != null)
-                        _jsonGenerator.WriteStringField("description", it.Description);
+                        _jsonGenerator.WriteStringField("description", _translator.GetTranslation(it.Descriptions));
 
                     WriteAnnotations(it.Annotations);
 
@@ -481,6 +525,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _jsonGenerator.Flush();
             _jsonGenerator.Close(); //Todo: We should Close on Dispose?
+        }
+        #endregion
+
+        #region properties
+        /// <summary>
+        /// 
+        /// </summary>
+        public Encoding Encoding
+        {
+            get
+            {
+                return this._encoding;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public ITranslator Translator
+        {
+            get
+            {
+                return this._translator;
+            }
         }
         #endregion
     }
