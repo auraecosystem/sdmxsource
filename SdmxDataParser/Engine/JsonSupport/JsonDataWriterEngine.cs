@@ -66,6 +66,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly bool _closeJsonWriter;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="outStream"></param>
+        /// <param name="superObjectRetrievalManager"></param>
+        /// <param name="translator"></param>
+        /// <param name="encoding"></param>
         public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, Encoding encoding)
         {
             if (outStream == null)
@@ -97,6 +104,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._closeJsonWriter = true;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="header"></param>
         public void WriteHeader(IHeader header)
         {
             this._header = header;
@@ -104,6 +115,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             // The header will be written by the JSON DataWriterEngines before the first Dataset is written
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dataflow"></param>
+        /// <param name="dataStructure"></param>
+        /// <param name="header"></param>
+        /// <param name="annotations"></param>
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
             if (!_headerWritten)
@@ -143,7 +161,132 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _internalWriter.StartDataset(dataflow, dataStructure, header, annotations);
         }
 
-        protected void WriteDocumentHeader()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <param name="annotations"></param>
+        public void StartGroup(string groupId, params IAnnotation[] annotations)
+        {
+            _internalWriter.StartGroup(groupId, annotations);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="valueRen"></param>
+        public void WriteGroupKeyValue(string id, string valueRen)
+        {
+            _internalWriter.WriteGroupKeyValue(id, valueRen);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="annotations"></param>
+        public void StartSeries(params IAnnotation[] annotations)
+        {
+            _internalWriter.StartSeries(annotations);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="valueRen"></param>
+        public void WriteSeriesKeyValue(string id, string valueRen)
+        {
+            _internalWriter.WriteSeriesKeyValue(id, valueRen);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="valueRen"></param>
+        public void WriteAttributeValue(string id, string valueRen)
+        {
+            _internalWriter.WriteAttributeValue(id, valueRen);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="obsConceptValue"></param>
+        /// <param name="obsValue"></param>
+        /// <param name="annotations"></param>
+        public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            _internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="observationConceptId"></param>
+        /// <param name="obsConceptValue"></param>
+        /// <param name="obsValue"></param>
+        /// <param name="annotations"></param>
+        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            _internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="obsTime"></param>
+        /// <param name="obsValue"></param>
+        /// <param name="sdmxSwTimeFormat"></param>
+        /// <param name="annotations"></param>
+        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
+        {
+            _internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="footer"></param>
+        public void Close(params IFooterMessage[] footer)
+        {
+            this.Dispose();
+        }
+
+        /// <summary>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        ///     Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposable">
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
+        protected virtual void Dispose(bool disposable)
+        {
+            if (!this._disposed)
+            {
+                if (disposable)
+                {
+                    if (this._closeJsonWriter && _internalWriter != null)
+                    {
+                        this._internalWriter.Close();
+                    }
+                }
+
+                this._disposed = true;
+            }
+        }
+
+        private void WriteDocumentHeader()
         {
             string id;
             DateTime prepared;
@@ -153,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 id = _header.Id;
                 prepared = _header.Prepared.GetValueOrDefault(DateTime.Now);
-                    //there is no option for null DateTime in C#
+                //there is no option for null DateTime in C#
                 isTest = _header.Test;
             }
             else
@@ -178,7 +321,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _headerWritten = true;
         }
-
 
         private void WriteSender()
         {
@@ -234,115 +376,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _jsonGenerator.WriteStringField("id", senderId);
             _jsonGenerator.WriteStringField("name", senderName);
-        }
-
-        private void WriteLinks()
-        {
-            _log.Debug("[links]");
-            _jsonGenerator.WriteArrayFieldStart("links");
-            _log.Debug("{}");
-            _jsonGenerator.WriteStartObject();
-
-            //jsonGenerator.WriteStringField("href", requestURL); //commented in original Java code
-            _jsonGenerator.WriteStringField("rel", "request");
-            _jsonGenerator.WriteStringField("title", "The Title");
-            _jsonGenerator.WriteStringField("type", "text/html");
-
-            _log.Debug("{/}");
-            _jsonGenerator.WriteEndObject();
-            _log.Debug("[/links]}");
-            _jsonGenerator.WriteEndArray();
-        }
-
-
-        public void StartGroup(string groupId, params IAnnotation[] annotations)
-        {
-            _internalWriter.StartGroup(groupId, annotations);
-        }
-
-        public void WriteGroupKeyValue(string id, string valueRen)
-        {
-            _internalWriter.WriteGroupKeyValue(id, valueRen);
-        }
-
-
-        public void StartSeries(params IAnnotation[] annotations)
-        {
-            _internalWriter.StartSeries(annotations);
-        }
-
-        public void WriteSeriesKeyValue(string id, string valueRen)
-        {
-            _internalWriter.WriteSeriesKeyValue(id, valueRen);
-        }
-
-        public void WriteAttributeValue(string id, string valueRen)
-        {
-            _internalWriter.WriteAttributeValue(id, valueRen);
-        }
-
-        public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
-        {
-            _internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
-        }
-
-        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
-        {
-            _internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
-        }
-
-        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
-        {
-            _internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
-        }
-
-        public void Close(params IFooterMessage[] footer)
-        {
-            this.Dispose();
-        }
-
-        /// <summary>
-        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-        /// </summary>
-        public void Dispose()
-        {
-            this.Dispose(true);
-            GC.SuppressFinalize(this);
-        }
-
-        /// <summary>
-        ///     Releases unmanaged and - optionally - managed resources.
-        /// </summary>
-        /// <param name="disposable">
-        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
-        ///     unmanaged resources.
-        /// </param>
-        protected virtual void Dispose(bool disposable)
-        {
-            if (!this._disposed)
-            {
-                if (disposable)
-                {
-                    if (this._closeJsonWriter && _internalWriter != null)
-                    {
-                        this._internalWriter.Close();
-                    }
-                }
-
-                this._disposed = true;
-            }
-        }
-
-        /// <summary>
-        ///     Checks the disposed.
-        /// </summary>
-        /// <exception cref="System.ObjectDisposedException">This writer is disposed.</exception>
-        private void CheckDisposed()
-        {
-            if (this._disposed)
-            {
-                throw new ObjectDisposedException("This writer is disposed.");
-            }
         }
     }
 }

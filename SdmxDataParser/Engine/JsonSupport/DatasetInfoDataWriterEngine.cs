@@ -1,13 +1,10 @@
-﻿using System.Linq;
-using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.DataParser.Model;
-
-namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
+﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -15,25 +12,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
 
     /// <summary>
     /// 
     /// </summary>
     public class DatasetInfoDataWriterEngine : DecoratedDataWriterEngine
     {
+        private readonly Dictionary<string, IList<string>> _codesForComponentMap = new Dictionary<string, IList<string>>();
 
-        private Dictionary<string, IList<string>> _codesForComponentMap;
+        /// <summary>
+        /// The current data structure that the writer engine is outputting data for
+        /// </summary>
+        protected IDataStructureSuperObject CurrentDsdSuperObject { get; private set; }
 
-        //The current data structure that the writer engine is outputting data for
-        protected IDataStructureSuperObject CurrentDsdSuperObject;
-
-        //A list of all the dimensions and series level attributes for a DSD
-        private IList<IDimensionSuperObject> _allDimensions;
-
-        //The following is relevant for calculating index of series
-
-        //To get the DSD SuperBean
-        protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager;
+        /// <summary>
+        /// 
+        /// </summary>
+        protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager { get; private set; }
 
         /// <summary>
         /// 
@@ -47,7 +43,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentException("Cannot construct DatasetInfoDataWriterEngine, missing required argument: ISdmxSuperObjectRetrievalManager");
             }
 
-            //Store Variables
             this.SuperObjectRetrievalManager = superObjectRetrievalManager;
         }
 
@@ -63,10 +58,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             base.StartDataset(flow, dsd, header, null); 
 
             CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
-            Flow = flow;
-
-            _codesForComponentMap = new Dictionary<string, IList<string>>();
-            _allDimensions = CurrentDsdSuperObject.Dimensions;
+            Dataflow = flow;
 
             foreach (IComponentSuperObject currentComponent in CurrentDsdSuperObject.Components)
             {
@@ -79,13 +71,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="attributeId"></param>
+        /// <param name="attributeValue"></param>
+        public override void WriteAttributeValue(string attributeId, string attributeValue)
+        {
+            var currentAttr = CurrentDsdSuperObject.Attributes.FirstOrDefault(a => a.Concept.Id == attributeId);
 
-        public override void WriteAttributeValue(string attributeId, string attributeValue) {
-            var currentAttr = CurrentDsdSuperObject.Attributes.FirstOrDefault( a => a.Concept.Id == attributeId );
-
-            if ( currentAttr != null ) {
+            if (currentAttr != null)
+            {
                 AttributeAttachmentLevel expectedAttachmentLevel = AttributeAttachmentLevel.Null;
-                switch ( CurrentPosition ) {
+                switch (CurrentPosition)
+                {
                     case DataPosition.Dataset:
                     case DataPosition.DatasetAttribute:
                         expectedAttachmentLevel = AttributeAttachmentLevel.DataSet;
@@ -100,37 +99,60 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         break;
                 }
 
-                if ( currentAttr.AttachmentLevel == expectedAttachmentLevel ) {
-                    base.WriteAttributeValue( attributeId, attributeValue );
-                    StoreComponentValue( attributeId, attributeValue );
+                if (currentAttr.AttachmentLevel == expectedAttachmentLevel)
+                {
+                    base.WriteAttributeValue(attributeId, attributeValue);
+                    StoreComponentValue(attributeId, attributeValue);
                 }
-                else {
+                else
+                {
                     //TODO: the exception below is hidden by an other exception occuring in Close method
                     //TODO: throw new ArgumentException( String.Format("Attribute attachment level [{0}] is in confict with current data position [{1}] .", currentAttr.AttachmentLevel, CurrentPosition ) );
-
                 }
             }
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="observationConceptId"></param>
+        /// <param name="obsIdValue"></param>
+        /// <param name="obsValue"></param>
+        /// <param name="annotations"></param>
         public override void WriteObservation(string observationConceptId, string obsIdValue, string obsValue, params IAnnotation[] annotations)
         {
             StoreComponentValue(observationConceptId, obsIdValue);
             base.WriteObservation(observationConceptId, obsIdValue, obsValue, annotations);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="date"></param>
+        /// <param name="value"></param>
+        /// <param name="annotations"></param>
         public override void WriteObservation(string date, string value, params IAnnotation[] annotations)
         {
             StoreComponentValue(value, date);
             base.WriteObservation(date, value, annotations);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dimensionId"></param>
+        /// <param name="dimensionValue"></param>
         public override void WriteSeriesKeyValue(string dimensionId, string dimensionValue)
         {
             base.WriteSeriesKeyValue(dimensionId, dimensionValue);
             StoreComponentValue(dimensionId, dimensionValue);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="componentId"></param>
+        /// <param name="componentValue"></param>
         private void StoreComponentValue(string componentId, string componentValue)
         {
             if (_codesForComponentMap.ContainsKey(componentId) &&
@@ -138,15 +160,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 _codesForComponentMap[componentId].Add(componentValue);
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public IList<IDimensionSuperObject> GetAllDimensions()
-        {
-            return _allDimensions;
         }
 
         /// <summary>

@@ -26,12 +26,25 @@
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        protected string CurrentKey;
-        protected string PrevKey;
-        protected JsonGenerator JsonGenerator;
-        protected IHeader Header;
-        protected bool HeaderWritten = false;
-        protected IList<IAnnotation> Annotations = new List<IAnnotation>();
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string PrevKey { get; set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected string CurrentKey { get; private set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected JsonGenerator JsonGenerator { get; private set; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        protected IList<IAnnotation> Annotations { get; private set; }
 
         /// <summary>
         /// 
@@ -49,6 +62,8 @@
         {
             JsonGenerator = jsonGenerator;
             Translator = translator;
+
+            Annotations = new List<IAnnotation>();
         }
 
         /// <summary>
@@ -150,7 +165,7 @@
         {
             _log.Debug("{structure}");
             JsonGenerator.WriteObjectFieldStart("structure");
-            IMaintainableObject maint = Flow;
+            IMaintainableObject maint = Dataflow;
             if (maint == null)
             {
                 maint = CurrentDsdSuperObject.BuiltFrom;

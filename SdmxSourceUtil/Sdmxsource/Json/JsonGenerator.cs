@@ -102,6 +102,11 @@
             WriteValue(value);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fieldName"></param>
+        /// <param name="value"></param>
         public void WriteBooleanField(string fieldName, bool value)
         {
             WritePropertyName(fieldName);
@@ -172,6 +177,10 @@
             WriteValue(value);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
         public void WriteBoolean(bool value)
         {
             WriteValue(value);

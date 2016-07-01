@@ -23,18 +23,29 @@
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// 
+    /// </summary>
     public class SeriesDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-
         private bool _seriesArrayStarted = false;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="jsonGenerator"></param>
+        /// <param name="superObjectRetrievalManager"></param>
+        /// <param name="translator"></param>
         public SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
             : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 
-        // Write: root -> dataSets
+        /// <summary>
+        /// Write: root -> dataSets
+        /// </summary>
+        /// <param name="datasetHeader"></param>
         protected override void WriteJsonDataSet(IDatasetHeader datasetHeader)
         {
             _log.Debug("[dataSets]");
@@ -44,9 +55,9 @@
             JsonGenerator.WriteStartObject();
             DatasetAction action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
 
-            if (Header != null)
+            if (datasetHeader != null)
             {
-                action = Header.Action;
+                action = datasetHeader.Action;
 
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
@@ -107,6 +118,10 @@
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="datasetAttributes"></param>
         protected override void WriteDatasetAttributes( IList<IKeyValue> datasetAttributes )
         {
             base.WriteDatasetAttributes( datasetAttributes );
@@ -131,6 +146,10 @@
 
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="annotations"></param>
         public override void StartSeries( params IAnnotation[] annotations )
         {
             base.StartSeries( annotations );
@@ -144,7 +163,10 @@
             }
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
         protected override void WriteKey(IKeyable key)
         {
             if (key.Series)
@@ -153,6 +175,10 @@
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="obs"></param>
         protected override void WriteObs(IObservation obs)
         {
             WriteJsonObs(CurrentKey, PrevKey, obs);
@@ -313,7 +339,9 @@
             JsonGenerator.WriteEndArray();
         }
 
-        // Write: root -> structure -> dimensions -> dataset
+        /// <summary>
+        /// Write: root -> structure -> dimensions -> dataset
+        /// </summary>
         protected override void WriteDimensionsDataset()
         {
             // NOTE: In this release we are not writing this section.  Instead this information can be located under: root -> datasets
@@ -321,7 +349,9 @@
             JsonGenerator.WriteEndArray(); //End the dataset array
         }
 
-        // Write: root -> structure -> dimensions -> series
+        /// <summary>
+        /// Write: root -> structure -> dimensions -> series
+        /// </summary>
         protected override void WriteDimensionsSeries()
         {
             _log.Debug("[series]");
@@ -358,13 +388,15 @@
             JsonGenerator.WriteEndArray(); //End series array
         }
 
-        // Write: root -> structure -> dimensions -> observations
+        /// <summary>
+        /// Write: root -> structure -> dimensions -> observations
+        /// </summary>
         protected override void WriteDimensionsObservation()
         {
             _log.Debug("[observation]");
             JsonGenerator.WriteArrayFieldStart("observation");
 
-            IDimension dimension = Dsd.GetDimension(DimensionAtObservation);
+            IDimension dimension = DataStructureDefinition.GetDimension(DimensionAtObservation);
             IDimensionSuperObject superObject = CurrentDsdSuperObject.GetDimensionById(DimensionAtObservation);
 
             // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
@@ -442,6 +474,9 @@
             JsonGenerator.WriteEndObject(); // End component
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         protected override void WriteAttributes()
         {
             _log.Debug("{attributes}");
@@ -449,7 +484,7 @@
 
             JsonGenerator.WriteArrayFieldStart("dataset");
 
-            foreach ( IAttributeObject attr in Dsd.DatasetAttributes ) {
+            foreach ( IAttributeObject attr in DataStructureDefinition.DatasetAttributes ) {
 
                 IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
 
@@ -462,7 +497,7 @@
 
             JsonGenerator.WriteArrayFieldStart("series");
 
-            foreach (IAttributeObject dimension in Dsd.GetSeriesAttributes(DimensionAtObservation))
+            foreach (IAttributeObject dimension in DataStructureDefinition.GetSeriesAttributes(DimensionAtObservation))
             {
                 IList<IAttributeSuperObject> seriesAttributes = CurrentDsdSuperObject.SeriesAttributes;
 
@@ -481,7 +516,7 @@
             _log.Debug("[observation]");
             JsonGenerator.WriteArrayFieldStart("observation");
 
-            foreach (IAttributeObject attr in Dsd.GetObservationAttributes(DimensionAtObservation))
+            foreach (IAttributeObject attr in DataStructureDefinition.GetObservationAttributes(DimensionAtObservation))
             {
                 IAttributeSuperObject superAttr = (IAttributeSuperObject)CurrentDsdSuperObject.GetComponentById(attr.Id);
                 if (superAttr != null)
@@ -497,6 +532,10 @@
             JsonGenerator.WriteEndObject(); //End attributes
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="footer"></param>
         public override void Close(params IFooterMessage[] footer)
         {
             base.Close(footer);

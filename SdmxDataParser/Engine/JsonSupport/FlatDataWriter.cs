@@ -1,10 +1,8 @@
-﻿using System.Linq;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
-namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
+﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using log4net;
 
@@ -16,22 +14,36 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// 
+    /// </summary>
     public class FlatDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
         private bool _observationsArrayStarted = false;
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="jsonGenerator"></param>
+        /// <param name="superObjectRetrievalManager"></param>
+        /// <param name="translator"></param>
         public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
             : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="datasetHeader"></param>
         protected override void WriteJsonDataSet(IDatasetHeader datasetHeader)
         {
             _log.Debug("[dataSets]");
@@ -41,9 +53,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             JsonGenerator.WriteStartObject();
             DatasetAction action = DatasetActionEnumType.Information;
 
-            if (Header != null)
+            if (datasetHeader != null)
             {
-                action = Header.Action;
+                action = datasetHeader.Action;
 
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
@@ -104,46 +116,60 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[/annotations]");
                 JsonGenerator.WriteEndArray();
             }
-
-
         }
 
-        public override void StartSeries( params IAnnotation[] annotations )
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="annotations"></param>
+        public override void StartSeries(params IAnnotation[] annotations)
         {
-            base.StartSeries( annotations );
+            base.StartSeries(annotations);
 
-            if ( !_observationsArrayStarted ) {
+            if (!_observationsArrayStarted)
+            {
                 // This is flat, so do not write a series tag but go straight into the observations tag
-                _log.Debug( "{observations}" );
-                JsonGenerator.WriteObjectFieldStart( "observations" );
+                _log.Debug("{observations}");
+                JsonGenerator.WriteObjectFieldStart("observations");
 
                 _observationsArrayStarted = true;
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="datasetAttributes"></param>
         protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
         {
-            base.WriteDatasetAttributes( datasetAttributes );
+            base.WriteDatasetAttributes(datasetAttributes);
 
-            _log.Debug( "[attributes]" );
-            JsonGenerator.WriteArrayFieldStart( "attributes" );
+            _log.Debug("[attributes]");
+            JsonGenerator.WriteArrayFieldStart("attributes");
 
-            foreach ( var attr in CurrentDsdSuperObject.DatasetAttributes ) {
-                var currentKeyValue = datasetAttributes.FirstOrDefault( a => attr.Concept.Id == a.Concept );
+            foreach (var attr in CurrentDsdSuperObject.DatasetAttributes)
+            {
+                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Concept.Id == a.Concept);
 
-                if ( currentKeyValue == null || string.IsNullOrWhiteSpace( currentKeyValue.Code ) ) {
-                    JsonGenerator.WriteNull( );
+                if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
+                {
+                    JsonGenerator.WriteNull();
                 }
-                else {
-                    var reportedIndex = GetReportedIndex( currentKeyValue.Concept, currentKeyValue.Code );
-                    JsonGenerator.WriteNumber( reportedIndex );
+                else
+                {
+                    var reportedIndex = GetReportedIndex(currentKeyValue.Concept, currentKeyValue.Code);
+                    JsonGenerator.WriteNumber(reportedIndex);
                 }
             }
 
-            _log.Debug( "[/attributes]" );
+            _log.Debug("[/attributes]");
             JsonGenerator.WriteEndArray();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
         protected override void WriteKey(IKeyable key)
         {
             if (key.Series)
@@ -152,12 +178,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="obs"></param>
         protected override void WriteObs(IObservation obs)
         {
-            WriteJsonObs(CurrentKey, PrevKey, obs);
+            WriteJsonObs(CurrentKey, obs);
         }
 
-        private void WriteJsonObs(string currentKey, string prevKey, IObservation obs)
+        private void WriteJsonObs(string currentKey, IObservation obs)
         {
             string seriesKey = currentKey + ":" + GetReportedIndex(DimensionObject.TimeDimensionFixedId, obs.ObsTime);
             WriteJsonObs(obs, seriesKey);
@@ -220,6 +250,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             JsonGenerator.WriteEndArray();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="footer"></param>
         public override void Close(params IFooterMessage[] footer)
         {
             base.Close(footer);
@@ -254,7 +288,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-        // Write: root -> structure -> dimensions -> dataset
+        /// <summary>
+        /// Write: root -> structure -> dimensions -> dataset
+        /// </summary>
         protected override void WriteDimensionsDataset()
         {
             // NOTE: In this release we are not writing this section.  Instead this information can be located under: root -> datasets
@@ -262,7 +298,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             JsonGenerator.WriteEndArray(); //End the dataset array
         }
 
-        // Write: root -> structure -> dimensions -> series
+        /// <summary>
+        /// Write: root -> structure -> dimensions -> series
+        /// </summary>
         protected override void WriteDimensionsSeries()
         {
             // Flat data types do not need an entry in the series
@@ -270,7 +308,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             JsonGenerator.WriteEndArray(); //End series array
         }
 
-        // Write structure -> dimensions -> observations
+        /// <summary>
+        /// Write structure -> dimensions -> observations
+        /// </summary>
         protected override void WriteDimensionsObservation()
         {
             _log.Debug("[observation]");
@@ -301,13 +341,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("[/observation]");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         protected override void WriteAttributes()
         {
             _log.Debug("{attributes}");
             JsonGenerator.WriteObjectFieldStart("attributes");
 
             JsonGenerator.WriteArrayFieldStart("dataset");
-            foreach ( IAttributeObject attr in Dsd.DatasetAttributes ) {
+            foreach ( IAttributeObject attr in DataStructureDefinition.DatasetAttributes ) {
 
                 IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
 
