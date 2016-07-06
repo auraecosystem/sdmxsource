@@ -931,18 +931,27 @@ namespace SdmxDataParserTests
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
             var fileName = "testFlat.json";
 
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                }, 
+                CultureInfo.GetCultureInfo("en"));
+
             using (Stream writer = File.Create(fileName))
             {
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                         dataType,
                         Encoding.UTF8,
-                        new PreferedLanguageTranslator(new List<CultureInfo>()
-                        {
-                            CultureInfo.GetCultureInfo("it"),
-                            CultureInfo.GetCultureInfo("fr"),
-                            CultureInfo.GetCultureInfo("en")
-                        })),
+                        preferedLanguageTranslator),
                     writer))
                 {
                     dataWriter.WriteHeader(sdmxObjects.Header);
@@ -998,6 +1007,19 @@ namespace SdmxDataParserTests
             ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
             var fileName = "testSeries.json";
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
 
             using (Stream writer = File.Create(fileName))
             {
@@ -1005,12 +1027,7 @@ namespace SdmxDataParserTests
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                         dataType,
                         Encoding.UTF8,
-                        new PreferedLanguageTranslator(new List<CultureInfo>()
-                        {
-                            CultureInfo.GetCultureInfo("it"),
-                            CultureInfo.GetCultureInfo("fr"),
-                            CultureInfo.GetCultureInfo("en")
-                        })),
+                        preferedLanguageTranslator),
                     writer))
                 {
                     dataWriter.WriteHeader(sdmxObjects.Header);
@@ -1134,6 +1151,19 @@ namespace SdmxDataParserTests
             ICodelistObject countryCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_COU", "1.0" ) ).First();
             ICodelistObject varCl = sdmxObjects.GetCodelists( new MaintainableRefObjectImpl( "OECD", "CL_AIR_VAR", "1.0" ) ).First();
             var series = (from pol in polCl.Items from cou in countryCl.Items from var in varCl.Items.Where(code => code.Id.StartsWith("MOB")) select new { cou, pol, var }).ToArray();
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
 
             //create a stream
             using ( Stream writer = File.Create( outFileName ) ) {
@@ -1146,8 +1176,8 @@ namespace SdmxDataParserTests
                 using ( IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                             new SdmxJsonDataFormat( new InMemorySdmxSuperObjectRetrievalManager( superObjects ), 
                             fromEnum,
-                            Encoding.UTF8, 
-                            new PreferedLanguageTranslator( new List<CultureInfo>( ) { currentCulture, CultureInfo.GetCultureInfo( "en") } ) ), 
+                            Encoding.UTF8,
+                            preferedLanguageTranslator), 
                             writer ) ) {
                     //write header
                     dataWriter.WriteHeader( sdmxObjects.Header );
@@ -1282,12 +1312,19 @@ namespace SdmxDataParserTests
                 var superObjects = new SuperObjectsBuilder().Build(sdmxObjects);
                 IDataWriterEngine dataWriter = new JsonDataWriterEngine(writer,
                     new InMemorySdmxSuperObjectRetrievalManager(superObjects),
-                    new PreferedLanguageTranslator(new List<CultureInfo>()
-                    {
-                        CultureInfo.GetCultureInfo("it"),
-                        CultureInfo.GetCultureInfo("fr"),
-                        CultureInfo.GetCultureInfo("en")
-                    }), 
+                    new PreferedLanguageTranslator(
+                        new List<CultureInfo>()
+                        {
+                            CultureInfo.GetCultureInfo("it"),
+                            CultureInfo.GetCultureInfo("fr"),
+                            CultureInfo.GetCultureInfo("en")
+                        },
+                        new List<CultureInfo>()
+                        {
+                            CultureInfo.GetCultureInfo("fr"),
+                            CultureInfo.GetCultureInfo("en")
+                        },
+                        CultureInfo.GetCultureInfo("en")),
                     Encoding.UTF8);
 
                 //IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
