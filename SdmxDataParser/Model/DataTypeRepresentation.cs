@@ -1,59 +1,39 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
-    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 
+    /// <summary>
+    /// The data type representation enum.
+    /// </summary>
     public enum DataTypeRepresentationEnumType
     {
         /// <summary>
-        /// 
+        /// Flat type.
         /// </summary>
         Flat = 0,
 
         /// <summary>
-        /// 
+        /// Time series type.
         /// </summary>
         TimeSeries = 1,
 
         /// <summary>
-        /// 
+        /// Cross sectional type.
         /// </summary>
         CrossSectional = 2
     }
 
 
     /// <summary>
-    /// 
+    /// DataTypeRepresentation class.
     /// </summary>
     public class DataTypeRepresentation : BaseConstantType<DataTypeRepresentationEnumType>
     {
-        /// <summary>
-        ///     The enumeration value of this instance.
-        /// </summary>
         private readonly DataTypeRepresentationEnumType _node;
-
-
-        ///     Initializes a new instance of the <see cref="DataTypeRepresentation" /> class.
-        /// </summary>
-        /// <param name="node">
-        ///     The node.
-        /// </param>
-        /// <param name="rootNode">
-        ///     The root node.
-        /// </param>
-        private DataTypeRepresentation(DataTypeRepresentationEnumType node)
-            : base(node)
-        {
-            _node = node;
-        }
-
-        /// <summary>
-        ///     The <see cref="DataTypeRepresentation" /> instances.
-        /// </summary>
-        private static readonly Dictionary<DataTypeRepresentationEnumType, DataTypeRepresentation> Instances =
+        private static readonly Dictionary<DataTypeRepresentationEnumType, DataTypeRepresentation> _instances =
             new Dictionary<DataTypeRepresentationEnumType, DataTypeRepresentation>
             {
                 {
@@ -71,20 +51,19 @@
             };
 
         /// <summary>
-        ///     Gets the instances of <see cref="DataTypeRepresentation" />
+        /// Initializes a new <see cref="DataTypeRepresentation" /> class.
         /// </summary>
-        public static IEnumerable<DataTypeRepresentation> Values
+        /// <param name="node">The data type.</param>
+        private DataTypeRepresentation(DataTypeRepresentationEnumType node) : base(node)
         {
-            get { return Instances.Values; }
+            _node = node;
         }
 
         /// <summary>
-        /// 
+        /// Gets the data type.
         /// </summary>
-        /// <param name="dimensionAtObservation"></param>
-        /// <returns></returns>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <param name="dimensionAtObservation">The dimension at observation.</param>
+        /// <returns>The <see cref="DataTypeRepresentation"/> instance.</returns>
         public static DataTypeRepresentation GetDataType(string dimensionAtObservation)
         {
             DataTypeRepresentationEnumType dataType;
@@ -106,34 +85,25 @@
         }
 
         /// <summary>
-        ///     Gets the instance of <see cref="DataTypeRepresentation" /> mapped to <paramref name="enumType" />
+        /// Checks for equal DataTypeRepresentationEnumType.
         /// </summary>
-        /// <param name="enumType">
-        ///     The <c>enum</c> type
-        /// </param>
-        /// <returns>
-        ///     the instance of <see cref="DataQueryDetail" /> mapped to <paramref name="enumType" />
-        /// </returns>
-        public static DataTypeRepresentation GetFromEnum(DataTypeRepresentationEnumType enumType)
+        /// <param name="enumType">The DataTypeRepresentationEnumType.</param>
+        /// <returns></returns>
+        public bool Equals(DataTypeRepresentationEnumType enumType)
+        {
+            return _node.Equals(enumType);
+        }
+
+        private static DataTypeRepresentation GetFromEnum(DataTypeRepresentationEnumType enumType)
         {
             DataTypeRepresentation output;
 
-            if (Instances.TryGetValue(enumType, out output))
+            if (_instances.TryGetValue(enumType, out output))
             {
                 return output;
             }
 
             return null;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="enumType"></param>
-        /// <returns></returns>
-        public bool Equals(DataTypeRepresentationEnumType enumType)
-        {
-            return _node.Equals(enumType);
         }
     }
 }

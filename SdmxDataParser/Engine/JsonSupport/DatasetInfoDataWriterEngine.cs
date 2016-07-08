@@ -15,26 +15,26 @@
     using Org.Sdmxsource.Sdmx.DataParser.Model;
 
     /// <summary>
-    /// 
+    /// DatasetInfoDataWriterEngine class.
     /// </summary>
     public class DatasetInfoDataWriterEngine : DecoratedDataWriterEngine
     {
         private readonly Dictionary<string, IList<string>> _codesForComponentMap = new Dictionary<string, IList<string>>();
 
         /// <summary>
-        /// The current data structure that the writer engine is outputting data for
+        /// Gets the current data structure that the writer engine is outputting data for.
         /// </summary>
         protected IDataStructureSuperObject CurrentDsdSuperObject { get; private set; }
 
         /// <summary>
-        /// 
+        /// Gets the SuperObjectRetrievalManager.
         /// </summary>
         protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager { get; private set; }
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of <see cref="DatasetInfoDataWriterEngine"/> class.
         /// </summary>
-        /// <param name="superObjectRetrievalManager"></param>
+        /// <param name="superObjectRetrievalManager">The SuperObjectRetrievalManager.</param>
         /// <exception cref="ArgumentException"></exception>
         public DatasetInfoDataWriterEngine(ISdmxSuperObjectRetrievalManager superObjectRetrievalManager) : base(null)
         {
@@ -47,18 +47,18 @@
         }
 
         /// <summary>
-        /// 
+        /// Starts a dataset with the data conforming to the DSD.
         /// </summary>
-        /// <param name="flow"></param>
-        /// <param name="dsd"></param>
-        /// <param name="header"></param>
-        /// <param name="annotations"></param>
-        public override void StartDataset(IDataflowObject flow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dsd">The data structure definition.</param>
+        /// <param name="header">The header.</param>
+        /// <param name="annotations">The annotations.</param>
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            base.StartDataset(flow, dsd, header, null); 
+            base.StartDataset(dataflow, dsd, header, null); 
 
             CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
-            Dataflow = flow;
+            Dataflow = dataflow;
 
             foreach (IComponentSuperObject currentComponent in CurrentDsdSuperObject.Components)
             {
@@ -72,10 +72,10 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the attribute value.
         /// </summary>
-        /// <param name="attributeId"></param>
-        /// <param name="attributeValue"></param>
+        /// <param name="attributeId">The attribute id.</param>
+        /// <param name="attributeValue">The attribute value.</param>
         public override void WriteAttributeValue(string attributeId, string attributeValue)
         {
             var currentAttr = CurrentDsdSuperObject.Attributes.FirstOrDefault(a => a.Concept.Id == attributeId);
@@ -113,12 +113,12 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the observation.
         /// </summary>
-        /// <param name="observationConceptId"></param>
-        /// <param name="obsIdValue"></param>
-        /// <param name="obsValue"></param>
-        /// <param name="annotations"></param>
+        /// <param name="observationConceptId">The observationConceptId.</param>
+        /// <param name="obsIdValue">The obsIdValue.</param>
+        /// <param name="obsValue">The obsValue.</param>
+        /// <param name="annotations">The annotations.</param>
         public override void WriteObservation(string observationConceptId, string obsIdValue, string obsValue, params IAnnotation[] annotations)
         {
             StoreComponentValue(observationConceptId, obsIdValue);
@@ -126,11 +126,11 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the observation.
         /// </summary>
-        /// <param name="date"></param>
-        /// <param name="value"></param>
-        /// <param name="annotations"></param>
+        /// <param name="date">The date.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="annotations">The annotations.</param>
         public override void WriteObservation(string date, string value, params IAnnotation[] annotations)
         {
             StoreComponentValue(value, date);
@@ -138,10 +138,10 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the serieskey value.
         /// </summary>
-        /// <param name="dimensionId"></param>
-        /// <param name="dimensionValue"></param>
+        /// <param name="dimensionId">The dimension id.</param>
+        /// <param name="dimensionValue">The dimension value.</param>
         public override void WriteSeriesKeyValue(string dimensionId, string dimensionValue)
         {
             base.WriteSeriesKeyValue(dimensionId, dimensionValue);
@@ -149,10 +149,26 @@
         }
 
         /// <summary>
-        /// 
+        /// Gets the reported values.
         /// </summary>
-        /// <param name="componentId"></param>
-        /// <param name="componentValue"></param>
+        /// <param name="componentId">The component id.</param>
+        /// <returns>The reported values.</returns>
+        public IList<string> GetReportedValues(string componentId)
+        {
+            return _codesForComponentMap[componentId];
+        }
+
+        /// <summary>
+        /// Gets the reported index.
+        /// </summary>
+        /// <param name="concept">The concept.</param>
+        /// <param name="code">The code.</param>
+        /// <returns>The reported index.</returns>
+        public int GetReportedIndex(string concept, string code)
+        {
+            return _codesForComponentMap[concept].IndexOf(code);
+        }
+
         private void StoreComponentValue(string componentId, string componentValue)
         {
             if (_codesForComponentMap.ContainsKey(componentId) &&
@@ -160,27 +176,6 @@
             {
                 _codesForComponentMap[componentId].Add(componentValue);
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="componentId"></param>
-        /// <returns></returns>
-        public IList<string> GetReportedValues(string componentId)
-        {
-            return _codesForComponentMap[componentId];
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="concept"></param>
-        /// <param name="code"></param>
-        /// <returns></returns>
-        public int GetReportedIndex(string concept, string code)
-        {
-            return _codesForComponentMap[concept].IndexOf(code);
         }
     }
 }

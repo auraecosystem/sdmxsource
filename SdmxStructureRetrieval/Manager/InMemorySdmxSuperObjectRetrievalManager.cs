@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
-    /// In Memory Sdmx Super Object Retrieval Manager
+    /// In Memory Sdmx Super Object Retrieval Manager.
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.BaseSdmxObjectRetrievalManager" />
     public class InMemorySdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager, ISdmxSuperObjectRetrievalManager

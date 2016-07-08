@@ -31,35 +31,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Translator;
 
     /// <summary>
-    ///     The SDMX json data format.
+    /// The SDMX json data format.
     /// </summary>
     public class SdmxJsonDataFormat : SdmxDataFormatCore
     {
-        /// <summary>
-        /// 
-        /// </summary>
         private readonly ISdmxSuperObjectRetrievalManager _sdmxSuperObjectRetrievalManager;
-
-        /// <summary>
-        /// 
-        /// </summary>
         private readonly Encoding _encoding;
-
-        /// <summary>
-        /// 
-        /// </summary>
         private readonly ITranslator _translator;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
+        /// Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
         /// </summary>
-        /// <param name="sdmxSuperObjectRetrievalManager"></param>
-        /// <param name="dataType">Type of the data.</param>
-        /// <param name="encoding">Encoding of the data.</param>
-        /// <param name="translator"></param>
-        /// <exception cref="ArgumentNullException"></exception>
-        /// <exception cref="ArgumentException">Encoding can not be null for SdmxJsonDataFormat.</exception>
-        /// <exception cref="ArgumentException">Languages can not be null for SdmxJsonDataFormat.</exception>
+        /// <param name="sdmxSuperObjectRetrievalManager">The sdmxSuperObjectRetrievalManager.</param>
+        /// <param name="dataType">The data type.</param>
+        /// <param name="encoding">The encoding.</param>
+        /// <param name="translator">The translator.</param>
         public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, ITranslator translator)
             : base(dataType)
         {
@@ -85,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// 
+        /// Gets the SdmxSuperObjectRetrievalManager.
         /// </summary>
         public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager
         {
@@ -96,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// 
+        /// Gets the encoding.
         /// </summary>
         public Encoding Encoding
         {
@@ -107,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// 
+        /// Gets the translator.
         /// </summary>
         public ITranslator Translator
         {

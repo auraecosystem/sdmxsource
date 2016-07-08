@@ -34,22 +34,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
 
     /// <summary>
-    ///     The data writer factory.
+    /// The data writer factory.
     /// </summary>
     public class SdmxJsonDataWriterFactory : IDataWriterFactory
     {
         /// <summary>
-        ///     Gets the data writer engine.
+        /// Gets the data writer engine.
         /// </summary>
-        /// <param name="dataFormat">
-        ///     The data format.
-        /// </param>
-        /// <param name="outStream">
-        ///     The output stream.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IDataWriterEngine" />.
-        /// </returns>
+        /// <param name="dataFormat">The data format.</param>
+        /// <param name="outStream">The output stream.</param>
+        /// <returns>The <see cref="IDataWriterEngine" /> class.</returns>
         public IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outStream)
         {
             if (dataFormat == null)

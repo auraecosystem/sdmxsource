@@ -21,7 +21,7 @@
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    /// 
+    /// FlatDataWriter class.
     /// </summary>
     public class FlatDataWriter : AbstractJsonDataWriter
     {
@@ -30,24 +30,24 @@
         private bool _observationsArrayStarted = false;
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of the <see cref="FlatDataWriter" /> class.
         /// </summary>
-        /// <param name="jsonGenerator"></param>
-        /// <param name="superObjectRetrievalManager"></param>
-        /// <param name="translator"></param>
+        /// <param name="jsonGenerator">The jsonGenerator.</param>
+        /// <param name="superObjectRetrievalManager">The superObjectRetrievalManager.</param>
+        /// <param name="translator">The translator.</param>
         public FlatDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
             : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 
         /// <summary>
-        /// 
+        /// Writes json datset.
         /// </summary>
-        /// <param name="datasetHeader"></param>
+        /// <param name="datasetHeader">The dataset header.</param>
         protected override void WriteJsonDataSet(IDatasetHeader datasetHeader)
         {
             _log.Debug("[dataSets]");
-            JsonGenerator.WriteArrayFieldStart("dataSets"); // Start the JSON "datasSets" section
+            JsonGenerator.WriteArrayFieldStart("dataSets");
 
             _log.Debug("{}");
             JsonGenerator.WriteStartObject();
@@ -59,27 +59,21 @@
 
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
-                    //TODO: DateTime cannot be null in C#
-                    JsonGenerator.WriteStringField("reportingBegin",
-                        DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
+                    JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
                 }
 
                 if (datasetHeader.ReportingEndDate != default(DateTime))
                 {
-                    //TODO: DateTime cannot be null in C#
-                    JsonGenerator.WriteStringField("reportingEnd",
-                        DateUtil.FormatDate(datasetHeader.ReportingEndDate));
+                    JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
                 }
 
                 if (datasetHeader.ValidFrom != default(DateTime))
                 {
-                    //TODO: DateTime cannot be null in C#
                     JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
                 }
 
                 if (datasetHeader.ValidTo != default(DateTime))
                 {
-                    //TODO: DateTime cannot be null in C#
                     JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
                 }
 
@@ -101,7 +95,6 @@
                 _log.Debug("[annotations]");
                 JsonGenerator.WriteArrayFieldStart("annotations");
 
-                // Write the annotation values
                 foreach (IAnnotation currentAnnotation in Annotations)
                 {
                     if (!Annotations.Contains(currentAnnotation))
@@ -119,16 +112,15 @@
         }
 
         /// <summary>
-        /// 
+        /// Starts the series.
         /// </summary>
-        /// <param name="annotations"></param>
+        /// <param name="annotations">The annotations.</param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
 
             if (!_observationsArrayStarted)
             {
-                // This is flat, so do not write a series tag but go straight into the observations tag
                 _log.Debug("{observations}");
                 JsonGenerator.WriteObjectFieldStart("observations");
 
@@ -137,9 +129,9 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes dataset attributes.
         /// </summary>
-        /// <param name="datasetAttributes"></param>
+        /// <param name="datasetAttributes">The dataset attributes.</param>
         protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
         {
             base.WriteDatasetAttributes(datasetAttributes);
@@ -167,9 +159,9 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the key.
         /// </summary>
-        /// <param name="key"></param>
+        /// <param name="key">The key.</param>
         protected override void WriteKey(IKeyable key)
         {
             if (key.Series)
@@ -179,12 +171,135 @@
         }
 
         /// <summary>
-        /// 
+        /// Writes the onservation.
         /// </summary>
-        /// <param name="obs"></param>
+        /// <param name="obs">The observation.</param>
         protected override void WriteObs(IObservation obs)
         {
             WriteJsonObs(CurrentKey, obs);
+        }
+
+        /// <summary>
+        /// Writes the closing tags along with the structure.
+        /// </summary>
+        /// <param name="footer">The footer.</param>
+        public override void Close(params IFooterMessage[] footer)
+        {
+            base.Close(footer);
+
+            try
+            {
+                // End observations object.
+                _log.Debug("{/observations}");
+                JsonGenerator.WriteEndObject();
+
+                // End the dataSet object.
+                _log.Debug("{/dataSet}");
+                JsonGenerator.WriteEndObject();
+
+                // End dataSets array.
+                _log.Debug("[/dataSets]");
+                JsonGenerator.WriteEndArray();
+
+                WriteStructure();
+            }
+            catch (System.IO.IOException e)
+            {
+                throw new ArgumentException("Illegal argument", e);
+            }
+            finally
+            {
+                JsonGenerator.Close();
+            }
+        }
+
+        /// <summary>
+        /// Writes the dataset array into root -> structure -> dimensions.
+        /// </summary>
+        protected override void WriteDimensionsDataset()
+        {
+            JsonGenerator.WriteArrayFieldStart("dataset");
+            JsonGenerator.WriteEndArray();
+        }
+
+        /// <summary>
+        /// Writes the series array into root -> structure -> dimensions.
+        /// </summary>
+        protected override void WriteDimensionsSeries()
+        {
+            JsonGenerator.WriteArrayFieldStart("series");
+            JsonGenerator.WriteEndArray();
+        }
+
+        /// <summary>
+        /// Writes the observation array into root -> structure -> dimensions.
+        /// </summary>
+        protected override void WriteDimensionsObservation()
+        {
+            _log.Debug("[observation]");
+            JsonGenerator.WriteArrayFieldStart("observation");
+
+            int position = 0;
+            IDimensionSuperObject timeDimension = null;
+
+            foreach (IDimensionSuperObject dimension in CurrentDsdSuperObject.Dimensions)
+            {
+                if (dimension.TimeDimension)
+                {
+                    // Always write the Time Dimension at the end.
+                    timeDimension = dimension;
+                }
+                else
+                {
+                    WriteComponent(dimension, position);
+                    position++;
+                }
+            }
+
+            if (timeDimension != null)
+            {
+                WriteComponent(timeDimension, position);
+            }
+
+            JsonGenerator.WriteEndArray();
+            _log.Debug("[/observation]");
+        }
+
+        /// <summary>
+        /// Writes the attributes.
+        /// </summary>
+        protected override void WriteAttributes()
+        {
+            _log.Debug("{attributes}");
+            JsonGenerator.WriteObjectFieldStart("attributes");
+            JsonGenerator.WriteArrayFieldStart("dataset");
+
+            foreach (IAttributeObject attr in DataStructureDefinition.DatasetAttributes)
+            {
+                IAttributeSuperObject superAttr = (IAttributeSuperObject)CurrentDsdSuperObject.GetComponentById(attr.Id);
+
+                if (superAttr != null)
+                {
+                    WriteComponent(superAttr, -1);
+                }
+            }
+
+            JsonGenerator.WriteEndArray();
+            JsonGenerator.WriteArrayFieldStart("series");
+            JsonGenerator.WriteEndArray();
+
+            _log.Debug("[observation]");
+            JsonGenerator.WriteArrayFieldStart("observation");
+
+            foreach (IAttributeSuperObject attribute in CurrentDsdSuperObject.Attributes.Where(a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet))
+            {
+                WriteComponent(attribute, -1);
+            }
+
+            _log.Debug("[/observation]");
+            JsonGenerator.WriteEndArray();
+            _log.Debug("{/attributes}");
+            JsonGenerator.WriteEndObject();
         }
 
         private void WriteJsonObs(string currentKey, IObservation obs)
@@ -198,17 +313,13 @@
             _log.Debug("['variable series key']");
             JsonGenerator.WriteArrayFieldStart(seriesKey);
 
-            // Write the observation value as the first array field
+            // Write the observation value as the first array field.
             JsonGenerator.WriteString(obs.ObservationValue);
 
-            // Write the attribute values (or null)
-            foreach ( IAttributeSuperObject attr in CurrentDsdSuperObject.Attributes.Where( a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet ) )
+            // Write the attribute values (or null).
+            foreach (IAttributeSuperObject attr in CurrentDsdSuperObject.Attributes.Where(a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet))
             {
-                IKeyValue kv = obs.GetAttribute(attr.Id);
-                if (kv == null)
-                {
-                    kv = obs.SeriesKey.GetAttribute(attr.Id);
-                }
+                IKeyValue kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
 
                 string attrValue = (kv != null) ? kv.Code : null;
 
@@ -223,7 +334,7 @@
                 }
             }
 
-            // Write the annotation values
+            // Write the annotation values.
             foreach (IAnnotation currentAnnotation in obs.SeriesKey.Annotations)
             {
                 if (!Annotations.Contains(currentAnnotation))
@@ -248,133 +359,6 @@
 
             _log.Debug("[/'variable series key']");
             JsonGenerator.WriteEndArray();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="footer"></param>
-        public override void Close(params IFooterMessage[] footer)
-        {
-            base.Close(footer);
-
-            try
-            {
-                _log.Debug("{/observations}");
-                JsonGenerator.WriteEndObject(); // End observations
-
-                _log.Debug("{/}");
-                JsonGenerator.WriteEndObject(); //End ???
-
-                _log.Debug("[/dataSets]");
-                JsonGenerator.WriteEndArray(); // End dataSets array
-
-                WriteStructure();
-            }
-            catch (System.IO.IOException e)
-            {
-                throw new ArgumentException("Illegal argument", e);
-            }
-            finally
-            {
-                try
-                {
-                    JsonGenerator.Close();
-                }
-                catch (System.IO.IOException e)
-                {
-                    //e.printStackTrace( );
-                }
-            }
-        }
-
-        /// <summary>
-        /// Write: root -> structure -> dimensions -> dataset
-        /// </summary>
-        protected override void WriteDimensionsDataset()
-        {
-            // NOTE: In this release we are not writing this section.  Instead this information can be located under: root -> datasets
-            JsonGenerator.WriteArrayFieldStart("dataset");
-            JsonGenerator.WriteEndArray(); //End the dataset array
-        }
-
-        /// <summary>
-        /// Write: root -> structure -> dimensions -> series
-        /// </summary>
-        protected override void WriteDimensionsSeries()
-        {
-            // Flat data types do not need an entry in the series
-            JsonGenerator.WriteArrayFieldStart("series");
-            JsonGenerator.WriteEndArray(); //End series array
-        }
-
-        /// <summary>
-        /// Write structure -> dimensions -> observations
-        /// </summary>
-        protected override void WriteDimensionsObservation()
-        {
-            _log.Debug("[observation]");
-            JsonGenerator.WriteArrayFieldStart("observation");
-
-            int i = 0;
-            IDimensionSuperObject timeDimension = null;
-            foreach (IDimensionSuperObject dimension in CurrentDsdSuperObject.Dimensions)
-            {
-                if (dimension.TimeDimension)
-                {
-                    // Always write the Time Dimension at the end
-                    timeDimension = dimension;
-                }
-                else
-                {
-                    WriteComponent(dimension, i);
-                    i++;
-                }
-            }
-
-            if (timeDimension != null)
-            {
-                WriteComponent(timeDimension, i);
-            }
-
-            JsonGenerator.WriteEndArray(); //End observation array
-            _log.Debug("[/observation]");
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        protected override void WriteAttributes()
-        {
-            _log.Debug("{attributes}");
-            JsonGenerator.WriteObjectFieldStart("attributes");
-
-            JsonGenerator.WriteArrayFieldStart("dataset");
-            foreach ( IAttributeObject attr in DataStructureDefinition.DatasetAttributes ) {
-
-                IAttributeSuperObject superAttr = ( IAttributeSuperObject ) CurrentDsdSuperObject.GetComponentById( attr.Id );
-
-                if ( superAttr != null ) {
-                    WriteComponent( superAttr, -1 );
-                }
-            }
-            JsonGenerator.WriteEndArray(); //End dataset array
-
-            JsonGenerator.WriteArrayFieldStart("series");
-            JsonGenerator.WriteEndArray(); //End series array
-
-            _log.Debug("[observation]");
-            JsonGenerator.WriteArrayFieldStart("observation");
-
-            foreach ( IAttributeSuperObject attribute in CurrentDsdSuperObject.Attributes.Where( a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet ) )
-            {
-                WriteComponent( attribute, -1);
-            }
-
-            _log.Debug("[/observation]");
-            JsonGenerator.WriteEndArray(); //End observation array
-            _log.Debug("{/attributes}");
-            JsonGenerator.WriteEndObject(); //End attributes
         }
     }
 }

@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///     This class is responsible for writing SDMX-JSON data messages.
+    /// This class is responsible for writing SDMX-JSON data messages.
     /// </summary>
     public class JsonDataWriterEngine : IDataWriterEngine
     {
@@ -52,27 +52,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private AbstractJsonDataWriter _internalWriter;
         private IHeader _header;
         private bool _headerWritten = false;
+        private bool _disposed;
         private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
         private readonly ITranslator _translator;
         private readonly JsonGenerator _jsonGenerator;
-
-        /// <summary>
-        ///     The disposed
-        /// </summary>
-        private bool _disposed;
-
-        /// <summary>
-        ///     A flag indicating whether the writer should be closed.
-        /// </summary>
         private readonly bool _closeJsonWriter;
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of the <see cref="JsonDataWriterEngine" /> class.
         /// </summary>
-        /// <param name="outStream"></param>
-        /// <param name="superObjectRetrievalManager"></param>
-        /// <param name="translator"></param>
-        /// <param name="encoding"></param>
+        /// <param name="outStream">The output stream.</param>
+        /// <param name="superObjectRetrievalManager">The superObjectRetrievalManager.</param>
+        /// <param name="translator">The translator.</param>
+        /// <param name="encoding">The encoding.</param>
         public JsonDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, Encoding encoding)
         {
             if (outStream == null)
@@ -96,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, encoding));
-            this._jsonGenerator.WriteStartObject(); //The container for the message
+            this._jsonGenerator.WriteStartObject();
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._translator = translator;
@@ -105,28 +97,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
-        /// 
+        /// Writes the header.
         /// </summary>
-        /// <param name="header"></param>
+        /// <param name="header">The header.</param>
         public void WriteHeader(IHeader header)
         {
             this._header = header;
             // Don't attempt to write the header yet, since the internalWriter object has not been set up.
-            // The header will be written by the JSON DataWriterEngines before the first Dataset is written
+            // The header will be written by the JSON DataWriterEngines before the first Dataset is written.
         }
 
         /// <summary>
-        /// 
+        /// Starts the dataset.
         /// </summary>
-        /// <param name="dataflow"></param>
-        /// <param name="dataStructure"></param>
-        /// <param name="header"></param>
-        /// <param name="annotations"></param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="header">The header.</param>
+        /// <param name="annotations">The annotations.</param>
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
             if (!_headerWritten)
             {
-                // Create the appropriate internal writer
+                // Create the appropriate internal writer.
                 String dimensionAtObservation = null;
 
                 if (header != null && header.DataStructureReference != null)
@@ -149,113 +141,112 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
 
                 WriteDocumentHeader();
-
-                //End Header
                 _headerWritten = true;
             }
             else
             {
-                _jsonGenerator.WriteEndObject(); //end previous dataset
+                // End previous dataset.
+                _jsonGenerator.WriteEndObject();
             }
 
             _internalWriter.StartDataset(dataflow, dataStructure, header, annotations);
         }
 
         /// <summary>
-        /// 
+        /// Start a group.
         /// </summary>
-        /// <param name="groupId"></param>
-        /// <param name="annotations"></param>
+        /// <param name="groupId">The group id.</param>
+        /// <param name="annotations">The annotations.</param>
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             _internalWriter.StartGroup(groupId, annotations);
         }
 
         /// <summary>
-        /// 
+        /// Writes the group key value.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="valueRen"></param>
+        /// <param name="id">The id.</param>
+        /// <param name="valueRen">The value.</param>
         public void WriteGroupKeyValue(string id, string valueRen)
         {
             _internalWriter.WriteGroupKeyValue(id, valueRen);
         }
 
         /// <summary>
-        /// 
+        /// Starts the series.
         /// </summary>
-        /// <param name="annotations"></param>
+        /// <param name="annotations">The annotations.</param>
         public void StartSeries(params IAnnotation[] annotations)
         {
             _internalWriter.StartSeries(annotations);
         }
 
         /// <summary>
-        /// 
+        /// Writes the series key value.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="valueRen"></param>
+        /// <param name="id">The id.</param>
+        /// <param name="valueRen">The value.</param>
         public void WriteSeriesKeyValue(string id, string valueRen)
         {
             _internalWriter.WriteSeriesKeyValue(id, valueRen);
         }
 
         /// <summary>
-        /// 
+        /// Writes the attribute value.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="valueRen"></param>
+        /// <param name="id">The id.</param>
+        /// <param name="valueRen">The value.</param>
         public void WriteAttributeValue(string id, string valueRen)
         {
             _internalWriter.WriteAttributeValue(id, valueRen);
         }
 
         /// <summary>
-        /// 
+        /// Writes the observation.
         /// </summary>
-        /// <param name="obsConceptValue"></param>
-        /// <param name="obsValue"></param>
-        /// <param name="annotations"></param>
+        /// <param name="obsConceptValue">The observation concept value.</param>
+        /// <param name="obsValue">The observation value.</param>
+        /// <param name="annotations">The annotations.</param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             _internalWriter.WriteObservation(obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
-        /// 
+        /// Writes the observation.
         /// </summary>
-        /// <param name="observationConceptId"></param>
-        /// <param name="obsConceptValue"></param>
-        /// <param name="obsValue"></param>
-        /// <param name="annotations"></param>
+        /// <param name="observationConceptId">The observation concept id.</param>
+        /// <param name="obsConceptValue">The observation concept value.</param>
+        /// <param name="obsValue">The observation value.</param>
+        /// <param name="annotations">The annotations.</param>
         public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             _internalWriter.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
-        /// 
+        /// Writes the observation.
         /// </summary>
-        /// <param name="obsTime"></param>
-        /// <param name="obsValue"></param>
-        /// <param name="sdmxSwTimeFormat"></param>
-        /// <param name="annotations"></param>
+        /// <param name="obsTime">The observation time.</param>
+        /// <param name="obsValue">The observation value.</param>
+        /// <param name="sdmxSwTimeFormat">The sdmx tiem format.</param>
+        /// <param name="annotations">The annotations.</param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
             _internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
         }
 
         /// <summary>
-        /// 
+        /// Writes the closing tags along with the structure.
         /// </summary>
-        /// <param name="footer"></param>
+        /// <param name="footer">The footer.</param>
         public void Close(params IFooterMessage[] footer)
         {
             this.Dispose();
         }
 
         /// <summary>
-        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
@@ -264,11 +255,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
-        ///     Releases unmanaged and - optionally - managed resources.
+        /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="disposable">
-        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
-        ///     unmanaged resources.
+        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.
         /// </param>
         protected virtual void Dispose(bool disposable)
         {
@@ -296,7 +286,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 id = _header.Id;
                 prepared = _header.Prepared.GetValueOrDefault(DateTime.Now);
-                //there is no option for null DateTime in C#
                 isTest = _header.Test;
             }
             else
@@ -314,7 +303,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             WriteSender();
             WriteReceiver();
-            //WriteLinks();
 
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/Header}");
@@ -343,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (_header == null || !ObjectUtil.ValidCollection(_header.Receiver))
             {
-                // Do not write receiver since it's empty
+                // Do not write receiver since it's empty.
                 return;
             }
 
@@ -351,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _jsonGenerator.WriteObjectFieldStart("receiver");
 
-            // Simply use the first receiver
+            // Simply use the first receiver.
             IParty receiver = _header.Receiver[0];
             WriteContactDetails(receiver);
 

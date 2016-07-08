@@ -1,7 +1,7 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
     /// <summary>
-    /// 
+    /// The data position enumeration.
     /// </summary>
     public enum DataPosition
     {
