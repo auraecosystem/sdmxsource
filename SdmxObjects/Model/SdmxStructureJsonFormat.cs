@@ -47,6 +47,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// 
         /// </summary>
         private readonly ITranslator _translator;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private readonly SdmxStructureEnumType _requestedStructureType;
         #endregion
 
         #region Constructors
@@ -55,9 +60,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </summary>
         /// <param name="structureFormat">The structure format.</param>
         /// <param name="encoding">The structure format.</param>
+        /// <param name="requestStructureType">The requested Structure Type.</param>
         /// <param name="translator">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
-        public SdmxStructureJsonFormat(StructureOutputFormat structureFormat, Encoding encoding, ITranslator translator)
+        public SdmxStructureJsonFormat(StructureOutputFormat structureFormat, SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator)
             : base(structureFormat)
         {
             if (encoding == null)
@@ -66,6 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
             if (translator == null)
                 throw new ArgumentNullException("translator");
 
+            this._requestedStructureType = requestedStructureType;
             this._encoding = encoding;
             this._translator = translator;
         }
@@ -73,6 +80,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 
 
         #region Properties
+        /// <summary>
+        /// 
+        /// </summary>
+        public SdmxStructureEnumType RequestedStructureType
+        {
+            get
+            {
+                return this._requestedStructureType;
+            }
+        }
+
         /// <summary>
         /// 
         /// </summary>

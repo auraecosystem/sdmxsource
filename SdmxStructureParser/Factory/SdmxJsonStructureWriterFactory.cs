@@ -40,24 +40,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         IStructureWriterEngine IStructureWriterFactory.GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
             if (structureFormat == null)
-            {
                 throw new ArgumentNullException("structureFormat");
-            }
-
-            /*
-                SdmxStructureJsonFormat sdmxStructureJsonFormat = structureFormat as SdmxStructureJsonFormat;
-
-                return sdmxStructureJsonFormat != null
-                    ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat.Translator, sdmxStructureJsonFormat.Encoding)
-                    : null;
-            */
 
             if (structureFormat.SdmxOutputFormat != null && structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
             {
                 SdmxStructureJsonFormat sdmxStructureJsonFormat = structureFormat as SdmxStructureJsonFormat;
 
                 return sdmxStructureJsonFormat != null
-                    ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat.Translator, sdmxStructureJsonFormat.Encoding)
+                    ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat)//, sdmxStructureJsonFormat.Translator, sdmxStructureJsonFormat.Encoding)
                     : null;
             }
                 //return new StructureWriterEngineJson(streamWriter);
