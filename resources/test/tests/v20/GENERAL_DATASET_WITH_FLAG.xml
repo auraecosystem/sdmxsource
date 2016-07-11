@@ -119,6 +119,13 @@
         <Description xml:lang="en">Confidential statistical information due to identifiable</Description>
       </Code>
     </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_CURRENCY" agencyID="OECD">
+      <Name xml:lang="en">Curremcy</Name>
+      <Name xml:lang="fr">Devise</Name>
+      <Code value="EUR">
+        <Description xml:lang="en">Euro</Description>
+      </Code>
+    </CodeList>
     <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_TIME_FORMAT" agencyID="OECD">
       <Name xml:lang="en">GENERAL_DATASET_WITH_FLAG_TIME_FORMAT codelist</Name>
       <Code value="P1Y">
@@ -160,6 +167,10 @@
     <Concept id="OBS_STATUS" agencyID="OECD">
       <Name xml:lang="en">Observation Status</Name>
     </Concept>
+    <Concept id="CURRENCY" agencyID="OECD">
+      <Name xml:lang="en">Currency</Name>
+      <Name xml:lang="fr">Devise</Name>
+    </Concept>
   </message:Concepts>
   <message:KeyFamilies>
     <KeyFamily id="GENERAL_DATASET_WITH_FLAG" agencyID="OECD">
@@ -175,6 +186,7 @@
           <TextFormat textType="Double" />
         </PrimaryMeasure>
         <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_OBS_STATUS" conceptRef="OBS_STATUS" assignmentStatus="Conditional" attachmentLevel="Observation" />
+        <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_CURRENCY" conceptRef="CURRENCY" assignmentStatus="Conditional" attachmentLevel="DataSet" />
         <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_TIME_FORMAT" conceptRef="TIME_FORMAT" assignmentStatus="Conditional" attachmentLevel="Series" isTimeFormat="true" />
       </Components>
     </KeyFamily>
