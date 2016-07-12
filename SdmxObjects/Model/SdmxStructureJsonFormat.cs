@@ -35,10 +35,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     {
         #region Internal fields
         /// <summary>
-        ///     The _structure format
-        /// </summary>
-        private readonly StructureOutputFormat _structureFormat;
-        /// <summary>
         /// 
         /// </summary>
         private readonly Encoding _encoding;
@@ -60,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </summary>
         /// <param name="structureFormat">The structure format.</param>
         /// <param name="encoding">The structure format.</param>
-        /// <param name="requestStructureType">The requested Structure Type.</param>
+        /// <param name="requestedStructureType">The requested Structure Type.</param>
         /// <param name="translator">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
         public SdmxStructureJsonFormat(StructureOutputFormat structureFormat, SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator)

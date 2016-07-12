@@ -393,11 +393,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndObject();
             }
         }
-        private void WriteAgencyScheme(IAgencyScheme agencyScheme)
+        private void WriteAgencyScheme(IAgencyScheme agencyScheme, bool IsReference)
         {
             if (agencyScheme != null)
             {
-                _jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
+                if (IsReference)
+                    _jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
+                else
+                    _jsonGenerator.WriteStartObject();
 
                 WriteIMaintainableObject(agencyScheme);
 
@@ -445,10 +448,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="categorisations">
         ///     The categorisations.
         /// </param>
-        /// <param name="builtObj">
-        ///     The destination, to build
-        /// </param>
-        private void PopulatedCategorisations(IIdentifiableObject buildFrom,IEnumerable<ICategorisationObject> categorisations) //,CategoryType builtObj)
+        private void PopulatedCategorisations(IIdentifiableObject buildFrom,IEnumerable<ICategorisationObject> categorisations)
         {
             if (categorisations != null)
             {
@@ -591,6 +591,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                             WriteCategoryScheme(catSch, sdmxObjects.Categorisations, false);
                         break;
                     }
+                case SdmxStructureEnumType.AgencyScheme:
+                    {
+                        foreach (IAgencyScheme agSch in sdmxObjects.AgenciesSchemes)
+                            WriteAgencyScheme(agSch, false);
+                        break;
+                    }
             }
 
             _jsonGenerator.WriteEndArray();
@@ -615,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.AgencyScheme)
                 foreach (IAgencyScheme agSch in sdmxObjects.AgenciesSchemes)
-                    WriteAgencyScheme(agSch);
+                    WriteAgencyScheme(agSch, true);
                 
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/references}");
