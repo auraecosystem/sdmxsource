@@ -33,10 +33,12 @@ namespace SdmxStructureMutableParserTests
     using System;
     using System.IO;
     using System.Linq;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxStructureMutableParser.Factory;
     using Estat.Sri.SdmxStructureMutableParser.Manager;
+    using Estat.Sri.SdmxStructureMutableParser.Model;
 
     using NUnit.Framework;
 
@@ -120,7 +122,7 @@ namespace SdmxStructureMutableParserTests
             var outFile = new FileInfo("TestWritingDimensionComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureFormat(this._structureOutputFormat), stream);
+                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
                 stream.Flush();
             }
 
@@ -147,7 +149,7 @@ namespace SdmxStructureMutableParserTests
             var outFile = new FileInfo("TestWritingAttributeComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureFormat(this._structureOutputFormat), stream);
+                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
                 stream.Flush();
             }
 
@@ -171,7 +173,7 @@ namespace SdmxStructureMutableParserTests
             var outFile = new FileInfo("TestReadingDimensionComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureFormat(this._structureOutputFormat), stream);
+                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat), stream);
                 stream.Flush();
             }
 
@@ -199,7 +201,7 @@ namespace SdmxStructureMutableParserTests
             var outFile = new FileInfo("TestReadingAttributeComponentRoles" + role + "-" + this._structureOutputFormat.ToEnumType() + ".xml");
             using (var stream = outFile.Create())
             {
-                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureFormat(this._structureOutputFormat), stream);
+                this._structureWriter.WriteStructure(dsd, new HeaderImpl("IDREF001", "ZZ9"), new SdmxStructureV2Format(this._structureOutputFormat, new UTF8Encoding(false)), stream);
                 stream.Flush();
             }
 

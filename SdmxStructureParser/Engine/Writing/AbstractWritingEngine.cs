@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -68,6 +69,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private SchemaLocationWriter _schemaLocationWriter;
 
         /// <summary>
+        /// The _encoding
+        /// </summary>
+        private Encoding _encoding;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AbstractWritingEngine" /> class.
         /// </summary>
         /// <param name="writer">
@@ -103,6 +109,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             this._outputStream = outputStream;
             this._schemaVersion = schemaVersion;
             this._prettyfy = prettyfy;
+            this._encoding = new UTF8Encoding(false); // default to UTF-8 without BOM
+        }
+
+        /// <summary>
+        /// Gets or sets the encoding.
+        /// </summary>
+        /// <value>
+        /// The encoding.
+        /// </value>
+        public Encoding Encoding
+        {
+            get
+            {
+                return this._encoding ?? (this._encoding = new UTF8Encoding(false));
+            }
+
+            set
+            {
+                this._encoding = value;
+            }
         }
 
         /// <summary>
@@ -142,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
             else
             {
-                var settings = new XmlWriterSettings();
+                var settings = new XmlWriterSettings() { Encoding = this.Encoding };
                 if (this._schemaLocationWriter != null)
                 {
                     List<string> schemaUri = new List<string>();

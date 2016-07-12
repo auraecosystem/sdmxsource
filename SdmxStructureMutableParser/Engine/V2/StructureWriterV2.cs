@@ -25,6 +25,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
@@ -78,15 +79,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterV2" /> class.
         /// </summary>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="stream"/> is <see langword="null" />.</exception>
+        /// <param name="stream">The stream.</param>
+        /// <param name="encoding">The encoding.</param>
+        /// <param name="prettify">if set to <c>true</c> indent the output.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="stream" /> is <see langword="null" />.</exception>
         /// <exception cref="ArgumentException">Cannot write to stream.</exception>
-        public StructureWriterV2(Stream stream)
-            : this(XmlWriter.Create(stream))
+        public StructureWriterV2(Stream stream, Encoding encoding, bool prettify)
+            : this(CreateXmlWriter(stream, encoding, prettify))
         {
             if (stream == null)
             {

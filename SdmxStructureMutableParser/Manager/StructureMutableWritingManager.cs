@@ -51,17 +51,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureMutableWritingManager" /> class.
         /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        public StructureMutableWritingManager(XmlWriter writer)
-            : base(new SdmxStructureWriterV2Factory(writer))
-        {
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureMutableWritingManager" /> class.
-        /// </summary>
         public StructureMutableWritingManager()
             : base(new SdmxStructureWriterV2Factory())
         {

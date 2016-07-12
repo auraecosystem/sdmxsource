@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
     using System;
+    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
@@ -39,11 +40,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         private readonly StructureOutputFormat _structureFormat;
 
         /// <summary>
+        /// The output Encoding
+        /// </summary>
+        private readonly Encoding _outputEncoding;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
         /// </summary>
         /// <param name="structureFormat">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
         public SdmxStructureFormat(StructureOutputFormat structureFormat)
+            : this(structureFormat, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
+        /// </summary>
+        /// <param name="structureFormat">The structure format.</param>
+        /// <param name="encoding">The encoding.</param>
+        /// <exception cref="System.ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
+        /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
+        public SdmxStructureFormat(StructureOutputFormat structureFormat, Encoding encoding)
         {
             if (structureFormat == null)
             {
@@ -51,6 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
             }
 
             this._structureFormat = structureFormat;
+            this._outputEncoding = encoding ?? new UTF8Encoding(false);
         }
 
         /// <summary>
@@ -77,6 +96,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
             get
             {
                 return this._structureFormat;
+            }
+        }
+
+        /// <summary>
+        /// Gets the output encoding.
+        /// </summary>
+        /// <value>
+        /// The output encoding.
+        /// </value>
+        public Encoding OutputEncoding
+        {
+            get
+            {
+                return this._outputEncoding;
             }
         }
 

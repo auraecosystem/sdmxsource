@@ -98,6 +98,8 @@
     <Compile Include="Model\QueryStructureResponseInfo.cs" />
     <Compile Include="Model\ReferenceInfo.cs" />
     <Compile Include="Model\RegistryInfo.cs" />
+    <Compile Include="Model\SdmxStructureV2Format.cs" />
+    <Compile Include="Model\SdmxXmlStructureV2Format.cs" />
     <Compile Include="Model\Status.cs" />
     <Compile Include="Model\StatusMessageInfo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

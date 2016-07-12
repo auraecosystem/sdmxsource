@@ -25,19 +25,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
 {
     using System;
     using System.IO;
-    using System.Xml;
 
     using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
+    using Estat.Sri.SdmxStructureMutableParser.Model;
     using Estat.Sri.SdmxStructureMutableParser.Properties;
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
@@ -47,32 +45,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
     public class SdmxStructureWriterV2Factory : IStructureWriterFactory
     {
         /// <summary>
-        ///     The XML writer instance. May be null.
-        /// </summary>
-        private readonly XmlWriter _writer;
-
-        /// <summary>
         /// The _component role builder
         /// </summary>
         private IBuilder<ComponentRole, IStructureReference> _componentRoleBuilder = new Sdmxv2ConceptRoleBuilder();
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxStructureWriterV2Factory" /> class.
-        /// </summary>
-        /// <param name="writer">
-        ///     The XML writer instance to use with SDMX-ML <see cref="IStructureWriterEngine" />.
-        /// </param>
-        public SdmxStructureWriterV2Factory(XmlWriter writer)
-        {
-            this._writer = writer;
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxStructureWriterV2Factory" /> class.
-        /// </summary>
-        public SdmxStructureWriterV2Factory()
-        {
-        }
 
         /// <summary>
         /// Gets or sets the component role builder.
@@ -119,65 +94,46 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "streamWriter");
             }
 
-            if (structureFormat.SdmxOutputFormat != null)
+            if (structureFormat.SdmxOutputFormat == null)
             {
-                var outputFormat = structureFormat.SdmxOutputFormat;
-                SdmxSchema schemaVersion = outputFormat.OutputVersion;
+                return null;
+            }
+
+            if (structureFormat.SdmxOutputFormat.OutputVersion.EnumType != SdmxSchemaEnumType.VersionTwo)
+            {
+                return null;
+            }
+
+            var outputFormat = structureFormat.SdmxOutputFormat;
+            SdmxStructureV2Format sdmxStructureV2Format = structureFormat as SdmxStructureV2Format;
+            if (sdmxStructureV2Format != null)
+            {
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return this.GetObjectEngine(schemaVersion, streamWriter);
+                    return new StructureWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = this._componentRoleBuilder };
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    if (this._writer != null)
-                    {
-                        return new RegistryInterfaceWriterV2(this._writer) { ComponentRoleBuilder = this._componentRoleBuilder };
-                    }
+                    return new RegistryInterfaceWriterV2(streamWriter, sdmxStructureV2Format.OutputEncoding, false) { ComponentRoleBuilder = this._componentRoleBuilder };
+                }
+            }
 
-                    return new RegistryInterfaceWriterV2(streamWriter) { ComponentRoleBuilder = this._componentRoleBuilder };
+            SdmxXmlStructureV2Format sdmxXmlStructureV2Format = structureFormat as SdmxXmlStructureV2Format;
+            if (sdmxXmlStructureV2Format != null)
+            {
+                if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
+                {
+                    return new StructureWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
+                }
+
+                if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
+                {
+                    return new RegistryInterfaceWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
                 }
             }
 
             return null;
-        }
-
-        /// <summary>
-        ///     Returns the <see cref="IStructureWriterEngine" /> engine.
-        /// </summary>
-        /// <param name="schemaVersion">
-        ///     The schema version.
-        /// </param>
-        /// <param name="stream">
-        ///     The stream.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IStructureWriterEngine" />.
-        /// </returns>
-        /// <exception cref="SdmxNotImplementedException">
-        ///     The specified value at <paramref name="schemaVersion" /> is not supported
-        /// </exception>
-        private IStructureWriterEngine GetObjectEngine(
-            BaseConstantType<SdmxSchemaEnumType> schemaVersion, 
-            Stream stream)
-        {
-            switch (schemaVersion.EnumType)
-            {
-                case SdmxSchemaEnumType.VersionOne:
-                    return this._writer != null
-                               ? new StructureWriterEngineV1(this._writer)
-                               : new StructureWriterEngineV1(stream);
-                case SdmxSchemaEnumType.VersionTwo:
-                    return this._writer != null ? new StructureWriterV2(this._writer) { ComponentRoleBuilder = this._componentRoleBuilder } : new StructureWriterV2(stream) { ComponentRoleBuilder = this._componentRoleBuilder };
-                case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._writer != null
-                               ? new StructureWriterEngineV21(this._writer)
-                               : new StructureWriterEngineV21(stream);
-                default:
-                    throw new SdmxNotImplementedException(
-                        ExceptionCode.Unsupported, 
-                        schemaVersion + " - StructureWritingManagerImpl.writeStructure");
-            }
         }
     }
 }

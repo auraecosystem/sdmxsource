@@ -25,6 +25,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
@@ -55,17 +56,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private IRegistryInfo _registryInterface;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class
+        /// Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class
         /// </summary>
-        /// <param name="writer">
-        ///     The output stream to actually perform the writing
-        /// </param>
-        /// <exception cref="System.ArgumentNullException">
-        ///     writer is null
-        /// </exception>
+        /// <param name="writer">The output stream to actually perform the writing</param>
+        /// <param name="encoding">The encoding.</param>
+        /// <param name="prettify">if set to <c>true</c> [prettify].</param>
+        /// <exception cref="System.ArgumentNullException">writer is null</exception>
+        /// <exception cref="System.ArgumentException">writer</exception>
         /// <exception cref="ArgumentException">Cannot write to stream.</exception>
-        public RegistryInterfaceWriterV2(Stream writer)
-            : this(XmlWriter.Create(writer))
+        public RegistryInterfaceWriterV2(Stream writer, Encoding encoding, bool prettify)
+            : this(CreateXmlWriter(writer, encoding, prettify))
         {
             if (writer == null)
             {

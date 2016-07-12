@@ -29,6 +29,7 @@ namespace SdmxStructureParserTests
     using System.Xml;
 
     using Estat.Sri.SdmxStructureMutableParser.Factory;
+    using Estat.Sri.SdmxStructureMutableParser.Model;
 
     using NUnit.Framework;
 
@@ -41,7 +42,6 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
@@ -182,7 +182,7 @@ namespace SdmxStructureParserTests
             // load PA and deps
             var sdmxObjects = new FileInfo(@"tests\v21\Structure\test-pa.xml").GetSdmxObjects(this._parsingManager);
             IRegistrationMutableObject registration = new RegistrationMutableCore();
-            registration.DataSource = new DataSourceMutableCore() {DataUrl = new Uri("http://webservice.org/ws/rest/data/DF_TEST"), RESTDatasource = true};
+            registration.DataSource = new DataSourceMutableCore() { DataUrl = new Uri("http://webservice.org/ws/rest/data/DF_TEST"), RESTDatasource = true };
             registration.ProvisionAgreementRef = sdmxObjects.ProvisionAgreements.First().AsReference;
             registration.AgencyId = "NA";
 
@@ -293,7 +293,6 @@ namespace SdmxStructureParserTests
                     var timeDimension = dsd.TimeDimension;
                     Assert.IsFalse(timeDimension.HasCodedRepresentation());
                     Assert.IsTrue(ObjectUtil.ValidCollection(timeDimension.GetAnnotationsByTitle("CODED_TIME_DIMENSION")));
-                   
                 }
             }
         }
@@ -364,14 +363,14 @@ namespace SdmxStructureParserTests
             }
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
-            var sdmxStructureFormat = new SdmxStructureFormat(format);
+            IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterV2Factory(), new SdmxStructureWriterFactory());
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(stream, settings))
                 {
-                    IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterV2Factory(writer));
+                    var sdmxStructureFormat = new SdmxXmlStructureV2Format(format, writer);
                     structureWritingManager.WriteStructures(objects, sdmxStructureFormat, null);
                     writer.Flush();
                 }
@@ -435,14 +434,14 @@ namespace SdmxStructureParserTests
             }
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
-            var sdmxStructureFormat = new SdmxStructureFormat(format);
+            IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterV2Factory(), new SdmxStructureWriterFactory());
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(stream, settings))
                 {
-                    IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterV2Factory(writer));
+                    var sdmxStructureFormat = new SdmxXmlStructureFormat(format, writer);
                     structureWritingManager.WriteStructures(objects, sdmxStructureFormat, null);
                     writer.Flush();
                 }
@@ -502,14 +501,14 @@ namespace SdmxStructureParserTests
             }
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
-            var sdmxStructureFormat = new SdmxStructureFormat(format);
+            IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory());
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(stream, settings))
                 {
-                    IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory(writer));
+                    var sdmxStructureFormat = new SdmxXmlStructureFormat(format, writer);
                     structureWritingManager.WriteStructures(objects, sdmxStructureFormat, null);
                     writer.Flush();
                 }
@@ -561,14 +560,14 @@ namespace SdmxStructureParserTests
             }
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
-            var sdmxStructureFormat = new SdmxStructureFormat(format);
+            IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory());
             var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(stream, settings))
                 {
-                    IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory(writer));
+                    var sdmxStructureFormat = new SdmxXmlStructureFormat(format, writer);
                     structureWritingManager.WriteStructures(objects, sdmxStructureFormat, null);
                     writer.Flush();
                 }

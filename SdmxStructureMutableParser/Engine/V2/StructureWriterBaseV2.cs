@@ -24,6 +24,8 @@
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
+    using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Engine;
@@ -134,6 +136,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         internal void SetTopElementsNS(NamespacePrefixPair namespaceUri)
         {
             this._rootNamespace = namespaceUri;
+        }
+
+        /// <summary>
+        /// Creates the XML writer.
+        /// </summary>
+        /// <param name="writer">The writer.</param>
+        /// <param name="encoding">The encoding.</param>
+        /// <param name="prettify">if set to <c>true</c> then indent the output.</param>
+        /// <returns>
+        /// The <see cref="XmlWriter" />.
+        /// </returns>
+        protected static XmlWriter CreateXmlWriter(Stream writer, Encoding encoding, bool prettify)
+        {
+            return XmlWriter.Create(writer, new XmlWriterSettings() { Indent = prettify, Encoding = encoding ?? new UTF8Encoding(false) });
         }
 
         /// <summary>
