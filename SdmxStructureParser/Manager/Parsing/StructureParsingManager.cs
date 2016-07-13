@@ -85,22 +85,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 this._structureParserFactories = new List<IStructureParserFactory>
                                                  {
                                                      new SdmxStructureParserFactory(
-                                                         MessageEnumType.Null, 
-                                                         sdmxSchema, 
-                                                         RegistryMessageEnumType.Null, 
-                                                         null, 
-                                                         null, 
-                                                         null, 
+                                                         MessageEnumType.Null,
+                                                         sdmxSchema,
+                                                         RegistryMessageEnumType.Null,
+                                                         null,
+                                                         null,
+                                                         null,
                                                          null)
                                                  };
             else
-                this._structureParserFactories = new List<IStructureParserFactory>
-                                                 {
-                                                     new SdmxJsonStructureParserFactory(
-                                                         MessageEnumType.Structure,
-                                                         sdmxSchema,
-                                                         null)
-                                                 };
+                throw new NotSupportedException("Json format is not supported for this Parsing Manager. Instead use the StructureParsingJson Manager");
 
             this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }

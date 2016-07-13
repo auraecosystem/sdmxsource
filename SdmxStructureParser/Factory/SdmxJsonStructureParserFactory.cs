@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System;
+    using System.Globalization;
     using System.IO;
     using System.Security;
     using System.Xml;
@@ -43,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.XmlHelper;
-
+    using SdmxObjects.Model;
     using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
     using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
 
@@ -77,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
         /// </summary>
         public SdmxJsonStructureParserFactory()
-            : this(MessageEnumType.Null, SdmxSchemaEnumType.Null, null)
+            : this(MessageEnumType.Null, null, null)
         {
         }
 
@@ -89,8 +90,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             SdmxObjectsJsonBuilder sdmxBeansJsonBuilder)
             : this(
                 MessageEnumType.Null, 
-                SdmxSchemaEnumType.Null,
-                sdmxBeansJsonBuilder)
+                sdmxBeansJsonBuilder,
+                null)
         {
         }
 
@@ -98,16 +99,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
         /// </summary>
         /// <param name="messageType">Type of the message.</param>
-        /// <param name="sdmxSchema">The SDMX schema.</param>
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
         public SdmxJsonStructureParserFactory(
             MessageEnumType messageType, 
-            SdmxSchemaEnumType sdmxSchema,
-            SdmxObjectsJsonBuilder sdmxBeansJsonBuilder)
+            SdmxObjectsJsonBuilder sdmxBeansJsonBuilder,
+            SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             this._messageType = messageType;
-            this._sdmxSchema = sdmxSchema;
-            this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder ?? new SdmxObjectsJsonBuilder();
+            this._sdmxSchema = SdmxSchemaEnumType.Json;
+            this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder ?? new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat);
+           
         }
 
         /// <summary>

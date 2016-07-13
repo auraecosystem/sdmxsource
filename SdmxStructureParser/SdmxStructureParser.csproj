@@ -315,6 +315,7 @@
     <Compile Include="Manager\Parsing\ProvisionParsingManager.cs" />
     <Compile Include="Manager\Parsing\QueryParsingManager.cs" />
     <Compile Include="Manager\Parsing\RegistrationParsingManager.cs" />
+    <Compile Include="Manager\Parsing\StructureParsingJsonManager.cs" />
     <Compile Include="Manager\Parsing\StructureParsingManager.cs" />
     <Compile Include="Manager\Parsing\StructureValidationManager.cs" />
     <Compile Include="Manager\Parsing\SubscriptionParsingManager.cs" />

@@ -99,7 +99,7 @@ namespace SdmxStructureParserTests
             IStructureParsingManager parsingManager = new StructureParsingManager();
             ISdmxObjects objects = new SdmxObjectsImpl();
 
-            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
+            //StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
             var preferedLanguageTranslator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
                 {
@@ -114,7 +114,7 @@ namespace SdmxStructureParserTests
                 },
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(format, SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator);
+            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator);
 
             using (IReadableDataLocation location = new FileReadableDataLocation(dataflow))
             {
@@ -138,7 +138,7 @@ namespace SdmxStructureParserTests
             IStructureParsingManager parsingManager = new StructureParsingManager();
             ISdmxObjects objects = new SdmxObjectsImpl();
 
-            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
+            //StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
             var preferedLanguageTranslator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
                 {
@@ -153,7 +153,7 @@ namespace SdmxStructureParserTests
                 },
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(format, SdmxStructureEnumType.CategoryScheme, System.Text.Encoding.UTF8, preferedLanguageTranslator);
+            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.CategoryScheme, System.Text.Encoding.UTF8, preferedLanguageTranslator);
 
             using (IReadableDataLocation location = new FileReadableDataLocation(filePath))
             {
@@ -176,7 +176,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/CategoryScheme.json")]
         public void TestRead_JsonFormat(string filePath)
         {
-            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.Json);
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.CategoryScheme, System.Text.Encoding.UTF8, new PreferedLanguageTranslator(null, null, CultureInfo.GetCultureInfo("en")));
+            IStructureParsingManager parsingManager = new StructureParsingJsonManager(sdmxStructureJsonFormat);
             ISdmxObjects objects = new SdmxObjectsImpl();
 
             using (IReadableDataLocation location = new FileReadableDataLocation(filePath))

@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             //_translator = translator;
             //_encoding = encoding;
-
+            
             _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }
         #endregion

@@ -46,6 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util;
+    using Sdmx.SdmxObjects.Model;
     using Sdmx.SdmxObjects.Model.Mutable.Base;
     using Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
@@ -70,8 +71,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
         #region Variables
         private string locale = "en"; //Todo: How to define the Language.
-        private SdmxStructureEnumType _requestedStructureType;
+        //private SdmxStructureEnumType _requestedStructureType;
+        private SdmxStructureJsonFormat _sdmxStructureJsonFormat;
         #endregion
+
+        public SdmxObjectsJsonBuilder(SdmxStructureJsonFormat sdmxStructureJsonFormat)
+        {
+            if (sdmxStructureJsonFormat == null)
+                throw new ArgumentNullException("SdmxStructureJsonFormat");
+            _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
+
+            locale = _sdmxStructureJsonFormat.Translator.SelectedLanguage.Name;
+        }
         /// <summary>
         ///     Build beans from Json Structure Document
         /// </summary>
@@ -169,8 +180,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 isTest = baseHeaderType.Value<bool>("test");
 
             //Todo: The request type must be set in the header & the language ???
-            _requestedStructureType = SdmxStructureEnumType.CategoryScheme;
-            locale = "en";
+            //_requestedStructureType = SdmxStructureEnumType.CategoryScheme;
 
                 return new HeaderImpl(additionalAttributes, structures, dataProviderReference, datasetAction, id, datasetId, embargoDate, extracted, prepared, reportingBegin, reportingEnd, name, source, receiver, sender, isTest);
         }
@@ -192,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (JObject currentType in ressources)
                 {
 
-                    switch (_requestedStructureType)
+                    switch (_sdmxStructureJsonFormat.RequestedStructureType)
                     {
                         case SdmxStructureEnumType.Dataflow:
                             {
