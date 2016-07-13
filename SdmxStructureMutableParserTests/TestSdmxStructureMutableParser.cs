@@ -26,16 +26,19 @@ namespace SdmxStructureMutableParserTests
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
     using System.Xml;
     using System.Xml.Schema;
 
     using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
+    using Estat.Sri.SdmxStructureMutableParser.Manager;
     using Estat.Sri.SdmxStructureMutableParser.Model;
     using Estat.Sri.SdmxXmlConstants;
 
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -44,6 +47,7 @@ namespace SdmxStructureMutableParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
@@ -203,6 +207,23 @@ namespace SdmxStructureMutableParserTests
                     Assert.AreEqual(expectedNumberOfMaintainable, structure.GetAllMaintainables().Count);
                 }
             }
+        }
+
+        /// <summary>
+        /// Tests the parsing component text format.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="componentId">The component identifier.</param>
+        /// <param name="textType">Type of the text.</param>
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", "OBS_PRE_BREAK", TextEnumType.String)]
+        public void TestParsingComponentTextFormat(string file, string componentId, TextEnumType textType)
+        {
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureMutableParsingManager());
+            var dsd = sdmxObjects.DataStructures.First();
+            var component = dsd.GetComponent(componentId);
+            Assert.IsNotNull(component.Representation);
+            Assert.IsNotNull(component.Representation.TextFormat);
+            Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
         }
 
         /// <summary>

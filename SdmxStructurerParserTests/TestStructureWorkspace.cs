@@ -39,6 +39,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
@@ -46,6 +47,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
 
@@ -113,6 +115,24 @@ namespace SdmxStructureParserTests
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 Assert.NotNull(structureBeans);
             }
+        }
+
+        /// <summary>
+        /// Tests the parsing component text format.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="componentId">The component identifier.</param>
+        /// <param name="textType">Type of the text.</param>
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", "OBS_PRE_BREAK", TextEnumType.String)]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0_fixed.xml", "OBS_PRE_BREAK", TextEnumType.String)]
+        public void TestParsingComponentTextFormat(string file, string componentId, TextEnumType textType)
+        {
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureParsingManager());
+            var dsd = sdmxObjects.DataStructures.First();
+            var component = dsd.GetComponent(componentId);
+            Assert.IsNotNull(component.Representation);
+            Assert.IsNotNull(component.Representation.TextFormat);
+            Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
         }
 
         /// <summary>

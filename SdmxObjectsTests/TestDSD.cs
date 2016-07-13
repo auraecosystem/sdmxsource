@@ -79,6 +79,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         }
 
         /// <summary>
+        /// Tests the parsing component text format.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="componentId">The component identifier.</param>
+        /// <param name="textType">Type of the text.</param>
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", "OBS_PRE_BREAK", TextEnumType.String)]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0_fixed.xml", "OBS_PRE_BREAK", TextEnumType.String)]
+        public void TestParsingComponentTextFormat(string file, string componentId, TextEnumType textType)
+        {
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureParsingManager());
+            var dsd = sdmxObjects.DataStructures.First().MutableInstance.ImmutableInstance;
+            var component = dsd.GetComponent(componentId);
+            Assert.IsNotNull(component.Representation);
+            Assert.IsNotNull(component.Representation.TextFormat);
+            Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
+        }
+
+        /// <summary>
         /// Tests the freq with concept role.
         /// </summary>
         [Test]
