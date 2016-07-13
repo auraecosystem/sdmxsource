@@ -2,9 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -12,7 +10,6 @@
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.DataParser.Model;
 
     /// <summary>
     /// DatasetInfoDataWriterEngine class.
@@ -78,38 +75,8 @@
         /// <param name="attributeValue">The attribute value.</param>
         public override void WriteAttributeValue(string attributeId, string attributeValue)
         {
-            var currentAttr = CurrentDsdSuperObject.Attributes.FirstOrDefault(a => a.Concept.Id == attributeId);
-
-            if (currentAttr != null)
-            {
-                AttributeAttachmentLevel expectedAttachmentLevel = AttributeAttachmentLevel.Null;
-                switch (CurrentPosition)
-                {
-                    case DataPosition.Dataset:
-                    case DataPosition.DatasetAttribute:
-                        expectedAttachmentLevel = AttributeAttachmentLevel.DataSet;
-                        break;
-                    case DataPosition.SeriesKey:
-                    case DataPosition.SeriesKeyAttribute:
-                        expectedAttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
-                        break;
-                    case DataPosition.Observation:
-                    case DataPosition.ObservationAttribute:
-                        expectedAttachmentLevel = AttributeAttachmentLevel.Observation;
-                        break;
-                }
-
-                if (currentAttr.AttachmentLevel == expectedAttachmentLevel)
-                {
-                    base.WriteAttributeValue(attributeId, attributeValue);
-                    StoreComponentValue(attributeId, attributeValue);
-                }
-                else
-                {
-                    //TODO: the exception below is hidden by an other exception occuring in Close method
-                    //TODO: throw new ArgumentException( String.Format("Attribute attachment level [{0}] is in confict with current data position [{1}] .", currentAttr.AttachmentLevel, CurrentPosition ) );
-                }
-            }
+            base.WriteAttributeValue(attributeId, attributeValue);
+            StoreComponentValue(attributeId, attributeValue);
         }
 
         /// <summary>

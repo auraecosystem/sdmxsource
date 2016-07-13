@@ -1,6 +1,8 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
+    using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Text;
 
     using log4net;
@@ -18,6 +20,7 @@
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// Abstract JsonDataWriter class.
@@ -91,6 +94,11 @@
         /// <param name="key">The key.</param>
         protected override void WriteKey(IKeyable key)
         {
+            if (!key.Series)
+            {
+                return;
+            }
+
             base.WriteKey(key);
 
             StringBuilder sb = new StringBuilder();
@@ -131,12 +139,6 @@
             _log.Debug("{/structure}");
             JsonGenerator.WriteEndObject();
         }
-
-        /// <summary>
-        /// Writes the json dataset.
-        /// </summary>
-        /// <param name="datasetHeader"></param>
-        protected abstract void WriteJsonDataSet(IDatasetHeader datasetHeader);
 
         /// <summary>
         /// Writes the attributes.
@@ -246,6 +248,36 @@
             JsonGenerator.WriteEndObject();
         }
 
+        /// <summary>
+        /// Writes dataset attributes.
+        /// </summary>
+        /// <param name="datasetAttributes">The dataset attributes.</param>
+        protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
+        {
+            base.WriteDatasetAttributes(datasetAttributes);
+
+            _log.Debug("[attributes]");
+            JsonGenerator.WriteArrayFieldStart("attributes");
+
+            foreach (var attr in CurrentDsdSuperObject.DatasetAttributes)
+            {
+                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Concept.Id == a.Concept);
+
+                if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
+                {
+                    JsonGenerator.WriteNull();
+                }
+                else
+                {
+                    var reportedIndex = GetReportedIndex(currentKeyValue.Concept, currentKeyValue.Code);
+                    JsonGenerator.WriteNumber(reportedIndex);
+                }
+            }
+
+            _log.Debug("[/attributes]");
+            JsonGenerator.WriteEndArray();
+        }
+
         private void WriteAnnotations()
         {
             JsonGenerator.WriteArrayFieldStart("annotations");
@@ -292,6 +324,73 @@
 
             _log.Debug("{/}");
             JsonGenerator.WriteEndObject();
+        }
+
+        private void WriteJsonDataSet(IDatasetHeader datasetHeader)
+        {
+            _log.Debug("[dataSets]");
+            JsonGenerator.WriteArrayFieldStart("dataSets");
+
+            _log.Debug("{}");
+            JsonGenerator.WriteStartObject();
+            DatasetAction action = DatasetActionEnumType.Information;
+
+            if (datasetHeader != null)
+            {
+                action = datasetHeader.Action;
+
+                if (datasetHeader.ReportingBeginDate != default(DateTime))
+                {
+                    JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
+                }
+
+                if (datasetHeader.ReportingEndDate != default(DateTime))
+                {
+                    JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
+                }
+
+                if (datasetHeader.ValidFrom != default(DateTime))
+                {
+                    JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
+                }
+
+                if (datasetHeader.ValidTo != default(DateTime))
+                {
+                    JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
+                }
+
+                if (datasetHeader.PublicationYear > 0)
+                {
+                    JsonGenerator.WriteNumberField("publicationYear", datasetHeader.PublicationYear);
+                }
+
+                if (ObjectUtil.ValidString(datasetHeader.PublicationPeriod))
+                {
+                    JsonGenerator.WriteStringField("publicationPeriod", datasetHeader.PublicationPeriod);
+                }
+            }
+
+            JsonGenerator.WriteStringField("action", action.Action);
+
+            if (Annotations != null)
+            {
+                _log.Debug("[annotations]");
+                JsonGenerator.WriteArrayFieldStart("annotations");
+
+                foreach (IAnnotation currentAnnotation in Annotations)
+                {
+                    if (!Annotations.Contains(currentAnnotation))
+                    {
+                        Annotations.Add(currentAnnotation);
+                    }
+
+                    int idx = Annotations.IndexOf(currentAnnotation);
+                    JsonGenerator.WriteNumber(idx);
+                }
+
+                _log.Debug("[/annotations]");
+                JsonGenerator.WriteEndArray();
+            }
         }
     }
 }

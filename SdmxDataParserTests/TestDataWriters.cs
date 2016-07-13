@@ -21,8 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-
 namespace SdmxDataParserTests
 {
     using System;

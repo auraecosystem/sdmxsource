@@ -1,7 +1,6 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
-    using System.Collections.Generic;
     using System.Linq;
 
     using log4net;
@@ -12,13 +11,11 @@
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
     using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// FlatDataWriter class.
@@ -41,77 +38,6 @@
         }
 
         /// <summary>
-        /// Writes json datset.
-        /// </summary>
-        /// <param name="datasetHeader">The dataset header.</param>
-        protected override void WriteJsonDataSet(IDatasetHeader datasetHeader)
-        {
-            _log.Debug("[dataSets]");
-            JsonGenerator.WriteArrayFieldStart("dataSets");
-
-            _log.Debug("{}");
-            JsonGenerator.WriteStartObject();
-            DatasetAction action = DatasetActionEnumType.Information;
-
-            if (datasetHeader != null)
-            {
-                action = datasetHeader.Action;
-
-                if (datasetHeader.ReportingBeginDate != default(DateTime))
-                {
-                    JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
-                }
-
-                if (datasetHeader.ReportingEndDate != default(DateTime))
-                {
-                    JsonGenerator.WriteStringField("reportingEnd", DateUtil.FormatDate(datasetHeader.ReportingEndDate));
-                }
-
-                if (datasetHeader.ValidFrom != default(DateTime))
-                {
-                    JsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(datasetHeader.ValidFrom));
-                }
-
-                if (datasetHeader.ValidTo != default(DateTime))
-                {
-                    JsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(datasetHeader.ValidTo));
-                }
-
-                if (datasetHeader.PublicationYear > 0)
-                {
-                    JsonGenerator.WriteNumberField("publicationYear", datasetHeader.PublicationYear);
-                }
-
-                if (ObjectUtil.ValidString(datasetHeader.PublicationPeriod))
-                {
-                    JsonGenerator.WriteStringField("publicationPeriod", datasetHeader.PublicationPeriod);
-                }
-            }
-
-            JsonGenerator.WriteStringField("action", action.Action);
-
-            if (Annotations != null)
-            {
-                _log.Debug("[annotations]");
-                JsonGenerator.WriteArrayFieldStart("annotations");
-
-                foreach (IAnnotation currentAnnotation in Annotations)
-                {
-                    if (!Annotations.Contains(currentAnnotation))
-                    {
-                        Annotations.Add(currentAnnotation);
-                    }
-
-                    int idx = Annotations.IndexOf(currentAnnotation);
-                    JsonGenerator.WriteNumber(idx);
-                }
-
-                _log.Debug("[/annotations]");
-                JsonGenerator.WriteEndArray();
-            }
-        }
-
-        /// <summary>
         /// Starts the series.
         /// </summary>
         /// <param name="annotations">The annotations.</param>
@@ -129,48 +55,6 @@
         }
 
         /// <summary>
-        /// Writes dataset attributes.
-        /// </summary>
-        /// <param name="datasetAttributes">The dataset attributes.</param>
-        protected override void WriteDatasetAttributes(IList<IKeyValue> datasetAttributes)
-        {
-            base.WriteDatasetAttributes(datasetAttributes);
-
-            _log.Debug("[attributes]");
-            JsonGenerator.WriteArrayFieldStart("attributes");
-
-            foreach (var attr in CurrentDsdSuperObject.DatasetAttributes)
-            {
-                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Concept.Id == a.Concept);
-
-                if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
-                {
-                    JsonGenerator.WriteNull();
-                }
-                else
-                {
-                    var reportedIndex = GetReportedIndex(currentKeyValue.Concept, currentKeyValue.Code);
-                    JsonGenerator.WriteNumber(reportedIndex);
-                }
-            }
-
-            _log.Debug("[/attributes]");
-            JsonGenerator.WriteEndArray();
-        }
-
-        /// <summary>
-        /// Writes the key.
-        /// </summary>
-        /// <param name="key">The key.</param>
-        protected override void WriteKey(IKeyable key)
-        {
-            if (key.Series)
-            {
-                base.WriteKey(key);
-            }
-        }
-
-        /// <summary>
         /// Writes the onservation.
         /// </summary>
         /// <param name="obs">The observation.</param>
@@ -180,7 +64,11 @@
         }
 
         /// <summary>
-        /// Writes the closing tags along with the structure.
+        /// Writes the closing tags (only if needed) for the
+        /// - observations object in the current dataSet object
+        /// - current dataSet object
+        /// - dataSets array
+        /// along with the structure.
         /// </summary>
         /// <param name="footer">The footer.</param>
         public override void Close(params IFooterMessage[] footer)
@@ -189,17 +77,18 @@
 
             try
             {
-                // End observations object.
-                _log.Debug("{/observations}");
-                JsonGenerator.WriteEndObject();
+                JsonGenerator.WriteEnd();
 
-                // End the dataSet object.
-                _log.Debug("{/dataSet}");
-                JsonGenerator.WriteEndObject();
+                if (CurrentPosition == DataPosition.SeriesKey || CurrentPosition == DataPosition.SeriesKeyAttribute ||
+                    CurrentPosition == DataPosition.Observation || CurrentPosition == DataPosition.ObservationAttribute)
+                {
+                    JsonGenerator.WriteEnd();
 
-                // End dataSets array.
-                _log.Debug("[/dataSets]");
-                JsonGenerator.WriteEndArray();
+                    if (CurrentPosition == DataPosition.Observation || CurrentPosition == DataPosition.ObservationAttribute)
+                    {
+                        JsonGenerator.WriteEnd();
+                    }
+                }
 
                 WriteStructure();
             }

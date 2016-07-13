@@ -56,7 +56,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
         private readonly ITranslator _translator;
         private readonly JsonGenerator _jsonGenerator;
-        private readonly bool _closeJsonWriter;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="JsonDataWriterEngine" /> class.
@@ -92,8 +91,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._translator = translator;
-
-            this._closeJsonWriter = true;
         }
 
         /// <summary>
@@ -266,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 if (disposable)
                 {
-                    if (this._closeJsonWriter && _internalWriter != null)
+                    if (this._internalWriter != null)
                     {
                         this._internalWriter.Close();
                     }
