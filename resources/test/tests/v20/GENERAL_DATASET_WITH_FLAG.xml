@@ -125,6 +125,12 @@
       <Code value="EUR">
         <Description xml:lang="en">Euro</Description>
       </Code>
+      <Code value="USD">
+        <Description xml:lang="en">Dollar</Description>
+      </Code>
+      <Code value="HUF">
+        <Description xml:lang="en">Forint</Description>
+      </Code>
     </CodeList>
     <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_TIME_FORMAT" agencyID="OECD">
       <Name xml:lang="en">GENERAL_DATASET_WITH_FLAG_TIME_FORMAT codelist</Name>

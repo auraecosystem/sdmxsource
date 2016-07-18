@@ -1082,6 +1082,124 @@ namespace SdmxDataParserTests
                 result.SelectToken("structure.attributes.series[0]").ToString(Newtonsoft.Json.Formatting.None));
         }
 
+        [Test]
+        public void TestSeriesJsonDataWriterEngineMisplacedAttributes()
+        {
+            DataType dataType = DataType.GetFromEnum(DataEnumType.Json);
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG.xml");
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var fileName = "MisplacedAttributeTestSeries.json";
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
+
+            using (Stream writer = File.Create(fileName))
+            {
+                using (
+                    IDataWriterEngine dataWriter =
+                        dataWriterManager.GetDataWriterEngine(
+                            new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                                dataType,
+                                Encoding.UTF8,
+                                preferedLanguageTranslator),
+                            writer))
+                {
+                    dataWriter.WriteHeader(sdmxObjects.Header);
+
+                    dataWriter.StartDataset(null, sdmxObjects.DataStructures.First(), null);
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "EUR");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "B");
+
+                    dataWriter.StartSeries();
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "USD");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "C");
+
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB1");
+
+                    dataWriter.WriteObservation("2000", "1");
+
+                    dataWriter.WriteObservation("2001", "2");
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "HUF");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P3M");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "E");
+
+                    dataWriter.StartSeries();
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "USD");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "C");
+
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB2");
+                    dataWriter.WriteObservation("2000", "3");
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "HUF");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P3M");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "D");
+
+                    dataWriter.WriteObservation("2001", "4");
+
+                    dataWriter.WriteAttributeValue("CURRENCY", "HUF");
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P6M");
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "E");
+
+                    dataWriter.Close();
+                }
+            }
+
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() {LineInfoHandling = LineInfoHandling.Ignore});
+
+            VerifyJsonResult(result);
+
+            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
+
+            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:0.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"1\"", result.SelectToken("dataSets[0].series.0:0.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:0.observations.0[1]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"2\"", result.SelectToken("dataSets[0].series.0:0.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("2", result.SelectToken("dataSets[0].series.0:0.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+
+            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:1.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"3\"", result.SelectToken("dataSets[0].series.0:1.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("3", result.SelectToken("dataSets[0].series.0:1.observations.0[1]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("\"4\"", result.SelectToken("dataSets[0].series.0:1.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("2", result.SelectToken("dataSets[0].series.0:1.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+
+            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
+            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
+            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+                result.SelectToken("structure.dimensions.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+                result.SelectToken("structure.dimensions.series[1]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual(
+                "{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
+                result.SelectToken("structure.attributes.dataset[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual(
+                "{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
+                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
+            Assert.AreEqual(
+                "{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
+                result.SelectToken("structure.attributes.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+        }
+
         #endregion
 
         #region Methods
@@ -1241,11 +1359,6 @@ namespace SdmxDataParserTests
 
             //// parent.AddItem(concept);
             return new ConceptCore(parent, concept);
-        }
-
-        private static Random rnd = new Random();
-        private static ICode GetRandomCodeListItem( ICodelistObject codeList ) {
-            return codeList.Items[ rnd.Next( codeList.Items.Count )];
         }
 
         #endregion
