@@ -1,6 +1,6 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureFormat.cs" company="EUROSTAT">
-//   Date Created : 2013-03-20
+//   Date Created : 2016-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -26,31 +26,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     using System;
     using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Translator;
     /// <summary>
-    ///     SdmxStructureFormat class
+    ///     Sdmx Structure Format class for Json
     /// </summary>
     public class SdmxStructureJsonFormat : SdmxStructureFormat
     {
-        #region Internal fields
         /// <summary>
-        /// 
+        /// Encoding used in the Json file
         /// </summary>
         private readonly Encoding _encoding;
 
         /// <summary>
-        /// 
+        /// Encoding used in the Json file
         /// </summary>
         private readonly ITranslator _translator;
 
         /// <summary>
-        /// 
+        /// The requested Artefact
         /// </summary>
         private readonly SdmxStructureEnumType _requestedStructureType;
-        #endregion
 
-        #region Constructors
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
         /// </summary>
@@ -63,21 +59,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
             : base(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json))
         {
             if (encoding == null)
+            {
                 throw new ArgumentNullException("encoding");
+            }
 
             if (translator == null)
+            {
                 throw new ArgumentNullException("translator");
+            }
 
             this._requestedStructureType = requestedStructureType;
             this._encoding = encoding;
             this._translator = translator;
         }
-        #endregion
 
-
-        #region Properties
         /// <summary>
-        /// 
+        /// The requested Artefact
         /// </summary>
         public SdmxStructureEnumType RequestedStructureType
         {
@@ -88,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// 
+        /// Encoding used in the Json file
         /// </summary>
         public Encoding Encoding
         {
@@ -99,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// 
+        /// Encoding used in the Json file
         /// </summary>
         public ITranslator Translator
         {
@@ -108,7 +105,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 return this._translator;
             }
         }
-        #endregion
-
     }
 }

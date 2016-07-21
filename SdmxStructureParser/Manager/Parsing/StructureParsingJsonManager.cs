@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
-// <copyright file="StructureParsingManager.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
+// <copyright file="StructureParsingJsonManager.cs" company="EUROSTAT">
+//   Date Created : 2016-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -23,31 +23,22 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
     using System.Collections.Generic;
-    using System.Globalization;
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
-    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Log;
     using SdmxObjects.Model;
     /// <summary>
-    ///     The structure parsing manager implementation.
+    ///     The Json structure parsing manager implementation.
     /// </summary>
-    /// <example>
-    ///     A sample implementation in C# of <see cref="StructureParsingManager" />.
-    ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureParsingManager.cs" lang="cs" />
-    /// </example>
     public class StructureParsingJsonManager : StructureParsingManager
     {
         /// <summary>
@@ -86,6 +77,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
+        /// <summary>
+        /// Parses a Json structure document.
+        /// </summary>
+        /// <param name="dataLocation">the supplied structures</param>
+        /// <param name="settings">The settings</param>
+        /// <param name="retrievalManager">The retrieval Manager</param>
+        /// <returns></returns>
         public override IStructureWorkspace ParseStructures(
             IReadableDataLocation dataLocation,
             ResolutionSettings settings,

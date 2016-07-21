@@ -100,6 +100,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// </summary>
         /// <param name="messageType">Type of the message.</param>
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
+        /// <param name="sdmxStructureJsonFormat">The SDMX Structure Json Format.</param>
         public SdmxJsonStructureParserFactory(
             MessageEnumType messageType, 
             SdmxObjectsJsonBuilder sdmxBeansJsonBuilder,
