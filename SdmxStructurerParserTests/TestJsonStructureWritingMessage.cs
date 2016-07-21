@@ -53,164 +53,11 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    /// Test unit for todo
+    /// Unit Test for Json Structure message.
     /// </summary>
     [TestFixture]
-    public class TestJsonStructureWritingMessage
+    public class TestJsonStructureMessage
     {
-        /// <summary>
-        /// Setups this instance.
-        /// </summary>
-        [SetUp]
-        public void Setup()
-        {
-        }
-
-        [TestCase("tests/v20/dataflows.xml")]
-        //[TestCase("tests/v21/dataflow.xml")]
-        //[TestCase("tests/v21/structures.xml")]
-        public void TestWriteDataflows_JsonFormat(string dataflow)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager();
-            ISdmxObjects objects = new SdmxObjectsImpl();
-
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("it"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                CultureInfo.GetCultureInfo("en"));
-
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator);
-
-            using (IReadableDataLocation location = new FileReadableDataLocation(dataflow))
-            {
-                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
-            }
-
-            var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.json", dataflow);
-            if (File.Exists(outputFileName))
-                File.Delete(outputFileName);
-
-            using (FileStream stream = File.Create(outputFileName))
-            {
-                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
-                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
-            }
-        }
-
-        [TestCase("tests/v21/ECB/AGENCIES.xml")]
-        public void TestWriteAgencies_JsonFormat(string dataflow)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager();
-            ISdmxObjects objects = new SdmxObjectsImpl();
-
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("it"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                CultureInfo.GetCultureInfo("en"));
-
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.AgencyScheme, System.Text.Encoding.UTF8, preferedLanguageTranslator);
-
-            using (IReadableDataLocation location = new FileReadableDataLocation(dataflow))
-            {
-                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
-            }
-
-            var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.json", dataflow);
-            if (File.Exists(outputFileName))
-                File.Delete(outputFileName);
-
-            using (FileStream stream = File.Create(outputFileName))
-            {
-                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
-                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
-            }
-        }
-
-        //[TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
-        [TestCase("tests/v21/ECBcategoryschemeSDMXStatSubMatDomainsWD1.xml")]
-        public void TestWriteCategoryScheme_JsonFormat(string filePath)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager();
-            ISdmxObjects objects = new SdmxObjectsImpl();
-
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("it"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                CultureInfo.GetCultureInfo("en"));
-
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.CategoryScheme, System.Text.Encoding.UTF8, preferedLanguageTranslator);
-
-            using (IReadableDataLocation location = new FileReadableDataLocation(filePath))
-            {
-                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
-            }
-
-            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.json", filePath);
-            if (File.Exists(outputFileName))
-                File.Delete(outputFileName);
-
-            using (FileStream stream = File.Create(outputFileName))
-            {
-                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
-                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
-            }
-        }
-
-        //[TestCase("tests/v21/dataflow.xml-output.json")]
-        [TestCase("tests/v21/step4.json")]
-        //[TestCase("tests/v21/CategoryScheme.json")]
-        //[TestCase("tests/v21/ECBcategoryschemeSDMXStatSubMatDomainsWD1.xml-output.json")]
-        public void TestRead_JsonFormat(string filePath)
-        {
-            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.CategoryScheme, System.Text.Encoding.UTF8, new PreferedLanguageTranslator(null, null, CultureInfo.GetCultureInfo("en")));
-            IStructureParsingManager parsingManager = new StructureParsingJsonManager(sdmxStructureJsonFormat);
-            ISdmxObjects objects = new SdmxObjectsImpl();
-
-            using (IReadableDataLocation location = new FileReadableDataLocation(filePath))
-            {
-                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
-            }
-
-            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
-            var sdmxStructureFormat = new SdmxStructureFormat(format);
-
-            var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.xml", filePath);
-            if (File.Exists(outputFileName))
-                File.Delete(outputFileName);
-
-            using (FileStream stream = File.Create(outputFileName))
-            {
-                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterFactory());
-                structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
-            }
-        }
 
         [Test]
         public void TestWriteDataflow_JsonFormat()
@@ -289,6 +136,9 @@ namespace SdmxStructureParserTests
             cm.AddName("en", categorisationName);
 
             objects.AddCategorisation(cm.ImmutableInstance);
+
+            if (!Directory.Exists("tests/Json"))
+                Directory.CreateDirectory("tests/Json");
 
             var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.json", "tests/Json/TestWriteDataflow_JsonFormat");
             if (File.Exists(outputFileName))
