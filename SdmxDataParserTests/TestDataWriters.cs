@@ -961,7 +961,6 @@ namespace SdmxDataParserTests
                     dataWriter.StartSeries();
                     dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
 
-                    dataWriter.WriteSeriesKeyValue("TIME_PERIOD", "2000");
                     dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
                     dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB1");
 
@@ -979,25 +978,25 @@ namespace SdmxDataParserTests
 
             VerifyJsonResult(result);
 
-            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
-            Assert.AreEqual("[\"1\",null,0]", result.SelectToken("dataSets[0].observations.0:0:0:0").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("[\"2\",null,0]", result.SelectToken("dataSets[0].observations.0:0:0:1").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("[\"3\",0,0]", result.SelectToken("dataSets[0].observations.0:0:0:2").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("\"Information\"", result, "dataSets[0].action");
+            VerifyJObject("[\"1\",null,0]", result, "dataSets[0].observations.0:0:0");
+            VerifyJObject("[\"2\",null,0]", result, "dataSets[0].observations.0:0:1");
+            VerifyJObject("[\"3\",0,0]", result, "dataSets[0].observations.0:0:2");
 
-            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
-            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
-            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}", 
-                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
-                result.SelectToken("structure.dimensions.observation[1]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T00:00:00\",\"id\":\"2002\",\"name\":\"2002\"}]}",
-                result.SelectToken("structure.dimensions.observation[2]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
-                result.SelectToken("structure.attributes.dataset[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
-                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
-                result.SelectToken("structure.attributes.observation[1]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
+            VerifyJObject("\"FR description\"", result, "structure.description");
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}", 
+                result, "structure.dimensions.observation[0]");
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
+                result, "structure.dimensions.observation[1]");
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T00:00:00\",\"id\":\"2002\",\"name\":\"2002\"}]}",
+                result, "structure.dimensions.observation[2]");
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
+                result, "structure.attributes.dataset[0]");
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+                result, "structure.attributes.observation[0]");
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+                result, "structure.attributes.observation[1]");
         }
 
         [Test]
@@ -1057,29 +1056,29 @@ namespace SdmxDataParserTests
 
             VerifyJsonResult(result);
 
-            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
-            Assert.AreEqual("0", result.SelectToken("dataSets[0].series.0:0.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"1\"", result.SelectToken("dataSets[0].series.0:0.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"2\"", result.SelectToken("dataSets[0].series.0:0.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("null", result.SelectToken("dataSets[0].series.0:1.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"3\"", result.SelectToken("dataSets[0].series.0:1.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"4\"", result.SelectToken("dataSets[0].series.0:1.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("0", result.SelectToken("dataSets[0].series.0:1.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("\"Information\"", result, "dataSets[0].action");
+            VerifyJObject("0", result, "dataSets[0].series.0:0.attributes[0]");
+            VerifyJObject("\"1\"", result, "dataSets[0].series.0:0.observations.0[0]");
+            VerifyJObject("\"2\"", result, "dataSets[0].series.0:0.observations.1[0]");
+            VerifyJObject("null", result, "dataSets[0].series.0:1.attributes[0]");
+            VerifyJObject("\"3\"", result, "dataSets[0].series.0:1.observations.0[0]");
+            VerifyJObject("\"4\"", result, "dataSets[0].series.0:1.observations.1[0]");
+            VerifyJObject("0", result, "dataSets[0].series.0:1.observations.1[1]");
 
-            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
-            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
-            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
-                result.SelectToken("structure.dimensions.series[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
-                result.SelectToken("structure.dimensions.series[1]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
-                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
-                result.SelectToken("structure.attributes.dataset[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
-                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
-                result.SelectToken("structure.attributes.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
+            VerifyJObject("\"FR description\"", result, "structure.description");
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+                result, "structure.dimensions.series[0]");
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+                result, "structure.dimensions.series[1]");
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+                result, "structure.dimensions.observation[0]");
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
+                result, "structure.attributes.dataset[0]");
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+                result, "structure.attributes.observation[0]");
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+                result, "structure.attributes.series[0]");
         }
 
         [Test]
@@ -1167,50 +1166,53 @@ namespace SdmxDataParserTests
 
             VerifyJsonResult(result);
 
-            Assert.AreEqual("Information", result.SelectToken("dataSets[0].action").ToString());
+            VerifyJObject("\"Information\"", result, "dataSets[0].action");
 
-            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:0.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"1\"", result.SelectToken("dataSets[0].series.0:0.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:0.observations.0[1]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"2\"", result.SelectToken("dataSets[0].series.0:0.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("2", result.SelectToken("dataSets[0].series.0:0.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("1", result, "dataSets[0].series.0:0.attributes[0]");
+            VerifyJObject("\"1\"", result, "dataSets[0].series.0:0.observations.0[0]");
+            VerifyJObject("1", result, "dataSets[0].series.0:0.observations.0[1]");
+            VerifyJObject("\"2\"", result, "dataSets[0].series.0:0.observations.1[0]");
+            VerifyJObject("2", result, "dataSets[0].series.0:0.observations.1[1]");
 
-            Assert.AreEqual("1", result.SelectToken("dataSets[0].series.0:1.attributes[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"3\"", result.SelectToken("dataSets[0].series.0:1.observations.0[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("3", result.SelectToken("dataSets[0].series.0:1.observations.0[1]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("\"4\"", result.SelectToken("dataSets[0].series.0:1.observations.1[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("2", result.SelectToken("dataSets[0].series.0:1.observations.1[1]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("1", result, "dataSets[0].series.0:1.attributes[0]");
+            VerifyJObject("\"3\"", result, "dataSets[0].series.0:1.observations.0[0]");
+            VerifyJObject("3", result, "dataSets[0].series.0:1.observations.0[1]");
+            VerifyJObject("\"4\"", result, "dataSets[0].series.0:1.observations.1[0]");
+            VerifyJObject("2", result, "dataSets[0].series.0:1.observations.1[1]");
 
-            Assert.AreEqual("Dataset general public avec Flag", result.SelectToken("structure.name").ToString());
-            Assert.AreEqual("FR description", result.SelectToken("structure.description").ToString());
-            Assert.AreEqual("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
-                result.SelectToken("structure.dimensions.series[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
-                result.SelectToken("structure.dimensions.series[1]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual(
-                "{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
-                result.SelectToken("structure.dimensions.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
-                result.SelectToken("structure.attributes.dataset[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual(
-                "{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
-                result.SelectToken("structure.attributes.observation[0]").ToString(Newtonsoft.Json.Formatting.None));
-            Assert.AreEqual(
-                "{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
-                result.SelectToken("structure.attributes.series[0]").ToString(Newtonsoft.Json.Formatting.None));
+            VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
+            VerifyJObject("\"FR description\"", result, "structure.description");
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+                result, "structure.dimensions.series[0]");
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+                result, "structure.dimensions.series[1]");
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+                result, "structure.dimensions.observation[0]");
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
+                result, "structure.attributes.dataset[0]");
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
+                result, "structure.attributes.observation[0]");
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
+                result, "structure.attributes.series[0]");
         }
 
         #endregion
 
         #region Methods
 
-        private static void VerifyJsonResult(JObject result)
+        private static void VerifyJsonResult(JObject jObject)
         {
-            Assert.AreEqual("TEST", result.SelectToken("header.id").ToString());
-            Assert.IsNotNull(result.SelectToken("header.prepared").Value<DateTime>());
-            Assert.AreEqual(false, result.SelectToken("header.test").Value<bool>());
-            Assert.AreEqual("OECD", result.SelectToken("header.sender.id").ToString());
-            Assert.AreEqual("Organisation de coopération et de développement économiques", result.SelectToken("header.sender.name").ToString());
+            VerifyJObject("\"TEST\"", jObject, "header.id");
+            Assert.IsNotNull(jObject.SelectToken("header.prepared").Value<DateTime>());
+            Assert.AreEqual(false, jObject.SelectToken("header.test").Value<bool>());
+            VerifyJObject("\"OECD\"", jObject, "header.sender.id");
+            VerifyJObject("\"Organisation de coopération et de développement économiques\"", jObject, "header.sender.name");
+        }
+
+        private static void VerifyJObject(string expected, JObject jObject, string path)
+        {
+            Assert.IsNotNull(jObject.SelectToken(path));
+            Assert.AreEqual(expected, jObject.SelectToken(path).ToString(Newtonsoft.Json.Formatting.None));
         }
 
         /// <summary>
