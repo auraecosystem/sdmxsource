@@ -65,8 +65,6 @@
         {
             JsonGenerator = jsonGenerator;
             Translator = translator;
-
-            Annotations = new List<IAnnotation>();
         }
 
         /// <summary>
@@ -80,9 +78,9 @@
         {
             base.StartDataset(dataflow, dsd, header, annotations);
 
-            foreach (var annotationObject in annotations)
+            if (annotations != null)
             {
-                Annotations.Add(annotationObject);
+                Annotations = new List<IAnnotation>(annotations);
             }
 
             WriteJsonDataSet(header);
@@ -282,9 +280,12 @@
         {
             JsonGenerator.WriteArrayFieldStart("annotations");
 
-            foreach (IAnnotation annotation in Annotations)
+            if (Annotations != null)
             {
-                WriteAnnotation(annotation);
+                foreach (IAnnotation annotation in Annotations)
+                {
+                    WriteAnnotation(annotation);
+                }
             }
 
             JsonGenerator.WriteEndArray();

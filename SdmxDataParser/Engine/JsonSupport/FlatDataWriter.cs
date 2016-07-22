@@ -206,7 +206,7 @@
             JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            JsonGenerator.WriteString(obs.ObservationValue);
+            JsonGenerator.WriteRawValue(obs.ObservationValue);
 
             // Write the attribute values (or null).
             foreach (IAttributeSuperObject attr in CurrentDsdSuperObject.Attributes.Where(a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet))

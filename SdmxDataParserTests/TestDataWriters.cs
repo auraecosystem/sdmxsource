@@ -955,7 +955,7 @@ namespace SdmxDataParserTests
 
                     IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, DatasetStructureReference.AllDimensions);
                     IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
-                    dataWriter.StartDataset(null, dataStructureObject, datasetHeader);
+                    dataWriter.StartDataset(null, dataStructureObject, datasetHeader, null);
                     dataWriter.WriteAttributeValue("CURRENCY", "EUR");
 
                     dataWriter.StartSeries();
@@ -979,9 +979,9 @@ namespace SdmxDataParserTests
             VerifyJsonResult(result);
 
             VerifyJObject("\"Information\"", result, "dataSets[0].action");
-            VerifyJObject("[\"1\",null,0]", result, "dataSets[0].observations.0:0:0");
-            VerifyJObject("[\"2\",null,0]", result, "dataSets[0].observations.0:0:1");
-            VerifyJObject("[\"3\",0,0]", result, "dataSets[0].observations.0:0:2");
+            VerifyJObject("[1,null,0]", result, "dataSets[0].observations.0:0:0");
+            VerifyJObject("[2,null,0]", result, "dataSets[0].observations.0:0:1");
+            VerifyJObject("[3,0,0]", result, "dataSets[0].observations.0:0:2");
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
@@ -1056,8 +1056,8 @@ namespace SdmxDataParserTests
             VerifyJsonResult(result);
 
             VerifyJObject("\"Information\"", result, "dataSets[0].action");
-            VerifyJObject("[\"1\",null]", result, "dataSets[0].observations.0:0");
-            VerifyJObject("[\"2\",null]", result, "dataSets[0].observations.0:1");
+            VerifyJObject("[1,null]", result, "dataSets[0].observations.0:0");
+            VerifyJObject("[2,null]", result, "dataSets[0].observations.0:1");
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
@@ -1130,11 +1130,11 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Information\"", result, "dataSets[0].action");
             VerifyJObject("0", result, "dataSets[0].series.0:0.attributes[0]");
-            VerifyJObject("\"1\"", result, "dataSets[0].series.0:0.observations.0[0]");
-            VerifyJObject("\"2\"", result, "dataSets[0].series.0:0.observations.1[0]");
+            VerifyJObject("1", result, "dataSets[0].series.0:0.observations.0[0]");
+            VerifyJObject("2", result, "dataSets[0].series.0:0.observations.1[0]");
             VerifyJObject("null", result, "dataSets[0].series.0:1.attributes[0]");
-            VerifyJObject("\"3\"", result, "dataSets[0].series.0:1.observations.0[0]");
-            VerifyJObject("\"4\"", result, "dataSets[0].series.0:1.observations.1[0]");
+            VerifyJObject("3", result, "dataSets[0].series.0:1.observations.0[0]");
+            VerifyJObject("4", result, "dataSets[0].series.0:1.observations.1[0]");
             VerifyJObject("0", result, "dataSets[0].series.0:1.observations.1[1]");
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
@@ -1241,15 +1241,15 @@ namespace SdmxDataParserTests
             VerifyJObject("\"Information\"", result, "dataSets[0].action");
 
             VerifyJObject("1", result, "dataSets[0].series.0:0.attributes[0]");
-            VerifyJObject("\"1\"", result, "dataSets[0].series.0:0.observations.0[0]");
+            VerifyJObject("1", result, "dataSets[0].series.0:0.observations.0[0]");
             VerifyJObject("1", result, "dataSets[0].series.0:0.observations.0[1]");
-            VerifyJObject("\"2\"", result, "dataSets[0].series.0:0.observations.1[0]");
+            VerifyJObject("2", result, "dataSets[0].series.0:0.observations.1[0]");
             VerifyJObject("2", result, "dataSets[0].series.0:0.observations.1[1]");
 
             VerifyJObject("1", result, "dataSets[0].series.0:1.attributes[0]");
-            VerifyJObject("\"3\"", result, "dataSets[0].series.0:1.observations.0[0]");
+            VerifyJObject("3", result, "dataSets[0].series.0:1.observations.0[0]");
             VerifyJObject("3", result, "dataSets[0].series.0:1.observations.0[1]");
-            VerifyJObject("\"4\"", result, "dataSets[0].series.0:1.observations.1[0]");
+            VerifyJObject("4", result, "dataSets[0].series.0:1.observations.1[0]");
             VerifyJObject("2", result, "dataSets[0].series.0:1.observations.1[1]");
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");

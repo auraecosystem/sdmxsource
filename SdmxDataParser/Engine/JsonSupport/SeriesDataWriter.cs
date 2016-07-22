@@ -336,7 +336,7 @@
             JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            JsonGenerator.WriteString(obs.ObservationValue);
+            JsonGenerator.WriteRawValue(obs.ObservationValue);
 
             // Write the attribute values.
             IList<int?> obsAttrs = new List<int?>();

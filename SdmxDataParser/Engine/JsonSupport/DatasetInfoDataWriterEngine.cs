@@ -100,7 +100,6 @@
         /// <param name="annotations">The annotations.</param>
         public override void WriteObservation(string date, string value, params IAnnotation[] annotations)
         {
-            StoreComponentValue(value, date);
             base.WriteObservation(date, value, annotations);
         }
 
