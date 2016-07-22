@@ -1000,6 +1000,78 @@ namespace SdmxDataParserTests
         }
 
         [Test]
+        public void TestFlatWithoutTimeJsonDataWriterEngine()
+        {
+            DataType dataType = DataType.GetFromEnum(DataEnumType.Json);
+            ISdmxObjects sdmxObjects = GetSdmxObjects("tests/v20/GENERAL_DATASET_WITH_FLAG_WITHOUT_TIME.xml");
+            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var fileName = "testFlatWithoutTime.json";
+
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
+
+            using (Stream writer = File.Create(fileName))
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                        dataType,
+                        Encoding.UTF8,
+                        preferedLanguageTranslator),
+                    writer))
+                {
+                    dataWriter.WriteHeader(sdmxObjects.Header);
+
+                    IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, DatasetStructureReference.AllDimensions);
+                    IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+                    dataWriter.StartDataset(null, dataStructureObject, datasetHeader);
+
+                    dataWriter.StartSeries();
+
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB1");
+                    dataWriter.WriteObservation("LOCATION", "FRA", "1");
+
+                    dataWriter.WriteSeriesKeyValue("LOCATION", "FRA");
+                    dataWriter.WriteSeriesKeyValue("SUBJECT", "SUB2");
+                    dataWriter.WriteObservation("LOCATION", "FRA", "2");
+
+                    dataWriter.Close();
+                }
+            }
+
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+
+            VerifyJsonResult(result);
+
+            VerifyJObject("\"Information\"", result, "dataSets[0].action");
+            VerifyJObject("[\"1\",null]", result, "dataSets[0].observations.0:0");
+            VerifyJObject("[\"2\",null]", result, "dataSets[0].observations.0:1");
+
+            VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
+            VerifyJObject("\"FR description\"", result, "structure.description");
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+                result, "structure.dimensions.observation[0]");
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+                result, "structure.dimensions.observation[1]");
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[]}",
+                result, "structure.attributes.dataset[0]");
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[]}",
+                result, "structure.attributes.observation[0]");
+        }
+
+        [Test]
         public void TestSeriesJsonDataWriterEngine()
         {
             DataType dataType = DataType.GetFromEnum(DataEnumType.Json);

@@ -193,7 +193,10 @@
 
         private void WriteJsonObs(string currentKey, IObservation obs)
         {
-            string seriesKey = currentKey + ":" + GetReportedIndex(DimensionObject.TimeDimensionFixedId, obs.ObsTime);
+            string seriesKey = CurrentDsdSuperObject.TimeDimension != null
+                ? currentKey + ":" + GetReportedIndex(DimensionObject.TimeDimensionFixedId, obs.ObsTime)
+                : currentKey;
+
             WriteJsonObs(obs, seriesKey);
         }
 
