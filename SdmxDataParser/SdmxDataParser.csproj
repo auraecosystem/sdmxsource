@@ -48,6 +48,9 @@
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.2.0.5\lib\net40-full\log4net.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net40\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml" />
@@ -64,6 +67,13 @@
     <Compile Include="Engine\IDataValidationEngine.cs" />
     <Compile Include="Engine\IFixedConceptEngine.cs" />
     <Compile Include="Engine\IReportedDateEngine.cs" />
+    <Compile Include="Engine\JsonSupport\AbstractJsonDataWriter.cs" />
+    <Compile Include="Engine\JsonSupport\SeriesDataWriter.cs" />
+    <Compile Include="Model\DataPosition.cs" />
+    <Compile Include="Engine\JsonSupport\DatasetInfoDataWriterEngine.cs" />
+    <Compile Include="Engine\JsonSupport\DecoratedDataWriterEngine.cs" />
+    <Compile Include="Engine\JsonSupport\FlatDataWriter.cs" />
+    <Compile Include="Engine\JsonSupport\JsonDataWriterEngine.cs" />
     <Compile Include="Engine\Reader\AbstractDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\AbstractSdmxDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\AbstractWrapperedDataReaderEngine.cs" />
@@ -72,6 +82,7 @@
     <Compile Include="Engine\ReportedDateEngine.cs" />
     <Compile Include="Factory\DataWriterFactory.cs" />
     <Compile Include="Factory\SdmxDataReaderFactory.cs" />
+    <Compile Include="Factory\SdmxJsonDataWriterFactory.cs" />
     <Compile Include="Manager\DataHeaderRetrievalManager.cs" />
     <Compile Include="Manager\DataInformationManager.cs" />
     <Compile Include="Manager\DataReaderManager.cs" />
@@ -84,6 +95,7 @@
     <Compile Include="Manager\ISdmxDataRetrievalWithCrossWriter.cs" />
     <Compile Include="Model\DataInformation.cs" />
     <Compile Include="Model\DataParseMetadata.cs" />
+    <Compile Include="Model\DataTypeRepresentation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>
@@ -130,6 +142,10 @@
     <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
       <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>
       <Name>SdmxSourceUtil</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
+      <Project>{61F796E4-E355-4B6B-AD00-89791BAB3900}</Project>
+      <Name>SdmxStructureRetrieval</Name>
     </ProjectReference>
     <ProjectReference Include="..\XObjects\XObjects.csproj">
       <Project>{29ff8e34-fd09-47df-8f6c-df847e4b3aab}</Project>

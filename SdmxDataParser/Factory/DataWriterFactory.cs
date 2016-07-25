@@ -26,8 +26,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using System;
     using System.IO;
 
-    using Estat.Sri.SdmxEdiDataWriter.Engine;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
