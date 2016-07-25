@@ -1,5 +1,6 @@
 ﻿namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -67,6 +68,11 @@
         public static DataTypeRepresentation GetDataType(string dimensionAtObservation)
         {
             DataTypeRepresentationEnumType dataType;
+
+            if (dimensionAtObservation == null)
+            {
+                throw new ArgumentNullException("dimensionAtObservation");
+            }
 
             if (dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId))
             {

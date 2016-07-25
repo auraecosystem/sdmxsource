@@ -21,7 +21,7 @@
     /// </summary>
     public class DecoratedDataWriterEngine : IDataWriterEngine
     {
-        private bool _isClosed = false;
+        private bool _isClosed;
         private string _groupName;
         private IList<IKeyValue> _keyList;
         private IList<IKeyValue> _attributeList;
@@ -32,7 +32,7 @@
         private bool _flushKeyRequired;
         private bool _flushObsRequired;
         private string _obsConceptId;
-
+        private IAnnotation[] _currentAnnotations;
         /// <summary>
         /// Gets or sets the data writer engine.
         /// </summary>
@@ -62,11 +62,6 @@
         /// Gets or sets the dimension at observation.
         /// </summary>
         protected string DimensionAtObservation { get; set; }
-
-        /// <summary>
-        /// Gets or sets the current annotations.
-        /// </summary>
-        protected IAnnotation[] CurrentAnnotations { get; set; }
 
         /// <summary>
         /// Initializes a new instance of <see cref="DecoratedDataWriterEngine"/> class.
@@ -146,6 +141,11 @@
                 return;
             }
 
+            if (datasetAttributes == null)
+            {
+                throw new ArgumentNullException("datasetAttributes");
+            }
+
             foreach (IKeyValue attr in datasetAttributes)
             {
                 DataWriterEngine.WriteAttributeValue(attr.Concept, attr.Code);
@@ -162,7 +162,7 @@
                 return;
             }
 
-            _currentKey = new KeyableImpl(Dataflow, DataStructureDefinition, _keyList, _attributeList, _groupName, CurrentAnnotations);
+            _currentKey = new KeyableImpl(Dataflow, DataStructureDefinition, _keyList, _attributeList, _groupName, _currentAnnotations);
             WriteKey(_currentKey);
             ClearCurrentKeys();
         }
@@ -176,6 +176,11 @@
             if (DataWriterEngine == null)
             {
                 return;
+            }
+
+            if (key == null)
+            {
+                throw new ArgumentNullException("key");
             }
 
             if (key.Series)
@@ -217,12 +222,12 @@
 
             if (DataType.Equals(DataTypeRepresentationEnumType.TimeSeries))
             {
-                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, CurrentAnnotations);
+                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, _currentAnnotations);
             }
             else
             {
                 IKeyValue kv = new KeyValueImpl(_obsConceptValue, _obsConceptId);
-                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, kv, CurrentAnnotations);
+                obs = new ObservationImpl(_currentKey, _obsConceptValue, _obsValue, _attributeList, kv, _currentAnnotations);
             }
 
             WriteObs(obs);
@@ -232,17 +237,22 @@
         /// <summary>
         /// Writes the observation.
         /// </summary>
-        /// <param name="obs">The observation.</param>
-        protected virtual void WriteObs(IObservation obs)
+        /// <param name="observation">The observation.</param>
+        protected virtual void WriteObs(IObservation observation)
         {
             if (DataWriterEngine == null)
             {
                 return;
             }
 
-            DataWriterEngine.WriteObservation(obs.ObsTime, obs.ObservationValue);
+            if (observation == null)
+            {
+                throw new ArgumentNullException("observation");
+            }
 
-            foreach (IKeyValue kv in obs.Attributes)
+            DataWriterEngine.WriteObservation(observation.ObsTime, observation.ObservationValue);
+
+            foreach (IKeyValue kv in observation.Attributes)
             {
                 DataWriterEngine.WriteAttributeValue(kv.Concept, kv.Code);
             }
@@ -261,7 +271,7 @@
             FlushObs();
             CurrentPosition = DataPosition.Group;
             _groupName = groupId;
-            CurrentAnnotations = annotations;
+            _currentAnnotations = annotations;
         }
 
         /// <summary>
@@ -288,7 +298,7 @@
             FlushKey();
             FlushObs();
             CurrentPosition = DataPosition.SeriesKey;
-            CurrentAnnotations = annotations;
+            _currentAnnotations = annotations;
         }
 
         /// <summary>
@@ -314,7 +324,18 @@
         /// </summary>
         public void Dispose()
         {
-            throw new NotImplementedException();
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposable">
+        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.
+        /// </param>
+        protected virtual void Dispose(bool disposable)
+        {
         }
 
         /// <summary>
@@ -382,7 +403,7 @@
             _obsConceptId = obsConceptId;
             _obsConceptValue = obsConceptValue;
             _obsValue = obsValue;
-            CurrentAnnotations = annotations;
+            _currentAnnotations = annotations;
             _flushObsRequired = true;
         }
 
@@ -447,14 +468,14 @@
             _flushDatasetAttributesRequired = false;
             _flushObsRequired = false;
             _flushKeyRequired = false;
-            CurrentAnnotations = null;
+            _currentAnnotations = null;
         }
 
         private void CheckClosed()
         {
             if (_isClosed)
             {
-                throw new Exception("Data Writer has already been closed and cannot have any more information written to it!");
+                throw new InvalidOperationException("Data Writer has already been closed and cannot have any more information written to it!");
             }
         }
     }

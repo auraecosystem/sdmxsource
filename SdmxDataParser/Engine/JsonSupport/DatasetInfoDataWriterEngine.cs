@@ -52,6 +52,11 @@
         /// <param name="annotations">The annotations.</param>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
+            if (dsd == null)
+            {
+                throw new ArgumentNullException("dsd");
+            }
+
             base.StartDataset(dataflow, dsd, header, null); 
 
             CurrentDsdSuperObject = SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);

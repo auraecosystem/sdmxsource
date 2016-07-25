@@ -61,8 +61,8 @@
             }
 
             var cultureInfo =
-                translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(SelectedLanguage.TwoLetterISOLanguageName, StringComparison.InvariantCultureIgnoreCase)) ??
-                translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(_defaultLanguage.TwoLetterISOLanguageName, StringComparison.InvariantCultureIgnoreCase));
+                translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase)) ??
+                translationDictionary.Keys.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(_defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
 
             return cultureInfo != null ? translationDictionary[cultureInfo] : string.Empty;
         }
@@ -76,7 +76,7 @@
 
             foreach (var language in preferedLanguages)
             {
-                var selectedLanguage = availableLanguages.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(language.TwoLetterISOLanguageName, StringComparison.InvariantCultureIgnoreCase));
+                var selectedLanguage = availableLanguages.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(language.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
 
                 if (selectedLanguage != null)
                 {

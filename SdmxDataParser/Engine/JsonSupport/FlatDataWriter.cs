@@ -24,7 +24,7 @@
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
-        private bool _observationsArrayStarted = false;
+        private bool _observationsArrayStarted;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="FlatDataWriter" /> class.

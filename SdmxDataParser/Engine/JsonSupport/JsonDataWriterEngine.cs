@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         private AbstractJsonDataWriter _internalWriter;
         private IHeader _header;
-        private bool _headerWritten = false;
+        private bool _headerWritten;
         private bool _disposed;
         private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
         private readonly ITranslator _translator;
@@ -266,6 +266,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     if (this._internalWriter != null)
                     {
                         this._internalWriter.Close();
+                    }
+
+                    if (this._jsonGenerator != null)
+                    {
+                        this._jsonGenerator.Close();
                     }
                 }
 

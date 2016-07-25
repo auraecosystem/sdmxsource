@@ -92,6 +92,11 @@
         /// <param name="key">The key.</param>
         protected override void WriteKey(IKeyable key)
         {
+            if (key == null)
+            {
+                throw new ArgumentNullException("key");
+            }
+
             if (!key.Series)
             {
                 return;
@@ -181,6 +186,11 @@
         /// <param name="position">The position.</param>
         protected void WriteComponent(IComponentSuperObject component, int position)
         {
+            if (component == null)
+            {
+                throw new ArgumentNullException("component");
+            }
+
             _log.Debug("{}");
             JsonGenerator.WriteStartObject();
             JsonGenerator.WriteStringField("id", component.Id);

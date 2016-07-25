@@ -2,6 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
 
@@ -29,7 +30,7 @@
     public class SeriesDataWriter : AbstractJsonDataWriter
     {
         private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
-        private bool _seriesArrayStarted = false;
+        private bool _seriesArrayStarted;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SeriesDataWriter" /> class.
@@ -331,7 +332,7 @@
 
         private void WriteJsonObs(IObservation obs, int idx)
         {
-            string seriesKey = idx.ToString();
+            string seriesKey = idx.ToString(CultureInfo.InvariantCulture);
             _log.Debug("['variable series key']");
             JsonGenerator.WriteArrayFieldStart(seriesKey);
 
