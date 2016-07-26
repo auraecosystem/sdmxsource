@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="encoding">
         ///     The output stream.
         /// </param>
-        public StructureWriterEngineJson(Stream outputStream, SdmxStructureJsonFormat sdmxStructureJsonFormat)//ITranslator translator, Encoding encoding
+        public StructureWriterEngineJson(Stream outputStream, SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             if (outputStream == null)
             {
@@ -481,30 +481,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 {
                     _jsonGenerator.WriteStringField("structureUrl", maintainableObject.StructureUrl.ToString());
                 }
-            }
-        }
-
-        /// <summary>
-        /// Not needed for the time being, but coulb be used to write Categorisation
-        /// </summary>
-        /// <param name="categorisation">The Categorisation to write.</param>
-        private void WriteCategorisation(ICategorisationObject categorisation)
-        {
-            if (categorisation != null)
-            {
-                _jsonGenerator.WriteObjectFieldStart(categorisation.Urn.ToString());
-
-                WriteIMaintainableObject(categorisation);
-
-                _jsonGenerator.WriteObjectFieldStart("source");
-                _jsonGenerator.WriteStringField("urn", categorisation.StructureReference.TargetUrn.ToString());
-                _jsonGenerator.WriteEndObject();
-
-                _jsonGenerator.WriteObjectFieldStart("target");
-                _jsonGenerator.WriteStringField("urn", categorisation.CategoryReference.TargetUrn.ToString());
-                _jsonGenerator.WriteEndObject();
-
-                _jsonGenerator.WriteEndObject();
             }
         }
 

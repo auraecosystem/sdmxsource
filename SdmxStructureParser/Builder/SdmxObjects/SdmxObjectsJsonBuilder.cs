@@ -498,7 +498,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             if (cat != null)
             {
                 CategoryMutableCore cmc = new CategoryMutableCore();
-                NameableObject nameableObject = ProcessItemMutableCore(cmc, cat);
+                ProcessItemMutableCore(cmc, cat);
+
                 JArray jaItems = (JArray)cat["items"];
                 JArray jaLinks = (JArray)cat["links"];
 
@@ -608,7 +609,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="itemMutableCore">Item to fill properties</param>
         /// <param name="item">Json Object data</param>
         /// <returns></returns>
-        private NameableObject ProcessItemMutableCore(ItemMutableCore itemMutableCore, JObject item)
+        private void ProcessItemMutableCore(ItemMutableCore itemMutableCore, JObject item)
         {
             NameableObject nameableObject = new NameableObject(item);
             if (item["annotations"] != null)
@@ -624,8 +625,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             itemMutableCore.AddDescription(locale, nameableObject.description);
             itemMutableCore.Uri = nameableObject.uri;
             itemMutableCore.Urn = nameableObject.urn;
-
-            return nameableObject;
         }
 
 
