@@ -101,6 +101,7 @@
     <Compile Include="ReportedAttributeSuperObjectTests.cs" />
     <Compile Include="TargetSuperObjectTests.cs" />
     <Compile Include="TestCodelistPerformance.cs" />
+    <Compile Include="TestContactObject.cs" />
     <Compile Include="TestDataQuery.cs" />
     <Compile Include="TestDSD.cs" />
     <Compile Include="TestHeaderImpl.cs" />
