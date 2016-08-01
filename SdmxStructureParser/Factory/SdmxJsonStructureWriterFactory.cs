@@ -37,7 +37,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     /// </summary>
     public class SdmxJsonStructureWriterFactory : IStructureWriterFactory
     {
-        IStructureWriterEngine IStructureWriterFactory.GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="structureFormat"></param>
+        /// <param name="streamWriter"></param>
+        /// <returns></returns>
+        public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
             if (structureFormat == null)
             {

@@ -31,12 +31,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     /// <summary>
     ///     SdmxStructureFormat class
     /// </summary>
-    public class SdmxStructureFormat : IStructureFormat
+    public class SdmxStructureFormat : AbstractSdmxStructureFormat, IStructureFormat
     {
-        /// <summary>
-        ///     The _structure format
-        /// </summary>
-        private readonly StructureOutputFormat _structureFormat;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
@@ -44,51 +40,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <param name="structureFormat">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
         public SdmxStructureFormat(StructureOutputFormat structureFormat)
+            : base(structureFormat)
         {
-            if (structureFormat == null)
-            {
-                throw new ArgumentException("STRUCTURE_OUTPUT_FORMAT can not be null");
-            }
-
-            this._structureFormat = structureFormat;
-        }
-
-        /// <summary>
-        ///     Gets a string representation of the format, that can be used for auditing and debugging purposes.
-        ///     <p />
-        ///     This is expected to return a not null response.
-        /// </summary>
-        public string FormatAsString
-        {
-            get
-            {
-                return this.ToString();
-            }
-        }
-
-        /// <summary>
-        ///     Gets the SDMX Structure Output Type that this interface is describing.
-        ///     If this is not describing an SDMX message then this will return null and the implementation class will be expected
-        ///     to expose additional methods
-        ///     to describe the output format
-        /// </summary>
-        public StructureOutputFormat SdmxOutputFormat
-        {
-            get
-            {
-                return this._structureFormat;
-            }
-        }
-
-        /// <summary>
-        ///     Returns a <see cref="System.String" /> that represents this instance.
-        /// </summary>
-        /// <returns>
-        ///     A <see cref="System.String" /> that represents this instance.
-        /// </returns>
-        public override string ToString()
-        {
-            return this._structureFormat.EnumType.ToString();
         }
     }
 }

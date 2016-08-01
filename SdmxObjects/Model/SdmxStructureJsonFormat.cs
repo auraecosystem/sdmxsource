@@ -26,11 +26,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     using System;
     using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Translator;
+
     /// <summary>
     ///     Sdmx Structure Format class for Json
     /// </summary>
-    public class SdmxStructureJsonFormat : SdmxStructureFormat
+    public class SdmxStructureJsonFormat : AbstractSdmxStructureFormat, IStructureFormat
     {
         /// <summary>
         /// Encoding used in the Json file
