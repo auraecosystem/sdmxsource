@@ -64,6 +64,7 @@
     <Compile Include="Manager\IdentifiableRetrievalManagerCore.cs" />
     <Compile Include="Manager\InMemoryRetrievalManager.cs" />
     <Compile Include="Manager\InMemorySdmxSuperObjectRetrievalManager.cs" />
+    <Compile Include="Manager\MutableWrapperSdmxObjectRetrievalManager.cs" />
     <Compile Include="Manager\RESTSdmxObjectRetrievalManager.cs" />
     <Compile Include="Manager\SdmxSuperObjectRetrievalManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestBaseSdmxObjectRetrievalManager.cs" />
     <Compile Include="TestCrossReferenceResolverEngine.cs" />
     <Compile Include="TestInMemoryRetrievalManager.cs" />
     <Compile Include="TestRESTSdmxObjectRetrievalManager.cs" />

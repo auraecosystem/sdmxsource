@@ -1445,12 +1445,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// The resolve children references.
         /// </summary>
-        /// <typeparam name="T">The maintainable type</typeparam>
         /// <param name="resolveFor">The set of references.</param>
         /// <param name="referencedBeans">The referenced objects.</param>
         /// <param name="returnStub">If true then a stub object will be returned</param>
         /// <exception cref="SdmxNotImplementedException">Cannot resolve children because CrossReferenceRetrievalManager is not set</exception>
-        private void ResolveChildren<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
+        private void ResolveChildren(IEnumerable<IMaintainableObject> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
         {
             _log.Info("Resolving Child Structures");
             if (this._crossReferenceRetrievalManager == null)
@@ -1458,7 +1457,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new SdmxNotImplementedException("Cannot resolve children because CrossReferenceRetrievalManager is not set");
             }
 
-            foreach (T currentMaintainable in resolveFor)
+            foreach (var currentMaintainable in resolveFor)
             {
                 _log.Debug("Resolving Children of " + currentMaintainable.Urn);
                 referencedBeans.AddIdentifiables(this._crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub));
@@ -1470,18 +1469,27 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// The resolve descendants references.
         /// </summary>
-        /// <typeparam name="T">The maintainable type</typeparam>
         /// <param name="resolveFor">The set of references.</param>
         /// <param name="referencedBeans">The referenced objects.</param>
         /// <param name="returnStub">If true then a stub object will be returned</param>
-        private void ResolveDescendants<T>(ISet<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
+        private void ResolveDescendants(ISet<IMaintainableObject> resolveFor, ISdmxObjects referencedBeans, bool returnStub)
         {
-            int numBeans = -2;
-            while (numBeans != resolveFor.Count)
+            // WARNING The following code was altered to fix an issue, present in the Java version. The issue was it was resolving the references twice in some cases.
+            // This had as result querying a database twice.
+            var resolveStack = new Stack<IMaintainableObject>(resolveFor);
+            while (resolveStack.Count > 0)
             {
-                numBeans = referencedBeans.GetAllMaintainables().Count;
-                this.ResolveChildren(resolveFor, referencedBeans, returnStub);
-                resolveFor = new HashSet<T>(referencedBeans.GetAllMaintainables().Cast<T>());
+                var currentPossibleParent = new HashSet<IMaintainableObject> { resolveStack.Pop() };
+                ISdmxObjects resolvedObjects = new SdmxObjectsImpl();
+                this.ResolveChildren(currentPossibleParent, resolvedObjects, returnStub);
+                foreach (var maintainableObject in resolvedObjects.GetAllMaintainables())
+                {
+                    if (!referencedBeans.GetMaintainables(maintainableObject.StructureType).Contains(maintainableObject))
+                    {
+                        resolveStack.Push(maintainableObject);
+                        referencedBeans.AddIdentifiable(maintainableObject);
+                    }
+                }
             }
 
             _log.Info(referencedBeans.GetAllMaintainables().Count + " descendants found");
