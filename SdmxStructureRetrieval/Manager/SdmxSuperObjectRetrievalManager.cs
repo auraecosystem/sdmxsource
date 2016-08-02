@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     /// Sdmx Super Object Retrieval Manager
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.BaseSdmxObjectRetrievalManager" />
-    public class SdmxSuperObjectRetrievalManager : BaseSdmxObjectRetrievalManager
+    public class SdmxSuperObjectRetrievalManager : ISdmxSuperObjectRetrievalManager
     {
         /// <summary>
         /// The sdmx object retrieval manager
@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainableRef.</param>
         /// <returns>The <see cref="ICategorisationSuperObject" />.</returns>
-        public ICategorisationSuperObject GetCategorySchemeSuperObject(IMaintainableRefObject maintainableRef)
+        public ICategorySchemeSuperObject GetCategorySchemeSuperObject(IMaintainableRefObject maintainableRef)
         {
             var superObjects = this.GetCategorySchemeSuperObjects(maintainableRef);
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 return null;
             }
 
-            return (ICategorisationSuperObject)SuperObjectRefUtil<ICategorySchemeSuperObject>.ResolveReference(superObjects, maintainableRef);
+            return (ICategorySchemeSuperObject)SuperObjectRefUtil<ICategorySchemeSuperObject>.ResolveReference(superObjects, maintainableRef);
         }
 
         /// <summary>
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>The <see cref="IProvisionAgreementSuperObject" />.</returns>
         public IProvisionAgreementSuperObject GetProvisionAgreementSuperObject(IMaintainableRefObject maintainableRef)
         {
-            var superObjects = this.GetProvisionAgreementSuperObjetcs(maintainableRef);
+            var superObjects = this.GetProvisionAgreementSuperObjects(maintainableRef);
 
             if (!ObjectUtil.ValidCollection(superObjects))
             {
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="maintainableRef">The maintainable reference.</param>
         /// <returns>The <see cref="ISet{IProvisionAgreementSuperObject}" />.</returns>
-        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperObjetcs(IMaintainableRefObject maintainableRef)
+        public ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperObjects(IMaintainableRefObject maintainableRef)
         {
             return this.GetSuperObjects(new StructureReferenceImpl(maintainableRef, SdmxStructureEnumType.ProvisionAgreement)).Provisions;
         }
