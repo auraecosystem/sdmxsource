@@ -50,6 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     /// <summary>
     ///     The data structure object core.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. This is a complex object and we need to be close to Java version")]
     [Serializable]
     public class DataStructureObjectCore : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
                                            IDataStructureObject
@@ -1194,8 +1195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Populate the <see cref="_componentIdToComponent" /> from <see cref="_dimensionList" />,
         ///     <see cref="_attributeList" /> and
-        ///     <see
-        ///         cref="_measureList" />
+        ///     <see cref="_measureList" />
         /// </summary>
         private void PopulateComponentDic()
         {

@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             this._id = mutableBean.Id;
             this.CopyTextTypes(this._name, mutableBean.Names);
-            this.CopyTextTypes(this._role, mutableBean.Names);
+            this.CopyTextTypes(this._role, mutableBean.Roles);
             this.CopyTextTypes(this._departments, mutableBean.Departments);
 
             if (mutableBean.Email != null)
