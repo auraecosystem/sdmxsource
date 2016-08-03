@@ -185,5 +185,23 @@ namespace Org.Sdmxsource.Util.Extensions
                 collection.Remove(item);
             }
         }
+
+        /// <summary>
+        /// Gets the duplicates.
+        /// </summary>
+        /// <typeparam name="T">The type of item</typeparam>
+        /// <param name="enumerable">The enumerable.</param>
+        /// <param name="comparer">The comparer.</param>
+        /// <returns>The duplicates</returns>
+        public static IEnumerable<T> GetDuplicates<T>(this IEnumerable<T> enumerable, IEqualityComparer<T> comparer)
+        {
+            if (enumerable == null)
+            {
+                throw new ArgumentNullException("enumerable");
+            }
+
+            ISet<T> hashSet = new HashSet<T>(comparer);
+            return enumerable.Where(arg => !hashSet.Add(arg));
+        }
     }
 }

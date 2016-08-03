@@ -485,23 +485,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            var urns = new HashSet<Uri>();
             if (this.Items != null)
             {
                 // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
-                IDictionary<ICode, HashSet<ICode>> parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
+                var parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
+
+                // Check for duplication
+                var duplicates = this.Items.Select(code => code.Id).GetDuplicates(StringComparer.Ordinal).FirstOrDefault();
+                if (duplicates != null)
+                {
+                    throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, this.Items.First(code => duplicates.Equals(code.Id)).Urn);
+                }
 
                 // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
                 this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
                 foreach (ICode code in this.Items)
                 {
-                    if (urns.Contains(code.Urn))
-                    {
-                        throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, code.Urn);
-                    }
-
-                    urns.Add(code.Urn);
-
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
                     {
                         ICode parentCode = GetCode(this._codeSet, code.ParentCode);

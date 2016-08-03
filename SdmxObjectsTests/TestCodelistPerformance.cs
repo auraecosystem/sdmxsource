@@ -36,6 +36,7 @@ namespace SdmxObjectsTests
     public class TestCodelistPerformance
     {
         [TestCase(10000)]
+        [TestCase(1000000)]
         public void TestMutableToImmutable(int size)
         {
             ICodelistMutableObject mutable = BuildMutable(size);
@@ -43,6 +44,7 @@ namespace SdmxObjectsTests
             stopwatch.Start();
             ICodelistObject immutableInstance = mutable.ImmutableInstance;
             stopwatch.Stop();
+            Trace.WriteLine(stopwatch.Elapsed);
             Assert.NotNull(immutableInstance);
             Assert.LessOrEqual(stopwatch.ElapsedMilliseconds, size >> 5);
         }
