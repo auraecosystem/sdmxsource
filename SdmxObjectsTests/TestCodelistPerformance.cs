@@ -23,14 +23,20 @@
 // -----------------------------------------------------------------------
 namespace SdmxObjectsTests
 {
+    using System;
+    using System.Collections.Generic;
     using System.Diagnostics;
     using System.Globalization;
+    using System.Linq;
 
     using NUnit.Framework;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
+    using Org.Sdmxsource.Util.Extensions;
 
     [TestFixture]
     public class TestCodelistPerformance
@@ -47,6 +53,79 @@ namespace SdmxObjectsTests
             Trace.WriteLine(stopwatch.Elapsed);
             Assert.NotNull(immutableInstance);
             Assert.LessOrEqual(stopwatch.ElapsedMilliseconds, size >> 5);
+        }
+
+        [Test]
+        public void TestDuplicateCode()
+        {
+            ICodelistMutableObject mutable = BuildMutable(10);
+            var codeMutableObject = mutable.Items[0];
+            mutable.AddItem(codeMutableObject);
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(mutable); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+        [Test]
+        public void TestInvalidParentingFirst()
+        {
+            ICodelistMutableObject codelistMutableObject = BuildMutable(10);
+
+            var dictionary = BuildDictionary(codelistMutableObject);
+
+            // create a cycle at the first item with parent
+            var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
+            var parent = codelistMutableObject.Items[dictionary.GetOrDefault(firstCodeWithParent.ParentCode)];
+            parent.ParentCode = firstCodeWithParent.Id;
+
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+        [Test]
+        public void TestInvalidParentingLast()
+        {
+            ICodelistMutableObject codelistMutableObject = BuildMutable(10);
+
+            var dictionary = BuildDictionary(codelistMutableObject);
+
+            // create a cycle at the first item with parent
+            var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
+            var parent = codelistMutableObject.Items[dictionary.GetOrDefault(lastCodeWithParent.ParentCode)];
+            parent.ParentCode = lastCodeWithParent.Id;
+
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+        [Test]
+        public void TestInvalidParentingFirstLast()
+        {
+            ICodelistMutableObject codelistMutableObject = BuildMutable(10);
+
+            var dictionary = BuildDictionary(codelistMutableObject);
+
+            // create a cycle at the first item with parent
+            var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
+            var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
+            var middleCode = codelistMutableObject.Items[5];
+            firstCodeWithParent.ParentCode = middleCode.Id;
+            middleCode.ParentCode = lastCodeWithParent.Id;
+            lastCodeWithParent.ParentCode = firstCodeWithParent.Id;
+
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+
+        private static Dictionary<string, int> BuildDictionary(ICodelistMutableObject codelistMutableObject)
+        {
+            var dictionary = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int index = 0; index < codelistMutableObject.Items.Count; index++)
+            {
+                var codeMutableObject = codelistMutableObject.Items[index];
+                dictionary.Add(codeMutableObject.Id, index);
+            }
+            return dictionary;
         }
 
         private static ICodelistMutableObject BuildMutable(int size)
