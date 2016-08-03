@@ -47,11 +47,30 @@ namespace SdmxSourceUtilTests
         /// The text.
         /// </param>
         [TestCase("en", "This is a test")]
+        [TestCase("fr-FR", "This is another test")]
         [TestCase("el", "Μια δοκιμή")]
         [TestCase("INVALID_LOCALE", "SHOULD FAIL", ExpectedException = typeof(SdmxSemmanticException))]
         public void Test(string locale, string text)
         {
             LocaleUtil.BuildLocalMap(new List<ITextTypeWrapper> { new TextTypeWrapperImpl(locale, text, null) });
+        }
+
+        /// <summary>
+        /// Tests the get string by default locale.
+        /// </summary>
+        [Test]
+        public void TestGetStringByDefaultLocale()
+        {
+            IDictionary<CultureInfo, string> locales = new Dictionary<CultureInfo, string>
+                                                           {
+                                                               { CultureInfo.GetCultureInfo("en"), "EN test" },
+                                                               { CultureInfo.GetCultureInfo("fr"), "FR test" },
+                                                               { CultureInfo.GetCultureInfo("fr-FR"), "fr-FR test" },
+                                                               { CultureInfo.GetCultureInfo("el-GR"), "el-GR test" },
+                                                           };
+            var stringByDefaultLocale = LocaleUtil.GetStringByDefaultLocale(locales);
+            Assert.NotNull(stringByDefaultLocale);
+            Assert.AreEqual(stringByDefaultLocale, "EN test");
         }
     }
 }

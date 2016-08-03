@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The locale util.
     /// </summary>
-    //// TODO Not used anywhere. Do we need this ?
     public class LocaleUtil
     {
         /// <summary>
@@ -113,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 string str;
                 if (localToStringMap.TryGetValue(currentLocale, out str))
                 {
-                    if (string.IsNullOrWhiteSpace(str))
+                    if (!string.IsNullOrWhiteSpace(str))
                     {
                         return str;
                     }

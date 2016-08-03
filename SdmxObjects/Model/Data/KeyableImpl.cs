@@ -478,9 +478,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             IKeyValue ret;
 
-            this._attributeMap.TryGetValue(concept, out ret);
+            if (this._attributeMap.TryGetValue(concept, out ret))
+            {
+                return ret;
+            }
 
-            return ret;
+            return null;
         }
 
         /// <summary>

@@ -1,0 +1,200 @@
+<message:Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/common" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure http://www.sdmx.org/docs/2_0/SDMXStructure.xsd http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message http://www.sdmx.org/docs/2_0/SDMXMessage.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message">
+  <Header xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message">
+    <ID>TEST</ID>
+    <Test>false</Test>
+    <Truncated>false</Truncated>
+    <Prepared>2016-06-17T07:57:20</Prepared>
+    <Sender id="OECD">
+      <Name xml:lang="en">Organisation for Economic Co-operation and Development</Name>
+      <Name xml:lang="fr">Organisation de coopération et de développement économiques</Name>
+    </Sender>
+  </Header>
+  <message:CodeLists>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_TIME" agencyID="OECD">
+      <Name xml:lang="en">Time</Name>
+      <Name xml:lang="fr">Temps</Name>
+      <Code value="2000">
+        <Description xml:lang="en">2000</Description>
+        <Description xml:lang="fr">2000</Description>
+      </Code>
+      <Code value="2001">
+        <Description xml:lang="en">2001</Description>
+        <Description xml:lang="fr">2001</Description>
+      </Code>
+      <Code value="2002">
+        <Description xml:lang="en">2002</Description>
+        <Description xml:lang="fr">2002</Description>
+      </Code>
+      <Code value="2003">
+        <Description xml:lang="en">2003</Description>
+        <Description xml:lang="fr">2003</Description>
+      </Code>
+      <Code value="2004">
+        <Description xml:lang="en">2004</Description>
+        <Description xml:lang="fr">2004</Description>
+      </Code>
+      <Code value="2005">
+        <Description xml:lang="en">2005</Description>
+        <Description xml:lang="fr">2005</Description>
+      </Code>
+      <Code value="2006">
+        <Description xml:lang="en">2006</Description>
+        <Description xml:lang="fr">2006</Description>
+      </Code>
+      <Code value="2007">
+        <Description xml:lang="en">2007</Description>
+        <Description xml:lang="fr">2007</Description>
+      </Code>
+      <Code value="2008">
+        <Description xml:lang="en">2008</Description>
+        <Description xml:lang="fr">2008</Description>
+      </Code>
+      <Code value="2009">
+        <Description xml:lang="en">2009</Description>
+        <Description xml:lang="fr">2009</Description>
+      </Code>
+    </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_LOCATION" agencyID="OECD">
+      <Name xml:lang="en">Country</Name>
+      <Name xml:lang="fr">Pays</Name>
+      <Code value="FRA">
+        <Description xml:lang="en">France</Description>
+        <Description xml:lang="fr">France</Description>
+      </Code>
+    </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_SUBJECT" agencyID="OECD">
+      <Name xml:lang="en">Subject</Name>
+      <Name xml:lang="fr">Sujet</Name>
+      <Code value="SUB1">
+        <Description xml:lang="en">Subject 1</Description>
+        <Description xml:lang="fr">Sujet 1</Description>
+      </Code>
+      <Code value="SUB2">
+        <Description xml:lang="en">Subject 2</Description>
+        <Description xml:lang="fr">Sujet 2</Description>
+      </Code>
+    </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_OBS_STATUS" agencyID="OECD">
+      <Name xml:lang="en">Observation Status</Name>
+      <Code value="B">
+        <Description xml:lang="en">Break</Description>
+      </Code>
+      <Code value="C">
+        <Description xml:lang="en">Non-publishable and confidential value</Description>
+      </Code>
+      <Code value="D">
+        <Description xml:lang="en">Difference in methodology</Description>
+      </Code>
+      <Code value="E">
+        <Description xml:lang="en">Estimated value</Description>
+      </Code>
+      <Code value="F">
+        <Description xml:lang="en">Forecast value</Description>
+      </Code>
+      <Code value="H">
+        <Description xml:lang="en">Missing value, holiday or weekend</Description>
+      </Code>
+      <Code value="S">
+        <Description xml:lang="en">Strike</Description>
+      </Code>
+      <Code value="Z">
+        <Description xml:lang="en">Absolute zero observation</Description>
+      </Code>
+      <Code value="I">
+        <Description xml:lang="en">Incomplete data</Description>
+      </Code>
+      <Code value="L">
+        <Description xml:lang="en">Missing value; data exist but were not collected</Description>
+      </Code>
+      <Code value="M">
+        <Description xml:lang="en">Missing value; data cannot exist</Description>
+      </Code>
+      <Code value="N">
+        <Description xml:lang="en">Non-publishable, but non-confidential value</Description>
+      </Code>
+      <Code value="P">
+        <Description xml:lang="en">Provisional value</Description>
+      </Code>
+      <Code value="R">
+        <Description xml:lang="en">Confidential statistical information due to identifiable</Description>
+      </Code>
+    </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_CURRENCY" agencyID="OECD">
+      <Name xml:lang="en">Curremcy</Name>
+      <Name xml:lang="fr">Devise</Name>
+      <Code value="EUR">
+        <Description xml:lang="en">Euro</Description>
+      </Code>
+      <Code value="USD">
+        <Description xml:lang="en">Dollar</Description>
+      </Code>
+      <Code value="HUF">
+        <Description xml:lang="en">Forint</Description>
+      </Code>
+    </CodeList>
+    <CodeList id="CL_GENERAL_DATASET_WITH_FLAG_TIME_FORMAT" agencyID="OECD">
+      <Name xml:lang="en">GENERAL_DATASET_WITH_FLAG_TIME_FORMAT codelist</Name>
+      <Code value="P1Y">
+        <Description xml:lang="en">Annual</Description>
+      </Code>
+      <Code value="P1M">
+        <Description xml:lang="en">Monthly</Description>
+      </Code>
+      <Code value="P3M">
+        <Description xml:lang="en">Quarterly</Description>
+      </Code>
+      <Code value="P6M">
+        <Description xml:lang="en">Half-yearly</Description>
+      </Code>
+      <Code value="P1D">
+        <Description xml:lang="en">Daily</Description>
+      </Code>
+    </CodeList>
+  </message:CodeLists>
+  <message:Concepts>
+    <Concept id="TIME" agencyID="OECD">
+      <Name xml:lang="en">Time</Name>
+      <Name xml:lang="fr">Temps</Name>
+    </Concept>
+    <Concept id="LOCATION" agencyID="OECD">
+      <Name xml:lang="en">Country</Name>
+      <Name xml:lang="fr">Pays</Name>
+    </Concept>
+    <Concept id="SUBJECT" agencyID="OECD">
+      <Name xml:lang="en">Subject</Name>
+      <Name xml:lang="fr">Sujet</Name>
+    </Concept>
+    <Concept id="OBS_VALUE" agencyID="OECD">
+      <Name xml:lang="en">Observation Value</Name>
+    </Concept>
+    <Concept id="TIME_FORMAT" agencyID="OECD">
+      <Name xml:lang="en">Time Format</Name>
+    </Concept>
+    <Concept id="OBS_STATUS" agencyID="OECD">
+      <Name xml:lang="en">Observation Status</Name>
+    </Concept>
+    <Concept id="CURRENCY" agencyID="OECD">
+      <Name xml:lang="en">Currency</Name>
+      <Name xml:lang="fr">Devise</Name>
+    </Concept>
+  </message:Concepts>
+  <message:KeyFamilies>
+    <KeyFamily id="GENERAL_DATASET_WITH_FLAG" agencyID="OECD">
+      <Name xml:lang="en">General public dataset with Flag</Name>
+      <Name xml:lang="fr">Dataset general public avec Flag</Name>
+      <Description xml:lang="en">EN description</Description>
+      <Description xml:lang="fr">FR description</Description>
+      <Components>
+        <Dimension codelist="CL_GENERAL_DATASET_WITH_FLAG_LOCATION" conceptRef="LOCATION" />
+        <Dimension codelist="CL_GENERAL_DATASET_WITH_FLAG_SUBJECT" conceptRef="SUBJECT" />
+        <TimeDimension codelist="CL_GENERAL_DATASET_WITH_FLAG_TIME" conceptRef="TIME" />
+        <PrimaryMeasure conceptRef="OBS_VALUE">
+          <TextFormat textType="Double" />
+        </PrimaryMeasure>
+        <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_OBS_STATUS" conceptRef="OBS_STATUS" assignmentStatus="Conditional" attachmentLevel="Observation" />
+        <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_CURRENCY" conceptRef="CURRENCY" assignmentStatus="Conditional" attachmentLevel="DataSet" />
+        <Attribute codelist="CL_GENERAL_DATASET_WITH_FLAG_TIME_FORMAT" conceptRef="TIME_FORMAT" assignmentStatus="Conditional" attachmentLevel="Series" isTimeFormat="true" />
+      </Components>
+    </KeyFamily>
+  </message:KeyFamilies>
+</message:Structure>
