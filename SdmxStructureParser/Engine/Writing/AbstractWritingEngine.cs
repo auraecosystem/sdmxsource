@@ -208,6 +208,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
         ///     Build the XSD generated class objects from the specified <paramref name="beans" />
         /// </summary>
         /// <param name="beans">
@@ -217,6 +226,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         ///     the XSD generated class objects from the specified <paramref name="beans" />
         /// </returns>
         protected internal abstract XTypedElement Build(ISdmxObjects beans);
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool managed)
+        {
+        }
 
         /// <summary>
         ///     Write the <paramref name="message" /> using <paramref name="xmlWriter" />

@@ -24,6 +24,8 @@
 namespace SdmxStructureParserTests
 {
     using System;
+    using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
     using System.Xml;
@@ -57,6 +59,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
@@ -582,7 +585,5 @@ namespace SdmxStructureParserTests
 
             Assert.AreEqual(objects.GetAllMaintainables().Count, objects2.GetAllMaintainables().Count);
         }
-
-
     }
 }

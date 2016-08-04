@@ -54,6 +54,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     public class StructureWriterV2 : StructureWriterBaseV2, IStructureWriterEngine
     {
         /// <summary>
+        ///     The _close XML writer
+        /// </summary>
+        private readonly bool _closeXmlWriter;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="StructureWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
@@ -98,6 +103,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "stream");
             }
+
+            this._closeXmlWriter = true;
         }
 
         /// <summary>
@@ -235,6 +242,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             this.WriteStructure(sdmxObjects.MutableObjects, sdmxObjects.Header);
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected override void Dispose(bool managed)
+        {
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
     }
 }

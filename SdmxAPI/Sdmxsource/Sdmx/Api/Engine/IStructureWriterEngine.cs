@@ -25,6 +25,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
     #region Using directives
 
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
@@ -35,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     ///     <p />
     ///     The location and format that the structures are written to and in, are implementation dependent.
     /// </summary>
-    public interface IStructureWriterEngine
+    public interface IStructureWriterEngine : IDisposable
     {
         /// <summary>
         ///     Writes the @maintainableObject out to the output location in the format specified by the implementation

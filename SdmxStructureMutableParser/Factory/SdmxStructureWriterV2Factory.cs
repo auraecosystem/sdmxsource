@@ -82,6 +82,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         /// </returns>
         /// <exception cref="ArgumentException">Cannot write to stream.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="structureFormat"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Reliability", "CA2000:Dispose objects before losing scope", Justification = "False warning. Method returns IDisposable")]
         public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
             if (structureFormat == null)
@@ -128,6 +129,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Reliability", "CA2000:Dispose objects before losing scope", Justification = "False warning. Methods returns the IDisposable")]
                 {
                     return new RegistryInterfaceWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
                 }

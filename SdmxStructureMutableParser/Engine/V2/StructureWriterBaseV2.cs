@@ -128,6 +128,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #region Methods
 
         /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+        }
+
+        /// <summary>
         ///     Set the top element namespace prefix
         /// </summary>
         /// <param name="namespaceUri">
@@ -298,6 +306,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             this.TryWriteAttribute(AttributeNameTable.pattern, textFormat.Pattern);
             this.WriteEndElement();
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool managed)
+        {
         }
 
         /// <summary>

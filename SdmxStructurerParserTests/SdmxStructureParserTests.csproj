@@ -75,6 +75,7 @@
     <Compile Include="TestSdmxV20ToV21.cs" />
     <Compile Include="TestsQueryParsingManager.cs" />
     <Compile Include="TestStructureWorkspace.cs" />
+    <Compile Include="TestJsonStructureMessage.cs" />
     <Compile Include="TestStructureWritingManager.cs" />
     <Compile Include="TestSubmitStructureResponseBuilder.cs" />
     <Compile Include="Utils.cs" />

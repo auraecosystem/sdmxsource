@@ -200,5 +200,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                                   };
             this.WriteRegistryInterface(registry);
         }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected override void Dispose(bool managed)
+        {
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
+        }
     }
 }

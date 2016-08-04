@@ -1,0 +1,715 @@
+// -----------------------------------------------------------------------
+// <copyright file="SdmxObjectsJsonBuilder.cs" company="EUROSTAT">
+//   Date Created : 2016-07-21
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxStructureParser.
+//     SdmxStructureParser is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxStructureParser is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Globalization;
+    using Api.Builder;
+    using Api.Model.Mutable.Base;
+    using Api.Model.Objects.Base;
+    using Api.Model.Objects.Reference;
+    using Newtonsoft.Json.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Sdmx.SdmxObjects.Model;
+    using Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+    using Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+    using Sdmx.SdmxObjects.Model.Objects.Base;
+    using Util.Objects.Reference;
+
+    /// <summary>
+    ///     This is the Parser for Json Structure message.
+    ///     For the time being it handles Dataflow, AgencyScheme, CategoryScheme requests
+    /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Big number of SDMX v2.1 artefacts")]
+    public class SdmxObjectsJsonBuilder : AbstractSdmxObjectsBuilder, IBuilder<ISdmxObjects, JObject>
+    {
+        
+        private const string DataflowUrn = "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=";
+        private const string AgencySchemeUrn = "urn:sdmx:org.sdmx.infomodel.base.AgencyScheme=";
+        private const string CategorisationUrn = "urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=";
+        private const string CategorySchemeUrn = "urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=";
+
+        private string locale = "en";
+        private SdmxStructureJsonFormat _sdmxStructureJsonFormat;
+
+        /// <summary>
+        /// Main constructor based on a given SdmxStructureJsonFormat
+        /// </summary>
+        /// <param name="sdmxStructureJsonFormat">This parameter is used to get the default language and the Type of the Request</param>
+        public SdmxObjectsJsonBuilder(SdmxStructureJsonFormat sdmxStructureJsonFormat)
+        {
+            if (sdmxStructureJsonFormat == null)
+            {
+                throw new ArgumentNullException("sdmxStructureJsonFormat");
+            }
+
+            _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
+
+            locale = _sdmxStructureJsonFormat.Translator.SelectedLanguage.Name;
+        }
+        /// <summary>
+        ///     Build beans from Json Structure Document
+        /// </summary>
+        /// <param name="structuresDoc">
+        ///     The structures Doc.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="ISdmxObjects" />.
+        /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structuresDoc"/> is <see langword="null" />.</exception>
+        public ISdmxObjects Build(JObject structuresDoc)
+        {
+            if (structuresDoc == null)
+            {
+                throw new ArgumentNullException("structuresDoc");
+            }
+
+            JToken headerToken;
+            if (structuresDoc.TryGetValue("header", StringComparison.OrdinalIgnoreCase, out headerToken))
+            {
+                return this.Build(structuresDoc, ProcessHeader(headerToken), null);
+            }
+            else
+            {
+                return new SdmxObjectsImpl();
+            }
+        }
+
+
+        /// <summary>
+        ///     Process the header.
+        /// </summary>
+        /// <param name="baseHeaderType">
+        ///     The base header type.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IHeader" />.
+        /// </returns>
+        private IHeader ProcessHeader(JToken baseHeaderType)
+        {
+            string id = null;
+            DateTime? prepared = null;
+            DateTime? reportingBegin = null;
+            DateTime? reportingEnd = null;
+            IList<IParty> receiver = null;
+            IParty sender = null;
+            bool isTest = false;
+
+            IDictionary<string, string> additionalAttributes = null;
+            IList< IDatasetStructureReference > structures = null;
+            IStructureReference dataProviderReference = null;
+            DatasetAction datasetAction = null;
+            string datasetId = null;
+            DateTime? embargoDate = null;
+            DateTime? extracted = null;
+            IList<ITextTypeWrapper> name = null;
+            IList<ITextTypeWrapper> source = null;
+
+            if (baseHeaderType["id"] != null)
+            {
+                id = baseHeaderType.Value<string>("id");
+            }
+                
+            if (baseHeaderType["prepared"] != null)
+            {
+                prepared = baseHeaderType.Value<DateTime>("prepared");
+            }
+
+            if (baseHeaderType["receiver"] != null)
+            {
+                JArray jaReceiver = (JArray)baseHeaderType["receiver"];
+
+                if (jaReceiver.HasValues)
+                {
+                    List<ITextTypeWrapper> receiverName = new List<ITextTypeWrapper>();
+                    receiver = new List<IParty>();
+
+                    foreach (JObject joReceiver in jaReceiver)
+                    {
+                        if (joReceiver["name"] != null)
+                        {
+                            receiverName.Add(new TextTypeWrapperImpl(locale, joReceiver.Value<string>("name"), null));
+                        }
+
+                        receiver.Add(new PartyCore(receiverName, joReceiver.Value<string>("id"), new List<IContact>(), null));
+                    }
+                }
+            }
+
+            if (baseHeaderType["sender"] != null)
+            {
+                JObject joSender = (JObject)baseHeaderType["sender"];
+
+                if (joSender.HasValues)
+                {
+                    List<ITextTypeWrapper> senderName = null;
+                    if (joSender["name"] != null)
+                    {
+                        senderName = new List<ITextTypeWrapper> { new TextTypeWrapperImpl(locale, joSender.Value<string>("name"), null) };
+                    }
+
+                    sender = new PartyCore(senderName, joSender.Value<string>("id"), null, null);
+                }
+            }
+
+            if (baseHeaderType["reportingBegin"] != null)
+            {
+                reportingBegin = baseHeaderType.Value<DateTime>("reportingBegin");
+            }
+                
+
+            if (baseHeaderType["reportingEnd"] != null)
+            {
+                reportingEnd = baseHeaderType.Value<DateTime>("reportingEnd");
+            }
+
+            if (baseHeaderType["test"] != null)
+            {
+                isTest = baseHeaderType.Value<bool>("test");
+            }
+
+            return new HeaderImpl(additionalAttributes, structures, dataProviderReference, datasetAction, id, datasetId, embargoDate, extracted, prepared, reportingBegin, reportingEnd, name, source, receiver, sender, isTest);
+        }
+
+        /// <summary>
+        /// Build SDMX objects from v2.1 structures
+        /// </summary>
+        /// <param name="structures">The structures</param>
+        /// <param name="header">The header.</param>
+        /// <param name="action">The action.</param>
+        /// <returns>the container of all beans built</returns>
+        private ISdmxObjects Build(JObject structures, IHeader header, DatasetAction action)
+        {
+            var beans = new SdmxObjectsImpl(header, action);
+            JArray ressources = (JArray)structures["resources"];
+
+            if (ressources != null && ressources.Count > 0)
+            {
+                foreach (JObject currentType in ressources)
+                {
+                    switch (_sdmxStructureJsonFormat.RequestedStructureType)
+                    {
+                        case SdmxStructureEnumType.Dataflow:
+                            {
+                                this.ProcessDataflow(currentType, beans);
+                                break;
+                            }
+                        case SdmxStructureEnumType.CategoryScheme:
+                            {
+                                this.ProcessCategoryScheme(currentType, beans);
+                                break;
+                            }
+                        case SdmxStructureEnumType.AgencyScheme:
+                            {
+                                this.ProcessAgencyScheme(currentType, beans);
+                                break;
+                            }
+                    }
+                }
+            }
+
+            foreach (JProperty jp in structures["references"])
+            {
+                if (jp.Name.StartsWith(AgencySchemeUrn, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.ProcessAgencyScheme((JObject)jp.Value, beans);
+                }
+
+                if (jp.Name.StartsWith(CategorisationUrn, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.ProcessCategorisations((JObject)jp.Value, beans);
+                }
+                    
+                if (jp.Name.StartsWith(CategorySchemeUrn, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.ProcessCategoryScheme((JObject)jp.Value, beans);
+                }
+                    
+                if (jp.Name.StartsWith(DataflowUrn, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.ProcessDataflow((JObject)jp.Value, beans);
+                }
+            }
+
+            return beans;
+        }
+
+        /// <summary>
+        /// Create Annotations based on the input Annotations
+        /// </summary>
+        /// <param name="jaAnnotations">JArray of Annotations</param>
+        /// <returns></returns>
+        private IList<IAnnotationMutableObject> GetAnnotations(JArray jaAnnotations)
+        {
+            if (jaAnnotations != null)
+            {
+                IList<IAnnotationMutableObject> annotationList = new List<IAnnotationMutableObject>();
+
+                foreach (JToken annotation in jaAnnotations)
+                {
+                    JObject joAnnotation = (JObject)annotation;
+                    IAnnotationMutableObject mutable = new AnnotationMutableCore();
+
+                    mutable.Title = joAnnotation.Value<string>("title");
+
+                    if (joAnnotation["text"] != null)
+                    {
+                        mutable.AddText(locale, joAnnotation.Value<string>("text"));
+                    }
+
+                    if (joAnnotation["type"] != null)
+                    {
+                        mutable.Type = joAnnotation.Value<string>("type");
+                    }
+
+                    if (joAnnotation["url"] != null)
+                    {
+                        mutable.Uri = new Uri(joAnnotation.Value<string>("url"));
+                    }
+
+                    annotationList.Add(mutable);
+                }
+
+                return annotationList;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///     Creates dataflows based on the input dataflows.
+        /// </summary>
+        /// <param name="dataflow">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add dataflows to beans
+        /// </param>
+        private void ProcessDataflow(JObject dataflow, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+
+            DataflowMutableCore dmc = new DataflowMutableCore();
+            Core core = ProcessMaintainableMutableObject(dmc, dataflow);
+
+            if (dataflow["structure"] != null)
+            {
+                JObject joDsd = (JObject)dataflow["structure"];
+
+                if (joDsd.HasValues && joDsd["urn"] != null)
+                {
+                    dmc.DataStructureRef = new StructureReferenceImpl(joDsd.Value<string>("urn"));
+                }
+            }
+
+            try
+            {
+                this.AddIfNotDuplicateURN(beans, urns, new DataflowObjectCore(dmc));
+            }
+            catch (Exception th)
+            {
+                throw new MaintainableObjectException(
+                    th,
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow),
+                    core.agencyID,
+                    core.nameable.id,
+                    core.version);
+            }
+        }
+
+        /// <summary>
+        /// Creates AgencyScheme based on the input Agency Scheme.
+        /// </summary>
+        /// <param name="agencyScheme">     - if null will not add anything to the beans container</param>
+        /// <param name="beans">     - to add AgencyScheme to beans</param>
+        private void ProcessAgencyScheme(JObject agencyScheme, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+
+            AgencySchemeMutableCore asmc = new AgencySchemeMutableCore();
+            Core core = ProcessMaintainableMutableObject(asmc, agencyScheme);
+
+            if (agencyScheme["items"] != null)
+            {
+                foreach (JObject item in ((JArray)agencyScheme["items"]))
+                {
+                    NameableObject nameable = new NameableObject(item);
+                    IAgencyMutableObject agency = new AgencyMutableCore();
+                    agency.Id = nameable.id;
+                    agency.AddName(locale, nameable.name);
+                    agency.AddDescription(locale, nameable.description);
+                    agency.Uri = nameable.uri;
+                    asmc.AddItem(agency);
+                }
+            }
+
+            try
+            {
+                this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(asmc));
+            }
+            catch (Exception th)
+            {
+                throw new MaintainableObjectException(
+                    th,
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme),
+                    core.agencyID,
+                    core.nameable.id,
+                    core.version);
+            }
+        }
+
+        /// <summary>
+        ///     Creates categorisations based on the input categorisation schemes
+        /// </summary>
+        /// <param name="categorisation">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add categorisations to
+        /// </param>
+        private void ProcessCategorisations(JObject categorisation, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            
+            if (categorisation != null)
+            {
+                CategorisationMutableCore cm = new CategorisationMutableCore();
+                Core core = ProcessMaintainableMutableObject(cm, categorisation);
+
+                if (categorisation["target"] != null)
+                {
+                    JObject joCatTarget = (JObject)categorisation["target"];
+
+                    if (joCatTarget.HasValues && joCatTarget["urn"] != null)
+                    {
+                        cm.CategoryReference = new StructureReferenceImpl(joCatTarget.Value<string>("urn"));
+                    }
+                }
+
+                if (categorisation["source"] != null)
+                {
+                    JObject joCatSource = (JObject)categorisation["source"];
+
+                    if (joCatSource.HasValues && joCatSource["urn"] != null)
+                    {
+                        cm.StructureReference = new StructureReferenceImpl(joCatSource.Value<string>("urn"));
+                    }
+                }
+
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategorisationObjectCore(cm));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation),
+                        core.agencyID,
+                        core.nameable.id,
+                        core.version);
+                }
+
+            }
+        }
+
+        /// <summary>
+        ///     Creates category schemes based on the input category schemes.
+        /// </summary>
+        /// <param name="catScheme">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add category schemes to
+        /// </param>
+        private void ProcessCategoryScheme(JObject catScheme, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            if (catScheme != null)
+            {
+                CategorySchemeMutableCore csmc = new CategorySchemeMutableCore();
+                Core core = ProcessMaintainableMutableObject(csmc, catScheme);
+                
+                if (catScheme["items"] != null)
+                {
+                    JArray categories = (JArray)catScheme["items"];
+                    foreach (JObject category in categories)
+                    {
+                        csmc.AddItem(ProcessCategory(category, beans));
+                    }
+                }
+                
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategorySchemeObjectCore(csmc));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme),
+                        core.agencyID,
+                        core.nameable.id,
+                        core.version);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Creates category based on the input category.
+        /// </summary>
+        /// <param name="cat">     - if null will not add anything to the beans container</param>
+        /// <param name="beans">     - if null will not add anything to the beans container</param>
+        /// <returns></returns>
+        private CategoryMutableCore ProcessCategory(JObject cat, ISdmxObjects beans)
+        {
+            if (cat != null)
+            {
+                CategoryMutableCore cmc = new CategoryMutableCore();
+                ProcessItemMutableCore(cmc, cat);
+
+                JArray jaItems = (JArray)cat["items"];
+                JArray jaLinks = (JArray)cat["links"];
+
+                if (jaLinks != null)
+                {
+                    foreach (JObject link in jaLinks)
+                    {
+                        ProcessLink(cmc, link, beans);
+                    }
+                }
+
+                if (jaItems != null)
+                {
+                    foreach (JObject subCat in jaItems)
+                    {
+                        cmc.AddItem(ProcessCategory(subCat, beans));
+                    }
+                }
+                    
+                return cmc;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Process the relationship link between a Category and a dataflow and create the Categorisation accordingly.
+        /// </summary>
+        /// <param name="targetCategory">The target Category</param>
+        /// <param name="link">The link</param>
+        /// <param name="beans">     - if null will not add anything to the beans container</param>
+        private void ProcessLink(CategoryMutableCore targetCategory, JObject link, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+
+            if (link != null && link.HasValues && link["href"] != null)
+            {
+                CategorisationMutableCore cm = new CategorisationMutableCore();
+                                
+                cm.CategoryReference = new StructureReferenceImpl(targetCategory.Urn.ToString());
+                cm.StructureReference = new StructureReferenceImpl(link.Value<string>("href"));
+                cm.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", cm.CategoryReference.GetHashCode(), cm.StructureReference.GetHashCode());
+                cm.AgencyId = cm.StructureReference.AgencyId;
+                
+                string name = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "Categorisation between: {0} and {1} {2}",
+                    cm.CategoryReference,
+                    cm.StructureReference.TargetReference.StructureType,
+                    cm.StructureReference.MaintainableReference);
+
+                cm.AddName(locale, name);
+
+                try
+                {
+                    this.AddIfNotDuplicateURN(beans, urns, new CategorisationObjectCore(cm));
+                }
+                catch (Exception th)
+                {
+                    throw new MaintainableObjectException(
+                        th,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation)
+                        , cm.AgencyId
+                        , cm.Id
+                        , "");
+                }
+
+            }
+        }
+
+        /// <summary>
+        /// Processing base object properties to be used by IMaintainableMutableObject such as Dataflow, Category Scheme, Agency Scheme, etc.
+        /// </summary>
+        /// <param name="mutableCore">IMaintainableMutableObject to fill the properties</param>
+        /// <param name="data">Json Object data</param>
+        /// <returns></returns>
+        private Core ProcessMaintainableMutableObject(IMaintainableMutableObject mutableCore, JObject data)
+        {
+            Core core = new Core(data);
+            mutableCore.AgencyId = core.agencyID;
+
+            if (data["annotations"] != null)
+            {
+                foreach (IAnnotationMutableObject annotation in GetAnnotations((JArray)data["annotations"]))
+                {
+                    mutableCore.AddAnnotation(annotation);
+                }
+            }
+
+            mutableCore.FinalStructure = TertiaryBool.ParseBoolean(core.isFinal);
+            mutableCore.Id = core.nameable.id;
+            mutableCore.AddName(locale, core.nameable.name);
+            mutableCore.AddDescription(locale, core.nameable.description);
+            mutableCore.StartDate = core.startDate;
+            mutableCore.EndDate = core.endDate;
+            mutableCore.Uri = core.nameable.uri;
+            mutableCore.Version = core.version;
+
+            return core;
+        }
+
+        /// <summary>
+        /// Process a base Item properties to be used by an ItemMutableCore such as a Category.
+        /// </summary>
+        /// <param name="itemMutableCore">Item to fill properties</param>
+        /// <param name="item">Json Object data</param>
+        /// <returns></returns>
+        private void ProcessItemMutableCore(ItemMutableCore itemMutableCore, JObject item)
+        {
+            NameableObject nameableObject = new NameableObject(item);
+            if (item["annotations"] != null)
+            {
+                foreach (IAnnotationMutableObject annotation in GetAnnotations((JArray)item["annotations"]))
+                {
+                    itemMutableCore.AddAnnotation(annotation);
+                }
+            }
+                
+            itemMutableCore.Id = nameableObject.id;
+            itemMutableCore.AddName(locale, nameableObject.name);
+            itemMutableCore.AddDescription(locale, nameableObject.description);
+            itemMutableCore.Uri = nameableObject.uri;
+            itemMutableCore.Urn = nameableObject.urn;
+        }
+
+
+        /// <summary>
+        /// Internal Base class to get the Identifiable Object properties
+        /// </summary>
+        private class IdentifiableObject
+        {
+            public string id = null;
+            public Uri urn = null;
+            public Uri uri = null;
+
+            public IdentifiableObject(JObject jo)
+            {
+                if (jo["id"] != null)
+                    id = jo.Value<string>("id");
+
+                if (jo["urn"] != null)
+                    urn = new Uri(jo.Value<string>("urn"));
+
+                if (jo["uri"] != null)
+                    uri = new Uri(jo.Value<string>("uri"));
+            }
+        }
+
+        /// <summary>
+        /// Internal class to get the Nameable Object properties
+        /// </summary>
+        private class NameableObject : IdentifiableObject
+        {
+            public string name = null;
+            public string description = null;
+
+            public NameableObject(JObject jo) :
+                base(jo)
+            {
+                if (jo["name"] != null)
+                    name = jo.Value<string>("name");
+
+                if (jo["description"] != null)
+                    description = jo.Value<string>("description");
+            }
+        }
+
+        /// <summary>
+        /// Internal class to get a core equivalent of an artefact.
+        /// </summary>
+        private class Core
+        {
+            public string agencyID = null;
+            public bool? isFinal = null;
+            public string version = null;
+            public NameableObject nameable = null;
+            public DateTime? startDate;
+            public DateTime? endDate;
+
+            public Core(JObject jo)
+            {
+                if (jo["agencyID"] != null)
+                {
+                    agencyID = jo.Value<string>("agencyID");
+                }
+                    
+                if (jo["isFinal"] != null)
+                {
+                    isFinal = jo.Value<bool>("isFinal");
+                }
+                    
+                if (jo["version"] != null)
+                {
+                    version = jo.Value<string>("version");
+                }
+                    
+                if (jo["validFrom"] != null)
+                {
+                    startDate = jo.Value<DateTime>("validFrom");
+                }
+                    
+                if (jo["validTo"] != null)
+                {
+                    endDate = jo.Value<DateTime>("validTo");
+                }
+
+                nameable = new NameableObject(jo);
+            }
+        }
+    }
+}

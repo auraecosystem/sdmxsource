@@ -21,7 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
+namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
     using System.IO;
@@ -91,6 +91,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         public void WriteStructures(ISdmxObjects beans)
         {
             this._ediParseManager.WriteToEdi(beans, this._outputStream);
+        }
+
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool managed)
+        {
         }
     }
 }

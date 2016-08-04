@@ -1,24 +1,25 @@
 <StyleCopSettings Version="105">
   <GlobalSettings>
     <CollectionProperty Name="RecognizedWords">
-      <Value>SDMX</Value>
-      <Value>metadataflow</Value>
-      <Value>Codelist</Value>
-      <Value>categorisation</Value>
-      <Value>categorised</Value>
-      <Value>categorisations</Value>
-      <Value>organisation</Value>
       <Value>annotable</Value>
       <Value>artefact</Value>
       <Value>artefacts</Value>
-      <Value>dataflows</Value>
+      <Value>categorisation</Value>
+      <Value>categorisations</Value>
+      <Value>categorised</Value>
+      <Value>categorising</Value>
+      <Value>Codelist</Value>
       <Value>codelists</Value>
+      <Value>dataflows</Value>
+      <Value>json</Value>
+      <Value>keyable</Value>
+      <Value>maintainables</Value>
+      <Value>metadataflow</Value>
       <Value>metadataflow</Value>
       <Value>metadataflows</Value>
-      <Value>categorising</Value>
-      <Value>maintainables</Value>
+      <Value>organisation</Value>
+      <Value>SDMX</Value>
       <Value>uncoded</Value>
-      <Value>keyable</Value>
     </CollectionProperty>
   </GlobalSettings>
   <Parsers>
@@ -36,24 +37,14 @@
   </Parsers>
   <Analyzers>
     <Analyzer AnalyzerId="StyleCop.CSharp.NamingRules">
-      <Rules>
-        <Rule Name="FieldNamesMustNotBeginWithUnderscore">
-          <RuleSettings>
-            <BooleanProperty Name="Enabled">False</BooleanProperty>
-          </RuleSettings>
-        </Rule>
-        <Rule Name="StaticReadonlyFieldsMustBeginWithUpperCaseLetter">
-          <RuleSettings>
-            <BooleanProperty Name="Enabled">False</BooleanProperty>
-          </RuleSettings>
-        </Rule>
-      </Rules>
       <AnalyzerSettings>
         <CollectionProperty Name="Hungarian">
+          <Value>ag</Value>
           <Value>db</Value>
+          <Value>js</Value>
+          <Value>or</Value>
           <Value>pc</Value>
           <Value>xs</Value>
-          <Value>or</Value>
         </CollectionProperty>
       </AnalyzerSettings>
     </Analyzer>

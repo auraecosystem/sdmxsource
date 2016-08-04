@@ -444,7 +444,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return SdmxSchemaEnumType.Ecv;
             }
 
-            using (Stream stream = sourceData.InputStream)
+            if (IsJson(sourceData))
+                return SdmxSchemaEnumType.Json;
+
+                using (Stream stream = sourceData.InputStream)
             {
                 try
                 {
@@ -663,6 +666,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             var str = new string(firstPortion);
             return str.ToUpperInvariant().StartsWith("UNA", StringComparison.Ordinal);
+        }
+
+        private static bool IsJson(IReadableDataLocation sourceData)
+        {
+            char[] firstPortion;
+            using (Stream stream = sourceData.InputStream)
+            using (TextReader br = new StreamReader(stream))
+            {
+                firstPortion = new char[100];
+                br.Read(firstPortion, 0, 100);
+            }
+
+            var str = new string(firstPortion);
+            return str.StartsWith("{", StringComparison.Ordinal) || str.StartsWith("[", StringComparison.Ordinal);
         }
     }
 }
