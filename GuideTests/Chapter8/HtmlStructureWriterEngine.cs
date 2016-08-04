@@ -56,6 +56,19 @@ namespace GuideTests.Chapter8
             Close();
         }
 
+        public void Dispose()
+        {
+           this.Dispose(true); 
+        }
+
+        protected virtual void Dispose(bool managed)
+        {
+            if (managed)
+            {
+                this._writer.Dispose();
+            }
+        }
+	
         private void Close()
         {
             this._writer.WriteLine("</table>");
