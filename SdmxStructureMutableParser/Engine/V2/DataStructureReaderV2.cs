@@ -65,17 +65,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private ICrossSectionalDataStructureMutableObject _currentDsd;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DataStructureReaderV2" /> class.
-        /// </summary>
-        /// <param name="namespaces">
-        ///     The namespaces.
-        /// </param>
-        public DataStructureReaderV2(SdmxNamespaces namespaces)
-            : this(namespaces, null)
-        {
-        }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DataStructureReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">The name spaces.</param>

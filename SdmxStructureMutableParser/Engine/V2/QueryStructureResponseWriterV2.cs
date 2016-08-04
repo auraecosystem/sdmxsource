@@ -80,10 +80,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             this.WriteStatusMessage(response.StatusMessage);
 
-            var structureWriter = new StructureWriterV2(this.SdmxMLWriter);
-            structureWriter.SetTopElementsNS(this.Namespaces.Registry);
-            structureWriter.ComponentRoleBuilder = this.ComponentRoleBuilder;
-            structureWriter.WriteStructure(response.Structure, null);
+            using (var structureWriter = new StructureWriterV2(this.SdmxMLWriter))
+            {
+                structureWriter.SetTopElementsNS(this.Namespaces.Registry);
+                structureWriter.ComponentRoleBuilder = this.ComponentRoleBuilder;
+                structureWriter.WriteStructure(response.Structure, null);
+            }
 
             this.WriteEndElement(); // </QueryStructureResponse>
         }

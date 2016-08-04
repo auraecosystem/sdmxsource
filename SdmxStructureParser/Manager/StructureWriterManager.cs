@@ -97,7 +97,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             Stream outputStream)
         {
             _log.Debug("Write Structure '" + sdmxObject + "' as " + outputFormat);
-            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructure(sdmxObject);
+            using (var structureWritingEngine = this.GetStructureWritingEngine(outputFormat, outputStream))
+            {
+                structureWritingEngine.WriteStructure(sdmxObject);
+            }
         }
 
         /// <summary>
