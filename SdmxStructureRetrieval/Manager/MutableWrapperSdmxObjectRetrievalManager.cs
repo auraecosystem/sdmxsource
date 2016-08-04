@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// Initializes a new instance of the <see cref="MutableWrapperSdmxObjectRetrievalManager" /> class.
         /// </summary>
         /// <param name="mutableObjectRetrievalManager">The mutable object retrieval manager.</param>
-        /// <param name="mutableStructureSearchManager">The mutable structure search manager (Optional).</param>
+        /// <param name="mutableStructureSearchManager">The mutable structure search manager (Optional). If set this will be used *only* for <see cref="GetMaintainables"/> (REST Query)</param>
         public MutableWrapperSdmxObjectRetrievalManager(ISdmxMutableObjectRetrievalManager mutableObjectRetrievalManager, IMutableStructureSearchManager mutableStructureSearchManager)
         {
             if (mutableObjectRetrievalManager == null)

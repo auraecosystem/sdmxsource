@@ -79,6 +79,24 @@ namespace SdmxObjectsTests
         /// Tests the invalid parenting first.
         /// </summary>
         [Test]
+        public void TestInvalidParent()
+        {
+            ICodelistMutableObject codelistMutableObject = BuildMutable(10);
+
+            var dictionary = BuildDictionary(codelistMutableObject);
+
+            // create a cycle at the first item with parent
+            var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
+            firstCodeWithParent.ParentCode = "DOES_NOT_EXIST";
+
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+        /// <summary>
+        /// Tests the invalid parenting first.
+        /// </summary>
+        [Test]
         public void TestInvalidParentingFirst()
         {
             ICodelistMutableObject codelistMutableObject = BuildMutable(10);
@@ -128,6 +146,26 @@ namespace SdmxObjectsTests
             firstCodeWithParent.ParentCode = middleCode.Id;
             middleCode.ParentCode = lastCodeWithParent.Id;
             lastCodeWithParent.ParentCode = firstCodeWithParent.Id;
+
+            TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
+            Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
+        }
+
+        /// <summary>
+        /// Tests the invalid parenting first last.
+        /// </summary>
+        [Test]
+        public void TestInvalidParentingLastFirst()
+        {
+            ICodelistMutableObject codelistMutableObject = BuildMutable(10);
+
+            // create a cycle at the first item with parent
+            var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
+            var lastCodeWithParent = codelistMutableObject.Items.Last(o => o.ParentCode != null);
+            var middleCode = codelistMutableObject.Items[5];
+            firstCodeWithParent.ParentCode = lastCodeWithParent.Id;
+            middleCode.ParentCode = firstCodeWithParent.Id;
+            lastCodeWithParent.ParentCode = middleCode.Id;
 
             TestDelegate testDelegate = () => { var codelist = new CodelistObjectCore(codelistMutableObject); };
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
