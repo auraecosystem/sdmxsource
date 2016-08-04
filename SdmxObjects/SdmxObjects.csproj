@@ -314,6 +314,8 @@
     <Compile Include="Model\Mutable\Registry\ReleaseCalendarMutableCore.cs" />
     <Compile Include="Model\Mutable\Registry\SubscriptionMutableCore.cs" />
     <Compile Include="Model\RegistrationInformationImpl.cs" />
+    <Compile Include="Model\AbstractSdmxStructureFormat.cs" />
+    <Compile Include="Model\SdmxStructureJsonFormat.cs" />
     <Compile Include="Model\SdmxStructureFormat.cs" />
     <Compile Include="Model\SubmissionResponse\SubmitRegistrationResponseImpl.cs" />
     <Compile Include="Model\SubmissionResponse\SubmitStructureResponseImpl.cs" />
