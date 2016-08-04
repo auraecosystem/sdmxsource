@@ -129,7 +129,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 }
 
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Reliability", "CA2000:Dispose objects before losing scope", Justification = "False warning. Methods returns the IDisposable")]
                 {
                     return new RegistryInterfaceWriterV2(sdmxXmlStructureV2Format.Writer) { ComponentRoleBuilder = this._componentRoleBuilder };
                 }
