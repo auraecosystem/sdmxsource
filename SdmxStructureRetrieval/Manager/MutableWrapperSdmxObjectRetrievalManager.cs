@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -44,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// Wraps a <see cref="ISdmxMutableObjectRetrievalManager"/>
@@ -57,12 +59,24 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         private readonly ISdmxMutableObjectRetrievalManager _mutableObjectRetrievalManager;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MutableWrapperSdmxObjectRetrievalManager"/> class.
+        /// The mutable structure search manager
+        /// </summary>
+        private readonly IMutableStructureSearchManager _mutableStructureSearchManager;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MutableWrapperSdmxObjectRetrievalManager" /> class.
         /// </summary>
         /// <param name="mutableObjectRetrievalManager">The mutable object retrieval manager.</param>
-        public MutableWrapperSdmxObjectRetrievalManager(ISdmxMutableObjectRetrievalManager mutableObjectRetrievalManager)
+        /// <param name="mutableStructureSearchManager">The mutable structure search manager (Optional).</param>
+        public MutableWrapperSdmxObjectRetrievalManager(ISdmxMutableObjectRetrievalManager mutableObjectRetrievalManager, IMutableStructureSearchManager mutableStructureSearchManager)
         {
+            if (mutableObjectRetrievalManager == null)
+            {
+                throw new ArgumentNullException("mutableObjectRetrievalManager");
+            }
+
             this._mutableObjectRetrievalManager = mutableObjectRetrievalManager;
+            this._mutableStructureSearchManager = mutableStructureSearchManager;
         }
 
         /// <summary>
@@ -591,6 +605,32 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 returnLatest,
                 returnStub);
             return new HashSet<IStructureSetObject>(mutableObjects.Select(o => o.ImmutableInstance));
+        }
+
+        /// <summary>
+        /// Get all the maintainable that match the <paramref name="restquery" />
+        /// </summary>
+        /// <param name="restquery">The REST structure query.</param>
+        /// <returns>
+        /// the maintainable that match the <paramref name="restquery" />
+        /// </returns>
+        public override ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
+        {
+            var mutableStructureSearchManager = this._mutableStructureSearchManager;
+            if (mutableStructureSearchManager != null)
+            {
+                var mutables = mutableStructureSearchManager.GetMaintainables(restquery);
+                if (mutables != null)
+                {
+                    return mutables.ImmutableObjects;
+                }
+            }
+            else
+            {
+                return base.GetMaintainables(restquery);
+            }
+
+            return null;
         }
     }
 }
