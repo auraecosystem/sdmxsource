@@ -26,21 +26,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Reflection;
     using System.Text;
-    using Api.Model.Header;
-    using Api.Model.Objects.Base;
-    using Api.Model.Objects.CategoryScheme;
-    using Api.Model.Objects.DataStructure;
-    using Api.Model.Objects.Reference;
+
     using log4net;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
-    using SdmxObjects.Model;
-    using Util.Date;
 
     /// <summary>
     ///     The Json structure writing engine for SDMX.
@@ -48,28 +50,36 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     public class StructureWriterEngineJson : IStructureWriterEngine
     {
         /// <summary>
-        /// The Json generator
+        /// The logger
         /// </summary>
-        private JsonGenerator _jsonGenerator;
+        private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// The Structure Json Format
+        /// The jSON generator
         /// </summary>
-        private SdmxStructureJsonFormat _sdmxStructureJsonFormat;
-        
-        /// <summary>
-        /// Th logger
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly JsonGenerator _jsonGenerator;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterEngineJson" /> class.
+        /// The Structure jSON Format
+        /// </summary>
+        private readonly SdmxStructureJsonFormat _sdmxStructureJsonFormat;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureWriterEngineJson"/> class.
         /// </summary>
         /// <param name="outputStream">
-        /// <param name="translator">
-        /// <param name="encoding">
-        ///     The output stream.
+        /// The output stream.
         /// </param>
+        /// <param name="sdmxStructureJsonFormat">
+        /// The SDMX structure JSON format.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// outputStream
+        /// or
+        /// translator
+        /// or
+        /// encoding
+        /// </exception>
         public StructureWriterEngineJson(Stream outputStream, SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             if (outputStream == null)
@@ -79,25 +89,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (sdmxStructureJsonFormat.Translator == null)
             {
-                throw new ArgumentNullException("translator");
-            }
-                
-            if (sdmxStructureJsonFormat.Encoding == null)
-            {
-                throw new ArgumentNullException("encoding");
+                throw new ArgumentException("translator");
             }
 
-            _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
-            _jsonGenerator.WriteStartObject(); //The container for the message
-            
-            _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
+            if (sdmxStructureJsonFormat.Encoding == null)
+            {
+                throw new ArgumentException("encoding");
+            }
+
+            this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
+            this._jsonGenerator.WriteStartObject(); // The container for the message
+
+            this._sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }
 
         /// <summary>
-        /// 
+        /// Writes the @maintainableObject out to the output location in the format specified by the implementation
         /// </summary>
-        /// <param name="maintainableObject"></param>
-        void IStructureWriterEngine.WriteStructure(IMaintainableObject maintainableObject)
+        /// <param name="maintainableObject">
+        /// The maintainableObject.
+        /// </param>
+        public void WriteStructure(IMaintainableObject maintainableObject)
         {
             throw new NotImplementedException();
         }
@@ -105,579 +117,114 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <summary>
         /// Write into Json format the sdmxObjects
         /// </summary>
-        /// <param name="sdmxObjects"></param>
-        void IStructureWriterEngine.WriteStructures(ISdmxObjects sdmxObjects)
+        /// <param name="sdmxObjects">
+        /// SDMX objects
+        /// </param>
+        public void WriteStructures(ISdmxObjects sdmxObjects)
         {
             if (sdmxObjects.Header != null)
-                WriteDocumentHeader(sdmxObjects.Header);
+            {
+                this.WriteDocumentHeader(sdmxObjects.Header);
+            }
 
             _log.Debug("{resources}");
-            _jsonGenerator.WriteArrayFieldStart("resources");
+            this._jsonGenerator.WriteArrayFieldStart("resources");
 
-            switch (_sdmxStructureJsonFormat.RequestedStructureType)
+            switch (this._sdmxStructureJsonFormat.RequestedStructureType)
             {
                 case SdmxStructureEnumType.Dataflow:
                     {
-                        foreach (IDataflowObject df in sdmxObjects.Dataflows)
+                        foreach (var df in sdmxObjects.Dataflows)
                         {
-                            WriteDataflow(df, false);
+                            this.WriteDataflow(df, false);
                         }
 
                         break;
                     }
+
                 case SdmxStructureEnumType.CategoryScheme:
                     {
-                        foreach (ICategorySchemeObject catSch in sdmxObjects.CategorySchemes)
+                        foreach (var catSch in sdmxObjects.CategorySchemes)
                         {
-                            WriteCategoryScheme(catSch, sdmxObjects.Categorisations, false);
+                            this.WriteCategoryScheme(catSch, sdmxObjects.Categorisations, false);
                         }
 
                         break;
                     }
+
                 case SdmxStructureEnumType.AgencyScheme:
                     {
-                        foreach (IAgencyScheme agSch in sdmxObjects.AgenciesSchemes)
+                        foreach (var agSch in sdmxObjects.AgenciesSchemes)
                         {
-                            WriteAgencyScheme(agSch, false);
+                            this.WriteAgencyScheme(agSch, false);
                         }
 
                         break;
                     }
             }
 
-            _jsonGenerator.WriteEndArray();
+            this._jsonGenerator.WriteEndArray();
             _log.Debug("{/resources}");
 
             _log.Debug("{references}");
-            _jsonGenerator.WriteObjectFieldStart("references");
+            this._jsonGenerator.WriteObjectFieldStart("references");
 
-            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.Dataflow)
+            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.Dataflow)
             {
-                foreach (IDataflowObject df in sdmxObjects.Dataflows)
+                foreach (var df in sdmxObjects.Dataflows)
                 {
-                    WriteDataflow(df, true);
+                    this.WriteDataflow(df, true);
                 }
             }
 
-            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.CategoryScheme)
+            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.CategoryScheme)
             {
-                foreach (ICategorySchemeObject catSch in sdmxObjects.CategorySchemes)
+                foreach (var catSch in sdmxObjects.CategorySchemes)
                 {
-                    WriteCategoryScheme(catSch, sdmxObjects.Categorisations, true);
+                    this.WriteCategoryScheme(catSch, sdmxObjects.Categorisations, true);
                 }
             }
 
-            //Categorisation has no meaning in the Data Discovery use case, SDMX-JSON doesn’t return that artefact but returns DataFlows directly 
-            //as children of Categories, resolving the relationship dynamically
+            // Categorisation has no meaning in the Data Discovery use case, SDMX-JSON doesn’t return that artefact but returns DataFlows directly 
+            // as children of Categories, resolving the relationship dynamically
             /*foreach (ICategorisationObject cat in sdmxObjects.Categorisations)
                 WriteCategorisation(cat);
              */
-
-            if (_sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.AgencyScheme)
+            if (this._sdmxStructureJsonFormat.RequestedStructureType != SdmxStructureEnumType.AgencyScheme)
             {
-                foreach (IAgencyScheme agSch in sdmxObjects.AgenciesSchemes)
+                foreach (var agSch in sdmxObjects.AgenciesSchemes)
                 {
-                    WriteAgencyScheme(agSch, true);
+                    this.WriteAgencyScheme(agSch, true);
                 }
             }
 
-            _jsonGenerator.WriteEndObject();
+            this._jsonGenerator.WriteEndObject();
             _log.Debug("{/references}");
 
-            _jsonGenerator.Flush();
-            _jsonGenerator.Close(); //Todo: We should Close on Dispose?
-        }
-
-        
-        /// <summary>
-        /// Write a dataflow
-        /// </summary>
-        /// <param name="dataflow">The object Dataflow</param>
-        /// <param name="IsReference">If true then it is considered as reference and the URN is to identified the Json Object</param>
-        private void WriteDataflow(IDataflowObject dataflow, bool IsReference)
-        {
-            if (IsReference)
-            {
-                _jsonGenerator.WriteObjectFieldStart(dataflow.Urn.ToString());
-            }
-            else
-            {
-                _jsonGenerator.WriteStartObject();
-            }
-                
-            WriteIMaintainableObject(dataflow);
-
-            //Write DSD Ref
-            _jsonGenerator.WriteObjectFieldStart("structure");
-            _jsonGenerator.WriteStringField("urn", dataflow.DataStructureRef.TargetUrn.ToString());
-            _jsonGenerator.WriteEndObject();
-
-            _jsonGenerator.WriteEndObject();
+            this._jsonGenerator.Flush();
+            this._jsonGenerator.Close(); // Todo: We should Close on Dispose?
         }
 
         /// <summary>
-        /// Write a list of Annotations.
-        /// </summary>
-        /// <param name="annotations">The Annotations to write.</param>
-        private void WriteAnnotations(IList<IAnnotation> annotations)
-        {
-            if (ObjectUtil.ValidCollection(annotations))
-            {
-                _jsonGenerator.WriteArrayFieldStart("annotations");
-
-                foreach (IAnnotation annotation in annotations)
-                {
-                    WriteAnnotation(annotation);
-                }
-
-                _jsonGenerator.WriteEndArray();
-            }
-        }
-
-        /// <summary>
-        /// Write an Annotation.
-        /// </summary>
-        /// <param name="annotation">The Annotation to write.</param>
-        private void WriteAnnotation(IAnnotation annotation)
-        {
-            _log.Debug("{}");
-            _jsonGenerator.WriteStartObject();
-
-            if (annotation.Id != null)
-            {
-                _jsonGenerator.WriteStringField("id", annotation.Id);
-            }
-
-            if (annotation.Title != null)
-            {
-                _jsonGenerator.WriteStringField("title", annotation.Title);
-            }
-
-            if (annotation.Type != null)
-            {
-                _jsonGenerator.WriteStringField("type", annotation.Type);
-            }
-
-            if (annotation.Uri != null)
-            {
-                _jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
-            }
-
-            if (annotation.Text.Count > 0)
-            {
-                _jsonGenerator.WriteStringField("text", _sdmxStructureJsonFormat.Translator.GetTranslation(annotation.Text));
-            }
-
-            _log.Debug("{/}");
-            _jsonGenerator.WriteEndObject();
-        }
-
-        /// <summary>
-        /// Write the Sender.
-        /// </summary>
-        /// <param name="sender">The Sender to write.</param>
-        private void WriteSender(IParty sender)
-        {
-            _log.Debug("{sender}");
-            _jsonGenerator.WriteObjectFieldStart("sender");
-
-            WriteParty(sender);
-
-            _log.Debug("{/sender}");
-            _jsonGenerator.WriteEndObject();
-        }
-
-        /// <summary>
-        /// Write the Receivers.
-        /// </summary>
-        /// <param name="receivers">The Receivers</param>
-        private void WriteReceivers(IList<IParty> receivers)
-        {
-            if (receivers == null || !ObjectUtil.ValidCollection(receivers))
-            {
-                // Do not write receiver since it's empty
-                return;
-            }
-
-            _log.Debug("{receiver}");
-
-            _jsonGenerator.WriteArrayFieldStart("receiver");
-
-            foreach (IParty receiver in receivers)
-            {
-                _jsonGenerator.WriteStartObject();
-                WriteParty(receiver);
-                _jsonGenerator.WriteEndObject();
-            }
-                
-            _log.Debug("{/receiver}");
-            _jsonGenerator.WriteEndArray();
-        }
-
-        /// <summary>
-        /// Write a Party.
-        /// </summary>
-        /// <param name="partyObject">The Party to write.</param>
-        private void WriteParty(IParty partyObject)
-        {
-            string senderId = "unknown";
-            string senderName = "unknown";
-
-            if (partyObject != null)
-            {
-                senderId = partyObject.Id;
-                if (ObjectUtil.ValidCollection(partyObject.Name))
-                {
-                    senderName = partyObject.Name[0].Value; //Todo: Why the first one only?
-                }
-
-                if (ObjectUtil.ValidCollection(partyObject.Contacts))
-                {
-                    _jsonGenerator.WriteArrayFieldStart("contacts");
-
-                    foreach (IContact contact in partyObject.Contacts)
-                    {
-                        WriteContact(contact);
-                    }
-
-                    _jsonGenerator.WriteEndArray();
-                }
-            }
-
-            _jsonGenerator.WriteStringField("id", senderId);
-            _jsonGenerator.WriteStringField("name", senderName);
-        }
-
-        /// <summary>
-        /// Write a Contact.
-        /// </summary>
-        /// <param name="contact">The Contact to write.</param>
-        private void WriteContact(IContact contact)
-        {
-            if (contact != null)
-            {
-                _jsonGenerator.WriteStartObject();
-                _log.Debug("{contact}");
-
-                if (contact.Id != null)
-                {
-                    _jsonGenerator.WriteStringField("id", contact.Id);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Name))
-                {
-                    _jsonGenerator.WriteStringField("name", contact.Name[0].Value);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Departments))
-                {
-                    _jsonGenerator.WriteStringField("department", contact.Departments[0].Value);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Role))
-                {
-                    _jsonGenerator.WriteStringField("role", contact.Role[0].Value);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Email))
-                {
-                    _jsonGenerator.WriteStringField("email", contact.Email[0]);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Fax))
-                {
-                    _jsonGenerator.WriteStringField("fax", contact.Fax[0]);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Telephone))
-                {
-                    _jsonGenerator.WriteStringField("telephone", contact.Telephone[0]);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.Uri))
-                {
-                    _jsonGenerator.WriteStringField("uri", contact.Uri[0]);
-                }
-                    
-                if (ObjectUtil.ValidCollection(contact.X400))
-                {
-                    _jsonGenerator.WriteStringField("x400", contact.X400[0]);
-                }
-
-                _log.Debug("{/contact}");
-                _jsonGenerator.WriteEndObject();
-            }
-        }
-
-        /// <summary>
-        /// Write a MaintainableObject as base for all Artefact.
-        /// </summary>
-        /// <param name="maintainableObject">The MaintainableObject to write.</param>
-        private void WriteIMaintainableObject(IMaintainableObject maintainableObject)
-        {
-            if (maintainableObject !=null)
-            {
-                //todo: What about? -> ServiceUrl
-
-                if (maintainableObject.Id != null)
-                {
-                    _jsonGenerator.WriteStringField("id", maintainableObject.Id);
-                }
-
-                if (maintainableObject.Name != null)
-                {
-                    _jsonGenerator.WriteStringField("name", _sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Names));
-                }
-                    
-                if (maintainableObject.Description != null)
-                {
-                    _jsonGenerator.WriteStringField("description", _sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Descriptions));
-                }
-
-                if (maintainableObject.AgencyId != null)
-                {
-                    _jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
-                }
-
-                if (maintainableObject.Version != null)
-                {
-                    _jsonGenerator.WriteStringField("version", maintainableObject.Version);
-                }
-                    
-                if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet())
-                {
-                    _jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
-                }
-
-                if (maintainableObject.Urn != null)
-                {
-                    _jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
-                }
-
-                if (maintainableObject.Uri != null)
-                {
-                    _jsonGenerator.WriteStringField("uri", maintainableObject.Uri.ToString());
-                }
-
-                WriteAnnotations(maintainableObject.Annotations);
-
-                if (maintainableObject.StartDate != null && maintainableObject.StartDate.Date.HasValue)
-                {
-                    _jsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(maintainableObject.StartDate.Date.Value, TimeFormatEnumType.DateTime));
-                }
-
-                if (maintainableObject.EndDate != null && maintainableObject.EndDate.Date.HasValue)
-                {
-                    _jsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
-                }
-                    
-
-                if(maintainableObject.IsExternalReference != null && maintainableObject.IsExternalReference.IsSet())
-                {
-                    _jsonGenerator.WriteBooleanField("IsExternalReference", maintainableObject.IsExternalReference.IsTrue);
-                }
-                    
-                if (maintainableObject.StructureUrl != null)
-                {
-                    _jsonGenerator.WriteStringField("structureUrl", maintainableObject.StructureUrl.ToString());
-                }
-            }
-        }
-
-        /// <summary>
-        /// Write a CategoryScheme.
-        /// </summary>
-        /// <param name="categoryScheme">The CategoryScheme to Write.</param>
-        /// <param name="categorisations">Categorisations will be inserted as Links into the Categories.</param>
-        /// <param name="IsReference">If true then it is considered as reference and the URN is to identified the Json Object</param>
-        private void WriteCategoryScheme(ICategorySchemeObject categoryScheme, ISet<ICategorisationObject> categorisations, bool IsReference)
-        {
-            if (categoryScheme != null)
-            {
-                if (IsReference)
-                {
-                    _jsonGenerator.WriteObjectFieldStart(categoryScheme.Urn.ToString());
-                }
-                    
-                else
-                {
-                    _jsonGenerator.WriteStartObject();
-                }
-
-                WriteIMaintainableObject(categoryScheme);
-                WriteCategories(categoryScheme.Items, categorisations);
-
-                _jsonGenerator.WriteEndObject();
-            }
-        }
-
-        /// <summary>
-        /// Write a list of Categories.
-        /// </summary>
-        /// <param name="categories">The Categories to write.</param>
-        /// <param name="categorisations">Categorisations will be inserted as Links into the Categories.</param>
-        private void WriteCategories(IList<ICategoryObject> categories, ISet<ICategorisationObject> categorisations)
-        {
-            if (categories != null)
-            {
-                _jsonGenerator.WriteArrayFieldStart("items");
-                foreach (ICategoryObject cat in categories)
-                {
-                    WriteCategory(cat, categorisations);
-                }
-
-                _jsonGenerator.WriteEndArray();
-            }
-        }
-
-        /// <summary>
-        /// Write a Category.
-        /// </summary>
-        /// <param name="category">The Category to write.</param>
-        /// <param name="categorisations">Categorisations will be inserted as Links into the Categories.</param>
-        private void WriteCategory(ICategoryObject category, ISet<ICategorisationObject> categorisations)
-        {
-            if (category != null)
-            {
-                _jsonGenerator.WriteStartObject();
-
-                if (category.Id != null)
-                {
-                    _jsonGenerator.WriteStringField("id", category.Id);
-                }
-
-                if (category.Name != null)
-                {
-                    _jsonGenerator.WriteStringField("name", _sdmxStructureJsonFormat.Translator.GetTranslation(category.Names));
-                }
-                    
-                if (category.Description != null)
-                {
-                    _jsonGenerator.WriteStringField("description", _sdmxStructureJsonFormat.Translator.GetTranslation(category.Descriptions));
-                }
-
-                if (category.Urn != null)
-                {
-                    _jsonGenerator.WriteStringField("urn", category.Urn.ToString());
-                }
-
-                if (category.Uri != null)
-                {
-                    _jsonGenerator.WriteStringField("uri", category.Uri.ToString());
-                }
-
-                WriteAnnotations(category.Annotations);
-
-                PopulatedCategorisations(category, categorisations);
-
-                if (category.Items.Count > 0)
-                {
-                    _jsonGenerator.WriteArrayFieldStart("items");
-
-                    foreach (ICategoryObject cat in category.Items)
-                    {
-                        WriteCategory(cat, categorisations);
-                    }
-                        
-                    _jsonGenerator.WriteEndArray();
-                }
-
-                _jsonGenerator.WriteEndObject();
-            }
-        }
-
-        /// <summary>
-        /// Write an AgencyScheme.
-        /// </summary>
-        /// <param name="agencyScheme">The AgencyScheme to write.</param>
-        /// <param name="IsReference">If true then it is considered as reference and the URN is to identified the Json Object</param>
-        private void WriteAgencyScheme(IAgencyScheme agencyScheme, bool IsReference)
-        {
-            if (agencyScheme != null)
-            {
-                if (IsReference)
-                {
-                    _jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
-                }
-                else
-                {
-                    _jsonGenerator.WriteStartObject();
-                }
-
-                WriteIMaintainableObject(agencyScheme);
-
-                if (agencyScheme.Items != null)
-                {
-                    WriteItems<IAgency>(agencyScheme.Items);
-                }
-
-                _jsonGenerator.WriteEndObject();
-            }
-        }
-
-        /// <summary>
-        /// Write a list of Items.
-        /// </summary>
-        /// <typeparam name="T">Type of the Item.</typeparam>
-        /// <param name="items">The Item to write.</param>
-        private void WriteItems<T>(IList<T> items)
-            where T : IItemObject
-        {
-            if (items.Count > 0)
-            {
-                _jsonGenerator.WriteArrayFieldStart("items");
-
-                foreach (T it in items)
-                {
-                    _jsonGenerator.WriteStartObject();
-
-                    if(it.Id != null)
-                    {
-                        _jsonGenerator.WriteStringField("id", it.Id);
-                    }
-                        
-                    if (it.Urn != null)
-                    {
-                        _jsonGenerator.WriteStringField("urn", it.Urn.ToString());
-                    }
-                        
-                    if (it.Name != null)
-                    {
-                        _jsonGenerator.WriteStringField("name", _sdmxStructureJsonFormat.Translator.GetTranslation(it.Names));
-                    }
-                        
-                    if (it.Description != null)
-                    {
-                        _jsonGenerator.WriteStringField("description", _sdmxStructureJsonFormat.Translator.GetTranslation(it.Descriptions));
-                    }
-
-                    WriteAnnotations(it.Annotations);
-
-                    _jsonGenerator.WriteEndObject();
-                }
-
-                _jsonGenerator.WriteEndArray();
-            }
-        }
-
-        /// <summary>
-        ///     Define Links inside Categories to Dataflow based on given Categorisation
+        /// Define Links inside Categories to Dataflow based on given Categorisation
         /// </summary>
         /// <param name="buildFrom">
-        ///     The source object (Category).
+        /// The source object (Category).
         /// </param>
         /// <param name="categorisations">
-        ///     The categorisations.
+        /// The categorisations.
         /// </param>
-        private void PopulatedCategorisations(IIdentifiableObject buildFrom,IEnumerable<ICategorisationObject> categorisations)
+        private void PopulatedCategorisations(
+            IIdentifiableObject buildFrom,
+            IEnumerable<ICategorisationObject> categorisations)
         {
             if (categorisations != null)
             {
-                List <DataflowRefType> dataflowRefTypes = new List<DataflowRefType>();
+                var dataflowRefTypes = new List<DataflowRefType>();
 
-                foreach (ICategorisationObject cat in categorisations)
+                foreach (var cat in categorisations)
                 {
-                    ICrossReference catRef = cat.CategoryReference;
+                    var catRef = cat.CategoryReference;
                     if (catRef.IsMatch(buildFrom))
                     {
                         switch (cat.StructureReference.TargetReference.EnumType)
@@ -686,18 +233,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                                 {
                                     var dataflowRefType = new DataflowRefType();
 
-                                    IMaintainableRefObject maintainableReference = cat.StructureReference.MaintainableReference;
-                                    string str1 = maintainableReference.AgencyId;
+                                    var maintainableReference = cat.StructureReference.MaintainableReference;
+                                    var str1 = maintainableReference.AgencyId;
                                     if (!string.IsNullOrWhiteSpace(str1))
+                                    {
                                         dataflowRefType.AgencyID = maintainableReference.AgencyId;
+                                    }
 
-                                    string str3 = maintainableReference.MaintainableId;
+                                    var str3 = maintainableReference.MaintainableId;
                                     if (!string.IsNullOrWhiteSpace(str3))
+                                    {
                                         dataflowRefType.DataflowID = maintainableReference.MaintainableId;
+                                    }
 
-                                    string str4 = maintainableReference.Version;
+                                    var str4 = maintainableReference.Version;
                                     if (!string.IsNullOrWhiteSpace(str4))
+                                    {
                                         dataflowRefType.Version = maintainableReference.Version;
+                                    }
 
                                     dataflowRefType.URN = cat.StructureReference.TargetUrn;
 
@@ -711,28 +264,338 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (dataflowRefTypes.Count > 0)
                 {
-                    //Todo: create a method for writting links !
-                    _jsonGenerator.WriteArrayFieldStart("links");
+                    // Todo: create a method for writting links !
+                    this._jsonGenerator.WriteArrayFieldStart("links");
 
-                    foreach (DataflowRefType drt in dataflowRefTypes)
+                    foreach (var drt in dataflowRefTypes)
                     {
-                        _jsonGenerator.WriteStartObject();
+                        this._jsonGenerator.WriteStartObject();
 
-                        _jsonGenerator.WriteStringField("href", drt.URN.ToString());
-                        _jsonGenerator.WriteStringField("rel", "dataflow");
+                        this._jsonGenerator.WriteStringField("href", drt.URN.ToString());
+                        this._jsonGenerator.WriteStringField("rel", "dataflow");
 
-                        _jsonGenerator.WriteEndObject();
+                        this._jsonGenerator.WriteEndObject();
                     }
 
-                    _jsonGenerator.WriteEndArray();
+                    this._jsonGenerator.WriteEndArray();
                 }
             }
         }
 
         /// <summary>
+        /// Write an AgencyScheme.
+        /// </summary>
+        /// <param name="agencyScheme">
+        /// The AgencyScheme to write.
+        /// </param>
+        /// <param name="isReference">
+        /// If true then it is considered as reference and the URN is to identified the Json Object
+        /// </param>
+        private void WriteAgencyScheme(IAgencyScheme agencyScheme, bool isReference)
+        {
+            if (agencyScheme != null)
+            {
+                if (isReference)
+                {
+                    this._jsonGenerator.WriteObjectFieldStart(agencyScheme.Urn.ToString());
+                }
+                else
+                {
+                    this._jsonGenerator.WriteStartObject();
+                }
+
+                this.WriteIMaintainableObject(agencyScheme);
+
+                if (agencyScheme.Items != null)
+                {
+                    this.WriteItems(agencyScheme.Items);
+                }
+
+                this._jsonGenerator.WriteEndObject();
+            }
+        }
+
+        /// <summary>
+        /// Write an Annotation.
+        /// </summary>
+        /// <param name="annotation">
+        /// The Annotation to write.
+        /// </param>
+        private void WriteAnnotation(IAnnotation annotation)
+        {
+            _log.Debug("{}");
+            this._jsonGenerator.WriteStartObject();
+
+            if (annotation.Id != null)
+            {
+                this._jsonGenerator.WriteStringField("id", annotation.Id);
+            }
+
+            if (annotation.Title != null)
+            {
+                this._jsonGenerator.WriteStringField("title", annotation.Title);
+            }
+
+            if (annotation.Type != null)
+            {
+                this._jsonGenerator.WriteStringField("type", annotation.Type);
+            }
+
+            if (annotation.Uri != null)
+            {
+                this._jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
+            }
+
+            if (annotation.Text.Count > 0)
+            {
+                this._jsonGenerator.WriteStringField(
+                    "text", this._sdmxStructureJsonFormat.Translator.GetTranslation(annotation.Text));
+            }
+
+            _log.Debug("{/}");
+            this._jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a list of Annotations.
+        /// </summary>
+        /// <param name="annotations">
+        /// The Annotations to write.
+        /// </param>
+        private void WriteAnnotations(IList<IAnnotation> annotations)
+        {
+            if (ObjectUtil.ValidCollection(annotations))
+            {
+                this._jsonGenerator.WriteArrayFieldStart("annotations");
+
+                foreach (var annotation in annotations)
+                {
+                    this.WriteAnnotation(annotation);
+                }
+
+                this._jsonGenerator.WriteEndArray();
+            }
+        }
+
+        /// <summary>
+        /// Write a list of Categories.
+        /// </summary>
+        /// <param name="categories">
+        /// The Categories to write.
+        /// </param>
+        /// <param name="categorisations">
+        /// Categorisations will be inserted as Links into the Categories.
+        /// </param>
+        private void WriteCategories(IList<ICategoryObject> categories, ISet<ICategorisationObject> categorisations)
+        {
+            if (categories != null)
+            {
+                this._jsonGenerator.WriteArrayFieldStart("items");
+                foreach (var cat in categories)
+                {
+                    this.WriteCategory(cat, categorisations);
+                }
+
+                this._jsonGenerator.WriteEndArray();
+            }
+        }
+
+        /// <summary>
+        /// Write a Category.
+        /// </summary>
+        /// <param name="category">
+        /// The Category to write.
+        /// </param>
+        /// <param name="categorisations">
+        /// Categorisations will be inserted as Links into the Categories.
+        /// </param>
+        private void WriteCategory(ICategoryObject category, ISet<ICategorisationObject> categorisations)
+        {
+            if (category != null)
+            {
+                this._jsonGenerator.WriteStartObject();
+
+                if (category.Id != null)
+                {
+                    this._jsonGenerator.WriteStringField("id", category.Id);
+                }
+
+                if (category.Name != null)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(category.Names));
+                }
+
+                if (category.Description != null)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(category.Descriptions));
+                }
+
+                if (category.Urn != null)
+                {
+                    this._jsonGenerator.WriteStringField("urn", category.Urn.ToString());
+                }
+
+                if (category.Uri != null)
+                {
+                    this._jsonGenerator.WriteStringField("uri", category.Uri.ToString());
+                }
+
+                this.WriteAnnotations(category.Annotations);
+
+                this.PopulatedCategorisations(category, categorisations);
+
+                if (category.Items.Count > 0)
+                {
+                    this._jsonGenerator.WriteArrayFieldStart("items");
+
+                    foreach (var cat in category.Items)
+                    {
+                        this.WriteCategory(cat, categorisations);
+                    }
+
+                    this._jsonGenerator.WriteEndArray();
+                }
+
+                this._jsonGenerator.WriteEndObject();
+            }
+        }
+
+        /// <summary>
+        /// Write a CategoryScheme.
+        /// </summary>
+        /// <param name="categoryScheme">
+        /// The CategoryScheme to Write.
+        /// </param>
+        /// <param name="categorisations">
+        /// Categorisations will be inserted as Links into the Categories.
+        /// </param>
+        /// <param name="isReference">
+        /// If true then it is considered as reference and the URN is to identified the Json Object
+        /// </param>
+        private void WriteCategoryScheme(
+            ICategorySchemeObject categoryScheme,
+            ISet<ICategorisationObject> categorisations,
+            bool isReference)
+        {
+            if (categoryScheme != null)
+            {
+                if (isReference)
+                {
+                    this._jsonGenerator.WriteObjectFieldStart(categoryScheme.Urn.ToString());
+                }
+                else
+                {
+                    this._jsonGenerator.WriteStartObject();
+                }
+
+                this.WriteIMaintainableObject(categoryScheme);
+                this.WriteCategories(categoryScheme.Items, categorisations);
+
+                this._jsonGenerator.WriteEndObject();
+            }
+        }
+
+        /// <summary>
+        /// Write a Contact.
+        /// </summary>
+        /// <param name="contact">
+        /// The Contact to write.
+        /// </param>
+        private void WriteContact(IContact contact)
+        {
+            if (contact != null)
+            {
+                this._jsonGenerator.WriteStartObject();
+                _log.Debug("{contact}");
+
+                if (contact.Id != null)
+                {
+                    this._jsonGenerator.WriteStringField("id", contact.Id);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Name))
+                {
+                    this._jsonGenerator.WriteStringField("name", contact.Name[0].Value);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Departments))
+                {
+                    this._jsonGenerator.WriteStringField("department", contact.Departments[0].Value);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Role))
+                {
+                    this._jsonGenerator.WriteStringField("role", contact.Role[0].Value);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Email))
+                {
+                    this._jsonGenerator.WriteStringField("email", contact.Email[0]);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Fax))
+                {
+                    this._jsonGenerator.WriteStringField("fax", contact.Fax[0]);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Telephone))
+                {
+                    this._jsonGenerator.WriteStringField("telephone", contact.Telephone[0]);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.Uri))
+                {
+                    this._jsonGenerator.WriteStringField("uri", contact.Uri[0]);
+                }
+
+                if (ObjectUtil.ValidCollection(contact.X400))
+                {
+                    this._jsonGenerator.WriteStringField("x400", contact.X400[0]);
+                }
+
+                _log.Debug("{/contact}");
+                this._jsonGenerator.WriteEndObject();
+            }
+        }
+
+        /// <summary>
+        /// Write a dataflow
+        /// </summary>
+        /// <param name="dataflow">
+        /// The object Dataflow
+        /// </param>
+        /// <param name="isReference">
+        /// If true then it is considered as reference and the URN is to identified the Json Object
+        /// </param>
+        private void WriteDataflow(IDataflowObject dataflow, bool isReference)
+        {
+            if (isReference)
+            {
+                this._jsonGenerator.WriteObjectFieldStart(dataflow.Urn.ToString());
+            }
+            else
+            {
+                this._jsonGenerator.WriteStartObject();
+            }
+
+            this.WriteIMaintainableObject(dataflow);
+
+            // Write DSD Ref
+            this._jsonGenerator.WriteObjectFieldStart("structure");
+            this._jsonGenerator.WriteStringField("urn", dataflow.DataStructureRef.TargetUrn.ToString());
+            this._jsonGenerator.WriteEndObject();
+
+            this._jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
         /// Write the document header
         /// </summary>
-        /// <param name="header">The Header to write.</param>
+        /// <param name="header">
+        /// The Header to write.
+        /// </param>
         private void WriteDocumentHeader(IHeader header)
         {
             string id;
@@ -743,7 +606,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 id = header.Id;
                 prepared = header.Prepared.GetValueOrDefault(DateTime.Now);
-                //there is no option for null DateTime in C#
+
+                // there is no option for null DateTime in C#
                 isTest = header.Test;
             }
             else
@@ -754,16 +618,234 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
 
             _log.Debug("{Header}");
-            _jsonGenerator.WriteObjectFieldStart("header");
-            _jsonGenerator.WriteStringField("id", id);
-            _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
-            _jsonGenerator.WriteBooleanField("test", isTest);
+            this._jsonGenerator.WriteObjectFieldStart("header");
+            this._jsonGenerator.WriteStringField("id", id);
+            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            this._jsonGenerator.WriteBooleanField("test", isTest);
 
-            WriteSender(header.Sender);
-            WriteReceivers(header.Receiver);
+            if (header != null)
+            {
+                this.WriteSender(header.Sender);
+                this.WriteReceivers(header.Receiver);
+            }
 
-            _jsonGenerator.WriteEndObject();
+            this._jsonGenerator.WriteEndObject();
             _log.Debug("{/Header}");
+        }
+
+        /// <summary>
+        /// Write a MaintainableObject as base for all Artefact.
+        /// </summary>
+        /// <param name="maintainableObject">
+        /// The MaintainableObject to write.
+        /// </param>
+        private void WriteIMaintainableObject(IMaintainableObject maintainableObject)
+        {
+            if (maintainableObject != null)
+            {
+                // todo: What about? -> ServiceUrl
+                if (maintainableObject.Id != null)
+                {
+                    this._jsonGenerator.WriteStringField("id", maintainableObject.Id);
+                }
+
+                if (maintainableObject.Name != null)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Names));
+                }
+
+                if (maintainableObject.Description != null)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(maintainableObject.Descriptions));
+                }
+
+                if (maintainableObject.AgencyId != null)
+                {
+                    this._jsonGenerator.WriteStringField("agencyID", maintainableObject.AgencyId);
+                }
+
+                if (maintainableObject.Version != null)
+                {
+                    this._jsonGenerator.WriteStringField("version", maintainableObject.Version);
+                }
+
+                if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet())
+                {
+                    this._jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
+                }
+
+                if (maintainableObject.Urn != null)
+                {
+                    this._jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
+                }
+
+                if (maintainableObject.Uri != null)
+                {
+                    this._jsonGenerator.WriteStringField("uri", maintainableObject.Uri.ToString());
+                }
+
+                this.WriteAnnotations(maintainableObject.Annotations);
+
+                if (maintainableObject.StartDate != null && maintainableObject.StartDate.Date.HasValue)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "validFrom",
+                        DateUtil.FormatDate(maintainableObject.StartDate.Date.Value, TimeFormatEnumType.DateTime));
+                }
+
+                if (maintainableObject.EndDate != null && maintainableObject.EndDate.Date.HasValue)
+                {
+                    this._jsonGenerator.WriteStringField(
+                        "validTo",
+                        DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
+                }
+
+                if (maintainableObject.IsExternalReference != null && maintainableObject.IsExternalReference.IsSet())
+                {
+                    this._jsonGenerator.WriteBooleanField(
+                        "IsExternalReference",
+                        maintainableObject.IsExternalReference.IsTrue);
+                }
+
+                if (maintainableObject.StructureUrl != null)
+                {
+                    this._jsonGenerator.WriteStringField("structureUrl", maintainableObject.StructureUrl.ToString());
+                }
+            }
+        }
+
+        /// <summary>
+        /// Write a list of Items.
+        /// </summary>
+        /// <typeparam name="T">
+        /// Type of the Item.
+        /// </typeparam>
+        /// <param name="items">
+        /// The Item to write.
+        /// </param>
+        private void WriteItems<T>(IList<T> items) where T : IItemObject
+        {
+            if (items.Count > 0)
+            {
+                this._jsonGenerator.WriteArrayFieldStart("items");
+
+                foreach (var it in items)
+                {
+                    this._jsonGenerator.WriteStartObject();
+
+                    if (it.Id != null)
+                    {
+                        this._jsonGenerator.WriteStringField("id", it.Id);
+                    }
+
+                    if (it.Urn != null)
+                    {
+                        this._jsonGenerator.WriteStringField("urn", it.Urn.ToString());
+                    }
+
+                    if (it.Name != null)
+                    {
+                        this._jsonGenerator.WriteStringField(
+                            "name", this._sdmxStructureJsonFormat.Translator.GetTranslation(it.Names));
+                    }
+
+                    if (it.Description != null)
+                    {
+                        this._jsonGenerator.WriteStringField(
+                            "description", this._sdmxStructureJsonFormat.Translator.GetTranslation(it.Descriptions));
+                    }
+
+                    this.WriteAnnotations(it.Annotations);
+
+                    this._jsonGenerator.WriteEndObject();
+                }
+
+                this._jsonGenerator.WriteEndArray();
+            }
+        }
+
+        /// <summary>
+        /// Write a Party.
+        /// </summary>
+        /// <param name="partyObject">
+        /// The Party to write.
+        /// </param>
+        private void WriteParty(IParty partyObject)
+        {
+            var senderId = "unknown";
+            var senderName = "unknown";
+
+            if (partyObject != null)
+            {
+                senderId = partyObject.Id;
+                if (ObjectUtil.ValidCollection(partyObject.Name))
+                {
+                    senderName = partyObject.Name[0].Value; // Todo: Why the first one only?
+                }
+
+                if (ObjectUtil.ValidCollection(partyObject.Contacts))
+                {
+                    this._jsonGenerator.WriteArrayFieldStart("contacts");
+
+                    foreach (var contact in partyObject.Contacts)
+                    {
+                        this.WriteContact(contact);
+                    }
+
+                    this._jsonGenerator.WriteEndArray();
+                }
+            }
+
+            this._jsonGenerator.WriteStringField("id", senderId);
+            this._jsonGenerator.WriteStringField("name", senderName);
+        }
+
+        /// <summary>
+        /// Write the Receivers.
+        /// </summary>
+        /// <param name="receivers">
+        /// The Receivers
+        /// </param>
+        private void WriteReceivers(IList<IParty> receivers)
+        {
+            if (receivers == null || !ObjectUtil.ValidCollection(receivers))
+            {
+                // Do not write receiver since it's empty
+                return;
+            }
+
+            _log.Debug("{receiver}");
+
+            this._jsonGenerator.WriteArrayFieldStart("receiver");
+
+            foreach (var receiver in receivers)
+            {
+                this._jsonGenerator.WriteStartObject();
+                this.WriteParty(receiver);
+                this._jsonGenerator.WriteEndObject();
+            }
+
+            _log.Debug("{/receiver}");
+            this._jsonGenerator.WriteEndArray();
+        }
+
+        /// <summary>
+        /// Write the Sender.
+        /// </summary>
+        /// <param name="sender">
+        /// The Sender to write.
+        /// </param>
+        private void WriteSender(IParty sender)
+        {
+            _log.Debug("{sender}");
+            this._jsonGenerator.WriteObjectFieldStart("sender");
+
+            this.WriteParty(sender);
+
+            _log.Debug("{/sender}");
+            this._jsonGenerator.WriteEndObject();
         }
     }
 }

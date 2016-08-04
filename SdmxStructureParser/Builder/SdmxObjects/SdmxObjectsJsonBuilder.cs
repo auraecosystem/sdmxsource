@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         {
             if (sdmxStructureJsonFormat == null)
             {
-                throw new ArgumentNullException("The given SdmxStructureJsonFormat is null.");
+                throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
             _sdmxStructureJsonFormat = sdmxStructureJsonFormat;

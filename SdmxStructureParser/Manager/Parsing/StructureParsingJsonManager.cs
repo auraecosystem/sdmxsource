@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util.Log;
     using SdmxObjects.Model;
+
     /// <summary>
     ///     The Json structure parsing manager implementation.
     /// </summary>

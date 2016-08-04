@@ -36,10 +36,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <summary>
         ///     The _structure format
         /// </summary>
-        protected readonly StructureOutputFormat structureFormat;
+        private readonly StructureOutputFormat _structureFormat;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
+        ///     Initializes a new instance of the <see cref="AbstractSdmxStructureFormat" /> class.
         /// </summary>
         /// <param name="structureFormat">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
                 throw new ArgumentException("STRUCTURE_OUTPUT_FORMAT can not be null");
             }
 
-            this.structureFormat = structureFormat;
+            this._structureFormat = structureFormat;
         }
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             get
             {
-                return this.structureFormat;
+                return this._structureFormat;
             }
         }
 
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </returns>
         public override string ToString()
         {
-            return this.structureFormat.EnumType.ToString();
+            return this._structureFormat.EnumType.ToString();
         }
     }
 }
