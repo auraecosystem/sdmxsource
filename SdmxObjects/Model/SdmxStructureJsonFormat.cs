@@ -52,7 +52,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
         /// </summary>
-        ////// <param name="structureFormat">The structure format.</param>
         /// <param name="encoding">The structure format.</param>
         /// <param name="requestedStructureType">The requested Structure Type.</param>
         /// <param name="translator">The structure format.</param>
