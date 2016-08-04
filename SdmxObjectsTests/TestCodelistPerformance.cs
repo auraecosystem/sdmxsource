@@ -38,11 +38,18 @@ namespace SdmxObjectsTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
     using Org.Sdmxsource.Util.Extensions;
 
+    /// <summary>
+    /// The test codelist performance.
+    /// </summary>
     [TestFixture]
     public class TestCodelistPerformance
     {
+        /// <summary>
+        /// Tests the mutable to immutable.
+        /// </summary>
+        /// <param name="size">The size.</param>
         [TestCase(10000)]
-        [TestCase(1000000)]
+        [TestCase(1000000, IgnoreReason = "Performance test")]
         public void TestMutableToImmutable(int size)
         {
             ICodelistMutableObject mutable = BuildMutable(size);
@@ -55,6 +62,9 @@ namespace SdmxObjectsTests
             Assert.LessOrEqual(stopwatch.ElapsedMilliseconds, size >> 5);
         }
 
+        /// <summary>
+        /// Tests the duplicate code.
+        /// </summary>
         [Test]
         public void TestDuplicateCode()
         {
@@ -65,6 +75,9 @@ namespace SdmxObjectsTests
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
         }
 
+        /// <summary>
+        /// Tests the invalid parenting first.
+        /// </summary>
         [Test]
         public void TestInvalidParentingFirst()
         {
@@ -81,6 +94,9 @@ namespace SdmxObjectsTests
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
         }
 
+        /// <summary>
+        /// Tests the invalid parenting last.
+        /// </summary>
         [Test]
         public void TestInvalidParentingLast()
         {
@@ -97,12 +113,13 @@ namespace SdmxObjectsTests
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
         }
 
+        /// <summary>
+        /// Tests the invalid parenting first last.
+        /// </summary>
         [Test]
         public void TestInvalidParentingFirstLast()
         {
             ICodelistMutableObject codelistMutableObject = BuildMutable(10);
-
-            var dictionary = BuildDictionary(codelistMutableObject);
 
             // create a cycle at the first item with parent
             var firstCodeWithParent = codelistMutableObject.Items.First(o => o.ParentCode != null);
@@ -116,7 +133,11 @@ namespace SdmxObjectsTests
             Assert.Throws<SdmxSemmanticException>(testDelegate, "Error");
         }
 
-
+        /// <summary>
+        /// Builds the dictionary.
+        /// </summary>
+        /// <param name="codelistMutableObject">The codelist mutable object.</param>
+        /// <returns>The dictionary for code id vs position</returns>
         private static Dictionary<string, int> BuildDictionary(ICodelistMutableObject codelistMutableObject)
         {
             var dictionary = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -125,9 +146,15 @@ namespace SdmxObjectsTests
                 var codeMutableObject = codelistMutableObject.Items[index];
                 dictionary.Add(codeMutableObject.Id, index);
             }
+
             return dictionary;
         }
 
+        /// <summary>
+        /// Builds the mutable.
+        /// </summary>
+        /// <param name="size">The size.</param>
+        /// <returns>The mutable codelist</returns>
         private static ICodelistMutableObject BuildMutable(int size)
         {
             var codelist = new CodelistMutableCore() { Id = "TEST", AgencyId = "TEST_AGENCY", Version = "1.0" };
