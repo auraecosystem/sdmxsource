@@ -47,7 +47,6 @@ using System.Runtime.InteropServices;
 // Major.Minor.Build.Revision
 // You can specify all the values or you can use the default the Revision and 
 // Build Numbers by using the '*' as shown below:
-[assembly: AssemblyVersion("1.1.0")]
+//// Version definition moved to VersionInfo.cs
 [assembly: CLSCompliant(true)]
 [assembly: NeutralResourcesLanguage("en")]
-[assembly: AssemblyFileVersion("1.1.0")]

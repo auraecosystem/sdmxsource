@@ -99,6 +99,9 @@
     <Compile Include="Model\Reader\IEdiStructureReader.cs" />
     <Compile Include="Model\Reader\IFileReader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+<Compile Include="..\VersionInfo.cs">
+  <Link>Properties\VersionInfo.cs</Link>
+</Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>
       <AutoGen>True</AutoGen>
