@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     Throws Validate exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="dataKeyType"/> is <see langword="null" />.</exception>
-        public ConstrainedDataKeyCore(DistinctKeyType dataKeyType, IConstraintDataKeySet parent)
+        public ConstrainedDataKeyCore(DataKeyType dataKeyType, IConstraintDataKeySet parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
         {
             if (dataKeyType == null)
@@ -105,7 +105,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             this._keyValues = new List<IKeyValue>();
 
-            foreach (DinstinctKeyValueType componentValueSet in dataKeyType.GetTypedKeyValue<DinstinctKeyValueType>())
+            foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<DataKeyValueType>())
+            {
+                string concept = componentValueSet.id;
+                if (componentValueSet.Value == null || componentValueSet.Value.Count < 1
+                    || componentValueSet.Value.Count > 1)
+                {
+                    throw new SdmxSemmanticException("KeyValue expected to contain a single value");
+                }
+
+                string valueren = componentValueSet.Value[0].TypedValue;
+                this._keyValues.Add(new KeyValueImpl(valueren, concept));
+            }
+
+            this.Validate();
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ConstrainedDataKeyCore" /> class.
+        /// </summary>
+        /// <param name="dataKeyType">
+        ///     The data key type.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataKeyType"/> is <see langword="null" />.</exception>
+        public ConstrainedDataKeyCore(MetadataKeyType dataKeyType, IConstraintDataKeySet parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
+        {
+            if (dataKeyType == null)
+            {
+                throw new ArgumentNullException("dataKeyType");
+            }
+
+            this._keyValues = new List<IKeyValue>();
+
+            foreach (var componentValueSet in dataKeyType.GetTypedKeyValue<MetadataKeyValueType>())
             {
                 string concept = componentValueSet.id;
                 if (componentValueSet.Value == null || componentValueSet.Value.Count < 1

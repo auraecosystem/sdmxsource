@@ -179,8 +179,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (ObjectUtil.ValidCollection(createdFrom.MetadataKeySet))
             {
-                var includedMetadataKeySet = new DataKeySetType();
-                var excludedMetadataKeySet = new DataKeySetType();
+                var includedMetadataKeySet = new MetadataKeySetType();
+                var excludedMetadataKeySet = new MetadataKeySetType();
 
                 this.PopulateMetadataKeySets(createdFrom.MetadataKeySet, includedMetadataKeySet, excludedMetadataKeySet);
 
@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (currentDataKeySet.isIncluded)
                 {
                     // INCLUDED
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    foreach (var currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {
@@ -347,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 else
                 {
                     // EXCLUDED
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    foreach (var currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {
@@ -371,15 +371,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="includedKeySet">The included key set.</param>
         /// <param name="excludedKeySet">The excluded key set.</param>
         private void PopulateMetadataKeySets(
-            IList<MetadataKeySetType> allKeys, 
-            DataKeySetType includedKeySet, 
-            DataKeySetType excludedKeySet)
+            IList<MetadataKeySetType> allKeys,
+            MetadataKeySetType includedKeySet,
+            MetadataKeySetType excludedKeySet)
         {
             foreach (MetadataKeySetType currentDataKeySet in allKeys)
             {
                 if (currentDataKeySet.isIncluded)
                 {
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    foreach (var currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
                 else
                 {
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    foreach (var currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {

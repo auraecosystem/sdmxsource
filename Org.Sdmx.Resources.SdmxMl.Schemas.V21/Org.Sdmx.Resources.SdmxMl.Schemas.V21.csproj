@@ -99,6 +99,7 @@
     <Compile Include="Structure\ComponentType.cs" />
     <Compile Include="Structure\ConceptRepresentation.cs" />
     <Compile Include="Structure\ConstraintRepresentationType.cs" />
+    <Compile Include="Structure\DataKeySetType.cs" />
     <Compile Include="Structure\DataSetRepresentationType.cs" />
     <Compile Include="Structure\DataStructureType.cs">
       <SubType>Code</SubType>
@@ -110,6 +111,8 @@
     <Compile Include="Structure\ItemSchemeMapType.cs" />
     <Compile Include="Structure\ItemType.cs" />
     <Compile Include="Structure\KeyDescriptorValuesRepresentationType.cs" />
+    <Compile Include="Structure\KeySetType.cs" />
+    <Compile Include="Structure\MetadataKeySetType.cs" />
     <Compile Include="Structure\MetadataStructureType.cs" />
     <Compile Include="Structure\ReportingYearStartDayRepresentationType.cs" />
     <Compile Include="Structure\ReportPeriodRepresentationType.cs" />

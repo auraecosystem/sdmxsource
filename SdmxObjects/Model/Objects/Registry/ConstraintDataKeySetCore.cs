@@ -99,9 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this._contstrainedKeys = new List<IConstrainedDataKey>();
-            if (dataKeySetType.Key != null)
+            var dataKeyTypes = dataKeySetType.Key;
+            if (dataKeyTypes != null)
             {
-                foreach (DistinctKeyType currentKey in dataKeySetType.Key)
+                foreach (var currentKey in dataKeyTypes)
                 {
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
@@ -125,9 +126,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new ArgumentNullException("keySetType");
             }
 
-            if (keySetType.Key != null)
+            var metadataKeyTypes = keySetType.Key;
+            if (metadataKeyTypes != null)
             {
-                foreach (DistinctKeyType currentKey in keySetType.Key)
+                foreach (var currentKey in metadataKeyTypes)
                 {
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))

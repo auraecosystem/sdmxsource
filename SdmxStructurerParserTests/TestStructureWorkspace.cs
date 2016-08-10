@@ -181,6 +181,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         [TestCase("tests/v21/Structure/AGENCIES+ESTAT+1.0.xml")]
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
+        [TestCase("tests/v21/Constraint_Sample1.xml")]
+        [TestCase("tests/v21/Constraint_Sample2.xml")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
