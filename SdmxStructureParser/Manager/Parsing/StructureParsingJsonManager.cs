@@ -26,7 +26,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.Collections.Generic;
     using log4net;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -48,11 +47,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureParsingManager));
 
         /// <summary>
-        ///     The external reference manager.
-        /// </summary>
-        private readonly IExternalReferenceManager _externalReferenceManager;
-
-        /// <summary>
         ///     The structure parser factory
         /// </summary>
         private readonly IList<IStructureParserFactory> _structureParserFactories;
@@ -70,12 +64,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             this._structureParserFactories = new List<IStructureParserFactory>
                                                  {
                                                      new SdmxJsonStructureParserFactory(
-                                                         MessageEnumType.Structure,
                                                          null,
                                                          sdmxStructureJsonFormat)
                                                  };
-
-            this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }
 
         /// <summary>

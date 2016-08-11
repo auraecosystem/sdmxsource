@@ -24,7 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System;
-    using System.Globalization;
     using System.IO;
     using System.Security;
     using System.Xml;
@@ -32,21 +31,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using log4net;
     using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.XmlHelper;
     using SdmxObjects.Model;
-    using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
 
     /// <summary>
     /// SdmxJsonStructureParserFactory class
@@ -58,11 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactory));
-
-        /// <summary>
-        ///     If set to a value other than <see cref="MessageEnumType.Null" />, this message type will be assumed for all input
-        /// </summary>
-        private readonly MessageEnumType _messageType;
 
         /// <summary>
         ///     The sdmx objects builder.
@@ -78,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
         /// </summary>
         public SdmxJsonStructureParserFactory()
-            : this(MessageEnumType.Null, null, null)
+            : this(null, null)
         {
         }
 
@@ -88,25 +75,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
         public SdmxJsonStructureParserFactory(
             SdmxObjectsJsonBuilder sdmxBeansJsonBuilder)
-            : this(
-                MessageEnumType.Null, 
-                sdmxBeansJsonBuilder,
-                null)
+            : this(sdmxBeansJsonBuilder, null)
         {
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
         /// </summary>
-        /// <param name="messageType">Type of the message.</param>
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
         /// <param name="sdmxStructureJsonFormat">The SDMX Structure Json Format.</param>
         public SdmxJsonStructureParserFactory(
-            MessageEnumType messageType, 
             SdmxObjectsJsonBuilder sdmxBeansJsonBuilder,
             SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
-            this._messageType = messageType;
             this._sdmxSchema = SdmxSchemaEnumType.Json;
             this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder ?? new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat);
            
