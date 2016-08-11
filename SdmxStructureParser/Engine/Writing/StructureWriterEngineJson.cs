@@ -87,14 +87,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("outputStream");
             }
 
-            if (sdmxStructureJsonFormat.Translator == null)
+            if (sdmxStructureJsonFormat == null)
             {
-                throw new ArgumentException("translator");
-            }
-
-            if (sdmxStructureJsonFormat.Encoding == null)
-            {
-                throw new ArgumentException("encoding");
+                throw new ArgumentException("sdmxStructureJsonFormat");
             }
 
             this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
@@ -122,6 +117,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
+            if(sdmxObjects == null)
+                throw new ArgumentNullException("sdmxObjects");
+
             if (sdmxObjects.Header != null)
             {
                 this.WriteDocumentHeader(sdmxObjects.Header);
@@ -222,7 +220,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (managed)
             {
-                // TODO dispose JsonGenerator and/or the StreamWriter
+                if (this._jsonGenerator != null)
+                    this._jsonGenerator.Close();
             }
         }
 
