@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                             "Schema Version " + schemaVersion);
                 }
 
-                this.schemaLocationWriter.WriteSchemaLocation(doc, schemaUri.ToArray());
+                this.schemaLocationWriter.WriteSchemaLocation(doc.Untyped, schemaUri.ToArray());
             }
         }
     }

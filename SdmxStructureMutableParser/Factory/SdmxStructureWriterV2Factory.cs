@@ -132,7 +132,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 {
                     if (this._writer != null)
                     {
-                        return new RegistryInterfaceWriterV2(this._writer) { ComponentRoleBuilder = this._componentRoleBuilder };
+                        return new RegistryInterfaceWriterV2(_writer) { ComponentRoleBuilder = this._componentRoleBuilder };
                     }
 
                     return new RegistryInterfaceWriterV2(streamWriter) { ComponentRoleBuilder = this._componentRoleBuilder };

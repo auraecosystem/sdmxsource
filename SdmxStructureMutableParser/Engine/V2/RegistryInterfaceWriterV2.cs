@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Structureparser;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
@@ -121,15 +124,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             this._registryInterface = registryInterface;
+
             this.WriteMessageTag(ElementNameTable.RegistryInterface);
 
             // print message header
             this.WriteMessageHeader(this._registryInterface.Header);
+            this.SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
 
             // write QueryStructureRequest
             if (this._registryInterface.QueryStructureRequest != null)
             {
                 var writer = new QueryStructureRequestWriterV2(this.SdmxMLWriter, this.Namespaces);
+                writer.ToolIndicator = ToolIndicator;
                 writer.Write(registryInterface);
             }
 
@@ -138,6 +144,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 var writer = new QueryStructureResponseWriterV2(this.SdmxMLWriter, this.Namespaces);
                 writer.ComponentRoleBuilder = this.ComponentRoleBuilder;
+                writer.ToolIndicator = ToolIndicator;
                 writer.Write(registryInterface);
             }
 

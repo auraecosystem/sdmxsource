@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Structureparser;
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
@@ -90,6 +93,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #endregion
 
         #region Properties
+
+        /// <summary>
+        /// Gets or sets the tool indicator.
+        /// </summary>
+        /// <value>
+        /// The tool indicator.
+        /// </value>
+        public IToolIndicator ToolIndicator { get; set; }
 
         /// <summary>
         /// Gets or sets the component role builder.

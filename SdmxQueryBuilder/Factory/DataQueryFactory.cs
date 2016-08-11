@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+using Org.Sdmxsource.Sdmx.Structureparser;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
     #region Using Directives
@@ -58,21 +62,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </summary>
         private readonly IHeader _defaultHeader;
 
+        private readonly IToolIndicator _toolIndicator;
+
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DataQueryFactory" /> class.
+        /// Initializes a new instance of the <see cref="DataQueryFactory" /> class.
         /// </summary>
         /// <param name="defaultHeader">The default header.</param>
-        public DataQueryFactory(IHeader defaultHeader)
+        /// <param name="toolIndicator">The tool indicator.</param>
+        public DataQueryFactory(IHeader defaultHeader, IToolIndicator toolIndicator)
         {
             //// TODO header factory.
             this._defaultHeader = defaultHeader;
+            _toolIndicator = toolIndicator;
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryFactory" /> class.
         /// </summary>
-        public DataQueryFactory()
+        public DataQueryFactory(IToolIndicator toolIndicator)
         {
+            _toolIndicator = toolIndicator;
             this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
         }
 
@@ -94,13 +103,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 
             if (format is QueryMessageV2Format)
             {
-                IDataQueryBuilder<XDocument> dataQueryBuilder = new XDocumentDataQueryBuilderV2(
+                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(this._toolIndicator,new XDocumentDataQueryBuilderV2(
                     this._defaultHeader, 
-                    new StructureHeaderXmlBuilder());
+                    new StructureHeaderXmlBuilder()));
                 return dataQueryBuilder as IDataQueryBuilder<T>;
             }
 
             return null;
+        }
+
+
+        public class CommentDataQueryBuilder : IDataQueryBuilder<XDocument>
+        {
+            private readonly IToolIndicator _toolIndicator;
+            private readonly IDataQueryBuilder<XDocument> _dataQueryBuilder;
+
+            /// <summary>
+            /// Initializes a new instance of the <see cref="T:System.Object"/> class.
+            /// </summary>
+            public CommentDataQueryBuilder(IToolIndicator toolIndicator, IDataQueryBuilder<XDocument> dataQueryBuilder)
+            {
+                _toolIndicator = toolIndicator;
+                this._dataQueryBuilder = dataQueryBuilder;
+            }
+
+            public XDocument BuildDataQuery(IDataQuery query)
+            {
+                var doc = this._dataQueryBuilder.BuildDataQuery(query);
+                XComment comm = new XComment(this._toolIndicator.GetComment());
+                doc.Root.FirstNode.AddBeforeSelf(comm);
+                return doc;
+            }
         }
     }
 }

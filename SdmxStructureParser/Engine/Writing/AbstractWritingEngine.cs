@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Xml.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
@@ -135,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public virtual void WriteStructures(ISdmxObjects beans)
         {
-            XTypedElement docV21 = this.Build(beans);
+            var docV21 = this.Build(beans);
             if (this._writer != null)
             {
                 Write(this._writer, docV21);
@@ -190,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <returns>
         ///     the XSD generated class objects from the specified <paramref name="beans" />
         /// </returns>
-        protected internal abstract XTypedElement Build(ISdmxObjects beans);
+        public abstract XNode Build(ISdmxObjects beans);
 
         /// <summary>
         ///     Write the <paramref name="message" /> using <paramref name="xmlWriter" />
@@ -201,19 +204,39 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="message">
         ///     The SDMX message
         /// </param>
-        private static void Write(XmlWriter xmlWriter, XTypedElement message)
+        private static void Write(XmlWriter xmlWriter, XNode message)
         {
             if (xmlWriter.WriteState == WriteState.Start)
             {
-                message.Untyped.Save(xmlWriter);
+                if (message.Document != null)
+                {
+                    message.Document.Save(xmlWriter);
+                }
+                else
+                {
+                    new XDocument(message).Save(xmlWriter);
+                }
             }
             else
             {
-                //// this is needed for NSI WS & SOAP. We get a XmlWriter where the document has already started with SOAP envelope
-                message.Untyped.WriteTo(xmlWriter);
+                //// this is needed for NSI WS & SOAP. We get a XmlWriter 
+                //// where the document has already started with SOAP envelope
+                var document = message as XDocument;
+                if (document != null)
+                {
+                    foreach (var node in document.Nodes())
+                    {
+                        node.WriteTo(xmlWriter);
+                    }
+                }
+                else
+                {
+                    message.WriteTo(xmlWriter);
+                }
             }
 
             xmlWriter.Flush();
         }
+
     }
 }

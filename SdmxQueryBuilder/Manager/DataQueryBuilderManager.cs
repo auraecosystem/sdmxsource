@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Structureparser;
+
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
     #region Using Directives
@@ -44,15 +48,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </summary>
         private readonly IDataQueryFactory[] _dataDataQueryFactory;
 
+        private IToolIndicator _toolIndicator;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryBuilderManager" /> class.
         /// </summary>
+        /// <param name="toolIndicator"></param>
         /// <param name="dataQueryFactory">The data query factory</param>
-        public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
+        public DataQueryBuilderManager(IToolIndicator toolIndicator, params IDataQueryFactory[] dataQueryFactory)
         {
+            _toolIndicator = toolIndicator;
             this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
-                                             : new IDataQueryFactory[] { new DataQueryFactory() };
+                                             : new IDataQueryFactory[] { new DataQueryFactory(this._toolIndicator) };
         }
 
         /// <summary>
