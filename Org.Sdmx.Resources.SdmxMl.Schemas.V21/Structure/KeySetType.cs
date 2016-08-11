@@ -37,16 +37,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 
     using Xml.Schema.Linq;
 
+    /// <summary>
+    /// <para>
+    /// KeySetType is an abstract base type for defining a collection of keys.
+    /// </para>
+    /// <para>
+    /// Regular expression: (Key+)
+    /// </para>
+    /// </summary>
+    /// <seealso cref="Xml.Schema.Linq.XTypedElement" />
+    /// <seealso cref="Xml.Schema.Linq.IXMetaData" />
     public partial class KeySetType
     {
-        
+        /// <summary>
+        /// The key list
+        /// </summary>
         private object _keyList;
 
         /// <summary>
         /// Gets the typed key.
         /// </summary>
         /// <typeparam name="TKey">The type of the key.</typeparam>
-        /// <returns></returns>
+        /// <returns>The typed Key</returns>
         public IList<TKey> GetTypedKey<TKey>() where TKey : DistinctKeyType
         {
             if (this._keyList == null)

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SubmitStructureRequest xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message SDMXMessage.xsd" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:foot="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <Header>
+               <ID>RI_2_1</ID>
+               <Test>true</Test>
+               <Prepared>2009-03-23</Prepared>
+               <Sender id="ESTAT"/>
+               <Receiver id="ECB"/>
+            </Header>
+            <SubmitStructureRequest action="Replace" externalDependencies="false">
+               <Structures xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+                  <Codelists>
+                     <Codelist id="CL_FREQ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IT1:CL_FREQ(1.0)" agencyID="IT1" version="1.11" isFinal="false">
+                        <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Periodicità</Name>
+                        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Frequency</Name>
+                        <Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).A">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">annuale</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">annual</Name>
+                        </Code>
+                        <Code id="B" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).B">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">business (non supportato)</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">business (not supported)</Name>
+                        </Code>
+                        <Code id="D" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).D">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">giornaliero</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">daily</Name>
+                        </Code>
+                        <Code id="E" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).E">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">event (non supportato)</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">event (not supported)</Name>
+                        </Code>
+                        <Code id="H" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).H">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">semestrale</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">half-yearly</Name>
+                        </Code>
+                        <Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).M">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">mensile</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">monthly</Name>
+                        </Code>
+                        <Code id="Q" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).Q">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">trimestrale</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">quarterly</Name>
+                        </Code>
+                        <Code id="W" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).W">
+                           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">settimanale</Name>
+                           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">weekly</Name>
+                        </Code>
+                     </Codelist>
+                  </Codelists>
+               </Structures>
+            </SubmitStructureRequest>
+         </SubmitStructureRequest>

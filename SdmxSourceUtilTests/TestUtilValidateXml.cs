@@ -181,9 +181,19 @@ namespace SdmxSourceUtilTests
         /// </param>
         [TestCase("tests/v21/demography.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-
+        [TestCase("tests/v21/Submit-Structure-Request.xml")]
         //// [TestCase("tests/v21/query_cl_all.xml")]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
+        [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
+        [TestCase("tests/v21/Structure/TEST_5+ESTAT+1.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v21/Structure/AGENCIES+ESTAT+1.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet_example.xml")]
+        [TestCase("tests/v21/Constraint_Sample1.xml")]
+        [TestCase("tests/v21/Constraint_Sample2.xml")]
         public void TestValidateXmlV21(string file)
         {
             using (FileStream stream = File.OpenRead(file))

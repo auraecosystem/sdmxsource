@@ -183,6 +183,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         [TestCase("tests/v21/Constraint_Sample1.xml")]
         [TestCase("tests/v21/Constraint_Sample2.xml")]
+        [TestCase("tests/v21/Submit-Structure-Request.xml", IgnoreReason = "Not yet supported")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -258,6 +259,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
+        [TestCase("tests/v21/Constraint_Sample1.xml")]
+        [TestCase("tests/v21/Constraint_Sample2.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -304,6 +307,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
+        [TestCase("tests/v21/Constraint_Sample1.xml")]
+        [TestCase("tests/v21/Constraint_Sample2.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
