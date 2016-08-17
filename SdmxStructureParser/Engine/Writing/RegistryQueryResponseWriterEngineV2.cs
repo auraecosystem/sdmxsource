@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
@@ -28,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System.Xml;
 
     using log4net;
-
+    using System.Xml.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
@@ -94,10 +97,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <returns>
         ///     the XSD generated class objects from the specified <paramref name="beans" />
         /// </returns>
-        protected internal override XTypedElement Build(ISdmxObjects beans)
+        public override XNode Build(ISdmxObjects beans)
         {
             _log.Info("Write structures as a SDMX 2.0 Registry response message");
-            return this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
+            return this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans).Untyped;
         }
     }
 }

@@ -21,6 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Util;
+
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
     using System;
@@ -70,6 +77,65 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
                 writer.WriteStartDocument();
                 writer.WriteNode(reader, false);
             }
+        }
+
+        /// <summary>
+        /// Extracts the SDMX message with comment.
+        /// </summary>
+        /// <param name="readableDataLocation"></param>
+        /// <param name="writer">The writer.</param>
+        /// <exception cref="System.ArgumentNullException">
+        /// input
+        /// or
+        /// writer
+        /// </exception>
+        public static void ExtractSdmxMessageWithComment(IReadableDataLocation readableDataLocation, XmlWriter writer)
+        {
+            if (readableDataLocation == null)
+            {
+                throw new ArgumentNullException("readableDataLocation");
+            }
+
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
+
+            using (var reader = XmlReader.Create(readableDataLocation.InputStream))
+            {
+                SdmxMessageUtil.FindSdmx(reader);
+                if (reader.EOF)
+                {
+                    return;
+                }
+
+                writer.WriteStartDocument();
+                var comment = GetComment(readableDataLocation.InputStream);
+                if (!string.IsNullOrEmpty(comment))
+                {
+                    writer.WriteComment(comment);
+                }
+                writer.WriteNode(reader, false);
+            }
+        }
+
+        private static string GetComment(Stream commentStream)
+        {
+            using (var reader = XmlReader.Create(commentStream))
+            {
+                while (reader.Read())
+                {
+                    switch (reader.NodeType)
+                    {
+                        case XmlNodeType.Comment:
+                            return reader.Value;
+
+                    }
+                }
+            }
+
+            return string.Empty;
         }
     }
 }

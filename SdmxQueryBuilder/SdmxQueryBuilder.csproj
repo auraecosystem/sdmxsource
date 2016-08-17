@@ -91,6 +91,7 @@
     <Compile Include="Builder\DataQueryBuilderRest.cs" />
     <Compile Include="Builder\StructureQueryBuilderRest.cs" />
     <Compile Include="Builder\XDocumentDataQueryBuilderV2.cs" />
+    <Compile Include="Factory\CommentDataQueryBuilder.cs" />
     <Compile Include="Factory\DataQueryFactory.cs" />
     <Compile Include="Factory\RestStructureQueryFactory.cs" />
     <Compile Include="Manager\DataQueryBuilderManager.cs" />

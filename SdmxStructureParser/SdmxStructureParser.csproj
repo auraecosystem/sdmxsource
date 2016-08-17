@@ -299,6 +299,7 @@
     <Compile Include="Engine\Writing\StructureWriterEngineV2.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineV21.cs" />
     <Compile Include="Factory\XmlBuilderFactoryV2.cs" />
+    <Compile Include="IToolIndicator.cs" />
     <Compile Include="Manager\ErrorWriterManager.cs" />
     <Compile Include="Manager\ExternalReferenceManager.cs" />
     <Compile Include="Manager\IExternalReferenceManager.cs" />
@@ -375,7 +376,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="packages.config" />
+    <None Include="packages.config">
+      <SubType>Designer</SubType>
+    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

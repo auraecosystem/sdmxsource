@@ -21,12 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
     using System.IO;
     using System.Xml;
-
+    using System.Xml.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
@@ -91,9 +94,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <returns>
         ///     the XSD generated class objects from the specified <paramref name="beans" />
         /// </returns>
-        protected internal override XTypedElement Build(ISdmxObjects beans)
+        public override XNode Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilder.Build(beans);
+            return this._structureXmlBuilder.Build(beans).Untyped;
         }
     }
 }

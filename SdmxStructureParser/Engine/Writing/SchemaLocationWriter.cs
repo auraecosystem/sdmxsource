@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="doc">The document.</param>
         /// <param name="namespaceUri">The namespace URI.</param>
         /// <exception cref="ArgumentNullException"><paramref name="doc"/> is <see langword="null" />.</exception>
-        public void WriteSchemaLocation(XTypedElement doc, string[] namespaceUri)
+        public void WriteSchemaLocation(XNode doc, string[] namespaceUri)
         {
             if (doc == null)
             {
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 concat = "\r\n";
             }
 
-            doc.Untyped.SetAttributeValue(
+            doc.Document.Root.SetAttributeValue(
                 XName.Get("http://www.w3.org/2001/XMLSchema-instance", "schemaLocation"), 
                 schemaLocation.ToString());
         }

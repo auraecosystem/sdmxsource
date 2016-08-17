@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
@@ -53,6 +54,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </remarks>
     public class StructureWriterV2 : StructureWriterBaseV2, IStructureWriterEngine
     {
+        
         /// <summary>
         ///     The _close XML writer
         /// </summary>
@@ -82,6 +84,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             : base(writer, namespaces)
         {
         }
+
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureWriterV2" /> class.
@@ -132,6 +135,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
                 // print message header
                 this.WriteMessageHeader(header);
+                if (ToolIndicator != null)
+                {
+                    SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
+                }
             }
 
             /*

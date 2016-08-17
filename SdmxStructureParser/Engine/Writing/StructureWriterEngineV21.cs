@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
@@ -31,8 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest;
-
-    using Xml.Schema.Linq;
+    using System.Xml.Linq;
 
     /// <summary>
     ///     The structure writing engine for SDMX v21.
@@ -102,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <returns>
         ///     the XSD generated class objects from the specified <paramref name="beans" />
         /// </returns>
-        protected internal override XTypedElement Build(ISdmxObjects beans)
+        public override XNode Build(ISdmxObjects beans)
         {
             if (beans == null)
             {
@@ -140,17 +142,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 return this._registrationXmlBuilderBean.BuildRegistryInterfaceDocument(
                     beans.Registrations, 
-                    DatasetActionEnumType.Append);
+                    DatasetActionEnumType.Append).Untyped;
             }
 
             if (hasSubscriptions)
             {
                 return this._submitSubscriptionBuilder.BuildRegistryInterfaceDocument(
                     beans.Subscriptions, 
-                    DatasetActionEnumType.Append);
+                    DatasetActionEnumType.Append).Untyped;
             }
 
-            return this._structureXmlBuilderBean.Build(beans);
+            return this._structureXmlBuilderBean.Build(beans).Untyped;
         }
     }
 }
