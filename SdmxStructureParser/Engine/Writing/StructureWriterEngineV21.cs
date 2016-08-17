@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Xml.Linq;
+
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
@@ -34,8 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest;
-
-    using Xml.Schema.Linq;
+    using System.Xml.Linq;
 
     /// <summary>
     ///     The structure writing engine for SDMX v21.

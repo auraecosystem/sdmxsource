@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-using Org.Sdmxsource.Sdmx.Structureparser;
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
@@ -39,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+    using Org.Sdmxsource.Sdmx.Structureparser;
 
     #endregion
 
@@ -62,6 +61,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </summary>
         private readonly IHeader _defaultHeader;
 
+        /// <summary>
+        /// The _tool indicator
+        /// </summary>
         private readonly IToolIndicator _toolIndicator;
 
         /// <summary>
@@ -83,6 +85,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             _toolIndicator = toolIndicator;
             this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryFactory"/> class.
+        /// </summary>
+        public DataQueryFactory()
+        {
         }
 
         /// <summary>
@@ -110,30 +119,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
             }
 
             return null;
-        }
-
-
-        public class CommentDataQueryBuilder : IDataQueryBuilder<XDocument>
-        {
-            private readonly IToolIndicator _toolIndicator;
-            private readonly IDataQueryBuilder<XDocument> _dataQueryBuilder;
-
-            /// <summary>
-            /// Initializes a new instance of the <see cref="T:System.Object"/> class.
-            /// </summary>
-            public CommentDataQueryBuilder(IToolIndicator toolIndicator, IDataQueryBuilder<XDocument> dataQueryBuilder)
-            {
-                _toolIndicator = toolIndicator;
-                this._dataQueryBuilder = dataQueryBuilder;
-            }
-
-            public XDocument BuildDataQuery(IDataQuery query)
-            {
-                var doc = this._dataQueryBuilder.BuildDataQuery(query);
-                XComment comm = new XComment(this._toolIndicator.GetComment());
-                doc.Root.FirstNode.AddBeforeSelf(comm);
-                return doc;
-            }
         }
     }
 }

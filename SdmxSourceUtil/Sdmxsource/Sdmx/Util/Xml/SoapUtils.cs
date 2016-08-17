@@ -25,6 +25,8 @@
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Util;
 
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
@@ -80,18 +82,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <summary>
         /// Extracts the SDMX message with comment.
         /// </summary>
-        /// <param name="input">The input.</param>
+        /// <param name="readableDataLocation"></param>
         /// <param name="writer">The writer.</param>
         /// <exception cref="System.ArgumentNullException">
         /// input
         /// or
         /// writer
         /// </exception>
-        public static void ExtractSdmxMessageWithComment(Stream input, XmlWriter writer)
+        public static void ExtractSdmxMessageWithComment(IReadableDataLocation readableDataLocation, XmlWriter writer)
         {
-            if (input == null)
+            if (readableDataLocation == null)
             {
-                throw new ArgumentNullException("input");
+                throw new ArgumentNullException("readableDataLocation");
             }
 
             if (writer == null)
@@ -100,13 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
             }
 
 
-            //we need to separately search the stream for the SDMX part and the comment
-            //so we transform the original stream into string and then back to two streams
-            var originalString = GetString(input);
-            var stream = GetStream(originalString);
-            var commentStream = GetStream(originalString);
-
-            using (var reader = XmlReader.Create(stream))
+            using (var reader = XmlReader.Create(readableDataLocation.InputStream))
             {
                 SdmxMessageUtil.FindSdmx(reader);
                 if (reader.EOF)
@@ -115,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
                 }
 
                 writer.WriteStartDocument();
-                var comment = GetComment(commentStream);
+                var comment = GetComment(readableDataLocation.InputStream);
                 if (!string.IsNullOrEmpty(comment))
                 {
                     writer.WriteComment(comment);
@@ -126,27 +122,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
 
         private static string GetComment(Stream commentStream)
         {
-            var xNode = XDocument.Load(commentStream).DescendantNodes().FirstOrDefault(x => x.NodeType == XmlNodeType.Comment);
-            if (xNode == null)
+            using (var reader = XmlReader.Create(commentStream))
             {
-                return string.Empty;
+                while (reader.Read())
+                {
+                    switch (reader.NodeType)
+                    {
+                        case XmlNodeType.Comment:
+                            return reader.Value;
+
+                    }
+                }
             }
-            var xComment = xNode as XComment;
-            var comment = xComment.Value;
-            return comment;
-        }
 
-        public static Stream GetStream(string input)
-        {
-            byte[] byteArray = Encoding.ASCII.GetBytes(input);
-            return new MemoryStream(byteArray);    
-        }
-
-        public static string GetString(Stream stream)
-        {
-            // convert stream to string
-            StreamReader reader = new StreamReader(stream);
-            return reader.ReadToEnd();
+            return string.Empty;
         }
     }
 }

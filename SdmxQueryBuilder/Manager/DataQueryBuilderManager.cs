@@ -22,8 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Header;
-using Org.Sdmxsource.Sdmx.Structureparser;
+
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
@@ -35,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Structureparser;
 
     #endregion
 
@@ -48,8 +48,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </summary>
         private readonly IDataQueryFactory[] _dataDataQueryFactory;
 
-        private IToolIndicator _toolIndicator;
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryBuilderManager" /> class.
         /// </summary>
@@ -57,10 +55,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(IToolIndicator toolIndicator, params IDataQueryFactory[] dataQueryFactory)
         {
-            _toolIndicator = toolIndicator;
             this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
                                              ? dataQueryFactory
-                                             : new IDataQueryFactory[] { new DataQueryFactory(this._toolIndicator) };
+                                             : new IDataQueryFactory[] { new DataQueryFactory(toolIndicator) };
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataQueryBuilderManager" /> class.
+        /// </summary>
+        /// <param name="dataQueryFactory">The data query factory</param>
+        public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
+        {
+            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)
+                                             ? dataQueryFactory
+                                             : new IDataQueryFactory[] { new DataQueryFactory() };
         }
 
         /// <summary>

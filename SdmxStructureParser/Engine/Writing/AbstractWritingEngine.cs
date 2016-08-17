@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Xml.Linq;
+
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System.Collections.Generic;
     using System.IO;
     using System.Xml;
-
+    using System.Xml.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;

@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Structureparser;
-
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
@@ -89,21 +87,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="writer">
         ///     The writer.
         /// </param>
-        public RegistryInterfaceWriterV2(XmlWriter writer)
-            : this(writer, null)
-        {
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class.
-        /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
         /// <param name="namespaces">
         ///     The namespaces.
         /// </param>
-        public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
+        public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces = null)
             : base(writer, namespaces)
         {
             this.HeaderRetrievalManager = new HeaderRetrievalManager();
@@ -129,7 +116,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             // print message header
             this.WriteMessageHeader(this._registryInterface.Header);
-            this.SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
+            if (ToolIndicator != null)
+            {
+                this.SdmxMLWriter.WriteComment(ToolIndicator.GetComment());
+            }
 
             // write QueryStructureRequest
             if (this._registryInterface.QueryStructureRequest != null)

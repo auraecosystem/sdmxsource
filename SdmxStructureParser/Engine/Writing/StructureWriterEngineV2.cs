@@ -22,13 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Xml.Linq;
+
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System.IO;
     using System.Xml;
-
+    using System.Xml.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
