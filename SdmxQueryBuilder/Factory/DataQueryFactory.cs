@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// <summary>
         /// Initializes a new instance of the <see cref="DataQueryFactory"/> class.
         /// </summary>
-        public DataQueryFactory()
+        public DataQueryFactory() : this(null)
         {
         }
 
