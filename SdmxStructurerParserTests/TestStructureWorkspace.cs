@@ -36,10 +36,8 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
@@ -162,7 +160,6 @@ namespace SdmxStructureParserTests
             }
         }
 
-
         /// <summary>
         /// The test i structure parsing manager v 21.
         /// </summary>
@@ -198,6 +195,11 @@ namespace SdmxStructureParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the i structure parsing manager component map V21.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="expectedComponentMap">The expected component map.</param>
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml", 2)]
         public void TestIStructureParsingManagerComponentMapV21(string file, int expectedComponentMap)
         {
@@ -214,6 +216,10 @@ namespace SdmxStructureParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the get mutable instance.
+        /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase("tests/v21/demography.xml")]
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
@@ -342,7 +348,6 @@ namespace SdmxStructureParserTests
             Assert.AreEqual(structureBeans.GetAllMaintainables().Count, objects2.GetAllMaintainables().Count);
         }
 
-
         /// <summary>
         /// Tests the codelist with parent code.
         /// </summary>
@@ -367,13 +372,11 @@ namespace SdmxStructureParserTests
         /// <summary>
         /// The test write read big code list v 20.
         /// </summary>
-        /// <param name="count">
-        /// The count.
-        /// </param>
+        /// <param name="count">The count.</param>
         [TestCase(100)]
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true, IgnoreReason ="Enable only when profiling")]
+        [TestCase(1000000, Ignore = true, IgnoreReason = "Enable only when profiling")]
         public void TestWriteReadBigCodeListV20(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);
@@ -428,7 +431,7 @@ namespace SdmxStructureParserTests
         /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true, IgnoreReason ="Enable only when profiling")]
+        [TestCase(1000000, Ignore = true, IgnoreReason = "Enable only when profiling")]
         public void TestWriteReadBigCodeListV21(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);
@@ -473,31 +476,6 @@ namespace SdmxStructureParserTests
 
             sw.Stop();
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
-        }
-
-        /// <summary>
-        /// The test xxx.
-        /// </summary>
-        /// <param name="file">
-        /// The file.
-        /// </param>
-        [Test]
-
-        //// [TestCase("tests/v21/demography.xml")]
-        //// [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        //// [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
-        [TestCase("tests/v21/response_esms_descendants.xml")]
-        [Ignore("Missing file")]
-        public void TestXXX(string file)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
-            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
-            {
-                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
-                Assert.NotNull(structureWorkspace);
-                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
-                Assert.NotNull(structureBeans);
-            }
         }
 
         #endregion
