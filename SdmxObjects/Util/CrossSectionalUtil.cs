@@ -50,6 +50,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 throw new ArgumentNullException("currentType");
             }
 
+            if (currentType.Components == null)
+            {
+                return false;
+            }
+
             bool isCrossSectional =
                 currentType.Components.Dimension.All(
                     component =>

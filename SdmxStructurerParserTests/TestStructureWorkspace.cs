@@ -105,6 +105,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
+        [TestCase("tests/v20/imf-stub-keyfamilies.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v20/global-registry-stub-keyfamily.xml")]
         public void TestIStructureParsingManagerV20(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
