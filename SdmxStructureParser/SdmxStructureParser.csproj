@@ -299,7 +299,6 @@
     <Compile Include="Engine\Writing\StructureWriterEngineV2.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineV21.cs" />
     <Compile Include="Factory\XmlBuilderFactoryV2.cs" />
-    <Compile Include="IToolIndicator.cs" />
     <Compile Include="Manager\ErrorWriterManager.cs" />
     <Compile Include="Manager\ExternalReferenceManager.cs" />
     <Compile Include="Manager\IExternalReferenceManager.cs" />
@@ -323,11 +322,12 @@
     <Compile Include="Manager\Rest\RestStructureQueryManager.cs" />
     <Compile Include="Manager\StructureVersionIncrementManager.cs" />
     <Compile Include="Manager\StructureWriterManager.cs" />
+    <Compile Include="Model\IToolIndicator.cs" />
     <Compile Include="Model\SdmxErrorFormat.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-<Compile Include="..\VersionInfo.cs">
-  <Link>Properties\VersionInfo.cs</Link>
-</Compile>
+    <Compile Include="..\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="Workspace\IProvisionWorkspace.cs" />
     <Compile Include="Workspace\IQueryWorkspace.cs" />
     <Compile Include="Workspace\IRegistrationWorkspace.cs" />

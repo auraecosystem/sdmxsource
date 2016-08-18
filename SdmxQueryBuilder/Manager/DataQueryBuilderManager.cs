@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.Structureparser;
+    using Org.Sdmxsource.Sdmx.Structureparser.Model;
 
     #endregion
 

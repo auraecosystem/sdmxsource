@@ -28,7 +28,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Structureparser
+namespace Org.Sdmxsource.Sdmx.Structureparser.Model
 {
     /// <summary>
     /// An interface for holding a comment indicating the tool name and version

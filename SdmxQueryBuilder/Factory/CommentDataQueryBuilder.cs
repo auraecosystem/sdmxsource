@@ -5,6 +5,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using System.Xml.Linq;
     using Api.Builder;
     using Api.Model.Data.Query;
+
+    using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
     using Structureparser;
 
     /// <summary>

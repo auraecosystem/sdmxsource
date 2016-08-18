@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
     using Org.Sdmxsource.Sdmx.Structureparser;
+    using Org.Sdmxsource.Sdmx.Structureparser.Model;
 
     #endregion
 
