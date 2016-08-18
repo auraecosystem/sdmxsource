@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (sdmxStructureJsonFormat == null)
             {
-                throw new ArgumentException("sdmxStructureJsonFormat");
+                throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
             this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));

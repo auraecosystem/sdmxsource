@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -49,6 +50,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         /// <exception cref="SdmxNotImplementedException">Schema Version  + schemaVersion</exception>
         protected void WriteSchemaLocation(XTypedElement doc, SdmxSchemaEnumType schemaVersion)
         {
+            if (doc == null)
+            {
+                throw new ArgumentNullException("doc");
+            }
+
             if (this.schemaLocationWriter != null)
             {
                 List<string> schemaUri = new List<string>();

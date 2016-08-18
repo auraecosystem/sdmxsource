@@ -87,10 +87,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <param name="writer">
         ///     The writer.
         /// </param>
-        /// <param name="namespaces">
-        ///     The namespaces.
+        public RegistryInterfaceWriterV2(XmlWriter writer)
+            : this(writer, null)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceWriterV2" /> class.
+        /// </summary>
+        /// <param name="writer">
+        ///     The writer.
         /// </param>
-        public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces = null)
+        /// <param name="namespaces">
+        ///     The namespace.
+        /// </param>
+        public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
             this.HeaderRetrievalManager = new HeaderRetrievalManager();
