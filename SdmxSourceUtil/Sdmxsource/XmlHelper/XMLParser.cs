@@ -209,13 +209,10 @@ namespace Org.Sdmxsource.XmlHelper
             }
 
             Trace.WriteLine(args.Exception);
-            string message = string.Format(
-                CultureInfo.InvariantCulture, 
-                "{0} Line: {1}. Column {2} Error:\n {3}", 
-                args.Exception.SourceUri, 
-                args.Exception.LineNumber, 
-                args.Exception.LinePosition, 
-                args.Exception.Message);
+            
+            // Workaround for BAMBOO 
+            object [] parameters = { args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message };
+            string message = string.Format(CultureInfo.InvariantCulture, "{0} Line: {1}. Column {2} Error:\n {3}", parameters);
             Trace.WriteLine(message);
             _log.Warn(message, args.Exception);
 
