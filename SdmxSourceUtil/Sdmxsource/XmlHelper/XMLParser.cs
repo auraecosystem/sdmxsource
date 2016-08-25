@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.XmlHelper
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
+    using System.Runtime.CompilerServices;
     using System.Xml;
     using System.Xml.Schema;
 
@@ -211,12 +212,24 @@ namespace Org.Sdmxsource.XmlHelper
             Trace.WriteLine(args.Exception);
             
             // Workaround for BAMBOO 
-            object [] parameters = { args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message };
+            var parameters = BuildParameters(args);
             string message = string.Format(CultureInfo.InvariantCulture, "{0} Line: {1}. Column {2} Error:\n {3}", parameters);
             Trace.WriteLine(message);
             _log.Warn(message, args.Exception);
 
             throw new SdmxSyntaxException(args.Exception, ExceptionCode.XmlParseException, message);
+        }
+
+        /// <summary>
+        /// Builds the parameters. This is a workaround, somehow the .NET 4.6 overload is used.
+        /// </summary>
+        /// <param name="args">The <see cref="ValidationEventArgs"/> instance containing the event data.</param>
+        /// <returns>The parameters from the specified </returns>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static object[] BuildParameters(ValidationEventArgs args)
+        {
+            object[] parameters = { args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message };
+            return parameters;
         }
 
         /////*
