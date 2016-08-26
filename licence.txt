@@ -15,3 +15,5 @@ NUnit v2.x							| NUnit license
 Log4net v1.2.13 					| Apache License v2.0
 Moq									| New BSD license
 LINQ to XSD (XObjects)				| Microsoft Public License (Ms-PL)
+Newtonsoft.Json		|	MIT
+
