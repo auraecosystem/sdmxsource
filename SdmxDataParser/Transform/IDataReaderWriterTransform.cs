@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// <param name="pivotDimension">The pivot dimension</param>
         /// <param name="includeObs">The include observation</param>
         /// <param name="maxObs">The max observation</param>
-        /// <param name="dateFrom">The date from</param>
+        /// <param name="dataFrom">The date from</param>
         /// <param name="dateTo">The date to</param>
         /// <param name="includeHeader">The include header</param>
         /// <param name="closeOnCompletion">The close on completion</param>
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
             string pivotDimension, 
             bool includeObs, 
             int maxObs, 
-            DateTime dateFrom, 
+            DateTime dataFrom, 
             DateTime dateTo, 
             bool includeHeader, 
             bool closeOnCompletion);
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
         /// </param>
         void WriteKeyableToWriter(
             IDataReaderEngine dataReaderEngine, 
-            IDataWriterEngine dataWriterEngine, 
+            IDataWriterEngine dataWriterEngine,  
             IKeyable keyable, 
             int maxObs, 
             DateTime dateFrom, 

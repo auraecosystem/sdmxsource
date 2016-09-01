@@ -97,15 +97,16 @@
     <Compile Include="Model\DataParseMetadata.cs" />
     <Compile Include="Model\DataTypeRepresentation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-<Compile Include="..\VersionInfo.cs">
-  <Link>Properties\VersionInfo.cs</Link>
-</Compile>
+    <Compile Include="..\VersionInfo.cs">
+      <Link>Properties\VersionInfo.cs</Link>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Rest\RestDataQueryManager.cs" />
+    <Compile Include="Transform\DataReaderWriterTransform.cs" />
     <Compile Include="Transform\IDataReaderWriterTransform.cs" />
     <Compile Include="Transform\IDataTransform.cs" />
   </ItemGroup>
