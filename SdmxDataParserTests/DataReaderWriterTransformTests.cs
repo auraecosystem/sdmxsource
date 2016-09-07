@@ -34,7 +34,7 @@ namespace SdmxDataParserTests
         public void CopyDatasetToWriterForNonTimePeriod()
         {
             var dsd = BuildDsd();
-            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", DataEnumType.Generic21);
+            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", "FREQ");
             using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
@@ -49,14 +49,15 @@ namespace SdmxDataParserTests
             {
                 XMLParser.ValidateXml(fileReadableDataLocation, SdmxSchemaEnumType.VersionTwoPointOne);    
             }
-            
+
+            File.Delete(outfile);
         }
 
         [Test]
         public void CopyDatasetToWriterForTimePeriod()
         {
             var dsd = BuildDsd();
-            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", DataEnumType.Generic21);
+            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", "TIME_PERIOD");
             using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))

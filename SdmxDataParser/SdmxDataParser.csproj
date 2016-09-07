@@ -69,6 +69,7 @@
     <Compile Include="Engine\IReportedDateEngine.cs" />
     <Compile Include="Engine\JsonSupport\AbstractJsonDataWriter.cs" />
     <Compile Include="Engine\JsonSupport\SeriesDataWriter.cs" />
+    <Compile Include="Manager\DataParseManager.cs" />
     <Compile Include="Model\DataPosition.cs" />
     <Compile Include="Engine\JsonSupport\DatasetInfoDataWriterEngine.cs" />
     <Compile Include="Engine\JsonSupport\DecoratedDataWriterEngine.cs" />
