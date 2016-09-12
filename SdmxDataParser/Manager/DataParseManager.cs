@@ -245,8 +245,10 @@ namespace org.sdmxsource.sdmx.dataparser.manager
             while (dre.MoveNextDataset())
             {
                 var tmpDataLocation = _writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
-                var dwe = _dataWriterManager.GetDataWriterEngine(dataFormat, tmpDataLocation.OutputStream);
+                var outPutStream = tmpDataLocation.OutputStream;
+                var dwe = _dataWriterManager.GetDataWriterEngine(dataFormat, outPutStream);
                 _dataReaderWriterTransform.CopyDatasetToWriter(dre, dwe, null, true, int.MinValue, DateTime.MinValue, DateTime.MinValue, true, true);
+                StreamUtil.CloseStream(outPutStream);
                 returnList.Add(tmpDataLocation);
             }
             return returnList;

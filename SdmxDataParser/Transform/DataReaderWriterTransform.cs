@@ -54,6 +54,18 @@ namespace org.sdmxsource.sdmx.dataparser.transform
     /// </summary>
     public class DataReaderWriterTransform : IDataReaderWriterTransform
     {
+        /// <summary>
+        /// Copies the dataset to writer.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine</param>
+        /// <param name="dataWriterEngine">The data writer engine</param>
+        /// <param name="pivotDimension">The pivot dimension</param>
+        /// <param name="includeObs">The include observation</param>
+        /// <param name="maxObs">The max observation</param>
+        /// <param name="dataFrom">The date from</param>
+        /// <param name="dateTo">The date to</param>
+        /// <param name="includeHeader">The include header</param>
+        /// <param name="closeOnCompletion">The close on completion</param>
         public void CopyDatasetToWriter(IDataReaderEngine dataReaderEngine,
             IDataWriterEngine dataWriterEngine,
             String pivotDimension,
@@ -70,6 +82,17 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         }
 
 
+        /// <summary>
+        /// Copies to writer.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine.</param>
+        /// <param name="dataWriterEngine">The data writer engine.</param>
+        /// <param name="includeObs">if set to <c>true</c> include the OBS.</param>
+        /// <param name="maxObs">The maximum OBS.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateTo">The date to.</param>
+        /// <param name="copyHeader">if set to <c>true</c> copy the header.</param>
+        /// <param name="closeWriter">if set to <c>true</c> close the writer.</param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine,
             IDataWriterEngine dataWriterEngine,
             bool includeObs,
@@ -83,6 +106,13 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         }
 
 
+        /// <summary>
+        /// Copies to writer.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine.</param>
+        /// <param name="dataWriterEngine">The data writer engine.</param>
+        /// <param name="includeHeader">if set to <c>true</c> [include header].</param>
+        /// <param name="closeOnCompletion">if set to <c>true</c> [close on completion].</param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine,
             bool includeHeader, bool closeOnCompletion)
         {
@@ -90,6 +120,13 @@ namespace org.sdmxsource.sdmx.dataparser.transform
                 closeOnCompletion);
         }
 
+        /// <summary>
+        /// Copies to writer.
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine.</param>
+        /// <param name="dataWriterEngine">The data writer engine.</param>
+        /// <param name="pivotDimension">The pivot dimension.</param>
+        /// <param name="closeOnCompletion">if set to <c>true</c> [close on completion].</param>
         public void CopyToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine,
             String pivotDimension, bool closeOnCompletion)
         {
@@ -106,6 +143,14 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         /// <returns></returns>
         public bool IsHeaderEqual(IDatasetHeader one, IDatasetHeader two)
         {
+            if (one == null)
+            {
+                throw new ArgumentNullException("one");
+            }
+            if (two == null)
+            {
+                throw new ArgumentNullException("two");
+            }
             if (!ObjectUtil.Equivalent(one.Action, two.Action))
             {
                 return false;
@@ -172,12 +217,17 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         public void WriteKeyableToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine,
             IKeyable keyable, int maxObs, DateTime dateFrom, DateTime dateTo)
         {
+
             bool writtenKey = false;
             bool filteredObs = false;
             string fromDateTimeFormatted = null;
             string toDateTimeFormatted = null;
 
             bool seriesKeysOnly = maxObs == 0;
+            if (keyable == null)
+            {
+                throw new ArgumentNullException("keyable");
+            }
             if (keyable.Series && !seriesKeysOnly)
             {
                 //Filter out the observations from the series
@@ -188,6 +238,10 @@ namespace org.sdmxsource.sdmx.dataparser.transform
                 {
                     try
                     {
+                        if (dataReaderEngine == null)
+                        {
+                            throw new ArgumentNullException("dataReaderEngine");
+                        }
                         if (!dataReaderEngine.MoveNextObservation())
                         {
                             break;
@@ -269,6 +323,15 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         }
 
 
+        /// <summary>
+        /// Writes the key able to the writer engine, if the key is a series then it will also write any observations under the
+        /// series
+        /// </summary>
+        /// <param name="dataReaderEngine">The data reader engine</param>
+        /// <param name="dataWriterEngine">The data writer engine</param>
+        /// <param name="keyable">The key able.</param>
+        /// <param name="maxObs">If 0 or null then do not output observations, if less then 0 then there is no limit, if greater
+        /// then 0 then limit the max OBS to this number</param>
         public void WriteKeyableToWriter(IDataReaderEngine dataReaderEngine, IDataWriterEngine dataWriterEngine,
             IKeyable keyable, int maxObs)
         {
@@ -276,8 +339,35 @@ namespace org.sdmxsource.sdmx.dataparser.transform
         }
 
 
+        /// <summary>
+        /// Writes the observation to the writer engine
+        /// </summary>
+        /// <param name="dataWriterEngine">The data writer engine</param>
+        /// <param name="keyable">The key able</param>
+        /// <param name="obs">The observation</param>
+        /// <exception cref="System.ArgumentNullException">
+        /// dataWriterEngine
+        /// or
+        /// keyable
+        /// or
+        /// obs
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">Dataset is cross sectional, missing cross section value for observation at time ' +
+        ///                         keyable.ObsTime</exception>
         public void WriteObsToWriter(IDataWriterEngine dataWriterEngine, IKeyable keyable, IObservation obs)
         {
+            if (dataWriterEngine == null)
+            {
+                throw new ArgumentNullException("dataWriterEngine");
+            }
+            if (keyable == null)
+            {
+                throw new ArgumentNullException("keyable");
+            }
+            if (obs == null)
+            {
+                throw new ArgumentNullException("obs");
+            }
             if (obs.CrossSection)
             {
                 var crossSection = obs.CrossSectionalValue;
