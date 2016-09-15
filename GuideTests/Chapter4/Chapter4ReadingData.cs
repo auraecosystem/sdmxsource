@@ -21,6 +21,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+using System.Xml.Linq;
+using org.sdmxsource.sdmx.dataparser.transform;
+using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+
 namespace GuideTests.Chapter4
 {
     using System;
@@ -62,6 +69,8 @@ namespace GuideTests.Chapter4
         /// </summary>
         private readonly IStructureParsingManager _structureParsingManager;
 
+        private DataReaderWriterTransform _dataReaderWriterTransform;
+
         #endregion
 
         #region Constructors and Destructors
@@ -83,6 +92,7 @@ namespace GuideTests.Chapter4
             this._dataReaderManager = dataReaderManager;
             this._rdlFactory = rdlFactory;
             this._structureParsingManager = structureParsingManager;
+            _dataReaderWriterTransform = new DataReaderWriterTransform();
         }
 
         #endregion
@@ -103,6 +113,32 @@ namespace GuideTests.Chapter4
             var dataFile = new FileInfo("tests/data/chapter3/sample_data.xml");
 
             main.ReadData(structureFile, dataFile);
+            main.Transform(structureFile,dataFile);
+        }
+
+        private void Transform(FileInfo structureFile,FileInfo dataFile)
+        { 
+            IStructureWorkspace workspace;
+             using (IReadableDataLocation rdl = this._rdlFactory.GetReadableDataLocation(structureFile))
+            {
+                workspace = this._structureParsingManager.ParseStructures(rdl);
+            }
+
+            ISdmxObjects beans = workspace.GetStructureObjects(false);
+            ISdmxObjectRetrievalManager retreivalManager = new InMemoryRetrievalManager(beans);
+            var readableDataLocation = _rdlFactory.GetReadableDataLocation(dataFile);
+            var dataReaderEngine = _dataReaderManager.GetDataReaderEngine(readableDataLocation, retreivalManager);
+
+            string outfile = Path.GetTempFileName();
+            using (Stream writer = File.Create(outfile))
+            using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
+            {
+                
+                _dataReaderWriterTransform.CopyToWriter(dataReaderEngine, dataWriter, true, true);
+            }
+            var xElement = XDocument.Load(outfile).Descendants().First(x => x.Name.LocalName == "DataSet");
+            Console.WriteLine("\n\n\n Transform Result :");
+            Console.WriteLine(xElement.ToString());
         }
 
         #endregion

@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The group attribute concepts.
         /// </summary>
-        private readonly IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
+        private IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attributes.
@@ -526,6 +526,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._observationAttributes = new HashSet<string>(StringComparer.Ordinal);
             this._groups = new List<string>();
             this._groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            this._groupAttributeConcepts = new Dictionary<string, ISet<string>>();
 
             if (this.DatasetHeader.DataStructureReference != null)
             {

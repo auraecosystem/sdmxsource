@@ -29,11 +29,13 @@
 // -----------------------------------------------------------------------
 
 using System;
-using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using NUnit.Framework;
 using org.sdmxsource.sdmx.dataparser.transform;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
@@ -45,6 +47,7 @@ using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util.Extensions;
 using Org.Sdmxsource.Util.Io;
 using Org.Sdmxsource.XmlHelper;
+using Rhino.Mocks;
 
 namespace SdmxDataParserTests
 {
@@ -96,7 +99,7 @@ namespace SdmxDataParserTests
         public void CopyDatasetToWriterForNonTimePeriod()
         {
             var dsd = BuildDsd();
-            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", "FREQ");
+            var outfile = Path.GetTempFileName();
             using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
@@ -119,7 +122,7 @@ namespace SdmxDataParserTests
         public void CopyDatasetToWriterForTimePeriod()
         {
             var dsd = BuildDsd();
-            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", "TIME_PERIOD");
+            var outfile = Path.GetTempFileName();
             using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
@@ -142,7 +145,7 @@ namespace SdmxDataParserTests
         public void CopyToWriterForTimePeriod()
         {
             var dsd = BuildDsd();
-            var outfile = string.Format(CultureInfo.InvariantCulture, "f:\\{0}-multi.xml", DataEnumType.Generic21);
+            var outfile = Path.GetTempFileName();
             using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             using (Stream writer = File.Create(outfile))
             using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
@@ -157,6 +160,123 @@ namespace SdmxDataParserTests
             {
                 XMLParser.ValidateXml(fileReadableDataLocation, SdmxSchemaEnumType.VersionTwoPointOne);
             }
+        }
+
+
+        [Test]
+        public void CopyToWriterWithMockForTimePeriod()
+        {
+            var mock = new MockRepository();
+            var engine = mock.DynamicMock<IDataWriterEngine>();
+            using (mock.Record())
+            {
+                Expect.Call(delegate { engine.WriteObservation("TIME_PERIOD", "2005-Q1","0",null); });
+                Expect.Call(delegate { engine.WriteSeriesKeyValue("FREQ", "Q"); });
+            }
+            using (mock.Playback())
+            {
+                var dsd = BuildDsd();
+                using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+                {
+                    var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                    dataReaderEngine.MoveNextDataset();
+                    var dataReaderWriterTransform = CreateSUT();
+                    dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "TIME_PERIOD", true);
+                }    
+            }
+            
+        }
+
+        [Test]
+        public void CopyToWriterWithMockWithoutTimePeriod()
+        {
+            var mock = new MockRepository();
+            var engine = mock.DynamicMock<IDataWriterEngine>();
+            using (mock.Record())
+            {
+                Expect.Call(delegate { engine.WriteObservation("TIME_PERIOD", "Q", "0", null); });
+                Expect.Call(delegate { engine.WriteSeriesKeyValue("ADJUSTMENT", "N"); });
+            }
+            using (mock.Playback())
+            {
+                var dsd = BuildDsd();
+                using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+                {
+                    var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                    dataReaderEngine.MoveNextDataset();
+                    var dataReaderWriterTransform = CreateSUT();
+                    dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "FREQ", true);
+                }
+            }
+
+        }
+
+
+        [Test]
+        public void CopyToWriterForTIME_PERIOD()
+        {
+            var dsd = BuildDsd();
+            var outfile = Path.GetTempFileName();
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (Stream writer = File.Create(outfile))
+            using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
+            {
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                dataReaderEngine.MoveNextDataset();
+                var dataReaderWriterTransform = CreateSUT();
+                dataReaderWriterTransform.CopyToWriter(dataReaderEngine, dataWriter, "TIME_PERIOD", true);
+            }
+                var xDocument = XDocument.Load(outfile);
+                var xElement = xDocument.Descendants().First(x => x.Name.LocalName == "SeriesKey");
+                var seriesKey = xElement.Descendants();
+                Assert.That(seriesKey.ElementAt(0).FirstAttribute.Value, Is.EqualTo("FREQ"));
+                Assert.That(seriesKey.ElementAt(0).LastAttribute.Value, Is.EqualTo("Q"));
+                Assert.That(seriesKey.ElementAt(1).FirstAttribute.Value, Is.EqualTo("ADJUSTMENT"));
+                Assert.That(seriesKey.ElementAt(1).LastAttribute.Value, Is.EqualTo("N"));
+                Assert.That(seriesKey.ElementAt(2).FirstAttribute.Value, Is.EqualTo("STS_ACTIVITY"));
+                Assert.That(seriesKey.ElementAt(2).LastAttribute.Value, Is.EqualTo("A"));
+
+                var xElement2 = xDocument.Descendants().First(x => x.Name.LocalName == "Obs");
+                var obs = xElement2.Descendants();
+
+                Assert.That(obs.ElementAt(0).FirstAttribute.Value, Is.EqualTo("TIME_PERIOD"));
+                Assert.That(obs.ElementAt(0).LastAttribute.Value, Is.EqualTo("2005-Q1"));
+                Assert.That(obs.ElementAt(1).FirstAttribute.Value, Is.EqualTo("0"));
+        }
+
+
+        [Test]
+        public void CopyToWriterForFREQ()
+        {
+            var dsd = BuildDsd();
+            var outfile = Path.GetTempFileName();
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            using (Stream writer = File.Create(outfile))
+            using (var dataWriter = new DataWriterManager().GetDataWriterEngine(new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic21)), writer))
+            {
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                dataReaderEngine.MoveNextDataset();
+                var dataReaderWriterTransform = CreateSUT();
+                dataReaderWriterTransform.CopyToWriter(dataReaderEngine, dataWriter, "FREQ", true);
+            }
+            var xDocument = XDocument.Load(outfile);
+            var xElement = xDocument.Descendants().First(x => x.Name.LocalName == "SeriesKey");
+            var seriesKey = xElement.Descendants();
+            Assert.That(seriesKey.ElementAt(0).FirstAttribute.Value, Is.EqualTo("ADJUSTMENT"));
+            Assert.That(seriesKey.ElementAt(0).LastAttribute.Value, Is.EqualTo("N"));
+            Assert.That(seriesKey.ElementAt(1).FirstAttribute.Value, Is.EqualTo("STS_ACTIVITY"));
+            Assert.That(seriesKey.ElementAt(1).LastAttribute.Value, Is.EqualTo("A"));
+            Assert.That(seriesKey.ElementAt(2).FirstAttribute.Value, Is.EqualTo("TIME_PERIOD"));
+            Assert.That(seriesKey.ElementAt(2).LastAttribute.Value, Is.EqualTo("2005-Q1"));
+
+            var xElement2 = xDocument.Descendants().First(x => x.Name.LocalName == "Obs");
+            var obs = xElement2.Descendants();
+
+            Assert.That(obs.ElementAt(0).FirstAttribute.Value, Is.EqualTo("TIME_PERIOD"));
+            Assert.That(obs.ElementAt(0).LastAttribute.Value, Is.EqualTo("Q"));
+            Assert.That(obs.ElementAt(1).FirstAttribute.Value, Is.EqualTo("0"));
+
+            File.Delete(outfile);
         }
     }
 }

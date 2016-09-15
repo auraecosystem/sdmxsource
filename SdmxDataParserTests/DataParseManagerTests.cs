@@ -108,8 +108,6 @@ namespace SdmxDataParserTests
         [Test]
         public void ShouldSplitAndTransformWithDsdLocation()
         {
-            //todo 1.fix the test and ask where should the xml files be 
-            //todo 2.ask about the StreamUtil.CloseStream(outPutStream); line in the tested method
             var dataParseManager = CreateSut();
             IReadableDataLocation dsdLocation = new FileReadableDataLocation("tests/V21/Structure/test-sdmxv2.1-ESTAT+STS+2.0-for_transform.xml");
             _sourceData = new FileReadableDataLocation("tests/Data/Compact-VersionTwoPointOne-ESTAT-two-datasets.xml");
