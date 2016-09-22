@@ -347,8 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             // TODO The validation code doesn't work 
             IList<string> idList = new List<string>();
 
-            // TODO Apply SDMXCONV-125 fix.
-            ((List<IDimension>)this._dimensions).Sort();
+            //((List<IDimension>)this._dimensions).Sort(); SDMXCONV-125 sorting changes the original position of Dimensions which is very important
 
             foreach (IDimension dimension in this._dimensions)
             {
