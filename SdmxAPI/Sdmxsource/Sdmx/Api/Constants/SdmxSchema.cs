@@ -225,9 +225,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case SdmxSchemaEnumType.Edi:
                     return "SDMX-EDI";
                 case SdmxSchemaEnumType.Ecv:
-                    return "CSV";
-                case SdmxSchemaEnumType.Csv:
                     return "ECV";
+                case SdmxSchemaEnumType.Csv:
+                    return "CSV";
                 case SdmxSchemaEnumType.Json:
                     return "JSON";
                 case SdmxSchemaEnumType.Xlsx:

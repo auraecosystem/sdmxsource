@@ -171,7 +171,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The JSON
         /// </summary>
-        Json
+        Json,
+        /// <summary>
+        /// The CSV - this used in C# version of the application
+        /// </summary>
+        Csv
     }
 
     /// <summary>
@@ -343,6 +347,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            DataEnumType.Json, 
                                                                                            SdmxSchemaEnumType.Json, 
                                                                                            BaseDataFormatEnumType.Json)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.Csv,
+                                                                                           new DataType(
+                                                                                               DataEnumType.Csv, 
+                                                                                               SdmxSchemaEnumType.Csv,
+                                                                                               BaseDataFormatEnumType.Csv)
                                                                                        }
                                                                                    };
 
