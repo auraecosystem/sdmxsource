@@ -139,22 +139,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
         [Test]
         public void TestDimensionPositionWithPosition()
         {
-            // TODO The following tests the existing behavior. But the behavior is not correct
-            // See SDMXCONV-125
+            // See SDMXCONV-125 - test was re-writen to make sure no sorting is done
             var structureFile = new FileInfo(@"tests\v21\demography-with-position.xml");
             var sdmxObjects = structureFile.GetSdmxObjects(new StructureParsingManager());
             var dataStructureObject = sdmxObjects.DataStructures.First();
-            Assert.AreEqual("DEMO", dataStructureObject.DimensionList.Dimensions[0].Id);
-            Assert.AreEqual(1, dataStructureObject.DimensionList.Dimensions[0].Position);
+            Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[0].Id);
+            Assert.AreEqual(4, dataStructureObject.DimensionList.Dimensions[0].Position);
 
-            Assert.AreEqual("SEX", dataStructureObject.DimensionList.Dimensions[1].Id);
-            Assert.AreEqual(2, dataStructureObject.DimensionList.Dimensions[1].Position);
+            Assert.AreEqual("COUNTRY", dataStructureObject.DimensionList.Dimensions[1].Id);
+            Assert.AreEqual(3, dataStructureObject.DimensionList.Dimensions[1].Position);
 
-            Assert.AreEqual("COUNTRY", dataStructureObject.DimensionList.Dimensions[2].Id);
-            Assert.AreEqual(3, dataStructureObject.DimensionList.Dimensions[2].Position);
+            Assert.AreEqual("SEX", dataStructureObject.DimensionList.Dimensions[2].Id);
+            Assert.AreEqual(2, dataStructureObject.DimensionList.Dimensions[2].Position);
 
-            Assert.AreEqual("FREQ", dataStructureObject.DimensionList.Dimensions[3].Id);
-            Assert.AreEqual(4, dataStructureObject.DimensionList.Dimensions[3].Position);
+            Assert.AreEqual("DEMO", dataStructureObject.DimensionList.Dimensions[3].Id);
+            Assert.AreEqual(1, dataStructureObject.DimensionList.Dimensions[3].Position);
         }
 
         /// <summary>
