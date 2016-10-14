@@ -39,7 +39,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes XML files.
