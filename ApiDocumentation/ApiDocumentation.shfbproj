@@ -20,21 +20,22 @@
     <Language>en-US</Language>
     <ApiFilter>
       <Filter entryType="Namespace" fullName="GuideTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="GuideTests.Chapter1" isExposed="False" />
-<Filter entryType="Namespace" fullName="GuideTests.Chapter4" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxApiTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxDataParserTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxEdiDataWriterTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxMlConstantsTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxObjectsTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxQueryBuilderTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxSourceUtilTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxStructureMutableParserTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxStructureParserTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="SdmxStructureRetrievalTests" isExposed="False" />
-<Filter entryType="Namespace" fullName="Xml.Fxt" isExposed="False" />
-<Filter entryType="Namespace" fullName="Xml.Schema.Linq" isExposed="False" />
-<Filter entryType="Namespace" fullName="Xml.Schema.Linq.CodeGen" isExposed="False" /></ApiFilter>
+      <Filter entryType="Namespace" fullName="GuideTests.Chapter1" isExposed="False" />
+      <Filter entryType="Namespace" fullName="GuideTests.Chapter4" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxApiTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxDataParserTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxEdiDataWriterTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxMlConstantsTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxObjectsTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxQueryBuilderTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxSourceUtilTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxStructureMutableParserTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxStructureParserTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="SdmxStructureRetrievalTests" isExposed="False" />
+      <Filter entryType="Namespace" fullName="Xml.Fxt" isExposed="False" />
+      <Filter entryType="Namespace" fullName="Xml.Schema.Linq" isExposed="False" />
+      <Filter entryType="Namespace" fullName="Xml.Schema.Linq.CodeGen" isExposed="False" />
+    </ApiFilter>
     <ComponentConfigurations>
       <ComponentConfig id="Resolve Reference Links (ESENT Cache)" enabled="True">
         <component id="Resolve Reference Links (ESENT Cache)">{@HRefFormat}
@@ -50,45 +51,13 @@
 		{@ReferenceLinkNamespaceFiles}
 	</targets><targets files="reflection.xml" type="Local" id="ProjectTargets" cachePath="" localCacheSize="2500" noReload="true" /></helpOutput></component>
       </ComponentConfig>
-<ComponentConfig id="Code Block Component" enabled="True"><component id="Code Block Component">
-  <basePath value="{@HtmlEncProjectFolder}" />
-  <outputPaths>{@HelpFormatOutputPaths}</outputPaths>
-  <allowMissingSource value="false" />
-  <removeRegionMarkers value="true" />
-  <colorizer syntaxFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.xml" styleFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.xsl" stylesheet="{@SHFBFolder}PresentationStyles\Colorizer\highlight.css" scriptFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.js" disabled="{@DisableCodeBlockComponent}" language="cs" tabSize="0" numberLines="true" outlining="false" keepSeeTags="false" defaultTitle="true" />
-</component></ComponentConfig>
-<ComponentConfig id="Syntax Component" enabled="True"><component id="Syntax Component">
-  <syntax input="/document/reference" output="/document/syntax" renderReferenceLinks="false" />
-  <generators>
+<ComponentConfig id="Code Block Component" enabled="True"><component id="Code Block Component"><basePath value="{@HtmlEncProjectFolder}" /><outputPaths>{@HelpFormatOutputPaths}</outputPaths><allowMissingSource value="false" /><removeRegionMarkers value="true" /><colorizer syntaxFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.xml" styleFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.xsl" stylesheet="{@SHFBFolder}PresentationStyles\Colorizer\highlight.css" scriptFile="{@SHFBFolder}PresentationStyles\Colorizer\highlight.js" disabled="{@DisableCodeBlockComponent}" language="cs" tabSize="0" numberLines="true" outlining="false" keepSeeTags="false" defaultTitle="true" /></component></ComponentConfig>
+<ComponentConfig id="Syntax Component" enabled="True"><component id="Syntax Component"><syntax input="/document/reference" output="/document/syntax" renderReferenceLinks="false" /><generators>
     {@SyntaxFilters}
-</generators>
-  <containerElement name="codeSnippetGroup" addNoExampleTabs="true" includeOnSingleSnippets="false" groupingEnabled="{@CodeSnippetGrouping}" />
-  <configurations>
-    <generator id="C#" />
-    <generator id="Visual Basic">
-      <includeLineContinuation value="false" />
-    </generator>
-    <generator id="Visual Basic Usage">
-      <includeLineContinuation value="false" />
-    </generator>
-    <generator id="Managed C++" />
-    <generator id="F#" />
-    <generator id="J#" />
-    <generator id="JScript" />
-    <generator id="JavaScript" />
-    <generator id="XAML Usage" />
-    <generator id="ASP.NET" />
-  </configurations>
-</component></ComponentConfig>
-<ComponentConfig id="Reflection Index Data (ESENT Cache)" enabled="True"><component id="Reflection Index Data (ESENT Cache)">
-  <index name="reflection" value="/reflection/apis/api" key="@id" cache="15" localCacheSize="2500" frameworkCachePath="{@LocalDataFolder}Cache\ReflectionIndexCache" projectCachePath="">
-    <data base="{@FrameworkReflectionDataFolder}" recurse="true" files="*.xml" duplicateWarning="false" groupId="ReflectionIndexCache">
+</generators><containerElement name="codeSnippetGroup" addNoExampleTabs="true" includeOnSingleSnippets="false" groupingEnabled="{@CodeSnippetGrouping}" /><configurations><generator id="C#" /><generator id="Visual Basic"><includeLineContinuation value="false" /></generator><generator id="Visual Basic Usage"><includeLineContinuation value="false" /></generator><generator id="Managed C++" /><generator id="F#" /><generator id="J#" /><generator id="JScript" /><generator id="JavaScript" /><generator id="XAML Usage" /><generator id="ASP.NET" /></configurations></component></ComponentConfig>
+<ComponentConfig id="Reflection Index Data (ESENT Cache)" enabled="True"><component id="Reflection Index Data (ESENT Cache)"><index name="reflection" value="/reflection/apis/api" key="@id" cache="15" localCacheSize="2500" frameworkCachePath="{@LocalDataFolder}Cache\ReflectionIndexCache" projectCachePath=""><data base="{@FrameworkReflectionDataFolder}" recurse="true" files="*.xml" duplicateWarning="false" groupId="ReflectionIndexCache">
 		{@ReferenceLinkNamespaceFiles}
-	</data>
-    <data files="reflection.xml" groupId="Project_Ref_{@UniqueID}" />
-  </index>
-  <copy name="reflection" source="*" target="/document/reference" />
-</component></ComponentConfig>
+	</data><data files="reflection.xml" groupId="Project_Ref_{@UniqueID}" /></index><copy name="reflection" source="*" target="/document/reference" /></component></ComponentConfig>
 <ComponentConfig id="Comments Index Data (ESENT Cache)" enabled="True"><component id="Comments Index Data (ESENT Cache)">
   <index name="comments" value="/doc/members/member" key="@name" cache="30" localCacheSize="2500" frameworkCachePath="{@LocalDataFolder}Cache\CommentsIndexCache" projectCachePath="">
 	{@FrameworkCommentList}
