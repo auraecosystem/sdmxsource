@@ -30,7 +30,7 @@
 
 
 
-namespace org.sdmxsource.sdmx.dataparser.manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     using System;
     using System.Collections.Generic;
@@ -43,7 +43,6 @@ namespace org.sdmxsource.sdmx.dataparser.manager
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.DataParser.Transform;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Util.Io;
