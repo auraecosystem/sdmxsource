@@ -51,16 +51,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </summary>
         private readonly IList<IStructureParserFactory> _structureParserFactories;
 
-
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
+        /// Initializes a new instance of the <see cref="StructureParsingJsonManager" /> class.
         /// </summary>
-        /// <param name="sdmxStructureJsonFormat">
-        ///     The SDMX schema.
-        /// </param>
+        /// <param name="sdmxStructureJsonFormat">The SDMX schema.</param>
         public StructureParsingJsonManager(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
-
             this._structureParserFactories = new List<IStructureParserFactory>
                                                  {
                                                      new SdmxJsonStructureParserFactory(
@@ -75,7 +71,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <param name="dataLocation">the supplied structures</param>
         /// <param name="settings">The settings</param>
         /// <param name="retrievalManager">The retrieval Manager</param>
-        /// <returns></returns>
+        /// <returns>
+        /// StructureWorkspace - from this structures can be retrieved in any format required
+        /// </returns>
+        /// <remarks>
+        /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
+        /// using rules which can not be specified by schema.  Uses the supplied settings to perform any extra operations.  If
+        /// resolve external references is set to true, then these structures will also be validated against the Schema and
+        /// business logic.
+        /// </remarks>
         public override IStructureWorkspace ParseStructures(
             IReadableDataLocation dataLocation,
             ResolutionSettings settings,

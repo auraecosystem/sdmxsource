@@ -22,19 +22,17 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
     using System.IO;
     using System.Xml;
+    using System.Xml.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.RegistryRequest;
-    using System.Xml.Linq;
 
     /// <summary>
     ///     The structure writing engine for SDMX v21.

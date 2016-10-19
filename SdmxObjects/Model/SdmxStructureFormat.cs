@@ -34,7 +34,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     /// </summary>
     public class SdmxStructureFormat : AbstractSdmxStructureFormat, IStructureFormat
     {
-
         /// <summary>
         /// The output Encoding
         /// </summary>

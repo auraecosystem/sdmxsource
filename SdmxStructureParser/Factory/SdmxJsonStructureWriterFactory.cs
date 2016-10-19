@@ -29,20 +29,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-    using SdmxObjects.Model;
+
     /// <summary>
     ///     The Json data writer factory.
     /// </summary>
     public class SdmxJsonStructureWriterFactory : IStructureWriterFactory
     {
         /// <summary>
-        /// 
+        /// Obtains a StructureWritingEngine engine for the given output format
         /// </summary>
-        /// <param name="structureFormat"></param>
-        /// <param name="streamWriter"></param>
-        /// <returns></returns>
+        /// <param name="structureFormat">An implementation of the StructureFormat to describe the output format for the structures
+        /// (required)</param>
+        /// <param name="streamWriter">The output stream to write to (can be null if it is not required)</param>
+        /// <returns>
+        /// Null if this factory is not capable of creating a data writer engine in the requested format
+        /// </returns>
+        /// <exception cref="System.ArgumentNullException">structureFormat is null</exception>
         public IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter)
         {
             if (structureFormat == null)
@@ -58,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat)
                     : null;
             }
-            else
-                return null;
+
+            return null;
         }
     }
 }

@@ -117,8 +117,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </param>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
-            if(sdmxObjects == null)
+            if (sdmxObjects == null)
+            {
                 throw new ArgumentNullException("sdmxObjects");
+            }
 
             if (sdmxObjects.Header != null)
             {
@@ -221,7 +223,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             if (managed)
             {
                 if (this._jsonGenerator != null)
+                {
                     this._jsonGenerator.Close();
+                }
             }
         }
 

@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
     #region Using directives
@@ -46,13 +47,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     public static class SdmxMessageUtil
     {
         /// <summary>
-        ///     Find SDMX message. Moves to the first SDMX element.
+        /// Find SDMX message. Moves to the first SDMX element.
         /// </summary>
         /// <param name="reader">
-        ///     The reader.
+        /// The reader.
         /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="reader"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
         public static void FindSdmx(XmlReader reader)
         {
             if (reader == null)
@@ -81,15 +86,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     Returns the first SDMX element
+        /// Returns the first SDMX element
         /// </summary>
         /// <param name="document">
-        ///     The document.
+        /// The document.
         /// </param>
         /// <returns>
-        ///     The <see cref="XElement" />.
+        /// The <see cref="XElement"/>.
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="document"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="document"/> is <see langword="null"/>.
+        /// </exception>
         public static XElement FindSdmx(XDocument document)
         {
             if (document == null)
@@ -97,25 +104,28 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 throw new ArgumentNullException("document");
             }
 
-            var sdmxNamespaces = new[]
-                                     {
-                                        SdmxConstants.MessageNs10, SdmxConstants.MessageNs20, SdmxConstants.MessageNs21 
-                                     };
+            var sdmxNamespaces = new[] { SdmxConstants.MessageNs10, SdmxConstants.MessageNs20, SdmxConstants.MessageNs21 };
             return document.Descendants().FirstOrDefault(d => sdmxNamespaces.Contains(d.Name.NamespaceName));
         }
 
         /// <summary>
-        ///     Returns the dataset action
+        /// Returns the dataset action
         /// </summary>
         /// <param name="sourceData">
-        ///     The source Data.
+        /// The source Data.
         /// </param>
         /// <returns>
-        ///     The <see cref="DatasetActionEnumType" /> .
+        /// The <see cref="DatasetActionEnumType"/> .
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sourceData"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
         public static DatasetActionEnumType GetDataSetAction(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -202,18 +212,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     Returns MESSAGE_TYPE for the URI.  This is determined from the root node.
+        /// Returns MESSAGE_TYPE for the URI.  This is determined from the root node.
         /// </summary>
         /// <param name="sourceData">
-        ///     The source Data.
+        /// The source Data.
         /// </param>
         /// <returns>
-        ///     The <see cref="MessageEnumType" /> of the <c>SDMX</c> message in
+        /// The <see cref="MessageEnumType"/> of the <c>SDMX</c> message in
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
-        /// <exception cref="SdmxSyntaxException">No root node found</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sourceData"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
+        /// <exception cref="SdmxSyntaxException">
+        /// No root node found
+        /// </exception>
         public static MessageEnumType GetMessageType(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -253,20 +271,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     Determines the query message types for an input SDMX-ML query message
+        /// Determines the query message types for an input SDMX-ML query message
         /// </summary>
         /// <param name="sourceData">
-        ///     The source data.
+        /// The source data.
         /// </param>
         /// <returns>
-        ///     For v2.1 it will be always one query message due to schema constraints.
+        /// For v2.1 it will be always one query message due to schema constraints.
         /// </returns>
         /// <exception cref="ArgumentException">
-        ///     "Can not determine query type
+        /// "Can not determine query type
         /// </exception>
-        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sourceData"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
         public static IList<QueryMessageEnumType> GetQueryMessageTypes(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -296,12 +320,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
                 string rootNode = reader.LocalName;
 
-                if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName)
-                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName)
+                if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName)
                     || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeseriesDataQuery).NodeName)
                     || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeseriesDataQuery).NodeName)
-                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName)
-                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
                 {
                     // don't like but checking with parsingString exception is worse. May be boolean isQueryMessageType() in enum
                     returnList.Add(QueryMessageType.ParseString(rootNode).EnumType);
@@ -349,7 +371,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     Returns the registry message type - this will only work if the XML at the
+        /// Returns the registry message type - this will only work if the XML at the
         ///     URI is a RegistryInterface message.
         ///     The registry message type may be one of the following:
         ///     <ul>
@@ -371,14 +393,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         ///     </ul>
         /// </summary>
         /// <param name="sourceData">
-        ///     The source Data.
+        /// The source Data.
         /// </param>
         /// <returns>
-        ///     The registry message type
+        /// The registry message type
         /// </returns>
-        /// <exception cref="ArgumentException">Header not found</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentException">
+        /// Header not found
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
         public static RegistryMessageEnumType GetRegistryMessageType(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -412,21 +440,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     Returns the version of the schema that the document stored at this URI points to.
-        ///     <br />
+        /// Returns the version of the schema that the document stored at this URI points to.
+        ///     <br/>
         ///     The URI is inferred by the namespaces declared in the root element of the document.
-        ///     <br />
+        ///     <br/>
         ///     This will throw an error if there is no way of determining the schema version
         /// </summary>
         /// <param name="sourceData">
-        ///     The source data
+        /// The source data
         /// </param>
         /// <returns>
-        ///     The <see cref="SdmxSchemaEnumType" /> .
+        /// The <see cref="SdmxSchemaEnumType"/> .
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sourceData"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="SdmxSyntaxException">
+        /// Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document
+        /// </exception>
         public static SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -445,9 +479,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             if (IsJson(sourceData))
+            {
                 return SdmxSchemaEnumType.Json;
+            }
 
-                using (Stream stream = sourceData.InputStream)
+            using (Stream stream = sourceData.InputStream)
             {
                 try
                 {
@@ -489,8 +525,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                         }
                                     }
 
-                                    throw new SdmxSyntaxException(
-                                        "Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document");
+                                    throw new SdmxSyntaxException("Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document");
                             }
                         }
                     }
@@ -505,16 +540,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     The is ecv delete.
+        /// The is ecv delete.
         /// </summary>
         /// <param name="dataLocation">
-        ///     The data location.
+        /// The data location.
         /// </param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool"/> .
         /// </returns>
-        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
-        /// <exception cref="IOException">An I/O error occurs. </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="dataLocation"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="IOException">
+        /// An I/O error occurs. 
+        /// </exception>
         public static bool IsEcvDelete(IReadableDataLocation dataLocation)
         {
             if (dataLocation == null)
@@ -531,26 +570,54 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             var str = new string(firstPortion);
-                return str.StartsWith("ECV-", StringComparison.OrdinalIgnoreCase);
+            return str.StartsWith("ECV-", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
-        ///     Parses the SDMX error message.
+        /// Parses the SDMX error message.
         /// </summary>
-        /// <param name="dataLocation">The data location.</param>
-        /// <exception cref="SdmxNoResultsException">No results exception</exception>
-        /// <exception cref="SdmxNotImplementedException">Not implemented exception</exception>
-        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
-        /// <exception cref="SdmxUnauthorisedException">Unauthorized exception</exception>
-        /// <exception cref="SdmxServiceUnavailableException">service unavailable exeption</exception>
-        /// <exception cref="SdmxSyntaxException">Sintax exception</exception>
-        /// <exception cref="SdmxResponseSizeExceedsLimitException">Response Size Exceeds Limit Exception</exception>
-        /// <exception cref="SdmxResponseTooLargeException">Response Too Large Exception</exception>
-        /// <exception cref="SdmxInternalServerException">Internal Server Exception</exception>
-        /// <exception cref="SdmxException">General exception</exception>
-        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <param name="dataLocation">
+        /// The data location.
+        /// </param>
+        /// <exception cref="SdmxNoResultsException">
+        /// No results exception
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">
+        /// Not implemented exception
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        /// Semantic exception
+        /// </exception>
+        /// <exception cref="SdmxUnauthorisedException">
+        /// Unauthorized exception
+        /// </exception>
+        /// <exception cref="SdmxServiceUnavailableException">
+        /// service unavailable exeption
+        /// </exception>
+        /// <exception cref="SdmxSyntaxException">
+        /// Sintax exception
+        /// </exception>
+        /// <exception cref="SdmxResponseSizeExceedsLimitException">
+        /// Response Size Exceeds Limit Exception
+        /// </exception>
+        /// <exception cref="SdmxResponseTooLargeException">
+        /// Response Too Large Exception
+        /// </exception>
+        /// <exception cref="SdmxInternalServerException">
+        /// Internal Server Exception
+        /// </exception>
+        /// <exception cref="SdmxException">
+        /// General exception
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="dataLocation"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
         public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation)
         {
             if (dataLocation == null)
@@ -618,16 +685,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     The is ecv.
+        /// The is ecv.
         /// </summary>
         /// <param name="sourceData">
-        ///     The source data.
+        /// The source data.
         /// </param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool"/> .
         /// </returns>
         /// <exception cref="ArgumentException">
-        ///     Throws ArgumentException
+        /// Throws ArgumentException
         /// </exception>
         private static bool IsEcv(IReadableDataLocation sourceData)
         {
@@ -646,13 +713,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        ///     The is edi.
+        /// The is edi.
         /// </summary>
         /// <param name="sourceData">
-        ///     The source data.
+        /// The source data.
         /// </param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool"/> .
         /// </returns>
         private static bool IsEdi(IReadableDataLocation sourceData)
         {
@@ -668,6 +735,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             return str.ToUpperInvariant().StartsWith("UNA", StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// The is json.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/>.
+        /// </returns>
         private static bool IsJson(IReadableDataLocation sourceData)
         {
             char[] firstPortion;

@@ -22,7 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
     #region Using Directives
@@ -37,7 +36,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
-    using Org.Sdmxsource.Sdmx.Structureparser;
     using Org.Sdmxsource.Sdmx.Structureparser.Model;
 
     #endregion
@@ -76,15 +74,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         {
             //// TODO header factory.
             this._defaultHeader = defaultHeader;
-            _toolIndicator = toolIndicator;
+            this._toolIndicator = toolIndicator;
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DataQueryFactory" /> class.
+        /// Initializes a new instance of the <see cref="DataQueryFactory" /> class.
         /// </summary>
+        /// <param name="toolIndicator">The tool indicator.</param>
         public DataQueryFactory(IToolIndicator toolIndicator)
         {
-            _toolIndicator = toolIndicator;
+            this._toolIndicator = toolIndicator;
             this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
         }
 
@@ -113,9 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 
             if (format is QueryMessageV2Format)
             {
-                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(this._toolIndicator,new XDocumentDataQueryBuilderV2(
-                    this._defaultHeader, 
-                    new StructureHeaderXmlBuilder()));
+                IDataQueryBuilder<XDocument> dataQueryBuilder = new CommentDataQueryBuilder(this._toolIndicator, new XDocumentDataQueryBuilderV2(this._defaultHeader, new StructureHeaderXmlBuilder()));
                 return dataQueryBuilder as IDataQueryBuilder<T>;
             }
 

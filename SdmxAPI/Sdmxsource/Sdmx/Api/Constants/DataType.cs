@@ -172,6 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The JSON
         /// </summary>
         Json,
+
         /// <summary>
         /// The CSV - this used in C# version of the application
         /// </summary>

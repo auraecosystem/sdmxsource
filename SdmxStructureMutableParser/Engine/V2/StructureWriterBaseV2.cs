@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
@@ -39,9 +37,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Util.Attributes;
-    using Org.Sdmxsource.Sdmx.Structureparser;
     using Org.Sdmxsource.Sdmx.Structureparser.Model;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The structure writer base v 2.

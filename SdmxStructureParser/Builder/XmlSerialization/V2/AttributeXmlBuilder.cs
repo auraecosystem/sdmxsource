@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// Initializes a new instance of the <see cref="AttributeXmlBuilder"/> class.
         /// </summary>
         /// <param name="builderFactory">The builder factory.</param>
-        /// <exception cref="System.ArgumentNullException">builderFactory</exception>
+        /// <exception cref="System.ArgumentNullException">builderFactory is null</exception>
         public AttributeXmlBuilder(IBuilderFactory builderFactory)
         {
             if (builderFactory == null)

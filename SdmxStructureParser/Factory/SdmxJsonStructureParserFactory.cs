@@ -90,7 +90,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         {
             this._sdmxSchema = SdmxSchemaEnumType.Json;
             this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder ?? new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat);
-           
         }
 
         /// <summary>
@@ -149,11 +148,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     throw new SdmxException("Error while attempting to process SDMX-Json Structure file", e);
                 }
             }
-            else
-                return null;
-    
+
+            return null;
         }
 
+        /// <summary>
+        /// Parses the SDMX json structure message.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <returns>The <see cref="ISdmxObjects"/></returns>
         private ISdmxObjects ParseSdmxJsonStructureMessage(JObject message)
         {
             return this._sdmxBeansJsonBuilder.Build(message);

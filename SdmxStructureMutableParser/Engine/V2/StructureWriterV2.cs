@@ -54,17 +54,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </remarks>
     public class StructureWriterV2 : StructureWriterBaseV2, IStructureWriterEngine
     {
-        
         /// <summary>
         ///     The _close XML writer
         /// </summary>
         private readonly bool _closeXmlWriter;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterV2"/> class.
         /// </summary>
         /// <param name="writer">
-        ///     The writer.
+        /// The writer.
         /// </param>
         public StructureWriterV2(XmlWriter writer)
             : this(writer, null)
@@ -72,22 +71,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureWriterV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterV2"/> class.
         /// </summary>
         /// <param name="writer">
-        ///     The writer.
+        /// The writer.
         /// </param>
         /// <param name="namespaces">
-        ///     The namespaces.
+        /// The namespaces.
         /// </param>
         public StructureWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
         }
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterV2" /> class.
+        /// Initializes a new instance of the <see cref="StructureWriterV2"/> class.
         /// </summary>
         /// <param name="stream">The stream.</param>
         /// <param name="encoding">The encoding.</param>
@@ -111,15 +109,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     This is the main method of the class and is used to write the
-        ///     <see cref="IMutableObjects" />
-        ///     to the <see cref="System.Xml.XmlTextWriter" /> given in the constructor
+        /// This is the main method of the class and is used to write the
+        ///     <see cref="IMutableObjects"/>
+        ///     to the <see cref="System.Xml.XmlTextWriter"/> given in the constructor
         /// </summary>
         /// <param name="structure">
-        ///     The <see cref="IMutableObjects" /> object we want to write
+        /// The <see cref="IMutableObjects"/> object we want to write
         /// </param>
         /// <param name="header">
-        ///     The SDMX message header.
+        /// The SDMX message header.
         /// </param>
         public void WriteStructure(IMutableObjects structure, IHeader header)
         {
@@ -215,13 +213,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Writes the <paramref name="maintainableObject" /> out to the output location in the format specified by the
+        /// Writes the <paramref name="maintainableObject"/> out to the output location in the format specified by the
         ///     implementation
         /// </summary>
         /// <param name="maintainableObject">
-        ///     The maintainableObject.
+        /// The maintainableObject.
         /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="maintainableObject"/> is <see langword="null"/>.
+        /// </exception>
         public void WriteStructure(IMaintainableObject maintainableObject)
         {
             if (maintainableObject == null)
@@ -235,12 +235,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Writes the sdmxObjects to the output location in the format specified by the implementation
+        /// Writes the sdmxObjects to the output location in the format specified by the implementation
         /// </summary>
         /// <param name="sdmxObjects">
-        ///     SDMX objects
+        /// SDMX objects
         /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="sdmxObjects"/> is <see langword="null"/>.
+        /// </exception>
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
             if (sdmxObjects == null)
@@ -254,7 +256,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// <summary>
         /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
-        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        /// <param name="managed">
+        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.
+        /// </param>
         protected override void Dispose(bool managed)
         {
             if (this._closeXmlWriter)

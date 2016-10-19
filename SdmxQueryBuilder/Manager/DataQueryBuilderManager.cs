@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
     #region Using Directives
@@ -33,9 +31,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser;
     using Org.Sdmxsource.Sdmx.Structureparser.Model;
+    using Org.Sdmxsource.Util;
 
     #endregion
 
@@ -50,9 +47,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         private readonly IDataQueryFactory[] _dataDataQueryFactory;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DataQueryBuilderManager" /> class.
+        /// Initializes a new instance of the <see cref="DataQueryBuilderManager" /> class.
         /// </summary>
-        /// <param name="toolIndicator"></param>
+        /// <param name="toolIndicator">The tool indicator.</param>
         /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(IToolIndicator toolIndicator, params IDataQueryFactory[] dataQueryFactory)
         {

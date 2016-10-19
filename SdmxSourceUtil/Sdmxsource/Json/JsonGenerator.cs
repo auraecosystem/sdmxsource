@@ -9,9 +9,11 @@
     public class JsonGenerator : JsonTextWriter
     {
         /// <summary>
-        /// Initializes a new instance of <see cref="JsonGenerator"/> class.
+        /// Initializes a new instance of the <see cref="JsonGenerator"/> class. 
         /// </summary>
-        /// <param name="textWriter">The text writer.</param>
+        /// <param name="textWriter">
+        /// The text writer.
+        /// </param>
         public JsonGenerator(TextWriter textWriter) : base(textWriter)
         {
         }

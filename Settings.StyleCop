@@ -17,8 +17,10 @@
       <Value>metadataflow</Value>
       <Value>metadataflow</Value>
       <Value>metadataflows</Value>
+      <Value>obs</Value>
       <Value>organisation</Value>
       <Value>SDMX</Value>
+      <Value>SDMX-Json</Value>
       <Value>uncoded</Value>
     </CollectionProperty>
   </GlobalSettings>
@@ -48,6 +50,21 @@
             <BooleanProperty Name="Enabled">False</BooleanProperty>
           </RuleSettings>
         </Rule>
+        <Rule Name="NonPrivateReadonlyFieldsMustBeginWithUpperCaseLetter">
+          <RuleSettings>
+            <BooleanProperty Name="Enabled">False</BooleanProperty>
+          </RuleSettings>
+        </Rule>
+        <Rule Name="AccessibleFieldsMustBeginWithUpperCaseLetter">
+          <RuleSettings>
+            <BooleanProperty Name="Enabled">False</BooleanProperty>
+          </RuleSettings>
+        </Rule>
+        <Rule Name="FieldNamesMustNotUseHungarianNotation">
+          <RuleSettings>
+            <BooleanProperty Name="Enabled">False</BooleanProperty>
+          </RuleSettings>
+        </Rule>
       </Rules>
       <AnalyzerSettings>
         <CollectionProperty Name="Hungarian">
@@ -56,6 +73,8 @@
           <Value>js</Value>
           <Value>or</Value>
           <Value>pc</Value>
+          <Value>ja</Value>
+          <Value>jo</Value>
           <Value>xs</Value>
         </CollectionProperty>
       </AnalyzerSettings>

@@ -26,13 +26,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     using System;
     using System.Text;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Translator;
 
     /// <summary>
-    ///     Sdmx Structure Format class for Json
+    ///     SDMX Structure Format class for Json
     /// </summary>
-    public class SdmxStructureJsonFormat : AbstractSdmxStructureFormat, IStructureFormat
+    public class SdmxStructureJsonFormat : AbstractSdmxStructureFormat
     {
         /// <summary>
         /// Encoding used in the Json file
@@ -50,12 +49,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         private readonly SdmxStructureEnumType _requestedStructureType;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
+        /// Initializes a new instance of the <see cref="SdmxStructureJsonFormat"/> class. 
         /// </summary>
-        /// <param name="encoding">The structure format.</param>
-        /// <param name="requestedStructureType">The requested Structure Type.</param>
-        /// <param name="translator">The structure format.</param>
-        /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
+        /// <param name="requestedStructureType">
+        /// The requested Structure Type.
+        /// </param>
+        /// <param name="encoding">
+        /// The encoding.
+        /// </param>
+        /// <param name="translator">
+        /// The translator.
+        /// </param>
+        /// <exception cref="System.ArgumentNullException">
+        /// encoding
+        /// or
+        /// translator
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// STRUCTURE_OUTPUT_FORMAT can not be null
+        /// </exception>
         public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator)
             : base(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json))
         {
@@ -75,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// The requested Artefact
+        /// Gets the requested Artefact
         /// </summary>
         public SdmxStructureEnumType RequestedStructureType
         {
@@ -86,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// Encoding used in the Json file
+        /// Gets the Encoding used in the Json file
         /// </summary>
         public Encoding Encoding
         {
@@ -97,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// Encoding used in the Json file
+        /// Gets the Translator
         /// </summary>
         public ITranslator Translator
         {

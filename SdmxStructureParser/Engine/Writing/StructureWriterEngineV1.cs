@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;

@@ -82,19 +82,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
         {
             if (sdmxSchema != SdmxSchemaEnumType.Json)
+            {
                 this._structureParserFactories = new List<IStructureParserFactory>
-                                                 {
-                                                     new SdmxStructureParserFactory(
-                                                         MessageEnumType.Null,
-                                                         sdmxSchema,
-                                                         RegistryMessageEnumType.Null,
-                                                         null,
-                                                         null,
-                                                         null,
-                                                         null)
-                                                 };
+                                                     {
+                                                         new SdmxStructureParserFactory(
+                                                             MessageEnumType.Null,
+                                                             sdmxSchema,
+                                                             RegistryMessageEnumType.Null,
+                                                             null,
+                                                             null,
+                                                             null,
+                                                             null)
+                                                     };
+            }
             else
+            {
                 throw new NotSupportedException("Json format is not supported for this Parsing Manager. Instead use the StructureParsingJson Manager");
+            }
 
             this._externalReferenceManager = new ExternalReferenceManager(null, this);
         }

@@ -22,8 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
@@ -38,8 +36,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-
-    using Xml.Schema.Linq;
 
     /// <summary>
     ///     The abstract writing engine.
@@ -280,6 +276,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             xmlWriter.Flush();
         }
-
     }
 }

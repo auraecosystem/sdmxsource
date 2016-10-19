@@ -22,12 +22,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Linq;
-using System.Text;
-using System.Xml.Linq;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Util;
-
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
     using System;
@@ -35,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
     using System.Security;
     using System.Xml;
 
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
 
     /// <summary>
@@ -43,17 +38,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
     public static class SoapUtils
     {
         /// <summary>
-        ///     Extract message from soap
+        /// Extract message from soap
         /// </summary>
         /// <param name="input">
-        ///     The input
+        /// The input
         /// </param>
         /// <param name="writer">
-        ///     The writer
+        /// The writer
         /// </param>
-        /// <exception cref="ArgumentNullException"><paramref name="input"/> is <see langword="null" />.</exception>
-        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
-        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="input"/> is <see langword="null"/>.
+        /// </exception>
+        /// <exception cref="SecurityException">
+        /// The <see cref="T:System.Xml.XmlReader"/> does not have sufficient permissions to access the location of the XML data.
+        /// </exception>
+        /// <exception cref="XmlException">
+        /// An error occurred while parsing the XML. 
+        /// </exception>
         public static void ExtractSdmxMessage(Stream input, XmlWriter writer)
         {
             if (input == null)
@@ -82,8 +83,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <summary>
         /// Extracts the SDMX message with comment.
         /// </summary>
-        /// <param name="readableDataLocation"></param>
-        /// <param name="writer">The writer.</param>
+        /// <param name="readableDataLocation">
+        /// The readable data location.
+        /// </param>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
         /// <exception cref="System.ArgumentNullException">
         /// input
         /// or
@@ -101,7 +106,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
                 throw new ArgumentNullException("writer");
             }
 
-
             using (var reader = XmlReader.Create(readableDataLocation.InputStream))
             {
                 SdmxMessageUtil.FindSdmx(reader);
@@ -116,10 +120,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
                 {
                     writer.WriteComment(comment);
                 }
+
                 writer.WriteNode(reader, false);
             }
         }
 
+        /// <summary>
+        /// Gets the comment.
+        /// </summary>
+        /// <param name="commentStream">
+        /// The comment stream.
+        /// </param>
+        /// <returns>
+        /// The comment from the <paramref name="commentStream"/>
+        /// </returns>
         private static string GetComment(Stream commentStream)
         {
             using (var reader = XmlReader.Create(commentStream))
@@ -130,7 +144,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
                     {
                         case XmlNodeType.Comment:
                             return reader.Value;
-
                     }
                 }
             }

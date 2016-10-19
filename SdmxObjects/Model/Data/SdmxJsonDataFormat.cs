@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
@@ -35,17 +36,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     /// </summary>
     public class SdmxJsonDataFormat : SdmxDataFormatCore
     {
-        private readonly ISdmxSuperObjectRetrievalManager _sdmxSuperObjectRetrievalManager;
+        /// <summary>
+        /// The encoding
+        /// </summary>
         private readonly Encoding _encoding;
+
+        /// <summary>
+        /// The SDMX super object retrieval manager
+        /// </summary>
+        private readonly ISdmxSuperObjectRetrievalManager _sdmxSuperObjectRetrievalManager;
+
+        /// <summary>
+        /// The translator
+        /// </summary>
         private readonly ITranslator _translator;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxDataFormatCore" /> class.
+        /// Initializes a new instance of the <see cref="SdmxJsonDataFormat"/> class. 
+        /// Initializes a new instance of the <see cref="SdmxDataFormatCore"/> class.
         /// </summary>
-        /// <param name="sdmxSuperObjectRetrievalManager">The sdmxSuperObjectRetrievalManager.</param>
-        /// <param name="dataType">The data type.</param>
-        /// <param name="encoding">The encoding.</param>
-        /// <param name="translator">The translator.</param>
+        /// <param name="sdmxSuperObjectRetrievalManager">
+        /// The sdmxSuperObjectRetrievalManager.
+        /// </param>
+        /// <param name="dataType">
+        /// The data type.
+        /// </param>
+        /// <param name="encoding">
+        /// The encoding.
+        /// </param>
+        /// <param name="translator">
+        /// The translator.
+        /// </param>
         public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, ITranslator translator)
             : base(dataType)
         {
@@ -64,21 +85,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 throw new ArgumentNullException("translator");
             }
 
-
             this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
             this._encoding = encoding;
             this._translator = translator;
-        }
-
-        /// <summary>
-        /// Gets the SdmxSuperObjectRetrievalManager.
-        /// </summary>
-        public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager
-        {
-            get
-            {
-                return this._sdmxSuperObjectRetrievalManager;
-            }
         }
 
         /// <summary>
@@ -89,6 +98,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             get
             {
                 return this._encoding;
+            }
+        }
+
+        /// <summary>
+        /// Gets the SdmxSuperObjectRetrievalManager.
+        /// </summary>
+        public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager
+        {
+            get
+            {
+                return this._sdmxSuperObjectRetrievalManager;
             }
         }
 
