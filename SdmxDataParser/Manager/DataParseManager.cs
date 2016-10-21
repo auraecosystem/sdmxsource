@@ -129,15 +129,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         public void PerformTransform(IReadableDataLocation sourceData, Stream outputStream, IDataFormat dataFormat, IDataStructureObject dsd, IDataflowObject flow)
         {
             LoggingUtil.Debug(_log, "Perform transform request");
-            try
+            using (outputStream)
             {
                 var dre = this._dataReaderManager.GetDataReaderEngine(sourceData, dsd, flow);
                 var dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream);
                 this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
-            }
-            finally
-            {
-                StreamUtil.CloseStream(outputStream);
             }
         }
 
@@ -150,28 +146,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
         public void PerformTransform(IReadableDataLocation sourceData, Stream outputStream, IDataFormat dataFormat, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
-            LoggingUtil.Debug(_log, "Perform transform request");
-
-            IDataReaderEngine dre = null;
-            IDataWriterEngine dwe = null;
-            try
+            using (outputStream)
             {
-                dre = this._dataReaderManager.GetDataReaderEngine(sourceData, beanRetrievalManager);
-                dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream);
-                this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
-            }
-            finally
-            {
-                StreamUtil.CloseStream(outputStream);
-                if (dre != null)
-                {
-                    dre.Close();
-                }
+                LoggingUtil.Debug(_log, "Perform transform request");
 
-                if (dwe != null)
+                IDataReaderEngine dre = null;
+                IDataWriterEngine dwe = null;
+                try
                 {
-                    dwe.Close();
+                    dre = this._dataReaderManager.GetDataReaderEngine(sourceData, beanRetrievalManager);
+                    dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream);
+                    this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
                 }
+                finally
+                {
+                    if (dre != null)
+                    {
+                        dre.Close();
+                    }
+
+                    if (dwe != null)
+                    {
+                        dwe.Close();
+                    }
+                }    
             }
         }
 
@@ -186,24 +184,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public IReadableDataLocation PerformTransform(IReadableDataLocation sourceData, IDataFormat dataFormat, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
-            var tmpDataLocation = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
-            try
+            using (var tmpDataLocation = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation())
             {
                 LoggingUtil.Debug(_log, "URI generated to write transformed dataset to :" + tmpDataLocation);
                 this.PerformTransform(sourceData, tmpDataLocation.OutputStream, dataFormat, beanRetrievalManager);
                 return tmpDataLocation;
-            }
-            catch (Exception)
-            {
-                tmpDataLocation.Close();
-                throw;
-            }
-            finally
-            {
-                if (tmpDataLocation != null)
-                {
-                    StreamUtil.CloseStream(tmpDataLocation.OutputStream);
-                }
             }
         }
 
@@ -219,26 +204,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </returns>
         public IReadableDataLocation PerformTransform(IReadableDataLocation sourceData, IDataFormat dataFormat, IDataStructureObject dsd, IDataflowObject flow)
         {
-            Stream outputstream = null;
-            var tmpBuffer = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
-            try
+            using (var tmpBuffer = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation())
             {
                 LoggingUtil.Debug(_log, "URI generated to write transformed dataset to :" + tmpBuffer);
-                outputstream = tmpBuffer.OutputStream;
-                this.PerformTransform(sourceData, outputstream, dataFormat, dsd, flow);
+                this.PerformTransform(sourceData, tmpBuffer.OutputStream, dataFormat, dsd, flow);
                 return tmpBuffer;
-            }
-            catch (Exception)
-            {
-                tmpBuffer.Close();
-                throw;
-            }
-            finally
-            {
-                if (outputstream != null)
-                {
-                    outputstream.Close();
-                }
             }
         }
 
