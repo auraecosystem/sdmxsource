@@ -78,29 +78,23 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
-        ///     Returns true if:
-        ///     <ul>
-        ///         <li>Both Strings are null</li>
-        ///         <li>Both Strings are equal</li>
-        ///     </ul>
+        /// Returns true if:
+        /// <ul><li>Both Strings are null</li><li>Both Strings are equal</li></ul>
         /// </summary>
-        /// <param name="o1">
-        ///     First object
-        /// </param>
-        /// <param name="o2">
-        ///     Second object
-        /// </param>
+        /// <typeparam name="TObject">The type of the object.</typeparam>
+        /// <param name="o1">First object</param>
+        /// <param name="o2">Second object</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// True if both specified <paramref name="o2"/> and <paramref name="o1"/> are equal
         /// </returns>
-        public static bool Equivalent(object o1, object o2)
+        public static bool Equivalent<TObject>(TObject o1, TObject o2)
         {
-            if (o1 == null && o2 == null)
+            if (EqualityComparer<TObject>.Default.Equals(o1, o2))
             {
                 return true;
             }
 
-            if (o1 == null)
+            if (EqualityComparer<TObject>.Default.Equals(o1, default(TObject)))
             {
                 return false;
             }

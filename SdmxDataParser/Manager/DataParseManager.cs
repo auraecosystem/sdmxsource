@@ -28,14 +28,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     using System;
     using System.Collections.Generic;
     using System.IO;
+
     using log4net;
+
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -49,31 +49,53 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>
-    /// DataParseManager
+    /// The default implementation of <see cref="IDataParseManager"/>
     /// </summary>
     public class DataParseManager : IDataParseManager
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof (DataParseManager));
+        /// <summary>
+        /// The _log.
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(DataParseManager));
 
+        /// <summary>
+        /// The _data reader manager.
+        /// </summary>
         private readonly IDataReaderManager _dataReaderManager;
 
+        /// <summary>
+        /// The _data reader writer transform.
+        /// </summary>
         private readonly IDataReaderWriterTransform _dataReaderWriterTransform;
 
+        /// <summary>
+        /// The _data writer manager.
+        /// </summary>
         private readonly IDataWriterManager _dataWriterManager;
 
+        /// <summary>
+        /// The _structure parsing manager.
+        /// </summary>
         private readonly IStructureParsingManager _structureParsingManager;
 
+        /// <summary>
+        /// The _writeable data location factory.
+        /// </summary>
         private readonly IWriteableDataLocationFactory _writeableDataLocationFactory;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataParseManager"/> class.
+        /// Initializes a new instance of the <see cref="DataParseManager" /> class.
         /// </summary>
         /// <param name="dataReaderManager">The data reader manager.</param>
         /// <param name="dataReaderWriterTransform">The data reader writer transform.</param>
         /// <param name="dataWriterManager">The data writer manager.</param>
         /// <param name="structureParsingManager">The structure parsing manager.</param>
         /// <param name="writeableDataLocationFactory">The writeable data location factory.</param>
-        public DataParseManager(IDataReaderManager dataReaderManager, IDataReaderWriterTransform dataReaderWriterTransform, IDataWriterManager dataWriterManager, IStructureParsingManager structureParsingManager,
+        public DataParseManager(
+            IDataReaderManager dataReaderManager,
+            IDataReaderWriterTransform dataReaderWriterTransform,
+            IDataWriterManager dataWriterManager,
+            IStructureParsingManager structureParsingManager,
             IWriteableDataLocationFactory writeableDataLocationFactory)
         {
             this._dataReaderManager = dataReaderManager;
@@ -135,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             try
             {
                 dre = this._dataReaderManager.GetDataReaderEngine(sourceData, beanRetrievalManager);
-                dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream );
+                dwe = this._dataWriterManager.GetDataWriterEngine(dataFormat, outputStream);
                 this._dataReaderWriterTransform.CopyToWriter(dre, dwe, true, true);
             }
             finally
@@ -145,6 +167,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 {
                     dre.Close();
                 }
+
                 if (dwe != null)
                 {
                     dwe.Close();
@@ -158,7 +181,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="sourceData">The source data.</param>
         /// <param name="dataFormat">The data format.</param>
         /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
-        /// <returns></returns>
+        /// <returns>
+        /// The <see cref="IReadableDataLocation" />.
+        /// </returns>
         public IReadableDataLocation PerformTransform(IReadableDataLocation sourceData, IDataFormat dataFormat, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
             var tmpDataLocation = this._writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
@@ -189,7 +214,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="dataFormat">The data format.</param>
         /// <param name="dsd">The DSD.</param>
         /// <param name="flow">The flow.</param>
-        /// <returns></returns>
+        /// <returns>
+        /// The <see cref="IReadableDataLocation" />.
+        /// </returns>
         public IReadableDataLocation PerformTransform(IReadableDataLocation sourceData, IDataFormat dataFormat, IDataStructureObject dsd, IDataflowObject flow)
         {
             Stream outputstream = null;
@@ -221,7 +248,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="sourceData">The source data.</param>
         /// <param name="dsdLocation">The DSD location.</param>
         /// <param name="dataFormat">The data format.</param>
-        /// <returns></returns>
+        /// <returns>
+        /// The <see cref="IList{IReadableDataLocation}" />.
+        /// </returns>
         public IList<IReadableDataLocation> PerformTransformAndSplit(IReadableDataLocation sourceData, IReadableDataLocation dsdLocation, IDataFormat dataFormat)
         {
             var beans = this._structureParsingManager.ParseStructures(dsdLocation).GetStructureObjects(false);
@@ -235,7 +264,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="sourceData">The source data.</param>
         /// <param name="dataFormat">The data format.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        /// <returns></returns>
+        /// <returns>
+        /// The <see cref="IList{IReadableDataLocation}" />.
+        /// </returns>
         public IList<IReadableDataLocation> PerformTransformAndSplit(IReadableDataLocation sourceData, IDataFormat dataFormat, ISdmxObjectRetrievalManager retrievalManager)
         {
             var dre = this._dataReaderManager.GetDataReaderEngine(sourceData, retrievalManager);
@@ -250,6 +281,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 StreamUtil.CloseStream(outPutStream);
                 returnList.Add(tmpDataLocation);
             }
+
             return returnList;
         }
     }

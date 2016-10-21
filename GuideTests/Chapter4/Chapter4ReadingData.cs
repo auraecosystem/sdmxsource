@@ -22,17 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using System.Linq;
-using System.Xml.Linq;
-using org.sdmxsource.sdmx.dataparser.transform;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
-
 namespace GuideTests.Chapter4
 {
     using System;
     using System.IO;
+    using System.Linq;
+    using System.Xml.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -43,6 +40,8 @@ namespace GuideTests.Chapter4
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
+    using Org.Sdmxsource.Sdmx.DataParser.Transform;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Util.Io;
