@@ -109,6 +109,7 @@
     <Compile Include="TestHeaderImpl.cs" />
     <Compile Include="TestOrganisation.cs" />
     <Compile Include="TestSdmxObjectCore.cs" />
+    <Compile Include="TestTextTypeWrapper.cs" />
     <Compile Include="Utils.cs" />
   </ItemGroup>
   <ItemGroup>

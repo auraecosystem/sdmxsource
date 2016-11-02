@@ -368,11 +368,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             try
             {
-                CultureInfo.GetCultureInfo(locale);
-                return true;
+                var value = CultureInfo.GetCultureInfo(locale);
+
+                // needed for Windows 10/Server 2016 or higher
+                return !value.CultureTypes.HasFlag(CultureTypes.UserCustomCulture);
             }
             catch (CultureNotFoundException)
             {
+                // Needed for Windows prior Windows 10/Server 2016
                 return false;
             }
         }
