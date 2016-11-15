@@ -38,6 +38,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -75,6 +76,9 @@ namespace SdmxDataParserTests
     [TestFixture]
     public class TestDataWriters
     {
+        private readonly IDataReaderManager _dataReaderManager = new DataReaderManager();
+        private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -352,76 +356,97 @@ namespace SdmxDataParserTests
         public void TestDataWriterEngineMultiDataset(DataEnumType format)
         {
             string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-multi.xml", format);
+            FileInfo result = new FileInfo(outfile);
+            
             DataType fromEnum = DataType.GetFromEnum(format);
             var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
             var dataWriterManager = new DataWriterManager();
             var startTime = new DateTime(2012, 1, 1);
-            
-            using (Stream writer = File.Create(outfile))
+
+            using (Stream writer = result.Create())
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
             {
-                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
+                var header = new HeaderImpl("IDTEST", "ZZ9");
+                dataWriter.WriteHeader(header);
+
+                IDatasetHeader dataSetHeader = new DatasetHeaderCore("UPDATE", DatasetAction.GetFromEnum(DatasetActionEnumType.Replace), new DatasetStructureReferenceCore(dataStructureObject.AsReference));
+                dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                var getPeriod1 = GetPeriodFunc("M", startTime);
+                dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat("M"));
+
+                for (int i = 0; i < 5; i++)
                 {
-                    var header = new HeaderImpl("IDTEST", "ZZ9");
-                    dataWriter.WriteHeader(header);
+                    string period = getPeriod1(i);
+                    dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
+                    dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+                }
 
-                    IDatasetHeader dataSetHeader = new DatasetHeaderCore(
-                        "UPDATE", 
-                        DatasetAction.GetFromEnum(DatasetActionEnumType.Replace), 
-                        new DatasetStructureReferenceCore(dataStructureObject.AsReference));
-                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "M");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
-                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
-                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                    var getPeriod1 = GetPeriodFunc("M", startTime);
-                    dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat("M"));
+                IDatasetHeader dataSetHeaderDelete = new DatasetHeaderCore("DELETE", DatasetAction.GetFromEnum(DatasetActionEnumType.Delete), new DatasetStructureReferenceCore(dataStructureObject.AsReference));
+                dataWriter.StartDataset(null, dataStructureObject, dataSetHeaderDelete);
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                var getPeriod = GetPeriodFunc("M", new DateTime(2006, 1, 1));
 
-                    for (int i = 0; i < 5; i++)
-                    {
-                        string period = getPeriod1(i);
-                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
-                        dataWriter.WriteAttributeValue("OBS_STATUS", "A");
-                    }
-
-                    IDatasetHeader dataSetHeaderDelete = new DatasetHeaderCore(
-                        "DELETE", 
-                        DatasetAction.GetFromEnum(DatasetActionEnumType.Delete), 
-                        new DatasetStructureReferenceCore(dataStructureObject.AsReference));
-                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeaderDelete);
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "M");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
-                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
-                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                    var getPeriod = GetPeriodFunc("M", new DateTime(2006, 1, 1));
-
-                    for (int i = 0; i < 5; i++)
-                    {
-                        string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, "NaN");
-                    }
-
-                    dataWriter.Close();
+                for (int i = 0; i < 4; i++)
+                {
+                    string period = getPeriod(i);
+                    dataWriter.WriteObservation(period, "NaN");
                 }
             }
 
             if (fromEnum.BaseDataFormat.EnumType == BaseDataFormatEnumType.Generic)
             {
-                var fileReadableDataLocation = new FileReadableDataLocation(outfile);
+                var fileReadableDataLocation = new FileReadableDataLocation(result);
 
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
             }
+
+            int obsCount = this.GetObsCount(result, dataStructureObject);
+            Assert.That(obsCount, Is.EqualTo(9));
+
+            using (var input = this._dataLocationFactory.GetReadableDataLocation(result))
+            using (var reader = this._dataReaderManager.GetDataReaderEngine(input, dataStructureObject, null))
+            {
+                Assert.That(reader.MoveNextDataset(), Is.True);
+                Assert.That(reader.CurrentDatasetHeader.Action, Is.EqualTo(DatasetAction.GetFromEnum(DatasetActionEnumType.Replace)));
+                Assert.That(reader.MoveNextKeyable());
+                Assert.That(reader.CurrentKey.Series, Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.False);
+                Assert.That(reader.MoveNextKeyable(), Is.False);
+                Assert.That(reader.MoveNextDataset(), Is.True);
+                Assert.That(reader.CurrentDatasetHeader.Action, Is.EqualTo(DatasetAction.GetFromEnum(DatasetActionEnumType.Delete)));
+                Assert.That(reader.MoveNextKeyable());
+                Assert.That(reader.CurrentKey.Series, Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.True);
+                Assert.That(reader.MoveNextObservation(), Is.False);
+                Assert.That(reader.MoveNextKeyable(), Is.False);
+                Assert.That(reader.MoveNextDataset(), Is.False);
+            }
         }
-
-
+        
         /// <summary>
         /// Builds the series.
         /// </summary>
@@ -1433,6 +1458,36 @@ namespace SdmxDataParserTests
 
             //// parent.AddItem(concept);
             return new ConceptCore(parent, concept);
+        }
+
+        /// <summary>
+        /// Gets the obs count.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        /// <param name="dsd">The DSD.</param>
+        /// <returns>Observation count</returns>
+        private int GetObsCount(FileInfo result, IDataStructureObject dsd)
+        {
+            int obsCount = 0;
+            using (var readableLocation = this._dataLocationFactory.GetReadableDataLocation(result))
+            using (var reader = this._dataReaderManager.GetDataReaderEngine(readableLocation, dsd, null))
+            {
+                while (reader.MoveNextDataset())
+                {
+                    while (reader.MoveNextKeyable())
+                    {
+                        if (reader.CurrentKey.Series)
+                        {
+                            while (reader.MoveNextObservation())
+                            {
+                                obsCount++;
+                            }
+                        }
+                    }
+                }
+            }
+
+            return obsCount;
         }
 
         #endregion
