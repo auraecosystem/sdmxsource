@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            return DateTime.Parse(sdmxPeriod, CultureInfo.InvariantCulture);
+            return DateTime.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
         }
 
         /// <summary>
