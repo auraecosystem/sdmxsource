@@ -629,7 +629,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this._startedDataSet)
             {
-                return;
+                this.EndKey();
+                this.EndAttribute();
+                this.EndGroup();
+                this.EndObservation();
+                this.EndSeries();
+                this.EndDataSet();
             }
 
             this._dimensionAtObservation = this.GetDimensionAtObservation(header);
