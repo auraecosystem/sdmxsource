@@ -175,6 +175,43 @@ namespace SdmxStructureParserTests
             Assert.That(provisionAgreement.ImmutableInstance.DeepEquals(loaded.ProvisionAgreements.First(), false));
         }
 
+        /// <summary>
+        /// Tests the write of a organisation unit scheme with parent.
+        /// </summary>
+        [Test]
+        public void TestWriteOrganisationUnitSchemeWithParent()
+        {
+            IOrganisationUnitSchemeMutableObject organisation = new OrganisationUnitSchemeMutableCore();
+            organisation.Id = "TEST_ID";
+            organisation.AgencyId = "TEST_AGENCY";
+            organisation.AddName("en", "TEST name");
+            var item = new OrganisationUnitMutableCore() {Id = "TEST_ORG1"};
+            item.AddName("en", "Test ITEM 1");
+
+            organisation.AddItem(item);
+
+            var item2 = new OrganisationUnitMutableCore() {Id = "TEST_ORG2", ParentUnit = "TEST_ORG1"};
+            item2.AddName("en", "TEST Unit 2");
+
+            organisation.AddItem(item2);
+            using (var stream = new MemoryStream())
+            {
+                this._writerManager.WriteStructure(organisation.ImmutableInstance, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+
+                stream.Position = 0;
+                using (var location = new MemoryReadableLocation(stream.ToArray()))
+                {
+                    var workspace = _parsingManager.ParseStructures(location);
+                    var structureObjects = workspace.GetStructureObjects(false);
+                    Assert.That(structureObjects.OrganisationUnitSchemes, Is.Not.Empty);
+                    Assert.That(structureObjects.OrganisationUnitSchemes.First().Id, Is.EqualTo(organisation.Id));
+                    Assert.That(structureObjects.OrganisationUnitSchemes.First().Items, Is.Not.Empty);
+                    Assert.That(structureObjects.OrganisationUnitSchemes.First().Items.Where(unit => unit.HasParentUnit), Is.Not.Empty);
+                    Assert.That(structureObjects.OrganisationUnitSchemes.First().Items.Where(unit => !unit.HasParentUnit), Is.Not.Empty);
+                }
+            }
+        }
+
         [Test]
         public void TestWritingRegistration()
         {
@@ -205,6 +242,7 @@ namespace SdmxStructureParserTests
             Assert.IsNotEmpty(loaded.Registrations);
 
         }
+
 
         [Test]
         public void TestWritingProcess()
