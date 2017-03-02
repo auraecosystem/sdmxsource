@@ -625,21 +625,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference typeRef = null;
             if (type != null)
             {
-                typeRef = BuildTextReference(null, type.@operator.ToString(), type.ToString());
+                typeRef = BuildTextReference(null, type.@operator.ToString(), type.TypedValue);
             }
 
             QueryStringType title = annotationWhereType.Title;
             IComplexTextReference titleRef = null;
             if (title != null)
             {
-                titleRef = BuildTextReference(null, title.@operator.ToString(), title.ToString());
+                titleRef = BuildTextReference(null, title.@operator.ToString(), title.TypedValue);
             }
 
             QueryTextType text = annotationWhereType.Text;
             IComplexTextReference textRef = null;
             if (text != null)
             {
-                textRef = BuildTextReference(text.lang, text.@operator.ToString(), text.ToString());
+                textRef = BuildTextReference(text.lang, text.@operator.ToString(), text.TypedValue);
             }
 
             return new ComplexAnnotationReferenceCore(typeRef, titleRef, textRef);
