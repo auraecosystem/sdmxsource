@@ -10,8 +10,7 @@
             SdmxSource.NET based on SdmxSource.Java v1.1.4b
         </description>
         <releaseNotes>
-        	Bugfixes
-        	Support for translating between Concept Roles and SDMX v2.0 component boolean flags
+          Bugfixes
         </releaseNotes>
         <summary>
             SdmxSource.NET based on SdmxSource.Java v1.1.4b
