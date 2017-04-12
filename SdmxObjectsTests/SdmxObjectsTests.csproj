@@ -107,6 +107,7 @@
     <Compile Include="TestDataQuery.cs" />
     <Compile Include="TestDSD.cs" />
     <Compile Include="TestHeaderImpl.cs" />
+    <Compile Include="TestMutableImmutable.cs" />
     <Compile Include="TestOrganisation.cs" />
     <Compile Include="TestSdmxObjectCore.cs" />
     <Compile Include="TestTextTypeWrapper.cs" />
