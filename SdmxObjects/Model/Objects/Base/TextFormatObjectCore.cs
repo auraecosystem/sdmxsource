@@ -168,6 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._timeInterval = textFormatMutable.TimeInterval;
             this._decimals = textFormatMutable.Decimals;
             this._pattern = textFormatMutable.Pattern;
+            this._multilingual = textFormatMutable.Multilingual;
             this.Validate();
         }
 
