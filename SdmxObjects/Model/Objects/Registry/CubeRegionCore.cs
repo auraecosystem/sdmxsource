@@ -203,12 +203,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICubeRegion)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this._keyValues, that.KeyValues))
+                if (!this.Equivalent(this._keyValues, that.KeyValues, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._attributeValues, that.AttributeValues))
+                if (!this.Equivalent(this._attributeValues, that.AttributeValues, includeFinalProperties))
                 {
                     return false;
                 }

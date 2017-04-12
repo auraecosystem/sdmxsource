@@ -595,27 +595,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(contact.Email, this._email))
+                if (!ObjectUtil.EquivalentCollection(contact.Email, this._email))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(contact.Fax, this._fax))
+                if (!ObjectUtil.EquivalentCollection(contact.Fax, this._fax))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(contact.Uri, this._uri))
+                if (!ObjectUtil.EquivalentCollection(contact.Uri, this._uri))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(contact.X400, this._x400))
+                if (!ObjectUtil.EquivalentCollection(contact.X400, this._x400))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(contact.Telephone, this._telephone))
+                if (!ObjectUtil.EquivalentCollection(contact.Telephone, this._telephone))
                 {
                     return false;
                 }
