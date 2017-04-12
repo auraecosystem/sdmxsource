@@ -56,6 +56,13 @@ namespace Chapter3WritingData
         private readonly IDataWriterManager _dataWriterManager = new DataWriterManager();
         private readonly SampleDataWriter _sampleDataWriter = new SampleDataWriter();
 
+        public static bool HasConsole { get; set; }
+
+        static  WritingData()
+        {
+            HasConsole = true;
+        }
+
 		public void WriteData(FileInfo structureFile) {
             IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
 		    using (Stream fileOutputStream = GetFileOutputStream())
@@ -187,10 +194,9 @@ namespace Chapter3WritingData
 			wd.WriteDataXs(structureFile);
 			wd.WriteDataFlat(structureFile);
 
-			
-			Console.Write("Press any key to continue . . . ");
-            if ((Console.LargestWindowHeight + Console.LargestWindowWidth) != 0)
+            if (HasConsole)
             {
+                Console.Write("Press any key to continue . . . ");
                 Console.ReadKey(true);
             }
 		}

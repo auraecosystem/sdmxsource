@@ -105,6 +105,7 @@ namespace GuideTests
         [Test]
         public void Chapter3Test()
         {
+            WritingData.HasConsole = false;
             WritingData.Main(null);
         }
 
