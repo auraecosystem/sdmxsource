@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<mes:RegistryInterface xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+  xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:reg="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry"
+  xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <mes:Header>
+    <mes:ID>SUBMIT_SUBSCRIPTION_REQUEST-SDMX21</mes:ID>
+    <mes:Test>true</mes:Test>
+    <mes:Prepared>2017-01-26T10:00:00+02:00</mes:Prepared>
+    <mes:Sender id="AGILIS" />
+    <mes:Receiver id="ESTAT" />
+    <!-- For issues SDMXRI-430 and SDMXRI-441 -->
+  </mes:Header>
+  <mes:SubmitSubscriptionsRequest>
+    <reg:SubscriptionRequest action="Append">
+      <reg:Subscription>
+        <reg:Organisation>
+          <Ref agencyID="ESTAT" xsi:type="com:AgencyRefType" id="DC1" maintainableParentID="DATA_CONSUMERS" maintainableParentVersion="1.0"/>
+        </reg:Organisation>
+        <reg:NotificationMailTo>email_address@server.org</reg:NotificationMailTo>
+        <reg:NotificationHTTP isSOAP="true">http://wsdl-endpoint-to-receive-soap-notifications</reg:NotificationHTTP>
+        <reg:SubscriberAssignedID>Subscriber-ID</reg:SubscriberAssignedID>
+        <reg:ValidityPeriod>
+          <reg:StartDate>2013-01-01</reg:StartDate>
+          <reg:EndDate>2013-12-31</reg:EndDate>
+        </reg:ValidityPeriod>
+        <reg:EventSelector>
+          <reg:StructuralRepositoryEvents>
+            <reg:AgencyID>ESTAT</reg:AgencyID>
+            <reg:Codelist>
+              <reg:ID>%</reg:ID>
+              <reg:Version>*</reg:Version>
+            </reg:Codelist>
+          </reg:StructuralRepositoryEvents>
+          <reg:DataRegistrationEvents>
+            <reg:ProvisionAgreement>
+              <Ref id="PA" agencyID="ESTAT" version="1.0"/>
+            </reg:ProvisionAgreement>
+            <reg:DataProvider>
+              <Ref agencyID="ESTAT" id="ESTAT" maintainableParentID="DATA_PROVIDERS" maintainableParentVersion="1.0"/>
+            </reg:DataProvider>
+            <reg:ProvisionAgreement>
+              <Ref agencyID="ESTAT" id="PA" version="1.0"/>
+            </reg:ProvisionAgreement>
+            <reg:Category>
+              <Ref id="CATEGORY_ID" maintainableParentID="SOME_CATEGORY_SCHEME" agencyID="ESTAT"/>
+            </reg:Category>
+            <reg:KeyFamilyReference>
+              <reg:Ref id="%" agencyID="ESTAT" version="*"/>
+            </reg:KeyFamilyReference>
+            <reg:RegistrationID>REGISTRATION-ID</reg:RegistrationID>
+          </reg:DataRegistrationEvents>
+        </reg:EventSelector>
+      </reg:Subscription>
+    </reg:SubscriptionRequest>
+  </mes:SubmitSubscriptionsRequest>
+</mes:RegistryInterface>
+
