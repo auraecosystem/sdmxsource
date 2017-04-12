@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -148,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             _log.Debug("Building IStructureSetObject from 2.1 SDMX");
             try
             {
-                if (structureSet.RelatedStructure != null)
+                if (ObjectUtil.ValidCollection(structureSet.RelatedStructure))
                 {
                     this._relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructure, this);
                 }
