@@ -60,6 +60,9 @@ namespace SdmxObjectsTests
         [TestCase("hr")]
         [TestCase("sr-Latn-RS")]
         [TestCase("sr-latn-rs")]
+        [TestCase("sr-Cyrl")]
+        [TestCase("sr-CYRL")]
+        [TestCase("sr-cyrl")]
         [TestCase("la", IgnoreReason = "Works only on Windows 10 / Server 2016 or later.")]
         [TestCase("zz", ExpectedException = typeof(SdmxSemmanticException))]
         public void TestLocale(string locale)
