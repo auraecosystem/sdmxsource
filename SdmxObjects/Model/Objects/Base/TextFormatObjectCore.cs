@@ -168,6 +168,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._timeInterval = textFormatMutable.TimeInterval;
             this._decimals = textFormatMutable.Decimals;
             this._pattern = textFormatMutable.Pattern;
+
+            // This is correct. See SDMXRI-488
             this._multilingual = textFormatMutable.Multilingual;
             this.Validate();
         }
@@ -202,7 +204,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._textType = TextTypeUtil.GetTextType(textFormatType.textType);
             }
 
-            if (textFormatType.isMultiLingual)
+            // This is correct as the default value is true. So only if it is false we need to set it
+            // See SDMXRI-488 for more information
+            if (!textFormatType.isMultiLingual)
             {
                 this._multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
             }
