@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     #endregion
 
@@ -38,6 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the decimals.
         /// </summary>
         long? Decimals { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the latest end time the value can take -
+        /// </summary>
+        /// <value> null if not defined </value>
+        ISdmxDate EndTime { get; set; }
 
         /// <summary>
         ///     Gets or sets the end value.
@@ -83,6 +90,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the sequence.
         /// </summary>
         TertiaryBool Sequence { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the earliest start time the value can take -
+        /// </summary>
+        /// <value> null if not defined </value>
+        ISdmxDate StartTime { get; set; }
 
         /// <summary>
         ///     Gets or sets the start value.

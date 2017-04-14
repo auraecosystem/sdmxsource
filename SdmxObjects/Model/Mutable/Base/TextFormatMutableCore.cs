@@ -23,9 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
-    using System;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
@@ -125,6 +124,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._interval = textFormat.Interval;
             this._maxValue = textFormat.MaxValue;
             this._minValue = textFormat.MinValue;
+            this.StartTime = textFormat.StartTime;
+            this.EndTime = textFormat.EndTime;
             this._isMultilingual = textFormat.Multilingual;
             if (textFormat.TimeInterval != null)
             {
@@ -150,6 +151,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._decimals = value;
             }
         }
+
+        /// <summary>
+        ///     Gets or sets the latest end time the value can take -
+        /// </summary>
+        /// <value> null if not defined </value>
+        public ISdmxDate EndTime { get; set; }
 
         /// <summary>
         ///     Gets or sets the end value.
@@ -294,6 +301,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._isSequence = value;
             }
         }
+
+        /// <summary>
+        ///     Gets or sets the earliest start time the value can take -
+        /// </summary>
+        /// <value> null if not defined </value>
+        public ISdmxDate StartTime { get; set; }
 
         /// <summary>
         ///     Gets or sets the start value.
