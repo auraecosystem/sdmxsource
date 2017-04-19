@@ -144,6 +144,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private Action<string, string> _writeObservationMethod;
 
+        private List<KeyValuePair<string, string>> _attributes = new List<KeyValuePair<string, string>>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
@@ -382,6 +384,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             if (this.IsFlat)
             {
                 this._componentVals.Clear();
+                this._attributes.Clear();
             }
             else
             {
@@ -417,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.EndKey();
             if (this.IsFlat && this._startedSeries && !this._startedObservation)
             {
-                this._componentVals.Add(new KeyValuePair<string, string>(attribute, valueRen));
+                this._attributes.Add(new KeyValuePair<string, string>(attribute, valueRen));
             }
             else
             {
@@ -521,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.WriteAttributeString(AttributeNameTable.value, obsValue);
                 this.WriteEndElement();
             }
-
+            this.WriteAttributes();
             this._startedObservation = true;
             this._totalObservationsWritten++;
             if (this.IsTwoPointOne)
@@ -531,6 +534,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             else
             {
                 this._obsAnnotations = annotations;
+            }
+        }
+
+        private void WriteAttributes()
+        {
+            foreach (var attribute in this._attributes)
+            {
+                this.StartAttribute();
+                this.WriteConceptValue(attribute.Key, attribute.Value);
             }
         }
 
