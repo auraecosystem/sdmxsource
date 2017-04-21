@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         ///     Initializes a new instance of the <see cref="ConstraintContentTargetMutableCore" /> class.
         /// </summary>
         public ConstraintContentTargetMutableCore()
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraintAttachment))
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstraintContentTarget))
         {
         }
 
