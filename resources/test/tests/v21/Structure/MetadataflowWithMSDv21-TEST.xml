@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>IDREF1</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2014-10-27T13:51:04.364Z</mes:Prepared>
+    <mes:Sender id="Unknown"/>
+    <mes:Receiver id="Unknown"/>
+  </mes:Header>
+  <mes:Structures>
+    <str:Metadataflows>
+      <str:Metadataflow id="TEST_MDF" agencyID="TEST" isFinal="false" version="2.4">
+        <com:Annotations>
+          <com:Annotation id="TEST_ANN"/>
+        </com:Annotations>
+        <com:Name xml:lang="el-gr">Ena test</com:Name>
+        <str:Structure>
+          <URN>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MSD(1.0)</URN>
+        </str:Structure>
+      </str:Metadataflow>
+    </str:Metadataflows>
+    <CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A category scheme of Eurostat's dataflows</Name>
+        <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A scheme to group dataflows used by Eurostat. At this version contains all STS related dataflows.</Description>
+        <Category id="14" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Name>
+          <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Description>
+          <Category id="14200" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200">
+            <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Normalisation of information systems</Name>
+            <Category id="SSTSRTD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSRTD">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Retail Trade</Name>
+            </Category>
+            <Category id="SSTSIND" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSIND">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+            </Category>
+            <Category id="SSTSSERV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSSERV">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+            </Category>
+            <Category id="SSTSCONS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSCONS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+            <Category id="CENSUS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CENSUS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+            <Category id="CPI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CPI">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+          </Category>
+        </Category>
+      </CategoryScheme>
+    </CategorySchemes>
+    <str:Codelists>
+      <str:Codelist id="CL_UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_UNIT_MULT(1.0)" agencyID="ESTAT" version="1.0" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00" isFinal="true">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Unit multiplier code list</Name>
+        <str:Code id="0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).0">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Units</Name>
+        </str:Code>
+        <str:Code id="1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).1">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Tens</Name>
+        </str:Code>
+        <str:Code id="2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).2">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Hundreds</Name>
+        </str:Code>
+        <str:Code id="3" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).3">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Thousands</Name>
+        </str:Code>
+        <str:Code id="4" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).4">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Tens of thousands</Name>
+        </str:Code>
+        <str:Code id="6" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).6">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Millions</Name>
+        </str:Code>
+        <str:Code id="9" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_UNIT_MULT(1.0).9">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Billions</Name>
+        </str:Code>
+      </str:Codelist>
+    </str:Codelists>
+    <str:Concepts xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <str:ConceptScheme id="STS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:STS_SCHEME(1.0)" agencyID="ESTAT" version="1.0" validFrom="2007-01-01T00:00:00" validTo="2007-12-31T00:00:00" isFinal="true">
+        <com:Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Short Term Statistics Concepts</com:Name>
+        <str:Concept id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:STS_SCHEME(1.0).ADJUSTMENT">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Adjustment indicator</Name>
+          <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Adjustment indicator</Description>
+        </str:Concept>
+      </str:ConceptScheme>
+    </str:Concepts>
+    <str:MetadataStructures>
+      <str:MetadataStructure id="TEST_MSD" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=TEST:TEST_MSD(1.0)" agencyID="TEST" version="1.0" isFinal="true">
+        <com:Name xml:lang="en">MSD Test name</com:Name>
+        <str:MetadataStructureComponents>
+          <str:MetadataTarget id="TEST_TARGET" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataTarget=TEST:TEST_MSD(1.0).TEST_TARGET">
+            <str:DataSetTarget id="DATA_SET_TARGET" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.DataSetTarget=TEST:TEST_MSD(1.0).TEST_TARGET.DATA_SET_TARGET">
+              <com:Annotations>
+                <com:Annotation>
+                  <com:AnnotationTitle>Test</com:AnnotationTitle>
+                  <com:AnnotationType>TEST_AN</com:AnnotationType>
+                </com:Annotation>
+              </com:Annotations>
+              <str:LocalRepresentation>
+                <str:TextFormat textType="DataSetReference"/>
+              </str:LocalRepresentation>
+            </str:DataSetTarget>
+            <str:KeyDescriptorValuesTarget id="DIMENSION_DESCRIPTOR_VALUES_TARGET" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.DimensionDescriptorValuesTarget=TEST:TEST_MSD(1.0).TEST_TARGET.DIMENSION_DESCRIPTOR_VALUES_TARGET">
+              <com:Annotations>
+                <com:Annotation>
+                  <com:AnnotationTitle>Test</com:AnnotationTitle>
+                  <com:AnnotationType>TEST_AN</com:AnnotationType>
+                </com:Annotation>
+              </com:Annotations>
+              <str:LocalRepresentation>
+                <str:TextFormat textType="KeyValues"/>
+              </str:LocalRepresentation>
+            </str:KeyDescriptorValuesTarget>
+            <str:ReportPeriodTarget id="REPORT_PERIOD_TARGET" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.ReportPeriodTarget=TEST:TEST_MSD(1.0).TEST_TARGET.REPORT_PERIOD_TARGET">
+              <str:LocalRepresentation>
+                <str:TextFormat textType="ObservationalTimePeriod" startTime="2010-03-02T13:51:04" endTime="2012-01-01T00:00:00"/>
+              </str:LocalRepresentation>
+            </str:ReportPeriodTarget>
+            <str:ConstraintContentTarget id="CONSTRAINT_CONTENT_TARGET" urn="nullTEST:TEST_MSD(1.0).TEST_TARGET.CONSTRAINT_CONTENT_TARGET">
+              <str:LocalRepresentation>
+                <str:TextFormat textType="AttachmentConstraintReference"/>
+              </str:LocalRepresentation>
+            </str:ConstraintContentTarget>
+            <str:IdentifiableObjectTarget id="TEST_ON" objectType="CategoryScheme">
+              <str:LocalRepresentation>
+                <str:Enumeration>
+                  <Ref agencyID="ESTAT" id="ESTAT_DATAFLOWS_SCHEME" class="CategoryScheme" package="categoryscheme" local="false" version="1.1"/>
+                </str:Enumeration>
+              </str:LocalRepresentation>
+            </str:IdentifiableObjectTarget>
+          </str:MetadataTarget>
+          <str:ReportStructure id="TEST_REPORT" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.ReportStructure=TEST:TEST_MSD(1.0).TEST_REPORT">
+            <str:MetadataAttribute id="TEST_ATTR" urn="urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=TEST:TEST_MSD(1.0).TEST_REPORT.TEST_ATTR" maxOccurs="unbounded" >
+              <str:ConceptIdentity>
+                <Ref id="ADJUSTMENT" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </str:ConceptIdentity>
+              <str:LocalRepresentation>
+                <str:Enumeration>
+                  <Ref agencyID="ESTAT" id="CL_UNIT_MULT" class="Codelist" />
+                </str:Enumeration>
+              </str:LocalRepresentation>
+            </str:MetadataAttribute>
+            <str:MetadataTarget>
+              <Ref id="TEST_TARGET"/>
+            </str:MetadataTarget>
+          </str:ReportStructure>
+        </str:MetadataStructureComponents>
+      </str:MetadataStructure>
+    </str:MetadataStructures>
+  </mes:Structures>
+</mes:Structure>
