@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="DataQuery\BuildDataQuery.cs" />
     <Compile Include="DataQuery\ReUsingDataQueryParsingManager.cs" />
+    <Compile Include="DataWriting\ReUsingAnyFormat.cs" />
     <Compile Include="DataWriting\ReUsingCrossWriter.cs" />
     <Compile Include="DataWriting\ReUsingBinaryTabularWriter.cs" />
     <Compile Include="DataWriting\ReUsingGesmesWriter.cs" />
