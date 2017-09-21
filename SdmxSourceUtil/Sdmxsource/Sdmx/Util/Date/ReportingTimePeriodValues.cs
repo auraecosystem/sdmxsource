@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
     using System.Text.RegularExpressions;
+    using System.Xml;
 
     /// <summary>
     /// ReportingTimePeriodValues
@@ -67,10 +68,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
-                var month = int.Parse(Regex.Match(this._reportingYearStartDateString, @".+?(?=-)").Value);
-                var day = int.Parse(Regex.Match(this._reportingYearStartDateString, @"(\d+)[^-]*$").Value);
-                return new DateTime(year, month, day);
+                var dateTime = XmlConvert.ToDateTimeOffset(this._reportingYearStartDateString).UtcDateTime;
+                dateTime = dateTime.AddYears(year - dateTime.Year);
+                return dateTime;
             }
+        }
+
+
+        public string Frequency
+        {
+            get { return Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value; }
         }
     }
 }

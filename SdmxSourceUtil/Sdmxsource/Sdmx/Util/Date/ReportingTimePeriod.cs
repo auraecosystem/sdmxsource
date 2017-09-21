@@ -47,13 +47,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="reportingPeriod"></param>
         /// <param name="reportingYearStartDateString"></param>
         /// <returns></returns>
-        public Tuple<DateTime, DateTime> Parse(string reportingPeriod, string reportingYearStartDateString)
+        public SDMXGregorianPeriod Parse(string reportingPeriod, string reportingYearStartDateString)
         {
+            if (string.IsNullOrWhiteSpace(reportingYearStartDateString))
+            {
+                reportingYearStartDateString = "01-01";
+            }
             var weekly = new Weekly();
             var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
             var reportingYearBase = reportingYearStartDate;
-            var periodIndicator = DateUtil.GetTimeFormatOfDate(reportingPeriod).FrequencyCode;
+            var periodIndicator = reportingTimePeriodValues.Frequency;
             var periodValue = reportingTimePeriodValues.PeriodValue;
             if (periodIndicator == weekly.TimeFormat.FrequencyCode)
             {
@@ -81,42 +85,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var periodStart = DateTime.MinValue;
-            var periodEnd = DateTime.MaxValue;
             var periodValueForStart = (periodValue - 1);
             switch (periodIndicator)
             {
                 case "A":
                     periodStart = reportingYearBase.AddYears(periodValueForStart);
-                    periodEnd = reportingYearBase.AddYears(periodValue);
                     break;
                 case "S":
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P6M);
-                    periodEnd = reportingYearBase.AddMonths(periodValue * this.P6M);
                     break;
                 case "T":
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P4M);
-                    periodEnd = reportingYearBase.AddMonths(periodValue * this.P4M);
                     break;
                 case "Q":
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P3M);
-                    periodEnd = reportingYearBase.AddMonths(periodValue * this.P3M);
                     break;
                 case "M":
-                    periodStart = reportingYearBase.AddMonths(periodValueForStart - 1);
-                    periodEnd = reportingYearBase.AddMonths(periodValue);
+                    periodStart = reportingYearBase.AddMonths(periodValueForStart);
                     break;
                 case "W":
                     periodStart = reportingYearBase.AddDays(periodValueForStart * this.P7D);
-                    periodEnd = reportingYearBase.AddDays(periodValue * this.P7D);
                     break;
                 case "D":
                     periodStart = reportingYearBase.AddDays(periodValueForStart);
-                    periodEnd = reportingYearBase.AddDays(periodValue);
                     break;
             }
 
-            periodEnd = periodEnd.Subtract(TimeSpan.FromSeconds(1));
-            return new Tuple<DateTime, DateTime>(periodStart, periodEnd);
+            return new SDMXGregorianPeriod(periodStart, periodIndicator) ;
         }
     }
 }
