@@ -84,6 +84,8 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityHelper.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Quarterly.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingTimePeriod.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingTimePeriodValues.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Semester.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Triannual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Weekly.cs" />
