@@ -38,7 +38,7 @@ namespace SdmxSourceUtilTests
 
 
         [Test]
-        public void TestAnnualy()
+        public void TestMonthly()
         {
             var reportingPeriod = "2001-M1";
             var reportingYearStartDate = "--07-01";
@@ -54,7 +54,7 @@ namespace SdmxSourceUtilTests
         [Test]
         public void TestDaily()
         {
-            var reportingPeriod = "2016-D5";
+            var reportingPeriod = "2016-D005";
             var reportingYearStartDate = "--02-29";
            
             var startDate = new DateTime(2016, 3, 3,22,0,0);
@@ -87,6 +87,19 @@ namespace SdmxSourceUtilTests
             var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("T"));
+        }
+
+
+        [Test]
+        public void TestAnnualy()
+        {
+            var reportingPeriod = "2016-A1";
+            var reportingYearStartDate = "--11-15";
+
+            var startDate = new DateTime(2016, 11, 14,22,0,0);
+            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
+            Assert.That(timePeriod.Frequency, Is.EqualTo("A"));
         }
     }
 }
