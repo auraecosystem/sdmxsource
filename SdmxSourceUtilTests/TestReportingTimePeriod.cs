@@ -6,6 +6,8 @@ namespace SdmxSourceUtilTests
 
     using NUnit.Framework;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     public class TestReportingTimePeriod
@@ -17,9 +19,13 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--07-01";
 
             var startDate = new DateTime(2010,9,30,21,0,0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod,reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod,reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency,Is.EqualTo("Q"));
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.QuarterOfYear), reportingYearStartDate);
+            Assert.That(period,Is.EqualTo(reportingPeriod));
         }
 
 
@@ -30,23 +36,30 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--07-01";
 
             var startDate = new DateTime(2012,02,27,21,0,0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency,Is.EqualTo("W"));
 
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Week), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
         }
 
 
         [Test]
         public void TestMonthly()
         {
-            var reportingPeriod = "2001-M1";
+            var reportingPeriod = "2001-M01";
             var reportingYearStartDate = "--07-01";
 
             var startDate = new DateTime(2001, 6, 30,21,0,0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("M"));
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Month), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
 
         }
 
@@ -58,9 +71,13 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--02-29";
            
             var startDate = new DateTime(2016, 3, 3,22,0,0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("D"));
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Date), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
 
         }
 
@@ -71,9 +88,13 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--11-01-04:00";
 
             var startDate = new DateTime(2017, 5, 1, 4, 0, 0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("S"));
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.HalfOfYear), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
         }
 
 
@@ -84,9 +105,13 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--11-01Z";
 
             var startDate = new DateTime(2017, 3, 1);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("T"));
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.ThirdOfYear), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
         }
 
 
@@ -97,9 +122,25 @@ namespace SdmxSourceUtilTests
             var reportingYearStartDate = "--11-15";
 
             var startDate = new DateTime(2016, 11, 14,22,0,0);
-            var timePeriod = new ReportingTimePeriod().Parse(reportingPeriod, reportingYearStartDate);
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency, Is.EqualTo("A"));
+
+
+            var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Year), reportingYearStartDate);
+            Assert.That(period, Is.EqualTo(reportingPeriod));
+        }
+
+
+        [Test]
+        public void CheckReportingPeriodValidity()
+        {
+            var reportingPeriod = "2016-D002";
+            var reportingYearStartDate = "--11-30";
+
+            var isValid = new ReportingTimePeriod().CheckReportingPeriod(reportingPeriod, reportingYearStartDate);
+            Assert.IsTrue(isValid);
         }
     }
 }
