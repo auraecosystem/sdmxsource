@@ -133,14 +133,23 @@ namespace SdmxSourceUtilTests
         }
 
 
-        [Test]
-        public void CheckReportingPeriodValidity()
+        
+        [TestCase("2001-Q1",null,false)]
+        [TestCase("2001-Q1","--07-11",true)]
+        [TestCase("2001-M1", "--07-11",false)]
+        [TestCase("2001-M01", "--07-11",true)]
+        [TestCase("2001-A1", null,true)]
+        [TestCase("2001-T1", null,false)]
+        [TestCase("2001-T1", "--07-11", true)]
+        [TestCase("2001-W10", "--07-11", true)]
+        [TestCase("2001-W1", null, false)]
+        [TestCase("2001-01", "--07-11", false)]
+        [TestCase("2001-S1", "--07-11", true)]
+        [TestCase("2001-S1", null, false)]
+        public void ValidateReportingPeriod(string reportingPeriod, string reportingYearStartDate,bool expectedValidity)
         {
-            var reportingPeriod = "2016-D002";
-            var reportingYearStartDate = "--11-30";
-
             var isValid = new ReportingTimePeriod().CheckReportingPeriod(reportingPeriod, reportingYearStartDate);
-            Assert.IsTrue(isValid);
+            Assert.That(isValid,Is.EqualTo(expectedValidity));
         }
     }
 }

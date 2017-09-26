@@ -30,6 +30,7 @@
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
+    using System.Linq;
     using System.Text.RegularExpressions;
     using System.Xml;
 
@@ -48,6 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly Weekly _weekly = new Weekly();
         private readonly Regex _reportingPeriodPattern = new Regex(@"^\d{4}\-(A1|S[1-2]|T[1-3]|Q[1-4]|M(0[1-9]|1[0-2])|W(0[1-9]|[1-4][0-9]|5[0-3])|D(0[0-9][1-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-6]))$",RegexOptions.Compiled);
         private readonly Regex _reportingStartDatePattern = new Regex(@"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",RegexOptions.Compiled);
+        private readonly string[] _gregorianFrequencies = new[] { "Q", "T", "S", "W" };
 
         /// <summary>
         /// Parse two strings to a gregorian period
@@ -57,19 +59,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns></returns>
         public SDMXGregorianPeriod ToGregorianPeriod(string reportingPeriod, string reportingYearStartDateString)
         {
-            if (!this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
-            {
-                throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
-            }
             if (string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {
                 reportingYearStartDateString = "--01-01";
             }
 
             var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
+            var periodIndicator = reportingTimePeriodValues.Frequency;
+
+            if (!this._gregorianFrequencies.Contains(periodIndicator) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
+            {
+                throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
+            }
+
+            if (this._gregorianFrequencies.Contains(periodIndicator) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
+            {
+                return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod,true),periodIndicator);
+            }
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
             var reportingYearBase = reportingYearStartDate;
-            var periodIndicator = reportingTimePeriodValues.Frequency;
             var periodValue = reportingTimePeriodValues.PeriodValue;
             if (periodIndicator == this._weekly.TimeFormat.FrequencyCode)
             {
@@ -115,7 +123,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns></returns>
         public bool CheckReportingPeriod(string reportingPeriod, string reportingYearStartDateString)
         {
-            if (string.IsNullOrWhiteSpace(reportingYearStartDateString))
+            var frequency = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString).Frequency;
+            
+            if (this._gregorianFrequencies.Contains(frequency) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
+            {
+                return false;
+            }
+
+            if (!this._gregorianFrequencies.Contains(frequency) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {
                 return this._reportingPeriodPattern.IsMatch(reportingPeriod);
             }
