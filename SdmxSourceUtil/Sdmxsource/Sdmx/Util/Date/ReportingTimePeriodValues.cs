@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
-                var dateTime = XmlConvert.ToDateTimeOffset(this._reportingYearStartDateString).UtcDateTime;
+                var dateTime = XmlConvert.ToDateTime(this._reportingYearStartDateString, XmlDateTimeSerializationMode.Utc);
                 dateTime = dateTime.AddYears(year - dateTime.Year);
                 return dateTime;
             }

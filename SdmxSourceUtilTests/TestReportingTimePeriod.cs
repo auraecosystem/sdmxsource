@@ -18,7 +18,7 @@ namespace SdmxSourceUtilTests
             var reportingPeriod = "2010-Q2";
             var reportingYearStartDate = "--07-01";
 
-            var startDate = new DateTime(2010,9,30,21,0,0);
+            var startDate = new DateTime(2010,10,01);
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod,reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
@@ -35,9 +35,10 @@ namespace SdmxSourceUtilTests
             var reportingPeriod = "2011-W36";
             var reportingYearStartDate = "--07-01";
 
-            var startDate = new DateTime(2012,02,27,21,0,0);
+            var startDate = new DateTime(2012,03,05);
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
+            var sdmxDateCore = new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Week);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
             Assert.That(timePeriod.Frequency,Is.EqualTo("W"));
 
@@ -52,7 +53,7 @@ namespace SdmxSourceUtilTests
             var reportingPeriod = "2001-M01";
             var reportingYearStartDate = "--07-01";
 
-            var startDate = new DateTime(2001, 6, 30,21,0,0);
+            var startDate = new DateTime(2001, 7, 1);
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
@@ -70,7 +71,7 @@ namespace SdmxSourceUtilTests
             var reportingPeriod = "2016-D005";
             var reportingYearStartDate = "--02-29";
            
-            var startDate = new DateTime(2016, 3, 3,22,0,0);
+            var startDate = new DateTime(2016, 3, 4);
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
@@ -121,7 +122,7 @@ namespace SdmxSourceUtilTests
             var reportingPeriod = "2016-A1";
             var reportingYearStartDate = "--11-15";
 
-            var startDate = new DateTime(2016, 11, 14,22,0,0);
+            var startDate = new DateTime(2016, 11, 15);
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));

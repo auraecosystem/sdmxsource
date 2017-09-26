@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             int periodValue;
             var periodString = string.Empty;
             var periodStart = DateTime.MinValue;
-            var utcDateTime = XmlConvert.ToDateTimeOffset(reportingYearStartDate).UtcDateTime;
+            var utcDateTime = XmlConvert.ToDateTime(reportingYearStartDate, XmlDateTimeSerializationMode.Utc);
             var valueToAdd = dateValue.IsMonthAndDayAfter(utcDateTime)? dateValue.Year - utcDateTime.Year : dateValue.Year - utcDateTime.Year -1;
             var startDate = utcDateTime.AddYears(valueToAdd);
             switch (frequencyCode)
