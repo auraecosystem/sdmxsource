@@ -27,6 +27,7 @@ namespace SdmxDataParserTests
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
 
     using NUnit.Framework;
 
@@ -48,6 +49,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
@@ -551,7 +553,6 @@ namespace SdmxDataParserTests
         [TestCase(@"tests\Data\structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
         public void TestGregorianPeriodCompactDataReader(string file,string dsdFile)
         {
-            IDataStructureObject dsd = BuildDsd();
             var retrievalManager = new InMemoryRetrievalManager();
             using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
             {
@@ -561,17 +562,39 @@ namespace SdmxDataParserTests
 
             }
           
+            ReportingTimePeriod e = new ReportingTimePeriod();
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
             {
-                var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, dsd);
+                var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null);
                 Assert.NotNull(dataReaderEngine.Header);
-                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
-                while (dataReaderEngine.MoveNextKeyable() && dataReaderEngine.MoveNextObservation())
-                {
-                    Assert.NotNull(dataReaderEngine.CurrentObservation.ObsTime);
-                    Console.WriteLine(dataReaderEngine.CurrentObservation.ObsTime);
-                }
 
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    Assert.That(!dataReaderEngine.DatasetAttributes.Any(value => value.Concept.Equals("REPORTING_YEAR_START_DAY")));
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        var currentKey = dataReaderEngine.CurrentKey;
+                        if (currentKey.Series)
+                        {
+                            if (!currentKey.TimeSeries)
+                            {
+                                Assert.NotNull(currentKey.ObsTime);
+                                Assert.NotNull(currentKey.TimeFormat);
+                                Assert.NotNull(currentKey.ObsAsTimeDate);
+                                Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
+                            }
+
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                var currentObservation = dataReaderEngine.CurrentObservation;
+                                Assert.NotNull(currentObservation.ObsTime);
+                                Assert.NotNull(currentObservation.ObsTimeFormat);
+                                Assert.NotNull(currentObservation.ObsAsTimeDate);
+                                Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -580,7 +603,6 @@ namespace SdmxDataParserTests
         [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
         public void TestGregorianPeriodGenericDataReader(string file, string dsdFile)
         {
-            IDataStructureObject dsd = BuildDsd();
             var retrievalManager = new InMemoryRetrievalManager();
             using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
             {
@@ -590,12 +612,16 @@ namespace SdmxDataParserTests
 
             }
 
+            ReportingTimePeriod e = new ReportingTimePeriod();
+            
+
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
             {
-                var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, dsd);
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, null);
                 Assert.NotNull(dataReaderEngine.Header);
                 while (dataReaderEngine.MoveNextDataset())
                 {
+                    Assert.That(!dataReaderEngine.DatasetAttributes.Any(value => value.Concept.Equals("REPORTING_YEAR_START_DAY")));
                     while (dataReaderEngine.MoveNextKeyable())
                     {
                         IKeyable currentKey = dataReaderEngine.CurrentKey;
@@ -603,8 +629,11 @@ namespace SdmxDataParserTests
                         {
                             while (dataReaderEngine.MoveNextObservation())
                             {
-                                Assert.NotNull(dataReaderEngine.CurrentObservation.ObsTime);
-                                Console.WriteLine(dataReaderEngine.CurrentObservation.ObsTime);
+                                var currentObservation = dataReaderEngine.CurrentObservation;
+                                Assert.NotNull(currentObservation.ObsTime);
+                                Assert.NotNull(currentObservation.ObsTimeFormat);
+                                Assert.NotNull(currentObservation.ObsAsTimeDate);
+                                Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
                             }
                         }
                     }
