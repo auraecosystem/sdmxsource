@@ -24,6 +24,7 @@
 namespace SdmxStructureParserTests
 {
     using System;
+    using System.Collections.Generic;
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
@@ -39,6 +40,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
@@ -269,6 +271,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         [TestCase("tests/v21/Constraint_Sample1.xml")]
         [TestCase("tests/v21/Constraint_Sample2.xml")]
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -296,6 +299,52 @@ namespace SdmxStructureParserTests
             }
         }
 
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml", new [] { "VSTSOTHER_HOUR_Q", "STSOTHER_HOUR_Q" })]
+        public void TestContentConstraintAttachment(string file, string [] dataflows)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(parsingManager);
+            Assert.That(sdmxObjects.ContentConstraintObjects, Is.Not.Null.And.Not.Empty);
+            foreach (var contentConstraintObject in sdmxObjects.ContentConstraintObjects)
+            {
+                var structureReference = contentConstraintObject.ConstraintAttachment.StructureReference.Where(reference => reference.TargetReference == SdmxStructureEnumType.Dataflow).Select(reference => reference.MaintainableId).ToArray();
+                Assert.That(
+                    structureReference.Length,
+                    Is.EqualTo(dataflows.Length));
+
+                foreach (var dataflow in dataflows)
+                {
+                    Assert.That(structureReference, Has.Exactly(1).EqualTo(dataflow));
+                }
+            }
+        }
+
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
+        public void TestContentConstraintAttachmentRoundTrip(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            var structureBeans = new FileInfo(file).GetSdmxObjects(parsingManager);
+            IStructureWriterManager writerManager = new StructureWriterManager();
+
+            var outputFileName = file + "-out.xml";
+            using (Stream outputStream = File.Create(outputFileName))
+            {
+                writerManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);
+                outputStream.Flush();
+            }
+            
+            var sdmxObjects = new FileInfo(outputFileName).GetSdmxObjects(parsingManager);
+            Assert.That(sdmxObjects.ContentConstraintObjects, Is.Not.Null.And.Not.Empty);
+            foreach (var contentConstraintObject in sdmxObjects.ContentConstraintObjects)
+            {
+                var original = structureBeans.GetContentConstraintObjects(contentConstraintObject.AsReference).First();
+                Assert.That(contentConstraintObject.ConstraintAttachment.StructureReference.Count, Is.EqualTo(original.ConstraintAttachment.StructureReference.Count));
+                Assert.That(contentConstraintObject.ConstraintAttachment.StructureReference.IsSupersetOf(original.ConstraintAttachment.StructureReference));
+
+                Assert.That(contentConstraintObject.ConstraintAttachment.DeepEquals(original.ConstraintAttachment, false));
+            }
+        }
+
         /// <summary>
         /// The test i structure parsing manager v 21.
         /// </summary>
@@ -317,6 +366,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         [TestCase("tests/v21/Constraint_Sample1.xml")]
         [TestCase("tests/v21/Constraint_Sample2.xml")]
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
