@@ -28,6 +28,7 @@ namespace SdmxDataParserTests
     using System.Globalization;
     using System.IO;
     using System.Linq;
+    using System.Xml;
 
     using NUnit.Framework;
 
@@ -50,10 +51,11 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
+
+    using Is = NUnit.Framework.Is;
 
     /// <summary>
     /// Test unit for <see cref="IDataReaderEngine"/>
@@ -545,6 +547,88 @@ namespace SdmxDataParserTests
             return dsdMutableObject.ImmutableInstance;
         }
 
+        [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        public void TestThatReportingPeriodIsConverted(string file, string dsdFile)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
+            {
+                IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+            }
+
+            ReportingTimePeriod e = new ReportingTimePeriod();
+            var originalReportingPeriods = new Queue<string>();
+            string reportinStartYearDate = null;
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                using (var xmlReader = XmlReader.Create(sourceData.InputStream, new XmlReaderSettings() {CloseInput = true, IgnoreWhitespace = true}))
+                {
+                    while (xmlReader.Read())
+                    {
+                        switch (xmlReader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                var timePeriod = xmlReader.GetAttribute(DimensionObject.TimeDimensionFixedId);
+                                if (!string.IsNullOrEmpty(timePeriod))
+                                {
+                                    originalReportingPeriods.Enqueue(timePeriod);
+                                }
+                                else
+                                {
+                                    var value = xmlReader.GetAttribute("REPORTING_YEAR_START_DAY");
+                                    if (!string.IsNullOrEmpty(value))
+                                    {
+                                        reportinStartYearDate = value;
+                                    }
+                                }
+
+                                break;
+                        }
+                    }
+                }
+
+                using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
+                {
+                    while (dataReaderEngine.MoveNextDataset())
+                    {
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            var currentKey = dataReaderEngine.CurrentKey;
+                            if (currentKey.Series)
+                            {
+                                if (!currentKey.TimeSeries)
+                                {
+                                    var originalValue = originalReportingPeriods.Dequeue();
+                                    var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                    var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    Assert.That(currentKey.ObsTime, Is.EqualTo(sdmxDate.DateInSdmxFormat));
+                                }
+                                else
+                                {
+                                    while (dataReaderEngine.MoveNextObservation())
+                                    {
+                                        var currentObservation = dataReaderEngine.CurrentObservation;
+                                        var extractedValue = currentObservation.ObsTime;
+                                        var originalValue = originalReportingPeriods.Dequeue();
+                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                        var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                        Assert.That(extractedValue, Is.EqualTo(sdmxDate.DateInSdmxFormat));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
 
         [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
         [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
@@ -559,13 +643,12 @@ namespace SdmxDataParserTests
                 IStructureParsingManager manager = new StructureParsingManager();
                 var structureWorkspace = manager.ParseStructures(dataLocation);
                 retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
-
             }
           
             ReportingTimePeriod e = new ReportingTimePeriod();
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null))
             {
-                var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, null);
                 Assert.NotNull(dataReaderEngine.Header);
 
                 while (dataReaderEngine.MoveNextDataset())
@@ -582,6 +665,8 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentKey.TimeFormat);
                                 Assert.NotNull(currentKey.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
+                                Assert.That(currentKey.ObsTime.Contains("A1"), Is.False);
+                                Assert.That(currentKey.ObsTime.Contains("M"), Is.False);
                             }
 
                             while (dataReaderEngine.MoveNextObservation())
@@ -591,6 +676,8 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentObservation.ObsTimeFormat);
                                 Assert.NotNull(currentObservation.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
+                                Assert.That(currentObservation.ObsTime.Contains("A1"), Is.False);
+                                Assert.That(currentObservation.ObsTime.Contains("M"), Is.False);
                             }
                         }
                     }
@@ -613,11 +700,10 @@ namespace SdmxDataParserTests
             }
 
             ReportingTimePeriod e = new ReportingTimePeriod();
-            
 
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, null))
             {
-                var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, null);
                 Assert.NotNull(dataReaderEngine.Header);
                 while (dataReaderEngine.MoveNextDataset())
                 {
@@ -627,6 +713,16 @@ namespace SdmxDataParserTests
                         IKeyable currentKey = dataReaderEngine.CurrentKey;
                         if (currentKey.Series)
                         {
+                            if (!currentKey.TimeSeries)
+                            {
+                                Assert.NotNull(currentKey.ObsTime);
+                                Assert.NotNull(currentKey.TimeFormat);
+                                Assert.NotNull(currentKey.ObsAsTimeDate);
+                                Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
+                                Assert.That(currentKey.ObsTime.Contains("A1"), Is.False);
+                                Assert.That(currentKey.ObsTime.Contains("M"), Is.False);
+                            }
+
                             while (dataReaderEngine.MoveNextObservation())
                             {
                                 var currentObservation = dataReaderEngine.CurrentObservation;
@@ -634,12 +730,12 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentObservation.ObsTimeFormat);
                                 Assert.NotNull(currentObservation.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
+                                Assert.That(currentObservation.ObsTime.Contains("A1"), Is.False);
+                                Assert.That(currentObservation.ObsTime.Contains("M"), Is.False);
                             }
                         }
                     }
                 }
-               
-
             }
         }
     }
