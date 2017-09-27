@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.5.0-->
+<message:StructureSpecificData xmlns:ss="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific" xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:ns1="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.2):ObsLevelDim:TIME_PERIOD" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <message:Header>
+    <message:ID>IREF21d50426da094500a864a3cb45d3096e</message:ID>
+    <message:Test>true</message:Test>
+    <message:Prepared>2017-09-26T10:18:07</message:Prepared>
+    <message:Sender id="SOME_NSI" />
+    <message:Structure structureID="ESTAT_STS_2_2" namespace="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.2):ObsLevelDim:TIME_PERIOD" dimensionAtObservation="TIME_PERIOD">
+      <common:Structure>
+        <Ref agencyID="ESTAT" id="STS" version="2.2" />
+      </common:Structure>
+    </message:Structure>
+    <message:DataSetAction>Information</message:DataSetAction>
+  </message:Header>
+  <message:DataSet action="Information" ss:dataScope="DataStructure" xsi:type="ns1:DataSetType" ss:structureRef="ESTAT_STS_2_2">
+    <Series FREQ="Q" REF_AREA="CN" ADJUSTMENT="C" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="CN" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+       </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="C" STS_INDICATOR="PROD" STS_ACTIVITY="N100CA" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q2" OBS_VALUE="1.52" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="C" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="C" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="N" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="N" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q2" OBS_VALUE="1.52" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="S" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q2" OBS_VALUE="1.52" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="N100C0" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="N100CB" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q2" OBS_VALUE="1.52" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="X" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q3" OBS_VALUE="1.53" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2005-Q4" OBS_VALUE="1.54" OBS_STATUS="A" />
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" />
+    </Series>
+    <Series FREQ="Q" REF_AREA="IT" ADJUSTMENT="X" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" TIME_FORMAT="P1M">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" />
+    </Series>
+  </message:DataSet>
+</message:StructureSpecificData>

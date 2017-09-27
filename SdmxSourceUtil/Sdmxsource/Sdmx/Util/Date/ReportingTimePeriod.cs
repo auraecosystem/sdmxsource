@@ -67,19 +67,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
             var periodIndicator = reportingTimePeriodValues.Frequency;
 
-            if (!this._gregorianFrequencies.Contains(periodIndicator) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
+            if (!this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
             {
                 throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
             }
 
-            if (this._gregorianFrequencies.Contains(periodIndicator) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
+            if (this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
             {
                 return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod,true),periodIndicator);
             }
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
             var reportingYearBase = reportingYearStartDate;
             var periodValue = reportingTimePeriodValues.PeriodValue;
-            if (periodIndicator == this._weekly.TimeFormat.FrequencyCode)
+            if (periodIndicator.FrequencyCode == this._weekly.TimeFormat.FrequencyCode)
             {
                 reportingYearBase = SetDateToStartOfTheWeek(reportingYearStartDate, reportingYearStartDate.DayOfWeek);
             }
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var periodStart = DateTime.MinValue;
             var periodValueForStart = periodValue - 1;
 
-            switch (periodIndicator)
+            switch (periodIndicator.FrequencyCode)
             {
                 case "A":
                     periodStart = reportingYearBase.AddYears(periodValueForStart);
@@ -125,12 +125,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             var frequency = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString).Frequency;
             
-            if (this._gregorianFrequencies.Contains(frequency) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
+            if (this._gregorianFrequencies.Contains(frequency.FrequencyCode) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {
                 return false;
             }
 
-            if (!this._gregorianFrequencies.Contains(frequency) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
+            if (!this._gregorianFrequencies.Contains(frequency.FrequencyCode) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {
                 return this._reportingPeriodPattern.IsMatch(reportingPeriod);
             }

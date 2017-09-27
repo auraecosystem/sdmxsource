@@ -48,6 +48,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
@@ -540,6 +541,77 @@ namespace SdmxDataParserTests
             attributeMutableObject.DimensionReferences.AddAll(new[] { "FREQ", "ADJUSTMENT", "STS_ACTIVITY" });
             attributeMutableObject.AssignmentStatus = "Mandatory";
             return dsdMutableObject.ImmutableInstance;
+        }
+
+
+        [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-flat-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
+        [TestCase(@"tests\Data\structure-specific-reporting-period-monthly-dimensionAtObservation-no-yearstartend.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
+        public void TestGregorianPeriodCompactDataReader(string file,string dsdFile)
+        {
+            IDataStructureObject dsd = BuildDsd();
+            var retrievalManager = new InMemoryRetrievalManager();
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
+            {
+                IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+
+            }
+          
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                var dataReaderEngine = new CompactDataReaderEngine(sourceData, retrievalManager, null, dsd);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                while (dataReaderEngine.MoveNextKeyable() && dataReaderEngine.MoveNextObservation())
+                {
+                    Assert.NotNull(dataReaderEngine.CurrentObservation.ObsTime);
+                    Console.WriteLine(dataReaderEngine.CurrentObservation.ObsTime);
+                }
+
+            }
+        }
+
+
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        public void TestGregorianPeriodGenericDataReader(string file, string dsdFile)
+        {
+            IDataStructureObject dsd = BuildDsd();
+            var retrievalManager = new InMemoryRetrievalManager();
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
+            {
+                IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+
+            }
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, dsd);
+                Assert.NotNull(dataReaderEngine.Header);
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        IKeyable currentKey = dataReaderEngine.CurrentKey;
+                        if (currentKey.Series)
+                        {
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                Assert.NotNull(dataReaderEngine.CurrentObservation.ObsTime);
+                                Console.WriteLine(dataReaderEngine.CurrentObservation.ObsTime);
+                            }
+                        }
+                    }
+                }
+               
+
+            }
         }
     }
 }

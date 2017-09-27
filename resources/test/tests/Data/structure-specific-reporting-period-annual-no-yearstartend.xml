@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.5.0-->
+<message:StructureSpecificData xmlns:ss="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific" xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:ns1="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(3.1):ObsLevelDim:TIME_PERIOD" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <message:Header>
+    <message:ID>IREF8165bab52df34d2a9b00ef111b948924</message:ID>
+    <message:Test>true</message:Test>
+    <message:Prepared>2017-09-26T10:32:26</message:Prepared>
+    <message:Sender id="SOME_NSI" />
+    <message:Structure structureID="ESTAT_STS_3_1" namespace="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(3.1):ObsLevelDim:TIME_PERIOD" dimensionAtObservation="TIME_PERIOD">
+      <common:Structure>
+        <Ref agencyID="ESTAT" id="STS" version="3.1" />
+      </common:Structure>
+    </message:Structure>
+    <message:DataSetAction>Information</message:DataSetAction>
+  </message:Header>
+  <message:DataSet action="Information" ss:dataScope="DataStructure" xsi:type="ns1:DataSetType" ss:structureRef="ESTAT_STS_3_1">
+    <Series FREQ="A" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1Y" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2000-A1" OBS_VALUE="1.51" OBS_COM="paok ole" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+    <Series FREQ="A" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1Y" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2004-A1" OBS_VALUE="1.61" OBS_COM="123456789012345678901234567890123456789012345678901234567890" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+    <Series FREQ="M" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1M" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2001-M03" OBS_VALUE="1.52" OBS_COM="paokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpaokpa" OBS_STATUS="A" OBS_CONF="F" />
+      <Obs TIME_PERIOD="2002-M08" OBS_VALUE="1.53" OBS_STATUS="A" OBS_CONF="F" />
+      <Obs TIME_PERIOD="2003-M12" OBS_VALUE="1.54" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+    <Series FREQ="M" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1M" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2001-M04" OBS_VALUE="1.52" OBS_STATUS="A" OBS_CONF="C" />
+      <Obs TIME_PERIOD="2002-M05" OBS_VALUE="1.53" OBS_STATUS="A" OBS_CONF="C" />
+      <Obs TIME_PERIOD="2003-M10" OBS_VALUE="1.54" OBS_COM="12345678901234567890123456789012345678901234567890" OBS_STATUS="A" OBS_CONF="C" />
+      <Obs TIME_PERIOD="2005-M07" OBS_VALUE="1.71" OBS_COM="Test" OBS_STATUS="A" OBS_CONF="F" />
+      <Obs TIME_PERIOD="2006-M09" OBS_VALUE="1.81" OBS_STATUS="A" OBS_CONF="F" />
+      <Obs TIME_PERIOD="2007-M11" OBS_VALUE="1.91" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+    <Series FREQ="Q" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0020" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1M" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2006-Q1" OBS_VALUE="1.61" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+    <Series FREQ="Q" AREA="IT" ADJUSTMENT="W" STS_INDICATOR="PROD" STS_ACTIVITY="NS0030" STS_INSTITUTION="1" STS_BASE_YEAR="2000" AVAILABILITY="B" TIME_FORMAT="P1M" TITLE_COMPL="Elements of the full national etc.">
+      <Obs TIME_PERIOD="2005-Q1" OBS_VALUE="1.51" OBS_STATUS="A" OBS_CONF="F" />
+    </Series>
+  </message:DataSet>
+</message:StructureSpecificData>

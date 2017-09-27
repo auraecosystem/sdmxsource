@@ -462,7 +462,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (string.Equals(attributeId, this._timeConcept))
                 {
                     timeValue = attributeValue;
-                    timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
+                    if (this.IsTwoPointOne)
+                    {
+                        var sdmxGregorianPeriod = new ReportingTimePeriod().ToGregorianPeriod(timeValue, null);
+                        timeFormat = sdmxGregorianPeriod.Frequency;
+                    }
+                    else
+                    {
+                        timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
+                    }
                 }
                 else if (this._dimensionConcepts.Contains(attributeId))
                 {
@@ -657,7 +665,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             if (ElementNameTable.Obs.Is(localName))
                             {
                                 this.ProcessObservation(this.RunAheadParser);
-                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                                if (this.IsTwoPointOne)
+                                {
+                                    var sdmxGregorianPeriod = new ReportingTimePeriod().ToGregorianPeriod(this._obsTime, null);
+                                    timeFormat = sdmxGregorianPeriod.Frequency;
+                                }
+                                else
+                                {
+                                    timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                                }
+                                
                                 break;
                             }
                         }

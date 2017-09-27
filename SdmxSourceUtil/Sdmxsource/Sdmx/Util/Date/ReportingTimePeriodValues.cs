@@ -33,6 +33,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using System.Text.RegularExpressions;
     using System.Xml;
 
+    using Api.Constants;
+
     /// <summary>
     /// ReportingTimePeriodValues
     /// </summary>
@@ -40,6 +42,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     {
         private readonly string _reportingPeriod;
         private readonly string _reportingYearStartDateString;
+        private TimeFormat _frequency;
+        private DateTime? _reportingYearStartDate;
 
         /// <summary>
         /// ReportingTimePeriodValues
@@ -67,17 +71,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
-                var dateTime = XmlConvert.ToDateTime(this._reportingYearStartDateString, XmlDateTimeSerializationMode.Utc);
-                dateTime = dateTime.AddYears(year - dateTime.Year);
-                return dateTime;
+                if (this._reportingYearStartDate == null)
+                {
+                    var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
+                    var dateTime = XmlConvert.ToDateTime(this._reportingYearStartDateString, XmlDateTimeSerializationMode.Utc);
+                    dateTime = dateTime.AddYears(year - dateTime.Year);
+                    this._reportingYearStartDate =  dateTime;
+                }
+                return this._reportingYearStartDate.Value;
             }
         }
 
 
-        public string Frequency
+        /// <summary>
+        /// Frequency
+        /// </summary>
+        public TimeFormat Frequency
         {
-            get { return Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value; }
+            get { return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value)); }
         }
     }
 }

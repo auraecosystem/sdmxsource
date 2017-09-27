@@ -2,12 +2,14 @@
 {
     using System;
 
+    using Api.Constants;
+
     /// <summary>
     /// SDMXGregorianPeriod
     /// </summary>
     public class SDMXGregorianPeriod
     {
-        private readonly string _frequency;
+        private readonly TimeFormat _frequency;
         private readonly DateTime _periodStart;
 
         /// <summary>
@@ -15,7 +17,7 @@
         /// </summary>
         /// <param name="periodStart"></param>
         /// <param name="frequency"></param>
-        public SDMXGregorianPeriod(DateTime periodStart, string frequency)
+        public SDMXGregorianPeriod(DateTime periodStart, TimeFormat frequency)
         {
             this._periodStart = periodStart;
             this._frequency = frequency;
@@ -32,7 +34,7 @@
         /// <summary>
         /// Frequency
         /// </summary>
-        public string Frequency
+        public TimeFormat Frequency
         {
             get { return this._frequency; }
         }
