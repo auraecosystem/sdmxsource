@@ -124,6 +124,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public bool CheckReportingPeriod(string reportingPeriod, string reportingYearStartDateString)
         {
             var frequency = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString).Frequency;
+            if (frequency == null)
+            {
+                return false;
+            }
             
             if (this._gregorianFrequencies.Contains(frequency.FrequencyCode) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {

@@ -88,7 +88,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         public TimeFormat Frequency
         {
-            get { return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value)); }
+            get
+            {
+                var codeId = Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value;
+                if (string.IsNullOrWhiteSpace(codeId))
+                {
+                    return null;
+                }
+                return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(codeId));
+            }
         }
     }
 }

@@ -296,8 +296,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 {
                     return default(TimeFormat) /* was: null */;
                 }
-                
-                return this._timeFormat ?? (this._timeFormat = new ReportingTimePeriod().ToGregorianPeriod(this._obsTime, null).Frequency);
+
+                return this._timeFormat ?? (this._timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime));
             }
         }
 
