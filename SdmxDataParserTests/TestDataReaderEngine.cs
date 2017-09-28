@@ -629,6 +629,86 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        public void TestThatReportingPeriodIsConvertedGenericData(string file, string dsdFile)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFile)))
+            {
+                IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+            }
+
+            ReportingTimePeriod e = new ReportingTimePeriod();
+            var originalReportingPeriods = new Queue<string>();
+            string reportinStartYearDate = null;
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                using (var xmlReader = XmlReader.Create(sourceData.InputStream, new XmlReaderSettings() { CloseInput = true, IgnoreWhitespace = true }))
+                {
+                    while (xmlReader.Read())
+                    {
+                        switch (xmlReader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                var attributeId = xmlReader.GetAttribute("id");
+                                if (!string.IsNullOrEmpty(attributeId))
+                                {
+                                    var value = xmlReader.GetAttribute("value");
+                                    switch (attributeId)
+                                    {
+                                        case DimensionObject.TimeDimensionFixedId:
+                                            originalReportingPeriods.Enqueue(value);
+                                            break;
+                                        case "REPORTING_YEAR_START_DAY":
+                                            reportinStartYearDate = value;
+                                            break;
+                                    }
+                               }
+
+                                break;
+                        }
+                    }
+                }
+
+                using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, retrievalManager, null, null))
+                {
+                    while (dataReaderEngine.MoveNextDataset())
+                    {
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            var currentKey = dataReaderEngine.CurrentKey;
+                            if (currentKey.Series)
+                            {
+                                if (!currentKey.TimeSeries)
+                                {
+                                    var originalValue = originalReportingPeriods.Dequeue();
+                                    var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                    var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    Assert.That(currentKey.ObsTime, Is.EqualTo(sdmxDate.DateInSdmxFormat));
+                                }
+                                else
+                                {
+                                    while (dataReaderEngine.MoveNextObservation())
+                                    {
+                                        var currentObservation = dataReaderEngine.CurrentObservation;
+                                        var extractedValue = currentObservation.ObsTime;
+                                        var originalValue = originalReportingPeriods.Dequeue();
+                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                        var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                        Assert.That(extractedValue, Is.EqualTo(sdmxDate.DateInSdmxFormat));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
 
         [TestCase(@"tests\Data\structure-specific-reporting-period-annual-no-yearstartend.xml", @"tests\v21\ESTAT_STS_3.1.xml")]
         [TestCase(@"tests\Data\structure-specific-reporting-period-quarterly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.2.xml")]
@@ -688,6 +768,7 @@ namespace SdmxDataParserTests
 
         [TestCase(@"tests\Data\generic-data-reporting-period-monthly-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
         [TestCase(@"tests\Data\generic-data-reporting-period-monthly-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
+        [TestCase(@"tests\Data\generic-data-reporting-period-monthly-dimAtObs-no-yearstartdate.xml", @"tests\v21\ESTAT_STS_2.0.xml")]
         public void TestGregorianPeriodGenericDataReader(string file, string dsdFile)
         {
             var retrievalManager = new InMemoryRetrievalManager();
