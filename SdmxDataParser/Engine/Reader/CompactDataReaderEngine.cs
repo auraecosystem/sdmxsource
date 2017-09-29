@@ -463,11 +463,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attributeValue = this.Parser.Value;
                 if (string.Equals(attributeId, this._timeConcept))
                 {
-                    if (this.IsTwoPointOne)
+
+                    string reportinStartYearDate;
+                    this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
+                    var reportingTimePeriod = new ReportingTimePeriod();
+
+                    if (this.IsTwoPointOne && reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
                     {
-                        string reportinStartYearDate;
-                        this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                        var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(attributeValue, reportinStartYearDate);
+                        var normalizedValue = reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                         timeValue = sdmxDateCore.DateInSdmxFormat;
                     }
@@ -861,11 +864,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (attributeId.Equals(this._timeConcept))
                 {
-                    if (this.IsTwoPointOne)
+                    var reportingTimePeriod = new ReportingTimePeriod();
+                    string reportinStartYearDate;
+                    this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
+                    if (this.IsTwoPointOne && reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
                     {
-                        string reportinStartYearDate;
-                        this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                        var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(attributeValue, reportinStartYearDate);
+                        
+                        var normalizedValue = reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                         this._obsTime = sdmxDateCore.DateInSdmxFormat;
                     }
@@ -873,7 +878,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     {
                         this._obsTime = attributeValue;
                     }
-                    
                 }
             }
 

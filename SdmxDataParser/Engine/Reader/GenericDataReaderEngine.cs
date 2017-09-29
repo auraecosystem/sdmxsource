@@ -312,11 +312,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             obsDimension = this.GetComponentId(obsDimension);
-            if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId)
+            var reportingTimePeriod = new ReportingTimePeriod();
+            string reportinStartYearDate;
+            this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
+            if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId && reportingTimePeriod.CheckReportingPeriod(obsDimension,reportinStartYearDate))
             {
-                string reportinStartYearDate;
-                this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(obsDimension, reportinStartYearDate);
+                var normalizedValue = reportingTimePeriod.ToGregorianPeriod(obsDimension, reportinStartYearDate);
                 var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                 obsDimension = sdmxDateCore.DateInSdmxFormat;
             }
@@ -340,11 +341,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                 IKeyValue crossSection = new KeyValueImpl(obsDimension, this.CrossSectionConcept);
                 var obsTime = this.CurrentKeyValue.ObsTime;
-                if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId)
+                if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId && reportingTimePeriod.CheckReportingPeriod(obsTime, reportinStartYearDate))
                 {
-                    string reportinStartYearDate;
-                    this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                    var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(obsTime, reportinStartYearDate);
+                    var normalizedValue = reportingTimePeriod.ToGregorianPeriod(obsTime, reportinStartYearDate);
                     var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                     obsTime = sdmxDateCore.DateInSdmxFormat;
                 }
@@ -444,15 +443,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="attributes">The attributes.</param>
         private void BuildCurrentKey(string obsConcept, TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes)
         {
+            var reportingTimePeriod = new ReportingTimePeriod();
+            string reportinStartYearDate;
+            this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
             if (this.IsTimeSeries)
             {
                 if (obsConcept != null)
                 {
-                    if (this.IsTwoPointOne)
+                    if (this.IsTwoPointOne && reportingTimePeriod.CheckReportingPeriod(obsConcept,reportinStartYearDate))
                     {
-                        string reportinStartYearDate;
-                        this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                        var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(obsConcept, reportinStartYearDate);
+                       
+                        var normalizedValue = reportingTimePeriod.ToGregorianPeriod(obsConcept, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                         var timeValue = sdmxDateCore.DateInSdmxFormat;
                         timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
@@ -474,11 +475,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
                     {
-                        if (this.IsTwoPointOne)
+                        if (this.IsTwoPointOne && reportingTimePeriod.CheckReportingPeriod(keyValue.Code, reportinStartYearDate))
                         {
-                            string reportinStartYearDate;
-                            this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                            var normalizedValue = new ReportingTimePeriod().ToGregorianPeriod(keyValue.Code, reportinStartYearDate);
+                            var normalizedValue = reportingTimePeriod.ToGregorianPeriod(keyValue.Code, reportinStartYearDate);
                             var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                             crossSectionTime = sdmxDateCore.DateInSdmxFormat;
                             timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);

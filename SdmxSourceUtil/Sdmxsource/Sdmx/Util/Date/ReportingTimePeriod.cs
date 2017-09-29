@@ -67,15 +67,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
             var periodIndicator = reportingTimePeriodValues.Frequency;
 
+            
+            if (this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
+            {
+                return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod,true),periodIndicator);
+            }
+
             if (!this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
             {
                 throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
             }
 
-            if (this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
-            {
-                return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod,true),periodIndicator);
-            }
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
             var reportingYearBase = reportingYearStartDate;
             var periodValue = reportingTimePeriodValues.PeriodValue;
