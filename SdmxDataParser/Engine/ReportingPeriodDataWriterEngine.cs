@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public void Close(params IFooterMessage[] footer)
         {
-            this._decoratedEngine.Close();
+            this._decoratedEngine.Close(footer);
         }
 
         /// <inheritdoc />
