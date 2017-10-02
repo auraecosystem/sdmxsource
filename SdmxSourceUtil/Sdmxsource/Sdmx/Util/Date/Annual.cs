@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             if (!string.IsNullOrEmpty(sdmxPeriod))
             {
                 string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-                if (dateFields.Length == 1)
+                if (dateFields.Length == 2)
                 {
                     ret = new DateTime(
                         Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
