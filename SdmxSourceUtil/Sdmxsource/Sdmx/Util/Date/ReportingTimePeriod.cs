@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly Weekly _weekly = new Weekly();
         private readonly Regex _reportingPeriodPattern = new Regex(@"^\d{4}\-(A1|S[1-2]|T[1-3]|Q[1-4]|M(0[1-9]|1[0-2])|W(0[1-9]|[1-4][0-9]|5[0-3])|D(0[0-9][1-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-6]))$",RegexOptions.Compiled);
         private readonly Regex _reportingStartDatePattern = new Regex(@"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",RegexOptions.Compiled);
-        private readonly string[] _gregorianFrequencies = new[] { "Q", "T", "S", "W" };
+        private readonly string[] _gregorianFrequencies = new[] { "Q", "T", "S", "W", "M", "A"};
 
         /// <summary>
         /// Parse two strings to a gregorian period
