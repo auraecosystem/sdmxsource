@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The XML monthly pattern.
         /// </summary>
         private static readonly Regex _xmlMonthlyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-M(0[1-9]|1[0-2])$", 
+            "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])$", 
             RegexOptions.Compiled);
 
         /// <summary>
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The XML yearly pattern.
         /// </summary>
-        private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]-A1$", RegexOptions.Compiled);
+        private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]$", RegexOptions.Compiled);
 
         /// <summary>
         ///     Gets the date format.

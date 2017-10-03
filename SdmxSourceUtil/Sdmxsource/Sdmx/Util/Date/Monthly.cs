@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     When the period digit starts
         /// </summary>
-        private const byte DigitStartIndex = 1;
+        private const byte DigitStartIndex = 0;
 
         /// <summary>
         ///     The number of months in a period
