@@ -242,8 +242,32 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/query/TestQuery_notEqual.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notequal_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
-        [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-reporting-period-m.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         public void TestDataQueryParserManagerV21(string file, string dataflowFile, string dsdFile)
+        {
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            var retrievalManager = new InMemoryRetrievalManager(objects);
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                Assert.IsNotEmpty(dataQuery);
+            }
+        }
+
+
+        [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-reporting-period-m.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        public void TestDataQueryParserManagerV21DataQueryBuilder(string file, string dataflowFile, string dsdFile)
         {
             ISdmxObjects objects = new SdmxObjectsImpl();
             using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
