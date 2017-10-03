@@ -47,12 +47,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using DataStructureRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataStructureRequestType;
     using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
     using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
+    using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
     /// Class DataQuery Builder for SDMX V21.
     /// </summary>
     internal class DataQueryBuilderV21
     {
+
+        private static readonly ReportingTimePeriod _reportingTimePeriod = new ReportingTimePeriod();
+
         /// <summary>
         ///     Build complex data queries from the specified <paramref name="dataQueryType" />
         /// </summary>
@@ -920,20 +924,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         case OrderedOperatorEnumType.GreaterThanOrEqual:
                         case OrderedOperatorEnumType.Equal:
                             dateFromOperator = complexValue.OrderedOperator;
-                            dateFrom = new SdmxDateCore(complexValue.Value);
+
+
+                            dateFrom = GetSdmxDateCore(complexValue.Value);
                             if (complexValues.Length == 2)
                             {
-                                dateTo = new SdmxDateCore(complexValues[1].Value);
+                                dateTo = GetSdmxDateCore(complexValues[1].Value);
                                 dateToOperator = complexValues[1].OrderedOperator;
                             }
 
                             break;
                         default:
                             dateToOperator = complexValue.OrderedOperator;
-                            dateTo = new SdmxDateCore(complexValue.Value);
+                            dateTo = GetSdmxDateCore(complexValue.Value);
                             if (complexValues.Length == 2)
                             {
-                                dateFrom = new SdmxDateCore(complexValues[1].Value);
+                                dateFrom = GetSdmxDateCore(complexValues[1].Value);
                                 dateFromOperator = complexValues[1].OrderedOperator;
                             }
 
@@ -1017,6 +1023,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             return dataProviders;
+        }
+
+        private static SdmxDateCore GetSdmxDateCore(string period)
+        {
+            if (_reportingTimePeriod.CheckReportingPeriod(period, null))
+            {
+                var date = _reportingTimePeriod.ToGregorianPeriod(period, null);
+
+                return new SdmxDateCore(date.PeriodStart, date.Frequency);
+            }
+            else
+            {
+                return new SdmxDateCore(period);
+            }
         }
     }
 }
