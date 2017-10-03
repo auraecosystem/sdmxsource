@@ -263,6 +263,8 @@ namespace SdmxStructureParserTests
             {
                 var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
+                Assert.IsNotEmpty(dataQuery[0].SelectionGroups);
+                Assert.IsNotNull(dataQuery[0].SelectionGroups.First().DateFrom);
             }
         }
 
