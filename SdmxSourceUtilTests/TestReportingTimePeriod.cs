@@ -22,7 +22,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod,reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency,Is.EqualTo("Q"));
+            Assert.That(timePeriod.Frequency,Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.QuarterOfYear)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.QuarterOfYear), reportingYearStartDate);
             Assert.That(period,Is.EqualTo(reportingPeriod));
@@ -40,7 +40,7 @@ namespace SdmxSourceUtilTests
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             var sdmxDateCore = new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Week);
             Assert.That(timePeriod.PeriodStart,Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency,Is.EqualTo("W"));
+            Assert.That(timePeriod.Frequency,Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Week)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Week), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -57,7 +57,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo("M"));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Month)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Month), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -75,7 +75,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo("D"));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Date)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Date), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -92,7 +92,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo("S"));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.HalfOfYear)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.HalfOfYear), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -109,7 +109,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo("T"));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.ThirdOfYear)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.ThirdOfYear), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -126,7 +126,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo("A"));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Year)));
 
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormatEnumType.Year), reportingYearStartDate);
