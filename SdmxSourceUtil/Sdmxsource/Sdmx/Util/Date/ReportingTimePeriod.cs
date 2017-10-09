@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             if (!this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
             {
-                throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
+                throw new SdmxSemmanticException(string.Format("reporing period composed from {0} and {1} is not valid", reportingPeriod, reportingYearStartDateString));
             }
 
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
