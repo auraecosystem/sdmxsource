@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
 
@@ -101,6 +102,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     The updated after
         /// </summary>
         private ISdmxDate _updatedAfter;
+
+        /// <summary>
+        ///     The ReportingTimePeriod object
+        /// </summary>
+        private readonly ReportingTimePeriod _reportingTimePeriod;
+
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
@@ -178,6 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
+            _reportingTimePeriod = new ReportingTimePeriod();
             this.ParserQuerystring(querystring.Split('/'));
             this.ParserQueryParameters(queryParameters);
         }
@@ -332,7 +340,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._endPeriod = new SdmxDateCore(endPeriod);
+                if (_reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
+                {
+                    var date = _reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
+
+                    this._endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
+                }
+                else
+                {
+                    this._endPeriod = new SdmxDateCore(endPeriod);
+                }
             }
             catch (FormatException e)
             {
@@ -371,7 +388,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this._startPeriod = new SdmxDateCore(startPeriod);
+                if (_reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
+                {
+                    var date = _reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
+
+                    this._startPeriod = new SdmxDateCore(date.PeriodStart,date.Frequency);
+                }
+                else
+                {
+                    this._startPeriod = new SdmxDateCore(startPeriod);
+                }
             }
             catch (FormatException e)
             {

@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.5.0-->
+<message:GenericData xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <message:Header>
+    <message:ID>SSTSCONS_PROD_M</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2017-09-26T10:00:57</message:Prepared>
+    <message:Sender id="ZZ" />
+    <common:Name xml:lang="en">Test Tra</common:Name>
+    <message:Structure structureID="ESTAT_STS_2_0" dimensionAtObservation="TIME_PERIOD">
+      <common:Structure>
+        <Ref agencyID="ESTAT" id="STS" version="2.0" />
+      </common:Structure>
+    </message:Structure>
+    <message:DataSetAction>Information</message:DataSetAction>
+    <message:DataSetID>SSTSCONS_PROD_M_ZZ_2017-09-26T100057</message:DataSetID>
+    <message:Extracted>2017-09-26T10:00:57</message:Extracted>
+  </message:Header>
+  <message:DataSet action="Information" structureRef="ESTAT_STS_2_0">
+    <generic:Attributes>
+      <generic:Value id="REPORTING_YEAR_START_DAY" value="--03-01" />
+    </generic:Attributes>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="C" />
+        <generic:Value id="STS_INDICATOR" value="TOVD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0040" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="C" />
+        <generic:Value id="STS_INDICATOR" value="TOVT" />
+        <generic:Value id="STS_ACTIVITY" value="NS0040" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="S" />
+        <generic:Value id="STS_INDICATOR" value="PROD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0021" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="PROD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0020" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="TOVD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0050" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Group type="Sibling">
+      <generic:GroupKey>
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="TOVT" />
+        <generic:Value id="STS_ACTIVITY" value="NS0030" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:GroupKey>
+      <generic:Attributes>
+        <generic:Value id="DECIMALS" value="2" />
+        <generic:Value id="TITLE_COMPL" value="Elements of the full national etc." />
+        <generic:Value id="UNIT" value="PC" />
+        <generic:Value id="UNIT_MULT" value="0" />
+      </generic:Attributes>
+    </generic:Group>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="C" />
+        <generic:Value id="STS_INDICATOR" value="TOVD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0040" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M10" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="C" />
+        <generic:Value id="STS_INDICATOR" value="TOVT" />
+        <generic:Value id="STS_ACTIVITY" value="NS0040" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M03" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="S" />
+        <generic:Value id="STS_INDICATOR" value="PROD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0021" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M03" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="PROD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0020" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M03" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2006-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="TOVD" />
+        <generic:Value id="STS_ACTIVITY" value="NS0050" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M03" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="FREQ" value="M" />
+        <generic:Value id="REF_AREA" value="IT" />
+        <generic:Value id="ADJUSTMENT" value="W" />
+        <generic:Value id="STS_INDICATOR" value="TOVT" />
+        <generic:Value id="STS_ACTIVITY" value="NS0030" />
+        <generic:Value id="STS_INSTITUTION" value="1" />
+        <generic:Value id="STS_BASE_YEAR" value="2000" />
+      </generic:SeriesKey>
+      <generic:Attributes>
+        <generic:Value id="TIME_FORMAT" value="P1M" />
+      </generic:Attributes>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M01" />
+        <generic:ObsValue value="1.1" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M02" />
+        <generic:ObsValue value="2.2" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M03" />
+        <generic:ObsValue value="3.3" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M04" />
+        <generic:ObsValue value="4.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M05" />
+        <generic:ObsValue value="5.5" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M06" />
+        <generic:ObsValue value="6.6" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M07" />
+        <generic:ObsValue value="7.7" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M08" />
+        <generic:ObsValue value="8.8" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2005-M09" />
+        <generic:ObsValue value="9.9" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M03" />
+        <generic:ObsValue value="10.10" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="C" />
+          <generic:Value id="OBS_STATUS" value="A" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M01" />
+        <generic:ObsValue value="11.11" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2007-M02" />
+        <generic:ObsValue value="12.12" />
+        <generic:Attributes>
+          <generic:Value id="OBS_CONF" value="F" />
+          <generic:Value id="OBS_STATUS" value="E" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+  </message:DataSet>
+</message:GenericData>

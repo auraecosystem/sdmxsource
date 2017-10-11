@@ -73,6 +73,7 @@
     <Compile Include="TestObjectUtil.cs" />
     <Compile Include="TestRandomUtil.cs" />
     <Compile Include="TestReflectUtil.cs" />
+    <Compile Include="TestReportingTimePeriod.cs" />
     <Compile Include="TestScanner.cs" />
     <Compile Include="TestSdmxMessageUtil.cs" />
     <Compile Include="TestSdmxObjectsImpl.cs" />

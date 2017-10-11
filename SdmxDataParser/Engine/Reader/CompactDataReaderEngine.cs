@@ -47,6 +47,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Xml;
     using Org.Sdmxsource.Util.Extensions;
 
+    using SdmxObjects.Model.Objects.Base;
+
     /// <summary>
     ///     The compact data reader engine.
     /// </summary>
@@ -141,6 +143,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private string _timeConcept;
 
+        private ReportingTimePeriod _reportingTimePeriod;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="CompactDataReaderEngine" /> class.
         /// </summary>
@@ -194,6 +198,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
+            this._reportingTimePeriod = new ReportingTimePeriod();
         }
 
         /// <summary>
@@ -461,7 +466,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attributeValue = this.Parser.Value;
                 if (string.Equals(attributeId, this._timeConcept))
                 {
-                    timeValue = attributeValue;
+
+                    string reportinStartYearDate;
+                    this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
+
+                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
+                    {
+                        var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
+                        var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                        timeValue = sdmxDateCore.DateInSdmxFormat;
+                    }
+                    else
+                    {
+                        timeValue = attributeValue;
+                    }
                     timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
                 }
                 else if (this._dimensionConcepts.Contains(attributeId))
@@ -658,6 +676,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             {
                                 this.ProcessObservation(this.RunAheadParser);
                                 timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                               
+                                
                                 break;
                             }
                         }
@@ -846,7 +866,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (attributeId.Equals(this._timeConcept))
                 {
-                    this._obsTime = attributeValue;
+                    string reportinStartYearDate;
+                    this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
+                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
+                    {
+                        
+                        var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
+                        var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                        this._obsTime = sdmxDateCore.DateInSdmxFormat;
+                    }
+                    else
+                    {
+                        this._obsTime = attributeValue;
+                    }
                 }
             }
 
