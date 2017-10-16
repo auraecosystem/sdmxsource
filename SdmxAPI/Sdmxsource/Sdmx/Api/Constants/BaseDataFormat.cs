@@ -79,7 +79,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     SDMX JSON Format
         /// </summary>
-        Json
+        Json,
+
+        /// <summary>
+        /// Other non SDMX format, or not known SDMX format
+        /// </summary>
+        Other
     }
 
     /// <summary>
@@ -140,6 +145,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseDataFormatEnumType.Json, 
                         new BaseDataFormat(
                         BaseDataFormatEnumType.Json, 
+                        null)
+                    },
+                    {
+                        BaseDataFormatEnumType.Other,
+                        new BaseDataFormat(
+                        BaseDataFormatEnumType.Other,
                         null)
                     }
                 };
