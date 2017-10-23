@@ -319,7 +319,7 @@ namespace SdmxStructureParserTests
             }
         }
 
-        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml", IgnoreReason = "Needs to be looked at if the input is valid")]
         public void TestContentConstraintAttachmentRoundTrip(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
