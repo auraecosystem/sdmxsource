@@ -130,9 +130,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.PopulateComponentDic();
             }
-            catch (SdmxSemmanticException ex)
+            catch (SdmxException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw;
             }
             catch (Exception th)
             {

@@ -732,6 +732,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType));
                     }
+                    catch(SdmxException ex)
+                    {
+                        throw;
+                    }
                     catch (Exception th)
                     {
                         throw new MaintainableObjectException(
