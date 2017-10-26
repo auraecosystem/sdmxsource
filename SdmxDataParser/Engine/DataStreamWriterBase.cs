@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     Default observation value to use in case it is null or empty
         /// </summary>
-        private string _defaultObs = XmlConstants.NaN;
+        private string _defaultObs = null;
 
         /// <summary>
         ///     The dimension at observation

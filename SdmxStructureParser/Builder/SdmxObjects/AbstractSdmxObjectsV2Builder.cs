@@ -183,18 +183,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (CategorySchemeType currentType in catSchemes.CategoryScheme)
                 {
-                    try
+                    ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentType);
+                    this.AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
+                    if (currentType.Category != null)
                     {
-                        ICategorySchemeObject categorySchemeObject = new CategorySchemeObjectCore(currentType);
-                        this.AddIfNotDuplicateURN(beans, urns, categorySchemeObject);
-                        if (currentType.Category != null)
-                        {
-                            this.ProcessCategory(beans, currentType.Category, categorySchemeObject.Items);
-                        }
-                    }
-                    catch (SdmxException th)
-                    {
-                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), currentType.agencyID, currentType.id, currentType.version);
+                        this.ProcessCategory(beans, currentType.Category, categorySchemeObject.Items);
                     }
                 }
             }
@@ -216,18 +209,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (DataflowType currentType in dataflowsType.Dataflow)
                 {
-                    try
-                    {
-                        IDataflowObject currentDataflow = new DataflowObjectCore(currentType);
-                        this.AddIfNotDuplicateURN(beans, urns, currentDataflow);
+                    IDataflowObject currentDataflow = new DataflowObjectCore(currentType);
+                    this.AddIfNotDuplicateURN(beans, urns, currentDataflow);
 
-                        // CATEGORISATIONS FROM DATAFLOWS
-                        ProcessDataflowCategorisations(beans, currentType, currentDataflow);
-                    }
-                    catch (SdmxException th)
-                    {
-                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), currentType.agencyID, currentType.id, currentType.version);
-                    }
+                    // CATEGORISATIONS FROM DATAFLOWS
+                    ProcessDataflowCategorisations(beans, currentType, currentDataflow);
                 }
             }
         }
@@ -248,24 +234,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (MetadataflowType currentType in metadataflowsType.Metadataflow)
                 {
-                    try
+                    IMetadataFlow currentMetadataflow = new MetadataflowObjectCore(currentType);
+
+                    this.AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
+
+                    // CATEGORISATIONS FROM METADATAFLOWS
+                    if (currentType.CategoryRef != null)
                     {
-                        IMetadataFlow currentMetadataflow = new MetadataflowObjectCore(currentType);
-
-                        this.AddIfNotDuplicateURN(beans, urns, currentMetadataflow);
-
-                        // CATEGORISATIONS FROM METADATAFLOWS
-                        if (currentType.CategoryRef != null)
+                        foreach (CategoryRefType cateogryRefType in currentType.CategoryRef)
                         {
-                            foreach (CategoryRefType cateogryRefType in currentType.CategoryRef)
-                            {
-                                beans.AddCategorisation(new CategorisationObjectCore(currentMetadataflow, cateogryRefType));
-                            }
+                            beans.AddCategorisation(new CategorisationObjectCore(currentMetadataflow, cateogryRefType));
                         }
-                    }
-                    catch (Exception th)
-                    {
-                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), currentType.agencyID, currentType.id, currentType.version);
                     }
                 }
             }
@@ -284,14 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 foreach (MetadataStructureDefinitionType currentType in
                     metadataStructureDefinitionsType.MetadataStructureDefinition)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
-                    }
-                    catch (SdmxException ex)
-                    {
-                        throw new MaintainableObjectException(ex, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), currentType.agencyID, currentType.id, currentType.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
                 }
             }
         }
@@ -317,14 +289,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (CodeListType currentType in structures.CodeList)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
-                    }
-                    catch (SdmxException th)
-                    {
-                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), currentType.agencyID, currentType.id, currentType.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new CodelistObjectCore(currentType));
                 }
             }
         }
@@ -353,14 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
             foreach (ConceptSchemeType currentType0 in structures.ConceptScheme)
             {
-                try
-                {
-                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType0));
-                }
-                catch (SdmxException th1)
-                {
-                    throw new MaintainableObjectException(th1, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), currentType0.agencyID, currentType0.id, currentType0.version);
-                }
+                this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentType0));
             }
 
             // CONCEPTS
@@ -381,19 +339,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
             foreach (KeyValuePair<string, IList<ConceptType>> currentConceptAgency in conceptAgencyMap)
             {
-                try
-                {
-                    this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
-                }
-                catch (SdmxException th3)
-                {
-                    throw new MaintainableObjectException(
-                        th3, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                        currentConceptAgency.Key, 
-                        ConceptSchemeObject.DefaultSchemeId, 
-                        ConceptSchemeObject.DefaultSchemeVersion);
-                }
+                this.AddIfNotDuplicateURN(beans, urns, new ConceptSchemeObjectCore(currentConceptAgency.Value, currentConceptAgency.Key));
             }
         }
 
@@ -418,19 +364,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (HierarchicalCodelistType currentType4 in hierarchicalCodelistsType.HierarchicalCodelist)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType4));
-                    }
-                    catch (SdmxException th5)
-                    {
-                        throw new MaintainableObjectException(
-                            th5, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
-                            currentType4.agencyID, 
-                            currentType4.id, 
-                            currentType4.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new HierarchicalCodelistObjectCore(currentType4));
                 }
             }
         }
@@ -456,24 +390,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (KeyFamilyType currentType in keyFamiliesType.KeyFamily)
                 {
-                    try
+                    //// Reverted changes that were made during sync
+                    //// Please do not change unless you are sure.
+                    if (CrossSectionalUtil.IsCrossSectional(currentType))
                     {
-                        //// Reverted changes that were made during sync
-                        //// Please do not change unless you are sure.
-                        if (CrossSectionalUtil.IsCrossSectional(currentType))
-                        {
-                            var mutable = BuildCrossSectionalDataStructure(currentType, this._conceptRoleBuilder);
+                        var mutable = BuildCrossSectionalDataStructure(currentType, this._conceptRoleBuilder);
 
-                            this.AddIfNotDuplicateURN(beans, urns, mutable.ImmutableInstance);
-                        }
-                        else
-                        {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType, this._conceptRoleBuilder));
-                        }
+                        this.AddIfNotDuplicateURN(beans, urns, mutable.ImmutableInstance);
                     }
-                    catch (SdmxException th7)
+                    else
                     {
-                        throw new MaintainableObjectException(th7, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), currentType.agencyID, currentType.id, currentType.version);
+                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType, this._conceptRoleBuilder));
                     }
                 }
             }
@@ -503,53 +430,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     if (ObjectUtil.ValidCollection(currentType10.Agencies))
                     {
-                        try
-                        {
-                            this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
-                        }
-                        catch (Exception th11)
-                        {
-                            throw new MaintainableObjectException(
-                                th11, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
-                                currentType10.version);
-                        }
+                        this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
                     }
 
                     if (ObjectUtil.ValidCollection(currentType10.DataConsumers))
                     {
-                        try
-                        {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
-                        }
-                        catch (Exception th12)
-                        {
-                            throw new MaintainableObjectException(
-                                th12, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
-                                currentType10.version);
-                        }
+                        this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
                     }
 
                     if (ObjectUtil.ValidCollection(currentType10.DataProviders))
                     {
-                        try
-                        {
                             this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType10));
-                        }
-                        catch (Exception th13)
-                        {
-                            throw new MaintainableObjectException(
-                                th13, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
-                                currentType10.version);
-                        }
                     }
 
                     // If the organisation scheme contains no elements, then this is an error
@@ -582,14 +473,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (ProcessType currentType14 in processesType.Process)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType14));
-                    }
-                    catch (SdmxSemmanticException th15)
-                    {
-                        throw new MaintainableObjectException(th15, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), currentType14.agencyID, currentType14.id, currentType14.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new ProcessObjectCore(currentType14));
                 }
             }
         }
@@ -615,19 +499,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (ReportingTaxonomyType currentType16 in reportingTaxonomiesType.ReportingTaxonomy)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType16));
-                    }
-                    catch (SdmxException th17)
-                    {
-                        throw new MaintainableObjectException(
-                            th17, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy), 
-                            currentType16.agencyID, 
-                            currentType16.id, 
-                            currentType16.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new ReportingTaxonomyObjectCore(currentType16));
                 }
             }
         }
@@ -653,14 +525,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 foreach (StructureSetType currentType18 in structureSetsType.StructureSet)
                 {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType18));
-                    }
-                    catch (SdmxException th19)
-                    {
-                        throw new MaintainableObjectException(th19, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), currentType18.agencyID, currentType18.id, currentType18.version);
-                    }
+                    this.AddIfNotDuplicateURN(beans, urns, new StructureSetObjectCore(currentType18));
                 }
             }
         }
