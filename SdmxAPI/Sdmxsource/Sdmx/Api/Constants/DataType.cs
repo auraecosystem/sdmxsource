@@ -176,7 +176,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// The CSV - this used in C# version of the application
         /// </summary>
-        Csv
+        Csv,
+
+        /// <summary>
+        /// Non SDMX or not known SDMX format which SDMX v2.1 behavior
+        /// </summary>
+        Other21,
+
+        /// <summary>
+        /// Non SDMX or not known SDMX format which SDMX v2.0 behavior
+        /// </summary>
+        Other20,
+
+        /// <summary>
+        /// Non SDMX format
+        /// </summary>
+        Other
     }
 
     /// <summary>
@@ -355,6 +370,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                                DataEnumType.Csv, 
                                                                                                SdmxSchemaEnumType.Csv,
                                                                                                BaseDataFormatEnumType.Csv)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.Other20,
+                                                                                           new DataType(
+                                                                                               DataEnumType.Other20,
+                                                                                               SdmxSchemaEnumType.VersionTwo,
+                                                                                               BaseDataFormatEnumType.Null)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.Other21,
+                                                                                           new DataType(
+                                                                                               DataEnumType.Other21,
+                                                                                               SdmxSchemaEnumType.VersionTwoPointOne,
+                                                                                               BaseDataFormatEnumType.Null)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.Other,
+                                                                                           new DataType(
+                                                                                               DataEnumType.Other,
+                                                                                               SdmxSchemaEnumType.Null,
+                                                                                               BaseDataFormatEnumType.Null)
                                                                                        }
                                                                                    };
 
