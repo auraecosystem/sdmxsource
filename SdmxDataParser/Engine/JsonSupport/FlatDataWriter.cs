@@ -194,25 +194,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart("observation");
 
             var position = 0;
-            IDimensionSuperObject timeDimension = null;
 
-            foreach (var dimension in this.CurrentDsdSuperObject.Dimensions)
+            foreach (var dimension in this.DimensionsOrdered())
             {
-                if (dimension.TimeDimension)
-                {
-                    // Always write the Time Dimension at the end.
-                    timeDimension = dimension;
-                }
-                else
-                {
-                    this.WriteComponent(dimension, position);
-                    position++;
-                }
-            }
-
-            if (timeDimension != null)
-            {
-                this.WriteComponent(timeDimension, position);
+                this.WriteComponent(dimension, position++);
             }
 
             this.JsonGenerator.WriteEndArray();
@@ -270,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.JsonGenerator.WriteRawValue(obs.ObservationValue);
+            this.JsonGenerator.WriteRawValue(obs.ObservationValue.Replace(',', '.'));
 
             // Write the attribute values (or null).
             foreach (var attr in this.CurrentDsdSuperObject.Attributes.Where(a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet))
