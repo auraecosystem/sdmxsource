@@ -79,7 +79,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
         [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
-        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v20/query.xml", ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v20/QueryProvisioningRequest.xml")]
         [TestCase("tests/v20/QueryProvisioningResponse.xml")]
@@ -91,7 +91,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/QueryStructureRequest.xml")]
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml")]
         [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v20/SubmitProvisioningRequest.xml")]
@@ -105,7 +105,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
-        [TestCase("tests/v20/imf-stub-keyfamilies.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v20/imf-stub-keyfamilies.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v20/global-registry-stub-keyfamily.xml")]
         public void TestIStructureParsingManagerV20(string file)
         {
@@ -172,7 +172,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
@@ -260,7 +260,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
@@ -355,7 +355,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
