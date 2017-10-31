@@ -36,9 +36,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
     using Api.Exception;
     using Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using System.Globalization;
 
     /// <summary>
-    /// ReportingTimePeriod
+    /// This class allows to convert between Gregorian Time periods and Reporting Time Periods
     /// </summary>
     public class ReportingTimePeriod
     {
@@ -75,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             if (!this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod,reportingYearStartDateString))
             {
-                throw new SdmxSemmanticException($"reporing period composed from {reportingPeriod} and {reportingYearStartDateString} is not valid");
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture,"reporing period composed from {0} and {1} is not valid", reportingPeriod, reportingYearStartDateString));
             }
 
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
@@ -89,27 +91,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var periodStart = DateTime.MinValue;
             var periodValueForStart = periodValue - 1;
 
-            switch (periodIndicator.FrequencyCode)
+            switch (periodIndicator.EnumType)
             {
-                case "A":
+                case TimeFormatEnumType.Year:
                     periodStart = reportingYearBase.AddYears(periodValueForStart);
                     break;
-                case "S":
+                case TimeFormatEnumType.HalfOfYear:
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P6M);
                     break;
-                case "T":
+                case TimeFormatEnumType.ThirdOfYear:
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P4M);
                     break;
-                case "Q":
+                case TimeFormatEnumType.QuarterOfYear:
                     periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P3M);
                     break;
-                case "M":
+                case TimeFormatEnumType.Month:
                     periodStart = reportingYearBase.AddMonths(periodValueForStart);
                     break;
-                case "W":
+                case TimeFormatEnumType.Week:
                     periodStart = reportingYearBase.AddDays(periodValueForStart * this.P7D);
                     break;
-                case "D":
+                case TimeFormatEnumType.Date:
                     periodStart = reportingYearBase.AddDays(periodValueForStart);
                     break;
             }
@@ -145,6 +147,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
 
+        /// <summary>
+        /// Convert the gregorian time to a reporting period, using as offset the specified <paramref name="reportingYearStartDate"/>
+        /// </summary>
+        /// <param name="sdmxDate">The SDMX date.</param>
+        /// <param name="reportingYearStartDate">The reporting year start date.</param>
+        /// <returns>The reporting period</returns>
         public string ToReportingPeriod(ISdmxDate sdmxDate, string reportingYearStartDate)
         {
             var frequencyCode = sdmxDate.TimeFormatOfDate.FrequencyCode;
@@ -155,33 +163,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var utcDateTime = XmlConvert.ToDateTime(reportingYearStartDate, XmlDateTimeSerializationMode.Utc);
             var valueToAdd = dateValue.IsMonthAndDayAfter(utcDateTime)? dateValue.Year - utcDateTime.Year : dateValue.Year - utcDateTime.Year -1;
             var startDate = utcDateTime.AddYears(valueToAdd);
-            switch (frequencyCode)
+            switch (sdmxDate.TimeFormatOfDate.EnumType)
             {
-                case "A":
+                case TimeFormatEnumType.Year:
                     periodString = "1";
                     periodStart = startDate;
                     break;
-                case "S":
+                case TimeFormatEnumType.HalfOfYear:
                     periodValue = dateValue.MonthDifference(startDate) /this.P6M + 1;
                     periodStart= dateValue.AddMonths((-periodValue + 1)* this.P6M);
                     periodString = periodValue.ToString();
                     break;
-                case "T":
+                case TimeFormatEnumType.ThirdOfYear:
                     periodValue = dateValue.MonthDifference(startDate) / this.P4M + 1;
                     periodStart = dateValue.AddMonths((-periodValue + 1) * this.P4M);
                     periodString = periodValue.ToString();
                     break;
-                case "Q":
+                case TimeFormatEnumType.QuarterOfYear:
                     periodValue = dateValue.MonthDifference(startDate) /this.P3M + 1;
                     periodStart = dateValue.AddMonths((-periodValue + 1) * this.P3M);
                     periodString = periodValue.ToString();
                     break;
-                case "M":
+                case TimeFormatEnumType.Month:
                     periodValue = dateValue.MonthDifference(startDate) + 1;
                     periodStart = dateValue.AddMonths(-periodValue+1 );
                     periodString = periodValue.ToString().PadLeft(2, '0');
                     break;
-                case "W":
+                case TimeFormatEnumType.Week:
 
                     startDate = SetDateToStartOfTheWeek(startDate, utcDateTime.DayOfWeek);
 
@@ -189,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     periodStart = dateValue.AddDays((-periodValue + 1) * this.P7D);
                     periodString = periodValue.ToString().PadLeft(2, '0');
                     break;
-                case "D":
+                case TimeFormatEnumType.Date:
                     periodValue = dateValue.Subtract(startDate).Days + 1;
                     periodStart = dateValue.AddDays(-periodValue +1);
                     periodString = periodValue.ToString().PadLeft(3, '0');
