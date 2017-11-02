@@ -83,10 +83,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The response size exceeds service limit.
         /// </summary>
         ResponseSizeExceedsServiceLimit,
+
         /// <summary>
         ///     The conflict exception
         /// </summary>
         SdmxConflictException,
+        
         /// <summary>
         ///     The Forbidden exception
         /// </summary>

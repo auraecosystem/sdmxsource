@@ -47,7 +47,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         private static readonly SdmxErrorCode _sdmxErrorCode =
             SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SdmxConflictException);
 
-        public readonly IList<IStructureReference> _structureReference;
+        /// <summary>
+        /// The structure reference
+        /// </summary>
+        private readonly IList<IStructureReference> _structureReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxConflictException" /> class.
@@ -101,6 +104,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxConflictException" /> class.
+        /// </summary>
+        /// <param name="errorMessage">The error message.</param>
+        /// <param name="structureReference">The structure reference.</param>
+        public SdmxConflictException(string errorMessage, IList<IStructureReference> structureReference)
+            : base(errorMessage, _sdmxErrorCode)
+        {
+            _structureReference = structureReference;
+        }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxConflictException" /> class.
         /// </summary>
         /// <param name="info">
@@ -120,29 +134,50 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxConflictException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
+            this._structureReference = (IList<IStructureReference>)info.GetValue("_structureReference", typeof(IList<IStructureReference>));
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxConflictException" /> class.
-        ///     Creates Exception from an error Message
-        /// </summary>
-        /// <param name="structureReference"></param>
-        public SdmxConflictException(IList<IStructureReference> structureReference)
-            : base()
-        {
-            _structureReference = structureReference;
-        }
-
-        /// <summary>
-        ///     Gets the error type.
+        ///  Gets the error type.
         /// </summary>
         public override string ErrorType
         {
             get
             {
-                return "Security Exception";
+                return "Conflict Exception";
             }
         }
 
+        /// <summary>
+        /// Gets the structure reference.
+        /// </summary>
+        /// <value>
+        /// The structure reference.
+        /// </value>
+        public IList<IStructureReference> StructureReference
+        {
+            get
+            {
+                return _structureReference;
+            }
+        }
+
+        /// <summary>
+        /// When overridden in a derived class, sets the <see cref="T:System.Runtime.Serialization.SerializationInfo" /> with
+        /// information about the exception.
+        /// </summary>
+        /// <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object
+        /// data about the exception being thrown.</param>
+        /// <param name="context">The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual
+        /// information about the source or destination.</param>
+        /// <PermissionSet>
+        ///   <IPermission class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Read="*AllFiles*" PathDiscovery="*AllFiles*" />
+        ///   <IPermission class="System.Security.Permissions.SecurityPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Flags="SerializationFormatter" />
+        /// </PermissionSet>
+        public override void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            base.GetObjectData(info, context);
+            info.AddValue("_structureReference", this._structureReference);
+        }
     }
 }
