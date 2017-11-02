@@ -46,41 +46,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SdmxForbiddenException);
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxForbiddenException " /> class.
-        ///     Creates Exception from an error Message
+        /// Initializes a new instance of the <see cref="SdmxForbiddenException"/> class.
         /// </summary>
-        /// <param name="errorMessage">
-        ///     The error message
-        /// </param>
+        /// <param name="errorMessage">The error message</param>
         public SdmxForbiddenException(string errorMessage)
             : base(errorMessage, _sdmxErrorCode)
         {
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxForbiddenException " /> class.
+        /// Initializes a new instance of the <see cref="SdmxForbiddenException"/> class.
         /// </summary>
-        /// <param name="code">
-        ///     The Exception code
-        /// </param>
-        /// <param name="args">
-        ///     The arguments
-        /// </param>
+        /// <param name="code">The Exception code</param>
+        /// <param name="args">The arguments</param>
         public SdmxForbiddenException(ExceptionCode code, params object[] args)
             : base(_sdmxErrorCode, code, args)
         {
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxForbiddenException " /> class.
-        ///     If the <paramref name="innerException" /> is a SdmxException - then the
+        /// Initializes a new instance of the <see cref="SdmxForbiddenException"/> class. 
+        ///     If the <paramref name="innerException"/> is a SdmxException - then the
         ///     error code will be used, if it is not, then InternalServerError will be used
         /// </summary>
         /// <param name="errorMessage">
-        ///     The error message that explains the reason for the exception.
+        /// The error message that explains the reason for the exception.
         /// </param>
         /// <param name="innerException">
-        ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
+        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
         ///     exception is specified.
         /// </param>
         public SdmxForbiddenException(string errorMessage, Exception innerException)

@@ -55,6 +55,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     public sealed class CompactDataReaderEngine : AbstractSdmxDataReaderEngine
     {
         /// <summary>
+        /// The reporting time period
+        /// </summary>
+        private readonly ReportingTimePeriod _reportingTimePeriod;
+
+        /// <summary>
         ///     The group attribute concepts.
         /// </summary>
         private IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
@@ -142,8 +147,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The _time concept.
         /// </summary>
         private string _timeConcept;
-
-        private ReportingTimePeriod _reportingTimePeriod;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CompactDataReaderEngine" /> class.
@@ -466,11 +469,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attributeValue = this.Parser.Value;
                 if (string.Equals(attributeId, this._timeConcept))
                 {
-
                     string reportinStartYearDate;
                     this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
 
-                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
+                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue, reportinStartYearDate))
                     {
                         var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
@@ -480,6 +482,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     {
                         timeValue = attributeValue;
                     }
+
                     timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
                 }
                 else if (this._dimensionConcepts.Contains(attributeId))
@@ -676,8 +679,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             {
                                 this.ProcessObservation(this.RunAheadParser);
                                 timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
-                               
-                                
+
                                 break;
                             }
                         }
@@ -868,9 +870,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     string reportinStartYearDate;
                     this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue,reportinStartYearDate))
+                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(attributeValue, reportinStartYearDate))
                     {
-                        
                         var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(attributeValue, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                         this._obsTime = sdmxDateCore.DateInSdmxFormat;
@@ -898,9 +899,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     throw new SdmxSemmanticException(
                         string.Format(
-                            CultureInfo.InvariantCulture, 
-                            "Error while processing observation for series '{0}' , missing required concept '{1}'", 
-                            this.CurrentKeyValue, 
+                            CultureInfo.InvariantCulture,
+                            "Error while processing observation for series '{0}' , missing required concept '{1}'",
+                            this.CurrentKeyValue,
                             this.CrossSectionConcept));
                 }
             }

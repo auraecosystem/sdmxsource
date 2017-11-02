@@ -36,20 +36,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using Api.Constants;
 
     /// <summary>
-    /// ReportingTimePeriodValues
+    /// This model class represents a Reporting Time Period
     /// </summary>
     public class ReportingTimePeriodValues
     {
+        /// <summary>
+        /// The reporting period
+        /// </summary>
         private readonly string _reportingPeriod;
+        
+        /// <summary>
+        /// The reporting year start date string
+        /// </summary>
         private readonly string _reportingYearStartDateString;
+
+        /// <summary>
+        /// The frequency
+        /// </summary>
         private TimeFormat _frequency;
+
+        /// <summary>
+        /// The reporting year start date
+        /// </summary>
         private DateTime? _reportingYearStartDate;
 
         /// <summary>
-        /// ReportingTimePeriodValues
+        /// Initializes a new instance of the <see cref="ReportingTimePeriodValues"/> class. 
         /// </summary>
-        /// <param name="reportingPeriod"></param>
-        /// <param name="reportingYearStartDateString"></param>
+        /// <param name="reportingPeriod">
+        /// The reporting period.
+        /// </param>
+        /// <param name="reportingYearStartDateString">
+        /// The reporting year start date string.
+        /// </param>
         public ReportingTimePeriodValues(string reportingPeriod, string reportingYearStartDateString)
         {
             this._reportingPeriod = reportingPeriod;
@@ -57,16 +76,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// PeriodValue
+        /// Gets the period value.
         /// </summary>
+        /// <value>
+        /// The period value.
+        /// </value>
         public int PeriodValue
         {
             get { return int.Parse(Regex.Match(this._reportingPeriod, @"(\d+)[^-]*$").Value); }
         }
 
         /// <summary>
-        /// ReportingYearStartDate
+        /// Gets the reporting year start date.
         /// </summary>
+        /// <value>
+        /// The reporting year start date.
+        /// </value>
         public DateTime ReportingYearStartDate
         {
             get
@@ -76,16 +101,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
                     var dateTime = XmlConvert.ToDateTime(this._reportingYearStartDateString, XmlDateTimeSerializationMode.Utc);
                     dateTime = dateTime.AddYears(year - dateTime.Year);
-                    this._reportingYearStartDate =  dateTime;
+                    this._reportingYearStartDate = dateTime;
                 }
+
                 return this._reportingYearStartDate.Value;
             }
         }
 
-
         /// <summary>
-        /// Frequency
+        /// Gets the frequency.
         /// </summary>
+        /// <value>
+        /// The frequency.
+        /// </value>
         public TimeFormat Frequency
         {
             get
@@ -95,6 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 {
                     return null;
                 }
+
                 return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(codeId));
             }
         }

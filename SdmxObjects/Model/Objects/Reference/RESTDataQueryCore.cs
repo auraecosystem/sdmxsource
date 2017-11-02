@@ -37,9 +37,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
 
@@ -57,6 +57,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     The query list
         /// </summary>
         private readonly IList<ISet<string>> _queryList;
+
+        /// <summary>
+        ///     The ReportingTimePeriod object
+        /// </summary>
+        private readonly ReportingTimePeriod _reportingTimePeriod;
 
         /// <summary>
         ///     The dimension at observation
@@ -102,12 +107,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     The updated after
         /// </summary>
         private ISdmxDate _updatedAfter;
-
-        /// <summary>
-        ///     The ReportingTimePeriod object
-        /// </summary>
-        private readonly ReportingTimePeriod _reportingTimePeriod;
-
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
@@ -185,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            _reportingTimePeriod = new ReportingTimePeriod();
+            this._reportingTimePeriod = new ReportingTimePeriod();
             this.ParserQuerystring(querystring.Split('/'));
             this.ParserQueryParameters(queryParameters);
         }
@@ -340,9 +339,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (_reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
+                if (this._reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
                 {
-                    var date = _reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
+                    var date = this._reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
 
                     this._endPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
                 }
@@ -388,11 +387,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (_reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
+                if (this._reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
                 {
-                    var date = _reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
+                    var date = this._reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
 
-                    this._startPeriod = new SdmxDateCore(date.PeriodStart,date.Frequency);
+                    this._startPeriod = new SdmxDateCore(date.PeriodStart, date.Frequency);
                 }
                 else
                 {

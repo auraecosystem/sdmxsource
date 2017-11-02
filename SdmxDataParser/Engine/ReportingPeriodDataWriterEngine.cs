@@ -52,16 +52,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.Api.Engine.IDataWriterEngine" />
     public class ReportingPeriodDataWriterEngine : IDataWriterEngine
     {
+        /// <summary>
+        /// The decorated engine
+        /// </summary>
         private readonly IDataWriterEngine _decoratedEngine;
+        
+        /// <summary>
+        /// The reporting period converter
+        /// </summary>
         private readonly ReportingTimePeriod _reportingPeriodConverter;
+        
+        /// <summary>
+        /// The reporting start year date
+        /// </summary>
         private readonly string _reportingStartYearDate;
+
+        /// <summary>
+        /// The dimension at observation
+        /// </summary>
         private string _dimensionAtObservation;
 
         /// <summary>
-        /// ReportingPeriodDataWriterEngine
+        /// Initializes a new instance of the <see cref="ReportingPeriodDataWriterEngine"/> class.
         /// </summary>
-        /// <param name="decoratedEngine"></param>
-        /// <param name="reportingStartYearDate"></param>
+        /// <param name="decoratedEngine">The decorated engine.</param>
+        /// <param name="reportingStartYearDate">The reporting start year date.</param>
         public ReportingPeriodDataWriterEngine(IDataWriterEngine decoratedEngine, string reportingStartYearDate)
         {
             this._decoratedEngine = decoratedEngine;
@@ -92,6 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 this._decoratedEngine.WriteAttributeValue("REPORTING_START_YEAR_DATE", this._reportingStartYearDate);
             }
+
             if (header != null && header.DataStructureReference != null)
             {
                 this._dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;

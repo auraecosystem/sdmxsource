@@ -41,20 +41,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
     using DataStructureRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataStructureRequestType;
     using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
     using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
-    using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
     /// Class DataQuery Builder for SDMX V21.
     /// </summary>
     internal class DataQueryBuilderV21
     {
-
+        /// <summary>
+        /// The reporting time period
+        /// </summary>
         private static readonly ReportingTimePeriod _reportingTimePeriod = new ReportingTimePeriod();
 
         /// <summary>
@@ -925,7 +927,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         case OrderedOperatorEnumType.Equal:
                             dateFromOperator = complexValue.OrderedOperator;
 
-
                             dateFrom = GetSdmxDateCore(complexValue.Value);
                             if (complexValues.Length == 2)
                             {
@@ -1025,6 +1026,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return dataProviders;
         }
 
+        /// <summary>
+        /// Gets the SDMX date core.
+        /// </summary>
+        /// <param name="period">
+        /// The period.
+        /// </param>
+        /// <returns>
+        /// The <see cref="SdmxDateCore"/>.
+        /// </returns>
         private static SdmxDateCore GetSdmxDateCore(string period)
         {
             if (_reportingTimePeriod.CheckReportingPeriod(period, null))

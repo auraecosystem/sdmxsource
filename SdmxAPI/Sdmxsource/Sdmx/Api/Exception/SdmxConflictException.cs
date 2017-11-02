@@ -26,10 +26,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #region Using Directives
 
     using System;
+    using System.Collections.Generic;
     using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion

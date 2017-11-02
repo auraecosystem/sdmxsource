@@ -54,11 +54,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     public sealed class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
     {
         /// <summary>
+        /// The reporting time period
+        /// </summary>
+        private readonly ReportingTimePeriod _reportingTimePeriod;
+
+        /// <summary>
         ///     The attributes on dataset node
         /// </summary>
         private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
-
-        private ReportingTimePeriod _reportingTimePeriod;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
@@ -315,10 +318,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             obsDimension = this.GetComponentId(obsDimension);
-            
+
             string reportinStartYearDate;
             this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-            if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId && this._reportingTimePeriod.CheckReportingPeriod(obsDimension,reportinStartYearDate))
+            if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId && this._reportingTimePeriod.CheckReportingPeriod(obsDimension, reportinStartYearDate))
             {
                 var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(obsDimension, reportinStartYearDate);
                 var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
@@ -336,9 +339,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     throw new SdmxSemmanticException(
                         string.Format(
-                            CultureInfo.InvariantCulture, 
-                            "Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", 
-                            this.CurrentKey, 
+                            CultureInfo.InvariantCulture,
+                            "Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'",
+                            this.CurrentKey,
                             this.CrossSectionConcept));
                 }
 
@@ -445,9 +448,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 if (obsConcept != null)
                 {
-                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(obsConcept,reportinStartYearDate))
+                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(obsConcept, reportinStartYearDate))
                     {
-                       
                         var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(obsConcept, reportinStartYearDate);
                         var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
                         timeFormat = sdmxDateCore.TimeFormatOfDate;
@@ -456,7 +458,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     {
                         timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept);
                     }
-                    
                 }
 
                 this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
@@ -480,7 +481,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         {
                             crossSectionTime = keyValue.Code;
                             timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
-
                         }
                     }
                     else
@@ -501,7 +501,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="obsValue">The obs value.</param>
         private void BuildCurrentKeyAndObs(IList<IKeyValue> key, IList<IKeyValue> attributes, string obsValue)
         {
-            TimeFormat timeFormat;
             var seriesKeyValue = new List<IKeyValue>();
             string obsTime = null;
             foreach (var currentKeyValue in key)
@@ -518,6 +517,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             var seriesAttributes = new List<IKeyValue>();
             var obsAttributes = new List<IKeyValue>();
+
+            // TODO Possible bug the variable is not updated
             var obsAttributeIds = new HashSet<string>(StringComparer.Ordinal);
 
             if (attributes != null)
@@ -535,7 +536,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
+            var timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
             this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
             this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
         }

@@ -74,6 +74,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Annual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\BasePeriodicity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\DateFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateTimeExtension.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Hourly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Daily.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\FrequencyConstants.cs" />
