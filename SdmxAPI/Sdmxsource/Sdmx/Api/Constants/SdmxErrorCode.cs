@@ -82,7 +82,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The response size exceeds service limit.
         /// </summary>
-        ResponseSizeExceedsServiceLimit
+        ResponseSizeExceedsServiceLimit,
+
+        /// <summary>
+        ///     The conflict exception
+        /// </summary>
+        SdmxConflictException,
+        
+        /// <summary>
+        ///     The Forbidden exception
+        /// </summary>
+        SdmxForbiddenException
     }
 
     /// <summary>
@@ -169,6 +179,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         510, 
                         "Response size exceeds service limit", 
                         413)
+                    },
+                    {
+                        SdmxErrorCodeEnumType
+                        .SdmxConflictException,
+                        new SdmxErrorCode(
+                        SdmxErrorCodeEnumType
+                        .SdmxConflictException,
+                        160,
+                        "Conflict",
+                        409)
+                    },
+                    {
+                        SdmxErrorCodeEnumType
+                        .SdmxForbiddenException,
+                        new SdmxErrorCode(
+                        SdmxErrorCodeEnumType
+                        .SdmxForbiddenException,
+                        170,
+                        "Forbidden",
+                        403)
                     }
                 };
 

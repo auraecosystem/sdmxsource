@@ -140,6 +140,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\CrossReferenceException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\IExceptionHandler.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\MaintainableObjectException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxForbiddenException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxInternalServerException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxNoResultsException.cs" />
@@ -150,6 +151,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxSemmanticException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxServiceUnavailableException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxSyntaxException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxConflictException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxUnauthorisedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataQueryFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataReaderFactory.cs" />
