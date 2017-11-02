@@ -376,21 +376,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new DataType(
                                                                                                DataEnumType.Other20,
                                                                                                SdmxSchemaEnumType.VersionTwo,
-                                                                                               BaseDataFormatEnumType.Null)
+                                                                                               BaseDataFormatEnumType.Other)
                                                                                        },
                                                                                        {
                                                                                            DataEnumType.Other21,
                                                                                            new DataType(
                                                                                                DataEnumType.Other21,
                                                                                                SdmxSchemaEnumType.VersionTwoPointOne,
-                                                                                               BaseDataFormatEnumType.Null)
+                                                                                               BaseDataFormatEnumType.Other)
                                                                                        },
                                                                                        {
                                                                                            DataEnumType.Other,
                                                                                            new DataType(
                                                                                                DataEnumType.Other,
                                                                                                SdmxSchemaEnumType.Null,
-                                                                                               BaseDataFormatEnumType.Null)
+                                                                                               BaseDataFormatEnumType.Other)
                                                                                        }
                                                                                    };
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## SdmxSource.NET_v1.6.0 (2017-10-31)
+
+## Details
+
+This release includes
+
+1. A micro-data enhancement, the SDMX writers have been modified so it doesn't write a `NaN` when no observation value is given
+1. Add an `Other` data type, so new data formats writers and readers can use it
+1. Added in programmers guide a new chapter explaining how to make SdmxSource output human readable error messages
+1. Avoid encapsulating exceptions into other exceptions when there is no added value in some cases
+
+## Tickets
+
+The following new features added:
+
+- SDMXRI-564: EGR Obs value NaN vs no value output
+- SDMXRI-563: ISTAT RDF Writer
+- SDMXRI-531: Document MessageDecoder and Error codes
+- SDMXSOURCE-10: wrong exception handling when catching Throwable
+
 ## SdmxSource.NET_v1.5.0 (2017-10-06)
 
 ## Details

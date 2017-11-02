@@ -64,6 +64,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
+        /// The calendar
+        /// </summary>
+        private readonly GregorianCalendar _calendar = new GregorianCalendar();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="Weekly" /> class
         /// </summary>
         public Weekly()
@@ -205,8 +210,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return string.Format(
                 fmt, 
                 SdmxDateTimeFormat, 
-                time, 
-                Calendar.GetWeekOfYear(time, CalendarWeekRule.FirstDay, DayOfWeek.Monday));
+                time,
+                _calendar.GetWeekOfYear(time, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
         }
     }
 }
