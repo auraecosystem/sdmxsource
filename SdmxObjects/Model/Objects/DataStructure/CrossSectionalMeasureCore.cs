@@ -154,6 +154,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        ///     The sdmxObject.
+        /// </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                return this.DeepEqualsComponent((ICrossSectionalMeasure)sdmxObject, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        /// <summary>
         ///     Returns concept scheme version. It tries to detect various conventions
         /// </summary>
         /// <param name="primaryMeasure">
