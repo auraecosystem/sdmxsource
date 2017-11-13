@@ -77,28 +77,14 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             this.Name = uriStr;
-            try
+            Uri uri = new Uri(uriStr);
+            if (!uri.IsFile)
             {
-                Uri uri = new Uri(uriStr);
-                if (uri.IsAbsoluteUri)
-                {
-                    if (!uri.IsFile)
-                    {
-                        _buffer = StreamUtil.ToByteArray(URLUtil.GetInputStream(uri.AbsolutePath));
-                    }
-                    else
-                    {
-                        _buffer = FileUtil.ReadFileAsBytes(uri.LocalPath);
-                    }
-                }
+                _buffer = StreamUtil.ToByteArray(URLUtil.GetInputStream(uri));
             }
-            catch (UriFormatException e)
+            else
             {
-                Console.Error.WriteLine(e.StackTrace);
-            }
-            catch (WebException e)
-            {
-                Console.Error.WriteLine(e.StackTrace);
+                _buffer = FileUtil.ReadFileAsBytes(uri.LocalPath);
             }
         }
 

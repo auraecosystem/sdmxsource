@@ -144,9 +144,7 @@ namespace Org.Sdmxsource.Util.Io
         /// </returns>
         public FileInfo GetFileFromUri(Uri sourceUri)
         {
-            WebRequest webRequest = WebRequest.Create(sourceUri);
-            WebResponse webResponse = webRequest.GetResponse();
-            return this.GetFileFromStream(webResponse.GetResponseStream());
+            return this.GetFileFromStream(URLUtil.GetInputStream(sourceUri));
         }
 
         /// <summary>

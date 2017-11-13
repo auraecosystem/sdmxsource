@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="Stream" />.
         /// </returns>
-        public static Stream GetInputStream(string surl)
+        public static Stream GetInputStream(Uri surl)
         {
             _log.Debug("Get Input Stream from URL: " + surl);
             WebResponse connection = GetConnection(surl);
@@ -76,9 +76,9 @@ namespace Org.Sdmxsource.Util.Io
             {
                 return WebRequest.Create(surl);
             }
-            catch (WebException)
+            catch (WebException e)
             {
-                throw new SdmxException("Malformed URL: " + surl);
+                throw new SdmxException("Malformed URL: " + surl, e);
             }
         }
 
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Util.Io
         ///     The <see cref="bool" />.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="surl"/> is <see langword="null" />.</exception>
-        public static bool UrlExists(string surl)
+        public static bool UrlExists(Uri surl)
         {
             if (surl == null)
             {
@@ -153,15 +153,15 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The web response <see cref="WebResponse" />.
         /// </returns>
-        private static WebResponse GetConnection(string url)
+        private static WebResponse GetConnection(Uri url)
         {
             _log.Debug("Get URLConnection: " + url);
 
             // Make connection, use post mode, and send query   
             WebRequest req = WebRequest.Create(url);
             HttpWebRequest httpReq = (HttpWebRequest)req;
-            httpReq.Method = "POST";
-            httpReq.Headers["Accept-Encoding"] = "gzip";
+            httpReq.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate; 
+////            httpReq.Headers["Accept-Encoding"] = "gzip";
 
             WebResponse resp = null;
             try
