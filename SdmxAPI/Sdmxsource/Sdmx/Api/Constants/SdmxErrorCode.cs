@@ -85,14 +85,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ResponseSizeExceedsServiceLimit,
 
         /// <summary>
-        ///     The conflict exception
+        ///     There is a conflict
         /// </summary>
-        SdmxConflictException,
+        Conflict,
         
         /// <summary>
-        ///     The Forbidden exception
+        ///  Action requested is forbidden
         /// </summary>
-        SdmxForbiddenException
+        Forbidden
     }
 
     /// <summary>
@@ -182,20 +182,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     },
                     {
                         SdmxErrorCodeEnumType
-                        .SdmxConflictException,
+                        .Conflict,
                         new SdmxErrorCode(
                         SdmxErrorCodeEnumType
-                        .SdmxConflictException,
+                        .Conflict,
                         160,
                         "Conflict",
                         409)
                     },
                     {
                         SdmxErrorCodeEnumType
-                        .SdmxForbiddenException,
+                        .Forbidden,
                         new SdmxErrorCode(
                         SdmxErrorCodeEnumType
-                        .SdmxForbiddenException,
+                        .Forbidden,
                         170,
                         "Forbidden",
                         403)

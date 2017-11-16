@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The SDMX error code
         /// </summary>
         private static readonly SdmxErrorCode _sdmxErrorCode =
-            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SdmxForbiddenException);
+            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.Forbidden);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxForbiddenException"/> class.

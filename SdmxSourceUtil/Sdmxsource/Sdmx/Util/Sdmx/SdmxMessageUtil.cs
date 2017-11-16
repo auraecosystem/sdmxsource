@@ -672,9 +672,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                             throw new SdmxResponseTooLargeException(reader.Value);
                                         case SdmxErrorCodeEnumType.InternalServerError:
                                             throw new SdmxInternalServerException(reader.Value);
-                                        case SdmxErrorCodeEnumType.SdmxConflictException:
+                                        case SdmxErrorCodeEnumType.Conflict:
                                             throw new SdmxConflictException(reader.Value);
-                                        case SdmxErrorCodeEnumType.SdmxForbiddenException:
+                                        case SdmxErrorCodeEnumType.Forbidden:
                                             throw new SdmxForbiddenException(reader.Value);
                                         default:
                                             throw new SdmxException(reader.Value, errorCode);

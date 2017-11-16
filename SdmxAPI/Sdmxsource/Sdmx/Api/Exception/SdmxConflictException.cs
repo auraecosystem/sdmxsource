@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The SDMX error code
         /// </summary>
         private static readonly SdmxErrorCode _sdmxErrorCode =
-            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SdmxConflictException);
+            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.Conflict);
 
         /// <summary>
         /// The structure reference
