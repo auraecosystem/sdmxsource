@@ -214,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this.PopulateComponentDic();
                 }
             }
-            catch (SdmxException ex)
+            catch (SdmxException)
             {
                 throw;
             }
