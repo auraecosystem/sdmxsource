@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The ReportingTimePeriod object
         /// </summary>
-        private readonly ReportingTimePeriod _reportingTimePeriod;
+        private readonly ReportingTimePeriod _reportingTimePeriod = new ReportingTimePeriod();
 
         /// <summary>
         ///     The dimension at observation
@@ -184,7 +184,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            this._reportingTimePeriod = new ReportingTimePeriod();
             this.ParserQuerystring(querystring.Split('/'));
             this.ParserQueryParameters(queryParameters);
         }
