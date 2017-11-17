@@ -288,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             var sb = new StringBuilder();
             var delimiter = string.Empty;
 
-            foreach (var kv in key.Key)
+            foreach (var kv in key.Key.OrderBy(x=>this._dimensionOrder[x.Concept]))
             {
                 var currentIndex = this.GetReportedIndex(kv.Concept, kv.Code);
                 sb.Append(delimiter + currentIndex);
