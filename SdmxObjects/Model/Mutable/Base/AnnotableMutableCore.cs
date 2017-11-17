@@ -121,7 +121,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             IAnnotationMutableObject mutable = new AnnotationMutableCore();
             mutable.Title = title;
             mutable.Type = type;
-            mutable.Uri = new Uri(url);
+
+            mutable.Uri = !string.IsNullOrEmpty(url) ? new Uri(url) : null;
             this.AddAnnotation(mutable);
             return mutable;
         }
