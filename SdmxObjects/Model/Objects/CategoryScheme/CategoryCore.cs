@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         ///     The composites
         /// </returns>
-        public new ISet<ISdmxObject> GetCompositesInternal()
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(this._categories, composites);
