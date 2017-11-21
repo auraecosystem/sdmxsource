@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -48,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// The _codes for component map.
         /// </summary>
         private readonly Dictionary<string, IList<string>> _codesForComponentMap = new Dictionary<string, IList<string>>();
-
+        protected Dictionary<string, int> _dimensionOrder;
         /// <summary>
         /// Initializes a new instance of the <see cref="DatasetInfoDataWriterEngine"/> class. 
         /// Initializes a new instance of <see cref="DatasetInfoDataWriterEngine"/> class.
@@ -112,6 +113,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
+        /// Returns dimension collection, time dimension last
+        /// </summary>
+        /// <returns>Returns dimension collection, time dimension last</returns>
+        protected IEnumerable<IDimensionSuperObject> DimensionsOrdered()
+        {
+            IDimensionSuperObject timeDimension = null;
+
+            foreach (var dimension in this.CurrentDsdSuperObject.Dimensions)
+            {
+                // Always write the Time Dimension at the end.
+                if (dimension.TimeDimension)
+                {
+                    timeDimension = dimension;
+                    continue;
+                }
+
+                yield return dimension;
+            }
+
+            if (timeDimension != null)
+                yield return timeDimension;
+        }
+
+        /// <summary>
         /// Starts a dataset with the data conforming to the DSD.
         /// </summary>
         /// <param name="dataflow">
@@ -135,7 +160,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             base.StartDataset(dataflow, dsd, header, null);
 
-            this.CurrentDsdSuperObject = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
+            this.CurrentDsdSuperObject  = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
+            this._dimensionOrder        = this.DimensionsOrdered()
+                                            .Select((dim, index) => new KeyValuePair<string, int>(dim.Id, index))
+                                            .ToDictionary(kvp=>kvp.Key, kvp=>kvp.Value);
+
             this.Dataflow = dataflow;
 
             foreach (var currentComponent in this.CurrentDsdSuperObject.Components)
