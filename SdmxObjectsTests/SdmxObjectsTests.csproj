@@ -75,6 +75,7 @@
     <Compile Include="CodeRefMutableSuperObjectTests.cs" />
     <Compile Include="CodeRefSuperObjectTests.cs" />
     <Compile Include="CodeSuperObjectTests.cs" />
+    <Compile Include="CompositesTest.cs" />
     <Compile Include="ConceptMutableSuperObjectTests.cs" />
     <Compile Include="ConceptSchemeSuperObjectTests.cs" />
     <Compile Include="ConceptSuperObjectTests.cs" />
