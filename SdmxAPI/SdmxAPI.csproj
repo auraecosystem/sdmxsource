@@ -140,7 +140,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\CrossReferenceException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\IExceptionHandler.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\MaintainableObjectException.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxForbiddenException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxInternalServerException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxNoResultsException.cs" />
