@@ -87,12 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     There is a conflict
         /// </summary>
-        Conflict,
-        
-        /// <summary>
-        ///  Action requested is forbidden
-        /// </summary>
-        Forbidden
+        Conflict
     }
 
     /// <summary>
@@ -189,16 +184,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         160,
                         "Conflict",
                         409)
-                    },
-                    {
-                        SdmxErrorCodeEnumType
-                        .Forbidden,
-                        new SdmxErrorCode(
-                        SdmxErrorCodeEnumType
-                        .Forbidden,
-                        170,
-                        "Forbidden",
-                        403)
                     }
                 };
 
