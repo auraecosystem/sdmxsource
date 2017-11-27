@@ -534,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 }
                 catch (XmlException e)
                 {
-                    throw new SdmxSyntaxException(ExceptionCode.XmlParseException, e);
+                    throw new SdmxSyntaxException(e, ExceptionCode.XmlParseException, e.Message);
                 }
             }
         }
