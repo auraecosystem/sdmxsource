@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (!_reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
+                if (_reportingTimePeriod.CheckReportingPeriod(endPeriod, null))
                 {
                     var date = _reportingTimePeriod.ToGregorianPeriod(endPeriod, null);
 
@@ -388,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                if (!_reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
+                if (_reportingTimePeriod.CheckReportingPeriod(startPeriod, null))
                 {
                     var date = _reportingTimePeriod.ToGregorianPeriod(startPeriod, null);
 
