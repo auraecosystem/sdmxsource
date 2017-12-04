@@ -109,22 +109,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public CrossSectionalDataStructureObjectCore(ICrossSectionalDataStructureMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            this.BuildXSMeasures(itemMutableObject);
+            if (!itemMutableObject.Stub)
+            {
+                this.BuildXSMeasures(itemMutableObject);
 
-            this.BuildMeasureDimCodelistMapping(itemMutableObject);
+                this.BuildMeasureDimCodelistMapping(itemMutableObject);
 
-            this.BuildMeasureDimension(itemMutableObject);
+                this.BuildMeasureDimension(itemMutableObject);
 
-            this.BuildCrossSectionalDatasetList(itemMutableObject);
+                this.BuildCrossSectionalDatasetList(itemMutableObject);
 
-            this.BuildCrossSectionalGroupList(itemMutableObject);
+                this.BuildCrossSectionalGroupList(itemMutableObject);
 
-            this.BuildCrossSectionalSectionList(itemMutableObject);
+                this.BuildCrossSectionalSectionList(itemMutableObject);
 
-            this.BuildCrossSectionalObsList(itemMutableObject);
+                this.BuildCrossSectionalObsList(itemMutableObject);
 
-            this.BuildAttributeMeasureMap(itemMutableObject);
-
+                this.BuildAttributeMeasureMap(itemMutableObject);
+            }
             try
             {
                 this.Validate();
@@ -903,6 +905,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
+            if (this.IsExternalReference != null && this.IsExternalReference.IsTrue)
+            {
+                return;
+            }
+
             //// Reverted changes that were made during sync
             //// Please do not change unless you are sure.
             ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
