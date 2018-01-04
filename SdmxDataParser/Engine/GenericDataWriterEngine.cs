@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             base.StartDataset(dataflow, dsd, header, annotations);
             if (this.IsTwoPointOne)
             {
-                this.WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
             else
             {
@@ -358,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this.IsTwoPointOne)
             {
-                this.WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
             else
             {
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._totalSeriesWritten++;
                 if (this.IsTwoPointOne)
                 {
-                    this.WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                    this.WriteAnnotations(ElementNameTable.Annotations, annotations);
                 }
                 else
                 {
@@ -515,6 +515,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
+            if (this.IsTwoPointOne)
+            {
+                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
+            }
+            else
+            {
+                this._obsAnnotations = annotations;
+            }
+
             this._writeObservationMethod(observationConceptId, obsConceptValue);
 
             if (!string.IsNullOrEmpty(obsValue))
@@ -527,14 +536,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.WriteAttributes();
             this._startedObservation = true;
             this._totalObservationsWritten++;
-            if (this.IsTwoPointOne)
-            {
-                this.WriteAnnotations(ElementNameTable.AnnotationType, annotations);
-            }
-            else
-            {
-                this._obsAnnotations = annotations;
-            }
         }
 
         private void WriteAttributes()
@@ -620,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (!this.IsTwoPointOne)
             {
-                this.WriteAnnotations(ElementNameTable.AnnotationType, this._datasetAnnotations);
+                this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
             }
 
@@ -685,7 +686,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 if (!this.IsTwoPointOne)
                 {
-                    this.WriteAnnotations(ElementNameTable.AnnotationType, this._groupAnnotations);
+                    this.WriteAnnotations(ElementNameTable.Annotations, this._groupAnnotations);
                     this._groupAnnotations = null;
                 }
 
@@ -717,7 +718,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 if (!this.IsTwoPointOne)
                 {
-                    this.WriteAnnotations(ElementNameTable.AnnotationType, this._obsAnnotations);
+                    this.WriteAnnotations(ElementNameTable.Annotations, this._obsAnnotations);
                     this._obsAnnotations = null;
                 }
 
@@ -740,7 +741,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 if (!this.IsTwoPointOne)
                 {
-                    this.WriteAnnotations(ElementNameTable.AnnotationType, this._seriesAnnotations);
+                    this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                     this._seriesAnnotations = null;
                 }
 
