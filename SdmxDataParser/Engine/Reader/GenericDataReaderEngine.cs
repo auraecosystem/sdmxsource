@@ -159,14 +159,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <exception cref="SdmxSyntaxException">Unknown node.</exception>
         protected override bool Next(bool includeObs)
         {
-            while (this.Parser.Read())
+            var reader = this.Parser;
+            while (reader.Read())
             {
-                var nodeType = this.Parser.NodeType;
+                var nodeType = reader.NodeType;
                 string nodeName;
                 if (nodeType == XmlNodeType.Element)
                 {
                     // TODO check why java uses ignore case for DataSet check since both SDMX v2.0 and v2.1 use the same casing.
-                    nodeName = this.Parser.LocalName;
+                    nodeName = reader.LocalName;
                     ElementNameTable elementName;
                     if (Enum.TryParse(nodeName, out elementName))
                     {
@@ -183,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
 
                                 // TODO test in Java it is possible to ignore the namespace. 
-                                this.GroupId = this.Parser.GetAttribute(AttributeNameTable.type);
+                                this.GroupId = reader.GetAttribute(AttributeNameTable.type);
                                 return true;
                             case ElementNameTable.Obs:
                                 if (this.ProcessGenericObs(includeObs))
@@ -194,7 +195,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 continue;
                             case ElementNameTable.Annotations:
                             case ElementNameTable.Attributes:
-                                this.Parser.Skip();
+                                // XmlReader.Skip() doesn't work here because it moves to the next sibling element but then we do a Read again
+                                StaxUtil.SkipToEndNode(reader, nodeName);
                                 break;
                             case ElementNameTable.KeyFamilyRef:
                             case ElementNameTable.Time:
@@ -211,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (nodeType == XmlNodeType.EndElement)
                 {
-                    nodeName = this.Parser.LocalName;
+                    nodeName = reader.LocalName;
                     if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
                     {
                         this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
@@ -553,24 +555,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private IList<IKeyValue> GetKeyValues(ElementNameTable endElement)
         {
             IList<IKeyValue> returnList = new List<IKeyValue>();
-            while (this.Parser.Read())
+            var reader = this.Parser;
+            while (reader.Read())
             {
-                var nodeType = this.Parser.NodeType;
+                var nodeType = reader.NodeType;
                 switch (nodeType)
                 {
                     case XmlNodeType.Element:
                         {
-                            string nodeName = this.Parser.LocalName;
+                            string nodeName = reader.LocalName;
                             if (ElementNameTable.Value.Is(nodeName))
                             {
-                                string componentVal = this.Parser.GetAttribute(AttributeNameTable.value);
+                                string componentVal = reader.GetAttribute(AttributeNameTable.value);
                                 if (this.IsTwoPointOne)
                                 {
-                                    returnList.Add(new KeyValueImpl(componentVal, this.Parser.GetAttribute(AttributeNameTable.id)));
+                                    var attribute = reader.GetAttribute(AttributeNameTable.id);
+                                    returnList.Add(new KeyValueImpl(componentVal, attribute));
                                 }
                                 else
                                 {
-                                    string componentId = this.GetComponentId(this.Parser.GetAttribute(AttributeNameTable.concept));
+                                    string componentId = this.GetComponentId(reader.GetAttribute(AttributeNameTable.concept));
                                     returnList.Add(new KeyValueImpl(componentVal, componentId));
                                 }
                             }
@@ -578,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                         break;
                     case XmlNodeType.EndElement:
-                        if (endElement.Is(this.Parser.LocalName))
+                        if (endElement.Is(reader.LocalName))
                         {
                             return returnList;
                         }
