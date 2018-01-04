@@ -277,20 +277,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             base.StartDataset(dataflow, dsd, header, annotations);
             this._primaryMeasureConcept = this.GetComponentId(dsd.PrimaryMeasure);
-            this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne
-                                  ? this.Namespaces.DataSetStructureSpecific
-                                  : NamespacePrefixPair.Empty;
-            this._obsConcept = this.IsTwoPointOne
-                                   ? this.DimensionAtObservation
-                                   : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
-            if (this.IsTwoPointOne)
-            {
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
-            }
-            else
-            {
-                this._datasetAnnotations = annotations;
-            }
+            this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne ? this.Namespaces.DataSetStructureSpecific : NamespacePrefixPair.Empty;
+            this._obsConcept = this.IsTwoPointOne ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+
+            // we must store the annotations because the element still open and attributes may be written.
+            this._datasetAnnotations = annotations;
         }
 
         /// <summary>
@@ -311,7 +302,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new InvalidOperationException(Resources.ErrorStartGroupAfterStartSeries);
             }
 
+            this.FlushDataSetAnnotations21();
             this.EndGroup();
+
+            // Store annotations for both 2.0 and 2.1 as a group doesn't have any other child elements
+            this._groupAnnotations = annotations;
 
             // TODO check java for namespace in 2.0 and 2.1
             if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
@@ -323,11 +318,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.Namespaces.DataSetStructureSpecific.Prefix, 
                     groupId);
                 this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, format);
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
             else
             {
-                this._groupAnnotations = annotations;
                 this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, groupId);
             }
 
@@ -344,6 +337,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
+            this.FlushDataSetAnnotations21();
             this.EndGroup();
 
             // check if there is an already open series element
@@ -486,14 +480,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._startedObservation = true;
             this._totalObservationsWritten++;
 
-            if (this.IsTwoPointOne)
-            {
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
-            }
-            else
-            {
-                this._obsAnnotations = annotations; // STORE THE ANNOTATIONS
-            }
+            // Store annotations for both 2.0 and 2.1 since Observation doesn't have any child elements.
+            this._obsAnnotations = annotations; // STORE THE ANNOTATIONS
         }
 
         /// <summary>
@@ -612,17 +600,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        /// Flushes the data set annotations for SDMX v21.
+        /// </summary>
+        private void FlushDataSetAnnotations21()
+        {
+            if (this.IsTwoPointOne && this._datasetAnnotations != null)
+            {
+                this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
+                this._datasetAnnotations = null;
+            }
+        }
+
+        /// <summary>
         ///     Conditionally end group element
         /// </summary>
         private void EndGroup()
         {
             if (this._startedGroup)
             {
-                if (!this.IsTwoPointOne)
-                {
-                    this.WriteAnnotations(ElementNameTable.Annotations, this._groupAnnotations);
-                    this._groupAnnotations = null;
-                }
+                this.WriteAnnotations(ElementNameTable.Annotations, this._groupAnnotations);
+                this._groupAnnotations = null;
 
                 this.WriteEndElement();
                 this._startedGroup = false;
@@ -636,11 +633,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this._startedObservation)
             {
-                if (!this.IsTwoPointOne)
-                {
-                    this.WriteAnnotations(ElementNameTable.Annotations, this._obsAnnotations);
-                    this._obsAnnotations = null;
-                }
+                this.WriteAnnotations(ElementNameTable.Annotations, this._obsAnnotations);
+                this._obsAnnotations = null;
 
                 this.WriteEndElement();
                 this._startedObservation = false;
