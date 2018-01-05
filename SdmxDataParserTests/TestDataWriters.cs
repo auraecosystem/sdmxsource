@@ -231,130 +231,6 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.Compact21)]
         [TestCase(DataEnumType.Generic20)]
         [TestCase(DataEnumType.Generic21)]
-        public void ShouldWriteAnnotations(DataEnumType format)
-        {
-            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "Annotations-{0}.xml", format);
-            DataType fromEnum = DataType.GetFromEnum(format);
-            var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
-            IDataStructureObject dataStructureObject = objects.DataStructures.First();
-            dynamic series = BuildSeries(objects);
-            var dataWriterManager = new DataWriterManager();
-            var startTime = new DateTime(2005, 1, 1);
-            var annotation = new AnnotationMutableCore() {Title = "TEST_TITLE", Type = "TEST_TYPE"};
-            annotation.AddText("en", "TEST_TEXT");
-            var a = new AnnotationObjectCore(annotation, null);
-            using (Stream writer = File.Create(outfile))
-            {
-                Stopwatch sw;
-                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
-                {
-                    var header = GetHeader(dataStructureObject);
-                    dataWriter.WriteHeader(header);
-
-                    dataWriter.StartDataset(null, dataStructureObject, null, a);
-                    sw = new Stopwatch();
-                    sw.Start();
-
-                    sw.Stop();
-                    Trace.WriteLine(sw.Elapsed);
-                    sw.Reset();
-
-                    sw.Start();
-                    foreach (var key in series)
-                    {
-                        dataWriter.StartSeries(a);
-                        dataWriter.WriteSeriesKeyValue("FREQ", key.f.Id);
-                        dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
-                        dataWriter.WriteSeriesKeyValue("ADJUSTMENT", key.ad.Id);
-                        dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-                        dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", key.ac.Id);
-                        dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-                        dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                        var getPeriod = GetPeriodFunc(key.f.Id, startTime);
-                        dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat(key.f.Id));
-
-                        for (int i = 0; i < 10; i++)
-                        {
-                            string period = getPeriod(i);
-                            dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture), a);
-                            dataWriter.WriteAttributeValue("OBS_STATUS", "A");
-                        }
-                    }
-
-                    dataWriter.Close();
-                }
-
-                sw.Stop();
-                Trace.WriteLine(sw.Elapsed);
-            }
-
-            if (fromEnum.BaseDataFormat.EnumType == BaseDataFormatEnumType.Generic)
-            {
-                var fileReadableDataLocation = new FileReadableDataLocation(outfile);
-
-                XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
-            }
-
-            var dataReaderManager = new DataReaderManager();
-            int dataSetCount = 0;
-            using (var location = new FileReadableDataLocation(outfile))
-            using (var reader = dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
-            {
-                while (reader.MoveNextDataset())
-                {
-                    Assert.IsEmpty(reader.DatasetAttributes);
-                    dataSetCount++;
-                    int seriesCount = 0;
-                    while (reader.MoveNextKeyable())
-                    {
-                        var keyValues = reader.CurrentKey;
-                        if (keyValues.Series)
-                        {
-                            dynamic expectedSeries = series[seriesCount];
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("FREQ")).Code, expectedSeries.f.Id);
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("ADJUSTMENT")).Code, expectedSeries.ad.Id);
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_ACTIVITY")).Code, expectedSeries.ac.Id);
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("REF_AREA")).Code, "DE");
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_INDICATOR")).Code, "PROD");
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_INSTITUTION")).Code, "1");
-                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_BASE_YEAR")).Code, "2000");
-                            if (fromEnum.SchemaVersion != SdmxSchemaEnumType.Edi)
-                            {
-                                Assert.AreEqual(keyValues.Attributes.First(k => k.Concept.Equals("TIME_FORMAT")).Code, GetTimeFormat(expectedSeries.f.Id));
-                            }
-
-                            seriesCount++;
-                            var getPeriod = GetPeriodFunc(expectedSeries.f.Id, startTime);
-                            int obsCount = 0;
-                            while (reader.MoveNextObservation())
-                            {
-                                var currentObservation = reader.CurrentObservation;
-                                Assert.AreEqual(obsCount.ToString(CultureInfo.InvariantCulture), currentObservation.ObservationValue);
-                                Assert.AreEqual(getPeriod(obsCount), currentObservation.ObsTime);
-                                obsCount++;
-                            }
-
-                            Assert.AreEqual(10, obsCount);
-                        }
-                    }
-
-                    Assert.AreEqual(series.Length, seriesCount);
-                }
-
-                Assert.AreEqual(1, dataSetCount);
-            }
-        }
-
-        /// <summary>
-        /// Test unit for <see cref="CompactDataWriterEngine"/>
-        /// </summary>
-        /// <param name="format">
-        /// The format.
-        /// </param>
-        [TestCase(DataEnumType.Compact20)]
-        [TestCase(DataEnumType.Compact21)]
-        [TestCase(DataEnumType.Generic20)]
-        [TestCase(DataEnumType.Generic21)]
         [TestCase(DataEnumType.EdiTs)]
         public void TestDataWriterEngine(DataEnumType format)
         {
@@ -480,7 +356,7 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.Generic21)]
         public void TestDataWriterEngineNullObsValue(DataEnumType format)
         {
-            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.xml", format);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "TestDataWriterEngineNullObsValue.{0}.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
             var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
@@ -991,6 +867,193 @@ namespace SdmxDataParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the data writer engine all dimensions.
+        /// </summary>
+        /// <param name="format">
+        /// The format.
+        /// </param>
+        [TestCase(DataEnumType.Compact21)]
+        [TestCase(DataEnumType.Generic21)]
+        public void TestDataWriterEngineAllDimensionsWithSeriesAnnotations(DataEnumType format)
+        {
+            var annotation = new AnnotationMutableCore() {Title = "TEST_TITLE", Type = "TEST_TYPE"};
+            annotation.AddText("en", "TEST_TEXT");
+            var a = new AnnotationObjectCore(annotation, null);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "TestDataWriterEngineAllDimensionsWithAnnotations-{0}-alldim.xml", format);
+            DataType fromEnum = DataType.GetFromEnum(format);
+            int obscount = 0;
+            using (Stream writer = File.Create(outfile))
+            {
+                IConceptSchemeMutableObject conceptScheme = new ConceptSchemeMutableCore { Id = "CONCEPTS_TEST", AgencyId = "TEST" };
+                conceptScheme.AddName("en", "Dummy concept scheme build for this tests");
+
+                ////conceptScheme.Annotations.Add(new AnnotationMutableCore() { Id = "ANNOTABLETEST", Title = "Test", Type = "ATYPE" });
+                conceptScheme.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
+
+                IConceptSchemeObject parent = conceptScheme.ImmutableInstance;
+
+                IConceptObject freqConcept = CreateConcept(parent, "FREQ", "Frequency");
+
+                IConceptObject adjustmentConcept = CreateConcept(parent, "ADJUSTMENT", "The Adjustment");
+
+                IConceptObject activityConcpet = CreateConcept(parent, "STS_ACTIVITY", "Name of activity ");
+
+                IConceptObject timeDimensionConcpet = CreateConcept(parent, "TIME_PERIOD", "Name of  Time Period");
+                IConceptObject decimalsConcept = CreateConcept(parent, "DECIMALS", "Name of concept");
+
+                IConceptObject obsConcept = CreateConcept(parent, "OBS_VALUE", "Name of  observation value");
+
+                ICodelistObject freqCl = CreateCodelist("CL_FREQ", "Freq codelist", "Q", "A", "M");
+                ICodelistObject adjCl = CreateCodelist("CL_ADJUSTMENT", "Adjustment codelist", "N", "S", "W");
+                ICodelistObject actCl = CreateCodelist("CL_ACTIVITY", "Activity codelist", "A", "B", "C");
+                ICodelistObject deciCl = CreateCodelist("CL_DECIMALS", "DECIMALS codelist", "1", "2", "0");
+
+                IDataStructureMutableObject mutable = new DataStructureMutableCore { Id = "TEST_DSD", AgencyId = "TEST" };
+                mutable.AddName("en", "FOO BAR");
+                mutable.AddDimension(
+                    new DimensionMutableCore { ConceptRef = freqConcept.AsReference, FrequencyDimension = true, Representation = new RepresentationMutableCore { Representation = freqCl.AsReference } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference, Representation = new RepresentationMutableCore { Representation = adjCl.AsReference } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference, Representation = new RepresentationMutableCore { Representation = actCl.AsReference } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference, TimeDimension = true });
+
+                IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
+                var attributeMutableCore = new AttributeMutableCore
+                                               {
+                                                   ConceptRef = decimalsConcept.AsReference, 
+                                                   Representation = new RepresentationMutableCore { Representation = deciCl.AsReference }, 
+                                                   AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
+                                                   AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
+                                               };
+                attributeMutableCore.DimensionReferences.AddAll(dimList);
+                mutable.AddAttribute(attributeMutableCore);
+
+                mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference };
+
+                var manager = new DataWriterManager();
+                IDataWriterEngine dataWriter = manager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer);
+
+                IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
+                IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference>
+                                                                   {
+                                                                       new DatasetStructureReferenceCore(
+                                                                           null, 
+                                                                           dataStructureObject.AsReference, 
+                                                                           null, 
+                                                                           null, 
+                                                                           DatasetStructureReference.AllDimensions)
+                                                                   };
+                IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
+                var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
+                IHeader header = new HeaderImpl(
+                    null, 
+                    structures, 
+                    null, 
+                    DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                    "TEST_DATAFLOW", 
+                    "DATASET_ID", 
+                    null, 
+                    DateTime.Now, 
+                    DateTime.Now, 
+                    null, 
+                    null, 
+                    new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) }, 
+                    new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) }, 
+                    receiver, 
+                    sender, 
+                    true);
+                dataWriter.WriteHeader(header);
+
+                dataWriter.StartDataset(null, dataStructureObject, new DatasetHeaderCore(null, DatasetAction.GetFromEnum(DatasetActionEnumType.Information), structures.First()));
+                var sw = new Stopwatch();
+                sw.Start();
+                var series = from f in freqCl.Items from ad in adjCl.Items from ac in actCl.Items select new { f, ad, ac };
+
+                sw.Stop();
+                Trace.WriteLine(sw.Elapsed);
+                sw.Reset();
+
+                var startTime = new DateTime(2005, 1, 1);
+                sw.Start();
+                foreach (var key in series)
+                {
+                    dataWriter.StartSeries(a);
+                    dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
+                    dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
+                    dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
+
+                    Func<int, string> getPeriod = null;
+                    switch (key.f.Id)
+                    {
+                        case "Q":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(3 * i);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "1");
+                            break;
+                        case "A":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(12 * i);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "0");
+                            break;
+                        case "M":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(i + 1);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "2");
+                            break;
+                        default:
+                            Assert.Fail("Test bug. Check CL_FREQ codes");
+                            break;
+                    }
+
+                    for (int i = 0; i < 100; i++)
+                    {
+                        string period = getPeriod(i);
+                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, period, i.ToString(CultureInfo.InvariantCulture));
+                        obscount++;
+                    }
+                }
+
+                dataWriter.Close();
+                sw.Stop();
+                Trace.WriteLine(sw.Elapsed);
+            }
+
+            if (fromEnum.BaseDataFormat.EnumType == BaseDataFormatEnumType.Generic)
+            {
+                var fileReadableDataLocation = new FileReadableDataLocation(outfile);
+
+                XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
+            }
+
+            int annotationCount = 0;
+            using (var reader = XmlReader.Create(outfile))
+            {
+                while (reader.Read())
+                {
+                    var nodeType = reader.NodeType;
+                    switch (nodeType)
+                    {
+                        case XmlNodeType.Element:
+                            if (reader.LocalName.Equals("Annotation"))
+                            {
+                                annotationCount++;
+                            }
+                            break;
+                    }
+                }
+            }
+
+            Assert.That(annotationCount, Is.EqualTo(obscount));
+        }
         /// <summary>
         /// Test unit for <see cref="CompactDataWriterEngine"/>
         /// </summary>

@@ -56,6 +56,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AnnotationWritingTests.cs" />
     <Compile Include="DataParseManagerTests.cs" />
     <Compile Include="DataReaderWriterTransformTests.cs" />
     <Compile Include="DownloadDataAndParseViaRest.cs" />
