@@ -381,10 +381,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.EndGroup();
             this.EndObservation();
             this.EndSeries();
+            this._seriesAnnotations = null;
             if (this.IsFlat)
             {
                 this._componentVals.Clear();
                 this._attributes.Clear();
+                this._seriesAnnotations = annotations;
             }
             else
             {
@@ -517,7 +519,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             if (this.IsTwoPointOne)
             {
-                this.WriteAnnotations(ElementNameTable.Annotations, annotations);
+                var mergedSeriesObsAnnotations = new List<IAnnotation>();
+                if (this._seriesAnnotations != null && this.IsFlat)
+                {
+                    mergedSeriesObsAnnotations.AddRange(this._seriesAnnotations);
+                }
+
+                if (annotations != null)
+                {
+                    mergedSeriesObsAnnotations.AddRange(annotations);
+                }
+
+                this.WriteAnnotations(ElementNameTable.Annotations, mergedSeriesObsAnnotations.ToArray());
             }
             else
             {

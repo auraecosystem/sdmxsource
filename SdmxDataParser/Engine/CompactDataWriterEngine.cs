@@ -354,8 +354,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.WriteStartElement(this._compactNs, ElementNameTable.Series);
 
                 this._totalSeriesWritten++;
-                this._seriesAnnotations = annotations;
             }
+
+            this._seriesAnnotations = annotations;
         }
 
         /// <summary>
@@ -449,7 +450,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             string primaryMeasureValue, 
             params IAnnotation[] annotations)
         {
-            if (this._seriesAnnotations != null && this.IsTwoPointOne)
+            if (this._seriesAnnotations != null && this.IsTwoPointOne && !this.IsFlat)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                 this._seriesAnnotations = null;
@@ -481,7 +482,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._totalObservationsWritten++;
 
             // Store annotations for both 2.0 and 2.1 since Observation doesn't have any child elements.
-            this._obsAnnotations = annotations; // STORE THE ANNOTATIONS
+            if (!IsFlat)
+            {
+                this._obsAnnotations = annotations; // STORE THE ANNOTATIONS
+            }
+            else
+            {
+                var mergedSeriesObsAnnotations = new List<IAnnotation>();
+                if (this._seriesAnnotations != null)
+                {
+                    mergedSeriesObsAnnotations.AddRange(this._seriesAnnotations);
+                }
+
+                if (annotations != null)
+                {
+                    mergedSeriesObsAnnotations.AddRange(annotations);
+                }
+
+                this._obsAnnotations = mergedSeriesObsAnnotations.ToArray();
+            }
         }
 
         /// <summary>
