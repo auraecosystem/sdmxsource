@@ -450,11 +450,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             string primaryMeasureValue, 
             params IAnnotation[] annotations)
         {
-            if (this._seriesAnnotations != null && this.IsTwoPointOne && !this.IsFlat)
-            {
-                this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
-                this._seriesAnnotations = null;
-            }
+            this.FlushSeriesAnnotations21();
 
             observationConceptId = this.GetComponentId(observationConceptId);
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
@@ -502,7 +498,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._obsAnnotations = mergedSeriesObsAnnotations.ToArray();
             }
         }
-
         /// <summary>
         ///     Write a series <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
@@ -631,6 +626,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        /// Flushes the series annotations for SDMX v2.1
+        /// </summary>
+        private void FlushSeriesAnnotations21()
+        {
+            if (this._seriesAnnotations != null && this.IsTwoPointOne && !this.IsFlat)
+            {
+                this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
+                this._seriesAnnotations = null;
+            }
+        }
+
+        /// <summary>
         ///     Conditionally end group element
         /// </summary>
         private void EndGroup()
@@ -665,6 +672,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndSeries()
         {
+            // save it before it gets reset by EndObservation. 
+            var hasObservation = this._startedObservation;
+
             this.EndObservation();
 
             if (this._startedSeries)
@@ -673,6 +683,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                     this._seriesAnnotations = null;
+                }
+                else if (!hasObservation)
+                {
+                    // we need this in case we need to write only series. e.g. details=nodata or serieskeyonly
+                    // if we have written an observation then we don't need to call this here as annotations go before observations in 2.1
+                    // but if we didn't we need to call this
+                    this.FlushSeriesAnnotations21();
                 }
 
                 if (!this.IsFlat)
