@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
     using log4net;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
@@ -103,6 +104,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             if (buildFrom == null)
             {
                 throw new ArgumentNullException("buildFrom");
+            }
+
+            if (buildFrom.IsExternalReference != null && buildFrom.IsExternalReference.IsTrue)
+            {
+                throw new SdmxSemmanticException("Cannot create a super object from a stub.");
             }
 
             if (existingBeans == null)
