@@ -498,6 +498,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._obsAnnotations = mergedSeriesObsAnnotations.ToArray();
             }
         }
+
         /// <summary>
         ///     Write a series <paramref name="key" /> and the <paramref name="value" />
         /// </summary>

@@ -63,6 +63,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The concept attribute
         /// </summary>
         private readonly AttributeNameTable _conceptAttribute;
+        
+        /// <summary>
+        /// The attributes
+        /// </summary>
+        private readonly List<KeyValuePair<string, string>> _attributes = new List<KeyValuePair<string, string>>();
 
         /// <summary>
         ///     The dataset annotations
@@ -143,8 +148,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The write observation method.
         /// </summary>
         private Action<string, string> _writeObservationMethod;
-
-        private List<KeyValuePair<string, string>> _attributes = new List<KeyValuePair<string, string>>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
@@ -546,18 +549,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.WriteAttributeString(AttributeNameTable.value, obsValue);
                 this.WriteEndElement();
             }
+
             this.WriteAttributes();
             this._startedObservation = true;
             this._totalObservationsWritten++;
-        }
-
-        private void WriteAttributes()
-        {
-            foreach (var attribute in this._attributes)
-            {
-                this.StartAttribute();
-                this.WriteConceptValue(attribute.Key, attribute.Value);
-            }
         }
 
         /// <summary>
@@ -688,6 +683,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteEndElement();
             this._startedAttributes = false;
+        }
+        
+        /// <summary>
+        /// Writes the attributes.
+        /// </summary>
+        private void WriteAttributes()
+        {
+            foreach (var attribute in this._attributes)
+            {
+                this.StartAttribute();
+                this.WriteConceptValue(attribute.Key, attribute.Value);
+            }
         }
 
         /// <summary>
