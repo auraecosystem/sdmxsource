@@ -87,6 +87,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private readonly List<string> _availableDimensions = new List<string>();
 
+        /// <summary>
+        ///     List with available dimensions from the DSD.
+        ///     If an attribute from item tag is not in this list it is considered an attribute of the artefact.
+        /// </summary>
+        private readonly List<string> _availableDataAttributes = new List<string>();
+
         /// <summary> The measure dimensions concepts available from DSD</summary>
         private readonly List<string> _availableMeasureDimensions = new List<string>();
 
@@ -209,6 +215,38 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The _time concept.
         /// </summary>
         private string _timeDimensionId = string.Empty;
+
+        /// <summary>
+        /// The dataset position
+        /// </summary>
+        private int _datasetPosition;
+
+        /// <summary>
+        /// The key position
+        /// </summary>
+        private int _keyPosition;
+
+        /// <summary>
+        /// The obs position
+        /// </summary>
+        private int _obsPosition;
+
+        /// <summary>
+        /// The current level
+        /// </summary>
+        private Level _currentLevel;
+
+        /// <summary>
+        /// Cross Sectional levels (copied from STRUVAL)
+        /// </summary>
+        private enum Level {
+            None,
+            Dataset,
+            Key,
+            Obs,
+            Section,
+            Group
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CrossSectionalDataReaderEngine" /> class.
@@ -356,7 +394,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new NotSupportedException("Not implemented");
+                return this._datasetPosition;
             }
         }
 
@@ -394,12 +432,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     <p />
         ///     Index starts at -1 - (no Keys have been Read)
         /// </summary>
-        /// <exception cref="NotSupportedException" accessor="get">Not implemented.</exception>
         public int KeyablePosition
         {
             get
             {
-                throw new NotSupportedException("Not implemented");
+                return this._keyPosition;
             }
         }
 
@@ -413,7 +450,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new NotSupportedException("Not implemented");
+                return this._obsPosition;
             }
         }
 
@@ -484,7 +521,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         public bool MoveNextDataset()
         {
-            return true;
+            this._obsPosition = -1;
+            this._keyPosition = -1;
+            this.ResetObservationFields();
+
+            do
+            {
+                if (this._currentLevel == Level.Dataset)
+                {
+                    this.ProcessDataset();
+                    this._currentLevel = Level.None;
+                    this._datasetPosition++;
+                    return true;
+                }
+            }
+            while (Next(Level.Dataset));
+
+            return false;
         }
 
         /// <summary>
@@ -499,7 +552,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             try
             {
                 this.ResetObservationFields();
-                return this.MoveNextKeyableInternal();
+                var found = this.MoveNextKeyableInternal();
+                this._obsPosition = -1;
+                if (found)
+                {
+                    this._keyPosition++;
+                }
+
+                return found;
             }
             catch (XmlException e)
             {
@@ -515,7 +575,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             try
             {
-                return this.MoveNextObservationInternal();
+                var found = this.MoveNextObservationInternal();
+                if (found)
+                {
+                    this._obsPosition++;
+                }
+
+                return found;
             }
             catch (XmlException e)
             {
@@ -538,9 +604,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._runAheadParser = this._xmlBuilder.Build(this._runAheadInputStream);
 
                 IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(
-                    this._parser, 
+                    this._runAheadParser, 
                     this._defaultDsd);
                 this._headerObject = headerRetrievalManager.Header;
+                this._datasetPosition = -1;
+                this._keyPosition = -1;
+                this._obsPosition = -1;
             }
             catch (XmlException e)
             {
@@ -577,10 +646,96 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        /// Move to the Next specified requested level.
+        /// </summary>
+        /// <param name="requestedLevel">The requested level.</param>
+        /// <returns><c>true</c> if requested level is found; otherwise false.</returns>
+        private bool Next(Level requestedLevel)
+        {
+            _currentLevel = Level.None;
+            string nodeName = null;
+            while (this._runAheadParser.Read())
+            {
+                var nodeType = this._runAheadParser.NodeType;
+                switch (nodeType)
+                {
+                    case XmlNodeType.Element:
+                        {
+                            nodeName = this._runAheadParser.LocalName;
+                            if (ElementNameTable.DataSet.Is(nodeName))
+                            {
+                                this._currentLevel = Level.Dataset;
+                                return (requestedLevel == Level.Dataset);
+                            }
+                            else if (ElementNameTable.Group.Is(nodeName))
+                            {
+                                this._currentLevel = Level.Group;
+                                switch (requestedLevel)
+                                {
+                                    case Level.Key:
+                                        return true;
+                                    case Level.Obs:
+                                        return false;
+                                }
+                            }
+                            else if (ElementNameTable.Section.Is(nodeName))
+                            {
+                                this._currentLevel = Level.Section;
+                                switch (requestedLevel)
+                                {
+                                    case Level.Key:
+                                        return true;
+                                    case Level.Obs:
+                                        return false;
+                                }
+                            }
+                            else if (this.IsMeasureNode(nodeName))
+                            {
+                                switch (requestedLevel)
+                                {
+                                    case Level.Key:
+                                    case Level.Obs:
+                                        this._currentLevel = requestedLevel;
+                                        return true;
+                                }
+                            }
+                        }
+
+                        break;
+                    case XmlNodeType.EndElement:
+                        this._currentLevel = Level.None;
+                        nodeName = this._runAheadParser.LocalName;
+                        if (ElementNameTable.Section.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
+                        {
+                            if (requestedLevel == Level.Obs)
+                            {
+                                return false;
+                            }
+                        }
+                        else if (ElementNameTable.DataSet.Is(nodeName))
+                        {
+                            if (requestedLevel != Level.Dataset)
+                            {
+                                return false;
+                            }
+                        }
+                        else if (ElementNameTable.CrossSectionalData.Is(nodeName))
+                        {
+                            return false;
+                        }
+
+                        break;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
         ///     Moves the next <see cref="IKeyable" />.
         /// </summary>
         /// <returns>true if there is a next <see cref="IKeyable" />.</returns>
-        protected bool MoveNextKeyableInternal()
+        private bool MoveNextKeyableInternal()
         {
             while (this._runAheadParser.Read())
             {
@@ -590,13 +745,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         {
                             string nodeName = this._runAheadParser.LocalName;
 
-                            if (ElementNameTable.DataSet.Is(nodeName))
-                            {
-                                this._datasetHeader = new DatasetHeaderCore(this._runAheadParser, this.Header);
-                                this.ProcessAttributes(this._dataSetConcepts, this._dataSetAttributes);
-                                this.DetermineCurrentDataStructure();
-                            }
-                            else if (ElementNameTable.Group.Is(nodeName))
+                            if (ElementNameTable.Group.Is(nodeName))
                             {
                                 this.ProcessAttributes(this._groupConcepts, this._groupAttributes);
                             }
@@ -641,6 +790,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Processes the dataset.
+        /// </summary>
+        private void ProcessDataset()
+        {
+            this._datasetHeader = new DatasetHeaderCore(this._runAheadParser, this.Header);
+            this.DetermineCurrentDataStructure();
+            this.ProcessAttributes(this._dataSetConcepts, this._dataSetAttributes);
         }
 
         /// <summary>
@@ -734,6 +893,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._availableCrossSectionalMeasures.AddRange(
                 currentDsd.CrossSectionalMeasures.Select(measure => measure.Id));
             this._primaryMeasure = currentDsd.PrimaryMeasure.Id;
+            this._availableDataAttributes.AddRange(
+                currentDsd.Attributes.Select(a => a.Id));
             if (currentDsd.TimeDimension != null)
             {
                 this._timeDimensionId = currentDsd.TimeDimension.Id;
@@ -1043,12 +1204,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 {
                     this._obsTime = attribValue;
                 }
-                else
+                else if (this._availableDataAttributes.Contains(attribName))
                 {
-                    // TODO FIXME no check if it is an attribute
                     setAttributes.Add(attribName, attribValue);
                 }
             }
+
+            this._runAheadParser.MoveToElement();
         }
 
         /// <summary>
