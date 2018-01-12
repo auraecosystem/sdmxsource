@@ -107,12 +107,14 @@ namespace SdmxDataParserTests
             {
                 var dataReaderEngine = parseManager.GetDataReaderEngine(dataLocation, dsd, null);
                 int datasetCount = 0;
-                if (dataReaderEngine.MoveNextDataset())
+                while (dataReaderEngine.MoveNextDataset())
                 {
                     datasetCount++;
                     _log.DebugFormat("DataSet {0}", dataReaderEngine.DatasetAttributes);
                     Assert.NotNull(dataReaderEngine.DatasetAttributes);
-                    
+                    Assert.That(dataReaderEngine.DatasetAttributes, Is.Not.Empty);
+                    Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+
                     int keyCount = 0;
                     while (dataReaderEngine.MoveNextKeyable())
                     {
