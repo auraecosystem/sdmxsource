@@ -47,6 +47,10 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CsvHelper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>..\packages\CsvHelper.2.16.3.0\lib\net40\CsvHelper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.2.0.5\lib\net40-full\log4net.dll</HintPath>
     </Reference>
@@ -61,6 +65,7 @@
     <Compile Include="Engine\CompactDataWriterEngine.cs" />
     <Compile Include="Engine\CrossSectionalDataReaderEngine.cs" />
     <Compile Include="Engine\CrossSectionalWriterEngine.cs" />
+    <Compile Include="Engine\Csv\CsvDataWriterEngine.cs" />
     <Compile Include="Engine\DataStreamWriterBase.cs" />
     <Compile Include="Engine\DataWriterEngineBase.cs" />
     <Compile Include="Engine\FixedConceptEngine.cs" />
@@ -72,6 +77,7 @@
     <Compile Include="Engine\JsonSupport\AbstractJsonDataWriter.cs" />
     <Compile Include="Engine\JsonSupport\SeriesDataWriter.cs" />
     <Compile Include="Engine\ReportingPeriodDataWriterEngine.cs" />
+    <Compile Include="Factory\SdmxCsvDataWriterFactory.cs" />
     <Compile Include="Manager\DataParseManager.cs" />
     <Compile Include="Model\DataPosition.cs" />
     <Compile Include="Engine\JsonSupport\DatasetInfoDataWriterEngine.cs" />

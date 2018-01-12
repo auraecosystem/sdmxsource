@@ -65,6 +65,8 @@
     <Compile Include="Model\Data\Query\Complex\ComplexDataQuerySelectionGroupImpl.cs" />
     <Compile Include="Model\Data\Query\Complex\ComplexDataQuerySelectionImpl.cs" />
     <Compile Include="Model\Data\Query\DataQueryFluentBuilder.cs" />
+    <Compile Include="Model\Data\SdmxCsvDataFormat.cs" />
+    <Compile Include="Model\Data\SdmxCsvOptions.cs" />
     <Compile Include="Model\Data\SdmxDataFormatCore.cs" />
     <Compile Include="Model\Data\SdmxJsonDataFormat.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\AnnotableMutableSuperObject.cs" />
