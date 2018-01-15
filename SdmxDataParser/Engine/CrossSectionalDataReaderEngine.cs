@@ -237,6 +237,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private Level _currentLevel;
 
         /// <summary>
+        /// The cross sectional component identifier
+        /// </summary>
+        private string _crossSectionalComponentId;
+
+        /// <summary>
         /// Cross Sectional levels (copied from STRUVAL)
         /// </summary>
         private enum Level {
@@ -745,7 +750,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         {
                             string nodeName = this._runAheadParser.LocalName;
 
-                            if (ElementNameTable.Group.Is(nodeName))
+                            if (ElementNameTable.DataSet.Is(nodeName))
+                            {
+                                if (this._datasetPosition == -1)
+                                {
+                                    this.ProcessDataset();
+                                    this._currentLevel = Level.None;
+                                    this._datasetPosition++;
+                                }
+                            }
+                            else if (ElementNameTable.Group.Is(nodeName))
                             {
                                 this.ProcessAttributes(this._groupConcepts, this._groupAttributes);
                             }
@@ -800,6 +814,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._datasetHeader = new DatasetHeaderCore(this._runAheadParser, this.Header);
             this.DetermineCurrentDataStructure();
             this.ProcessAttributes(this._dataSetConcepts, this._dataSetAttributes);
+
+            var measureDim = this._currentDsd.GetDimensions(SdmxStructureEnumType.MeasureDimension).FirstOrDefault();
+            if (measureDim != null)
+            {
+                this._crossSectionalComponentId = measureDim.Id;
+            }
+            else
+            {
+                var crossSectionalAttachObservation = this._currentDsd.GetCrossSectionalAttachObservation(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault() 
+                    ?? this._currentDsd.GetCrossSectionalAttachSection(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
+                    ?? this._currentDsd.GetCrossSectionalAttachGroup(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)).FirstOrDefault()
+                    ?? this._currentDsd.GetDimensions().First();
+
+
+                this._crossSectionalComponentId = crossSectionalAttachObservation.Id;
+            }
+
+            var currentRef = this._datasetHeader.DataStructureReference;
+            var normalizedRef = new DatasetStructureReferenceCore(currentRef.Id, currentRef.StructureReference, currentRef.ServiceUrl, currentRef.StructureUrl, this._crossSectionalComponentId);
+            this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(normalizedRef);
         }
 
         /// <summary>
@@ -936,8 +970,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             foreach (var key in this._observationConcepts)
             {
-                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
-                conceptKeys.Add(keyValue);
+                if (!key.Key.Equals(this._crossSectionalComponentId))
+                {
+                    IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                    conceptKeys.Add(keyValue);
+                }
             }
 
             var attributeKeys = new List<IKeyValue>();
@@ -968,7 +1005,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     conceptKeys, 
                     attributeKeys, 
                     timeFormat, 
-                    this._timeDimensionId, 
+                    this._crossSectionalComponentId, 
                     this._obsTime);
             }
             else
@@ -978,6 +1015,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this._currentDsd, 
                     conceptKeys, 
                     attributeKeys, 
+                    null,
+                    this._crossSectionalComponentId,
                     string.Empty);
             }
         }
@@ -1000,7 +1039,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 crossSectionValue = new KeyValueImpl(
                     this._crossSectionalObservation, 
-                    this._availableMeasureDimensions[0]);
+                    this._crossSectionalComponentId);
+            }
+            else
+            {
+                var crossValue = this._observationConcepts[this._crossSectionalComponentId];
+                crossSectionValue = new KeyValueImpl(crossValue, this._crossSectionalComponentId);
             }
 
             this._currentObs = new ObservationImpl(
@@ -1252,7 +1296,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (!nodeName.Equals(this._primaryMeasure))
             {
-                this._observationConcepts.Add(this._availableMeasureDimensions[0], nodeName);
+                this._observationConcepts.Add(this._crossSectionalComponentId, nodeName);
                 this._crossSectionalObservation = nodeName;
             }
         }
