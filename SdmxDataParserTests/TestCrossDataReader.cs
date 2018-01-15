@@ -144,6 +144,153 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase(@"tests\Data\demo-wc.xml", @"tests\v20\demo_xs_dsd.xml")]
+        public void EnsureThatDimensionsAreReadDemo(string dataFile, string dsdFIle)
+        {
+            IStructureParsingManager manager = new StructureParsingManager();
+            IDataStructureObject dsd;
+            using (var dsdLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFIle)))
+            {
+                var structureWorkspace = manager.ParseStructures(dsdLocation);
+                dsd = structureWorkspace.GetStructureObjects(false).DataStructures.First();
+
+            }
+
+            var fileInfo = new FileInfo(dataFile);
+            IDataReaderManager parseManager = new DataReaderManager();
+            var crossDsd = (ICrossSectionalDataStructureObject)dsd;
+            var mandatoryDataSetAttributes =
+                crossDsd.GetCrossSectionalAttachDataSet(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
+                    .Cast<IAttributeObject>()
+                    .Where(o => o.Mandatory)
+                    .ToDictionary(component => component.Id);
+            using (var dataLocation = _factory.GetReadableDataLocation(fileInfo))
+            {
+                var dataReaderEngine = parseManager.GetDataReaderEngine(dataLocation, dsd, null);
+                int datasetCount = 0;
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    datasetCount++;
+                    _log.DebugFormat("DataSet {0}", dataReaderEngine.DatasetAttributes);
+                    Assert.NotNull(dataReaderEngine.DatasetAttributes);
+                    Assert.That(dataReaderEngine.DatasetAttributes, Is.Not.Empty);
+                    Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+
+                    int keyCount = 0;
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        keyCount++;
+                        var key = dataReaderEngine.CurrentKey;
+                        _log.DebugFormat("Key {0}", key.Series);
+                        Assert.That(key.Key, Is.Not.Empty);
+                        Assert.That(key.Key.All(k => !string.IsNullOrWhiteSpace(k.Code) && !string.IsNullOrWhiteSpace(k.Concept)));
+                        foreach (var dimension in dataReaderEngine.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension))
+                        {
+                            Assert.That(key.GetKeyValue(dimension.Id), Is.Not.Null.And.Not.Empty);
+                        }
+                        if (key.Series)
+                        {
+                            int obsCount = 0;
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                obsCount++;
+                                
+                                var obs = dataReaderEngine.CurrentObservation;
+                                _log.DebugFormat("obs {0}", obs);
+                                Assert.NotNull(obs);
+                            }
+
+                            Assert.AreEqual(14, obsCount);
+                        }
+                    }
+
+                    Assert.AreEqual(12, keyCount);
+                }
+
+                Assert.AreEqual(1, datasetCount);
+            }
+        }
+
+        [TestCase(@"tests\Data\ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_27_00.dataset.xml", @"tests\v20\ESTAT+DUMMY_CENSUS_DATAFLOW1+2.0_2018_01_10_16_37_35.ESTAT+CENSUSHUB+1.1_partial_structure.xml")]
+        public void EnsurThatAllDimensionsAreReadNoTimeDimension(string dataFile, string dsdFIle)
+        {
+            IStructureParsingManager manager = new StructureParsingManager();
+            IDataStructureObject dsd;
+            using (var dsdLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFIle)))
+            {
+                var structureWorkspace = manager.ParseStructures(dsdLocation);
+                dsd = structureWorkspace.GetStructureObjects(false).DataStructures.First();
+            }
+
+            var fileInfo = new FileInfo(dataFile);
+            IDataReaderManager parseManager = new DataReaderManager();
+            var crossDsd = (ICrossSectionalDataStructureObject)dsd;
+            var mandatoryDataSetAttributes =
+                crossDsd.GetCrossSectionalAttachDataSet(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
+                    .Cast<IAttributeObject>()
+                    .Where(o => o.Mandatory)
+                    .ToDictionary(component => component.Id);
+            using (var dataLocation = _factory.GetReadableDataLocation(fileInfo))
+            {
+                var dataReaderEngine = parseManager.GetDataReaderEngine(dataLocation, dsd, null);
+                int datasetCount = 0;
+                int obsCount = 0;
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    datasetCount++;
+                    _log.DebugFormat("DataSet {0}", dataReaderEngine.DatasetAttributes);
+                    Assert.NotNull(dataReaderEngine.DatasetAttributes);
+                    Assert.That(dataReaderEngine.DatasetAttributes, Is.Empty);
+                    Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                    var dimeAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+
+                    int keyCount = 0;
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        keyCount++;
+                        var key = dataReaderEngine.CurrentKey;
+                        _log.DebugFormat("Key {0}", key.Series);
+                        Assert.That(key.Key, Is.Not.Empty);
+                        Assert.That(key.Key.All(k => !string.IsNullOrWhiteSpace(k.Code) && !string.IsNullOrWhiteSpace(k.Concept)));
+                        foreach (var dimension in dataReaderEngine.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension))
+                        {
+                            if (!dimension.Id.Equals(dimeAtObs))
+                            {
+                                Assert.That(key.GetKeyValue(dimension.Id), Is.Not.Null.And.Not.Empty);
+                            }
+                        }
+
+                        if (key.Series)
+                        {
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                obsCount++;
+                                
+                                var obs = dataReaderEngine.CurrentObservation;
+                                Assert.NotNull(obs);
+                                Assert.That(obs.ObservationValue, Is.Not.Null.And.Not.Empty);
+                                ValidateCrossSectionalValue(obs, dimeAtObs);
+                                _log.DebugFormat("obs {0}", obs);
+                            }
+                        }
+                    }
+
+                    Assert.AreEqual(9, keyCount);
+                }
+                Assert.AreEqual(9, obsCount);
+
+                Assert.AreEqual(1, datasetCount);
+            }
+        }
+
+        private static void ValidateCrossSectionalValue(IObservation obs, string dimeAtObs)
+        {
+            var obsConcept = obs.CrossSectionalValue;
+            Assert.That(obsConcept, Is.Not.Null);
+            Assert.That(obsConcept.Concept, Is.EqualTo(dimeAtObs));
+            Assert.That(obsConcept.Code, Is.Not.Null.And.Not.Empty);
+        }
+
         /// <summary>
         ///     Tests the cross writer with no XS measure and without time.
         /// </summary>
@@ -161,13 +308,18 @@ namespace SdmxDataParserTests
                 Assert.NotNull(dataReaderEngine);
                 Assert.NotNull(dataReaderEngine.Header);
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                var dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+                Assert.That(dimAtObs, Is.EqualTo("STS_ACTIVITY"));
+
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
                 Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
-                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 IObservation currentObservation = dataReaderEngine.CurrentObservation;
                 Assert.IsNotNull(currentObservation);
+                ValidateCrossSectionalValue(currentObservation, dimAtObs);
+                Assert.That(currentObservation.CrossSectionalValue.Code, Is.EqualTo("A"));
                 Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
             }
         }
@@ -189,13 +341,20 @@ namespace SdmxDataParserTests
                 Assert.NotNull(dataReaderEngine);
                 Assert.NotNull(dataReaderEngine.Header);
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                var dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+
+                // Note FREQ is this particular test is just the first dim at obs
+                Assert.That(dimAtObs, Is.EqualTo("FREQ")); 
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
-                Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                // Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
                 Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
                 Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 IObservation currentObservation = dataReaderEngine.CurrentObservation;
                 Assert.IsNotNull(currentObservation);
+                ValidateCrossSectionalValue(currentObservation, dimAtObs);
+                Assert.That(currentObservation.CrossSectionalValue.Code, Is.EqualTo("Q"));
                 Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
             }
         }
@@ -217,12 +376,16 @@ namespace SdmxDataParserTests
                 Assert.NotNull(dataReaderEngine);
                 Assert.NotNull(dataReaderEngine.Header);
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                var dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+                Assert.That(dimAtObs, Is.EqualTo("STS_ACTIVITY")); 
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
                 Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
-                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 IObservation currentObservation = dataReaderEngine.CurrentObservation;
+                ValidateCrossSectionalValue(currentObservation, dimAtObs);
+                Assert.That(currentObservation.CrossSectionalValue.Code, Is.EqualTo("A"));
                 Assert.AreEqual("2005-Q1", currentObservation.ObsTime);
             }
         }
@@ -244,13 +407,17 @@ namespace SdmxDataParserTests
                 Assert.NotNull(dataReaderEngine);
                 Assert.NotNull(dataReaderEngine.Header);
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                var dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+                Assert.That(dimAtObs, Is.EqualTo("STS_ACTIVITY")); 
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
                 Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
-                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 IObservation currentObservation = dataReaderEngine.CurrentObservation;
                 Assert.IsNotNull(currentObservation);
+                ValidateCrossSectionalValue(currentObservation, dimAtObs);
+                Assert.That(currentObservation.CrossSectionalValue.Code, Is.EqualTo("A"));
                 Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
             }
         }
@@ -269,6 +436,7 @@ namespace SdmxDataParserTests
             using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
+                var obsCount = 0;
                 while (compact.MoveNextKeyable())
                 {
                     if (compact.CurrentKey.Series)
@@ -278,6 +446,7 @@ namespace SdmxDataParserTests
                         int index = 1;
                         while (compact.MoveNextObservation())
                         {
+                            obsCount++;
                             var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
                             foreach (var key in keyValues)
                             {
@@ -302,6 +471,8 @@ namespace SdmxDataParserTests
                         }
                     }
                 }
+
+                Assert.That(obsCount, Is.GreaterThan(0));
             }
         }
 
@@ -319,6 +490,7 @@ namespace SdmxDataParserTests
             using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
             using (var compact = manager.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
             {
+                var obsCount = 0;
                 while (compact.MoveNextKeyable())
                 {
                     if (compact.CurrentKey.Series)
@@ -328,6 +500,7 @@ namespace SdmxDataParserTests
                         int index = 1;
                         while (compact.MoveNextObservation())
                         {
+                            obsCount++;
                             var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
                             foreach (var key in keyValues)
                             {
@@ -352,6 +525,9 @@ namespace SdmxDataParserTests
                         }
                     }
                 }
+
+
+                Assert.That(obsCount, Is.GreaterThan(0));
             }
         }
 

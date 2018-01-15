@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.8.0-->
+<CrossSectionalData xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:ns1="urn:estat:sdmx.infomodel.keyfamily.KeyFamily=ESTAT:CENSUSHUB:1.1:cross" xmlns:common="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Header>
+    <ID>IREF11e8a1e15dda4af09596fe2500aa2d7b</ID>
+    <Test>true</Test>
+    <Prepared>2018-01-10T16:26:53</Prepared>
+    <Sender id="SOME_NSI" />
+    <KeyFamilyRef>CENSUSHUB</KeyFamilyRef>
+    <KeyFamilyAgency>ESTAT</KeyFamilyAgency>
+    <DataSetAction>Information</DataSetAction>
+  </Header>
+  <ns1:DataSet action="Information">
+    <ns1:Group>
+      <ns1:Section>
+        <ns1:OBS_VALUE value="3456" AGE="003" CAS="003" GEO="ITC11" SEX="F" />
+        <ns1:OBS_VALUE value="4564" AGE="003" CAS="003" GEO="ITC11" SEX="M" />
+        <ns1:OBS_VALUE value="8020" AGE="003" CAS="003" GEO="ITC11" SEX="T" />
+        <ns1:OBS_VALUE value="7" AGE="003" CAS="001" GEO="ITC12_002002" SEX="F" />
+        <ns1:OBS_VALUE value="654" AGE="003" CAS="001" GEO="ITC12_002002" SEX="M" />
+        <ns1:OBS_VALUE value="661" AGE="003" CAS="001" GEO="ITC12_002002" SEX="T" />
+        <ns1:OBS_VALUE value="4675" AGE="003" CAS="003" GEO="ITC32" SEX="F" />
+        <ns1:OBS_VALUE value="65757" AGE="003" CAS="003" GEO="ITC32" SEX="M" />
+        <ns1:OBS_VALUE value="70432" AGE="003" CAS="003" GEO="ITC32" SEX="T" />
+      </ns1:Section>
+    </ns1:Group>
+  </ns1:DataSet>
+</CrossSectionalData>

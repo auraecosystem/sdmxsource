@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web client v3.15.0.0-->
+<Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message">
+  <Header>
+    <ID>NSICLIENT</ID>
+    <Test>false</Test>
+    <Prepared>2018-01-10T16:37:35.5332334+01:00</Prepared>
+    <Sender id="NSICLIENT">
+      <Contact />
+    </Sender>
+    <Receiver id="NSIWS">
+      <Contact />
+    </Receiver>
+  </Header>
+  <CodeLists>
+    <CodeList agencyID="ESTAT" id="CL_AGE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_AGE(1.0)" version="1.0" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">Age code list</Name>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).001" value="001">
+        <Description xml:lang="en">Under 5 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).003" value="003">
+        <Description xml:lang="en">10 to 14 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).004" value="004">
+        <Description xml:lang="en">15 to 19 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).005" value="005">
+        <Description xml:lang="en">20 to 24 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).006" value="006">
+        <Description xml:lang="en">25 to 29 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).007" value="007">
+        <Description xml:lang="en">30 to 34 years</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_AGE(1.0).008" value="008">
+        <Description xml:lang="en">35 to 39 years</Description>
+      </Code>
+    </CodeList>
+    <CodeList agencyID="ESTAT" id="CL_CAS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_CAS(1.0)" version="1.0" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">Current activity status code list</Name>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_CAS(1.0).001" value="001">
+        <Description xml:lang="en">Persons aged 15 years and over</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_CAS(1.0).003" value="003">
+        <Description xml:lang="en">Employed</Description>
+      </Code>
+    </CodeList>
+    <CodeList agencyID="ESTAT" id="CL_GEO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GEO(1.0)" version="1.0" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">Geographical code list</Name>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(1.0).ITC11_001002" value="ITC11_001002">
+        <Description xml:lang="en">Airasca</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(1.0).ITC12" value="ITC12">
+        <Description xml:lang="en">Vercelli</Description>
+      </Code>
+    </CodeList>
+    <CodeList agencyID="ESTAT" id="CL_SEX" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_SEX(1.0)" version="1.0" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">Sex codelist</Name>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_SEX(1.0).F" value="F">
+        <Description xml:lang="en">Female</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_SEX(1.0).M" value="M">
+        <Description xml:lang="en">Male</Description>
+      </Code>
+      <Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_SEX(1.0).T" value="T">
+        <Description xml:lang="en">Total</Description>
+      </Code>
+    </CodeList>
+  </CodeLists>
+  <Concepts>
+    <ConceptScheme agencyID="ESTAT" id="CENSUSHUB_CONCEPTS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:CENSUSHUB_CONCEPTS(1.1)" version="1.1" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">CensusHub domain concept scheme</Name>
+      <Concept id="AGE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CENSUSHUB_CONCEPTS(1.1).AGE">
+        <Name xml:lang="en">Age</Name>
+      </Concept>
+      <Concept id="CAS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CENSUSHUB_CONCEPTS(1.1).CAS">
+        <Name xml:lang="en">Current activity status</Name>
+      </Concept>
+      <Concept id="GEO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CENSUSHUB_CONCEPTS(1.1).GEO">
+        <Name xml:lang="en">Geographical area</Name>
+      </Concept>
+      <Concept id="SEX" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CENSUSHUB_CONCEPTS(1.1).SEX">
+        <Name xml:lang="en">Sex</Name>
+      </Concept>
+      <Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CENSUSHUB_CONCEPTS(1.1).OBS_VALUE">
+        <Name xml:lang="en">Observation value</Name>
+      </Concept>
+    </ConceptScheme>
+  </Concepts>
+  <KeyFamilies>
+    <KeyFamily agencyID="ESTAT" id="CENSUSHUB" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:CENSUSHUB(1.1)" version="1.1" isFinal="true" xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <Name xml:lang="en">CensusHub Data Structure Definition</Name>
+      <Components>
+        <Dimension codelist="CL_AGE" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptRef="AGE" conceptVersion="1.1" crossSectionalAttachObservation="true" />
+        <Dimension codelist="CL_CAS" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptRef="CAS" conceptVersion="1.1" crossSectionalAttachObservation="true" />
+        <Dimension codelist="CL_GEO" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptRef="GEO" conceptVersion="1.1" crossSectionalAttachObservation="true" />
+        <Dimension codelist="CL_SEX" codelistAgency="ESTAT" codelistVersion="1.0" conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptRef="SEX" conceptVersion="1.1" crossSectionalAttachObservation="true" />
+        <PrimaryMeasure conceptSchemeAgency="ESTAT" conceptSchemeRef="CENSUSHUB_CONCEPTS" conceptRef="OBS_VALUE" conceptVersion="1.1">
+          <TextFormat textType="Long" />
+        </PrimaryMeasure>
+      </Components>
+    </KeyFamily>
+  </KeyFamilies>
+</Structure>
