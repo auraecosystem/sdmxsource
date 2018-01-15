@@ -1325,7 +1325,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T00:00:00\",\"id\":\"2002\",\"name\":\"2002\"}]}",
                 result, "structure.dimensions.observation[2]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
-                result, "structure.attributes.dataset[0]");
+                result, "structure.attributes.dataSet[0]");
             VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
                 result, "structure.attributes.observation[0]");
             VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
@@ -1399,7 +1399,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.observation[1]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[]}",
-                result, "structure.attributes.dataset[0]");
+                result, "structure.attributes.dataSet[0]");
             VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[]}",
                 result, "structure.attributes.observation[0]");
         }
@@ -1479,7 +1479,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
-                result, "structure.attributes.dataset[0]");
+                result, "structure.attributes.dataSet[0]");
             VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
                 result, "structure.attributes.observation[0]");
             VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
@@ -1594,7 +1594,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
-                result, "structure.attributes.dataset[0]");
+                result, "structure.attributes.dataSet[0]");
             VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
                 result, "structure.attributes.observation[0]");
             VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
