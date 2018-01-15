@@ -93,9 +93,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private readonly List<string> _availableDataAttributes = new List<string>();
 
-        /// <summary> The measure dimensions concepts available from DSD</summary>
-        private readonly List<string> _availableMeasureDimensions = new List<string>();
-
         /// <summary>
         ///     The concept automatic component unique identifier
         /// </summary>
@@ -658,10 +655,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private bool Next(Level requestedLevel)
         {
             _currentLevel = Level.None;
-            string nodeName = null;
             while (this._runAheadParser.Read())
             {
                 var nodeType = this._runAheadParser.NodeType;
+                string nodeName;
                 switch (nodeType)
                 {
                     case XmlNodeType.Element:
@@ -922,8 +919,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this._availableDimensions.AddRange(
                 currentDsd.GetDimensions(SdmxStructureEnumType.Dimension).Select(dimension => dimension.Id));
-            this._availableMeasureDimensions.AddRange(
-                currentDsd.GetDimensions(SdmxStructureEnumType.MeasureDimension).Select(dimension => dimension.Id));
             this._availableCrossSectionalMeasures.AddRange(
                 currentDsd.CrossSectionalMeasures.Select(measure => measure.Id));
             this._primaryMeasure = currentDsd.PrimaryMeasure.Id;
@@ -1034,7 +1029,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 attributes.Add(keyValue);
             }
 
-            IKeyValue crossSectionValue = null;
+            IKeyValue crossSectionValue;
             if (this._crossSectionalObservation != null)
             {
                 crossSectionValue = new KeyValueImpl(
