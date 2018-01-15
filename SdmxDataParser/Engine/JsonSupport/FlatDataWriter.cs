@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             _log.Debug("{attributes}");
             this.JsonGenerator.WriteObjectFieldStart("attributes");
-            this.JsonGenerator.WriteArrayFieldStart("dataset");
+            this.JsonGenerator.WriteArrayFieldStart("dataSet");
 
             foreach (var attr in this.DataStructureDefinition.DatasetAttributes)
             {
