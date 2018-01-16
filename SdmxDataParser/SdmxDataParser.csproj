@@ -65,6 +65,7 @@
     <Compile Include="Engine\CompactDataWriterEngine.cs" />
     <Compile Include="Engine\CrossSectionalDataReaderEngine.cs" />
     <Compile Include="Engine\CrossSectionalWriterEngine.cs" />
+    <Compile Include="Engine\Csv\CsvDataReaderEngine.cs" />
     <Compile Include="Engine\Csv\CsvDataWriterEngine.cs" />
     <Compile Include="Engine\DataStreamWriterBase.cs" />
     <Compile Include="Engine\DataWriterEngineBase.cs" />

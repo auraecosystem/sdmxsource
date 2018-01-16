@@ -37,12 +37,15 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
@@ -74,6 +77,81 @@ namespace SdmxDataParserTests
         public TestDataReaderEngine()
         {
             this._factory = new ReadableDataLocationFactory();
+        }
+
+
+        /// <summary>
+        /// Tests the csv data reader.
+        /// </summary>
+        /// <param name="dsdFile"></param>
+        /// <param name="dataFile"></param>
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data.csv")]
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_with_labels.csv")]
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_mixed.csv")]
+        public void TestCsvDataReaderCount(string dsdFile, string dataFile)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            {
+                var seriesCount = 0;
+                var observationCount = 0;
+
+                using (var dataReaderEngine = new CsvDataReaderEngine(sourceData, retrievalManager, null, null))
+                {
+                    if (dataReaderEngine.MoveNextDataset())
+                    {
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            seriesCount++;
+
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                observationCount++;
+                            }
+                        }
+                    }
+                }
+
+                Assert.AreEqual(2, seriesCount);
+                Assert.AreEqual(8, observationCount);
+            }
+        }
+
+        /// <summary>
+        /// Tests the csv data reader.
+        /// </summary>
+        /// <param name="dsdFile"></param>
+        /// <param name="dataFile"></param>
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data.csv")]
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_with_labels.csv")]
+        [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_mixed.csv")]
+        public void TestCsvDataReader(string dsdFile, string dataFile)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            {
+                var dataReaderEngine = new CsvDataReaderEngine(sourceData, retrievalManager, null, null);
+
+                Assert.IsNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.IsNotNull(dataReaderEngine.DatasetAttributes);
+                Assert.AreEqual("Test csv", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "TITLE").Code);
+                Assert.AreEqual("dataset level attribute", dataReaderEngine.DatasetAttributes.First(a=>a.Concept == "METADATA_EN").Code);
+                Assert.AreEqual("", dataReaderEngine.DatasetAttributes.First(a=>a.Concept == "METADATA_IT").Code);
+
+                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                Assert.AreEqual("ITF11", dataReaderEngine.CurrentKey.GetKeyValue("REF_AREA"));
+                Assert.AreEqual("COF", dataReaderEngine.CurrentKey.GetKeyValue("IND_TYPE"));
+                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                Assert.AreEqual("2012", dataReaderEngine.CurrentObservation.ObsTime);
+
+                dataReaderEngine.Close();
+            }
         }
 
         /// <summary>
@@ -818,6 +896,24 @@ namespace SdmxDataParserTests
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets the SDMX objects.
+        /// </summary>
+        /// <returns>The <see cref="ISdmxObjects"/>.</returns>
+        private static ISdmxObjects GetSdmxObjects(string fileName)
+        {
+            ISdmxObjects objects;
+            var file = new FileInfo(fileName);
+            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
+            using (var readable = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
+                objects = structureWorkspace.GetStructureObjects(false);
+            }
+
+            return objects;
         }
     }
 }

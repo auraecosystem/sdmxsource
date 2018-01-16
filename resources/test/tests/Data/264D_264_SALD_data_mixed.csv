@@ -1,0 +1,9 @@
+DATAFLOW,TIME_PERIOD,FREQ,IND_TYPE,ADJUSTMENT,REF_AREA,ETA,SESSO,GRADO_ISTRUZ,CATEG_PROF,MEASURE,OBS_VALUE,CONF_STATUS,BREAK,OBS_STATUS,TIME_FORMAT,NOTA_IT,NOTA_EN,DECIMALS,COLLECTION,COMMENT,TITLE,OBS_PRE_BREAK,METADATA_EN,METADATA_IT,EtraColumn1,EtraColumn2
+IT1:264D_264_SALDI(1.0),2012,A,COF,C,ITF11,Y0-14,1,1,1,1,3656.221957,C,,p_0,P1Y,,some note here,4,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2013,A,COF,C,ITF11,Y0-14,1,1,1,1,4807.252229,C,,p_z,P1Y,,,,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2014,A,COF,C,ITF11,Y0-14,1,1,1,1,5669.606888,C,,,P1Y,,,,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2015,A,COF,C,ITF11,Y0-14,1,1,1,1,9472.412453,C,obs level attribute,,P1Y,,,,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2012,A,COF,C,66002,Y0-14,1,1,1,1,3656.221957,,,p_0,P1Y,,some note here,4,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2013,A,COF,C,66002,Y0-14,1,1,1,1,4807.252229,,,p_z,P1Y,,,,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2014,A,COF,C,66002,Y0-14,1,1,1,1,5669.606888,,,,P1Y,,,,A,,Test csv,,dataset level attribute,,,
+IT1:264D_264_SALDI(1.0),2015,A,COF,C,66002,Y0-14,1,1,1,1,9472.412453,,obs level attribute,,P1Y,,,,A,,Test csv,,dataset level attribute,,,
