@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -921,7 +922,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 currentDsd.GetDimensions(SdmxStructureEnumType.Dimension).Select(dimension => dimension.Id));
             this._availableCrossSectionalMeasures.AddRange(
                 currentDsd.CrossSectionalMeasures.Select(measure => measure.Id));
-            this._primaryMeasure = currentDsd.PrimaryMeasure.Id;
+            this._primaryMeasure = currentDsd.PrimaryMeasure.ConceptRef.ChildReference.Id;
             this._availableDataAttributes.AddRange(
                 currentDsd.Attributes.Select(a => a.Id));
             if (currentDsd.TimeDimension != null)
@@ -1213,7 +1214,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         private bool IsMeasureNode(string nodeName)
         {
-            return nodeName.Equals(this._primaryMeasure) || this._availableCrossSectionalMeasures.Contains(nodeName);
+            return nodeName.Equals(this._primaryMeasure) || nodeName.Equals(PrimaryMeasure.FixedId) || this._availableCrossSectionalMeasures.Contains(nodeName);
         }
 
         /// <summary>

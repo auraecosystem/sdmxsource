@@ -91,6 +91,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private int _totalXSGroupsWritten;
 
+        private string _primaryMeasureName;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
         /// </summary>
@@ -304,6 +306,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             base.StartDataset(null, dsd, header);
+            if (dsd.CrossSectionalMeasures.Count == 0)
+            {
+                this._primaryMeasureName = dsd.PrimaryMeasure.ConceptRef.ChildReference.Id;
+            }
         }
 
         /// <summary>
@@ -359,7 +365,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.EndObservation();
 
-            this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, measure);
+            if (!string.IsNullOrEmpty(this._primaryMeasureName))
+            {
+                this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, this._primaryMeasureName);
+            }
+            else
+            {
+                this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, measure);
+            }
+            
             this.TryWriteAttribute(AttributeNameTable.value, string.IsNullOrEmpty(value) ? this.DefaultObs : value);
             this._startedObservation = true;
             this._totalObservationsWritten++;
