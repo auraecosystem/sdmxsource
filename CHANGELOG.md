@@ -1,6 +1,28 @@
 # Changelog
 
-## SdmxSource.NET_v1.7.0 (2017-12-08)
+## SdmxSource.NET_v1.7.1 (2018-01-30)
+
+## Details v1.7.1
+
+This release includes:
+
+1. Bug-fixes in Cross Sectional readers and writers
+1. Improve handling of annotations in data readers
+1. JSON Writer fixes from OECD
+
+## Tickets v1.7.1
+
+The following new features added:
+
+- SDMXRI-577: SNA 1.9 Problems querying the data using Web Client
+- SDMXRI-599: MA WS/API get mapped data with local codes
+
+The following bugs have been corrected:
+
+- SDMXRI-653: .NET SdmxSource Cross Sectional writer uses Component ID instead of concept ID
+- SDMXRI-638: Json writer fixes
+
+## SdmxSource.NET_v1.7.1 (2017-12-08)
 
 ## Details v1.7.0
 
