@@ -66,6 +66,7 @@
     <Compile Include="Builder\ICategorisedBuilder.cs" />
     <Compile Include="Builder\SdmxObjects\SdmxObjectsJsonBuilder.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineJson.cs" />
+    <Compile Include="Engine\Writing\UpdateNamespace.cs" />
     <Compile Include="Factory\IBuilderFactory.cs" />
     <Compile Include="Builder\Query\DataQueryBuilder.cs" />
     <Compile Include="Builder\Query\DataQueryBuilderV2.cs" />

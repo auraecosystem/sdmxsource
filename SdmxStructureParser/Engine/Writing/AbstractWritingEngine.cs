@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
     using System.Text;
     using System.Xml;
     using System.Xml.Linq;
@@ -71,6 +72,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// The _encoding
         /// </summary>
         private Encoding _encoding;
+
+
+        /// <summary>
+        /// The namespace update
+        /// </summary>
+        private readonly UpdateNamespace _namespaceUpdate = new UpdateNamespace();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AbstractWritingEngine" /> class.
@@ -161,6 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public virtual void WriteStructures(ISdmxObjects beans)
         {
             var docV21 = this.Build(beans);
+            this._namespaceUpdate.For(docV21);
             if (this._writer != null)
             {
                 Write(this._writer, docV21);
@@ -243,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="message">
         ///     The SDMX message
         /// </param>
-        private static void Write(XmlWriter xmlWriter, XNode message)
+        private void Write(XmlWriter xmlWriter, XNode message)
         {
             if (xmlWriter.WriteState == WriteState.Start)
             {
