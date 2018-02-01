@@ -34,22 +34,38 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System.Linq;
     using System.Xml.Linq;
 
+    using Api.Exception;
+
     internal class UpdateNamespace
     {
         private readonly List<XNamespace> _namespaces = new List<XNamespace>();
 
-        public void For(XNode root)
+        public void For(XNode doc)
         {
-            var xElement = (XElement) root;
+            var root = doc as XElement;
+            if (root == null)
+            {
+                var xDocument = doc as XDocument;
+                if (xDocument != null)
+                {
+                    root = xDocument.Root;
+                }
+            }
+
+            if (root == null)
+            {
+                throw new SdmxException("Could not find the root element of document");
+            }
+            
             //We traverse the root in order to find all namespaces used
-            this.ExtractNamespaces(xElement);
+            this.ExtractNamespaces(root);
             //We add the namespaces used as attributes to the root node.
             foreach (var ns in this._namespaces)
             {
                 var prefix = ns.NamespaceName.Split('/').Last();
-                if (xElement.Attributes().All(x => x.Value != ns.NamespaceName))
+                if (root.Attributes().All(x => x.Value != ns.NamespaceName))
                 {
-                    xElement.Add(new XAttribute(XNamespace.Xmlns + prefix, ns.NamespaceName));
+                    root.Add(new XAttribute(XNamespace.Xmlns + prefix, ns.NamespaceName));
                 }
             }
         }
