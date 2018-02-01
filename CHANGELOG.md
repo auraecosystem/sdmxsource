@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v1.8.0 (2018-12-01)
+
+## Details v1.8.0
+
+1. Decrease size of structural metadata in SDMX-ML formats by having better namespace management.
+1. Merged SDMX-CSV from OECD
+
+## Tickets v1.8.0
+
+The following new features added:
+
+- SDMXRI-593: Inefficient namespace management in generated SDMX structure messages
+- SDMXRI-642: SDMX-csv writer .NET
+
 ## SdmxSource.NET_v1.7.1 (2018-01-30)
 
 ## Details v1.7.1
