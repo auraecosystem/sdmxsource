@@ -1,6 +1,6 @@
 # Changelog
 
-## sdmxsource.net v1.8.0 (2018-12-01)
+## sdmxsource.net v1.8.0 (2018-02-02)
 
 ## Details v1.8.0
 
