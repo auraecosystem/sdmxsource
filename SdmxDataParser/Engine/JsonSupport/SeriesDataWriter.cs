@@ -473,7 +473,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.JsonGenerator.WriteRawValue(obs.ObservationValue);
+            string obsString;
+
+            if (obs.ObservationValue == null)
+            {
+                obsString = "null";
+            }
+            else if (obs.ObservationValue.Length == 0)
+            {
+                obsString = "\"\"";
+            }
+            else
+            {
+                obsString = obs.ObservationValue;
+            }
+
+            this.JsonGenerator.WriteRawValue(obsString);
 
             // Write the attribute values.
             IList<int?> obsAttrs = new List<int?>();

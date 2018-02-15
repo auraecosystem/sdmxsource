@@ -255,7 +255,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteArrayFieldStart(seriesKey);
 
             // Write the observation value as the first array field.
-            this.JsonGenerator.WriteRawValue(obs.ObservationValue.Replace(',', '.'));
+            string obsString;
+
+            if (obs.ObservationValue == null)
+            {
+                obsString = "null";
+            }
+            else if (obs.ObservationValue.Length == 0)
+            {
+                obsString = "\"\"";
+            }
+            else
+            {
+                obsString = obs.ObservationValue.Replace(',', '.');
+            }
+
+            this.JsonGenerator.WriteRawValue(obsString);
 
             // Write the attribute values (or null).
             foreach (var attr in this.CurrentDsdSuperObject.Attributes.Where(a => a.AttachmentLevel != AttributeAttachmentLevel.DataSet))
