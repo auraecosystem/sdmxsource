@@ -32,5 +32,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant
         ///     The time dimension fixed id.
         /// </summary>
         public const string TimeDimensionFixedId = "TIME_PERIOD";
+
+        /// <summary>
+        /// The start od the reporting year
+        /// </summary>
+        public const string REPYEARSTART = "REPORTING_YEAR_START_DAY";
     }
 }

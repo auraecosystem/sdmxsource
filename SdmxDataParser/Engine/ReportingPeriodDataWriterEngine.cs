@@ -39,6 +39,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Api.Model.Objects.Base;
     using Api.Model.Objects.DataStructure;
 
+    using Manager;
+
     using SdmxObjects.Model.Objects.Base;
 
     using Sdmxsource.Util;
@@ -50,142 +52,42 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// ReportingPeriodDataWriterEngine
     /// </summary>
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.Api.Engine.IDataWriterEngine" />
-    public class ReportingPeriodDataWriterEngine : IDataWriterEngine
+    public class ReportingPeriodDataWriterEngine : ReportingPeriodDataWriterEngineBase
     {
+        /// <inheritdoc />
         /// <summary>
-        /// The decorated engine
-        /// </summary>
-        private readonly IDataWriterEngine _decoratedEngine;
-        
-        /// <summary>
-        /// The reporting period converter
-        /// </summary>
-        private readonly ReportingTimePeriod _reportingPeriodConverter;
-        
-        /// <summary>
-        /// The reporting start year date
-        /// </summary>
-        private readonly string _reportingStartYearDate;
-
-        /// <summary>
-        /// The dimension at observation
-        /// </summary>
-        private string _dimensionAtObservation;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ReportingPeriodDataWriterEngine"/> class.
+        /// Initializes a new instance of the <see cref="T:Org.Sdmxsource.Sdmx.DataParser.Engine.ReportingPeriodDataWriterEngine" /> class.
         /// </summary>
         /// <param name="decoratedEngine">The decorated engine.</param>
-        /// <param name="reportingStartYearDate">The reporting start year date.</param>
-        public ReportingPeriodDataWriterEngine(IDataWriterEngine decoratedEngine, string reportingStartYearDate)
+        public ReportingPeriodDataWriterEngine(IDataWriterEngine decoratedEngine):base (decoratedEngine)
         {
-            this._decoratedEngine = decoratedEngine;
-            this._reportingStartYearDate = reportingStartYearDate;
-            this._reportingPeriodConverter = new ReportingTimePeriod();
         }
 
         /// <inheritdoc />
-        public void Close(params IFooterMessage[] footer)
+        public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this._decoratedEngine.Close(footer);
-        }
-
-        /// <inheritdoc />
-        /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-        /// </summary>
-        public void Dispose()
-        {
-            this._decoratedEngine.Dispose();
-        }
-
-        /// <inheritdoc />
-        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
-        {
-            this._decoratedEngine.StartDataset(dataflow, dsd, header, annotations);
-            if (!string.IsNullOrWhiteSpace(this._reportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && !this.ReportingPeriodConverter.CheckReportingPeriod(obsConceptValue, this.ReportingStartYearDate))
             {
-                this._decoratedEngine.WriteAttributeValue("REPORTING_START_YEAR_DATE", this._reportingStartYearDate);
-            }
-
-            if (header != null && header.DataStructureReference != null)
-            {
-                this._dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
-            }
-
-            if (!ObjectUtil.ValidString(this._dimensionAtObservation))
-            {
-                this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            }
-        }
-
-        /// <inheritdoc />
-        public void StartGroup(string groupId, params IAnnotation[] annotations)
-        {
-            this._decoratedEngine.StartGroup(groupId, annotations);
-        }
-
-        /// <inheritdoc />
-        public void StartSeries(params IAnnotation[] annotations)
-        {
-            this._decoratedEngine.StartSeries();
-        }
-
-        /// <inheritdoc />
-        public void WriteAttributeValue(string id, string valueRen)
-        {
-            this._decoratedEngine.WriteAttributeValue(id, valueRen);
-        }
-
-        /// <inheritdoc />
-        public void WriteGroupKeyValue(string id, string valueRen)
-        {
-            this._decoratedEngine.WriteGroupKeyValue(id, valueRen);
-        }
-
-        /// <inheritdoc />
-        public void WriteHeader(IHeader header)
-        {
-            this._decoratedEngine.WriteHeader(header);
-        }
-
-        /// <inheritdoc />
-        public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
-        {
-            this.WriteObservation(this._dimensionAtObservation, obsConceptValue, obsValue, annotations);
-        }
-
-        /// <inheritdoc />
-        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
-        {
-            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && !this._reportingPeriodConverter.CheckReportingPeriod(obsConceptValue, this._reportingStartYearDate))
-            {
-                var newValue = this._reportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), this._reportingStartYearDate);
-                this._decoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
+                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), this.ReportingStartYearDate);
+                this.DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
             }
             else
             {
-                this._decoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
+                this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
             }
         }
 
         /// <inheritdoc />
-        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
+        public override void WriteSeriesKeyValue(string id, string value)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
-        }
-
-        /// <inheritdoc />
-        public void WriteSeriesKeyValue(string id, string value)
-        {
-            if (DimensionObject.TimeDimensionFixedId.Equals(id) && !this._reportingPeriodConverter.CheckReportingPeriod(value, this._reportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(id) && !this.ReportingPeriodConverter.CheckReportingPeriod(value, this.ReportingStartYearDate))
             {
-                var newValue = this._reportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), this._reportingStartYearDate);
-                this._decoratedEngine.WriteSeriesKeyValue(id, newValue);
+                var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), this.ReportingStartYearDate);
+                this.DecoratedEngine.WriteSeriesKeyValue(id, newValue);
             }
             else
             {
-                this._decoratedEngine.WriteSeriesKeyValue(id, value);
+                this.DecoratedEngine.WriteSeriesKeyValue(id, value);
             }
         }
     }
