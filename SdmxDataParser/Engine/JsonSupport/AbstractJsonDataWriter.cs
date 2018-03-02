@@ -256,6 +256,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected abstract void WriteDimensionsDataset();
 
         /// <summary>
+        /// Returns string that will be used as raw value in output Json
+        /// </summary>
+        /// <param name="observationValue"></param>
+        /// <returns></returns>
+        protected string GetObservationValueRawJsonString(string observationValue)
+        {
+            if (observationValue == null)
+            {
+                return "null";
+            }
+
+            if (observationValue.Length == 0)
+            {
+                return "\"\"";
+            }
+
+            return observationValue;
+        }
+
+        /// <summary>
         /// Writes the observations.
         /// </summary>
         protected abstract void WriteDimensionsObservation();
