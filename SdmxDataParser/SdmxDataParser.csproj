@@ -79,6 +79,7 @@
     <Compile Include="Engine\IReportedDateEngine.cs" />
     <Compile Include="Engine\JsonSupport\AbstractJsonDataWriter.cs" />
     <Compile Include="Engine\JsonSupport\SeriesDataWriter.cs" />
+    <Compile Include="Engine\NoGregorianPeriodDataWriterEngine.cs" />
     <Compile Include="Engine\ReportingPeriodDataWriterEngine.cs" />
     <Compile Include="Engine\ReportingPeriodDataWriterEngineBase.cs" />
     <Compile Include="Factory\SdmxCsvDataWriterFactory.cs" />

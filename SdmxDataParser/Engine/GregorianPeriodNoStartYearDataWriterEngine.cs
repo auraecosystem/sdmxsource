@@ -11,7 +11,7 @@
     /// Data writer that calculates the TIME_PERIOD using the defaut value for StartYear
     /// </summary>
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.DataParser.Engine.ReportingPeriodDataWriterEngineBase" />
-    public class GregorianPeriodNoStartYearDataWriterEngine : ReportingPeriodDataWriterEngineBase
+    public class GregorianPeriodNoStartYearDataWriterEngine : GregorianPeriodDataWriterEngine
     {
         /// <inheritdoc />
         /// <summary>
@@ -24,37 +24,14 @@
 
         /// <summary>
         /// </summary>
-        /// <param name="observationConceptId"></param>
-        /// <param name="obsConceptValue"></param>
-        /// <param name="obsValue"></param>
-        /// <param name="annotations"></param>
+        /// <param name="id"></param>
+        /// <param name="valueRen"></param>
         /// <inheritdoc />
-        public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        public override void WriteAttributeValue(string id, string valueRen)
         {
-            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && this.ReportingPeriodConverter.CheckReportingPeriod(obsConceptValue, this.ReportingStartYearDate))
+            if (id != AttributeObject.Repyearstart)
             {
-                var gregorianPeriod = this.ReportingPeriodConverter.ToGregorianPeriod(obsConceptValue, this.ReportingStartYearDate);
-                var gregorianPeriodDate = new SdmxDateCore(gregorianPeriod.PeriodStart, gregorianPeriod.Frequency);
-                this.DecoratedEngine.WriteObservation(observationConceptId, gregorianPeriodDate.DateInSdmxFormat, obsValue, annotations);
-            }
-            else
-            {
-                this.DecoratedEngine.WriteObservation(observationConceptId, obsConceptValue, obsValue, annotations);
-            }
-        }
-
-        /// <inheritdoc />
-        public override void WriteSeriesKeyValue(string id, string value)
-        {
-            if (DimensionObject.TimeDimensionFixedId.Equals(id) && this.ReportingPeriodConverter.CheckReportingPeriod(value, this.ReportingStartYearDate))
-            {
-                var gregorianPeriod = this.ReportingPeriodConverter.ToGregorianPeriod(value, this.ReportingStartYearDate);
-                var gregorianPeriodDate = new SdmxDateCore(gregorianPeriod.PeriodStart, gregorianPeriod.Frequency);
-                this.DecoratedEngine.WriteSeriesKeyValue(id, gregorianPeriodDate.DateInSdmxFormat);
-            }
-            else
-            {
-                this.DecoratedEngine.WriteSeriesKeyValue(id, value);
+                this.DecoratedEngine.WriteAttributeValue(id, valueRen);
             }
         }
     }

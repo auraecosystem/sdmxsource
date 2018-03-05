@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public virtual void WriteAttributeValue(string id, string valueRen)
         {
-            if (id == DimensionObject.REPYEARSTART)
+            if (id == AttributeObject.Repyearstart)
             {
                 this.ReportingStartYearDate = valueRen;
             }

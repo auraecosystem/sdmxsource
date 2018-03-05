@@ -53,6 +53,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 {
                     return new ReportingPeriodDataWriterEngine(engine);
                 }
+                else
+                {
+                    return new NoGregorianPeriodDataWriterEngine(engine);
+                }
             }
             else
             {
