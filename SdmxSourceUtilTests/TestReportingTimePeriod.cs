@@ -133,7 +133,29 @@ namespace SdmxSourceUtilTests
             Assert.That(period, Is.EqualTo(reportingPeriod));
         }
 
-
+        [TestCase("2005", "--01-01", "2005-A1")]
+        [TestCase("2005", "--12-01", "2004-A1")]
+        [TestCase("2005-03", "--01-01", "2005-M03")]
+        [TestCase("2005-03", "--04-01", "2004-M12")]
+        [TestCase("2005-01", "--04-01", "2004-M10")]
+        [TestCase("2005-02", "--04-01", "2004-M11")]
+        [TestCase("2005-03", "--04-01", "2004-M12")]
+        [TestCase("2016-Q1", "--01-01", "2016-Q1")]
+        [TestCase("2016-Q1", "--03-01", "2015-Q4")]
+        [TestCase("2016-Q1", "--09-01", "2015-Q2")]
+        [TestCase("2016-Q2", "--09-01", "2015-Q3")]
+        public void TestGreogorianToReportingRoundTrip(string gregorian, string reportingStartYearDay, string expectedReportingPeriod)
+        {
+            var reportingTimePeriod = new ReportingTimePeriod();
+            var sdmxDate = new SdmxDateCore(gregorian);
+            var reportingPeriod = reportingTimePeriod.ToReportingPeriod(sdmxDate, reportingStartYearDay);
+            Assert.That(reportingPeriod, Is.Not.Null);
+            Assert.That(reportingPeriod, Is.EqualTo(expectedReportingPeriod));
+            
+            var gregorianRounndTrip = reportingTimePeriod.ToGregorianPeriod(expectedReportingPeriod, reportingStartYearDay);
+            var sdmxDateRoundTrip = new SdmxDateCore(gregorianRounndTrip.PeriodStart, gregorianRounndTrip.Frequency);
+            Assert.That(sdmxDateRoundTrip.DateInSdmxFormat, Is.EqualTo(gregorian));
+        }
         
         [TestCase("2001-Q1",null,false)]
         [TestCase("2001-Q1","--07-11",true)]
