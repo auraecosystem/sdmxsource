@@ -88,6 +88,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Agency.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AgencyScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AttributeListObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AttributeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConceptSchemeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConstraintContentTarget.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ContentConstraintObject.cs" />

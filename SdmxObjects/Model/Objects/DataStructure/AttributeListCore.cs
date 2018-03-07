@@ -110,6 +110,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this._attributes.Add(new AttributeObjectCore(currentAttribute.Content, this));
                 }
             }
+            if (attributeList.ReportingYearStartDay != null)
+            {
+                foreach (var reportingYearStartDay in attributeList.ReportingYearStartDay)
+                {
+                    this._attributes.Add(new AttributeObjectCore(reportingYearStartDay.Content, this));
+                }
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
