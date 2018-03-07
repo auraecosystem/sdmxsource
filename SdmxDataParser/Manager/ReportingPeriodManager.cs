@@ -31,6 +31,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     using Api.Constants;
     using Api.Engine;
+    using Api.Exception;
+
     using Engine;
 
     /// <inheritdoc />
@@ -64,14 +66,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 {
                     if (sdmxSchemaVersion == SdmxSchemaEnumType.VersionTwo)
                     {
-                        return new GregorianPeriodNoStartYearDataWriterEngine(engine);
+                        throw new SdmxSemmanticException("Reporting period supported only in SDMX v2.1");
+                        //return new GregorianPeriodNoStartYearDataWriterEngine(engine);
                     }
                 }
                 else
                 {
                     if (sdmxSchemaVersion == SdmxSchemaEnumType.VersionTwo)
                     {
-                        return new GregorianPeriodDataWriterEngine(engine);
+                        throw new SdmxSemmanticException("Reporting period supported only in SDMX v2.1");
+                        //return new GregorianPeriodDataWriterEngine(engine);
                     }
                 }
             }

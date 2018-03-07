@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId) && !this.ReportingPeriodConverter.CheckReportingPeriod(obsConceptValue, this.ReportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(observationConceptId))
             {
                 var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(obsConceptValue), this.ReportingStartYearDate);
                 this.DecoratedEngine.WriteObservation(observationConceptId, newValue, obsValue, annotations);
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <inheritdoc />
         public override void WriteSeriesKeyValue(string id, string value)
         {
-            if (DimensionObject.TimeDimensionFixedId.Equals(id) && !this.ReportingPeriodConverter.CheckReportingPeriod(value, this.ReportingStartYearDate))
+            if (DimensionObject.TimeDimensionFixedId.Equals(id))
             {
                 var newValue = this.ReportingPeriodConverter.ToReportingPeriod(new SdmxDateCore(value), this.ReportingStartYearDate);
                 this.DecoratedEngine.WriteSeriesKeyValue(id, newValue);
