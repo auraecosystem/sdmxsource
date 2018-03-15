@@ -4,8 +4,7 @@
 
 ## Details v1.9.0
 
-1. Added more IDataWriterEngine decorators related to writing Reporting Period
-Also added support for the SDMX v2.1 special Data Structure attribute `REPORTING_YEAR_START_DAY`
+1. Added more IDataWriterEngine decorators related to writing Reporting Period. Also added support for reading the SDMX v2.1 special Data Structure attribute `REPORTING_YEAR_START_DAY`
 
 ## Tickets v1.9.0
 
