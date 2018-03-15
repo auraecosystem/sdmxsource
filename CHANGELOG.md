@@ -1,5 +1,21 @@
 # Changelog
 
+## sdmxsource.net v1.9.0 (2018-03-15)
+
+## Details v1.9.0
+
+1. Added more IDataWriterEngine decorators related to writing Reporting Period
+
+## Tickets v1.9.0
+
+The following new features added:
+
+- SDMXRI-537: Support transcoding for non-calendar years
+
+The following bugs have been corrected:
+
+- SDMXRI-692: When observation value is null, generate "null" in JSON
+
 ## sdmxsource.net v1.8.0 (2018-02-02)
 
 ## Details v1.8.0
