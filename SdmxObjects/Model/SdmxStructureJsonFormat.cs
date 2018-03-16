@@ -60,6 +60,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <param name="translator">
         /// The translator.
         /// </param>
+        /// /// <param name="structureOutputFormatType">
+        /// The output format type.
+        /// </param>
         /// <exception cref="System.ArgumentNullException">
         /// encoding
         /// or
@@ -68,9 +71,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <exception cref="ArgumentException">
         /// STRUCTURE_OUTPUT_FORMAT can not be null
         /// </exception>
-        public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator)
-            : base(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json))
+        public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator, StructureOutputFormatEnumType structureOutputFormatType)
+            : base(StructureOutputFormat.GetFromEnum(structureOutputFormatType))
         {
+            if (!(structureOutputFormatType == StructureOutputFormatEnumType.Json || structureOutputFormatType == StructureOutputFormatEnumType.JsonV2))
+            {
+                throw new ArgumentException("Output format type must be Json or JsonV2");
+            }
+
             if (encoding == null)
             {
                 throw new ArgumentNullException("encoding");

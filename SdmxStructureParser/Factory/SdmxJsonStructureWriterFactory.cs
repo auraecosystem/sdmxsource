@@ -55,13 +55,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 throw new ArgumentNullException("structureFormat");
             }
 
-            if (structureFormat.SdmxOutputFormat != null && structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
+            if (structureFormat.SdmxOutputFormat != null)
             {
                 SdmxStructureJsonFormat sdmxStructureJsonFormat = structureFormat as SdmxStructureJsonFormat;
 
-                return sdmxStructureJsonFormat != null
+                if (structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
+                {
+                    return sdmxStructureJsonFormat != null
                     ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat)
                     : null;
+                }
+               else if (structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV2)
+                {
+                    return sdmxStructureJsonFormat != null
+                    ? new StructureWriterEngineJsonV2(streamWriter, sdmxStructureJsonFormat)
+                    : null;
+                }
             }
 
             return null;
