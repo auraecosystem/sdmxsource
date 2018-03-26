@@ -90,25 +90,12 @@ namespace SdmxStructureParserTests
         [TestCase("tests/CategorySchemesWithAllRefs.xml")]
         public void TestWriteDataflowWithAllRefs_JsonFormatV2(string file)
         {
+            //0: Read from xml file source
             var sdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("ar"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("ar"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                CultureInfo.GetCultureInfo("en"));
 
             sdmxObjects.Header.AdditionalAttribtues.Add("content-language", "en");
             sdmxObjects.Header.Sender = BuildSender();
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV2);
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, StructureOutputFormatEnumType.JsonV2);
 
             if (!Directory.Exists("tests/JsonV2"))
                 Directory.CreateDirectory("tests/JsonV2");
@@ -117,10 +104,44 @@ namespace SdmxStructureParserTests
             if (File.Exists(outputFileName))
                 File.Delete(outputFileName);
 
+            IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory(), new SdmxStructureWriterFactory());
+
+            //1: Write to Json file
             using (FileStream stream = File.Create(outputFileName))
             {
-                IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
-                structureWritingManager.WriteStructures(sdmxObjects, sdmxStructureFormat, stream);
+                structureWritingManager.WriteStructures(sdmxObjects, sdmxStructureJsonFormat, stream);
+            }
+
+            //2: Read previous Json file
+            IStructureParsingManager parsingManager = new StructureParsingJsonManager(sdmxStructureJsonFormat);
+            //ISdmxObjects CompareObjects = new SdmxObjectsImpl();
+
+            ISdmxObjects resultobjects;
+            using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
+            {
+                //CompareObjects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+
+                resultobjects = parsingManager.ParseStructures(location).GetStructureObjects(false);
+            }
+
+            //3: Write the previous Json file to be compared with the original one
+            outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-outputResult.json", file);
+            if (File.Exists(outputFileName))
+                File.Delete(outputFileName);
+
+            using (FileStream stream = File.Create(outputFileName))
+            {
+                structureWritingManager.WriteStructures(resultobjects, sdmxStructureJsonFormat, stream);
+            }
+
+            //4: Write to Xml, todo
+            outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-outputXmlResult.xml", file);
+            if (File.Exists(outputFileName))
+                File.Delete(outputFileName);
+
+            using (FileStream stream = File.Create(outputFileName))
+            {
+                structureWritingManager.WriteStructures(resultobjects, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
             }
         }
 

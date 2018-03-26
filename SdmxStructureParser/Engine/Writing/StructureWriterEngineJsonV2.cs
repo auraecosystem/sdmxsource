@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
     using Api.Model.Objects.Reference;
+    using Api.Model.Objects.ConceptScheme;
 
     /// <summary>
     ///     The Json structure writing engine for SDMX.
@@ -184,6 +185,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
+            //
+            if (sdmxObjects.ConceptSchemes.Count > 0)
+            {
+                _log.Debug("{conceptSchemes}");
+                _jsonGenerator.WriteArrayFieldStart("conceptSchemes");
+                foreach (var conceptScheme in sdmxObjects.ConceptSchemes)
+                {
+                    WriteConceptScheme(conceptScheme);
+                }
+                _log.Debug("{/conceptSchemes}");
+                _jsonGenerator.WriteEndArray();
+            }
+
             _log.Debug("{/data}");
             _jsonGenerator.WriteEndObject();
 
@@ -271,6 +285,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (annotation.Uri != null)
             {
+                //Todo: "links": {
+                //"$ref": "#/definitions/links",
+				//"description": "Also used to specify the Annotation URL which points to an external resource which may contain or supplement the annotation (using 'self' as relationship). If a specific behavior is desired, an annotation type should be defined which specifies the use of this field more exactly. If appropriate, a collection of links to additional external resources."
                 _jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
@@ -387,6 +404,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteEndObject();
         }
 
+
+        /// <summary>
+        /// A concept scheme is the descriptive information for an arrangement or division of concepts into groups based on characteristics, 
+        /// which the objects have in common. 
+        /// It contains a collection of concept definitions, that may be arranged in simple hierarchies.
+        /// </summary>
+        /// <param name="conceptScheme"></param>
+        private void WriteConceptScheme(IConceptSchemeObject conceptScheme)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(conceptScheme);
+
+            _jsonGenerator.WriteBooleanField("isPartial", conceptScheme.Partial);
+
+            if (conceptScheme.Items != null)
+            {
+                //A concept is defined as a unit of knowledge created by a unique combination of characteristics.
+                //If a concept does not specify a TextFormat or a core representation, 
+                //then the representation of the concept is assumed to be represented by any set of valid characters (corresponding to the string datatype).
+                WriteItems(conceptScheme.Items, "concepts");
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
         /// <summary>
         /// Write the document header
         /// </summary>
@@ -417,6 +460,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             //"schema": "a", //todo: Add Schema
 
             _jsonGenerator.WriteObjectFieldStart("meta");
+            //"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/1.0/sdmx-json-structure-schema.json" //todo: how the schema will be defined
             _jsonGenerator.WriteStringField("id", id);
             _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
             _jsonGenerator.WriteBooleanField("test", isTest);
@@ -481,6 +525,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                         DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
                 }
 
+                //Todo: check why it is not working.
+                //var itemSchemeObject = maintainableObject as IItemSchemeObject<IItemObject>;
+                //if (itemSchemeObject != null)
+                //{
+                //    _jsonGenerator.WriteBooleanField("isPartial", itemSchemeObject.Partial);
+                //}
+
                 WriteNameableObject(maintainableObject);            
                 WriteAnnotations(maintainableObject.Annotations);
                 WriteLinks(maintainableObject);
@@ -503,28 +554,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             //uri: "The uri attribute holds a URI that contains a link to additional information about the resource, such as a web page. This uri is not an SDMX resource."
             //type: "A hint about the type of representation returned by the link."
             //hreflang: "The natural language of the external link, the same as used in the HTTP Accept-Language request header."
-
+            //"href"
             //Self reference
             _jsonGenerator.WriteStartObject();
 
             _jsonGenerator.WriteStringField("rel", "self");
             _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
             _jsonGenerator.WriteStringField("type", nameable.StructureType.UrnClass.ToLower());
-
+            //todo: Add href, check Service URL
+            
             _jsonGenerator.WriteEndObject();
 
-            if (nameable.CrossReferences != null)
+            var structure = nameable as IStructureUsage;
+
+            if(structure != null)
             {
                 foreach (var reference in nameable.CrossReferences)
                 {
-                    //Target reference
-                    _jsonGenerator.WriteStartObject();
+                    if (reference.TargetReference.EnumType == SdmxStructureEnumType.Dsd || reference.TargetReference.EnumType == SdmxStructureEnumType.Msd)
+                    {
+                        _jsonGenerator.WriteStartObject();
 
-                    _jsonGenerator.WriteStringField("rel", "todo");//Todo
-                    _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
-                    _jsonGenerator.WriteStringField("type", reference.TargetReference.UrnClass.ToLower());
+                        _jsonGenerator.WriteStringField("rel", "structure");
+                        _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
+                        _jsonGenerator.WriteStringField("type", reference.TargetReference.UrnClass.ToLower());
 
-                    _jsonGenerator.WriteEndObject();
+                        _jsonGenerator.WriteEndObject();
+                    }
                 }
             }
 

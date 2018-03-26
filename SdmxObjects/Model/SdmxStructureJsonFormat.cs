@@ -49,6 +49,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         private readonly SdmxStructureEnumType _requestedStructureType;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxStructureJsonFormat"/> class for JSON V2 format only. 
+        /// </summary>
+        /// <param name="encoding">The encoding.</param>
+        /// <param name="structureOutputFormatType">The output format type.</param>
+        public SdmxStructureJsonFormat(Encoding encoding, StructureOutputFormatEnumType structureOutputFormatType)
+            : base(StructureOutputFormat.GetFromEnum(structureOutputFormatType))
+        {
+            if (structureOutputFormatType != StructureOutputFormatEnumType.JsonV2)
+            {
+                throw new ArgumentException("Output format type must be JsonV2");
+            }
+
+            if (encoding == null)
+            {
+                throw new ArgumentNullException("encoding");
+            }
+
+            this._encoding = encoding;
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SdmxStructureJsonFormat"/> class. 
         /// </summary>
         /// <param name="requestedStructureType">

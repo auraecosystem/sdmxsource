@@ -39,42 +39,43 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using SdmxObjects.Model;
+    using Api.Builder;
 
     /// <summary>
     /// SdmxJsonStructureParserFactory class
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Factory.IStructureParserFactory" />
-    internal class SdmxJsonStructureParserFactory : IStructureParserFactory
+    internal class SdmxJsonStructureParserFactory<T> : IStructureParserFactory where T : class, IBuilder<ISdmxObjects, JObject> 
     {
         /// <summary>
         ///     The log.
         /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactory));
+        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactory<T>));
 
         /// <summary>
         ///     The sdmx objects builder.
         /// </summary>
-        private readonly SdmxObjectsJsonBuilder _sdmxBeansJsonBuilder;
+        private readonly T _sdmxBeansJsonBuilder;
 
         /// <summary>
         ///     If set to a value other than <see cref="SdmxSchemaEnumType.Null" />, this SDMX schema will be assumed for all input
         /// </summary>
         private readonly SdmxSchemaEnumType _sdmxSchema;
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
-        /// </summary>
-        public SdmxJsonStructureParserFactory()
-            : this(null, null)
-        {
-        }
+        ///// <summary>
+        /////     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
+        ///// </summary>
+        //public SdmxJsonStructureParserFactory()
+        //    : this(null, null)
+        //{
+        //}
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
         /// </summary>
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
         public SdmxJsonStructureParserFactory(
-            SdmxObjectsJsonBuilder sdmxBeansJsonBuilder)
+            T sdmxBeansJsonBuilder)
             : this(sdmxBeansJsonBuilder, null)
         {
         }
@@ -85,11 +86,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
         /// <param name="sdmxStructureJsonFormat">The SDMX Structure Json Format.</param>
         public SdmxJsonStructureParserFactory(
-            SdmxObjectsJsonBuilder sdmxBeansJsonBuilder,
+            T sdmxBeansJsonBuilder,
             SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             this._sdmxSchema = SdmxSchemaEnumType.Json;
-            this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder ?? new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat);
+            if (sdmxBeansJsonBuilder == null)
+            {
+                if(sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
+                {
+                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat)) as T;
+                } else
+                {
+                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonV2Builder(sdmxStructureJsonFormat)) as T;
+                }
+                
+            }
         }
 
         /// <summary>

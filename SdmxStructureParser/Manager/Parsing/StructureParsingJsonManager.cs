@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Util.Log;
     using SdmxObjects.Model;
+    using Builder.SdmxObjects;
 
     /// <summary>
     ///     The Json structure parsing manager implementation.
@@ -57,12 +58,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <param name="sdmxStructureJsonFormat">The SDMX schema.</param>
         public StructureParsingJsonManager(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
-            this._structureParserFactories = new List<IStructureParserFactory>
-                                                 {
-                                                     new SdmxJsonStructureParserFactory(
-                                                         null,
-                                                         sdmxStructureJsonFormat)
-                                                 };
+            this._structureParserFactories = new List<IStructureParserFactory>();
+                                                 //{
+                                                 //    //new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
+                                                 //    //    null,
+                                                 //    //    sdmxStructureJsonFormat),
+                                                 //    new SdmxJsonStructureParserFactory<SdmxObjectsJsonV2Builder>(
+                                                 //        null,
+                                                 //        sdmxStructureJsonFormat)
+                                                 //};
+
+            if(sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.Json)
+            {
+                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
+                    null,
+                    sdmxStructureJsonFormat));
+            }
+            else if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.JsonV2)
+            {
+                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV2Builder>(
+                    null,
+                    sdmxStructureJsonFormat));
+            }
         }
 
         /// <summary>
