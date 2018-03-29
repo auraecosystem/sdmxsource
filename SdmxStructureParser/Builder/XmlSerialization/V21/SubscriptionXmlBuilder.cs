@@ -349,14 +349,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             var validityPeriod = new ValidityPeriodType();
             subscriptionType.ValidityPeriod = validityPeriod;
-            if (buildFrom.StartDate != null && buildFrom.StartDate.Date.HasValue)
+            if (buildFrom.StartDate != null)
             {
-                validityPeriod.StartDate = buildFrom.StartDate.Date.Value;
+                validityPeriod.StartDate = buildFrom.StartDate.Date;
             }
 
-            if (buildFrom.EndDate != null && buildFrom.EndDate.Date != null)
+            if (buildFrom.EndDate != null)
             {
-                validityPeriod.EndDate = buildFrom.EndDate.Date.Value;
+                validityPeriod.EndDate = buildFrom.EndDate.Date;
             }
         }
 

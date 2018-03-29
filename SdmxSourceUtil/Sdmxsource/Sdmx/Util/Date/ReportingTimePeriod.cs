@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public string ToReportingPeriod(ISdmxDate sdmxDate, string reportingYearStartDate)
         {
             var frequencyCode = sdmxDate.TimeFormatOfDate.FrequencyCode;
-            var dateValue = sdmxDate.Date.Value;
+            var dateValue = sdmxDate.Date;
             int periodValue;
             var periodString = string.Empty;
             var periodStart = DateTime.MinValue;

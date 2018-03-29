@@ -110,15 +110,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             else if (dateInSdmx is DateTime)
             {
-                this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.Hour);
-                this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.Hour);
+                this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
+                this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
             }
         }
 
         /// <summary>
         ///     Gets the sdmxDate.
         /// </summary>
-        public virtual DateTime? Date
+        public virtual DateTime Date
         {
             get
             {
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public virtual bool IsLater(ISdmxDate sdmxDate)
         {
             DateTime? dateTime = this.Date;
-            return sdmxDate != null && sdmxDate.Date != null && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Value.Ticks / 10000));
+            return sdmxDate != null && sdmxDate.Date != null && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Ticks / 10000));
         }
     }
 }

@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         ///     Gets a copy of the date  - this can never be null
         /// </summary>
         /// <value> </value>
-        DateTime? Date { get; }
+        DateTime Date { get; }
 
         /// <summary>
         ///     Gets the Date in SDMX format

@@ -95,14 +95,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 IReferencePeriod refPeriodBean = buildFrom.ReferencePeriod;
                 var refPeriodType = new ReferencePeriodType();
                 returnType.ReferencePeriod = refPeriodType;
-                if (refPeriodBean.StartTime != null && refPeriodBean.StartTime.Date != null)
+                if (refPeriodBean.StartTime != null)
                 {
-                    refPeriodType.startTime = refPeriodBean.StartTime.Date.Value;
+                    refPeriodType.startTime = refPeriodBean.StartTime.Date;
                 }
 
-                if (refPeriodBean.EndTime != null && refPeriodBean.EndTime.Date != null)
+                if (refPeriodBean.EndTime != null)
                 {
-                    refPeriodType.endTime = refPeriodBean.EndTime.Date.Value;
+                    refPeriodType.endTime = refPeriodBean.EndTime.Date;
                 }
             }
 

@@ -712,18 +712,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 this.WriteAnnotations(maintainableObject.Annotations);
 
-                if (maintainableObject.StartDate != null && maintainableObject.StartDate.Date.HasValue)
+                if (maintainableObject.StartDate != null)
                 {
                     this._jsonGenerator.WriteStringField(
                         "validFrom",
-                        DateUtil.FormatDate(maintainableObject.StartDate.Date.Value, TimeFormatEnumType.DateTime));
+                        DateUtil.FormatDate(maintainableObject.StartDate.Date, TimeFormatEnumType.DateTime));
                 }
 
-                if (maintainableObject.EndDate != null && maintainableObject.EndDate.Date.HasValue)
+                if (maintainableObject.EndDate != null)
                 {
                     this._jsonGenerator.WriteStringField(
                         "validTo",
-                        DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
+                        DateUtil.FormatDate(maintainableObject.EndDate.Date, TimeFormatEnumType.DateTime));
                 }
 
                 if (maintainableObject.IsExternalReference != null && maintainableObject.IsExternalReference.IsSet())
