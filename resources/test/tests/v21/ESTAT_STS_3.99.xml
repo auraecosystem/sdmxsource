@@ -1,0 +1,524 @@
+<!-- NSI Web Service v6.4.0 -->
+<Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
+  <Header>
+    <ID>IDREF2</ID>
+    <Test>false</Test>
+    <Prepared>2017-09-27T13:23:49.901963+03:00</Prepared>
+    <Sender id="Unknown"/>
+    <Receiver id="Unknown"/>
+  </Header>
+  <Structures>
+    <DataStructures xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <DataStructure id="STS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.2)" agencyID="ESTAT" version="2.2" isFinal="true">
+        <Name xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xml:lang="en">Short Term Statistics</Name>
+        <DataStructureComponents>
+          <DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=ESTAT:STS(2.2).DimensionDescriptor">
+            <Dimension id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).FREQ" position="1">
+              <ConceptIdentity>
+                <Ref xmlns="" id="FREQ" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_FREQ" version="1.0" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="REF_AREA" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).REF_AREA" position="2">
+              <ConceptIdentity>
+                <Ref xmlns="" id="REF_AREA" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_AREA_EE" version="2.1" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).ADJUSTMENT" position="3">
+              <ConceptIdentity>
+                <Ref xmlns="" id="ADJUSTMENT" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_ADJUSTMENT" version="1.1" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="STS_INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).STS_INDICATOR" position="4">
+              <ConceptIdentity>
+                <Ref xmlns="" id="STS_INDICATOR" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_STS_INDICATOR" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="STS_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).STS_ACTIVITY" position="5">
+              <ConceptIdentity>
+                <Ref xmlns="" id="STS_ACTIVITY" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_STS_ACTIVITY" version="1.1" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="STS_INSTITUTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).STS_INSTITUTION" position="6">
+              <ConceptIdentity>
+                <Ref xmlns="" id="STS_INSTITUTION" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_STS_INSTITUTION" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <Dimension id="STS_BASE_YEAR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ESTAT:STS(2.2).STS_BASE_YEAR" position="7">
+              <ConceptIdentity>
+                <Ref xmlns="" id="STS_BASE_YEAR" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_STS_BASE_YEAR" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+            </Dimension>
+            <TimeDimension id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=ESTAT:STS(2.2).TIME_PERIOD" position="8">
+              <ConceptIdentity>
+                <Ref xmlns="" id="TIME_PERIOD" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <TextFormat textType="ObservationalTimePeriod"/>
+              </LocalRepresentation>
+            </TimeDimension>
+          </DimensionList>
+          <Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.2).Sibling">
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="REF_AREA"/>
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="ADJUSTMENT"/>
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="STS_INDICATOR"/>
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="STS_ACTIVITY"/>
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="STS_INSTITUTION"/>
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref xmlns="" id="STS_BASE_YEAR"/>
+              </DimensionReference>
+            </GroupDimension>
+          </Group>
+          <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:STS(2.2).AttributeDescriptor">
+            <Attribute id="OBS_COM" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).OBS_COM" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="OBS_COM" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <PrimaryMeasure>
+                  <Ref xmlns="" id="OBS_VALUE"/>
+                </PrimaryMeasure>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).OBS_STATUS" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref xmlns="" id="OBS_STATUS" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_OBS_STATUS" version="1.0" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <PrimaryMeasure>
+                  <Ref xmlns="" id="OBS_VALUE"/>
+                </PrimaryMeasure>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="OBS_CONF" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).OBS_CONF" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="OBS_CONF" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_OBS_CONF" version="1.0" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <PrimaryMeasure>
+                  <Ref xmlns="" id="OBS_VALUE"/>
+                </PrimaryMeasure>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="OBS_PRE_BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).OBS_PRE_BREAK" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="OBS_PRE_BREAK" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <PrimaryMeasure>
+                  <Ref xmlns="" id="OBS_VALUE"/>
+                </PrimaryMeasure>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).COLLECTION" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="COLLECTION" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_COLLECTION" version="1.0" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="AVAILABILITY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).AVAILABILITY" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="AVAILABILITY" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_AVAILABILITY" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="UNIT_INDEX_BASE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).UNIT_INDEX_BASE" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="UNIT_INDEX_BASE" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="DOM_SER_IDS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).DOM_SER_IDS" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="DOM_SER_IDS" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="BREAKS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).BREAKS" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="BREAKS" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).TIME_FORMAT" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref xmlns="" id="TIME_FORMAT" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_TIME_FORMAT" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).TITLE" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="TITLE" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="UNIT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).UNIT" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="UNIT" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_UNIT" version="2.3" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).UNIT_MULT" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="UNIT_MULT" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_UNIT_MULT" version="1.1" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).DECIMALS" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="DECIMALS" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_DECIMALS" version="1.0" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TITLE_COMPL" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).TITLE_COMPL" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="TITLE_COMPL" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="NAT_TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).NAT_TITLE" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="NAT_TITLE" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="COMPILATION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).COMPILATION" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="COMPILATION" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="COVERAGE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).COVERAGE" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="COVERAGE" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="SOURCE_PUB" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).SOURCE_PUB" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="SOURCE_PUB" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="SOURCE_AGENCY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:STS(2.2).SOURCE_AGENCY" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref xmlns="" id="SOURCE_AGENCY" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref xmlns="" id="CL_ORGANISATION" version="1.2" agencyID="ECB" package="codelist" class="Codelist"/>
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Group>
+                  <Ref xmlns="" id="Sibling"/>
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <ReportingYearStartDay assignmentStatus="Conditional" id="REPORTING_YEAR_START_DAY">
+              <ConceptIdentity>
+                <Ref xmlns="" id="REPORTING_START_YEAR_DAY" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <TextFormat textType="MonthDay"/>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref xmlns="" id="FREQ"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="REF_AREA"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="ADJUSTMENT"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INDICATOR"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_ACTIVITY"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_INSTITUTION"/>
+                </Dimension>
+                <Dimension>
+                  <Ref xmlns="" id="STS_BASE_YEAR"/>
+                </Dimension> 
+              </AttributeRelationship>
+            </ReportingYearStartDay>
+          </AttributeList>
+          <MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=ESTAT:STS(2.2).MeasureDescriptor">
+            <PrimaryMeasure id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=ESTAT:STS(2.2).OBS_VALUE">
+              <ConceptIdentity>
+                <Ref xmlns="" id="OBS_VALUE" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
+              </ConceptIdentity>
+            </PrimaryMeasure>
+          </MeasureList>
+        </DataStructureComponents>
+      </DataStructure>
+    </DataStructures>
+  </Structures>
+</Structure>
