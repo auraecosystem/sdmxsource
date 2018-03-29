@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
+    using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -49,6 +50,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private readonly TimeFormat _timeFormat;
 
+        private TimeSpan _duration;
+
+        /// <summary>
+        /// Date with offset
+        /// </summary>
+        private DateTimeOffset _dateWithOffset;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
@@ -72,6 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._date = date.Value;
             this._timeFormat = TimeFormat.GetFromEnum(timeFormat);
             this._dateInSdmx = DateUtil.FormatDate(date.Value, timeFormat);
+            this._dateWithOffset = new DateTimeOffset(this._date);
         }
 
         /// <summary>
@@ -85,6 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._date = DateUtil.FormatDate(dateInSdmx, true);
             this._timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
             this._dateInSdmx = dateInSdmx;
+            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
         }
 
         /// <summary>
@@ -101,6 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             this._date = DateUtil.FormatDate(dateInSdmx, true);
+            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
 
             var dateStr = dateInSdmx as string;
             if (dateStr != null)
@@ -108,11 +119,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._timeFormat = DateUtil.GetTimeFormatOfDate(dateStr);
                 this._dateInSdmx = dateStr;
             }
+            else if (dateInSdmx is DateTimeOffset)
+            {
+                this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
+
+                // TODO DateUtil support for DateTimeOffset
+                this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
+
+            }
             else if (dateInSdmx is DateTime)
             {
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
                 this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
             }
+        }
+
+        public SdmxDateCore(string startOrEndDate, string isoDuration, bool isStartDate)
+        {
+            if (startOrEndDate == null)
+            {
+                throw new ArgumentNullException("startOrEndDate");
+            }
+
+            if (isoDuration == null)
+            {
+                throw new ArgumentNullException("isoDuration");
+            }
+
+            this._date = DateUtil.FormatDate(startOrEndDate, isStartDate);
+            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
+            this._timeFormat = TimeFormat.TimeRange;
+            this._duration = XmlConvert.ToTimeSpan(isoDuration);
         }
 
         /// <summary>
@@ -145,6 +182,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return this._timeFormat;
+            }
+        }
+
+        /// <summary>
+        /// The Duration of the SDMX Date
+        /// </summary>
+        public TimeSpan Duration
+        {
+            get
+            {
+                if (this._duration == TimeSpan.Zero && this._timeFormat.IsoDuration != null)
+                {
+                    this._duration = XmlConvert.ToTimeSpan(this._timeFormat.IsoDuration);
+                }
+
+                return this._duration;
+            }
+        }
+
+        /// <summary>
+        /// Gets the date with ISO 8601 compatible offset
+        /// </summary>
+        public DateTimeOffset DateWithOffset
+        {
+            get
+            {
+                return this._dateWithOffset;
             }
         }
 

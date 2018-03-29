@@ -56,6 +56,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         TimeFormat TimeFormatOfDate { get; }
 
         /// <summary>
+        /// Gets the Duration, this can never be null
+        /// </summary>
+        TimeSpan Duration { get; }
+
+        /// <summary>
+        /// Gets the date time with an ISO 8601 offset (kind of timezone)
+        /// </summary>
+        DateTimeOffset DateWithOffset { get; }
+
+        /// <summary>
         ///     Gets a value indicating whether the date is later then the date provided
         /// </summary>
         /// <param name="date">
