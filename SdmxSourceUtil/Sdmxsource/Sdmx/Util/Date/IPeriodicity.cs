@@ -33,37 +33,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     public interface IPeriodicity
     {
         /// <summary>
-        ///     Gets when the digit starts inside a period time SDMX Time. (For SDMX Time Period)
-        ///     e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
-        /// </summary>
-        byte DigitStart { get; }
-
-        /// <summary>
-        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
-        ///     <see cref="System.Int32" />
-        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
-        /// </summary>
-        string Format { get; }
-
-        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         GesmesPeriod Gesmes { get; }
-
-        /// <summary>
-        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX Time Period)
-        /// </summary>
-        byte MonthsPerPeriod { get; }
-
-        /// <summary>
-        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX Time Period)
-        /// </summary>
-        short PeriodCount { get; }
-
-        /// <summary>
-        ///     Gets the period prefix if any
-        /// </summary>
-        char PeriodPrefix { get; }
 
         /// <summary>
         ///     Gets the time format
@@ -97,6 +69,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         DateTime ToDateTime(string sdmxPeriod, bool start);
 
         /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
+        DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start);
+
+        /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
         /// <param name="time">
@@ -106,5 +93,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         string ToString(DateTime time);
+
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
+        string ToString(DateTimeOffset time);
     }
 }

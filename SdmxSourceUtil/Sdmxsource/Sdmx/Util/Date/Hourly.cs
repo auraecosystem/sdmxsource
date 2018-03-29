@@ -90,31 +90,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        ///     Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)
-        ///     e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
-        /// </summary>
-        public byte DigitStart
-        {
-            get
-            {
-                return DigitStartIndex;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
-        ///     <see cref="System.Int32" />
-        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
-        /// </summary>
-        public string Format
-        {
-            get
-            {
-                return SdmxFormat;
-            }
-        }
-
-        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes
@@ -122,39 +97,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return _gesmesPeriod;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
-        /// </summary>
-        public byte MonthsPerPeriod
-        {
-            get
-            {
-                return NumberOfMonths;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX TIme Period)
-        /// </summary>
-        public short PeriodCount
-        {
-            get
-            {
-                return NumberOfPeriods;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the period prefix if any
-        /// </summary>
-        public char PeriodPrefix
-        {
-            get
-            {
-                return FrequencyConstants.Null;
             }
         }
 
@@ -187,6 +129,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
             return DateTime.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+        }
+
+        /// <inheritdoc />
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            return DateTimeOffset.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
         }
 
         /// <summary>
@@ -224,6 +172,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         public string ToString(DateTime time)
+        {
+            return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+        }
+
+        /// <inheritdoc />
+        public string ToString(DateTimeOffset time)
         {
             return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
         }
