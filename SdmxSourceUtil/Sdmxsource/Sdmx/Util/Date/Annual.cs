@@ -53,6 +53,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const short NumberOfPeriods = 0;
 
+        private static int _formatSize = 4;
+
         /// <summary>
         ///     Gesmes period information
         /// </summary>
@@ -195,6 +197,41 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return ret;
         }
 
+        /// <inheritdoc />
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            int defDay = 1;
+            int defMonth = 1;
+            if (!start)
+            {
+                defDay = 31;
+                defMonth = 12;
+            }
+
+            var ret = new DateTimeOffset();
+            if (!string.IsNullOrEmpty(sdmxPeriod))
+            {
+                TimeSpan offset = TimeSpan.Zero; 
+                if (sdmxPeriod.Length > _formatSize)
+                {
+                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+
+                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
+                }
+
+                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
+                if (dateFields.Length == 1)
+                {
+                    ret = new DateTimeOffset(
+                        Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
+                        defMonth, 
+                        defDay, 0, 0, 0, offset);
+                }
+            }
+
+            return ret;
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -208,6 +245,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             return time.ToString(SdmxDateTimeFormat, fmt);
+        }
+
+        public string ToString(DateTimeOffset time)
+        {
+            throw new NotImplementedException();
         }
     }
 }

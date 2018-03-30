@@ -53,6 +53,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private const string SdmxFormat = "\\T0";
 
         /// <summary>
+        /// The format size without offset, used to determine if we have an offset or not.
+        /// </summary>
+        private static readonly int _formatSize = "yyyy-Tt".Length;
+
+        /// <summary>
         ///     The no gesmes.
         /// </summary>
         private readonly GesmesPeriod _noGesmes;
@@ -167,6 +172,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             return PeriodicityHelper.ConvertToDateTime(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart);
         }
+        
+        /// <inheritdoc />
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart, _formatSize);
+        }
 
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
@@ -178,6 +189,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         public string ToString(DateTime time)
+        {
+            return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
+        }
+
+        /// <inheritdoc />
+        public string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
         }

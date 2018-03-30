@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The SDMX date format
         /// </summary>
         public const string SdmxDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss";
+        public const string SdmxDateTimeFormatOffset =  "yyyy'-'MM'-'dd'T'HH':'mm':'sszzz";
 
         /// <summary>
         ///     The SDMX just hour format
@@ -134,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            return DateTimeOffset.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+            return DateTimeOffset.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
         }
 
         /// <summary>
@@ -179,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public string ToString(DateTimeOffset time)
         {
-            return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            return time.ToString(SdmxDateTimeFormatOffset, CultureInfo.InvariantCulture);
         }
     }
 }

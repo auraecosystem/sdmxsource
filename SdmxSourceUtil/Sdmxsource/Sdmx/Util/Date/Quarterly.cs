@@ -48,9 +48,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private const short NumberOfPeriods = 4;
 
         /// <summary>
-        ///     The SDMX period only format
+        /// The format size without offset, used to determine if we have an offset or not.
         /// </summary>
-        private const string SdmxFormat = "\\Q0";
+        private static readonly int _formatSize = "yyyy-Qq".Length;
 
         /// <summary>
         ///     The _gesmes period.
@@ -81,19 +81,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return DigitStartIndex;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
-        ///     <see cref="System.Int32" />
-        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
-        /// </summary>
-        public string Format
-        {
-            get
-            {
-                return SdmxFormat;
             }
         }
 
@@ -173,6 +160,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertToDateTime(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart);
         }
 
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, MonthsPerPeriod, start, DigitStart, _formatSize);
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -183,6 +175,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         public string ToString(DateTime time)
+        {
+            return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
+        }
+
+
+        public string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
         }

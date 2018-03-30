@@ -39,6 +39,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public const string SdmxDateTimeFormat = "yyyy-MM-dd";
 
         /// <summary>
+        ///     The SDMX date format with offset
+        /// </summary>
+        public const string SdmxDateTimeFormatWithOffset = "yyyy'-'MM'-'ddzzz";
+
+        /// <summary>
         ///     When the period digit starts
         /// </summary>
         private const byte DigitStartIndex = 0;
@@ -179,6 +184,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return DateTime.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
         }
 
+        /// <inheritdoc />
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            return PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -192,6 +203,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             return time.ToString(SdmxDateTimeFormat, fmt);
+        }
+
+        /// <inheritdoc />
+        public string ToString(DateTimeOffset time)
+        {
+            // Try to maintain compatibility, do not add 'Z'
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            }
+
+            return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
         }
     }
 }

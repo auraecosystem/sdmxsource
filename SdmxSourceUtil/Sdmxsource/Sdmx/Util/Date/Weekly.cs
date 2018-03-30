@@ -39,6 +39,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public const string SdmxDateTimeFormat = "{0:yyyy}-W{1}";
 
         /// <summary>
+        ///     The SDMX date format with offset
+        /// </summary>
+        public const string SdmxDateTimeFormatWithOffset = "{0:yyyy}-W{1}{0:zzz}";
+
+        /// <summary>
         ///     When the period digit starts
         /// </summary>
         private const byte DigitStartIndex = 1;
@@ -62,6 +67,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     GESMES period information
         /// </summary>
         private readonly GesmesPeriod _gesmesPeriod;
+
+        /// <summary>
+        /// The format size without offset, used to determine if we have an offset or not.
+        /// </summary>
+        private static readonly int _formatSize = "yyyy-Www".Length;
 
         /// <summary>
         /// The calendar
@@ -195,6 +205,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return ret;
         }
 
+        /// <inheritdoc />
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            var ret = new DateTimeOffset();
+            if (!string.IsNullOrEmpty(sdmxPeriod))
+            {
+                TimeSpan offset = TimeSpan.Zero; 
+                if (sdmxPeriod.Length > _formatSize)
+                {
+                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+
+                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
+                }
+
+                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
+                if (dateFields.Length == 2)
+                {
+                    int period = Convert.ToInt32(dateFields[1].Substring(1), CultureInfo.InvariantCulture);
+                    int year = Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
+                    ret = new DateTimeOffset(year, 1, 1, 0, 0 ,0, offset).AddDays(period * 7);
+                }
+            }
+
+            return ret;
+        }
+
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -212,6 +249,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 SdmxDateTimeFormat, 
                 time,
                 _calendar.GetWeekOfYear(time, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
+        }
+
+        /// <inheritdoc />
+        public string ToString(DateTimeOffset time)
+        {
+            IFormatProvider fmt = CultureInfo.InvariantCulture;
+            var weekOfYear = this._calendar.GetWeekOfYear(time.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return string.Format(
+                    fmt, 
+                    SdmxDateTimeFormat, 
+                    time,
+                    weekOfYear);
+            }
+
+            return string.Format(
+                fmt, 
+                    SdmxDateTimeFormatWithOffset, 
+                    time,
+                    weekOfYear);
         }
     }
 }

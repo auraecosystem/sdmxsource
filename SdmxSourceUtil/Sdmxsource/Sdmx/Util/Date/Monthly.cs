@@ -36,7 +36,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The SDMX date format
         /// </summary>
-        public const string SdmxDateTimeFormat = "yyyy-MM";
+        public const string SdmxDateTimeFormat = "yyyy'-'MM";
+
+        /// <summary>
+        ///     The SDMX date format (with offset) To use only for parsing
+        /// </summary>
+        public const string SdmxDateTimeFormatWithOffset = "yyyy'-'MMzzz";
 
         /// <summary>
         ///     When the period digit starts
@@ -87,19 +92,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return DigitStartIndex;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
-        ///     <see cref="System.Int32" />
-        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
-        /// </summary>
-        public string Format
-        {
-            get
-            {
-                return SdmxFormat;
             }
         }
 
@@ -179,6 +171,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertToDateTime(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart);
         }
 
+        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        {
+            return PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -192,6 +189,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             return time.ToString(SdmxDateTimeFormat, fmt);
+        }
+
+        public string ToString(DateTimeOffset time)
+        {
+            // Try to maintain compatibility, do not add 'Z'
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            }
+
+            return time.ToString(SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture);
         }
     }
 }
