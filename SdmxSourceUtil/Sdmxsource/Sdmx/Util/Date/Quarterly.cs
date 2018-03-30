@@ -50,6 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// The format size without offset, used to determine if we have an offset or not.
         /// </summary>
+        private const string SdmxFormat = "\\Q0";
         private static readonly int _formatSize = "yyyy-Qq".Length;
 
         /// <summary>
@@ -81,6 +82,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return DigitStartIndex;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        /// </summary>
+        public string Format
+        {
+            get
+            {
+                return SdmxFormat;
             }
         }
 

@@ -96,6 +96,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        /// </summary>
+        public string Format
+        {
+            get
+            {
+                return SdmxFormat;
+            }
+        }
+
+        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes

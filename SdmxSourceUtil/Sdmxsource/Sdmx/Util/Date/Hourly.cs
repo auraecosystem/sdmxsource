@@ -37,6 +37,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The SDMX date format
         /// </summary>
         public const string SdmxDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss";
+        
+        /// <summary>
+        /// The SDMX date format with offset
+        /// </summary>
         public const string SdmxDateTimeFormatOffset =  "yyyy'-'MM'-'dd'T'HH':'mm':'sszzz";
 
         /// <summary>
@@ -91,6 +95,31 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///     Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)
+        ///     e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
+        /// </summary>
+        public byte DigitStart
+        {
+            get
+            {
+                return DigitStartIndex;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        /// </summary>
+        public string Format
+        {
+            get
+            {
+                return SdmxFormat;
+            }
+        }
+
+        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes
@@ -98,6 +127,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return _gesmesPeriod;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
+        /// </summary>
+        public byte MonthsPerPeriod
+        {
+            get
+            {
+                return NumberOfMonths;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX TIme Period)
+        /// </summary>
+        public short PeriodCount
+        {
+            get
+            {
+                return NumberOfPeriods;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the period prefix if any
+        /// </summary>
+        public char PeriodPrefix
+        {
+            get
+            {
+                return FrequencyConstants.Null;
             }
         }
 

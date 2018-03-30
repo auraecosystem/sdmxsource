@@ -33,9 +33,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     public interface IPeriodicity
     {
         /// <summary>
+        ///     Gets when the digit starts inside a period time SDMX Time. (For SDMX Time Period)
+        ///     e.g. in Quarterly the digit x is second character "Qx" so starting from 0 it is 1
+        /// </summary>
+        byte DigitStart { get; }
+
+        /// <summary>
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        /// </summary>
+        string Format { get; }
+
+        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         GesmesPeriod Gesmes { get; }
+
+        /// <summary>
+        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX Time Period)
+        /// </summary>
+        byte MonthsPerPeriod { get; }
+
+        /// <summary>
+        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX Time Period)
+        /// </summary>
+        short PeriodCount { get; }
+
+        /// <summary>
+        ///     Gets the period prefix if any
+        /// </summary>
+        char PeriodPrefix { get; }
 
         /// <summary>
         ///     Gets the time format
