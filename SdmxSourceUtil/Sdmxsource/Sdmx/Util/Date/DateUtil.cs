@@ -110,6 +110,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]$", RegexOptions.Compiled);
 
+        private static readonly Regex _reportingYearPattern = new Regex(@"^\d{4}-A1$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        private static readonly Regex _reportingMonthRegex = new Regex(@"^\d{4}-M(0[1-9]|1[0-2])$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        private static readonly Regex _reportingDayRegex = new Regex(@"^\d{4}-D(0[0-9][1-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-6])$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
         /// <summary>
         ///     Gets the date format.
         /// </summary>
@@ -251,6 +255,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 case TimeFormatEnumType.Week:
 
                 case TimeFormatEnumType.Year:
+                case TimeFormatEnumType.ReportingYear:
+                case TimeFormatEnumType.ReportingMonth:
+                case TimeFormatEnumType.ReportingDay:
                     IterateDateValues(dateFrom, dateTo, returnList, format.EnumType);
                     break;
 
@@ -260,26 +267,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             return returnList;
         }
-
-        /* No uses found */
-        /*
-        public static XMLGregorianCalendar CreateXMLGregorianCalendar(DateTime date) {
-            if (date == null) {
-                return null;
-            }
-            try {
-                Calendar now = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-                now.SetTime(date);
-                GregorianCalendar cal = new GregorianCalendar(
-                        now.Get(ILOG.J2CsMapping.Util.Calendar.YEAR), now.Get(ILOG.J2CsMapping.Util.Calendar.MONTH),
-                        now.Get(ILOG.J2CsMapping.Util.Calendar.DATE), now.Get(ILOG.J2CsMapping.Util.Calendar.HOUR),
-                        now.Get(ILOG.J2CsMapping.Util.Calendar.MINUTE), now.Get(ILOG.J2CsMapping.Util.Calendar.SECOND));
-                return Javax.Xml.Datatype.DatatypeFactory.NewInstance().NewXMLGregorianCalendar(cal);
-            } catch (Exception th) {
-                throw new Exception(th.Message, th);
-            }
-        }
-    */
 
         /// <summary>
         ///     Formats a String as a date.
@@ -339,34 +326,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return (DateTime)dateObject;
             }
 
-            /* TODO Those appear to be Java specific with no .NET equivelant */
-            ////if (dateObject  is  XmlCalendar) {
-            ////  return FormatDate(dateObject.ToString());
-            ////}
-            ////if (dateObject  is  XMLGregorianCalendar) {
-            ////  XMLGregorianCalendar gregorianCal = (XMLGregorianCalendar) dateObject;
-            ////  Calendar cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.YEAR, gregorianCal.GetYear());
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.MONTH, gregorianCal.GetMonth() - 1);
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.DATE, gregorianCal.GetDay());
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.AM_PM, 0);
-            ////  if (gregorianCal.GetHour() > 0)
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.HOUR, gregorianCal.GetHour());
-            ////  else
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.HOUR, 0);
+            if (dateObject is DateTimeOffset)
+            {
+                return ((DateTimeOffset)dateObject).UtcDateTime;
+            }
 
-            ////  if (gregorianCal.GetMinute() > 0)
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.MINUTE, gregorianCal.GetMinute());
-            ////  else
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.MINUTE, 0);
-            ////  if (gregorianCal.GetSecond() > 0)
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.SECOND, gregorianCal.GetSecond());
-            ////  else
-            ////      cal.Set(ILOG.J2CsMapping.Util.Calendar.SECOND, 0);
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.MILLISECOND, 0);
-
-            ////  return cal.GetTime();
-            ////}
             var dateString = dateObject as string;
 
             if (dateString == null)
@@ -397,6 +361,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///     The format date.
+        /// </summary>
+        /// <param name="dt">
+        ///     The dt.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="string" />.
+        /// </returns>
+        public static string FormatDate(DateTimeOffset dt)
+        {
+            return dt.ToString(Hourly.SdmxDateTimeFormatOffset, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
         ///     Return an SDMX-ML formatted time period, based on the frequency supplied. The value
         ///     returned from this method will be determined based on the frequency and the date value
         ///     supplied as follows:
@@ -421,98 +399,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public static string FormatDate(DateTime date, TimeFormatEnumType format)
         {
-            ////string df = null;
-            ////string formatted = null;
-            ////Calendar cal;
             IPeriodicity periodicity = PeriodicityFactory.Create(format);
             return periodicity.ToString(date);
+        }
 
-            ////switch (format) {
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.Date:
-            ////  df = DateFormat;
-            ////      return date.ToString(df, CultureInfo.InvariantCulture);
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.DateTime:
-            ////  df = DateTimeFormat;
-            ////  return date.ToString(df, CultureInfo.InvariantCulture);
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.Year:
-            ////  df = YearFormat;
-            ////  return date.ToString(df, CultureInfo.InvariantCulture);
-            ////      // what is the point here ?
-            ////  ////formatted = df.Format(date);
-            ////  ////cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  ////cal.SetTime(date);
-            ////  ////return formatted;
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.HalfOfYear:
-
-            ////  df = YearFormat;
-            ////  formatted = df.Format(date);
-            ////  cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.SetTime(date);
-            ////  if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 6) {
-            ////      formatted += "-B1";
-            ////  } else {
-            ////      formatted += "-B2";
-            ////  }
-            ////  return formatted;
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.HOUR:
-            ////  df = DateTimeFormat;
-            ////  return df.Format(date);
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.MONTH:
-            ////  df = MonthFormat;
-            ////  return df.Format(date);
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.QUARTER_OF_YEAR:
-            ////  df = YearFormat;
-            ////  formatted = df.Format(date);
-            ////  cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.SetTime(date);
-            ////  if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 2) {
-            ////      formatted += "-Q1";
-            ////  } else if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 5) {
-            ////      formatted += "-Q2";
-            ////  } else if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 8) {
-            ////      formatted += "-Q3";
-            ////  } else {
-            ////      formatted += "-Q4";
-            ////  }
-            ////  return formatted;
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.THIRD_OF_YEAR:
-            ////  df = YearFormat;
-            ////  formatted = df.Format(date);
-            ////  cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.SetTime(date);
-            ////  if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 3) {
-            ////      formatted += "-T1";
-            ////  } else if (cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH) <= 7) {
-            ////      formatted += "-T2";
-            ////  } else {
-            ////      formatted += "-T3";
-            ////  }
-            ////  return formatted;
-
-            ////  case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.WEEK:
-            ////  cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.SetTime(date);
-            ////  int weekNum = cal.Get(ILOG.J2CsMapping.Util.Calendar.WEEK_OF_YEAR);
-            ////  int year = cal.Get(ILOG.J2CsMapping.Util.Calendar.YEAR);
-            ////  int month = cal.Get(ILOG.J2CsMapping.Util.Calendar.MONTH);
-
-            ////  //Due to a problem with the Java Calendar the year is wrong when parsing a date which corresponds to the 53rd week in a 53 week year
-            ////  //Such as 2004-53, if the week is the 53rd but the month is Jan, then deduct one from the year to fix the problem
-            ////  if (weekNum == 53 && month == 0) {
-            ////      year--;
-            ////  }
-            ////  formatted = year + "-W" + weekNum;
-
-            ////  return formatted;
-            ////}
-            ////return null;
+        /// <summary>
+        ///     Return an SDMX-ML formatted time period, based on the frequency supplied. The value
+        ///     returned from this method will be determined based on the frequency and the date value
+        ///     supplied as follows:
+        ///     Annual: The year of the date
+        ///     Biannual: January 1 - June 30 = 1st half, July 1 - December 31 = 2nd half
+        ///     Triannual: January 1 - April 30 = 1st third, May 1 - August 30 = 2nd third, September 1 - December 31 = 3rd third
+        ///     Quarterly: January 1 - March 31 = 1st quarter, April 1 - June 30 = 2nd quarter, July 1 - September 30 = 3rd
+        ///     quarter, October 1 - December 31 = 4th quarter
+        ///     Mothly: The month of the date
+        ///     Weekly: The week of the year according to ISO 8601.
+        ///     Daily: The date only
+        ///     Hourly: The full date time representation.
+        /// </summary>
+        /// <param name="date">
+        ///     the date to convert
+        /// </param>
+        /// <param name="format">
+        ///     The format.
+        /// </param>
+        /// <returns>
+        ///     The date in SDMX-ML <c>TimePeriodType</c> format.
+        /// </returns>
+        public static string FormatDate(DateTimeOffset date, TimeFormatEnumType format)
+        {
+            IPeriodicity periodicity = PeriodicityFactory.Create(format);
+            return periodicity.ToString(date);
         }
 
         /// <summary>
@@ -547,6 +464,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 throw new ArgumentException("Could not determine date format, date null");
             }
+
+            if (dateStr.Length < 4)
+            {
+                throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+            }
+
+            // is it a gregorian year without time zone?
+            if (dateStr.Length == 4 && _xmlYearlyPattern.IsMatch(dateStr))
+            {
+                return TimeFormat.Year;
+            }
+
+            if (dateStr.Length == 7)
+            {
+
+            }
+            // try to get the periodicity indicator if it exists
+            
 
             //// TODO Regex will be very slow.
             TimeFormatEnumType returnTimeFormatEnumType;
@@ -634,90 +569,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             TimeFormat timeFormat = GetTimeFormatOfDate(valueRen);
             return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTime(valueRen, startOfPeriod);
+        }
 
-            ////string df = null;
-            ////string formatValue = null;
-            ////string[] split = null;
-            ////int days = 0;
-            ////int quarter = 0;
-            ////Calendar cal = null;
-            ////switch (timeFormat.EnumType) 
-            ////{
-            ////case TimeFormatEnumType.Date:
-            ////  formatValue = value_ren;
-            ////  df = "yyyy-MM-dd";
-            ////  break;
-            ////case TimeFormatEnumType.DateTime:
-            ////  break;
-            ////case TimeFormatEnumType.HalfOfYear:
-            ////      split = value_ren.Split(new[] { "-B" }, StringSplitOptions.RemoveEmptyEntries);
-            ////  quarter = int.Parse(split[1]);
-            ////  switch (quarter) {
-            ////  case 1:
-            ////      formatValue = split[0] + "-06-30";
-            ////      break;
-            ////  case 2:
-            ////      formatValue = split[0] + "-12-31";
-            ////      break;
-            ////  }
-            ////  df = "yyyy-MM-dd";
-            ////  break;
-            ////case TimeFormatEnumType.Hour:
-            ////  formatValue = value_ren;
-            ////  df = "yyyy-MM-dd'T'HH:mm:ss";//.SSSz
-            ////  break;
-            ////case TimeFormatEnumType.Month:
-            ////  split = value_ren.Split(new [] { "-" }, StringSplitOptions.RemoveEmptyEntries); 
-            ////  days = DateTime.DaysInMonth(int.Parse(split[0]), int.Parse(split[1]));
-            ////  formatValue = value_ren + "-" + days;
-            ////  df = "yyyy-MM-dd";
-            ////  break;
-            ////case TimeFormatEnumType.QuarterOfYear:
-            ////  split = value_ren.Split(new[] {"-Q"}, StringSplitOptions.RemoveEmptyEntries);
-            ////  quarter = int.Parse(split[1]);
-            ////  switch (quarter) {
-            ////  case 1:
-            ////      formatValue = split[0] + "-03-31";
-            ////      break;
-            ////  case 2:
-            ////      formatValue = split[0] + "-06-30";
-            ////      break;
-            ////  case 3:
-            ////      formatValue = split[0] + "-09-30";
-            ////      break;
-            ////  case 4:
-            ////      formatValue = split[0] + "-12-31";
-            ////      break;
-            ////  }
-            ////  df = "yyyy-MM-dd";
-            ////  break;
-            ////case TimeFormatEnumType.ThirdOfYear:
-            ////  break;
-            ////case Org.Sdmxsource.Sdmx.Api.Constants.TimeFormatEnumType.Week:
-
-            ////  split = ILOG.J2CsMapping.Text.RegExUtil.Split(value_ren, "-W");
-            ////  cal = ILOG.J2CsMapping.Util.Calendar.GetInstance();
-            ////  cal.Clear();
-            ////  cal.SetMinimalDaysInFirstWeek(4);
-            ////  cal.SetFirstDayOfWeek(ILOG.J2CsMapping.Util.Calendar.MONDAY);
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.DAY_OF_WEEK, ILOG.J2CsMapping.Util.Calendar.SUNDAY);
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.YEAR, int.Parse(split[0]));
-            ////  cal.Set(ILOG.J2CsMapping.Util.Calendar.WEEK_OF_YEAR, int.Parse(split[1]));
-            ////  return cal.GetTime();
-            ////case Org.Sdmxsource.Sdmx.Api.Constants.TIME_FORMAT.YEAR:
-            ////  formatValue = value_ren + "-12-31";
-            ////  df = new SimpleDateFormat("yyyy-MM-dd");
-            ////  break;
-            ////default:
-            ////  throw new SdmxNotImplementedException(Org.Sdmxsource.Sdmx.Api.Constants.ExceptionCode.UNSUPPORTED,
-            ////          "formatting date of type " + timeFormat);
-            ////}
-
-            ////try {
-            ////  return df.Parse(formatValue);
-            ////} catch (ParseException e) {
-            ////  throw new ArgumentException(e);
-            ////}
+        /// <summary>
+        ///     The format date.
+        /// </summary>
+        /// <param name="valueRen">
+        ///     The value ren.
+        /// </param>
+        /// <param name="startOfPeriod">
+        ///     The start of period.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="DateTime" />.
+        /// </returns>
+        private static DateTimeOffset FormatDateOffSet(string valueRen, bool startOfPeriod)
+        {
+            TimeFormat timeFormat = GetTimeFormatOfDate(valueRen);
+            return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffSet(valueRen, startOfPeriod);
         }
 
         /// <summary>
@@ -762,7 +631,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 pointer = periodicity.AddPeriod(pointer);
             }
         }
-
-        // Regular expressions 
     }
 }
