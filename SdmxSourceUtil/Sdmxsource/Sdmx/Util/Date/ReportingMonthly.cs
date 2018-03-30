@@ -135,7 +135,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return FrequencyConstants.Null;
+                return FrequencyConstants.ReportingMonth;
+            }
+        }
+        
+        /// <summary>
+        ///     Gets the format of the period for using it with int.ToString(string format,NumberFormatInfo)
+        ///     <see cref="System.Int32" />
+        ///     E.g. for monthly is "00" for quarterly is "\\Q0" (For SDMX TIme Period)
+        /// </summary>
+        public string Format
+        {
+            get
+            {
+                return SdmxFormat;
             }
         }
 

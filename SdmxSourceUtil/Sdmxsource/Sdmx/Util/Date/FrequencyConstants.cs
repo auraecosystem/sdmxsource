@@ -52,5 +52,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The weekly.
         /// </summary>
         public const char Weekly = 'W';
+
+        /// <summary>
+        /// Reporting day
+        /// </summary>
+        public const char ReportingDay = 'D';
+
+        /// <summary>
+        /// Reporting month
+        /// </summary>
+        public const char ReportingMonth = 'M';
+
+        /// <summary>
+        /// Reporting year
+        /// </summary>
+        public const char ReportingYear = 'A';
     }
 }

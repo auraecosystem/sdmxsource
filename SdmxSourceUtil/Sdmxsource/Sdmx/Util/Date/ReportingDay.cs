@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The SDMX period only format
         /// </summary>
-        private const string SdmxFormat = "00";
+        private const string SdmxFormat = "\\D000";
 
         private static readonly int _formatSize = "yyyy-Dddd".Length;
 
@@ -112,6 +112,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        ///     Gets the number of months in a period e.g. 1 for Monthly, 3 for quarterly (For SDMX TIme Period)
+        /// </summary>
+        public byte MonthsPerPeriod
+        {
+            get
+            {
+                return NumberOfMonths;
+            }
+        }
+
+        /// <summary>
         ///     Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes
@@ -119,6 +130,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             get
             {
                 return _gesmesPeriod;
+            }
+        }
+        
+        /// <summary>
+        ///     Gets the number of periods in a period e.g. 12 for monthly (For SDMX TIme Period)
+        /// </summary>
+        public short PeriodCount
+        {
+            get
+            {
+                return NumberOfPeriods;
             }
         }
 
@@ -129,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return FrequencyConstants.Null;
+                return FrequencyConstants.ReportingDay;
             }
         }
 

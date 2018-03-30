@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const short NumberOfPeriods = 0;
 
-        private static int _formatSize = 4;
+        private static readonly int _formatSize = "yyyy-A1".Length;
 
         /// <summary>
         ///     Gesmes period information
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return FrequencyConstants.Null;
+                return FrequencyConstants.ReportingYear;
             }
         }
 
@@ -207,10 +207,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             int defDay = 1;
             int defMonth = 1;
+            int defHour = 0;
+            int defMinSec = 0;
             if (!start)
             {
                 defDay = 31;
                 defMonth = 12;
+                defHour = 23;
+                defMinSec = 59;
             }
 
             var ret = new DateTimeOffset();
@@ -230,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     ret = new DateTimeOffset(
                         Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
                         defMonth, 
-                        defDay, 0, 0, 0, offset);
+                        defDay, defHour, defMinSec, defMinSec, offset);
                 }
             }
 
