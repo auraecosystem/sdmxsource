@@ -52,11 +52,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const string XMLHourPatternString = "([0-1][0-9]|2[0-3])";
 
+        private const string XMLOffsetString = "(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
+
         /// <summary>
         ///     The XML time pattern string.
         /// </summary>
         private const string XMLTimePatternString =
-            XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
+            XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(\\.[0-9]+)?" + XMLOffsetString;
 
         /// <summary>
         ///     The XML daily pattern.
