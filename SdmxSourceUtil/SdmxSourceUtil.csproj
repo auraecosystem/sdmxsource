@@ -71,6 +71,8 @@
       <Link>Properties\VersionInfo.cs</Link>
     </Compile>
     <Compile Include="Sdmxsource\Json\JsonGenerator.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingDay.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingYear.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Annual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\BasePeriodicity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\DateFormat.cs" />
@@ -81,6 +83,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\GesmesPeriod.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\EdiTimeFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\IPeriodicity.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingMonthly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Monthly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityHelper.cs" />

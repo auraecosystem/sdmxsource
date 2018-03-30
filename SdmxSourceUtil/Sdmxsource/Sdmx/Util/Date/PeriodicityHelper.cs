@@ -228,6 +228,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        /// Get the (year, period) a tuple
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period</param>
+        /// <param name="digitStart">The index of the period value in the period part</param>
+        /// <returns>The (year, period) tuple; otherwise null</returns>
+        public static Tuple<int, int> GetYearPeriod(string sdmxPeriod, int digitStart)
+        {
+            string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
+            if (dateFields.Length >= 2)
+            {
+                int period = Convert.ToInt32(dateFields[1].Substring(digitStart), CultureInfo.InvariantCulture);
+                int year = Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
+                return Tuple.Create(year, period);
+            }
+
+            return null;
+        }
+
+        /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
         /// <param name="time">
