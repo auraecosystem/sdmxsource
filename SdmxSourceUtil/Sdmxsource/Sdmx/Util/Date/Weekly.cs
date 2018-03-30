@@ -36,12 +36,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The SDMX date format
         /// </summary>
-        public const string SdmxDateTimeFormat = "{0:yyyy}-W{1}";
+        public const string SdmxDateTimeFormat = "{0:yyyy}-W{1:00}";
 
         /// <summary>
         ///     The SDMX date format with offset
         /// </summary>
-        public const string SdmxDateTimeFormatWithOffset = "{0:yyyy}-W{1}{0:zzz}";
+        public const string SdmxDateTimeFormatWithOffset = "{0:yyyy}-W{1:00}{0:zzz}";
 
         /// <summary>
         ///     When the period digit starts

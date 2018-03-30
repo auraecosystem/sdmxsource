@@ -39,6 +39,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public const string SdmxDateTimeFormat = "yyyy";
 
         /// <summary>
+        ///     The SDMX date format with offset
+        /// </summary>
+        public const string SdmxDateTimeFormatWithOffSet = "yyyyzzz";
+
+        /// <summary>
         ///     When the period digit starts
         /// </summary>
         private const byte DigitStartIndex = 0;
@@ -247,9 +252,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(SdmxDateTimeFormat, fmt);
         }
 
+        /// <inheritdoc />
         public string ToString(DateTimeOffset time)
         {
-            throw new NotImplementedException();
+            IFormatProvider fmt = CultureInfo.InvariantCulture;
+            if (time.Offset == TimeSpan.Zero)
+            {
+                return time.ToString(SdmxDateTimeFormat, fmt);
+            }
+
+            return time.ToString(SdmxDateTimeFormatWithOffSet, fmt);
         }
     }
 }

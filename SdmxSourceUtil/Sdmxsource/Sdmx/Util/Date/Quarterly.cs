@@ -160,6 +160,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertToDateTime(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart);
         }
 
+        /// <inheritdoc />
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, MonthsPerPeriod, start, DigitStart, _formatSize);
@@ -179,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
         }
 
-
+        /// <inheritdoc />
         public string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
