@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -476,9 +477,89 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return TimeFormat.Year;
             }
 
+            if (dateStr.Length < 7) 
+            {
+                throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+            }
+
+            if (dateStr.Contains('/')) 
+            {
+                // Time Range
+                var durationSeparator = dateStr.IndexOf('/');
+                if (dateStr[0] == 'P')
+                {
+                    // duration/range
+                     
+                }
+            }
+
+            var hasDash = dateStr[4] == '-';
+            if (!hasDash) 
+            {
+                throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+            }
+            var periodIndicator = dateStr[5];
+            var periodFirst = dateStr[6];
+
             if (dateStr.Length == 7)
             {
+                if (IsNumber(dateStr, 0, 4))
+                {
+                   
+                   switch(periodIndicator) 
+                   {
+                       case 'S':
+                       case 'B':
+                        if (HasDigit(periodFirst, '1', '2'))
+                        {
+                            return TimeFormat.HalfOfYear;
+                        }
 
+                        break;
+                       case 'Q':
+                         if (HasDigit(periodFirst, '1', '2', '3', '4'))
+                         {
+                            return TimeFormat.QuarterOfYear;
+                         }
+
+                        break;
+                       case 'T':
+                         if (HasDigit(periodFirst, '1', '2', '3'))
+                         {
+                            return TimeFormat.ThirdOfYear;
+                         }
+                        break;
+                       case 'W':
+                        // SDMX v2.0 W1 to W9
+                         if (HasDigit(periodFirst, '1', '2', '3', '4', '5', '6', '7', '8', '9'))
+                         {
+                            return TimeFormat.Week;
+                         }
+                         break;
+                       default:
+                        // Gregorian Year Month has no period indicator, it is rather period first
+                        if ((HasDigit(periodIndicator, '0') && HasDigit(periodFirst, '1', '2', '3', '4', '5', '6', '7', '8', '9')) ||
+                         (HasDigit(periodIndicator, '1') &&HasDigit(periodFirst, '0', '1', '2'))) 
+                        {
+                            return TimeFormat.Month;   
+                        }
+                        break;
+                   }
+                }
+                else if (dateStr.Length > )
+
+                if (_xmlSemiAnnualPattern.IsMatch(dateStr))
+                {
+                    return TimeFormat.HalfOfYear;
+                }
+                else if (_xmlQuarterlyPattern.IsMatch(dateStr))
+                {
+                     return TimeFormat.QuarterOfYear;
+                }
+                else if (_xml.IsMatch(dateStr))
+                {
+                     return TimeFormat.QuarterOfYear;
+                }
             }
             // try to get the periodicity indicator if it exists
             
@@ -630,6 +711,45 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 returnList.Add(FormatDate(pointer, format));
                 pointer = periodicity.AddPeriod(pointer);
             }
+        }
+        private static bool HasDigit(char c, params char [] digits)
+        {
+            for(int i=0; i<digits.Length; i++) 
+            {
+                if (digits[i] == c) 
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+ 
+        private static bool HasDigit(string dateStr, int index, params char [] digits)
+        {
+            var c = dateStr[index];
+            for(int i=0; i<digits.Length; i++) 
+            {
+                if (digits[i] == c) 
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        private static bool IsNumber(string dateStr, int start, int length)
+        {
+            for(int i=start; i<length; i++) 
+            {
+                var c = dateStr[i];
+                if (!Char.IsNumber(c))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }

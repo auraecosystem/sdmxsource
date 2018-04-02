@@ -112,6 +112,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start);
 
         /// <summary>
+        /// Gets a value indicating whether this is a valid period for this periodicity
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <returns>
+        ///   <c>true</c> if the specified <paramref name="sdmxPeriod"/> is valid for this pariodicity
+        /// </returns>
+        bool IsValidPeriod(string sdmxPeriod);
+
+        /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
         /// <param name="time">
