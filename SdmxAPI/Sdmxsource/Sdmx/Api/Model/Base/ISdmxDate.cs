@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
     using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
 
@@ -58,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         /// <summary>
         /// Gets the Duration, this can never be null
         /// </summary>
-        TimeSpan Duration { get; }
+        TimeDuration Duration { get; }
 
         /// <summary>
         /// Gets the date time with an ISO 8601 offset (kind of timezone)

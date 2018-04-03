@@ -56,6 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             _periodicities.Add(TimeFormatEnumType.ReportingDay, new ReportingDay());
             _periodicities.Add(TimeFormatEnumType.ReportingYear, new ReportingYear());
             _periodicities.Add(TimeFormatEnumType.ReportingMonth, new ReportingMonthly());
+            _periodicities.Add(TimeFormatEnumType.TimeRange, new TimeRangePeriodicity());
         }
 
         /// <summary>

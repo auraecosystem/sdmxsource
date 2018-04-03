@@ -92,6 +92,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingTimePeriodValues.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\SDMXGregorianPeriod.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Semester.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\TimeRangePeriodicity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Triannual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Weekly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Extension\ComponentRoleExtension.cs" />

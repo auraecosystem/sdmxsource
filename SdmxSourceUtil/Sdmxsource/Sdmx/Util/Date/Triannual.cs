@@ -179,6 +179,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, this.MonthsPerPeriod, start, this.DigitStart, _formatSize);
         }
 
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            if (sdmxPeriod.Length == 7)
+            {
+                return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.TriAnnual, "123".ToCharArray());
+            }
+
+            return false;
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>

@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
     using System.Globalization;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
@@ -239,6 +240,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return ret;
+        }
+
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            if (sdmxPeriod.Length != 4)
+            {
+                return false;
+            }
+
+            return sdmxPeriod.All(char.IsNumber);
         }
 
         /// <summary>

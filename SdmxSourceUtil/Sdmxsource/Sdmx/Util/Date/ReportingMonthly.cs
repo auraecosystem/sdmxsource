@@ -190,6 +190,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
         }
 
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            if (sdmxPeriod.Length == 8)
+            {
+                // yyyy-Mmm
+                DateTimeOffset result;
+                return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
+
+            }
+
+            if (sdmxPeriod.Length == 9 || sdmxPeriod.Length == 14)
+            {
+                // yyyy-Mmmzzz
+                DateTimeOffset result;
+                return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormatWithOffset, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
+            }
+
+            return false;
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>

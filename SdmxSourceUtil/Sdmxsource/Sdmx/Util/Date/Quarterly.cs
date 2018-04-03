@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
+    using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
@@ -178,6 +179,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, MonthsPerPeriod, start, DigitStart, _formatSize);
+        }
+
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            if (sdmxPeriod.Length == 7)
+            {
+                return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Quarterly, "1234".ToCharArray());
+            }
+
+            return false;
         }
 
         /// <summary>

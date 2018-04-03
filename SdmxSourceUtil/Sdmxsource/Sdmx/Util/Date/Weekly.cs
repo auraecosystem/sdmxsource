@@ -231,6 +231,49 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return ret;
         }
 
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            // SDMX v2.0 seems to support W1 to W9, W10 to W52 but SDMX v2.1 W01 to W52
+            if (sdmxPeriod.Length == 7)
+            {
+                // SDMX v2.0. TODO remove if normalization happens at the readers/writers
+                return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Weekly, "123456789".ToCharArray());
+            }
+            else  if (sdmxPeriod.Length >= 8)
+            {
+                // SDMX v2.1 or SDMX v2.0 for week numbers > 10
+                if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Weekly, "012345".ToCharArray()))
+                {
+                    var dayValue = sdmxPeriod.Substring(6,2);
+                    int result;
+                    if (!int.TryParse(dayValue, NumberStyles.None, CultureInfo.InvariantCulture, out result))
+                    {
+                        return false;
+                    }
+
+                    if (result > 53 || result < 1)
+                    {
+                        return false;
+                    }
+
+                    if (sdmxPeriod.Length > 8)
+                    {
+                        // we have timezone ?
+                        return PeriodicityHelper.GetTimeSpan(sdmxPeriod, 8) != TimeSpan.MinValue;
+                    }
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation

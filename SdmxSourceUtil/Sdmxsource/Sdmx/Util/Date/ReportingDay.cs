@@ -234,6 +234,43 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return ret;
         }
 
+        /// <inheritdoc />
+        public bool IsValidPeriod(string sdmxPeriod)
+        {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
+            if (sdmxPeriod.Length >= 9)
+            {
+                if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.ReportingDay, "0123".ToCharArray()))
+                {
+                    var dayValue = sdmxPeriod.Substring(6,3);
+                    int result;
+                    if (!int.TryParse(dayValue, NumberStyles.None, CultureInfo.InvariantCulture, out result))
+                    {
+                        return false;
+                    }
+
+                    if (result > 365 || result < 1)
+                    {
+                        return false;
+                    }
+
+                    if (sdmxPeriod.Length > 9)
+                    {
+                        // we have timezone ?
+                        return PeriodicityHelper.GetTimeSpan(sdmxPeriod, 9) != TimeSpan.MinValue;
+                    }
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>

@@ -24,7 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
-    using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -50,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private readonly TimeFormat _timeFormat;
 
-        private TimeSpan _duration;
+        private TimeDuration _duration;
 
         /// <summary>
         /// Date with offset
@@ -124,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
 
                 // TODO DateUtil support for DateTimeOffset
-                this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
+                this._dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);
 
             }
             else if (dateInSdmx is DateTime)
@@ -147,9 +146,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             this._date = DateUtil.FormatDate(startOrEndDate, isStartDate);
-            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
+            this._dateWithOffset = DateUtil.FormatDateWithOffSet(startOrEndDate, isStartDate);
             this._timeFormat = TimeFormat.TimeRange;
-            this._duration = XmlConvert.ToTimeSpan(isoDuration);
+            this._duration = TimeDuration.Parse(isoDuration);
         }
 
         /// <summary>
@@ -188,13 +187,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// The Duration of the SDMX Date
         /// </summary>
-        public TimeSpan Duration
+        public TimeDuration Duration
         {
             get
             {
-                if (this._duration == TimeSpan.Zero && this._timeFormat.IsoDuration != null)
+                if (this._duration.AsTimeSpan() == TimeSpan.Zero && this._timeFormat.IsoDuration != null)
                 {
-                    this._duration = XmlConvert.ToTimeSpan(this._timeFormat.IsoDuration);
+                    this._duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
                 }
 
                 return this._duration;

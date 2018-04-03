@@ -272,5 +272,65 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             return string.Format(fmt, PrefixFormatStringWithOffset, time, prefix, ((time.Month - 1) / months) + 1);
         }
+
+        public static bool HasValidYearIndicator(string sdmxPeriod, char periodIndicator, params char [] digits)
+        {
+            return sdmxPeriod.Length >= 7 && HasYear(sdmxPeriod) && HasDash(sdmxPeriod) && sdmxPeriod[5] == periodIndicator && HasDigit(sdmxPeriod[6], digits);
+        }
+
+        /// <summary>
+        /// Checks if if the specified <paramref name="dateString"/> starts with a year
+        /// </summary>
+        /// <param name="dateString">The SDMX period</param>
+        /// <returns><c>true</c> if it has a year; <c>false</c> otherwise.</returns>
+        public static bool HasYear(string dateString)
+        {
+            return IsNumber(dateString, 0, 4);
+        }
+
+        public static bool HasDash(string dateStr)
+        {
+            return dateStr.Length > 4 && dateStr[4] == '-';
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the <paramref name="c"/> is one of the <paramref name="digits"/>
+        /// </summary>
+        /// <param name="c">The character</param>
+        /// <param name="digits">The digits</param>
+        /// <returns></returns>
+        public static bool HasDigit(char c, params char [] digits)
+        {
+            for(int i=0; i<digits.Length; i++) 
+            {
+                if (digits[i] == c) 
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+      
+        /// <summary>
+        /// Gets a value indicating whether the <paramref name="dateStr"/> is numbers from <paramref name="start"/> up to <paramref name="length"/>
+        /// </summary>
+        /// <param name="dateStr"></param>
+        /// <param name="start"></param>
+        /// <param name="length"></param>
+        /// <returns></returns>
+        public static bool IsNumber(string dateStr, int start, int length)
+        {
+            for(int i=start; i<length; i++) 
+            {
+                var c = dateStr[i];
+                if (!char.IsNumber(c))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
     }
 }

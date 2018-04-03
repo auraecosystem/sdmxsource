@@ -54,6 +54,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.XML" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\VersionInfo.cs">
@@ -223,6 +224,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ServiceRetrievalManagerConstants.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Webservice\IRESTStructureQueryManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Validation\IDataValidationManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Base\TimeDuration.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IAnnotableSuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IAnnotationSuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IComponentSuperObject.cs" />
