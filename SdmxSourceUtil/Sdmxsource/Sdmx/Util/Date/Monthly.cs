@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             return PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
         }
@@ -231,7 +231,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(SdmxDateTimeFormat, fmt);
         }
 
-        public string ToString(DateTimeOffset time)
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
+        public override string ToString(DateTimeOffset time)
         {
             // Try to maintain compatibility, do not add 'Z'
             if (time.Offset == TimeSpan.Zero)

@@ -143,5 +143,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time Period
         /// </returns>
         string ToString(DateTimeOffset time);
+
+        /// <summary>
+        /// Converts the specified period to a Date Time with duration.
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <returns>The <see cref="DateTimeOffsetDuration"/>.</returns>
+        DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod);
+
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <param name="dateDuration">Duration of the date.</param>
+        /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
+        string ToString(DateTimeOffsetDuration dateDuration);
     }
 }

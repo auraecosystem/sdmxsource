@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             return PeriodicityHelper.ConvertToDateTimeOffSet(sdmxPeriod, MonthsPerPeriod, start, DigitStart, _formatSize);
         }
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public string ToString(DateTimeOffset time)
+        public override string ToString(DateTimeOffset time)
         {
             return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
         }

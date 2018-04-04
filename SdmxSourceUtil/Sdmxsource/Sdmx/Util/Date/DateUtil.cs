@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -458,6 +459,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        /// Return an SDMX-ML formatted time period, based on the time format supplied.
+        /// </summary>
+        /// <param name="dateOffsetDuration">Duration of the date offset.</param>
+        /// <param name="timeFormat">The time format.</param>
+        /// <returns>The date in SDMX-ML <c>TimePeriodType</c> format.</returns>
+        public static string FormatDate(DateTimeOffsetDuration dateOffsetDuration, TimeFormat timeFormat)
+        {
+            IPeriodicity periodicity = PeriodicityFactory.Create(timeFormat);
+            return periodicity.ToString(dateOffsetDuration);
+        }
+
+        /// <summary>
+        ///   Return an SDMX-ML formatted time period, based on the duration supplied.
+        /// </summary>
+        /// <param name="dateOffsetDuration">Duration of the date offset.</param>
+        /// <returns>
+        ///     The date in SDMX-ML <c>TimePeriodType</c> format.
+        /// </returns>
+        public static string FormatDate(DateTimeOffsetDuration dateOffsetDuration)
+        {
+            var isoDuration = dateOffsetDuration.Duration.ToString();
+            var timeFormat = TimeFormat.Values.FirstOrDefault(x => isoDuration.Equals(x.IsoDuration));
+            if (timeFormat == null)
+            {
+                timeFormat = TimeFormat.TimeRange;
+            }
+
+            return FormatDate(dateOffsetDuration, timeFormat);
+        }
+
+        /// <summary>
         ///     Return an SDMX-ML formatted time period, based on the frequency supplied. The value
         ///     returned from this method will be determined based on the frequency and the date value
         ///     supplied as follows:
@@ -484,6 +516,76 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             IPeriodicity periodicity = PeriodicityFactory.Create(format);
             return periodicity.ToString(date);
+        }
+        /// <summary>
+        /// Formats a SDMX Period as <see cref="DateTimeOffsetDuration" />.
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
+        public static DateTimeOffsetDuration FormatDateOffSetDuration(string sdmxPeriod)
+        {
+            TimeFormat timeFormat = GetTimeFormatOfDate(sdmxPeriod);
+            return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffsetDuration(sdmxPeriod);
+        }
+
+        /// <summary>
+        /// Normalizes the time range.
+        /// </summary>
+        /// <param name="endTime">The end time.</param>
+        /// <param name="duration">The duration.</param>
+        /// <returns>Org.Sdmxsource.Sdmx.Util.Date.DateTimeOffsetDuration.</returns>
+        public static DateTimeOffsetDuration NormalizeTimeRange(DateTimeOffset endTime, TimeDuration duration)
+        {
+            var startDate = endTime
+                .AddYears(-duration.Years)
+                .AddMonths(-duration.Months)
+                .AddDays(-duration.Days)
+                .AddHours(-duration.Hours)
+                .AddMinutes(-duration.Minutes)
+                .AddSeconds(-duration.Seconds)
+                .AddMilliseconds(-duration.Milliseconds);
+            return new DateTimeOffsetDuration(startDate, duration);
+        }
+
+        public static DateTimeOffsetDuration NormalizeTimeRange(DateTimeOffset startDate, DateTimeOffset endTime)
+        {
+            var diff = endTime - startDate;
+            return new DateTimeOffsetDuration(startDate, new TimeDuration(0, 0, diff));
+        }
+
+        public static DateTimeOffsetDuration NormalizeTimeRange(string timeRange)
+        {
+            if (string.IsNullOrWhiteSpace(timeRange))
+            {
+                throw new ArgumentException("This cannot be null or empty", nameof(timeRange));
+            }
+
+            var index = timeRange.IndexOf('/');
+            if (index == -1)
+            {
+                throw new SdmxSemmanticException("Provided time range doesn't appear to be valid. There is no '/'");
+            }
+
+            IPeriodicity timeRangePeriodicity = PeriodicityFactory.Create(TimeFormat.TimeRange);
+            if (timeRangePeriodicity.IsValidPeriod(timeRange))
+            {
+                return timeRangePeriodicity.ToDateTimeOffsetDuration(timeRange);
+            }
+            
+            // We check for either Pduration/endDate or startDate/endDate
+            var dateTime = PeriodicityFactory.Create(TimeFormat.DateTime);
+
+            var endDateVal = timeRange.Substring(index + 1);
+            var endDate = dateTime.ToDateTimeOffSet(endDateVal, false);
+            if (timeRange[0] == 'P')
+            {
+                var isoDuration = timeRange.Substring(0, index);
+                var duration = TimeDuration.Parse(isoDuration);
+                return NormalizeTimeRange(endDate, duration);
+            }
+
+            var startDate = timeRange.Substring(0, index);
+
         }
 
         /// <summary>

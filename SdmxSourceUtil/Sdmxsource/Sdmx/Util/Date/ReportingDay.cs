@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             var ret = new DateTimeOffset();
             if (!string.IsNullOrEmpty(sdmxPeriod))
@@ -287,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public string ToString(DateTimeOffset time)
+        public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             // Try to maintain compatibility, do not add 'Z'

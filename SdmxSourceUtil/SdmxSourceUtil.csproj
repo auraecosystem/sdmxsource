@@ -71,6 +71,7 @@
       <Link>Properties\VersionInfo.cs</Link>
     </Compile>
     <Compile Include="Sdmxsource\Json\JsonGenerator.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateTimeOffsetDuration.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingDay.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingYear.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Annual.cs" />

@@ -5,6 +5,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System.Globalization;
     using System.Xml;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
     /// Periodicity for time range
@@ -15,6 +16,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// The minimum size of the start date
         /// </summary>
         private static readonly int _minStartSize = "yyyy-MM-dd".Length;
+
+        private static readonly string[] _formats = {"o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Hourly.SdmxDateTimeFormatZ, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
 
         /// <inheritdoc />
         public byte DigitStart
@@ -79,42 +82,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public bool IsValidPeriod(string sdmxPeriod)
         {
-            var durationSeparator = sdmxPeriod.IndexOf('/');
-            if (durationSeparator >= _minStartSize)
-            {
-                // Time Range
-                var durationStart = sdmxPeriod.IndexOf('P');
-                if (durationStart == durationSeparator + 1)
-                {
-                    var isoStartDate = sdmxPeriod.Substring(0, durationSeparator);
-                    string[] formats = {"o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
-                    DateTimeOffset ret;
-                    if (!DateTimeOffset.TryParseExact(isoStartDate, formats, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ret))
-                    {
-                        return false;
-                    }
-
-                    var isoDuration = sdmxPeriod.Substring(durationStart);
-                    
-                    return TimeDuration.Check(isoDuration);
-
-                }
-
-            }
-
-            return false;
+           return ToDateTimeOffsetDuration(sdmxPeriod) != null;
         }
 
         /// <inheritdoc />
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            throw new NotImplementedException();
+            return ToDateTimeOffSet(sdmxPeriod, start).DateTime;
         }
 
         /// <inheritdoc />
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            throw new NotImplementedException();
+            var dateDuration = ToDateTimeOffsetDuration(sdmxPeriod);
+            if (dateDuration != null)
+            {
+                return dateDuration.Date;
+            }
+
+            throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, sdmxPeriod);
         }
 
         /// <inheritdoc />
@@ -127,6 +113,58 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public string ToString(DateTimeOffset time)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Converts the specified period to a Date Time with duration.
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
+        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod)
+        {
+            var durationSeparator = sdmxPeriod.IndexOf('/');
+            if (durationSeparator >= _minStartSize)
+            {
+                // Time Range
+                var durationStart = sdmxPeriod.IndexOf('P');
+                if (durationStart == durationSeparator + 1)
+                {
+                    var isoStartDate = sdmxPeriod.Substring(0, durationSeparator);
+                    DateTimeOffset ret;
+                    if (!DateTimeOffset.TryParseExact(isoStartDate, _formats, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ret))
+                    {
+                        return null;
+                    }
+
+                    var isoDuration = sdmxPeriod.Substring(durationStart);
+
+                    if (!TimeDuration.Check(isoDuration))
+                    {
+                        return null;
+                    }
+
+                    return new DateTimeOffsetDuration(ret, TimeDuration.Parse(isoDuration));
+                }
+            }
+
+            return null;
+        }
+
+        /// <inheritdoc />
+        public string ToString(DateTimeOffsetDuration dateDuration)
+        {
+            if (dateDuration == null)
+            {
+                throw new ArgumentNullException(nameof(dateDuration));
+            }
+
+            // There is no way to detect if there is time or not
+            if (dateDuration.Date.Offset == TimeSpan.Zero && dateDuration.Date.TimeOfDay == TimeSpan.Zero)
+            {
+                return string.Format(CultureInfo.InvariantCulture, "{0:s}/{1}", dateDuration.Date, dateDuration.Duration);
+            }
+
+            return string.Format(CultureInfo.InvariantCulture, "{0:" + Hourly.SdmxDateTimeFormatOffset + "}/{1}", dateDuration.Date, dateDuration.Duration);
         }
     }
 }

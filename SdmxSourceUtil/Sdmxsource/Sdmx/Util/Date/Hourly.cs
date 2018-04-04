@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             return DateTimeOffset.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
         }
@@ -271,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public string ToString(DateTimeOffset time)
+        public override string ToString(DateTimeOffset time)
         {
             return time.ToString(SdmxDateTimeFormatOffset, CultureInfo.InvariantCulture);
         }

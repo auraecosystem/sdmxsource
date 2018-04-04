@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BasePeriodicity.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,9 +23,11 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
+    using System;
     using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
     ///     The base periodicity class.
@@ -73,6 +75,67 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 return _calendar;
             }
+        }
+
+        /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
+        public abstract DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start);
+        
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
+        public abstract string ToString(DateTimeOffset time);
+
+        /// <summary>
+        /// Converts the specified period to a Date Time with duration.
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
+        public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod)
+        {
+            if (string.IsNullOrEmpty(this._timeFormat.IsoDuration))
+            {
+                return null;
+            }
+
+            var duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
+            var date = ToDateTimeOffSet(sdmxPeriod, true);
+            return new DateTimeOffsetDuration(date, duration);
+        }
+
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <param name="dateDuration">Duration of the date.</param>
+        /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
+        public string ToString(DateTimeOffsetDuration dateDuration)
+        {
+            if (!string.IsNullOrEmpty(this._timeFormat.IsoDuration))
+            {
+                if (dateDuration.Duration.ToString().Equals(this._timeFormat.IsoDuration))
+                {
+                    return ToString(dateDuration.Date);
+                }
+            }
+
+            throw new SdmxNotImplementedException("Periodicity is not a Time Range, the duration must match the time formats duration");
         }
     }
 }

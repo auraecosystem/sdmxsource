@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
+        public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             int defDay = 1;
             int defMonth = 1;
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <inheritdoc />
-        public string ToString(DateTimeOffset time)
+        public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             if (time.Offset == TimeSpan.Zero)
