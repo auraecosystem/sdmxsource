@@ -44,6 +44,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public const string SdmxDateTimeFormatOffset =  SdmxDateTimeFormat + "zzz";
 
         /// <summary>
+        /// The SDMX date time format with a Z
+        /// </summary>
+        public const string SdmxDateTimeFormatZ =  SdmxDateTimeFormat + "Z";
+
+        /// <summary>
         ///     The SDMX just hour format
         /// </summary>
         public const string SdmxHourDateTimeFormat = "yyyy-MM-dd'T'HH";
@@ -212,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 // yyyy-mm-ddThh:mm:ss
                 DateTimeOffset result;
-                return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
+                return DateTimeOffset.TryParseExact(sdmxPeriod, new string[] { "s", SdmxDateTimeFormat }, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
 
             }
 
@@ -220,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 // yyyy-mm-ddThh:mm:sszzz
                 DateTimeOffset result;
-                return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormatOffset, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
+                return DateTimeOffset.TryParseExact(sdmxPeriod, new string[] { "u", "o", SdmxDateTimeFormatOffset, SdmxDateTimeFormatZ }, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
             }
 
             return false;
