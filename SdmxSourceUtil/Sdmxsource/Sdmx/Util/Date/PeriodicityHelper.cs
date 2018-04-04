@@ -163,9 +163,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return ret;
         }
 
+        /// <summary>
+        /// Gets the timezone offset (ISO 8601 compatible)
+        /// </summary>
+        /// <param name="sdmxPeriod">The SDMX period.</param>
+        /// <param name="formatSizeWithoutOffset">The format size without offset.</param>
+        /// <returns>The offset.</returns>
         public static TimeSpan GetTimeSpan(string sdmxPeriod, int formatSizeWithoutOffset)
         {
-            TimeSpan offset = TimeSpan.Zero;
+            TimeSpan offset = TimeSpan.MinValue;
             var inputOffset = sdmxPeriod.Substring(formatSizeWithoutOffset);
             DateTimeOffset withOffset;
             if (DateTimeOffset.TryParseExact(inputOffset, "zzz", CultureInfo.InvariantCulture, DateTimeStyles.None, out withOffset))

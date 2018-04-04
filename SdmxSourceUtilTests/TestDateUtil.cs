@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace SdmxSourceUtilTests
 {
+    using System;
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -70,8 +71,7 @@ namespace SdmxSourceUtilTests
         [TestCase("2004-02-30", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-09-31", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-08-32", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
-
-        //// no validation takes place here[TestCase("2003-02-29", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2003-02-29", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2012-02-29T24:00:00", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2012-02-29 13:00:00", TimeFormatEnumType.Null, ExpectedException = typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-Q2", TimeFormatEnumType.QuarterOfYear)]
@@ -90,8 +90,6 @@ namespace SdmxSourceUtilTests
         [TestCase("2004-W52", TimeFormatEnumType.Week)]
         [TestCase("2004-W53", TimeFormatEnumType.Week)]
         [TestCase("2003-W53", TimeFormatEnumType.Week)]
-
-        //// TODO support 3rd of year.
         [TestCase("2003-T1", TimeFormatEnumType.ThirdOfYear)]
         [TestCase("2003-T2", TimeFormatEnumType.ThirdOfYear)]
         [TestCase("2003-T3", TimeFormatEnumType.ThirdOfYear)]
@@ -149,6 +147,81 @@ namespace SdmxSourceUtilTests
             var timeFormatOfDate = DateUtil.GetTimeFormatOfDate(dateStr);
             Assert.NotNull(timeFormatOfDate);
             Assert.AreEqual(timeFormat, timeFormatOfDate.EnumType);
+        }
+
+        [TestCase("P1Y", 1, 0, 0, 0, 0, 0, 0)]
+        [TestCase("P9Y", 9, 0, 0, 0, 0, 0, 0)]
+        [TestCase("P9YT3M", 9, 0, 0, 0, 3, 0, 0)]
+        [TestCase("P9Y3M", 9, 3, 0, 0, 0, 0, 0)]
+        [TestCase("P3M", 0, 3, 0, 0, 0, 0, 0)]
+        [TestCase("P3M7D", 0, 3, 7, 0, 0, 0, 0)]
+        [TestCase("P1Y7D", 1, 0, 7, 0, 0, 0, 0)]
+        [TestCase("PT12H30M", 0, 0, 0, 12, 30, 0, 0)]
+        [TestCase("P1YT12H30M", 1, 0, 0, 12, 30, 0, 0)]
+        [TestCase("P1Y1M1DT12H30M", 1, 1, 1, 12, 30, 0, 0)]
+        [TestCase("P1Y1M1DT12H30M20.4S", 1, 1, 1, 12, 30, 20, 400)]
+        public void ShouldParseValidDuration(string isoDuration, int years, int months, int days, int hours, int minutes, int seconds,  int milliseconds)
+        {
+            var duration = TimeDuration.Parse(isoDuration);
+            Assert.That(duration.Years, Is.EqualTo(years));
+            Assert.That(duration.Months, Is.EqualTo(months));
+            Assert.That(duration.Days, Is.EqualTo(days));
+            Assert.That(duration.Hours, Is.EqualTo(hours));
+            Assert.That(duration.Minutes, Is.EqualTo(minutes));
+            Assert.That(duration.Seconds, Is.EqualTo(seconds));
+            Assert.That(duration.Milliseconds, Is.EqualTo(milliseconds));
+        }
+
+        [TestCase("P1Y", true)]
+        [TestCase("P9Y", true)]
+        [TestCase("P9YT3M", true)]
+        [TestCase("P9Y3M", true)]
+        [TestCase("P3M", true)]
+        [TestCase("P3M7D", true)]
+        [TestCase("P1Y7D", true)]
+        [TestCase("PT12H30M", true)]
+        [TestCase("P1YT12H30M", true)]
+        [TestCase("P1Y1M1DT12H30M", true)]
+        [TestCase("P1Y1M1DT12H30M20.4S", true)]
+        [TestCase("-P1Y", false)]
+        [TestCase("P-9Y", false)]
+        [TestCase("PT3M1Y", false)]
+        [TestCase("P3M3Y", false)]
+        [TestCase("PM3M", false)]
+        [TestCase("P3MM", false)]
+        [TestCase("PM3", false)]
+        [TestCase("P3", false)]
+        [TestCase("P7DT3", false)]
+        [TestCase("PT12H30M1Y", false)]
+        [TestCase("PT12H30M1D", false)]
+        [TestCase("P12H30M", false)]
+        [TestCase("P", false)]
+        [TestCase("P1M1Y", false)]
+        [TestCase("P1Y1.1M1DT12H30M20.4S", false)]
+        public void ShouldTimeDurationCheck(string isoDuration, bool isValid)
+        {
+            var check = TimeDuration.Check(isoDuration);
+            Assert.That(check, Is.EqualTo(isValid));
+        }
+
+        [TestCase("-P1Y")]
+        [TestCase("P-9Y")]
+        [TestCase("PT3M1Y")]
+        [TestCase("P3M3Y")]
+        [TestCase("PM3M")]
+        [TestCase("P3MM")]
+        [TestCase("PM3")]
+        [TestCase("P3")]
+        [TestCase("P7DT3")]
+        [TestCase("PT12H30M1Y")]
+        [TestCase("PT12H30M1D")]
+        [TestCase("P12H30M")]
+        [TestCase("P")]
+        [TestCase("P1M1Y")]
+        [TestCase("P1Y1.1M1DT12H30M20.4S")]
+        public void ShouldThrowTimeDuration(string isoDuration)
+        {
+            Assert.Throws<FormatException>(() => TimeDuration.Parse(isoDuration));
         }
     }
 }

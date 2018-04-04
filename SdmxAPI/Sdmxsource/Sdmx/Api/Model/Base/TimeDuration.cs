@@ -52,6 +52,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         private readonly TimeSpan _daysToSeconds;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TimeDuration"/> struct.
+        /// </summary>
+        /// <param name="years">The years.</param>
+        /// <param name="months">The months.</param>
+        /// <param name="daysToSeconds">The days to seconds.</param>
         public TimeDuration(int years, int months, TimeSpan daysToSeconds)
             : this()
         {
@@ -144,7 +150,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The <see cref="TimeDuration"/></returns>
         public static bool Check(string isoDuration)
         {
-            
             if (string.IsNullOrWhiteSpace(isoDuration))
             {
                 return false;
@@ -181,7 +186,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                         else
                         {
                             var pair = GetDesignatorValuePair(pointer);
-                            SetDesignatorValues(validOrder, pair, designatorValues);
+                            if (pair.Key == default(char))
+                            {
+                                return false;
+                            }
+
+                            if (!SetDesignatorValues(validOrder, pair, designatorValues))
+                            {
+                                return false;
+                            }
                         }
                     }
 
@@ -194,10 +207,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 }
             }
 
-            throw new FormatException("Cannot parse provided duration. It must start with 'P' and Negative are not supported.");
+            return false;
         }
 
-        private static void SetDesignatorValues(Queue<char> validOrder, KeyValuePair<char, int> pair, List<KeyValuePair<char, int>> designatorValues)
+        /// <summary>
+        /// Sets the designator values.
+        /// </summary>
+        /// <param name="validOrder">The valid order.</param>
+        /// <param name="pair">The pair.</param>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <returns><c>true</c> if there is valid designator, <c>false</c> otherwise.</returns>
+        private static bool SetDesignatorValues(Queue<char> validOrder, KeyValuePair<char, int> pair, List<KeyValuePair<char, int>> designatorValues)
         {
             while (validOrder.Count > 0)
             {
@@ -205,9 +225,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 if (current == pair.Key)
                 {
                     designatorValues.Add(pair);
-                    return;
+                    return true;
                 }
             }
+
+            return false;
         }
 
         /// <summary>
@@ -217,7 +239,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The <see cref="TimeDuration"/></returns>
         public static TimeDuration Parse(string isoDuration)
         {
-            
             if (isoDuration == null)
             {
                 throw new ArgumentNullException("isoDuration");
@@ -247,17 +268,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                         else
                         {
                             var pair = GetDesignatorValuePair(pointer);
-                            while (validOrder.Count > 0)
+                            if (pair.Key == default(char))
                             {
-                                var current = validOrder.Dequeue();
-                                if (current == pair.Key)
-                                {
-                                    designatorValues.Add(pair);
-                                }
-                                else
-                                {
-                                    throw new FormatException("Unexpected designator " + pair.Key);
-                                }
+                                throw new FormatException("Invalid Duration, missing designator");
+                            }
+
+                            if (!SetDesignatorValues(validOrder, pair, designatorValues))
+                            {
+                                throw new FormatException("Unexpected designator");
                             }
                         }
                     }
@@ -309,6 +327,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Determines whether the specified <see cref="TimeDuration" /> is equal to this instance.
+        /// </summary>
+        /// <param name="other">Another object to compare to</param>
+        /// <returns><c>true</c> if the specified <see cref="TimeDuration" /> is equal to this instance; otherwise, <c>false</c>.</returns>
         public bool Equals(TimeDuration other)
         {
             return this._years == other._years && this._months == other._months && this._daysToSeconds.Equals(other._daysToSeconds);
@@ -334,21 +357,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// 
+        /// Implements the == operator.
         /// </summary>
-        /// <param name="left"></param>
-        /// <param name="right"></param>
-        /// <returns></returns>
+        /// <param name="left">The left.</param>
+        /// <param name="right">The right.</param>
+        /// <returns>The result of the operator.</returns>
         public static bool operator ==(TimeDuration left, TimeDuration right)
         {
             return left.Equals(right);
         }
 
+        /// <summary>
+        /// Implements the != operator.
+        /// </summary>
+        /// <param name="left">The left.</param>
+        /// <param name="right">The right.</param>
+        /// <returns>The result of the operator.</returns>
         public static bool operator !=(TimeDuration left, TimeDuration right)
         {
             return !left.Equals(right);
         }
 
+        /// <summary>
+        /// Builds the duration of the time.
+        /// </summary>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <param name="timeSpan">The time span.</param>
+        /// <returns>TimeDuration.</returns>
         private static TimeDuration BuildTimeDuration(List<KeyValuePair<char, int>> designatorValues, TimeSpan timeSpan)
         {
             var years = GetYears(designatorValues);
@@ -358,9 +393,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return new TimeDuration(years, months, timeSpanWithDays);
         }
 
+        /// <summary>
+        /// Gets the day span.
+        /// </summary>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <returns>TimeSpan.</returns>
         private static TimeSpan GetDaySpan(List<KeyValuePair<char, int>> designatorValues)
         {
-            var days = designatorValues.FirstOrDefault(x => x.Key == 'D').Value;
+            var days = designatorValues.Find(x => x.Key == 'D').Value;
             if (days > 0)
             {
                 var daySpan = new TimeSpan(days, 0, 0, 0);
@@ -370,31 +410,50 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return TimeSpan.Zero;
         }
 
+        /// <summary>
+        /// Gets the months.
+        /// </summary>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <returns>System.Int32.</returns>
         private static int GetMonths(List<KeyValuePair<char, int>> designatorValues)
         {
-            return designatorValues.FirstOrDefault(x => x.Key == 'M').Value;
+            return designatorValues.Find(x => x.Key == 'M').Value;
         }
 
+        /// <summary>
+        /// Gets the years.
+        /// </summary>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <returns>System.Int32.</returns>
         private static int GetYears(List<KeyValuePair<char, int>> designatorValues)
         {
-            return designatorValues.FirstOrDefault(x => x.Key == 'Y').Value;
+            return designatorValues.Find(x => x.Key == 'Y').Value;
         }
 
+        /// <summary>
+        /// Gets the designator value pair.
+        /// </summary>
+        /// <param name="pointer">The pointer.</param>
+        /// <returns>The ISO 8601 duration designator and value.</returns>
         private static KeyValuePair<char, int> GetDesignatorValuePair(CharEnumerator pointer)
         {
             var numberBuffer = new StringBuilder();
-            // get number
             while (char.IsNumber(pointer.Current))
             {
                 numberBuffer.Append(pointer.Current);
                 if (!pointer.MoveNext())
                 {
-                    throw new FormatException("Invalid Duration, missing designator");
+                    return default(KeyValuePair<char, int>);
                 }
             }
 
-            var number = int.Parse(numberBuffer.ToString(), NumberStyles.None, CultureInfo.InvariantCulture);
-            return new KeyValuePair<char, int>(pointer.Current, number);
+            int number;
+            if (int.TryParse(numberBuffer.ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out number))
+            {
+                return new KeyValuePair<char, int>(pointer.Current, number);
+            }
+
+            return default(KeyValuePair<char, int>);
         }
     }
 }

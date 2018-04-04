@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------
 // <copyright file="TimeFormat.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2016 by the European Union. 
+//   Copyright (c) 2012, 2016 by the European Union.
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
@@ -40,32 +40,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0, 
+        Null = 0,
 
         /// <summary>
-        ///  The Gregorian year (yyyy). 
+        ///  The Gregorian year (yyyy).
         /// </summary>
-        Year, 
+        Year,
 
         /// <summary>
         ///   The SDMX v2.0 half of year (yyyy-Bs) and SDMX v2.1 Reporting semester (yyyy-Ss).
         /// </summary>
-        HalfOfYear, 
+        HalfOfYear,
 
         /// <summary>
         ///   The SDMX v2.0 third of year and SDMX v2.1 Reporting trimester (yyyy-Tt).
         /// </summary>
-        ThirdOfYear, 
+        ThirdOfYear,
 
         /// <summary>
         ///   The SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter (yyyy-Qq).
         /// </summary>
-        QuarterOfYear, 
+        QuarterOfYear,
 
         /// <summary>
         ///   The Gregorian year month (yyyy-mm).
         /// </summary>
-        Month, 
+        Month,
 
         /// <summary>
         /// The SDMX v2.1 Reporting month (yyyy-Mmm)
@@ -84,24 +84,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         /// <summary>
         /// The SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
-        /// See also ISO 8601 Time intervals and duration. Only a subset is supported.  
+        /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         TimeRange,
- 
-        /// <summary>
-        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
-        /// </summary>
-        Week, 
 
         /// <summary>
         ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
         /// </summary>
-        Date, 
+        Week,
+
+        /// <summary>
+        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        /// </summary>
+        Date,
 
         /// <summary>
         ///     The hour.
         /// </summary>
-        Hour, 
+        Hour,
 
         /// <summary>
         ///     The date time (ISO 8601 date time).
@@ -118,9 +118,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The _instances.
         /// </summary>
         private static readonly Dictionary<TimeFormatEnumType, TimeFormat> _instances;
-        
+       
         /// <summary>
-        ///  The Gregorian year (yyyy). 
+        ///  The Gregorian year (yyyy).
         /// </summary>
         private static readonly TimeFormat _year;
 
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         /// <summary>
         ///   The Gregorian year month (yyyy-mm).
-        /// </summary> 
+        /// </summary>
         private static readonly TimeFormat _month;
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         /// <summary>
         /// The SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
-        /// See also ISO 8601 Time intervals and duration. Only a subset is supported.  
+        /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         private static readonly TimeFormat _timeRange;
 
@@ -318,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the time format for gregorian date (yyyy-mm-dd). Distinct Point: date-time (YYYY-MM-DDThh:mm:ss) 
+        ///     Gets the time format for gregorian date (yyyy-mm-dd). Distinct Point: date-time (YYYY-MM-DDThh:mm:ss)
         /// </summary>
         public static TimeFormat Date
         {
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         /// <summary>
         /// Gets the time format for SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
-        /// See also ISO 8601 Time intervals and duration. Only a subset is supported.  
+        /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         public static TimeFormat TimeRange
         {

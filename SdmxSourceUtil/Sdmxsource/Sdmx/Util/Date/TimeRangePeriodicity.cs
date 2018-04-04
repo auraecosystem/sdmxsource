@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 if (durationStart == durationSeparator + 1)
                 {
                     var isoStartDate = sdmxPeriod.Substring(0, durationSeparator);
-                    string[] formats = new [] {"o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
+                    string[] formats = {"o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
                     DateTimeOffset ret;
                     if (!DateTimeOffset.TryParseExact(isoStartDate, formats, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ret))
                     {
