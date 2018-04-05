@@ -393,6 +393,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         
                         ProcessNameableMutableObject((JObject)item, itemMutable);
 
+                        var conceptMutableObject = itemMutable as IConceptMutableObject;
+
+                        if (conceptMutableObject != null)
+                        {
+                            ProcessConceptSpecific((JObject)item, conceptMutableObject);
+                        }
+
                         var hierarchicalItemMutable = itemMutable as IHierarchicalItemMutableObject<T>;
 
                         if (item[type] != null && hierarchicalItemMutable != null)
@@ -404,6 +411,120 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                 }
             }
+        }
+
+        private void ProcessConceptSpecific(JObject conceptData, IConceptMutableObject conceptMutableObject)
+        {
+            if(conceptData != null && conceptMutableObject != null)
+            {
+                var coreRepresentation = conceptData["coreRepresentation"];
+                if (coreRepresentation != null)
+                {
+                    conceptMutableObject.CoreRepresentation = new RepresentationMutableCore();
+                    if(coreRepresentation["enumeration"] != null)
+                    {
+                        conceptMutableObject.CoreRepresentation.Representation = new StructureReferenceImpl(coreRepresentation.Value<string>("enumeration"));
+                    }
+
+                    if (coreRepresentation["textFormat"] != null)
+                    {
+                        conceptMutableObject.CoreRepresentation.TextFormat = new TextFormatMutableCore();
+                        ProcessTextFormat((JObject)coreRepresentation["textFormat"], conceptMutableObject.CoreRepresentation.TextFormat);
+                    }
+                }
+
+                if (conceptData["isoConceptReference"] != null)
+                {
+                    conceptMutableObject.IsoConceptReference = new StructureReferenceImpl(conceptData.Value<string>("isoConceptReference"));
+                }
+            }
+        }
+
+        private void ProcessTextFormat(JObject textFormatData, ITextFormatMutableObject textFormatMutableObject)
+        {
+            if (textFormatData != null && textFormatMutableObject != null)
+            {
+                if (textFormatData["textType"] != null)
+                {
+                    //todo: Manage Exception about parsing the Enum
+                    textFormatMutableObject.TextType = TextType.GetFromEnum((TextEnumType)Enum.Parse(typeof(TextEnumType), textFormatData.Value<string>("textType")));
+                }
+
+                if (textFormatData["decimals"] != null)
+                {
+                    textFormatMutableObject.Decimals = textFormatData.Value<long?>("decimals");
+                }
+
+                if (textFormatData["startValue"] != null)
+                {
+                    textFormatMutableObject.StartValue = textFormatData.Value<decimal?>("startValue");
+                }
+
+                if (textFormatData["endValue"] != null)
+                {
+                    textFormatMutableObject.EndValue = textFormatData.Value<decimal?>("endValue");
+                }
+
+                if (textFormatData["interval"] != null)
+                {
+                    textFormatMutableObject.Interval = textFormatData.Value<decimal?>("interval");
+                }
+
+                if (textFormatData["isSequence"] != null)
+                {
+                    textFormatMutableObject.Sequence = TertiaryBool.ParseBoolean(textFormatData.Value<bool>("interval"));
+                }
+
+                if (textFormatData["maxLength"] != null)
+                {
+                    textFormatMutableObject.MaxLength = textFormatData.Value<long?>("maxLength");
+                }
+
+                if (textFormatData["minLength"] != null)
+                {
+                    textFormatMutableObject.MinLength = textFormatData.Value<long?>("minLength");
+                }
+
+                if (textFormatData["pattern"] != null)
+                {
+                    textFormatMutableObject.Pattern = textFormatData.Value<string>("pattern");
+                }
+
+                if (textFormatData["minValue"] != null)
+                {
+                    textFormatMutableObject.MinValue = textFormatData.Value<decimal?>("minValue");
+                }
+
+                if (textFormatData["maxValue"] != null)
+                {
+                    textFormatMutableObject.MaxValue = textFormatData.Value<decimal?>("maxValue");
+                }
+
+                if (textFormatData["startTime"] != null)
+                {
+                    textFormatMutableObject.StartTime = getSdmxDate(textFormatData.Value<DateTime?>("startTime"), TimeFormatEnumType.DateTime);
+                }
+
+                if (textFormatData["endTime"] != null)
+                {
+                    textFormatMutableObject.EndTime = getSdmxDate(textFormatData.Value<DateTime?>("endTime"), TimeFormatEnumType.DateTime);
+                }
+
+                if (textFormatData["timeInterval"] != null)
+                {
+                    textFormatMutableObject.TimeInterval = textFormatData.Value<string>("timeInterval");
+                }
+
+                if (textFormatData["isMultiLingual"] != null)
+                {
+                    textFormatMutableObject.Multilingual = TertiaryBool.ParseBoolean(textFormatData.Value<bool>("isMultiLingual"));
+                }
+            }
+        }
+
+        private SdmxDateCore getSdmxDate(DateTime? dateTime, TimeFormatEnumType timeFormatEnumType)
+        {
+           return new SdmxDateCore(dateTime, timeFormatEnumType);
         }
 
         /// <summary>

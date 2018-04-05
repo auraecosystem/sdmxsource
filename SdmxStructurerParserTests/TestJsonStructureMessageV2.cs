@@ -88,6 +88,10 @@ namespace SdmxStructureParserTests
         [TestCase("tests/DFsWithAllRefs.xml")]
         [TestCase("tests/AgencySchemes.xml")]
         [TestCase("tests/CategorySchemesWithAllRefs.xml")]
+        [TestCase("tests/CodeListsWithRef.xml")]
+        [TestCase("tests/v21/DataStructure-IMF.BOP(1.4).xml")]
+        [TestCase("tests/v21/demography2.xml")]
+        [TestCase("tests/CS_HIERARCHY+OECD+1.0.xml")]
         public void TestWriteDataflowWithAllRefs_JsonFormatV2(string file)
         {
             //0: Read from xml file source

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>CS_HIERARCHY</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2018-04-05T13:55:12.120Z</mes:Prepared>
+    <mes:Sender id="DSW"/>
+    <mes:Receiver id="unknown"/>
+  </mes:Header>
+  <mes:Structures>
+    <str:Concepts>
+      <str:ConceptScheme id="CS_HIERARCHY" uri="" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=OECD:CS_HIERARCHY(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <com:Name xml:lang="en">Concept scheme with hierarchical concepts</com:Name>
+        <str:Concept id="CONTACT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT">
+          <com:Name xml:lang="en">Contact</com:Name>
+        </str:Concept>
+        <str:Concept id="CONTACT_EMAIL" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT_EMAIL">
+          <com:Name xml:lang="en">Contact email address</com:Name>
+          <str:Parent>
+            <Ref id="CONTACT"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="CONTACT_FAX" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT_FAX">
+          <com:Name xml:lang="en">Contact fax number</com:Name>
+          <str:Parent>
+            <Ref id="CONTACT"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="CONTACT_PHONE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT_PHONE">
+          <com:Name xml:lang="en">Contact phone number</com:Name>
+          <str:Parent>
+            <Ref id="CONTACT"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="CONTACT_MOBILE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT_MOBILE">
+          <com:Name xml:lang="en">Contact mobile phone number</com:Name>
+          <str:Parent>
+            <Ref id="CONTACT_PHONE"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="CONTACT_WORK" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).CONTACT_WORK">
+          <com:Name xml:lang="en">Contact work number</com:Name>
+          <str:Parent>
+            <Ref id="CONTACT_PHONE"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="SOURCE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).SOURCE">
+          <com:Name xml:lang="en">SOURCE</com:Name>
+        </str:Concept>
+        <str:Concept id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).UNIT_MULT">
+          <com:Name xml:lang="en">Unit multiplier</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_UNIT_MULT" version="1.1" agencyID="SDMX" package="codelist" class="Codelist"/>
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="DISS_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).DISS_FORMAT">
+          <com:Name xml:lang="en">Dissemination format</com:Name>
+        </str:Concept>
+        <str:Concept id="ONLINE_DB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).ONLINE_DB">
+          <com:Name xml:lang="en">Dissemination format - online database</com:Name>
+          <str:Parent>
+            <Ref id="DISS_FORMAT"/>
+          </str:Parent>
+        </str:Concept>
+        <str:Concept id="PUBLICATIONS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_HIERARCHY(1.0).PUBLICATIONS">
+          <com:Name xml:lang="en">Dissemination format - publications</com:Name>
+          <str:Parent>
+            <Ref id="DISS_FORMAT"/>
+          </str:Parent>
+        </str:Concept>
+      </str:ConceptScheme>
+    </str:Concepts>
+  </mes:Structures>
+</mes:Structure>

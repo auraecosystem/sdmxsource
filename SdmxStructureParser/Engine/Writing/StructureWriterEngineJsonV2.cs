@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Util;
     using Api.Model.Objects.Reference;
     using Api.Model.Objects.ConceptScheme;
+    using Api.Model.Mutable.Base;
 
     /// <summary>
     ///     The Json structure writing engine for SDMX.
@@ -431,6 +432,128 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
+        /// A concept is defined as a unit of knowledge created by a unique combination of characteristics. 
+        /// If a concept does not specify a TextFormat or a core representation, then the representation of the concept is assumed to be represented by any set of valid characters (corresponding to the string datatype).
+        /// </summary>
+        /// <param name="concept"></param>
+        private void WriteConcept(IConceptObject concept)
+        {
+            if (concept.CoreRepresentation != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("coreRepresentation");
+
+                if (concept.CoreRepresentation.Representation != null && concept.CoreRepresentation.Representation.HasTargetUrn())
+                {
+                    _jsonGenerator.WriteStringField("enumeration", concept.CoreRepresentation.Representation.TargetUrn.ToString());
+                }
+
+                //todo: What about enumerationFormat?
+
+                WriteTextFormat(concept.CoreRepresentation.TextFormat);
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            if (concept.IsoConceptReference != null && concept.IsoConceptReference.HasMaintainableUrn())//todo to check
+            {
+                //Provides a urn reference (containing conceptSchemeID, conceptAgency, conceptID) to an ISO 11179 concept.
+                _jsonGenerator.WriteStringField("isoConceptReference", concept.IsoConceptReference.MaintainableUrn.ToString());
+            }
+
+            //Urn reference to a local concept. 
+            //Parent captures the semantic relationships between concepts which occur within a single concept scheme. 
+            //This identifies the concept of which the current concept is a qualification (in the ISO 11179 sense) or subclass.
+            if(concept.ParentConcept != null) //todo: to check!!
+            {
+                _jsonGenerator.WriteStringField("parent", concept.ParentConcept); //Todo: does it really be the Urn reference to a local concept. 
+            }
+        }
+        
+        private void WriteTextFormat(ITextFormat textFormat)
+        {
+            if (textFormat != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("textFormat");
+
+                if (textFormat.TextType != null)
+                {
+                    _jsonGenerator.WriteStringField("textType", textFormat.TextType.EnumType.ToString());
+                }
+
+                if (textFormat.Decimals > -1)
+                {
+                    _jsonGenerator.WriteNumberField("decimals", textFormat.Decimals.Value);
+                }
+
+                if (textFormat.StartValue < textFormat.EndValue)
+                {
+                    _jsonGenerator.WriteNumberField("startValue", textFormat.StartValue.Value);
+                    _jsonGenerator.WriteNumberField("endValue", textFormat.EndValue.Value);
+                }
+
+                if (textFormat.Interval > -1)
+                {
+                    _jsonGenerator.WriteNumberField("interval", textFormat.Interval.Value);
+                }
+
+                _jsonGenerator.WriteBooleanField("isSequence", textFormat.Sequence.IsTrue);
+
+                if (textFormat.MaxLength > -1)
+                {
+                    _jsonGenerator.WriteNumberField("maxLength", textFormat.MaxLength.Value);
+                }
+
+                if (textFormat.MinLength > -1)
+                {
+                    _jsonGenerator.WriteNumberField("minLength", textFormat.MinLength.Value);
+                }
+
+                _jsonGenerator.WriteStringField("pattern", textFormat.Pattern);
+
+                if (textFormat.MinValue.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("minValue", textFormat.MinValue.Value);
+                }
+
+                if (textFormat.MaxValue.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("maxValue", textFormat.MaxValue.Value);
+                }
+
+                if (textFormat.StartTime != null && textFormat.StartTime.Date.HasValue)
+                {
+                    WriteDateProperty("startTime", textFormat.StartTime.Date);
+                }
+                if (textFormat.EndTime != null && textFormat.EndTime.Date.HasValue)
+                {
+                    WriteDateProperty("endTime", textFormat.EndTime.Date);
+                }
+
+                if (textFormat.TimeInterval != null)
+                {
+                    _jsonGenerator.WriteStringField("timeInterval", textFormat.TimeInterval);
+                }
+
+                _jsonGenerator.WriteBooleanField("isMultiLingual", textFormat.Multilingual.IsTrue);
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+        
+        private void WriteDateProperty(string propertyName, DateTime? dateTime)
+        {
+            _jsonGenerator.WritePropertyName(propertyName);
+            if (dateTime.HasValue)
+            {
+                _jsonGenerator.WriteRawValue(Newtonsoft.Json.JsonConvert.ToString(dateTime.Value, Newtonsoft.Json.DateFormatHandling.IsoDateFormat, Newtonsoft.Json.DateTimeZoneHandling.Utc));
+            }
+            else
+            {
+                _jsonGenerator.WriteNull();
+            }
+        }
+
+        /// <summary>
         /// Write the document header
         /// </summary>
         /// <param name="header">
@@ -462,7 +585,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteObjectFieldStart("meta");
             //"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/1.0/sdmx-json-structure-schema.json" //todo: how the schema will be defined
             _jsonGenerator.WriteStringField("id", id);
-            _jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            WriteDateProperty("prepared", prepared);
             _jsonGenerator.WriteBooleanField("test", isTest);
             
             if (header != null)
@@ -666,6 +789,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                             WriteContact(contact);
                         }
                         _jsonGenerator.WriteEndArray();
+                    }
+
+                    var concept = item as IConceptObject;
+                    if (concept != null)
+                    {
+                        WriteConcept(concept);
                     }
 
                     var hierarchy = item as IHierarchicalItemObject<T>;
