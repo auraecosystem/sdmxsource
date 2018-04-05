@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                throw new NotImplementedException();
+                return null;
             }
         }
 
@@ -155,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             if (dateDuration == null)
             {
-                throw new ArgumentNullException(nameof(dateDuration));
+                throw new ArgumentNullException("dateDuration");
             }
 
             // There is no way to detect if there is time or not

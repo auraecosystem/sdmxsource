@@ -23,98 +23,19 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
-    #region Using directives
-
     using System;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
-    using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-
-    #endregion
 
     /// <summary>
     ///     The date util.
     /// </summary>
     public static class DateUtil
     {
-        /// <summary>
-        ///     The XML date pattern string.
-        /// </summary>
-        private const string XMLDatePatternString =
-            "^[0-9][0-9][0-9][0-9]-" + "((01|03|05|07|08|10|12)-((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])"
-            + "|02-((0[1-9])|(1[0-9])|(2[0-9]))" + "|(04|06|09|11)-((0[1-9])|(1[0-9])|(2[0-9])|30))";
-
-        /// <summary>
-        ///     The XML hour pattern string
-        /// </summary>
-        private const string XMLHourPatternString = "([0-1][0-9]|2[0-3])";
-
-        private const string XMLOffsetString = "(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
-
-        /// <summary>
-        ///     The XML time pattern string.
-        /// </summary>
-        private const string XMLTimePatternString =
-            XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(\\.[0-9]+)?" + XMLOffsetString;
-
-        /// <summary>
-        ///     The XML daily pattern.
-        /// </summary>
-        private static readonly Regex _xmlDailyPattern = new Regex(XMLDatePatternString + "$", RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML hourly pattern.
-        /// </summary>
-        private static readonly Regex _xmlHourlyPattern =
-            new Regex(XMLDatePatternString + "T" + XMLHourPatternString + "$", RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML minutely pattern.
-        /// </summary>
-        private static readonly Regex _xmlMinutelyPattern =
-            new Regex(XMLDatePatternString + "T" + XMLTimePatternString + "$", RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML monthly pattern.
-        /// </summary>
-        private static readonly Regex _xmlMonthlyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])$", 
-            RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML quarterly pattern.
-        /// </summary>
-        private static readonly Regex _xmlQuarterlyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-Q[1-4]$", 
-            RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML semi annual pattern.
-        /// </summary>
-        private static readonly Regex _xmlSemiAnnualPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-B[1-2]$", 
-            RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML weekly pattern.
-        /// </summary>
-        private static readonly Regex _xmlWeeklyPattern = new Regex(
-            "^[0-9][0-9][0-9][0-9]-W([1-9]|[1-4][0-9]|5[0-3])$", 
-            RegexOptions.Compiled);
-
-        /// <summary>
-        ///     The XML yearly pattern.
-        /// </summary>
-        private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]$", RegexOptions.Compiled);
-
-        private static readonly Regex _reportingYearPattern = new Regex(@"^\d{4}-A1$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-        private static readonly Regex _reportingMonthRegex = new Regex(@"^\d{4}-M(0[1-9]|1[0-2])$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-        private static readonly Regex _reportingDayRegex = new Regex(@"^\d{4}-D(0[0-9][1-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-6])$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-
         /// <summary>
         ///     Gets the date format.
         /// </summary>
@@ -517,6 +438,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             IPeriodicity periodicity = PeriodicityFactory.Create(format);
             return periodicity.ToString(date);
         }
+
         /// <summary>
         /// Formats a SDMX Period as <see cref="DateTimeOffsetDuration" />.
         /// </summary>
@@ -527,9 +449,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             TimeFormat timeFormat = GetTimeFormatOfDate(sdmxPeriod);
             return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffsetDuration(sdmxPeriod);
         }
-
         /// <summary>
-        /// Normalizes the time range.
+        /// Normalize a ISO 8601 time interval, <c>duration/end</c> to the SDMX support subset <c>start/duration</c>
+        /// Note only the XML Schema Duration subset is supported
         /// </summary>
         /// <param name="endTime">The end time.</param>
         /// <param name="duration">The duration.</param>
@@ -547,17 +469,28 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return new DateTimeOffsetDuration(startDate, duration);
         }
 
+        /// <summary>
+        /// Normalize a ISO 8601 time interval <c>start/end</c> to the SDMX support subset <c>start/duration</c>
+        /// Note only the XML Schema Duration subset is supported
+        /// </summary>
+        /// <returns>The <see cref="DateTimeOffsetDuration"/></returns>
         public static DateTimeOffsetDuration NormalizeTimeRange(DateTimeOffset startDate, DateTimeOffset endTime)
         {
             var diff = endTime - startDate;
             return new DateTimeOffsetDuration(startDate, new TimeDuration(0, 0, diff));
         }
 
+        /// <summary>
+        /// Normalize a ISO 8601 time interval, <c>start/end</c> or <c>duration/end</c> to the SDMX support subset <c>start/duration</c>
+        /// Note only the XML Schema Duration subset is supported
+        /// </summary>
+        /// <param name="timeRange">The ISO 8601 time range. It must be one of </param>
+        /// <returns>The <see cref="DateTimeOffsetDuration"/></returns>
         public static DateTimeOffsetDuration NormalizeTimeRange(string timeRange)
         {
             if (string.IsNullOrWhiteSpace(timeRange))
             {
-                throw new ArgumentException("This cannot be null or empty", nameof(timeRange));
+                throw new ArgumentException("This cannot be null or empty", "timeRange");
             }
 
             var index = timeRange.IndexOf('/');
@@ -584,8 +517,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return NormalizeTimeRange(endDate, duration);
             }
 
-            var startDate = timeRange.Substring(0, index);
-
+            var startDateVal = timeRange.Substring(0, index);
+            var startDate = dateTime.ToDateTimeOffSet(startDateVal, false);
+            return NormalizeTimeRange(startDate, endDate);
         }
 
         /// <summary>

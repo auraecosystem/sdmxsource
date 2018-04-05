@@ -163,45 +163,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddYears(dateTime, 1);
         }
 
-        /// <summary>
-        ///     Convert an SDMX Time Period type to a System.DateTime object
-        /// </summary>
-        /// <param name="sdmxPeriod">
-        ///     A string with the SDMX Time period
-        /// </param>
-        /// <param name="start">
-        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
-        ///     2001-04-01 else it will become 2001-04-30
-        /// </param>
-        /// <returns>
-        ///     A DateTime object
-        /// </returns>
-        public DateTime ToDateTime(string sdmxPeriod, bool start)
-        {
-            int defDay = 1;
-            int defMonth = 1;
-            if (!start)
-            {
-                defDay = 31;
-                defMonth = 12;
-            }
-
-            var ret = new DateTime();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
-            {
-                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-                if (dateFields.Length == 1)
-                {
-                    ret = new DateTime(
-                        Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
-                        defMonth, 
-                        defDay);
-                }
-            }
-
-            return ret;
-        }
-
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
@@ -218,25 +179,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var ret = new DateTimeOffset();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
+            if (string.IsNullOrEmpty(sdmxPeriod)) return ret;
+            TimeSpan offset = TimeSpan.Zero;
+            if (sdmxPeriod.Length > _formatSize)
             {
-                TimeSpan offset = TimeSpan.Zero; 
-                if (sdmxPeriod.Length > _formatSize)
-                {
-                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                offset = PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
 
-                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
-                }
-
-                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-                if (dateFields.Length == 1)
-                {
-                    ret = new DateTimeOffset(
-                        Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
-                        defMonth, 
-                        defDay, defHour, defMinSec, defMinSec, offset);
-                }
+                sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
             }
+
+            var yearPeriod = PeriodicityHelper.GetYearPeriod(sdmxPeriod);
+            if (yearPeriod == null)
+            {
+                return DateTimeOffset.MinValue;
+            }
+
+            ret = new DateTimeOffset(yearPeriod.Item1, defMonth, defDay, defHour, defMinSec, defMinSec, offset);
 
             return ret;
         }

@@ -167,23 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddDays(dateTime, 1);
         }
 
-        /// <summary>
-        ///     Convert an SDMX Time Period type to a System.DateTime object
-        /// </summary>
-        /// <param name="sdmxPeriod">
-        ///     A string with the SDMX Time period
-        /// </param>
-        /// <param name="start">
-        ///     Not used in this implementation
-        /// </param>
-        /// <returns>
-        ///     A DateTime object
-        /// </returns>
-        public DateTime ToDateTime(string sdmxPeriod, bool start)
-        {
-            return DateTime.Parse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
-        }
-
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {

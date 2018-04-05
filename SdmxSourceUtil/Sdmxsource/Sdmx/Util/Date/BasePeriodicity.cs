@@ -119,6 +119,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var date = ToDateTimeOffSet(sdmxPeriod, true);
             return new DateTimeOffsetDuration(date, duration);
         }
+        
+        /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
+        public DateTime ToDateTime(string sdmxPeriod, bool start)
+        {
+            return ToDateTimeOffSet(sdmxPeriod, start).UtcDateTime;
+        }
 
         /// <summary>
         /// Returns a <see cref="System.String" /> that represents this instance.

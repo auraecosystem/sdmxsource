@@ -176,59 +176,41 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A string with the SDMX Time period
         /// </param>
         /// <param name="start">
-        ///     Not used in this implementation
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
         /// </param>
         /// <returns>
         ///     A DateTime object
         /// </returns>
-        public DateTime ToDateTime(string sdmxPeriod, bool start)
-        {
-            var ret = new DateTime();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
-            {
-                var yearPeriod = PeriodicityHelper.GetYearPeriod(sdmxPeriod, DigitStart);
-                if (yearPeriod != null)
-                {
-                    if (start)
-                    {
-                        ret = new DateTime(yearPeriod.Item1, 1, 1).AddDays(yearPeriod.Item2 - 1);
-                    }
-                    else
-                    {
-                        ret = new DateTime(yearPeriod.Item1, 1, 1, 23, 59, 59).AddDays(yearPeriod.Item2 - 1);
-                    }
-                }
-            }
-
-            return ret;
-        }
-
-        /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            var ret = new DateTimeOffset();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
+            if (string.IsNullOrEmpty(sdmxPeriod))
             {
-                TimeSpan offset = TimeSpan.Zero; 
-                if (sdmxPeriod.Length > _formatSize)
-                {
-                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                return PeriodicityHelper.GetDefaultValue();
+            }
 
-                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
-                }
+            TimeSpan offset = TimeSpan.Zero; 
+            if (sdmxPeriod.Length > _formatSize)
+            {
+                offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
 
-                var yearPeriod = PeriodicityHelper.GetYearPeriod(sdmxPeriod, DigitStart);
-                if (yearPeriod != null)
-                {
-                    if (start)
-                    {
-                        ret = new DateTimeOffset(yearPeriod.Item1, 1, 1, 0, 0, 0, offset).AddDays(yearPeriod.Item2 - 1);
-                    }
-                    else
-                    {
-                        ret = new DateTimeOffset(yearPeriod.Item1, 1, 1, 23, 59, 59, offset).AddDays(yearPeriod.Item2 - 1);
-                    }
-                }
+                sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
+            }
+
+            var yearPeriod = PeriodicityHelper.GetYearPeriod(sdmxPeriod);
+            if (yearPeriod == null) 
+            {
+                return PeriodicityHelper.GetDefaultValue();
+            }
+
+            DateTimeOffset ret;
+            if (start)
+            {
+                ret = new DateTimeOffset(yearPeriod.Item1, 1, 1, 0, 0, 0, offset).AddDays(yearPeriod.Item2 - 1);
+            }
+            else
+            {
+                ret = new DateTimeOffset(yearPeriod.Item1, 1, 1, 23, 59, 59, offset).AddDays(yearPeriod.Item2 - 1);
             }
 
             return ret;

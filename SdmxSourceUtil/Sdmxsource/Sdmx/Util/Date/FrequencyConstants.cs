@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The biannual.
         /// </summary>
-        public const char Biannual = 'B';
+        public const char Biannual = 'S';
 
         /// <summary>
         ///     The null.

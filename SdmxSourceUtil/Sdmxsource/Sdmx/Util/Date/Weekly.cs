@@ -175,58 +175,34 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddWeeks(dateTime, 1);
         }
 
-        /// <summary>
-        ///     Convert an SDMX Time Period type to a System.DateTime object
-        /// </summary>
-        /// <param name="sdmxPeriod">
-        ///     A string with the SDMX Time period
-        /// </param>
-        /// <param name="start">
-        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
-        ///     2001-04-01 else it will become 2001-04-30
-        /// </param>
-        /// <returns>
-        ///     A DateTime object
-        /// </returns>
-        public DateTime ToDateTime(string sdmxPeriod, bool start)
-        {
-            var ret = new DateTime();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
-            {
-                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-                if (dateFields.Length == 2)
-                {
-                    int period = Convert.ToInt32(dateFields[1].Substring(1), CultureInfo.InvariantCulture);
-                    int year = Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
-                    ret = new DateTime(year, 1, 1).AddDays(period * 7);
-                }
-            }
-
-            return ret;
-        }
-
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            var ret = new DateTimeOffset();
-            if (!string.IsNullOrEmpty(sdmxPeriod))
+            if (string.IsNullOrEmpty(sdmxPeriod))
             {
-                TimeSpan offset = TimeSpan.Zero; 
-                if (sdmxPeriod.Length > _formatSize)
-                {
-                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
-
-                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
-                }
-
-                string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-                if (dateFields.Length == 2)
-                {
-                    int period = Convert.ToInt32(dateFields[1].Substring(1), CultureInfo.InvariantCulture);
-                    int year = Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
-                    ret = new DateTimeOffset(year, 1, 1, 0, 0 ,0, offset).AddDays(period * 7);
-                }
+                return PeriodicityHelper.GetDefaultValue();
             }
+
+            TimeSpan offset = TimeSpan.Zero; 
+            if (sdmxPeriod.Length > _formatSize)
+            {
+                offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
+            }
+
+            var yearPeriod = PeriodicityHelper.GetYearPeriod(sdmxPeriod);
+            if (yearPeriod == null)
+            {
+                return PeriodicityHelper.GetDefaultValue();
+            }
+
+            var year = yearPeriod.Item1;
+
+            int period = yearPeriod.Item2;
+
+            var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, offset).AddDays((period - 1) * 7);
+            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6 ) % 7;
+            ret = ret.AddDays(-normalizeDayOfWeek);
 
             return ret;
         }
@@ -286,33 +262,75 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public string ToString(DateTime time)
         {
+            var normTime = SetDateToStartOfTheWeek(time);
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             return string.Format(
                 fmt, 
                 SdmxDateTimeFormat, 
-                time,
-                _calendar.GetWeekOfYear(time, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
+                normTime,
+                _calendar.GetWeekOfYear(normTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
         }
 
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
-            var weekOfYear = this._calendar.GetWeekOfYear(time.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            var normTime = SetDateToStartOfTheWeek(time);
+            var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
             if (time.Offset == TimeSpan.Zero)
             {
                 return string.Format(
                     fmt, 
                     SdmxDateTimeFormat, 
-                    time,
+                    normTime,
                     weekOfYear);
             }
 
             return string.Format(
                 fmt, 
                     SdmxDateTimeFormatWithOffset, 
-                    time,
+                normTime,
                     weekOfYear);
+        }
+
+        /// <summary>
+        /// Sets the date to start of the week.
+        /// </summary>
+        /// <param name="startDate">The start date.</param>
+        /// <returns>The date to the start of the week</returns>
+        private static DateTimeOffset SetDateToStartOfTheWeek(DateTimeOffset startDate)
+        {
+            // copied from https://blogs.msdn.microsoft.com/shawnste/2006/01/24/iso-8601-week-of-year-format-in-microsoft-net/
+            // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
+            // be the same week# as whatever Thursday, Friday or Saturday are,
+            // and we always get those right
+            DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(startDate.DateTime);
+            if (day >= DayOfWeek.Monday && day <= DayOfWeek.Wednesday)
+            {
+                startDate = startDate.AddDays(3);
+            }
+
+            return startDate;
+        }
+
+        /// <summary>
+        /// Sets the date to start of the week.
+        /// </summary>
+        /// <param name="startDate">The start date.</param>
+        /// <returns>The date to the start of the week</returns>
+        private static DateTime SetDateToStartOfTheWeek(DateTime startDate)
+        {
+            // copied from https://blogs.msdn.microsoft.com/shawnste/2006/01/24/iso-8601-week-of-year-format-in-microsoft-net/
+            // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
+            // be the same week# as whatever Thursday, Friday or Saturday are,
+            // and we always get those right
+            DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(startDate);
+            if (day >= DayOfWeek.Monday && day <= DayOfWeek.Wednesday)
+            {
+                startDate = startDate.AddDays(3);
+            }
+
+            return startDate;
         }
     }
 }

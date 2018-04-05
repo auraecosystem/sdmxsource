@@ -120,7 +120,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public static DateTimeOffset ConvertToDateTimeOffSet(string sdmxPeriod, byte months, bool start, byte digitStart, int sizeWithoutOffset)
         {
-            var ret = new DateTimeOffset();
             if (!string.IsNullOrEmpty(sdmxPeriod))
             {
                 TimeSpan offset = TimeSpan.Zero;
@@ -154,13 +153,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                         day = DateTime.DaysInMonth(year, month);
                     }
 
-                    ret = new DateTimeOffset(year, month, day, 0, 0, 0, offset);
+                    return new DateTimeOffset(year, month, day, 0, 0, 0, offset);
                 }
 
                 // TODO Shouldn't with throw an exception?
             }
 
-            return ret;
+            return GetDefaultValue();
         }
 
         /// <summary>
@@ -192,24 +191,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <exception cref="SdmxSyntaxException"></exception>
         public static DateTimeOffset ConvertGregorianToDateTime(string sdmxPeriod, string format, string formatWithOffset)
         {
-            var ret = new DateTimeOffset();
             if (!string.IsNullOrEmpty(sdmxPeriod))
             {
-                if (DateTimeOffset.TryParseExact(sdmxPeriod, format, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ret))
+                DateTimeOffset ret;
+                if (DateTimeOffset.TryParseExact(sdmxPeriod, new[] { format, formatWithOffset }, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out ret))
                 {
                     return ret;
                 }
-
-                if (DateTimeOffset.TryParseExact(sdmxPeriod, formatWithOffset, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out ret))
-                {
-                    return ret;
-                } 
-                
+               
                 // TODO Shouldn't with throw an exception?
                 throw new SdmxSyntaxException(ExceptionCode.InvalidDateFormat, sdmxPeriod);
             }
 
-            return ret;
+            return GetDefaultValue();
         }
 
         /// <summary>
@@ -238,18 +232,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         /// <param name="sdmxPeriod">The SDMX period</param>
         /// <param name="digitStart">The index of the period value in the period part</param>
+        /// <exception cref="ArgumentNullException"></exception>
         /// <returns>The (year, period) tuple; otherwise null</returns>
-        public static Tuple<int, int> GetYearPeriod(string sdmxPeriod, int digitStart)
+        public static Tuple<int, int> GetYearPeriod(string sdmxPeriod, int digitStart = 6)
         {
-            string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
-            if (dateFields.Length >= 2)
-            {
-                int period = Convert.ToInt32(dateFields[1].Substring(digitStart), CultureInfo.InvariantCulture);
-                int year = Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture);
-                return Tuple.Create(year, period);
-            }
+            if (sdmxPeriod == null) throw new ArgumentNullException("sdmxPeriod");
 
-            return null;
+            if (sdmxPeriod.Length + 1 < digitStart)
+            {
+                return null;
+            }
+                
+            int period = Convert.ToInt32(sdmxPeriod.Substring(digitStart), CultureInfo.InvariantCulture);
+            int year = Convert.ToInt32(sdmxPeriod.Substring(0, 4), CultureInfo.InvariantCulture);
+            return Tuple.Create(year, period);
+        }
+
+        /// <summary>
+        /// Gets the default value
+        /// </summary>
+        /// <returns></returns>
+        public static DateTimeOffset GetDefaultValue()
+        {
+            return DateTimeOffset.MinValue;
         }
 
         /// <summary>
@@ -294,6 +299,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return IsNumber(dateString, 0, 4);
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the specificed <paramref name="dateStr"/> has a <c>-</c> at position 4
+        /// </summary>
+        /// <param name="dateStr">The SDMX Period</param>
+        /// <returns><c>true</c> if the  the specificed <paramref name="dateStr"/> has a <c>-</c> at position 4; otherwise <c>false</c></returns>
         public static bool HasDash(string dateStr)
         {
             return dateStr.Length > 4 && dateStr[4] == '-';
