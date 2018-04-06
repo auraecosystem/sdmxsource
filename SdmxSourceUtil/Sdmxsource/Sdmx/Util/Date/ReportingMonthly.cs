@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="Monthly" /> class.
+        /// Initializes a new instance of the <see cref="ReportingMonthly"/> class. 
         /// </summary>
         public ReportingMonthly()
             : base(TimeFormatEnumType.ReportingMonth)
@@ -185,7 +185,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // yyyy-Mmm
                 DateTimeOffset result;
                 return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
-
             }
 
             if (sdmxPeriod.Length == 9 || sdmxPeriod.Length == 14)

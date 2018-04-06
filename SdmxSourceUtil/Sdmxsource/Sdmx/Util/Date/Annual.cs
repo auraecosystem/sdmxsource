@@ -59,7 +59,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const short NumberOfPeriods = 0;
 
-        private static int _formatSize = 4;
+        /// <summary>
+        /// The format size.
+        /// </summary>
+        private const int FormatSize = 4;
 
         /// <summary>
         ///     Gesmes period information
@@ -164,7 +167,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddYears(dateTime, 1);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             int defDay = 1;
@@ -182,20 +197,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             if (!string.IsNullOrEmpty(sdmxPeriod))
             {
                 TimeSpan offset = TimeSpan.Zero; 
-                if (sdmxPeriod.Length > _formatSize)
+                if (sdmxPeriod.Length > FormatSize)
                 {
-                    offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                    offset = PeriodicityHelper.GetTimeSpan(sdmxPeriod, FormatSize);
 
-                    sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
+                    sdmxPeriod = sdmxPeriod.Substring(0, FormatSize);
                 }
 
                 string[] dateFields = sdmxPeriod.Split(new[] { '-' }, 3);
                 if (dateFields.Length == 1)
                 {
                     return new DateTimeOffset(
-                        Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture), 
-                        defMonth, 
-                        defDay, defHour, defMinSec, defMinSec, offset);
+                        Convert.ToInt32(dateFields[0].Substring(0, 4), CultureInfo.InvariantCulture),
+                        defMonth,
+                        defDay,
+                        defHour,
+                        defMinSec,
+                        defMinSec,
+                        offset);
                 }
             }
 
@@ -233,7 +252,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(SdmxDateTimeFormat, fmt);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;

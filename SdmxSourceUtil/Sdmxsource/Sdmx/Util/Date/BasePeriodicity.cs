@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     /// <summary>
     ///     The base periodicity class.
@@ -69,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     Gets the default calendar instance
         /// </summary>
-        protected internal static Calendar Calendar
+        protected static Calendar Calendar
         {
             get
             {
@@ -116,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var duration = TimeDuration.Parse(this._timeFormat.IsoDuration);
-            var date = ToDateTimeOffSet(sdmxPeriod, true);
+            var date = this.ToDateTimeOffSet(sdmxPeriod, true);
             return new DateTimeOffsetDuration(date, duration);
         }
         
@@ -135,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            return ToDateTimeOffSet(sdmxPeriod, start).UtcDateTime;
+            return this.ToDateTimeOffSet(sdmxPeriod, start).UtcDateTime;
         }
 
         /// <summary>
@@ -145,11 +146,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
         public string ToString(DateTimeOffsetDuration dateDuration)
         {
+            if (dateDuration == null)
+            {
+                throw new ArgumentNullException("dateDuration");
+            }
+
             if (!string.IsNullOrEmpty(this._timeFormat.IsoDuration))
             {
                 if (dateDuration.Duration.ToString().Equals(this._timeFormat.IsoDuration))
                 {
-                    return ToString(dateDuration.Date);
+                    return this.ToString(dateDuration.Date);
                 }
             }
 

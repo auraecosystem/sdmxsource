@@ -37,16 +37,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     The SDMX date format
         /// </summary>
         public const string SdmxDateTimeFormat = "yyyy'-'MM'-'dd'T'HH':'mm':'ss";
-        
+
         /// <summary>
         /// The SDMX date format with offset
         /// </summary>
-        public const string SdmxDateTimeFormatOffset =  SdmxDateTimeFormat + "zzz";
+        public const string SdmxDateTimeFormatOffset = SdmxDateTimeFormat + "zzz";
 
         /// <summary>
         /// The SDMX date time format with a Z
         /// </summary>
-        public const string SdmxDateTimeFormatZ =  SdmxDateTimeFormat + "Z";
+        public const string SdmxDateTimeFormatZ = SdmxDateTimeFormat + "Z";
 
         /// <summary>
         ///     The SDMX just hour format
@@ -201,7 +201,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // yyyy-mm-ddThh:mm:ss
                 DateTimeOffset result;
                 return DateTimeOffset.TryParseExact(sdmxPeriod, new string[] { "s", SdmxDateTimeFormat }, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
-
             }
 
             if (sdmxPeriod.Length == 20 || sdmxPeriod.Length == 25)

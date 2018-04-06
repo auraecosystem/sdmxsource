@@ -58,6 +58,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const short NumberOfPeriods = 0;
 
+        /// <summary>
+        /// The _format size.
+        /// </summary>
         private static readonly int _formatSize = "yyyy-A1".Length;
 
         /// <summary>
@@ -66,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="Annual" /> class.
+        /// Initializes a new instance of the <see cref="ReportingYear"/> class. 
         /// </summary>
         public ReportingYear()
             : base(TimeFormatEnumType.ReportingYear)
@@ -163,7 +166,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddYears(dateTime, 1);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             int defDay = 1;
@@ -178,8 +193,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 defMinSec = 59;
             }
 
-            var ret = new DateTimeOffset();
-            if (string.IsNullOrEmpty(sdmxPeriod)) return ret;
+            if (string.IsNullOrEmpty(sdmxPeriod))
+            {
+                return PeriodicityHelper.GetDefaultValue();
+            }
+
             TimeSpan offset = TimeSpan.Zero;
             if (sdmxPeriod.Length > _formatSize)
             {
@@ -194,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return DateTimeOffset.MinValue;
             }
 
-            ret = new DateTimeOffset(yearPeriod.Item1, defMonth, defDay, defHour, defMinSec, defMinSec, offset);
+            var ret = new DateTimeOffset(yearPeriod.Item1, defMonth, defDay, defHour, defMinSec, defMinSec, offset);
 
             return ret;
         }
@@ -230,7 +248,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return time.ToString(SdmxDateTimeFormat, fmt);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;

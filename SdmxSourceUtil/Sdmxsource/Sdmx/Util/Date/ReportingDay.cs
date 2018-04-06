@@ -63,6 +63,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const string SdmxFormat = "\\D000";
 
+        /// <summary>
+        /// The _format size.
+        /// </summary>
         private static readonly int _formatSize = "yyyy-Dddd".Length;
 
         /// <summary>
@@ -71,8 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="Daily" /> class
-        ///     Prevents a default instance of the <see cref="Daily" /> class from being created.
+        /// Initializes a new instance of the <see cref="ReportingDay"/> class. 
         /// </summary>
         public ReportingDay()
             : base(TimeFormatEnumType.ReportingDay)
@@ -192,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             TimeSpan offset = TimeSpan.Zero; 
             if (sdmxPeriod.Length > _formatSize)
             {
-                offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                offset = PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
 
                 sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
             }
@@ -228,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.ReportingDay, "0123".ToCharArray()))
                 {
-                    var dayValue = sdmxPeriod.Substring(6,3);
+                    var dayValue = sdmxPeriod.Substring(6, 3);
                     int result;
                     if (!int.TryParse(dayValue, NumberStyles.None, CultureInfo.InvariantCulture, out result))
                     {
@@ -272,6 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
+
             // Try to maintain compatibility, do not add 'Z'
             if (time.Offset == TimeSpan.Zero)
             {

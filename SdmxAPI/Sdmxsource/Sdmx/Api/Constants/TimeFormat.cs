@@ -43,58 +43,58 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Null = 0,
 
         /// <summary>
-        ///  The Gregorian year (yyyy).
+        ///  The Gregorian year <c>(yyyy)</c>.
         /// </summary>
         Year,
 
         /// <summary>
-        ///   The SDMX v2.0 half of year (yyyy-Bs) and SDMX v2.1 Reporting semester (yyyy-Ss).
+        ///   The SDMX v2.0 half of year <c>(yyyy-Bs)</c> and SDMX v2.1 Reporting semester <c>(yyyy-Ss)</c>.
         /// </summary>
         HalfOfYear,
 
         /// <summary>
-        ///   The SDMX v2.0 third of year and SDMX v2.1 Reporting trimester (yyyy-Tt).
+        ///   The SDMX v2.0 third of year and SDMX v2.1 Reporting trimester <c>(yyyy-Tt)</c>.
         /// </summary>
         ThirdOfYear,
 
         /// <summary>
-        ///   The SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter (yyyy-Qq).
+        ///   The SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter <c>(yyyy-Qq)</c>.
         /// </summary>
         QuarterOfYear,
 
         /// <summary>
-        ///   The Gregorian year month (yyyy-mm).
+        ///   The Gregorian year month <c>(yyyy-mm)</c>.
         /// </summary>
         Month,
 
         /// <summary>
-        /// The SDMX v2.1 Reporting month (yyyy-Mmm)
+        /// The SDMX v2.1 Reporting month <c>(yyyy-Mmm)</c>
         /// </summary>
         ReportingMonth,
 
         /// <summary>
-        /// The SDMX v2.1 Reporting year (yyyy-A1)
+        /// The SDMX v2.1 Reporting year <c>(yyyy-A1)</c>
         /// </summary>
         ReportingYear,
 
         /// <summary>
-        /// The SDMX v2.1 Reporting day (yyyy-Dddd)
+        /// The SDMX v2.1 Reporting day <c>(yyyy-Dddd)</c>
         /// </summary>
         ReportingDay,
 
         /// <summary>
-        /// The SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
+        /// The SDMX v2.1 Time Range: Start time and duration <c>(YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)</c>
         /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         TimeRange,
 
         /// <summary>
-        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        ///   The SDMX v2.0 week of year <c>(yyyy-W1-9 yyyy-W10-52)</c> and SDMX v2.1 Reporting week <c>(yyyy-Www)</c>.
         /// </summary>
         Week,
 
         /// <summary>
-        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        ///   The SDMX v2.0 week of year <c>(yyyy-W1-9 yyyy-W10-52)</c> and SDMX v2.1 Reporting week <c>(yyyy-Www)</c>.
         /// </summary>
         Date,
 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Hour,
 
         /// <summary>
-        ///     The date time (ISO 8601 date time).
+        ///     The date time <c>(ISO 8601 date time)</c>.
         /// </summary>
         DateTime
     }
@@ -125,32 +125,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static readonly TimeFormat _year;
 
         /// <summary>
-        ///   The SDMX v2.0 half of year (yyyy-Bs) and SDMX v2.1 Reporting semester (yyyy-Ss).
+        ///   The SDMX v2.0 half of year <c>(yyyy-Bs)</c> and SDMX v2.1 Reporting semester <c>(yyyy-Ss)</c>.
         /// </summary>
         private static readonly TimeFormat _halfOfYear;
 
         /// <summary>
-        ///   The SDMX v2.0 third of year and SDMX v2.1 Reporting trimester (yyyy-Tt).
+        ///   The SDMX v2.0 third of year and SDMX v2.1 Reporting trimester <c>(yyyy-Tt)</c>.
         /// </summary>
         private static readonly TimeFormat _thirdOfYear;
 
         /// <summary>
-        ///   The SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter (yyyy-Qq).
+        ///   The SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter <c>(yyyy-Qq)</c>.
         /// </summary>
         private static readonly TimeFormat _quarterOfYear;
 
         /// <summary>
-        ///   The Gregorian year month (yyyy-mm).
+        ///   The Gregorian year month <c>(yyyy-mm)</c>.
         /// </summary>
         private static readonly TimeFormat _month;
 
         /// <summary>
-        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        ///   The SDMX v2.0 week of year <c>(yyyy-W1-9 yyyy-W10-52)</c> and SDMX v2.1 Reporting week <c>(yyyy-Www)</c>.
         /// </summary>
         private static readonly TimeFormat _week;
 
         /// <summary>
-        ///   The SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        ///   The SDMX v2.0 week of year <c>(yyyy-W1-9 yyyy-W10-52)</c> and SDMX v2.1 Reporting week <c>(yyyy-Www)</c>.
         /// </summary>
         private static readonly TimeFormat _date;
 
@@ -160,27 +160,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static readonly TimeFormat _hour;
 
         /// <summary>
-        ///     The date time (ISO 8601 date time).
+        ///     The date time <c>(ISO 8601 date time)</c>.
         /// </summary>
         private static readonly TimeFormat _dateTime;
 
         /// <summary>
-        /// The SDMX v2.1 Reporting month (yyyy-Mmm)
+        /// The SDMX v2.1 Reporting month <c>(yyyy-Mmm)</c>
         /// </summary>
         private static readonly TimeFormat _reportingMonth;
 
         /// <summary>
-        /// The SDMX v2.1 Reporting year (yyyy-A1)
+        /// The SDMX v2.1 Reporting year <c>(yyyy-A1)</c>
         /// </summary>
         private static readonly TimeFormat _reportingYear;
 
         /// <summary>
-        /// The SDMX v2.1 Reporting day (yyyy-Dddd)
+        /// The SDMX v2.1 Reporting day <c>(yyyy-Dddd)</c>
         /// </summary>
         private static readonly TimeFormat _reportingDay;
 
         /// <summary>
-        /// The SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
+        /// The SDMX v2.1 Time Range: Start time and duration <c>(YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)</c>
         /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         private static readonly TimeFormat _timeRange;
@@ -204,6 +204,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// Gets the format default ISO 8601 duration, it might be null
         /// </summary>
         private readonly string _isoDuration;
+        
+        /// <summary>
+        /// Initializes static members of the <see cref="TimeFormat"/> class.
+        /// </summary>
+        static TimeFormat()
+        {
+            _year = new TimeFormat(TimeFormatEnumType.Year, "A", "Yearly", "P1Y");
+            _halfOfYear = new TimeFormat(TimeFormatEnumType.HalfOfYear, "S", "Half Yearly", "P6M");
+            _thirdOfYear = new TimeFormat(TimeFormatEnumType.ThirdOfYear, "T", "Trimesterly", "P4M");
+            _quarterOfYear = new TimeFormat(TimeFormatEnumType.QuarterOfYear, "Q", "Quarterly", "P3M");
+            _month = new TimeFormat(TimeFormatEnumType.Month, "M", "Monthly", "P1M");
+            _week = new TimeFormat(TimeFormatEnumType.Week, "W", "Weekly", "P7D");
+            _date = new TimeFormat(TimeFormatEnumType.Date, "D", "Daily", "P1D");
+            _hour = new TimeFormat(TimeFormatEnumType.Hour, "H", "Hourly", "PT1H");
+            _dateTime = new TimeFormat(TimeFormatEnumType.DateTime, "I", "Date Time", "PT1S");
+
+            // SDMX v2.1 specific formats. They do not exist in SdmxSource proper. Do not delete after re-sync
+            _reportingMonth = new TimeFormat(TimeFormatEnumType.ReportingMonth, "M", "Reporting Month", "P1M");
+            _reportingYear = new TimeFormat(TimeFormatEnumType.ReportingYear, "Y", "Reporting Year", "P1Y");
+            _reportingDay = new TimeFormat(TimeFormatEnumType.ReportingDay, "D", "Reporting Day", "P1D");
+            _timeRange = new TimeFormat(TimeFormatEnumType.TimeRange, "R", "Time Range", null);
+
+            _values = new[] { _year, _halfOfYear, _thirdOfYear, _quarterOfYear, _month, _week, _date, _hour, _dateTime, _reportingYear, _reportingMonth, _reportingDay, _timeRange };
+
+            _instances = _values.ToDictionary(k => k.EnumType);
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TimeFormat" /> class.
@@ -228,31 +254,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._isoDuration = isoDuration;
         }
 
-        static TimeFormat()
-        {
-            _year = new TimeFormat(TimeFormatEnumType.Year, "A", "Yearly", "P1Y");
-            _halfOfYear = new TimeFormat(TimeFormatEnumType.HalfOfYear, "S", "Half Yearly", "P6M");
-            _thirdOfYear = new TimeFormat(TimeFormatEnumType.ThirdOfYear, "T", "Trimesterly", "P4M");
-            _quarterOfYear = new TimeFormat(TimeFormatEnumType.QuarterOfYear, "Q", "Quarterly", "P3M");
-            _month = new TimeFormat(TimeFormatEnumType.Month, "M", "Monthly", "P1M");
-            _week = new TimeFormat(TimeFormatEnumType.Week, "W", "Weekly", "P7D");
-            _date = new TimeFormat(TimeFormatEnumType.Date, "D", "Daily", "P1D");
-            _hour = new TimeFormat(TimeFormatEnumType.Hour, "H", "Hourly", "PT1H");
-            _dateTime = new TimeFormat(TimeFormatEnumType.DateTime, "I", "Date Time", "PT1S");
-
-            // SDMX v2.1 specific formats. They do not exist in SdmxSource proper. Do not delete after re-sync
-            _reportingMonth = new TimeFormat(TimeFormatEnumType.ReportingMonth, "M", "Reporting Month", "P1M");
-            _reportingYear = new TimeFormat(TimeFormatEnumType.ReportingYear, "Y", "Reporting Year", "P1Y");
-            _reportingDay = new TimeFormat(TimeFormatEnumType.ReportingDay, "D", "Reporting Day", "P1D");
-            _timeRange = new TimeFormat(TimeFormatEnumType.TimeRange, "R", "Time Range", null);
-
-            _values = new []{ _year, _halfOfYear, _thirdOfYear, _quarterOfYear, _month, _week, _date, _hour, _dateTime, _reportingYear, _reportingMonth, _reportingDay, _timeRange };
-
-            _instances = _values.ToDictionary(k => k.EnumType);
-        }
-
         /// <summary>
-        ///  Gets the Gregorian year (yyyy) time format.
+        ///  Gets the Gregorian year <c>(yyyy)</c> time format.
         /// </summary>
         public static TimeFormat Year
         {
@@ -263,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the SDMX v2.0 half of year (yyyy-Bs) and SDMX v2.1 Reporting semester (yyyy-Ss) time format.
+        /// Gets the SDMX v2.0 half of year <c>(yyyy-Bs)</c> and SDMX v2.1 Reporting semester <c>(yyyy-Ss)</c> time format.
         /// </summary>
         public static TimeFormat HalfOfYear
         {
@@ -274,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the time format for SDMX v2.0 third of year and SDMX v2.1 Reporting trimester (yyyy-Tt).
+        ///   Gets the time format for SDMX v2.0 third of year and SDMX v2.1 Reporting trimester <c>(yyyy-Tt)</c>.
         /// </summary>
         public static TimeFormat ThirdOfYear
         {
@@ -285,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the time format for SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter (yyyy-Qq).
+        ///   Gets the time format for SDMX v2.0 quarter of year and SDMX v2.1 Reporting quarter <c>(yyyy-Qq)</c>.
         /// </summary>
         public static TimeFormat QuarterOfYear
         {
@@ -296,7 +299,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the time format for Gregorian year month (yyyy-mm).
+        ///   Gets the time format for Gregorian year month <c>(yyyy-mm)</c>.
         /// </summary>
         public static TimeFormat Month
         {
@@ -307,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the time format for SDMX v2.0 week of year (yyyy-W1-9 yyyy-W10-52) and SDMX v2.1 Reporting week (yyyy-Www).
+        ///   Gets the time format for SDMX v2.0 week of year <c>(yyyy-W1-9 yyyy-W10-52)</c> and SDMX v2.1 Reporting week <c>(yyyy-Www)</c>.
         /// </summary>
         public static TimeFormat Week
         {
@@ -318,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the time format for gregorian date (yyyy-mm-dd). Distinct Point: date-time (YYYY-MM-DDThh:mm:ss)
+        ///     Gets the time format for gregorian date <c>(yyyy-mm-dd)</c>. Distinct Point: date-time <c>(YYYY-MM-DDThh:mm:ss)</c>
         /// </summary>
         public static TimeFormat Date
         {
@@ -340,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the time format for date time (ISO 8601 date time).
+        ///     Gets the time format for date time <c>(ISO 8601 date time)</c>.
         /// </summary>
         public static TimeFormat DateTime
         {
@@ -351,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the time format for SDMX v2.1 Reporting month (yyyy-Mmm)
+        /// Gets the time format for SDMX v2.1 Reporting month <c>(yyyy-Mmm)</c>
         /// </summary>
         public static TimeFormat ReportingMonth
         {
@@ -362,7 +365,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the time format for SDMX v2.1 Reporting year (yyyy-A1)
+        /// Gets the time format for SDMX v2.1 Reporting year <c>(yyyy-A1)</c>
         /// </summary>
         public static TimeFormat ReportingYear
         {
@@ -373,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the time format for SDMX v2.1 Reporting day (yyyy-Dddd)
+        /// Gets the time format for SDMX v2.1 Reporting day <c>(yyyy-Dddd)</c>
         /// </summary>
         public static TimeFormat ReportingDay
         {
@@ -384,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the time format for SDMX v2.1 Time Range: Start time and duration (YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)
+        /// Gets the time format for SDMX v2.1 Time Range: Start time and duration <c>(YYYY-MMDD(Thh:mm:ss)?/&lt;duration&gt;)</c>
         /// See also ISO 8601 Time intervals and duration. Only a subset is supported. 
         /// </summary>
         public static TimeFormat TimeRange

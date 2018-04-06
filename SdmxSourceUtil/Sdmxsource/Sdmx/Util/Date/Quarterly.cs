@@ -52,6 +52,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// The format size without offset, used to determine if we have an offset or not.
         /// </summary>
         private const string SdmxFormat = "\\Q0";
+
+        /// <summary>
+        /// The _format size.
+        /// </summary>
         private static readonly int _formatSize = "yyyy-Qq".Length;
 
         /// <summary>

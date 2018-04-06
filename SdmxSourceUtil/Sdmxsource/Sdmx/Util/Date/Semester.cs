@@ -52,6 +52,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private const string SdmxFormat = "\\B0";
 
+        /// <summary>
+        /// The _format size.
+        /// </summary>
         private static readonly int _formatSize = "yyyy-Ss".Length;
 
         /// <summary>
@@ -174,8 +177,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             if (sdmxPeriod.Length == 7)
             {
                 var charArray = "12".ToCharArray();
+
                 // TODO SDMX v2.0 uses B but SDMX v2.1 uses S
-                return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, 'S', charArray) ||  PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, 'B', charArray);
+                return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, 'S', charArray) || PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, 'B', charArray);
             }
 
             return false;

@@ -185,7 +185,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // yyyy-mm
                 DateTimeOffset result;
                 return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
-
             }
 
             if (sdmxPeriod.Length == 8 || sdmxPeriod.Length == 13)

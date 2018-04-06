@@ -243,7 +243,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // SDMX v2.0. TODO remove if normalization happens at the readers/writers
                 return PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Weekly, "123456789".ToCharArray());
             }
-            else  if (sdmxPeriod.Length >= 8)
+
+            if (sdmxPeriod.Length >= 8)
             {
                 // SDMX v2.1 or SDMX v2.0 for week numbers > 10
                 if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Weekly, "012345".ToCharArray()))
@@ -262,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     }
 
                     // get max ISO week of year
-                    var maxWeeks = GetMaxWeeksForYear(year);
+                    var maxWeeks = this.GetMaxWeeksForYear(year);
 
                     if (result > maxWeeks || result < 1)
                     {

@@ -27,12 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Util.Date
+namespace Org.Sdmxsource.Sdmx.Api.Model.Base
 {
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-    using System.Linq;
     using System.Text;
     using System.Xml;
 
@@ -46,10 +45,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private static readonly char[] _validOrder = new[] { 'Y', 'M', 'D' };
 
+        /// <summary>
+        /// The _years.
+        /// </summary>
         private readonly int _years;
 
+        /// <summary>
+        /// The _months.
+        /// </summary>
         private readonly int _months;
 
+        /// <summary>
+        /// The _days to seconds.
+        /// </summary>
         private readonly TimeSpan _daysToSeconds;
 
         /// <summary>
@@ -142,8 +150,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return this._daysToSeconds.Milliseconds;
             }
         }
+        
+        /// <summary>
+        /// Implements the == operator.
+        /// </summary>
+        /// <param name="left">The left.</param>
+        /// <param name="right">The right.</param>
+        /// <returns>The result of the operator.</returns>
+        public static bool operator ==(TimeDuration left, TimeDuration right)
+        {
+            return left.Equals(right);
+        }
 
-           /// <summary>
+        /// <summary>
+        /// Implements the != operator.
+        /// </summary>
+        /// <param name="left">The left.</param>
+        /// <param name="right">The right.</param>
+        /// <returns>The result of the operator.</returns>
+        public static bool operator !=(TimeDuration left, TimeDuration right)
+        {
+            return !left.Equals(right);
+        }
+
+        /// <summary>
         /// Parse a <c>xs:duration</c> and create a <see cref="TimeDuration"/>
         /// </summary>
         /// <param name="isoDuration">The ISO 8601 Duration, only the <c>xsd:duration</c> subset is supported.</param>
@@ -163,6 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 {
                     return false;
                 }
+
                 // negative duration is not supported in SDMX v2.1
                 if (pointer.Current == 'P')
                 {
@@ -203,28 +234,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                         return false;
                     }
 
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// Sets the designator values.
-        /// </summary>
-        /// <param name="validOrder">The valid order.</param>
-        /// <param name="pair">The pair.</param>
-        /// <param name="designatorValues">The designator values.</param>
-        /// <returns><c>true</c> if there is valid designator, <c>false</c> otherwise.</returns>
-        private static bool SetDesignatorValues(Queue<char> validOrder, KeyValuePair<char, int> pair, List<KeyValuePair<char, int>> designatorValues)
-        {
-            while (validOrder.Count > 0)
-            {
-                var current = validOrder.Dequeue();
-                if (current == pair.Key)
-                {
-                    designatorValues.Add(pair);
                     return true;
                 }
             }
@@ -340,8 +349,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public override bool Equals(object obj)
         {
-            if (ReferenceEquals(null, obj)) return false;
-            return obj is TimeDuration && Equals((TimeDuration)obj);
+            if (ReferenceEquals(null, obj))
+            {
+                return false;
+            }
+
+            return obj is TimeDuration && this.Equals((TimeDuration)obj);
         }
 
         /// <inheritdoc />
@@ -357,33 +370,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Implements the == operator.
+        /// Sets the designator values.
         /// </summary>
-        /// <param name="left">The left.</param>
-        /// <param name="right">The right.</param>
-        /// <returns>The result of the operator.</returns>
-        public static bool operator ==(TimeDuration left, TimeDuration right)
+        /// <param name="validOrder">The valid order.</param>
+        /// <param name="pair">The pair.</param>
+        /// <param name="designatorValues">The designator values.</param>
+        /// <returns><c>true</c> if there is valid designator, <c>false</c> otherwise.</returns>
+        private static bool SetDesignatorValues(Queue<char> validOrder, KeyValuePair<char, int> pair, List<KeyValuePair<char, int>> designatorValues)
         {
-            return left.Equals(right);
-        }
+            while (validOrder.Count > 0)
+            {
+                var current = validOrder.Dequeue();
+                if (current == pair.Key)
+                {
+                    designatorValues.Add(pair);
+                    return true;
+                }
+            }
 
-        /// <summary>
-        /// Implements the != operator.
-        /// </summary>
-        /// <param name="left">The left.</param>
-        /// <param name="right">The right.</param>
-        /// <returns>The result of the operator.</returns>
-        public static bool operator !=(TimeDuration left, TimeDuration right)
-        {
-            return !left.Equals(right);
+            return false;
         }
 
         /// <summary>
         /// Builds the duration of the time.
         /// </summary>
-        /// <param name="designatorValues">The designator values.</param>
-        /// <param name="timeSpan">The time span.</param>
-        /// <returns>TimeDuration.</returns>
+        /// <param name="designatorValues">
+        /// The designator values.
+        /// </param>
+        /// <param name="timeSpan">
+        /// The time span.
+        /// </param>
+        /// <returns>
+        /// The <see cref="TimeDuration"/>.
+        /// </returns>
         private static TimeDuration BuildTimeDuration(List<KeyValuePair<char, int>> designatorValues, TimeSpan timeSpan)
         {
             var years = GetYears(designatorValues);
@@ -396,8 +415,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Gets the day span.
         /// </summary>
-        /// <param name="designatorValues">The designator values.</param>
-        /// <returns>TimeSpan.</returns>
+        /// <param name="designatorValues">
+        /// The designator values.
+        /// </param>
+        /// <returns>
+        /// The <see cref="TimeSpan"/>.
+        /// </returns>
         private static TimeSpan GetDaySpan(List<KeyValuePair<char, int>> designatorValues)
         {
             var days = designatorValues.Find(x => x.Key == 'D').Value;
@@ -414,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Gets the months.
         /// </summary>
         /// <param name="designatorValues">The designator values.</param>
-        /// <returns>System.Int32.</returns>
+        /// <returns>The number of months.</returns>
         private static int GetMonths(List<KeyValuePair<char, int>> designatorValues)
         {
             return designatorValues.Find(x => x.Key == 'M').Value;
@@ -424,7 +447,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Gets the years.
         /// </summary>
         /// <param name="designatorValues">The designator values.</param>
-        /// <returns>System.Int32.</returns>
+        /// <returns>The number of years .</returns>
         private static int GetYears(List<KeyValuePair<char, int>> designatorValues)
         {
             return designatorValues.Find(x => x.Key == 'Y').Value;

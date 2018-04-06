@@ -36,12 +36,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The SDMX date format
         /// </summary>
-        public const string SdmxDateTimeFormat = "yyyy-MM-dd";
+        public const string SdmxDateTimeFormat = "yyyy'-'MM'-'dd";
 
         /// <summary>
         ///     The SDMX date format with offset
         /// </summary>
-        public const string SdmxDateTimeFormatWithOffset = "yyyy'-'MM'-'ddzzz";
+        public const string SdmxDateTimeFormatWithOffset = SdmxDateTimeFormat + "zzz";
 
         /// <summary>
         ///     When the period digit starts
@@ -186,9 +186,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // yyyy-mm-dd
                 DateTimeOffset result;
                 return DateTimeOffset.TryParseExact(sdmxPeriod, SdmxDateTimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
-
             }
-            else if (sdmxPeriod.Length > 10)
+
+            if (sdmxPeriod.Length > 10)
             {
                 // yyyy-mm-ddzzz
                 DateTimeOffset result;

@@ -124,7 +124,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 // TODO DateUtil support for DateTimeOffset
                 this._dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);
-
             }
             else if (dateInSdmx is DateTime)
             {
