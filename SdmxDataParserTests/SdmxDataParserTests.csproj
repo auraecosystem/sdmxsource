@@ -64,6 +64,7 @@
     <Compile Include="TestCrossDataReader.cs" />
     <Compile Include="TestDataReaderEngine.cs" />
     <Compile Include="TestDataWriters.cs" />
+    <Compile Include="TimeRangeInDataTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config">

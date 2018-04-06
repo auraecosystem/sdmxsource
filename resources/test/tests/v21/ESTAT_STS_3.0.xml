@@ -2,8 +2,7 @@
 <mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" 
   xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" 
   xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message file:/Users/sli/Documents/sdmx/standard/SDMX_2-1_ALL_SECTIONS/Aug11/SDMX_2-1-1_SECTION_3B_SDMX_ML_Schemas_Samples_201108/schemas/SDMXMessage.xsd">
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <mes:Header>
     <mes:ID>IDREF1</mes:ID>
     <mes:Test>false</mes:Test>
@@ -92,7 +91,7 @@
                 <Ref id="TIME_PERIOD" maintainableParentID="STS_SCHEME" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept"/>
               </str:ConceptIdentity>
               <str:LocalRepresentation>
-                <str:TextFormat/>
+                <str:TextFormat />
               </str:LocalRepresentation>
             </str:TimeDimension>
           </str:DimensionList>
