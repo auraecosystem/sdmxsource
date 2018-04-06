@@ -62,7 +62,7 @@ namespace SdmxDataParserTests
             _structureParsingManager = new StructureParsingManager();
         }
 
-        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0-Range.xml")]
+        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0-Range.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
         public void TestBop(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();

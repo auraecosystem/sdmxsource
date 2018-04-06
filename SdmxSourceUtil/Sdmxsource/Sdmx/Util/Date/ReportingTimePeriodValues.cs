@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingTimePeriodValues.cs" company="EUROSTAT">
 //   Date Created : 2017-09-21
 //   Copyright (c) 2012, 2017 by the European Union. 
@@ -124,6 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     return null;
                 }
 
+                // TODO fix. Frequency is not unique a Time Format is !
                 return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(codeId));
             }
         }
