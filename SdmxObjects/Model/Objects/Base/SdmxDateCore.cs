@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
@@ -48,13 +49,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The _time format.
         /// </summary>
         private readonly TimeFormat _timeFormat;
-
-        private TimeDuration _duration;
-
+        
         /// <summary>
         /// Date with offset
         /// </summary>
-        private DateTimeOffset _dateWithOffset;
+        private readonly DateTimeOffset _dateWithOffset;
+
+        /// <summary>
+        /// The _duration.
+        /// </summary>
+        private TimeDuration _duration;
+
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
@@ -78,6 +83,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             this._date = date.Value;
             this._timeFormat = TimeFormat.GetFromEnum(timeFormat);
+            if (this._timeFormat == TimeFormat.TimeRange)
+            {
+                throw new SdmxNotImplementedException("Use a different constructor for Time Range");
+            }
+
             this._dateInSdmx = DateUtil.FormatDate(date.Value, timeFormat);
             this._dateWithOffset = new DateTimeOffset(this._date);
         }
@@ -90,10 +100,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         public SdmxDateCore(string dateInSdmx)
         {
-            this._date = DateUtil.FormatDate(dateInSdmx, true);
             this._timeFormat = DateUtil.GetTimeFormatOfDate(dateInSdmx);
             this._dateInSdmx = dateInSdmx;
-            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
+            var duration = DateUtil.FormatDateOffSetDuration(dateInSdmx);
+            this._dateWithOffset = duration.Date;
+            this._date = duration.Date.UtcDateTime;
+            this._duration = duration.Duration;
         }
 
         /// <summary>
@@ -130,24 +142,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
                 this._dateInSdmx = DateUtil.FormatDate((DateTime)dateInSdmx, TimeFormatEnumType.DateTime);
             }
-        }
-
-        public SdmxDateCore(string startOrEndDate, string isoDuration, bool isStartDate)
-        {
-            if (startOrEndDate == null)
-            {
-                throw new ArgumentNullException("startOrEndDate");
-            }
-
-            if (isoDuration == null)
-            {
-                throw new ArgumentNullException("isoDuration");
-            }
-
-            this._date = DateUtil.FormatDate(startOrEndDate, isStartDate);
-            this._dateWithOffset = DateUtil.FormatDateWithOffSet(startOrEndDate, isStartDate);
-            this._timeFormat = TimeFormat.TimeRange;
-            this._duration = TimeDuration.Parse(isoDuration);
         }
 
         /// <summary>

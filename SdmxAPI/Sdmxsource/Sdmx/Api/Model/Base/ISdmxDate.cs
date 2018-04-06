@@ -26,7 +26,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
     #region Using directives
 
     using System;
-    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
