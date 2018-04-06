@@ -56,22 +56,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The number of months in a period
         /// </summary>
-        private const short NumberOfPeriods = 52;
+        private const short NumberOfPeriods = 53;
+
+        /// <summary>
+        /// The long year weeks.
+        /// </summary>
+        private const int LongYearWeeks = 53;
+
+        /// <summary>
+        /// The short year weeks.
+        /// </summary>
+        private const int ShortYearWeeks = 52;
 
         /// <summary>
         ///     The SDMX period only format
         /// </summary>
         private const string SdmxFormat = "\\W0";
+        
+        /// <summary>
+        /// The format size without offset, used to determine if we have an offset or not.
+        /// </summary>
+        private static readonly int _formatSize = "yyyy-Www".Length;
 
         /// <summary>
         ///     GESMES period information
         /// </summary>
         private readonly GesmesPeriod _gesmesPeriod;
-
-        /// <summary>
-        /// The format size without offset, used to determine if we have an offset or not.
-        /// </summary>
-        private static readonly int _formatSize = "yyyy-Www".Length;
 
         /// <summary>
         /// The calendar
@@ -175,7 +185,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddWeeks(dateTime, 1);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert an SDMX Time Period type to a System.DateTime object
+        /// </summary>
+        /// <param name="sdmxPeriod">
+        ///     A string with the SDMX Time period
+        /// </param>
+        /// <param name="start">
+        ///     If it is true it will expand to the start of the period else towards the end e.g. if it is true 2001-04 will become
+        ///     2001-04-01 else it will become 2001-04-30
+        /// </param>
+        /// <returns>
+        ///     A DateTime object
+        /// </returns>
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
             if (string.IsNullOrEmpty(sdmxPeriod))
@@ -186,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             TimeSpan offset = TimeSpan.Zero; 
             if (sdmxPeriod.Length > _formatSize)
             {
-                offset =  PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
+                offset = PeriodicityHelper.GetTimeSpan(sdmxPeriod, _formatSize);
                 sdmxPeriod = sdmxPeriod.Substring(0, _formatSize);
             }
 
@@ -201,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             int period = yearPeriod.Item2;
 
             var ret = new DateTimeOffset(year, 1, 4, 0, 0, 0, offset).AddDays((period - 1) * 7);
-            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6 ) % 7;
+            int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             ret = ret.AddDays(-normalizeDayOfWeek);
 
             return ret;
@@ -226,14 +248,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // SDMX v2.1 or SDMX v2.0 for week numbers > 10
                 if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.Weekly, "012345".ToCharArray()))
                 {
-                    var dayValue = sdmxPeriod.Substring(6,2);
+                    int year;
+                    if (!int.TryParse(sdmxPeriod.Substring(0, 4), NumberStyles.None, CultureInfo.InvariantCulture, out year))
+                    {
+                        return false;
+                    }
+
+                    var dayValue = sdmxPeriod.Substring(6, 2);
                     int result;
                     if (!int.TryParse(dayValue, NumberStyles.None, CultureInfo.InvariantCulture, out result))
                     {
                         return false;
                     }
 
-                    if (result > 53 || result < 1)
+                    // get max ISO week of year
+                    var maxWeeks = GetMaxWeeksForYear(year);
+
+                    if (result > maxWeeks || result < 1)
                     {
                         return false;
                     }
@@ -271,7 +302,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 _calendar.GetWeekOfYear(normTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
@@ -331,6 +370,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return startDate;
+        }
+
+        /// <summary>
+        /// Gets the number of max weeks for year.
+        /// </summary>
+        /// <param name="year">
+        /// The year.
+        /// </param>
+        /// <returns>
+        /// The <see cref="LongYearWeeks"/> or <see cref="ShortYearWeeks"/>
+        /// </returns>
+        private int GetMaxWeeksForYear(int year)
+        {
+            var firstDayOfYear = this._calendar.GetDayOfWeek(new DateTime(year, 1, 1));
+            if (firstDayOfYear == DayOfWeek.Thursday)
+            {
+                return LongYearWeeks;
+            }
+
+            var lastDayOfYear = this._calendar.GetDayOfWeek(new DateTime(year, 12, 31));
+            if (lastDayOfYear == DayOfWeek.Thursday)
+            {
+                return LongYearWeeks;
+            }
+
+            return ShortYearWeeks;
         }
     }
 }
