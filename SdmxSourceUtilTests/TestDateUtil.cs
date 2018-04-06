@@ -27,6 +27,7 @@ namespace SdmxSourceUtilTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
@@ -536,6 +537,22 @@ namespace SdmxSourceUtilTests
         public void ShouldThrowTimeDuration(string isoDuration)
         {
             Assert.Throws<FormatException>(() => TimeDuration.Parse(isoDuration));
+        }
+
+        [TestCase("2005-01-01/2005-01-31", "2005-01-01/P30D")]
+        [TestCase("2005-01-01/2005-02-01", "2005-01-01/P1M")]
+        [TestCase("2005-11-28/2005-12-01", "2005-11-28/P3D")]
+        [TestCase("2015-01-01/2016-01-01", "2015-01-01/P1Y")]
+        [TestCase("2015-01-01/2015-12-31", "2015-01-01/P11M30D")]
+        [TestCase("2015-01-01/2015-01-02", "2015-01-01/P1D")]
+        [TestCase("2015-01-01/2015-02-02", "2015-01-01/P1M1D")]
+        [TestCase("2007-03-01T13:00:00Z/2008-05-11T15:30:00Z", "2007-03-01T13:00:00/P1Y2M10DT2H30M")]
+        [TestCase("P1Y2M10DT2H30M/2008-05-11T15:30:00Z", "2007-03-01T13:00:00/P1Y2M10DT2H30M")]
+        public void ShouldNormizeTimeRange(string timeRange, string expectedValue)
+        {
+            var normalizeTimeRange = DateUtil.NormalizeTimeRange(timeRange);
+            var result = DateUtil.FormatDate(normalizeTimeRange, TimeFormat.TimeRange);
+            Assert.That(result, Is.EqualTo(expectedValue));
         }
     }
 }
