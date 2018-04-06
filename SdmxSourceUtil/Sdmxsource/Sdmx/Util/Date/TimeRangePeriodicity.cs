@@ -1,11 +1,35 @@
-using System;
-using Org.Sdmxsource.Sdmx.Api.Constants;
+// -----------------------------------------------------------------------
+// <copyright file="TimeRangePeriodicity.cs" company="EUROSTAT">
+//   Date Created : 2018-4-3
+//   Copyright (c) 2018 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjectsTests.
+//     SdmxObjectsTests is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjectsTests is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjectsTests.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
 
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
+    using System;
     using System.Globalization;
-    using System.Xml;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     /// <summary>
     /// Periodicity for time range
@@ -17,7 +41,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         private static readonly int _minStartSize = "yyyy-MM-dd".Length;
 
-        private static readonly string[] _formats = {"o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Hourly.SdmxDateTimeFormatZ, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
+        /// <summary>
+        /// The _formats.
+        /// </summary>
+        private static readonly string[] _formats = { "o", "s", "u", Hourly.SdmxDateTimeFormat, Hourly.SdmxDateTimeFormatOffset, Hourly.SdmxDateTimeFormatZ, Daily.SdmxDateTimeFormat, Daily.SdmxDateTimeFormatWithOffset };
 
         /// <inheritdoc />
         public byte DigitStart
@@ -26,7 +53,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 return 0;
             }
-
         }
 
         /// <inheritdoc />
@@ -82,19 +108,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public bool IsValidPeriod(string sdmxPeriod)
         {
-           return ToDateTimeOffsetDuration(sdmxPeriod) != null;
+           return this.ToDateTimeOffsetDuration(sdmxPeriod) != null;
         }
 
         /// <inheritdoc />
         public DateTime ToDateTime(string sdmxPeriod, bool start)
         {
-            return ToDateTimeOffSet(sdmxPeriod, start).DateTime;
+            return this.ToDateTimeOffSet(sdmxPeriod, start).DateTime;
         }
 
         /// <inheritdoc />
         public DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            var dateDuration = ToDateTimeOffsetDuration(sdmxPeriod);
+            var dateDuration = this.ToDateTimeOffsetDuration(sdmxPeriod);
             if (dateDuration != null)
             {
                 return dateDuration.Date;
@@ -122,6 +148,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The <see cref="DateTimeOffsetDuration" />.</returns>
         public DateTimeOffsetDuration ToDateTimeOffsetDuration(string sdmxPeriod)
         {
+            if (sdmxPeriod == null)
+            {
+                throw new ArgumentNullException("sdmxPeriod");
+            }
+
             var durationSeparator = sdmxPeriod.IndexOf('/');
             if (durationSeparator >= _minStartSize)
             {
@@ -159,9 +190,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             // There is no way to detect if there is time or not
-            if (dateDuration.Date.Offset == TimeSpan.Zero && dateDuration.Date.TimeOfDay == TimeSpan.Zero)
+            if (dateDuration.Date.Offset == TimeSpan.Zero)
             {
-                return string.Format(CultureInfo.InvariantCulture, "{0:s}/{1}", dateDuration.Date, dateDuration.Duration);
+                if (dateDuration.Date.TimeOfDay == TimeSpan.Zero)
+                {
+                    return string.Format(CultureInfo.InvariantCulture, "{0:" + Daily.SdmxDateTimeFormat + "}/{1}", dateDuration.Date, dateDuration.Duration);
+                }
+
+                return string.Format(CultureInfo.InvariantCulture, "{0:" + Hourly.SdmxDateTimeFormat + "}/{1}", dateDuration.Date, dateDuration.Duration);
             }
 
             return string.Format(CultureInfo.InvariantCulture, "{0:" + Hourly.SdmxDateTimeFormatOffset + "}/{1}", dateDuration.Date, dateDuration.Duration);

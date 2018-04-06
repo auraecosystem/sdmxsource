@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     /// <summary>
     ///     The date util.
@@ -400,6 +401,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public static string FormatDate(DateTimeOffsetDuration dateOffsetDuration)
         {
+            if (dateOffsetDuration == null)
+            {
+                throw new ArgumentNullException("dateOffsetDuration");
+            }
+
             var isoDuration = dateOffsetDuration.Duration.ToString();
             var timeFormat = TimeFormat.Values.FirstOrDefault(x => isoDuration.Equals(x.IsoDuration));
             if (timeFormat == null)
@@ -449,13 +455,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             TimeFormat timeFormat = GetTimeFormatOfDate(sdmxPeriod);
             return PeriodicityFactory.Create(timeFormat.EnumType).ToDateTimeOffsetDuration(sdmxPeriod);
         }
+
         /// <summary>
         /// Normalize a ISO 8601 time interval, <c>duration/end</c> to the SDMX support subset <c>start/duration</c>
         /// Note only the XML Schema Duration subset is supported
         /// </summary>
-        /// <param name="endTime">The end time.</param>
-        /// <param name="duration">The duration.</param>
-        /// <returns>Org.Sdmxsource.Sdmx.Util.Date.DateTimeOffsetDuration.</returns>
+        /// <param name="endTime">
+        /// The end time.
+        /// </param>
+        /// <param name="duration">
+        /// The duration.
+        /// </param>
+        /// <returns>
+        /// The <see cref="DateTimeOffsetDuration"/>.
+        /// </returns>
         public static DateTimeOffsetDuration NormalizeTimeRange(DateTimeOffset endTime, TimeDuration duration)
         {
             var startDate = endTime
@@ -473,11 +486,60 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Normalize a ISO 8601 time interval <c>start/end</c> to the SDMX support subset <c>start/duration</c>
         /// Note only the XML Schema Duration subset is supported
         /// </summary>
-        /// <returns>The <see cref="DateTimeOffsetDuration"/></returns>
+        /// <param name="startDate">
+        /// The start Date.
+        /// </param>
+        /// <param name="endTime">
+        /// The end Time.
+        /// </param>
+        /// <returns>
+        /// The <see cref="DateTimeOffsetDuration"/>
+        /// </returns>
         public static DateTimeOffsetDuration NormalizeTimeRange(DateTimeOffset startDate, DateTimeOffset endTime)
         {
             var diff = endTime - startDate;
-            return new DateTimeOffsetDuration(startDate, new TimeDuration(0, 0, diff));
+           
+            if (diff < TimeSpan.Zero)
+            {
+                throw new SdmxSemmanticException("End date is before start date");
+            }
+
+            if (diff.Days < 30)
+            {
+                return new DateTimeOffsetDuration(startDate, new TimeDuration(0, 0, diff));
+            }
+
+            int years = endTime.Year - startDate.Year;
+            int months = 0;
+            if (years > 0)
+            {
+                if (endTime.Month > startDate.Month)
+                {
+                    months = endTime.Month - startDate.Month;
+                }
+                else if (endTime.Month < startDate.Month)
+                {
+                    years--;
+                    months = startDate.Month - endTime.Month;
+                }
+            }
+            else if (years == 0)
+            {
+                months = endTime.Month - startDate.Month;
+            }
+
+            if (months > 0)
+            {
+                if (endTime.Day < startDate.Day)
+                {
+                    months--;
+                }
+            }
+
+            var sameMonthDays = startDate.AddYears(years).AddMonths(months);
+            var normDiff = endTime - sameMonthDays;
+
+            return new DateTimeOffsetDuration(startDate, new TimeDuration(years, months, normDiff));
         }
 
         /// <summary>
