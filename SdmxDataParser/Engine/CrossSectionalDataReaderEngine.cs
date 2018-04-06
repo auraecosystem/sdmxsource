@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CrossSectionalDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-07-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -53,6 +53,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
     /// <summary>
     ///     Data reader of data in Cross Sectional format.
+    /// </summary>
+    /// <remarks>
     ///     The Reader is expected to be used by calling first
     ///     <see cref="MoveNextDataset" />(), then <see cref="MoveNextKeyable" />() , getNextKey(), then for each
     ///     <see cref="IKeyable" /> <see cref="MoveNextObservation" />(),
@@ -71,13 +73,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     ///     }  
     ///  </code>
     ///     Ported/Based on the Java version CrossSectionalDataReaderEngine written by <c>Mihaela Munteanu</c>.
-    /// </summary>
+    /// </remarks>>
     public class CrossSectionalDataReaderEngine : IDataReaderEngine
     {
         /// <summary>
         ///     The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(CrossSectionalDataReaderEngine));
+
+        /// <summary>
+        /// The _sdmx schema version. Fixed to v2.0
+        /// </summary>
+        private static readonly SdmxSchema _sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo);
 
         /// <summary> The measure dimensions concepts available from DSD</summary>
         private readonly List<string> _availableCrossSectionalMeasures = new List<string>();
@@ -994,7 +1001,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (!string.IsNullOrWhiteSpace(this._timeDimensionId) && !string.IsNullOrWhiteSpace(this._obsTime))
             {
-                TimeFormat timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                TimeFormat timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime, _sdmxSchemaVersion);
                 this._currentKey = new KeyableImpl(
                     this._dataflow, 
                     this._currentDsd, 

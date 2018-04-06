@@ -599,6 +599,67 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
+        /// Validates the date is in SDMX date/time format, and returns the Time Format for the date
+        /// </summary>
+        /// <param name="dateStr">
+        /// Date string
+        /// </param>
+        /// <param name="version">
+        /// The version.
+        /// </param>
+        /// <returns>
+        /// The <see cref="TimeFormat"/>.
+        /// </returns>
+        /// <exception cref="SdmxSemmanticException">
+        /// if the data format is invalid, with regards to the allowed SDMX date formats
+        /// </exception>
+        public static TimeFormat GetTimeFormatOfDate(string dateStr, SdmxSchema version)
+        {
+            var format = GetTimeFormatOfDate(dateStr);
+            var isTwoZero = version.EnumType == SdmxSchemaEnumType.VersionTwo;
+            switch (format.EnumType)
+            {
+                case TimeFormatEnumType.HalfOfYear:
+                    if (isTwoZero)
+                    {
+                        if (dateStr[5] != 'B')
+                        {
+                            throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+                        }
+                    }
+                    else
+                    {
+                        if (dateStr[5] != 'S')
+                        {
+                            throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+                        }
+                    }
+
+                    break;
+                case TimeFormatEnumType.ReportingMonth:
+                case TimeFormatEnumType.ReportingYear:
+                case TimeFormatEnumType.ReportingDay:
+                case TimeFormatEnumType.TimeRange:
+
+                    if (isTwoZero)
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+                    }
+
+                    break;
+                case TimeFormatEnumType.Week:
+                    if (!isTwoZero && dateStr.Length == 7)
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
+                    }
+
+                    break;
+            }
+
+            return format;
+        }
+
+        /// <summary>
         ///     Validates the date is in SDMX date/time format, and returns the Time Format for the date
         /// </summary>
         /// <param name="dateStr">

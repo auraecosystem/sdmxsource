@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="GenericDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-06-30
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -458,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     }
                     else
                     {
-                        timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept);
+                        timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept, SDMXSchemaVersion);
                     }
                 }
 
@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         else
                         {
                             crossSectionTime = keyValue.Code;
-                            timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
+                            timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime, SDMXSchemaVersion);
                         }
                     }
                     else
@@ -538,7 +538,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            var timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
+            var timeFormat = DateUtil.GetTimeFormatOfDate(obsTime, SDMXSchemaVersion);
             this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
             this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
         }

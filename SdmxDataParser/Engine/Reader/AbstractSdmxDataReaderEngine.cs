@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AbstractSdmxDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-05-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -71,6 +71,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
 
         /// <summary>
+        /// The _sdmx schema version.
+        /// </summary>
+        private readonly SdmxSchema _sdmxSchemaVersion;
+
+        /// <summary>
         ///     The _flat observation
         /// </summary>
         private IObservation _flatObs;
@@ -139,7 +144,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
-            this._isTwoPointOne = SdmxMessageUtil.GetSchemaVersion(dataLocation)
+            this._sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
+            this._isTwoPointOne = this._sdmxSchemaVersion.EnumType
                                   == SdmxSchemaEnumType.VersionTwoPointOne;
         }
 
@@ -251,6 +257,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._runAheadParser;
+            }
+        }
+
+        /// <summary>
+        /// Gets the sdmx schema version.
+        /// </summary>
+        protected SdmxSchema SDMXSchemaVersion
+        {
+            get
+            {
+                return this._sdmxSchemaVersion;
             }
         }
 

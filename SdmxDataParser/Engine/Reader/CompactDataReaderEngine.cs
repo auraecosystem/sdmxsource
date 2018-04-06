@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CompactDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-06-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -483,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         timeValue = attributeValue;
                     }
 
-                    timeFormat = DateUtil.GetTimeFormatOfDate(timeValue);
+                    timeFormat = DateUtil.GetTimeFormatOfDate(timeValue, SDMXSchemaVersion);
                 }
                 else if (this._dimensionConcepts.Contains(attributeId))
                 {
@@ -678,7 +678,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             if (ElementNameTable.Obs.Is(localName))
                             {
                                 this.ProcessObservation(this.RunAheadParser);
-                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                                timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime, SDMXSchemaVersion);
 
                                 break;
                             }
