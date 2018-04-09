@@ -35,6 +35,7 @@ namespace SdmxSourceUtilTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
@@ -50,7 +51,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart.UtcDateTime, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.ReportingYear)));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Year)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormat.Year), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -66,7 +67,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart.UtcDateTime, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.ReportingDay)));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Date)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormat.Date), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));
@@ -84,7 +85,7 @@ namespace SdmxSourceUtilTests
         [TestCase("2016-Q1", "--03-01", "2015-Q4")]
         [TestCase("2016-Q1", "--09-01", "2015-Q2")]
         [TestCase("2016-Q2", "--09-01", "2015-Q3")]
-        [Ignore("Roundtrip not always possible")]
+//        [Ignore("Roundtrip not always possible")]
         public void TestGreogorianToReportingRoundTrip(string gregorian, string reportingStartYearDay, string expectedReportingPeriod)
         {
             var reportingTimePeriod = new ReportingTimePeriod();
@@ -94,8 +95,18 @@ namespace SdmxSourceUtilTests
             Assert.That(reportingPeriod, Is.EqualTo(expectedReportingPeriod));
 
             var gregorianRounndTrip = reportingTimePeriod.ToGregorianPeriod(expectedReportingPeriod, reportingStartYearDay);
-            var sdmxDateRoundTrip = new SdmxDateCore(gregorianRounndTrip.PeriodStart, gregorianRounndTrip.Frequency);
-            Assert.That(sdmxDateRoundTrip.DateInSdmxFormat, Is.EqualTo(gregorian));
+            if (DateUtil.IsGregorianCompatible(gregorianRounndTrip.PeriodStart, gregorianRounndTrip.Frequency))
+            {
+                var sdmxDateRoundTrip = new SdmxDateCore(gregorianRounndTrip.PeriodStart, gregorianRounndTrip.Frequency);
+                Assert.That(sdmxDateRoundTrip.DateInSdmxFormat, Is.EqualTo(gregorian));
+            }
+            else
+            {
+                var timeInterval = new DateTimeOffsetDuration(gregorianRounndTrip.PeriodStart, TimeDuration.Parse(gregorianRounndTrip.Frequency.IsoDuration));
+
+                var sdmxDateRoundTrip = new SdmxDateCore(DateUtil.FormatDate(timeInterval, TimeFormat.TimeRange));
+                Assert.That(sdmxDateRoundTrip.Duration.ToString(), Is.EqualTo(gregorianRounndTrip.Frequency.IsoDuration));
+            }
         }
 
         [Test]
@@ -108,7 +119,7 @@ namespace SdmxSourceUtilTests
             var reportingTimePeriod = new ReportingTimePeriod();
             var timePeriod = reportingTimePeriod.ToGregorianPeriod(reportingPeriod, reportingYearStartDate);
             Assert.That(timePeriod.PeriodStart.UtcDateTime, Is.EqualTo(startDate));
-            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.ReportingMonth)));
+            Assert.That(timePeriod.Frequency, Is.EqualTo(TimeFormat.GetFromEnum(TimeFormatEnumType.Month)));
 
             var period = reportingTimePeriod.ToReportingPeriod(new SdmxDateCore(timePeriod.PeriodStart, TimeFormat.Month), reportingYearStartDate);
             Assert.That(period, Is.EqualTo(reportingPeriod));

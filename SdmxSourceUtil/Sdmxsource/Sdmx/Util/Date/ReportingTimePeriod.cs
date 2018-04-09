@@ -78,33 +78,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GregorianCalendar _calendar = new GregorianCalendar();
 
         /// <summary>
-        /// Gets a value indicating whethere the provided time format can correspond to a SDMX v2.1 Reporting period.
-        /// </summary>
-        /// <param name="timeFormat">The time format</param>
-        /// <returns><c>true</c> if the provided time format can correspond to a SDMX v2.1 Reporting period; otherwise <c>false</c>.</returns>
-        public static bool IsReportingPeriod(TimeFormat timeFormat)
-        {
-            if (timeFormat == null)
-            {
-                throw new ArgumentNullException("timeFormat");
-            }
-
-            switch (timeFormat.EnumType)
-            {
-                case TimeFormatEnumType.ReportingDay:
-                case TimeFormatEnumType.ReportingMonth:
-                case TimeFormatEnumType.ReportingYear:
-                case TimeFormatEnumType.QuarterOfYear:
-                case TimeFormatEnumType.ThirdOfYear:
-                case TimeFormatEnumType.HalfOfYear:
-                case TimeFormatEnumType.Week:
-                    return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>
         /// Gets a value indicating whethere the specified <paramref name="reportingYearStartDateString"/> is null, empty or has the default value <c>--01-01</c>
         /// </summary>
         /// <param name="reportingYearStartDateString">
@@ -135,10 +108,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var periodIndicator = DateUtil.GetTimeFormatOfDate(reportingPeriod);
-
+            TimeFormat sdmxv20CompatibleFormat = GetSDMXv20CompatibleFormat(periodIndicator);
             if (!this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
             {
-                return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod, true), periodIndicator);
+                return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod, true), sdmxv20CompatibleFormat);
             }
 
             var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
@@ -159,6 +132,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var periodValueForStart = periodValue - 1;
 
             TimeSpan timeZoneOffset;
+          
 
             // TODO reuse TimeFormat duration
             switch (periodIndicator.EnumType)
@@ -197,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, reportingPeriod + "/" + reportingYearStartDateString);
             }
 
-            return new SDMXGregorianPeriod(periodStart, periodIndicator);
+            return new SDMXGregorianPeriod(periodStart, sdmxv20CompatibleFormat);
         }
 
         /// <summary>
@@ -216,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             var timeFormat = DateUtil.GetTimeFormatOfDate(reportingPeriod);
-            return IsReportingPeriod(timeFormat);
+            return DateUtil.IsReportingPeriod(timeFormat);
         }
 
         /// <summary>
@@ -227,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The reporting period</returns>
         public string ToReportingPeriod(ISdmxDate sdmxDate, string reportingYearStartDate)
         {
-            if (IsDefaultReportingYearStartDay(reportingYearStartDate) && IsReportingPeriod(sdmxDate.TimeFormatOfDate))
+            if (IsDefaultReportingYearStartDay(reportingYearStartDate) && DateUtil.IsReportingPeriod(sdmxDate.TimeFormatOfDate))
             {
                 return sdmxDate.DateInSdmxFormat;
             }
@@ -289,6 +263,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return periodStart.Year + "-" + frequencyCode + periodString;
+        }
+
+        /// <summary>
+        /// Gets the SDM XV20 compatible format.
+        /// </summary>
+        /// <param name="timeFormat">The time format.</param>
+        /// <returns>The <see cref="TimeFormat"/>.</returns>
+        private static TimeFormat GetSDMXv20CompatibleFormat(TimeFormat timeFormat)
+        {
+            switch (timeFormat.EnumType)
+            {
+                case TimeFormatEnumType.ReportingYear:
+                    return TimeFormat.Year;
+               case TimeFormatEnumType.ReportingMonth:
+                    return TimeFormat.Month;
+               case TimeFormatEnumType.ReportingDay:
+                    return TimeFormat.Date;
+                default:
+                    return timeFormat;
+            }
         }
 
         /// <summary>

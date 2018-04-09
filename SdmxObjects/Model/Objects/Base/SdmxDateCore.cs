@@ -163,6 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             else if (dateInSdmx is DateTimeOffset)
             {
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
+                this._dateWithOffset = (DateTimeOffset)dateInSdmx;
 
                 // TODO DateUtil support for DateTimeOffset
                 this._dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);

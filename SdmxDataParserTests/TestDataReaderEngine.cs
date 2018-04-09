@@ -684,8 +684,18 @@ namespace SdmxDataParserTests
                                 if (!currentKey.TimeSeries)
                                 {
                                     var originalValue = originalReportingPeriods.Dequeue();
-                                    var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
-                                    var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    // Only check thoses that need conversion
+                                    SdmxDateCore sdmxDate;
+                                    if (e.CheckReportingPeriod(originalValue, reportinStartYearDate))
+                                    {
+                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                        sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    }
+                                    else
+                                    {
+                                        sdmxDate = new SdmxDateCore(originalValue);
+                                    }
+
                                     Assert.That(currentKey.ObsTime, Is.EqualTo(sdmxDate.DateInSdmxFormat));
                                 }
                                 else
@@ -695,8 +705,19 @@ namespace SdmxDataParserTests
                                         var currentObservation = dataReaderEngine.CurrentObservation;
                                         var extractedValue = currentObservation.ObsTime;
                                         var originalValue = originalReportingPeriods.Dequeue();
-                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
-                                        var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+
+                                        // Only check thoses that need conversion
+                                        SdmxDateCore sdmxDate;
+                                        if (e.CheckReportingPeriod(originalValue, reportinStartYearDate))
+                                        {
+                                            var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                            sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                        }
+                                        else
+                                        {
+                                            sdmxDate = new SdmxDateCore(originalValue);
+                                        }
+
                                         Assert.That(extractedValue, Is.EqualTo(sdmxDate.DateInSdmxFormat));
                                     }
                                 }
@@ -765,8 +786,18 @@ namespace SdmxDataParserTests
                                 if (!currentKey.TimeSeries)
                                 {
                                     var originalValue = originalReportingPeriods.Dequeue();
-                                    var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
-                                    var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    // Only check thoses that need conversion
+                                    SdmxDateCore sdmxDate;
+                                    if (e.CheckReportingPeriod(originalValue, reportinStartYearDate))
+                                    {
+                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                        sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                    }
+                                    else
+                                    {
+                                        sdmxDate = new SdmxDateCore(originalValue);
+                                    }
+
                                     Assert.That(currentKey.ObsTime, Is.EqualTo(sdmxDate.DateInSdmxFormat));
                                 }
                                 else
@@ -776,8 +807,18 @@ namespace SdmxDataParserTests
                                         var currentObservation = dataReaderEngine.CurrentObservation;
                                         var extractedValue = currentObservation.ObsTime;
                                         var originalValue = originalReportingPeriods.Dequeue();
-                                        var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
-                                        var sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                        // Only check thoses that need conversion
+                                        SdmxDateCore sdmxDate;
+                                        if (e.CheckReportingPeriod(originalValue, reportinStartYearDate))
+                                        {
+                                            var normalizedValue = e.ToGregorianPeriod(originalValue, reportinStartYearDate);
+                                            sdmxDate = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                                        }
+                                        else
+                                        {
+                                            sdmxDate = new SdmxDateCore(originalValue);
+                                        }
+
                                         Assert.That(extractedValue, Is.EqualTo(sdmxDate.DateInSdmxFormat));
                                     }
                                 }
@@ -823,7 +864,7 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentKey.TimeFormat);
                                 Assert.NotNull(currentKey.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
-                                Assert.That(ReportingTimePeriod.IsReportingPeriod(currentKey.TimeFormat));
+                                Assert.That(DateUtil.IsReportingPeriod(currentKey.TimeFormat), currentKey.ObsTime);
                             }
 
                             while (dataReaderEngine.MoveNextObservation())
@@ -833,7 +874,7 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentObservation.ObsTimeFormat);
                                 Assert.NotNull(currentObservation.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
-                                Assert.That(ReportingTimePeriod.IsReportingPeriod(currentObservation.ObsTimeFormat));
+                                Assert.That(DateUtil.IsReportingPeriod(currentObservation.ObsTimeFormat), currentObservation.ObsTime);
                             }
                         }
                     }
@@ -876,7 +917,7 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentKey.TimeFormat);
                                 Assert.NotNull(currentKey.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
-                                Assert.That(ReportingTimePeriod.IsReportingPeriod(currentKey.TimeFormat));
+                                Assert.That(DateUtil.IsReportingPeriod(currentKey.TimeFormat), currentKey.ObsTime);
                             }
 
                             while (dataReaderEngine.MoveNextObservation())
@@ -886,7 +927,7 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentObservation.ObsTimeFormat);
                                 Assert.NotNull(currentObservation.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
-                                Assert.That(ReportingTimePeriod.IsReportingPeriod(currentObservation.ObsTimeFormat));
+                                Assert.That(DateUtil.IsReportingPeriod(currentObservation.ObsTimeFormat), currentObservation.ObsTime);
                             }
                         }
                     }

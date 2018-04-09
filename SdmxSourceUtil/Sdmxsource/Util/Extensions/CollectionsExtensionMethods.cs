@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CollectionsExtensionMethods.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -203,6 +203,24 @@ namespace Org.Sdmxsource.Util.Extensions
 
             ISet<T> hashSet = new HashSet<T>(comparer);
             return enumerable.Where(arg => !hashSet.Add(arg));
+        }
+
+        /// <summary>
+        /// Determines whether the specified item is in the specified list.
+        /// </summary>
+        /// <typeparam name="T">The item type</typeparam>
+        /// <param name="item">The item.</param>
+        /// <param name="list">The list.</param>
+        /// <returns><c>true</c> if the specified item is in the specified list; otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException">list</exception>
+        public static bool IsOneOf<T>(this T item, params T[] list)
+        {
+            if (list == null)
+            {
+                throw new ArgumentNullException("list");
+            }
+
+            return list.Any(x => Equals(item, x));
         }
     }
 }

@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The date util.
@@ -540,6 +541,98 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var normDiff = endTime - sameMonthDays;
 
             return new DateTimeOffsetDuration(startDate, new TimeDuration(years, months, normDiff));
+        }
+
+        /// <summary>
+        /// Gets a value indicating whethere the provided time format can correspond to a SDMX v2.1 Reporting period.
+        /// </summary>
+        /// <param name="timeFormat">The time format</param>
+        /// <returns><c>true</c> if the provided time format can correspond to a SDMX v2.1 Reporting period; otherwise <c>false</c>.</returns>
+        public static bool IsReportingPeriod(TimeFormat timeFormat)
+        {
+            if (timeFormat == null)
+            {
+                throw new ArgumentNullException("timeFormat");
+            }
+
+            switch (timeFormat.EnumType)
+            {
+                case TimeFormatEnumType.ReportingDay:
+                case TimeFormatEnumType.ReportingMonth:
+                case TimeFormatEnumType.ReportingYear:
+                case TimeFormatEnumType.QuarterOfYear:
+                case TimeFormatEnumType.ThirdOfYear:
+                case TimeFormatEnumType.HalfOfYear:
+                case TimeFormatEnumType.Week:
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Determines whether the specified <paramref name="dateTime"/> with format <paramref name="timeFormat"/> is gregorian compatible.
+        /// </summary>
+        /// <param name="dateTime">The date time.</param>
+        /// <param name="timeFormat">The time format.</param>
+        /// <returns><c>true</c> if [is gregorian compatible] [the specified date time]; otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException">timeFormat</exception>
+        public static bool IsGregorianCompatible(DateTimeOffset dateTime, TimeFormat timeFormat)
+        {
+            if (timeFormat == null)
+            {
+                throw new ArgumentNullException("timeFormat");
+            }
+
+            IPeriodicity periodicity = PeriodicityFactory.Create(timeFormat);
+
+            switch(timeFormat.EnumType)
+            {
+                case TimeFormatEnumType.ReportingYear:
+                case TimeFormatEnumType.Year:
+                    if (dateTime.Month != 1 || dateTime.Day != 1)
+                    {
+                        return false;
+                    }
+                    break;
+                case TimeFormatEnumType.ReportingMonth:
+                case TimeFormatEnumType.Month:
+                    if (dateTime.Day != 1)
+                    {
+                        return false;
+                    }
+                    break;
+                case TimeFormatEnumType.Week:
+                    if (dateTime.DayOfWeek != DayOfWeek.Monday)
+                    {
+                        return false;
+                    }
+
+                    break;
+                case TimeFormatEnumType.QuarterOfYear:
+                    if (dateTime.Day != 1 || !dateTime.Month.IsOneOf(1, 4, 7, 10))
+                    {
+                        return false;
+                    }
+
+                    break;
+                case TimeFormatEnumType.HalfOfYear:
+                    if (dateTime.Day != 1 || !dateTime.Month.IsOneOf(1, 6))
+                    {
+                        return false;
+                    }
+
+                    break;
+                case TimeFormatEnumType.ThirdOfYear:
+                    if (dateTime.Day != 1 || !dateTime.Month.IsOneOf(1, 5, 9))
+                    {
+                        return false;
+                    }
+
+                    break;
+            }
+
+            return true;
         }
 
         /// <summary>
