@@ -41,6 +41,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Attributes;
 
@@ -53,6 +56,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(AbstractSdmxDataReaderEngine));
+        
+        /// <summary>
+        /// The reporting time period
+        /// </summary>
+        private readonly ReportingTimePeriod _reportingTimePeriod;
 
         /// <summary>
         ///     The concept automatic component unique identifier
@@ -184,6 +192,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             /// </summary>
             NextSeries
         }
+
+        /// <summary>
+        /// Gets or sets the reporting period translation behavior.
+        /// </summary>
+        /// <value>The reporting period translation behavior.</value>
+        public ReportingPeriodBehavior ReportingPeriodTranslationBehavior { get; set; }
+
+        /// <summary>
+        /// Gets or sets the reporting year start day value.
+        /// </summary>
+        /// <value>The reporting year start day value.</value>
+        protected string ReportingYearStartDayValue { get; set; }
 
         /// <summary>
         ///     Gets or sets the group identifier.
@@ -690,6 +710,45 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 this._conceptToComponentId[component.ConceptRef.FullId] = component.Id;
             }
+        }
+        /// <summary>
+        /// Gets the time dimension value
+        /// </summary>
+        /// <param name="timeDimensionValueFromXml">
+        /// The time dimension value from XML
+        /// </param>
+        /// <returns>
+        /// The normalized time dimension value
+        /// </returns>
+        protected string GetNormalizedTimeDimensionValue(string timeDimensionValueFromXml)
+        {
+            if (this.ReportingPeriodTranslationBehavior == ReportingPeriodBehavior.NoTranslation)
+            {
+                return timeDimensionValueFromXml;
+            }
+
+            if (!this.IsTwoPointOne)
+            {
+                return timeDimensionValueFromXml;
+            }
+
+            string reportinStartYearDate = this.ReportingYearStartDayValue;
+
+            // TODO SDMX v2.0 compatible output
+            if (this.ReportingPeriodTranslationBehavior == ReportingPeriodBehavior.TranslateWithReportingYearStartDay && !ReportingTimePeriod.IsDefaultReportingYearStartDay(reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
+            {
+                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+                TimeFormat normalizedFormat = normalizedValue.Frequency;
+                if (!DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
+                {
+                    normalizedFormat = TimeFormat.TimeRange;
+                }
+
+                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
+                return sdmxDateCore.DateInSdmxFormat;
+            }
+
+            return timeDimensionValueFromXml;
         }
 
         /// <summary>

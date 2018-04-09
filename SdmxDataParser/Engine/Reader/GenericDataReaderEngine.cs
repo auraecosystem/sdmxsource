@@ -470,30 +470,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, attributes, timeFormat, crossSectionTime);
             }
         }
-        
-        /// <summary>
-        /// Gets the time dimension value
-        /// </summary>
-        /// <param name="timeDimensionValueFromXml">
-        /// The time dimension value from XML
-        /// </param>
-        /// <returns>
-        /// The normalized time dimension value
-        /// </returns>
-        private string GetNormalizedTimeDimensionValue(string timeDimensionValueFromXml)
-        {
-            string reportinStartYearDate;
-
-            // TODO series may also contain the REPORTING_YEAR_START_DAY
-            if (this.IsTwoPointOne && this._attributesOnDatasetNode.TryGetValue(AttributeObject.Repyearstart, out reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
-            {
-                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
-                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
-                return sdmxDateCore.DateInSdmxFormat;
-            }
-
-            return timeDimensionValueFromXml;
-        }
 
         /// <summary>
         /// Builds the current key and obs.
@@ -571,6 +547,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 {
                                     var attribute = reader.GetAttribute(AttributeNameTable.id);
                                     returnList.Add(new KeyValueImpl(componentVal, attribute));
+                                    if (endElement == ElementNameTable.Attributes)
+                                    {
+                                        if (attribute.Equals(AttributeObject.Repyearstart))
+                                        {
+                                            this.ReportingYearStartDayValue = componentVal;
+                                        }
+                                    }
                                 }
                                 else
                                 {
@@ -615,6 +598,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 IList<IKeyValue> attributes = this.GetKeyValues(ElementNameTable.Attributes);
                                 foreach (var attribute in attributes)
                                 {
+                                    if (attribute.Concept.Equals(AttributeObject.Repyearstart))
+                                    {
+                                        this.ReportingYearStartDayValue = attribute.Code;
+                                    }
+
                                     this._attributesOnDatasetNode.Add(attribute.Concept, attribute.Code);
                                 }
                             }

@@ -55,11 +55,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     public sealed class CompactDataReaderEngine : AbstractSdmxDataReaderEngine
     {
         /// <summary>
-        /// The reporting time period
-        /// </summary>
-        private readonly ReportingTimePeriod _reportingTimePeriod;
-
-        /// <summary>
         ///     The group attribute concepts.
         /// </summary>
         private IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
@@ -201,7 +196,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
-            this._reportingTimePeriod = new ReportingTimePeriod();
         }
 
         /// <summary>
@@ -479,6 +473,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (this._seriesAttributes.Contains(attributeId))
                 {
+                    if (attributeId.Equals(AttributeObject.Repyearstart))
+                    {
+                        this.ReportingYearStartDayValue = attributeValue;
+                    }
+
                     this._attributeValues.Add(attributeId, attributeValue);
                 }
                 else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
@@ -823,6 +822,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 // WARN different behavior than in Java
                 this.Parser.MoveToAttribute(i);
+                if (this.Parser.LocalName.Equals(AttributeObject.Repyearstart))
+                {
+                    this.ReportingYearStartDayValue = this.Parser.Value;
+                }
+
                 this._attributesOnDatasetNode.Add(this.GetComponentId(this.Parser.LocalName), this.Parser.Value);
             }
         }
@@ -848,6 +852,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (this._observationAttributes.Contains(attributeId))
                 {
+                    if (attributeId.Equals(AttributeObject.Repyearstart))
+                    {
+                        this.ReportingYearStartDayValue = attributeValue;
+                    }
+
                     this._attributeValues.Add(attributeId, attributeValue);
                 }
                 else if (attributeId.Equals(this._primaryMeasureConcept))
@@ -894,30 +903,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             // clear values
             this._attributeValues.Clear();
-        }
-
-        /// <summary>
-        /// Gets the time dimension value
-        /// </summary>
-        /// <param name="timeDimensionValueFromXml">
-        /// The time dimension value from XML
-        /// </param>
-        /// <returns>
-        /// The normalized time dimension value
-        /// </returns>
-        private string GetNormalizedTimeDimensionValue(string timeDimensionValueFromXml)
-        {
-            string reportinStartYearDate;
-
-            // TODO series may also contain the REPORTING_YEAR_START_DAY
-            if (this.IsTwoPointOne && this._attributesOnDatasetNode.TryGetValue(AttributeObject.Repyearstart, out reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
-            {
-                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
-                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
-                return sdmxDateCore.DateInSdmxFormat;
-            }
-
-            return timeDimensionValueFromXml;
         }
 
         /// <summary>

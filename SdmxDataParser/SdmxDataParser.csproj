@@ -113,6 +113,7 @@
     <Compile Include="Model\DataInformation.cs" />
     <Compile Include="Model\DataParseMetadata.cs" />
     <Compile Include="Model\DataTypeRepresentation.cs" />
+    <Compile Include="Model\ReportingPeriodBehavior.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="..\VersionInfo.cs">
       <Link>Properties\VersionInfo.cs</Link>
