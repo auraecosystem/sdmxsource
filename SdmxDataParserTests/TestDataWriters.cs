@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestDataWriters.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -1323,7 +1323,7 @@ namespace SdmxDataParserTests
                 result, "structure.dimensions.observation[0]");
             VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
                 result, "structure.dimensions.observation[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T00:00:00\",\"id\":\"2002\",\"name\":\"2002\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\"}]}",
                 result, "structure.dimensions.observation[2]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
                 result, "structure.attributes.dataSet[0]");
@@ -1477,7 +1477,7 @@ namespace SdmxDataParserTests
                 result, "structure.dimensions.series[0]");
             VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.series[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
                 result, "structure.attributes.dataSet[0]");
@@ -1592,7 +1592,7 @@ namespace SdmxDataParserTests
                 result, "structure.dimensions.series[0]");
             VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.series[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T00:00:00\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T00:00:00\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
             VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
                 result, "structure.attributes.dataSet[0]");
