@@ -320,14 +320,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             obsDimension = this.GetComponentId(obsDimension);
-
-            string reportinStartYearDate;
-            this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
-            if (this.IsTwoPointOne && this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId && this._reportingTimePeriod.CheckReportingPeriod(obsDimension, reportinStartYearDate))
+            
+            // TODO normally we either have time series or a cross sectional concept which is not time dimension...
+            if (this.CrossSectionConcept == DimensionObject.TimeDimensionFixedId)
             {
-                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(obsDimension, reportinStartYearDate);
-                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
-                obsDimension = sdmxDateCore.DateInSdmxFormat;
+                obsDimension = GetNormalizedTimeDimensionValue(obsDimension);
             }
 
             try
@@ -444,22 +441,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <param name="attributes">The attributes.</param>
         private void BuildCurrentKey(string obsConcept, TimeFormat timeFormat, IList<IKeyValue> key, IList<IKeyValue> attributes)
         {
-            string reportinStartYearDate;
-            this._attributesOnDatasetNode.TryGetValue("REPORTING_YEAR_START_DAY", out reportinStartYearDate);
             if (this.IsTimeSeries)
             {
                 if (obsConcept != null)
                 {
-                    if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(obsConcept, reportinStartYearDate))
-                    {
-                        var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(obsConcept, reportinStartYearDate);
-                        var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
-                        timeFormat = sdmxDateCore.TimeFormatOfDate;
-                    }
-                    else
-                    {
-                        timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept, SDMXSchemaVersion);
-                    }
+                    timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept, SDMXSchemaVersion);
                 }
 
                 this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
@@ -472,18 +458,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
                     {
-                        if (this.IsTwoPointOne && this._reportingTimePeriod.CheckReportingPeriod(keyValue.Code, reportinStartYearDate))
-                        {
-                            var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(keyValue.Code, reportinStartYearDate);
-                            var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
-                            crossSectionTime = sdmxDateCore.DateInSdmxFormat;
-                            timeFormat = sdmxDateCore.TimeFormatOfDate;
-                        }
-                        else
-                        {
-                            crossSectionTime = keyValue.Code;
-                            timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime, SDMXSchemaVersion);
-                        }
+                        timeFormat = DateUtil.GetTimeFormatOfDate(keyValue.Code, SDMXSchemaVersion);
+                        crossSectionTime = GetNormalizedTimeDimensionValue(keyValue.Code);
                     }
                     else
                     {
@@ -493,6 +469,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                 this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, attributes, timeFormat, crossSectionTime);
             }
+        }
+        
+        /// <summary>
+        /// Gets the time dimension value
+        /// </summary>
+        /// <param name="timeDimensionValueFromXml">
+        /// The time dimension value from XML
+        /// </param>
+        /// <returns>
+        /// The normalized time dimension value
+        /// </returns>
+        private string GetNormalizedTimeDimensionValue(string timeDimensionValueFromXml)
+        {
+            string reportinStartYearDate;
+
+            // TODO series may also contain the REPORTING_YEAR_START_DAY
+            if (this.IsTwoPointOne && this._attributesOnDatasetNode.TryGetValue(AttributeObject.Repyearstart, out reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
+            {
+                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency);
+                return sdmxDateCore.DateInSdmxFormat;
+            }
+
+            return timeDimensionValueFromXml;
         }
 
         /// <summary>

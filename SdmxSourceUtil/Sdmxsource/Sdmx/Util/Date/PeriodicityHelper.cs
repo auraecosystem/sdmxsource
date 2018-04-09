@@ -115,6 +115,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The offset.</returns>
         public static TimeSpan GetTimeSpan(string sdmxPeriod, int formatSizeWithoutOffset)
         {
+            if (sdmxPeriod.Length == formatSizeWithoutOffset)
+            {
+                return TimeSpan.Zero;
+            }
+
             TimeSpan offset = TimeSpan.MinValue;
             var inputOffset = sdmxPeriod.Substring(formatSizeWithoutOffset);
             DateTimeOffset withOffset;

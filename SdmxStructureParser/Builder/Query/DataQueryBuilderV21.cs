@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderV21.cs" company="EUROSTAT">
 //   Date Created : 2013-06-06
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -1037,6 +1037,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </returns>
         private static SdmxDateCore GetSdmxDateCore(string period)
         {
+            // TODO the following is always false
+            // TODO missing reporting year start day attribute value 
             if (_reportingTimePeriod.CheckReportingPeriod(period, null))
             {
                 var date = _reportingTimePeriod.ToGregorianPeriod(period, null);

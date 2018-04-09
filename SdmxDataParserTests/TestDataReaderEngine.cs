@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-05-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -823,8 +823,8 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentKey.TimeFormat);
                                 Assert.NotNull(currentKey.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentKey.ObsTime, null), Is.False);
-                                Assert.That(currentKey.ObsTime.Contains("A1"), Is.False);
-                                Assert.That(currentKey.ObsTime.Contains("M"), Is.False);
+                                Assert.That(currentKey.ObsTime.Contains("A1"), Is.True);
+                                Assert.That(currentKey.ObsTime.Contains("M"), Is.True);
                             }
 
                             while (dataReaderEngine.MoveNextObservation())
@@ -834,8 +834,8 @@ namespace SdmxDataParserTests
                                 Assert.NotNull(currentObservation.ObsTimeFormat);
                                 Assert.NotNull(currentObservation.ObsAsTimeDate);
                                 Assert.That(e.CheckReportingPeriod(currentObservation.ObsTime, null), Is.False);
-                                Assert.That(currentObservation.ObsTime.Contains("A1"), Is.False);
-                                Assert.That(currentObservation.ObsTime.Contains("M"), Is.False);
+                                Assert.That(currentObservation.ObsTime.Contains("A1"), Is.True);
+                                Assert.That(currentObservation.ObsTime.Contains("M"), Is.True);
                             }
                         }
                     }

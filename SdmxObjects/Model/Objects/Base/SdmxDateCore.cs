@@ -59,7 +59,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The _duration.
         /// </summary>
         private TimeDuration _duration;
+        
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
+        /// </summary>
+        /// <param name="date">
+        ///     The sdmxDate.
+        /// </param>
+        /// <param name="timeFormat">
+        ///     The time format.
+        /// </param>
+        /// ///
+        /// <exception cref="ArgumentNullException">
+        ///     Throws ArgumentNullException.
+        /// </exception>
+        public SdmxDateCore(DateTimeOffset date, TimeFormat timeFormat)
+        {
+            if (date == null)
+            {
+                throw new ArgumentNullException("date");
+            }
 
+            this._timeFormat = timeFormat;
+            if (this._timeFormat == TimeFormat.TimeRange)
+            {
+                throw new SdmxNotImplementedException("Use a different constructor for Time Range");
+            }
+
+            this._dateInSdmx = DateUtil.FormatDate(date, timeFormat);
+            this._dateWithOffset = date;
+            this._date = date.UtcDateTime;
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
@@ -178,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The Duration of the SDMX Date
+        /// Gets the Duration of the SDMX Date
         /// </summary>
         public TimeDuration Duration
         {
@@ -244,8 +274,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public virtual bool IsLater(ISdmxDate sdmxDate)
         {
-            DateTime? dateTime = this.Date;
-            return sdmxDate != null && sdmxDate.Date != null && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Ticks / 10000));
+            var dateTime = this.Date;
+            return sdmxDate != null && ((dateTime.Ticks / 10000) > (sdmxDate.Date.Ticks / 10000));
         }
     }
 }

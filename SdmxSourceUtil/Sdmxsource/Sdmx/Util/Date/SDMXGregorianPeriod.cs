@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SDMXGregorianPeriod.cs" company="EUROSTAT">
 //   Date Created : 2017-09-27
 //   Copyright (c) 2012, 2017 by the European Union. 
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// The period start
         /// </summary>
-        private readonly DateTime _periodStart;
+        private readonly DateTimeOffset _periodStart;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SDMXGregorianPeriod"/> class.
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="frequency">
         /// The frequency.
         /// </param>
-        public SDMXGregorianPeriod(DateTime periodStart, TimeFormat frequency)
+        public SDMXGregorianPeriod(DateTimeOffset periodStart, TimeFormat frequency)
         {
             this._periodStart = periodStart;
             this._frequency = frequency;
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <value>
         /// The period start.
         /// </value>
-        public DateTime PeriodStart
+        public DateTimeOffset PeriodStart
         {
             get
             {

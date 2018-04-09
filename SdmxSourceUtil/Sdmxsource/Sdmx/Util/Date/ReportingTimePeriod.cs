@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingTimePeriod.cs" company="EUROSTAT">
 //   Date Created : 2017-09-18
 //   Copyright (c) 2012, 2017 by the European Union. 
@@ -31,8 +31,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
     using System.Globalization;
-    using System.Linq;
-    using System.Text.RegularExpressions;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -44,6 +42,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /// </summary>
     public class ReportingTimePeriod
     {
+        /// <summary>
+        /// The _reporting year start date default value.
+        /// </summary>
+        private static readonly string _reportingYearStartDateDefaultValue = "--01-01";
+
         /// <summary>
         /// A reporting quarter represents a period of 3 months (P3M) from the start date of the reporting year. This is expressed as using the SDMX specific ReportingQuarterType.
         /// </summary>
@@ -70,19 +73,50 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly Weekly _weekly = new Weekly();
 
         /// <summary>
-        /// The reporting period pattern
+        /// The calendar
         /// </summary>
-        private readonly Regex _reportingPeriodPattern = new Regex(@"^\d{4}\-(A1|S[1-2]|T[1-3]|Q[1-4]|M(0[1-9]|1[0-2])|W(0[1-9]|[1-4][0-9]|5[0-3])|D(0[0-9][1-9]|[1-2][0-9][0-9]|3[0-5][0-9]|36[0-6]))$", RegexOptions.Compiled);
+        private readonly GregorianCalendar _calendar = new GregorianCalendar();
 
         /// <summary>
-        /// The reporting start date pattern
+        /// Gets a value indicating whethere the provided time format can correspond to a SDMX v2.1 Reporting period.
         /// </summary>
-        private readonly Regex _reportingStartDatePattern = new Regex(@"^--(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$", RegexOptions.Compiled);
+        /// <param name="timeFormat">The time format</param>
+        /// <returns><c>true</c> if the provided time format can correspond to a SDMX v2.1 Reporting period; otherwise <c>false</c>.</returns>
+        public static bool IsReportingPeriod(TimeFormat timeFormat)
+        {
+            if (timeFormat == null)
+            {
+                throw new ArgumentNullException("timeFormat");
+            }
+
+            switch (timeFormat.EnumType)
+            {
+                case TimeFormatEnumType.ReportingDay:
+                case TimeFormatEnumType.ReportingMonth:
+                case TimeFormatEnumType.ReportingYear:
+                case TimeFormatEnumType.QuarterOfYear:
+                case TimeFormatEnumType.ThirdOfYear:
+                case TimeFormatEnumType.HalfOfYear:
+                case TimeFormatEnumType.Week:
+                    return true;
+            }
+
+            return false;
+        }
 
         /// <summary>
-        /// The gregorian frequencies TODO use Enum
+        /// Gets a value indicating whethere the specified <paramref name="reportingYearStartDateString"/> is null, empty or has the default value <c>--01-01</c>
         /// </summary>
-        private readonly string[] _gregorianFrequencies = new[] { "Q", "T", "S", "W" };
+        /// <param name="reportingYearStartDateString">
+        /// The reporting year start date string.
+        /// </param>
+        /// <returns>
+        /// <c>true</c> the specified <paramref name="reportingYearStartDateString"/> is null, empty or has the default value <c>--01-01</c>; otherwise <c>false</c>
+        /// </returns>
+        public static bool IsDefaultReportingYearStartDay(string reportingYearStartDateString)
+        {
+            return string.IsNullOrWhiteSpace(reportingYearStartDateString) || reportingYearStartDateString.Equals(_reportingYearStartDateDefaultValue);
+        }
 
         /// <summary>
         /// Parse two strings to a gregorian period
@@ -97,57 +131,70 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             if (string.IsNullOrWhiteSpace(reportingYearStartDateString))
             {
-                reportingYearStartDateString = "--01-01";
+                reportingYearStartDateString = _reportingYearStartDateDefaultValue;
             }
 
-            var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
-            var periodIndicator = reportingTimePeriodValues.Frequency;
+            var periodIndicator = DateUtil.GetTimeFormatOfDate(reportingPeriod);
 
-            if (this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
+            if (!this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
             {
                 return new SDMXGregorianPeriod(DateUtil.FormatDate(reportingPeriod, true), periodIndicator);
             }
 
-            if (!this._gregorianFrequencies.Contains(periodIndicator.FrequencyCode) && !this.CheckReportingPeriod(reportingPeriod, reportingYearStartDateString))
-            {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "reporting period composed from {0} and {1} is not valid", reportingPeriod, reportingYearStartDateString));
-            }
-
+            var reportingTimePeriodValues = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString);
+            
             var reportingYearStartDate = reportingTimePeriodValues.ReportingYearStartDate;
-            var reportingYearBase = reportingYearStartDate;
-            var periodValue = reportingTimePeriodValues.PeriodValue;
-            if (periodIndicator.FrequencyCode == this._weekly.TimeFormat.FrequencyCode)
+            var yearPeriod = PeriodicityHelper.GetYearPeriod(reportingPeriod);
+
+            // TODO timezone offset support
+            var reportingYearBase = new DateTime(yearPeriod.Item1, reportingYearStartDate.Duration.Months, reportingYearStartDate.Duration.Days, this._calendar);
+            
+            var periodValue = yearPeriod.Item2;
+            if (periodIndicator == this._weekly.TimeFormat)
             {
-                reportingYearBase = SetDateToStartOfTheWeek(reportingYearStartDate, reportingYearStartDate.DayOfWeek);
+                reportingYearBase = SetDateToStartOfTheWeek(reportingYearBase, reportingYearBase.DayOfWeek);
             }
 
-            var periodStart = DateTime.MinValue;
+            DateTimeOffset periodStart;
             var periodValueForStart = periodValue - 1;
 
-            // TODO reuse MonthsPerPeriod from IPeriodicity
+            TimeSpan timeZoneOffset;
+
+            // TODO reuse TimeFormat duration
             switch (periodIndicator.EnumType)
             {
-                case TimeFormatEnumType.Year:
-                    periodStart = reportingYearBase.AddYears(periodValueForStart);
+                case TimeFormatEnumType.ReportingYear:
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
+
+                    periodStart = new DateTimeOffset(reportingYearBase.AddYears(periodValueForStart), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.HalfOfYear:
-                    periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P6M);
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
+
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P6M), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.ThirdOfYear:
-                    periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P4M);
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P4M), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.QuarterOfYear:
-                    periodStart = reportingYearBase.AddMonths(periodValueForStart * this.P3M);
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 7);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart * this.P3M), timeZoneOffset);
                     break;
-                case TimeFormatEnumType.Month:
-                    periodStart = reportingYearBase.AddMonths(periodValueForStart);
+                case TimeFormatEnumType.ReportingMonth:
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 8);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddMonths(periodValueForStart), timeZoneOffset);
                     break;
                 case TimeFormatEnumType.Week:
-                    periodStart = reportingYearBase.AddDays(periodValueForStart * this.P7D);
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 8);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddDays(periodValueForStart * this.P7D), timeZoneOffset);
                     break;
-                case TimeFormatEnumType.Date:
-                    periodStart = reportingYearBase.AddDays(periodValueForStart);
+                case TimeFormatEnumType.ReportingDay:
+                    timeZoneOffset = GetTimeZoneOffset(reportingPeriod, reportingYearStartDate, 9);
+                    periodStart = new DateTimeOffset(reportingYearBase.AddDays(periodValueForStart), timeZoneOffset);
                     break;
+                default:
+                    throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, reportingPeriod + "/" + reportingYearStartDateString);
             }
 
             return new SDMXGregorianPeriod(periodStart, periodIndicator);
@@ -163,23 +210,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </returns>
         public bool CheckReportingPeriod(string reportingPeriod, string reportingYearStartDateString)
         {
-            var frequency = new ReportingTimePeriodValues(reportingPeriod, reportingYearStartDateString).Frequency;
-            if (frequency == null)
+            if (IsDefaultReportingYearStartDay(reportingYearStartDateString))
             {
                 return false;
             }
 
-            if (this._gregorianFrequencies.Contains(frequency.FrequencyCode) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
-            {
-                return false;
-            }
-
-            if (!this._gregorianFrequencies.Contains(frequency.FrequencyCode) && string.IsNullOrWhiteSpace(reportingYearStartDateString))
-            {
-                return this._reportingPeriodPattern.IsMatch(reportingPeriod);
-            }
-
-            return this._reportingPeriodPattern.IsMatch(reportingPeriod) && this._reportingStartDatePattern.IsMatch(reportingYearStartDateString);
+            var timeFormat = DateUtil.GetTimeFormatOfDate(reportingPeriod);
+            return IsReportingPeriod(timeFormat);
         }
 
         /// <summary>
@@ -190,6 +227,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>The reporting period</returns>
         public string ToReportingPeriod(ISdmxDate sdmxDate, string reportingYearStartDate)
         {
+            if (IsDefaultReportingYearStartDay(reportingYearStartDate) && IsReportingPeriod(sdmxDate.TimeFormatOfDate))
+            {
+                return sdmxDate.DateInSdmxFormat;
+            }
+
             var frequencyCode = sdmxDate.TimeFormatOfDate.FrequencyCode;
             var dateValue = sdmxDate.Date;
             int periodValue;
@@ -198,9 +240,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             var utcDateTime = XmlConvert.ToDateTime(reportingYearStartDate, XmlDateTimeSerializationMode.Utc);
             var valueToAdd = dateValue.IsMonthAndDayAfter(utcDateTime) ? dateValue.Year - utcDateTime.Year : dateValue.Year - utcDateTime.Year - 1;
             var startDate = utcDateTime.AddYears(valueToAdd);
+
+            // TODO use DateUtil/Periodicity for formating
             switch (sdmxDate.TimeFormatOfDate.EnumType)
             {
                 case TimeFormatEnumType.Year:
+                case TimeFormatEnumType.ReportingYear:
                     periodString = "1";
                     periodStart = startDate;
                     break;
@@ -220,6 +265,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     periodString = periodValue.ToString(CultureInfo.InvariantCulture);
                     break;
                 case TimeFormatEnumType.Month:
+                case TimeFormatEnumType.ReportingMonth:
                     periodValue = dateValue.MonthDifference(startDate) + 1;
                     periodStart = dateValue.AddMonths(-periodValue + 1);
                     periodString = periodValue.ToString().PadLeft(2, '0');
@@ -233,13 +279,42 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     periodString = periodValue.ToString().PadLeft(2, '0');
                     break;
                 case TimeFormatEnumType.Date:
+                case TimeFormatEnumType.ReportingDay:
                     periodValue = dateValue.Subtract(startDate).Days + 1;
                     periodStart = dateValue.AddDays(-periodValue + 1);
                     periodString = periodValue.ToString().PadLeft(3, '0');
                     break;
+                default:
+                    throw new SdmxSemmanticException("Cannot convert given SDMX period to Reporting period");
             }
 
             return periodStart.Year + "-" + frequencyCode + periodString;
+        }
+
+        /// <summary>
+        /// Get time zone offset
+        /// </summary>
+        /// <param name="reportingPeriod">
+        /// The reporting Period.
+        /// </param>
+        /// <param name="reportingYearStartDate">
+        /// The reporting Year Start Date.
+        /// </param>
+        /// <param name="formatSizeWithoutOffset">
+        /// The format Size Without Offset.
+        /// </param>
+        /// <returns>
+        /// The <see cref="TimeSpan"/>.
+        /// </returns>
+        private static TimeSpan GetTimeZoneOffset(string reportingPeriod, DateTimeOffsetDuration reportingYearStartDate, int formatSizeWithoutOffset)
+        {
+            var timeZoneOffset = PeriodicityHelper.GetTimeSpan(reportingPeriod, formatSizeWithoutOffset);
+            if (timeZoneOffset == TimeSpan.Zero)
+            {
+                timeZoneOffset = reportingYearStartDate.Date.Offset;
+            }
+
+            return timeZoneOffset;
         }
 
         /// <summary>

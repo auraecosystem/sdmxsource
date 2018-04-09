@@ -30,16 +30,22 @@
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
-    using System.Text.RegularExpressions;
     using System.Xml;
 
     using Api.Constants;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     /// <summary>
     /// This model class represents a Reporting Time Period
     /// </summary>
     public class ReportingTimePeriodValues
     {
+        /// <summary>
+        /// The _month day without timezone offset size.
+        /// </summary>
+        private static readonly int _monthDayNoOffSetSize = "--MM-dd".Length;
+
         /// <summary>
         /// The reporting period
         /// </summary>
@@ -58,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// The reporting year start date
         /// </summary>
-        private DateTime? _reportingYearStartDate;
+        private DateTimeOffsetDuration _reportingYearStartDate;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReportingTimePeriodValues"/> class. 
@@ -83,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </value>
         public int PeriodValue
         {
-            get { return int.Parse(Regex.Match(this._reportingPeriod, @"(\d+)[^-]*$").Value); }
+            get { return PeriodicityHelper.GetYearPeriod(this._reportingPeriod).Item2; }
         }
 
         /// <summary>
@@ -92,19 +98,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <value>
         /// The reporting year start date.
         /// </value>
-        public DateTime ReportingYearStartDate
+        public DateTimeOffsetDuration ReportingYearStartDate
         {
             get
             {
                 if (this._reportingYearStartDate == null)
                 {
-                    var year = int.Parse(Regex.Match(this._reportingPeriod, @".+?(?=-)").Value);
-                    var dateTime = XmlConvert.ToDateTime(this._reportingYearStartDateString, XmlDateTimeSerializationMode.Utc);
-                    dateTime = dateTime.AddYears(year - dateTime.Year);
-                    this._reportingYearStartDate = dateTime;
+                    string utcOffset = string.Empty;
+                    if (this._reportingYearStartDateString.Length == _monthDayNoOffSetSize)
+                    {
+                        utcOffset = "Z";
+                    }
+
+                    var dateTime = XmlConvert.ToDateTimeOffset(this._reportingYearStartDateString + utcOffset);
+                    var timeDuration = new TimeDuration(0, dateTime.Month, TimeSpan.FromDays(dateTime.Day));
+                    this._reportingYearStartDate = new DateTimeOffsetDuration(dateTime, timeDuration);
                 }
 
-                return this._reportingYearStartDate.Value;
+                return this._reportingYearStartDate;
             }
         }
 
@@ -118,14 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                var codeId = Regex.Match(this._reportingPeriod, @"[a-zA-Z]").Value;
-                if (string.IsNullOrWhiteSpace(codeId))
-                {
-                    return null;
-                }
-
-                // TODO fix. Frequency is not unique a Time Format is !
-                return this._frequency ?? (this._frequency = TimeFormat.GetTimeFormatFromCodeId(codeId));
+                return this._frequency ?? (this._frequency = DateUtil.GetTimeFormatOfDate(this._reportingPeriod));
             }
         }
     }

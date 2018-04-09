@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         /// <param name="startDate">The start date.</param>
         /// <returns>The date to the start of the week</returns>
-        private static DateTimeOffset SetDateToStartOfTheWeek(DateTimeOffset startDate)
+        public DateTimeOffset SetDateToStartOfTheWeek(DateTimeOffset startDate)
         {
             // copied from https://blogs.msdn.microsoft.com/shawnste/2006/01/24/iso-8601-week-of-year-format-in-microsoft-net/
             // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
@@ -358,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </summary>
         /// <param name="startDate">The start date.</param>
         /// <returns>The date to the start of the week</returns>
-        private static DateTime SetDateToStartOfTheWeek(DateTime startDate)
+        public DateTime SetDateToStartOfTheWeek(DateTime startDate)
         {
             // copied from https://blogs.msdn.microsoft.com/shawnste/2006/01/24/iso-8601-week-of-year-format-in-microsoft-net/
             // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
