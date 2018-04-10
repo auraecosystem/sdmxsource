@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         /// The reporting time period
         /// </summary>
-        private readonly ReportingTimePeriod _reportingTimePeriod;
+        private readonly ReportingTimePeriod _reportingTimePeriod = new ReportingTimePeriod();
 
         /// <summary>
         ///     The concept automatic component unique identifier
@@ -711,6 +711,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._conceptToComponentId[component.ConceptRef.FullId] = component.Id;
             }
         }
+
         /// <summary>
         /// Gets the time dimension value
         /// </summary>
@@ -733,22 +734,73 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             string reportinStartYearDate = this.ReportingYearStartDayValue;
-
-            // TODO SDMX v2.0 compatible output
-            if (this.ReportingPeriodTranslationBehavior == ReportingPeriodBehavior.TranslateWithReportingYearStartDay && !ReportingTimePeriod.IsDefaultReportingYearStartDay(reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
+            switch (ReportingPeriodTranslationBehavior)
             {
-                var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
-                TimeFormat normalizedFormat = normalizedValue.Frequency;
-                if (!DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
-                {
-                    normalizedFormat = TimeFormat.TimeRange;
-                }
+                case ReportingPeriodBehavior.NoTranslation:
+                    return timeDimensionValueFromXml;
+                case ReportingPeriodBehavior.TranslateWithReportingYearStartDay:
+                    if (!ReportingTimePeriod.IsDefaultReportingYearStartDay(reportinStartYearDate) && this._reportingTimePeriod.CheckReportingPeriod(timeDimensionValueFromXml, reportinStartYearDate))
+                    {
+                        return this.NormalizedTimeDimensionValue(timeDimensionValueFromXml, reportinStartYearDate);
+                    }
 
-                var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
-                return sdmxDateCore.DateInSdmxFormat;
+                    break;
+                case ReportingPeriodBehavior.TranslateToSDMXvTwo:
+                    var format = DateUtil.GetTimeFormatOfDate(timeDimensionValueFromXml);
+                    if (DateUtil.IsReportingPeriod(format))
+                    {
+                        return this.NormalizedTimeDimensionValue20(timeDimensionValueFromXml, reportinStartYearDate);
+                    }
+
+                    break;
             }
 
             return timeDimensionValueFromXml;
+        }
+
+        /// <summary>
+        /// Gets the normalized time dimension value which is SDMX v2.1 compatible.
+        /// </summary>
+        /// <param name="timeDimensionValueFromXml">
+        /// The time dimension value from xml.
+        /// </param>
+        /// <param name="reportinStartYearDate">
+        /// The reporting start year date.
+        /// </param>
+        /// <returns>
+        /// The normalized time dimension value
+        /// </returns>
+        private string NormalizedTimeDimensionValue(string timeDimensionValueFromXml, string reportinStartYearDate)
+        {
+            var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+            TimeFormat normalizedFormat = normalizedValue.Frequency;
+            if (!DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
+            {
+                normalizedFormat = TimeFormat.TimeRange;
+            }
+
+            var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
+            return sdmxDateCore.DateInSdmxFormat;
+        }
+        
+        /// <summary>
+        /// Gets the normalized time dimension value which is SDMX v2.0 compatible.
+        /// </summary>
+        /// <param name="timeDimensionValueFromXml">
+        /// The time dimension value from xml.
+        /// </param>
+        /// <param name="reportinStartYearDate">
+        /// The reporting start year date.
+        /// </param>
+        /// <returns>
+        /// The normalized time dimension value
+        /// </returns>
+        private string NormalizedTimeDimensionValue20(string timeDimensionValueFromXml, string reportinStartYearDate)
+        {
+            var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
+            TimeFormat normalizedFormat = normalizedValue.Frequency;
+            var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
+            return sdmxDateCore.DateInSdmxFormat;
         }
 
         /// <summary>
