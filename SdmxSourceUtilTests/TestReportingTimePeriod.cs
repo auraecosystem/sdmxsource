@@ -212,6 +212,14 @@ namespace SdmxSourceUtilTests
         }
 
         [TestCase("2010-Q1", "--04-01", "2010-04-01/P3M")]
+        [TestCase("2009-Q3", "--07-01", "2010-01-01/P3M")]
+        [TestCase("2010-S1", "--04-01", "2010-04-01/P6M")]
+        [TestCase("2010-T1", "--04-01", "2010-04-01/P4M")]
+        [TestCase("2011-W36", "--07-01", "2012-03-05/P7D")]
+        [TestCase("2010-A1", "--09-01", "2010-09-01/P1Y")]
+        [TestCase("2010-M02", "--09-01", "2010-10-01/P1M")]
+        [TestCase("2010-M12", "--09-01", "2011-08-01/P1M")]
+        [TestCase("2010-D010", "--09-01", "2010-09-10/P1D")]
         public void ShouldConvertToTimeRange(string reportingPeriond, string reportingYearStartDate, string expectedTimeRange)
         {
             var timeRange = this._reportingTimePeriod.ToTimeRange(reportingPeriond, reportingYearStartDate);
