@@ -309,6 +309,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return (DateTimeOffset)dateObject;
             }
 
+            var dateTimeOffsetDuration = dateObject as DateTimeOffsetDuration;
+            if (dateTimeOffsetDuration != null)
+            {
+                return dateTimeOffsetDuration.Date;
+            }
+
             var dateString = dateObject as string;
 
             if (dateString == null)

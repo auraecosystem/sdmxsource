@@ -151,8 +151,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("dateInSdmx");
             }
 
-            this._date = DateUtil.FormatDate(dateInSdmx, true);
-            this._dateWithOffset = new DateTimeOffset(this._date); // TODO get it from DateUtil
+            this._dateWithOffset = DateUtil.FormatDateWithOffSet(dateInSdmx, true);
+            this._date = this._dateWithOffset.UtcDateTime;
 
             var dateStr = dateInSdmx as string;
             if (dateStr != null)
@@ -163,9 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             else if (dateInSdmx is DateTimeOffset)
             {
                 this._timeFormat = TimeFormat.GetFromEnum(TimeFormatEnumType.DateTime);
-                this._dateWithOffset = (DateTimeOffset)dateInSdmx;
 
-                // TODO DateUtil support for DateTimeOffset
                 this._dateInSdmx = DateUtil.FormatDate((DateTimeOffset)dateInSdmx, TimeFormatEnumType.DateTime);
             }
             else if (dateInSdmx is DateTime)

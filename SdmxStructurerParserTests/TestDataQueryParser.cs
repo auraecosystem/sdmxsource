@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestDataQueryParser.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -234,9 +234,9 @@ namespace SdmxStructureParserTests
             }
         }
 
-      
         [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/query-with-reportingYearStartDay.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_working.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notEqual.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
@@ -265,6 +265,33 @@ namespace SdmxStructureParserTests
             }
         }
 
+        [TestCase("tests/v21/query/query-with-reportingYearStartDay.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", "2010-04-01/P3M")]
+        public void Sdmxv21DataQueryWithReportingStartPeriod(string file, string dataflowFile, string dsdFile, string expectedValue)
+        {
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            var retrievalManager = new InMemoryRetrievalManager(objects);
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                Assert.IsNotEmpty(dataQuery);
+                Assert.IsNotEmpty(dataQuery);
+                Assert.IsNotEmpty(dataQuery[0].SelectionGroups);
+                Assert.IsNotNull(dataQuery[0].SelectionGroups.First().DateFrom);
+                Assert.That(dataQuery[0].SelectionGroups.First().DateFrom.DateInSdmxFormat, Is.EqualTo(expectedValue));
+            }
+        }
 
         [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-reporting-period-m.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         public void TestDataQueryParserManagerV21DataQueryBuilder(string file, string dataflowFile, string dsdFile)

@@ -772,15 +772,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         private string NormalizedTimeDimensionValue(string timeDimensionValueFromXml, string reportinStartYearDate)
         {
+            // TODO should we convert to gregorian ?
             var normalizedValue = this._reportingTimePeriod.ToGregorianPeriod(timeDimensionValueFromXml, reportinStartYearDate);
-            TimeFormat normalizedFormat = normalizedValue.Frequency;
-            if (!DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
+            if (DateUtil.IsGregorianCompatible(normalizedValue.PeriodStart, normalizedValue.Frequency))
             {
-                normalizedFormat = TimeFormat.TimeRange;
+                return new SdmxDateCore(normalizedValue.PeriodStart, normalizedValue.Frequency).DateInSdmxFormat;
             }
 
-            var sdmxDateCore = new SdmxDateCore(normalizedValue.PeriodStart, normalizedFormat);
-            return sdmxDateCore.DateInSdmxFormat;
+            return this._reportingTimePeriod.ToTimeRange(timeDimensionValueFromXml, reportinStartYearDate);
         }
         
         /// <summary>

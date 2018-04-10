@@ -920,6 +920,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 if (complexValues.Length > 0)
                 {
                     var complexValue = complexValues[0];
+                    var reportingYearStartDayValue = timeValue.TimeValue[0].reportingYearStartDay as string;
+                    string reportingYearStartDayValue2 = null;
+                    if (timeValue.TimeValue.Count == 2)
+                    {
+                        reportingYearStartDayValue2 = timeValue.TimeValue[1].reportingYearStartDay as string;
+                    }
+
                     switch (complexValue.OrderedOperator.EnumType)
                     {
                         case OrderedOperatorEnumType.GreaterThan:
@@ -927,20 +934,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         case OrderedOperatorEnumType.Equal:
                             dateFromOperator = complexValue.OrderedOperator;
 
-                            dateFrom = GetSdmxDateCore(complexValue.Value);
+                            dateFrom = GetSdmxDateCore(complexValue.Value, reportingYearStartDayValue);
                             if (complexValues.Length == 2)
                             {
-                                dateTo = GetSdmxDateCore(complexValues[1].Value);
+                                dateTo = GetSdmxDateCore(complexValues[1].Value, reportingYearStartDayValue2);
                                 dateToOperator = complexValues[1].OrderedOperator;
                             }
 
                             break;
                         default:
                             dateToOperator = complexValue.OrderedOperator;
-                            dateTo = GetSdmxDateCore(complexValue.Value);
+                            dateTo = GetSdmxDateCore(complexValue.Value, reportingYearStartDayValue);
                             if (complexValues.Length == 2)
                             {
-                                dateFrom = GetSdmxDateCore(complexValues[1].Value);
+                                dateFrom = GetSdmxDateCore(complexValues[1].Value, reportingYearStartDayValue2);
                                 dateFromOperator = complexValues[1].OrderedOperator;
                             }
 
@@ -1030,20 +1037,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// Gets the SDMX date core.
         /// </summary>
         /// <param name="period">
-        /// The period.
+        ///     The period.
         /// </param>
+        /// <param name="reportingYearStartDayValue"></param>
         /// <returns>
         /// The <see cref="SdmxDateCore"/>.
         /// </returns>
-        private static SdmxDateCore GetSdmxDateCore(string period)
+        private static SdmxDateCore GetSdmxDateCore(string period, string reportingYearStartDayValue)
         {
-            // TODO the following is always false
-            // TODO missing reporting year start day attribute value 
-            if (_reportingTimePeriod.CheckReportingPeriod(period, null))
+            // Convert the reporting period to time range only when the reportingYearStartDayValue is not a default value
+            // To avoid breaking existing software which was using SDMX v2.0 compatible reporting periods like yyyy-Qx without any conversion
+            if (!"Any".Equals(reportingYearStartDayValue) && _reportingTimePeriod.CheckReportingPeriod(period, reportingYearStartDayValue))
             {
-                var date = _reportingTimePeriod.ToGregorianPeriod(period, null);
+                var date = _reportingTimePeriod.ToTimeRange(period, reportingYearStartDayValue);
 
-                return new SdmxDateCore(date.PeriodStart, date.Frequency);
+                return new SdmxDateCore(date);
             }
             else
             {
