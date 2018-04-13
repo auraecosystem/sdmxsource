@@ -1,1 +1,464 @@
-<?xml version='1.0' encoding='UTF-8'?><mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message https://registry.sdmx.org/schemas/v2_1/SDMXMessage.xsd"><mes:Header><mes:ID>IDREF49aa3af7-465a-46cb-b2bb-5c375e323853</mes:ID><mes:Test>false</mes:Test><mes:Prepared>2018-04-04T15:25:55Z</mes:Prepared><mes:Sender id="CloudRegistry" /><mes:Receiver id="not_supplied" /></mes:Header><mes:Structures><str:Codelists><str:Codelist id="CL_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_ACTIVITY/1.5" agencyID="ESTAT" isFinal="true" version="1.5"><com:Name xml:lang="en">Industrial activity code list</com:Name></str:Codelist><str:Codelist id="CL_ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ADJUSTMENT(1.4)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_ADJUSTMENT/1.4" agencyID="ESTAT" isFinal="true" version="1.4"><com:Name xml:lang="en">Adjustment indicator</com:Name></str:Codelist><str:Codelist id="CL_CUST_BREAKDOWN" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_CUST_BREAKDOWN(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_CUST_BREAKDOWN/1.2" agencyID="ESTAT" isFinal="true" version="1.2"><com:Name xml:lang="en">Custom breakdown code list (NA)</com:Name></str:Codelist><str:Codelist id="CL_EDP_WBB" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_EDP_WBB(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_EDP_WBB/1.0" agencyID="ESTAT" isFinal="true" version="1.0"><com:Name xml:lang="en">EDP working balance basis</com:Name></str:Codelist><str:Codelist id="CL_GFS_ECOFUNC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GFS_ECOFUNC(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_GFS_ECOFUNC/1.0" agencyID="ESTAT" isFinal="true" version="1.0"><com:Name xml:lang="en">GFS economic function</com:Name></str:Codelist><str:Codelist id="CL_GFS_TAXCAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GFS_TAXCAT(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_GFS_TAXCAT/1.2" agencyID="ESTAT" isFinal="true" version="1.2"><com:Name xml:lang="en">GFS tax category</com:Name></str:Codelist><str:Codelist id="CL_INSTR_ASSET" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_INSTR_ASSET(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_INSTR_ASSET/1.6" agencyID="ESTAT" isFinal="true" version="1.6"><com:Name xml:lang="en">Instrument and Assets Classification</com:Name></str:Codelist><str:Codelist id="CL_MATURITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_MATURITY(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_MATURITY/1.6" agencyID="ESTAT" isFinal="true" version="1.6"><com:Name xml:lang="en">Original and Residual Maturity</com:Name></str:Codelist><str:Codelist id="CL_NA_CONSOLIDAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_CONSOLIDAT(1.3)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_CONSOLIDAT/1.3" agencyID="ESTAT" isFinal="true" version="1.3"><com:Name xml:lang="en">Consolidation codes</com:Name></str:Codelist><str:Codelist id="CL_NA_PRICES" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_PRICES(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_PRICES/1.1" agencyID="ESTAT" isFinal="true" version="1.1"><com:Name xml:lang="en">Price codes</com:Name></str:Codelist><str:Codelist id="CL_NA_STO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_STO(1.8)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_STO/1.8" agencyID="ESTAT" isFinal="true" version="1.8"><com:Name xml:lang="en">Stocks, transactions, other flows</com:Name></str:Codelist><str:Codelist id="CL_NA_TABLEID" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_TABLEID(1.7)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_TABLEID/1.7" agencyID="ESTAT" isFinal="true" version="1.7"><com:Name xml:lang="en">NA Table IDs</com:Name></str:Codelist><str:Codelist id="CL_PENS_FUNDTYPE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_PENS_FUNDTYPE(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_PENS_FUNDTYPE/1.1" agencyID="ESTAT" isFinal="true" version="1.1"><com:Name xml:lang="en">Pension Fund Type</com:Name></str:Codelist><str:Codelist id="CL_PRODUCT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_PRODUCT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_PRODUCT/1.0" agencyID="ESTAT" isFinal="true" version="1.0"><com:Name xml:lang="en">Product codes</com:Name></str:Codelist><str:Codelist id="CL_REF_PERIOD_DTL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_REF_PERIOD_DTL(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_REF_PERIOD_DTL/1.0" agencyID="ESTAT" isFinal="true" version="1.0"><com:Name xml:lang="en">Reference period detail codes</com:Name></str:Codelist><str:Codelist id="CL_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_SECTOR(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_SECTOR/1.5" agencyID="ESTAT" isFinal="true" version="1.5"><com:Name xml:lang="en">Sector codes</com:Name></str:Codelist><str:Codelist id="CL_TRANSFORMATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_TRANSFORMATION(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_TRANSFORMATION/1.2" agencyID="ESTAT" isFinal="true" version="1.2"><com:Name xml:lang="en">Transformation codes</com:Name></str:Codelist><str:Codelist id="CL_VALUATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_VALUATION(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_VALUATION/1.5" agencyID="ESTAT" isFinal="true" version="1.5"><com:Name xml:lang="en">Valuation</com:Name></str:Codelist><str:Codelist id="CL_ACCOUNT_ENTRY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ACCOUNT_ENTRY(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_ACCOUNT_ENTRY/1.2" agencyID="IMF" isFinal="true" version="1.2"><com:Name xml:lang="en">Accounting entry code list</com:Name></str:Codelist><str:Codelist id="CL_AREA" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_AREA(1.7)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_AREA/1.7" agencyID="IMF" isFinal="true" version="1.7"><com:Name xml:lang="en">Area code list</com:Name></str:Codelist><str:Codelist id="CL_ORGANISATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ORGANISATION(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_ORGANISATION/1.6" agencyID="IMF" isFinal="true" version="1.6"><com:Name xml:lang="en">Compiling organisation code list</com:Name></str:Codelist><str:Codelist id="CL_TIME_COLLECT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_TIME_COLLECT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_TIME_COLLECT/1.0" agencyID="IMF" isFinal="true" version="1.0"><com:Name xml:lang="en">Time period collection code list</com:Name></str:Codelist><str:Codelist id="CL_UNIT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT(1.8)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_UNIT/1.8" agencyID="IMF" isFinal="true" version="1.8"><com:Name xml:lang="en">Unit of measure code list</com:Name></str:Codelist><str:Codelist id="CL_CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_CONF_STATUS(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_CONF_STATUS/1.1" agencyID="SDMX" isFinal="true" version="1.1"><com:Name xml:lang="en">Confidentiality Status</com:Name></str:Codelist><str:Codelist id="CL_DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_DECIMALS(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_DECIMALS/1.0" agencyID="SDMX" isFinal="true" version="1.0"><com:Name xml:lang="en">Decimals</com:Name></str:Codelist><str:Codelist id="CL_FREQ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_FREQ(2.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_FREQ/2.0" agencyID="SDMX" isFinal="true" version="2.0"><com:Name xml:lang="en">Frequency</com:Name></str:Codelist><str:Codelist id="CL_OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_OBS_STATUS(2.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_OBS_STATUS/2.0" agencyID="SDMX" isFinal="true" version="2.0"><com:Name xml:lang="en">Observation Status</com:Name></str:Codelist><str:Codelist id="CL_TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_TIME_FORMAT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_TIME_FORMAT/1.0" agencyID="SDMX" isFinal="true" version="1.0"><com:Name xml:lang="en">Time Format</com:Name></str:Codelist><str:Codelist id="CL_UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_UNIT_MULT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_UNIT_MULT/1.0" agencyID="SDMX" isFinal="true" version="1.0"><com:Name xml:lang="en">Unit Multiplier</com:Name></str:Codelist></str:Codelists><str:Concepts><str:ConceptScheme id="CS_NA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:CS_NA(0.1)" isExternalReference="false" agencyID="ESTAT" isFinal="true" version="0.1"><com:Name xml:lang="en">List of concepts for National Accounts DSDs, modified for new draft SUIOT DSD</com:Name><str:Concept id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).FREQ"><com:Name xml:lang="en">Frequency</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_FREQ" package="codelist" class="Codelist" agencyID="SDMX" version="2.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ADJUSTMENT"><com:Name xml:lang="en">Adjustment indicator</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_ADJUSTMENT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.4" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="REF_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_AREA"><com:Name xml:lang="en">Reference area</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="REP_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REP_AREA"><com:Name xml:lang="en">Reporting area</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="COUNTERPART_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COUNTERPART_AREA"><com:Name xml:lang="en">Counterpart area</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="REF_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_SECTOR"><com:Name xml:lang="en">Reporting institutional sector</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_SECTOR" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="COUNTERPART_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COUNTERPART_SECTOR"><com:Name xml:lang="en">Counterpart institutional sector</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_SECTOR" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="CONSOLIDATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CONSOLIDATION"><com:Name xml:lang="en">Consolidation Status</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_NA_CONSOLIDAT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.3" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="ACCOUNTING_ENTRY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACCOUNTING_ENTRY"><com:Name xml:lang="en">Accounting Entry</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_ACCOUNT_ENTRY" package="codelist" class="Codelist" agencyID="IMF" version="1.2" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="STO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).STO"><com:Name xml:lang="en">Stocks, Transactions, Other Flows</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_NA_STO" package="codelist" class="Codelist" agencyID="ESTAT" version="1.8" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="STO_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).STO_TO"><com:Name xml:lang="en">Stocks, Transactions, Other Flows TO</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_NA_STO" package="codelist" class="Codelist" agencyID="ESTAT" version="1.8" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="INSTR_ASSET" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).INSTR_ASSET"><com:Name xml:lang="en">Instrument and Assets Classification</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_INSTR_ASSET" package="codelist" class="Codelist" agencyID="ESTAT" version="1.6" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="MATURITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).MATURITY"><com:Name xml:lang="en">Original and Residual Maturity</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_MATURITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.6" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACTIVITY"><com:Name xml:lang="en">Activity classification</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_ACTIVITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="ACTIVITY_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACTIVITY_TO"><com:Name xml:lang="en">Activity classification (input-output industry*industry)</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_ACTIVITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="PRODUCT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRODUCT"><com:Name xml:lang="en">Product classification</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_PRODUCT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="PRODUCT_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRODUCT_TO"><com:Name xml:lang="en">Product classification (input-output product*product)</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_PRODUCT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="EXPENDITURE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).EXPENDITURE"><com:Name xml:lang="en">Expenditure (COFOG, COICOP, COPP or COPNI)</com:Name></str:Concept><str:Concept id="PENSION_FUNDTYPE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PENSION_FUNDTYPE"><com:Name xml:lang="en">Pension Fund Type</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_PENS_FUNDTYPE" package="codelist" class="Codelist" agencyID="ESTAT" version="1.1" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="UNIT_MEASURE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).UNIT_MEASURE"><com:Name xml:lang="en">Unit</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="CURRENCY_DENOM" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CURRENCY_DENOM"><com:Name xml:lang="en">Currency of denomination</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="VALUATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).VALUATION"><com:Name xml:lang="en">Valuation</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_VALUATION" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="PRICES" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRICES"><com:Name xml:lang="en">Prices</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_NA_PRICES" package="codelist" class="Codelist" agencyID="ESTAT" version="1.1" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TRANSFORMATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TRANSFORMATION"><com:Name xml:lang="en">Transformation</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_TRANSFORMATION" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="CUST_BREAKDOWN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CUST_BREAKDOWN"><com:Name xml:lang="en">Custom breakdown codification</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_CUST_BREAKDOWN" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_PERIOD"><com:Name xml:lang="en">Time period</com:Name><str:CoreRepresentation><str:TextFormat textType="ObservationalTimePeriod" /></str:CoreRepresentation></str:Concept><str:Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_VALUE"><com:Name xml:lang="en">Observation value</com:Name></str:Concept><str:Concept id="REF_YEAR_PRICE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_YEAR_PRICE"><com:Name xml:lang="en">Reference year (price)</com:Name></str:Concept><str:Concept id="COLL_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COLL_PERIOD"><com:Name xml:lang="en">Collection period</com:Name><com:Description xml:lang="en">Period in which data was collected</com:Description></str:Concept><str:Concept id="EMBARGO_DATE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).EMBARGO_DATE"><com:Name xml:lang="en">Embargo date</com:Name></str:Concept><str:Concept id="OBS_EDP_WBB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_EDP_WBB"><com:Name xml:lang="en">EDP working balance basis</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_EDP_WBB" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="GFS_ECOFUNC" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).GFS_ECOFUNC"><com:Name xml:lang="en">GFS economic function</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_GFS_ECOFUNC" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="GFS_TAXCAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).GFS_TAXCAT"><com:Name xml:lang="en">GFS tax category</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_GFS_TAXCAT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TABLE_IDENTIFIER" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TABLE_IDENTIFIER"><com:Name xml:lang="en">Table identifier</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_NA_TABLEID" package="codelist" class="Codelist" agencyID="ESTAT" version="1.7" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="REF_PERIOD_DETAIL" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_PERIOD_DETAIL"><com:Name xml:lang="en">Reference period detail [deprecated]</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_REF_PERIOD_DTL" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="REPYEARSTART" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REPYEARSTART"><com:Name xml:lang="en">Reference year start</com:Name></str:Concept><str:Concept id="REPYEAREND" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REPYEAREND"><com:Name xml:lang="en">Reference year end</com:Name></str:Concept><str:Concept id="COMMENT_DSET" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_DSET"><com:Name xml:lang="en">Dataset comment</com:Name></str:Concept><str:Concept id="COMMENT_OBS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_OBS"><com:Name xml:lang="en">Comments to the observation value</com:Name></str:Concept><str:Concept id="COMMENT_TS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_TS"><com:Name xml:lang="en">Series comment</com:Name></str:Concept><str:Concept id="CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CONF_STATUS"><com:Name xml:lang="en">Confidentiality status</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_CONF_STATUS" package="codelist" class="Codelist" agencyID="SDMX" version="1.1" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DECIMALS"><com:Name xml:lang="en">Decimals</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_DECIMALS" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_STATUS"><com:Name xml:lang="en">Observation status</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_OBS_STATUS" package="codelist" class="Codelist" agencyID="SDMX" version="2.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_FORMAT"><com:Name xml:lang="en">Time format</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_TIME_FORMAT" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TIME_PER_COLLECT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_PER_COLLECT"><com:Name xml:lang="en">Time period collection</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_TIME_COLLECT" package="codelist" class="Codelist" agencyID="IMF" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TITLE"><com:Name xml:lang="en">Title</com:Name></str:Concept><str:Concept id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).UNIT_MULT"><com:Name xml:lang="en">Unit multiplier</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_UNIT_MULT" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="LAST_UPDATE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).LAST_UPDATE"><com:Name xml:lang="en">Last Update Date</com:Name></str:Concept><str:Concept id="CUST_BREAKDOWN_LB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CUST_BREAKDOWN_LB"><com:Name xml:lang="en">Label for custom breakdown</com:Name></str:Concept><str:Concept id="COMPILING_ORG" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMPILING_ORG"><com:Name xml:lang="en">Compiling organisation</com:Name><str:CoreRepresentation><str:Enumeration><Ref id="CL_ORGANISATION" package="codelist" class="Codelist" agencyID="IMF" version="1.6" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="PRE_BREAK_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRE_BREAK_VALUE"><com:Name xml:lang="en">Pre-break value</com:Name></str:Concept><str:Concept id="DATA_COMP" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DATA_COMP"><com:Name xml:lang="en">Underlying compilation</com:Name></str:Concept><str:Concept id="CURRENCY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CURRENCY"><com:Name xml:lang="en">Currency code used for compilation</com:Name><com:Description xml:lang="en">Used to specify the underlying currency if in UNIT_MEASURE e.g. XDC is used</com:Description><str:CoreRepresentation><str:Enumeration><Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" /></str:Enumeration></str:CoreRepresentation></str:Concept><str:Concept id="DISS_ORG" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DISS_ORG"><com:Name xml:lang="en">Dissemination organisation</com:Name><com:Description xml:lang="en">The organisation disseminating the data</com:Description><str:CoreRepresentation><str:Enumeration><Ref id="CL_ORGANISATION" package="codelist" class="Codelist" agencyID="IMF" version="1.6" /></str:Enumeration></str:CoreRepresentation></str:Concept></str:ConceptScheme></str:Concepts></mes:Structures></mes:Structure>
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message https://registry.sdmx.org/schemas/v2_1/SDMXMessage.xsd">
+  <mes:Header>
+    <mes:ID>IDREF49aa3af7-465a-46cb-b2bb-5c375e323853</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2018-04-04T15:25:55Z</mes:Prepared>
+    <mes:Sender id="CloudRegistry" />
+    <mes:Receiver id="not_supplied" />
+  </mes:Header>
+  <mes:Structures>
+    <str:Codelists>
+      <str:Codelist id="CL_ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ACTIVITY(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_ACTIVITY/1.5" agencyID="ESTAT" isFinal="true" version="1.5">
+        <com:Name xml:lang="en">Industrial activity code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_ADJUSTMENT(1.4)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_ADJUSTMENT/1.4" agencyID="ESTAT" isFinal="true" version="1.4">
+        <com:Name xml:lang="en">Adjustment indicator</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_CUST_BREAKDOWN" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_CUST_BREAKDOWN(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_CUST_BREAKDOWN/1.2" agencyID="ESTAT" isFinal="true" version="1.2">
+        <com:Name xml:lang="en">Custom breakdown code list (NA)</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_EDP_WBB" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_EDP_WBB(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_EDP_WBB/1.0" agencyID="ESTAT" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">EDP working balance basis</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_GFS_ECOFUNC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GFS_ECOFUNC(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_GFS_ECOFUNC/1.0" agencyID="ESTAT" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">GFS economic function</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_GFS_TAXCAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GFS_TAXCAT(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_GFS_TAXCAT/1.2" agencyID="ESTAT" isFinal="true" version="1.2">
+        <com:Name xml:lang="en">GFS tax category</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_INSTR_ASSET" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_INSTR_ASSET(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_INSTR_ASSET/1.6" agencyID="ESTAT" isFinal="true" version="1.6">
+        <com:Name xml:lang="en">Instrument and Assets Classification</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_MATURITY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_MATURITY(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_MATURITY/1.6" agencyID="ESTAT" isFinal="true" version="1.6">
+        <com:Name xml:lang="en">Original and Residual Maturity</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_NA_CONSOLIDAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_CONSOLIDAT(1.3)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_CONSOLIDAT/1.3" agencyID="ESTAT" isFinal="true" version="1.3">
+        <com:Name xml:lang="en">Consolidation codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_NA_PRICES" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_PRICES(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_PRICES/1.1" agencyID="ESTAT" isFinal="true" version="1.1">
+        <com:Name xml:lang="en">Price codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_NA_STO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_STO(1.8)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_STO/1.8" agencyID="ESTAT" isFinal="true" version="1.8">
+        <com:Name xml:lang="en">Stocks, transactions, other flows</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_NA_TABLEID" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_NA_TABLEID(1.7)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_NA_TABLEID/1.7" agencyID="ESTAT" isFinal="true" version="1.7">
+        <com:Name xml:lang="en">NA Table IDs</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_PENS_FUNDTYPE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_PENS_FUNDTYPE(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_PENS_FUNDTYPE/1.1" agencyID="ESTAT" isFinal="true" version="1.1">
+        <com:Name xml:lang="en">Pension Fund Type</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_PRODUCT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_PRODUCT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_PRODUCT/1.0" agencyID="ESTAT" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Product codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_REF_PERIOD_DTL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_REF_PERIOD_DTL(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_REF_PERIOD_DTL/1.0" agencyID="ESTAT" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Reference period detail codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_SECTOR(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_SECTOR/1.5" agencyID="ESTAT" isFinal="true" version="1.5">
+        <com:Name xml:lang="en">Sector codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_TRANSFORMATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_TRANSFORMATION(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_TRANSFORMATION/1.2" agencyID="ESTAT" isFinal="true" version="1.2">
+        <com:Name xml:lang="en">Transformation codes</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_VALUATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_VALUATION(1.5)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/ESTAT/CL_VALUATION/1.5" agencyID="ESTAT" isFinal="true" version="1.5">
+        <com:Name xml:lang="en">Valuation</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_ACCOUNT_ENTRY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ACCOUNT_ENTRY(1.2)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_ACCOUNT_ENTRY/1.2" agencyID="IMF" isFinal="true" version="1.2">
+        <com:Name xml:lang="en">Accounting entry code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_AREA" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_AREA(1.7)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_AREA/1.7" agencyID="IMF" isFinal="true" version="1.7">
+        <com:Name xml:lang="en">Area code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_ORGANISATION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_ORGANISATION(1.6)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_ORGANISATION/1.6" agencyID="IMF" isFinal="true" version="1.6">
+        <com:Name xml:lang="en">Compiling organisation code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_TIME_COLLECT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_TIME_COLLECT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_TIME_COLLECT/1.0" agencyID="IMF" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Time period collection code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_UNIT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=IMF:CL_UNIT(1.8)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/IMF/CL_UNIT/1.8" agencyID="IMF" isFinal="true" version="1.8">
+        <com:Name xml:lang="en">Unit of measure code list</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_CONF_STATUS(1.1)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_CONF_STATUS/1.1" agencyID="SDMX" isFinal="true" version="1.1">
+        <com:Name xml:lang="en">Confidentiality Status</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_DECIMALS(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_DECIMALS/1.0" agencyID="SDMX" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Decimals</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_FREQ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_FREQ(2.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_FREQ/2.0" agencyID="SDMX" isFinal="true" version="2.0">
+        <com:Name xml:lang="en">Frequency</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_OBS_STATUS(2.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_OBS_STATUS/2.0" agencyID="SDMX" isFinal="true" version="2.0">
+        <com:Name xml:lang="en">Observation Status</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_TIME_FORMAT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_TIME_FORMAT/1.0" agencyID="SDMX" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Time Format</com:Name>
+      </str:Codelist>
+      <str:Codelist id="CL_UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_UNIT_MULT(1.0)" isExternalReference="true" structureURL="https://registry.sdmxcloud.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_UNIT_MULT/1.0" agencyID="SDMX" isFinal="true" version="1.0">
+        <com:Name xml:lang="en">Unit Multiplier</com:Name>
+      </str:Codelist>
+    </str:Codelists>
+    <str:Concepts>
+      <str:ConceptScheme id="CS_NA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:CS_NA(0.1)" isExternalReference="false" agencyID="ESTAT" isFinal="true" version="0.1">
+        <com:Name xml:lang="en">List of concepts for National Accounts DSDs, modified for new draft SUIOT DSD</com:Name>
+        <str:Concept id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).FREQ">
+          <com:Name xml:lang="en">Frequency</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_FREQ" package="codelist" class="Codelist" agencyID="SDMX" version="2.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="ADJUSTMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ADJUSTMENT">
+          <com:Name xml:lang="en">Adjustment indicator</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ADJUSTMENT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.4" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="REF_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_AREA">
+          <com:Name xml:lang="en">Reference area</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="REP_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REP_AREA">
+          <com:Name xml:lang="en">Reporting area</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="COUNTERPART_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COUNTERPART_AREA">
+          <com:Name xml:lang="en">Counterpart area</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="REF_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_SECTOR">
+          <com:Name xml:lang="en">Reporting institutional sector</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_SECTOR" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="COUNTERPART_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COUNTERPART_SECTOR">
+          <com:Name xml:lang="en">Counterpart institutional sector</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_SECTOR" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="CONSOLIDATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CONSOLIDATION">
+          <com:Name xml:lang="en">Consolidation Status</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_NA_CONSOLIDAT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.3" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="ACCOUNTING_ENTRY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACCOUNTING_ENTRY">
+          <com:Name xml:lang="en">Accounting Entry</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ACCOUNT_ENTRY" package="codelist" class="Codelist" agencyID="IMF" version="1.2" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="STO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).STO">
+          <com:Name xml:lang="en">Stocks, Transactions, Other Flows</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_NA_STO" package="codelist" class="Codelist" agencyID="ESTAT" version="1.8" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="STO_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).STO_TO">
+          <com:Name xml:lang="en">Stocks, Transactions, Other Flows TO</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_NA_STO" package="codelist" class="Codelist" agencyID="ESTAT" version="1.8" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="INSTR_ASSET" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).INSTR_ASSET">
+          <com:Name xml:lang="en">Instrument and Assets Classification</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_INSTR_ASSET" package="codelist" class="Codelist" agencyID="ESTAT" version="1.6" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="MATURITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).MATURITY">
+          <com:Name xml:lang="en">Original and Residual Maturity</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_MATURITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.6" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="ACTIVITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACTIVITY">
+          <com:Name xml:lang="en">Activity classification</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ACTIVITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="ACTIVITY_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).ACTIVITY_TO">
+          <com:Name xml:lang="en">Activity classification (input-output industry*industry)</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ACTIVITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="PRODUCT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRODUCT">
+          <com:Name xml:lang="en">Product classification</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_PRODUCT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="PRODUCT_TO" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRODUCT_TO">
+          <com:Name xml:lang="en">Product classification (input-output product*product)</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_PRODUCT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="EXPENDITURE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).EXPENDITURE">
+          <com:Name xml:lang="en">Expenditure (COFOG, COICOP, COPP or COPNI)</com:Name>
+        </str:Concept>
+        <str:Concept id="PENSION_FUNDTYPE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PENSION_FUNDTYPE">
+          <com:Name xml:lang="en">Pension Fund Type</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_PENS_FUNDTYPE" package="codelist" class="Codelist" agencyID="ESTAT" version="1.1" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="UNIT_MEASURE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).UNIT_MEASURE">
+          <com:Name xml:lang="en">Unit</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="CURRENCY_DENOM" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CURRENCY_DENOM">
+          <com:Name xml:lang="en">Currency of denomination</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="VALUATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).VALUATION">
+          <com:Name xml:lang="en">Valuation</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_VALUATION" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="PRICES" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRICES">
+          <com:Name xml:lang="en">Prices</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_NA_PRICES" package="codelist" class="Codelist" agencyID="ESTAT" version="1.1" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TRANSFORMATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TRANSFORMATION">
+          <com:Name xml:lang="en">Transformation</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_TRANSFORMATION" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="CUST_BREAKDOWN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CUST_BREAKDOWN">
+          <com:Name xml:lang="en">Custom breakdown codification</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_CUST_BREAKDOWN" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_PERIOD">
+          <com:Name xml:lang="en">Time period</com:Name>
+          <str:CoreRepresentation>
+            <str:TextFormat textType="ObservationalTimePeriod" />
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_VALUE">
+          <com:Name xml:lang="en">Observation value</com:Name>
+        </str:Concept>
+        <str:Concept id="REF_YEAR_PRICE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_YEAR_PRICE">
+          <com:Name xml:lang="en">Reference year (price)</com:Name>
+        </str:Concept>
+        <str:Concept id="COLL_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COLL_PERIOD">
+          <com:Name xml:lang="en">Collection period</com:Name>
+          <com:Description xml:lang="en">Period in which data was collected</com:Description>
+        </str:Concept>
+        <str:Concept id="EMBARGO_DATE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).EMBARGO_DATE">
+          <com:Name xml:lang="en">Embargo date</com:Name>
+        </str:Concept>
+        <str:Concept id="OBS_EDP_WBB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_EDP_WBB">
+          <com:Name xml:lang="en">EDP working balance basis</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_EDP_WBB" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="GFS_ECOFUNC" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).GFS_ECOFUNC">
+          <com:Name xml:lang="en">GFS economic function</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_GFS_ECOFUNC" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="GFS_TAXCAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).GFS_TAXCAT">
+          <com:Name xml:lang="en">GFS tax category</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_GFS_TAXCAT" package="codelist" class="Codelist" agencyID="ESTAT" version="1.2" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TABLE_IDENTIFIER" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TABLE_IDENTIFIER">
+          <com:Name xml:lang="en">Table identifier</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_NA_TABLEID" package="codelist" class="Codelist" agencyID="ESTAT" version="1.7" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="REF_PERIOD_DETAIL" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REF_PERIOD_DETAIL">
+          <com:Name xml:lang="en">Reference period detail [deprecated]</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_REF_PERIOD_DTL" package="codelist" class="Codelist" agencyID="ESTAT" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="REPYEARSTART" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REPYEARSTART">
+          <com:Name xml:lang="en">Reference year start</com:Name>
+        </str:Concept>
+        <str:Concept id="REPYEAREND" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).REPYEAREND">
+          <com:Name xml:lang="en">Reference year end</com:Name>
+        </str:Concept>
+        <str:Concept id="COMMENT_DSET" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_DSET">
+          <com:Name xml:lang="en">Dataset comment</com:Name>
+        </str:Concept>
+        <str:Concept id="COMMENT_OBS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_OBS">
+          <com:Name xml:lang="en">Comments to the observation value</com:Name>
+        </str:Concept>
+        <str:Concept id="COMMENT_TS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMMENT_TS">
+          <com:Name xml:lang="en">Series comment</com:Name>
+        </str:Concept>
+        <str:Concept id="CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CONF_STATUS">
+          <com:Name xml:lang="en">Confidentiality status</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_CONF_STATUS" package="codelist" class="Codelist" agencyID="SDMX" version="1.1" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DECIMALS">
+          <com:Name xml:lang="en">Decimals</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_DECIMALS" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).OBS_STATUS">
+          <com:Name xml:lang="en">Observation status</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_OBS_STATUS" package="codelist" class="Codelist" agencyID="SDMX" version="2.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_FORMAT">
+          <com:Name xml:lang="en">Time format</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_TIME_FORMAT" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TIME_PER_COLLECT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TIME_PER_COLLECT">
+          <com:Name xml:lang="en">Time period collection</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_TIME_COLLECT" package="codelist" class="Codelist" agencyID="IMF" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).TITLE">
+          <com:Name xml:lang="en">Title</com:Name>
+        </str:Concept>
+        <str:Concept id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).UNIT_MULT">
+          <com:Name xml:lang="en">Unit multiplier</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_UNIT_MULT" package="codelist" class="Codelist" agencyID="SDMX" version="1.0" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="LAST_UPDATE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).LAST_UPDATE">
+          <com:Name xml:lang="en">Last Update Date</com:Name>
+        </str:Concept>
+        <str:Concept id="CUST_BREAKDOWN_LB" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CUST_BREAKDOWN_LB">
+          <com:Name xml:lang="en">Label for custom breakdown</com:Name>
+        </str:Concept>
+        <str:Concept id="COMPILING_ORG" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).COMPILING_ORG">
+          <com:Name xml:lang="en">Compiling organisation</com:Name>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ORGANISATION" package="codelist" class="Codelist" agencyID="IMF" version="1.6" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="PRE_BREAK_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).PRE_BREAK_VALUE">
+          <com:Name xml:lang="en">Pre-break value</com:Name>
+        </str:Concept>
+        <str:Concept id="DATA_COMP" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DATA_COMP">
+          <com:Name xml:lang="en">Underlying compilation</com:Name>
+        </str:Concept>
+        <str:Concept id="CURRENCY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).CURRENCY">
+          <com:Name xml:lang="en">Currency code used for compilation</com:Name>
+          <com:Description xml:lang="en">Used to specify the underlying currency if in UNIT_MEASURE e.g. XDC is used</com:Description>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_UNIT" package="codelist" class="Codelist" agencyID="IMF" version="1.8" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+        <str:Concept id="DISS_ORG" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:CS_NA(0.1).DISS_ORG">
+          <com:Name xml:lang="en">Dissemination organisation</com:Name>
+          <com:Description xml:lang="en">The organisation disseminating the data</com:Description>
+          <str:CoreRepresentation>
+            <str:Enumeration>
+              <Ref id="CL_ORGANISATION" package="codelist" class="Codelist" agencyID="IMF" version="1.6" />
+            </str:Enumeration>
+          </str:CoreRepresentation>
+        </str:Concept>
+      </str:ConceptScheme>
+    </str:Concepts>
+  </mes:Structures>
+</mes:Structure>

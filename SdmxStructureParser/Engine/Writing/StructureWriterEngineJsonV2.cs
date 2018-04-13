@@ -23,15 +23,9 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Reflection;
-    using System.Text;
-
+    using Api.Model.Objects.Codelist;
+    using Api.Model.Objects.ConceptScheme;
     using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -43,12 +37,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
-    using Api.Model.Objects.Reference;
-    using Api.Model.Objects.ConceptScheme;
-    using Api.Model.Mutable.Base;
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using System.Reflection;
+    using System.Text;
 
     /// <summary>
-    ///     The Json structure writing engine for SDMX.
+    ///     The Json V2 structure writing engine for SDMX.
     /// </summary>
     public class StructureWriterEngineJsonV2 : IStructureWriterEngine
     {
@@ -173,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _log.Debug("{/categorySchemes}");
                 _jsonGenerator.WriteEndArray();
             }
-            //
+            
             if (sdmxObjects.Categorisations.Count > 0)
             {
                 _log.Debug("{categorisations}");
@@ -186,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
-            //
+            
             if (sdmxObjects.ConceptSchemes.Count > 0)
             {
                 _log.Debug("{conceptSchemes}");
@@ -196,6 +193,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     WriteConceptScheme(conceptScheme);
                 }
                 _log.Debug("{/conceptSchemes}");
+                _jsonGenerator.WriteEndArray();
+            }
+
+            if (sdmxObjects.Codelists.Count > 0)
+            {
+                _log.Debug("{codelists}");
+                _jsonGenerator.WriteArrayFieldStart("codelists");
+                foreach (var codelist in sdmxObjects.Codelists)
+                {
+                    WriteCodeList(codelist);
+                }
+                _log.Debug("{/codelists}");
                 _jsonGenerator.WriteEndArray();
             }
 
@@ -228,11 +237,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
-        /// AgencySchemeType defines a specific type of organisation scheme which contains only maintenance agencies. 
-        /// The agency scheme maintained by a particular maintenance agency is always provided a fixed identifier and version, 
-        /// and is never final. Therefore, agencies can be added or removed without have to version the scheme. 
-        /// Agencies schemes have no hierarchy, meaning that no agency may define a relationship with another agency in the scheme. 
-        /// In fact, the actual parent agency for an agency in a scheme is the agency which defines the scheme.
+        /// Write an AgencyScheme
         /// </summary>
         /// <param name="agencyScheme">
         /// The AgencyScheme to write.
@@ -249,8 +254,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (agencyScheme.Items != null)
                 {
-                    //AgencyType defines the structure of an agency description. 
-                    //The contacts defined for the organisation are specific to the agency role the organisation is serving.
                     WriteItems(agencyScheme.Items, "agencies");
                 }
 
@@ -319,9 +322,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
-        /// CategorySchemeType describes the structure of a category scheme. 
-        /// A category scheme is the descriptive information for an arrangement or division of categories into groups based on characteristics, 
-        /// which the objects have in common. This provides for a simple, leveled hierarchy or categories.
+        /// Write a CategoryScheme
         /// </summary>
         /// <param name="categoryScheme">
         /// The CategoryScheme to Write.
@@ -346,6 +347,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
 
+        /// <summary>
+        /// Write a Categorisation
+        /// </summary>
+        /// <param name="categorisation"></param>
         private void WriteCategorisation(ICategorisationObject categorisation)
         {
             if (categorisation != null)
@@ -407,9 +412,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
 
         /// <summary>
-        /// A concept scheme is the descriptive information for an arrangement or division of concepts into groups based on characteristics, 
-        /// which the objects have in common. 
-        /// It contains a collection of concept definitions, that may be arranged in simple hierarchies.
+        /// Write a ConceptScheme
         /// </summary>
         /// <param name="conceptScheme"></param>
         private void WriteConceptScheme(IConceptSchemeObject conceptScheme)
@@ -422,9 +425,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (conceptScheme.Items != null)
             {
-                //A concept is defined as a unit of knowledge created by a unique combination of characteristics.
-                //If a concept does not specify a TextFormat or a core representation, 
-                //then the representation of the concept is assumed to be represented by any set of valid characters (corresponding to the string datatype).
                 WriteItems(conceptScheme.Items, "concepts");
             }
 
@@ -432,8 +432,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
-        /// A concept is defined as a unit of knowledge created by a unique combination of characteristics. 
-        /// If a concept does not specify a TextFormat or a core representation, then the representation of the concept is assumed to be represented by any set of valid characters (corresponding to the string datatype).
+        /// Write a Concept
         /// </summary>
         /// <param name="concept"></param>
         private void WriteConcept(IConceptObject concept)
@@ -468,7 +467,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteStringField("parent", concept.ParentConcept); //Todo: does it really be the Urn reference to a local concept. 
             }
         }
-        
+
+        /// <summary>
+        /// Write a CodeList
+        /// </summary>
+        /// <param name="codeList"></param>
+        private void WriteCodeList(ICodelistObject codeList)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(codeList);
+
+            _jsonGenerator.WriteBooleanField("isPartial", codeList.Partial);
+
+            if (codeList.Items != null)
+            {
+                WriteItems(codeList.Items, "codes");
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a TextFormat
+        /// </summary>
+        /// <param name="textFormat"></param>
         private void WriteTextFormat(ITextFormat textFormat)
         {
             if (textFormat != null)
@@ -540,6 +563,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
         
+        /// <summary>
+        /// Write a DateTime into a given property.
+        /// </summary>
+        /// <param name="propertyName"></param>
+        /// <param name="dateTime"></param>
         private void WriteDateProperty(string propertyName, DateTime? dateTime)
         {
             _jsonGenerator.WritePropertyName(propertyName);
@@ -629,7 +657,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteBooleanField("isExternalReference", maintainableObject.IsExternalReference.IsTrue);
                 }
 
-                if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet())
+                if (maintainableObject.IsFinal != null && maintainableObject.IsFinal.IsSet()) //NB: When the value is defined to false, then it is not set, this may be an issue while parsing.
                 {
                     _jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
                 }
@@ -647,13 +675,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                         "validTo",
                         DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
                 }
-
-                //Todo: check why it is not working.
-                //var itemSchemeObject = maintainableObject as IItemSchemeObject<IItemObject>;
-                //if (itemSchemeObject != null)
-                //{
-                //    _jsonGenerator.WriteBooleanField("isPartial", itemSchemeObject.Partial);
-                //}
 
                 WriteNameableObject(maintainableObject);            
                 WriteAnnotations(maintainableObject.Annotations);
@@ -710,6 +731,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteEndArray();
         }
 
+        /// <summary>
+        /// Write an array of strings
+        /// </summary>
+        /// <param name="propertyName"></param>
+        /// <param name="list"></param>
         private void WriteArray(string propertyName, IList<string> list)
         {
             if (list != null && propertyName != null && list.Count > 0)
@@ -725,6 +751,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
 
+        /// <summary>
+        /// Write a list of TextTypeWrapper
+        /// </summary>
+        /// <param name="propertyName"></param>
+        /// <param name="textTypeWrapper"></param>
         private void WriteITextTypeWrapper(string propertyName, IList<ITextTypeWrapper> textTypeWrapper)
         {
             if(textTypeWrapper!= null && propertyName != null && textTypeWrapper.Count > 0)
@@ -740,6 +771,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
         }
 
+        /// <summary>
+        /// Write a Nameable Object
+        /// </summary>
+        /// <param name="nameableObject"></param>
         private void WriteNameableObject(INameableObject nameableObject)
         {
             if(nameableObject !=null)
@@ -795,6 +830,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     if (concept != null)
                     {
                         WriteConcept(concept);
+                    }
+
+                    var code = item as ICode;
+                    if(code != null && code.ParentCode != null)
+                    {
+                        _jsonGenerator.WriteStringField("parent", code.ParentCode);
                     }
 
                     var hierarchy = item as IHierarchicalItemObject<T>;
