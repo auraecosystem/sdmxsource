@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestQueryBuilder.cs" company="EUROSTAT">
 //   Date Created : 2014-04-30
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -266,12 +266,12 @@ namespace SdmxQueryBuilderTests
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.ParentsSiblings)]
         [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Specific)]
 
-        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.All)]
-        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Children)]
-        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Null)]
-        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Parents)]
-        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=referencestubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
        
 
         public void TestRestStructureQueryExpectedResultTest2(string agency, string id, string version, string expectedResult, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReferenceDetail)

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureQueryMetadataCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -186,14 +186,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     string value = keyPair.Value;
                     if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        var structureQueryDetailEnum = StructureQueryDetailEnumType.Full;
-                        if (!Enum.TryParse(value, true, out structureQueryDetailEnum))
+                        this._structureQueryDetail = StructureQueryDetail.ParseString(value);
+
+                        if (this._structureQueryDetail == null)
                         {
-                            this._structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
-
-                        this._structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                     }
                     else if (key.Equals("references", StringComparison.OrdinalIgnoreCase))
                     {

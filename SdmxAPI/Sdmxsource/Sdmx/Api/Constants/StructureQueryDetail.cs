@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new StructureQueryDetail(
                         StructureQueryDetailEnumType
                         .ReferencedStubs, 
-                        "referencedstubs")
+                        "referencestubs")
                     }
                 };
 
