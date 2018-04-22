@@ -58,7 +58,7 @@ namespace SdmxStructureParserTests
     /// Unit Test for Json Structure message.
     /// </summary>
     [TestFixture]
-    public class TestJsonStructureMessageV2
+    public class TestJsonStructureMessageV10
     {
         /// <summary>
         /// The _parsing manager
@@ -93,14 +93,28 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/CS_HIERARCHY+OECD+1.0.xml")]
         [TestCase("tests/codelist_ECB_CL_CURRENCY.xml")]
-        public void TestWriteDataflowWithAllRefs_JsonFormatV2(string file)
+        public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
             var sdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
 
-            sdmxObjects.Header.AdditionalAttribtues.Add("content-language", "en");
             sdmxObjects.Header.Sender = BuildSender();
-            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, StructureOutputFormatEnumType.JsonV2);
+
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("it"),
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("fr"),
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
+
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
 
             if (!Directory.Exists("tests/JsonV2"))
                 Directory.CreateDirectory("tests/JsonV2");
@@ -172,7 +186,7 @@ namespace SdmxStructureParserTests
                 },
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV2);
+            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
             
             IDataflowMutableObject dataflow = new DataflowMutableCore();
             dataflow.AgencyId = "OECD";

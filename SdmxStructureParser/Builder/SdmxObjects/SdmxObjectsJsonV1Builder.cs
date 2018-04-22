@@ -55,10 +55,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using System.Globalization;
 
     /// <summary>
-    ///     This is the Parser for Json V2 Structure message.
+    ///     This is the Parser for Json V1 Structure message.
     ///     For the time being it handles Dataflow, AgencyScheme, CategoryScheme, Categorisation, ConceptScheme, CodeList requests
     /// </summary>
-    public class SdmxObjectsJsonV2Builder : AbstractSdmxObjectsBuilder, IBuilder<ISdmxObjects, JObject>
+    public class SdmxObjectsJsonV1Builder : AbstractSdmxObjectsBuilder, IBuilder<ISdmxObjects, JObject>
     {
         /// <summary>
         /// The _sdmx structure json format.
@@ -67,13 +67,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsJsonV2Builder"/> class. 
+        /// Initializes a new instance of the <see cref="SdmxObjectsJsonV1Builder"/> class. 
         /// Main constructor based on a given SdmxStructureJsonFormat
         /// </summary>
         /// <param name="sdmxStructureJsonFormat">
         /// This parameter is used to get the default language and the Type of the Request
         /// </param>
-        public SdmxObjectsJsonV2Builder(SdmxStructureJsonFormat sdmxStructureJsonFormat)
+        public SdmxObjectsJsonV1Builder(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             if (sdmxStructureJsonFormat == null)
             {

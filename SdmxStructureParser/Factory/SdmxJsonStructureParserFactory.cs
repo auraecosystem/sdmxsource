@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat)) as T;
                 } else
                 {
-                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonV2Builder(sdmxStructureJsonFormat)) as T;
+                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonV1Builder(sdmxStructureJsonFormat)) as T;
                 }
                 
             }

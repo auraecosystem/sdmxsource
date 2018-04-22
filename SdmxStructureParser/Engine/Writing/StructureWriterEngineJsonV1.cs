@@ -40,14 +40,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using System.Reflection;
     using System.Text;
 
     /// <summary>
-    ///     The Json V2 structure writing engine for SDMX.
+    ///     The Json V1.0 structure writing engine for SDMX.
     /// </summary>
-    public class StructureWriterEngineJsonV2 : IStructureWriterEngine
+    public class StructureWriterEngineJsonV1 : IStructureWriterEngine
     {
         /// <summary>
         /// The logger
@@ -80,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// or
         /// encoding
         /// </exception>
-        public StructureWriterEngineJsonV2(Stream outputStream, SdmxStructureJsonFormat sdmxStructureJsonFormat)
+        public StructureWriterEngineJsonV1(Stream outputStream, SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             if (outputStream == null)
             {
@@ -92,13 +91,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
-            if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType != StructureOutputFormatEnumType.JsonV2)
+            if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType != StructureOutputFormatEnumType.JsonV10)
             {
-                throw new ArgumentException("Output format must be Json V2");
+                throw new ArgumentException("Output format must be Json V10");
             }
 
             _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
-            _jsonGenerator.WriteStartObject(); // The container for the message
 
             _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }
@@ -126,11 +124,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 throw new ArgumentNullException("sdmxObjects");
             }
+            _jsonGenerator.WriteStartObject(); // The container for the message
 
-            if (sdmxObjects.Header != null)
-            {
-                WriteDocumentHeader(sdmxObjects.Header);
-            }
+            WriteDocumentHeader(sdmxObjects);
 
             _log.Debug("{data}");
             _jsonGenerator.WriteObjectFieldStart("data");
@@ -212,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteEndObject();
 
             _jsonGenerator.Flush();
-            _jsonGenerator.Close(); // Todo: We should Close on Dispose?
+            _jsonGenerator.Close();
         }
 
         /// <summary>
@@ -584,44 +580,60 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <summary>
         /// Write the document header
         /// </summary>
-        /// <param name="header">
+        /// <param name="beans">
         /// The Header to write.
         /// </param>
-        private void WriteDocumentHeader(IHeader header)
+        private void WriteDocumentHeader(ISdmxObjects beans)
         {
-            string id;
-            DateTime prepared;
-            bool isTest;
+            //IHeader header = beans.Header;
 
-            if (header != null)
-            {
-                id = header.Id;
-                prepared = header.Prepared.GetValueOrDefault(DateTime.Now);
+            var headerType = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureHeaderType();
+            Builder.XmlSerialization.Registry.Response.V21.V21Helper.SetHeader(headerType, beans);
 
-                // there is no option for null DateTime in C#
-                isTest = header.Test;
-            }
-            else
-            {
-                id = Guid.NewGuid().ToString();
-                prepared = DateTime.Now;
-                isTest = false;
-            }
+            //string id;
+            //DateTime prepared;
+            //bool isTest;
+            
+            //if (header != null)
+            //{
+                //id = header.Id;
+                //prepared = header.Prepared.GetValueOrDefault(DateTime.Now);
+
+                //// there is no option for null DateTime in C#
+                //isTest = header.Test;
+            //}
+            //else
+            //{
+            //    id = Guid.NewGuid().ToString();
+            //    prepared = DateTime.Now;
+            //    isTest = false;
+            //}
             _log.Debug("{meta}");
-            //"schema": "a", //todo: Add Schema
 
             _jsonGenerator.WriteObjectFieldStart("meta");
-            //"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/1.0/sdmx-json-structure-schema.json" //todo: how the schema will be defined
-            _jsonGenerator.WriteStringField("id", id);
-            WriteDateProperty("prepared", prepared);
-            _jsonGenerator.WriteBooleanField("test", isTest);
+            _jsonGenerator.WriteStringField("schema", SdmxConstants.StructureJsonV10);
+
+            _jsonGenerator.WriteArrayFieldStart("content-languages");
+
+            _jsonGenerator.WriteString(_sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName);
             
-            if (header != null)
+            if (_sdmxStructureJsonFormat.Translator.DefaultLanguage.TwoLetterISOLanguageName != _sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName)
             {
-                WriteITextTypeWrapper("name", header.Name);
-                WriteSender(header.Sender);
-                WriteReceivers(header.Receiver);
+                _jsonGenerator.WriteString(_sdmxStructureJsonFormat.Translator.DefaultLanguage.TwoLetterISOLanguageName);
             }
+            _jsonGenerator.WriteEndArray();
+
+            _jsonGenerator.WriteStringField("id", headerType.ID);
+            WriteDateProperty("prepared", DateTime.Parse(headerType.Prepared.ToString()));
+            _jsonGenerator.WriteBooleanField("test", headerType.Test);
+
+            //todo: Check how to implement the header
+            //if (header != null)
+            //{
+            //    WriteITextTypeWrapper("name", headerType.Name);
+            //    WriteSender(header.Sender);
+            //    WriteReceivers(header.Receiver);
+            //}
 
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/meta}");
@@ -760,14 +772,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if(textTypeWrapper!= null && propertyName != null && textTypeWrapper.Count > 0)
             {
-                _jsonGenerator.WriteObjectFieldStart(propertyName);
+                ITextTypeWrapper text = _sdmxStructureJsonFormat.Translator.GetSelectedText(textTypeWrapper);
 
-                foreach (var name in textTypeWrapper)
+                if (text != null)
                 {
-                    _jsonGenerator.WriteStringField(name.Locale, name.Value);
+                    _jsonGenerator.WriteObjectFieldStart(propertyName);
+                    _jsonGenerator.WriteStringField(text.Locale, text.Value);
+                    _jsonGenerator.WriteEndObject();
                 }
-
-                _jsonGenerator.WriteEndObject();
             }
         }
 

@@ -74,9 +74,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     null,
                     sdmxStructureJsonFormat));
             }
-            else if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.JsonV2)
+            else if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.JsonV10)
             {
-                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV2Builder>(
+                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV1Builder>(
                     null,
                     sdmxStructureJsonFormat));
             }

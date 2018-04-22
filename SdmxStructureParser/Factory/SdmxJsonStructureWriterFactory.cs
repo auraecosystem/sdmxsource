@@ -65,10 +65,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     ? new StructureWriterEngineJson(streamWriter, sdmxStructureJsonFormat)
                     : null;
                 }
-               else if (structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV2)
+               else if (structureFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV10)
                 {
                     return sdmxStructureJsonFormat != null
-                    ? new StructureWriterEngineJsonV2(streamWriter, sdmxStructureJsonFormat)
+                    ? new StructureWriterEngineJsonV1(streamWriter, sdmxStructureJsonFormat)
                     : null;
                 }
             }
