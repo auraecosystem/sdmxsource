@@ -262,6 +262,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 concat = "&";
             }
 
+            if (this.UpdatedAfter != null)
+            {
+                sb.Append(concat + "updatedAfter=" + this.UpdatedAfter.DateInSdmxFormat);
+                concat = "&";
+            }
+
+            if (this.SpecificStructureReference != null)
+            {
+                // TODO any
+                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}{1}={2}", concat, ReferencesQueryParameter, this.SpecificStructureReference.UrnClass);
+                concat = "&";
+            }
+
             return sb.ToString();
         }
     }
