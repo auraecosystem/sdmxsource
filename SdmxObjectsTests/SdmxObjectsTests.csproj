@@ -101,6 +101,7 @@
     <Compile Include="ReferenceValueSuperObjectTests.cs" />
     <Compile Include="RegistrationSuperObjectTests.cs" />
     <Compile Include="ReportedAttributeSuperObjectTests.cs" />
+    <Compile Include="RestDynamicConstraintQueryTest.cs" />
     <Compile Include="TargetSuperObjectTests.cs" />
     <Compile Include="TestCategoryReference.cs" />
     <Compile Include="TestCodelistPerformance.cs" />
