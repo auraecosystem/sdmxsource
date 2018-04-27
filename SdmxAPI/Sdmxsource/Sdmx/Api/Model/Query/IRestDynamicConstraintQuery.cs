@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         ///     Gets a String representation of this query, in SDMX REST format starting from Data/.
         ///     <example>
-        ///         Example dyunamiconstraint/ACY,FLOW,1.0/M.Q+P....L/ALL?detail=seriesKeysOnly
+        ///         Example <c>dyunamiconstraint/ACY,FLOW,1.0/M.Q+P....L/ALL?detail=seriesKeysOnly</c>
         ///     </example>
         /// </summary>
         string RestQuery { get; }
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ISdmxDate UpdatedAfter { get; }
 
         /// <summary>
-        ///     Gets the specific structure reference if reference is specfiied
+        ///     Gets the specific structure reference if reference is specified
         /// </summary>
         SdmxStructureType SpecificStructureReference { get; }
 

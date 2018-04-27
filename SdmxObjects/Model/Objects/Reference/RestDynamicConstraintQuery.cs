@@ -27,33 +27,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-    using System.Text;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// Stores a DynamicConstration aka ActualConstraint aka Cube aka AvalableData REST query
+    /// </summary>
     public class RestDynamicConstraintQuery : IRestDynamicConstraintQuery
     {
-        
+        /// <summary>
+        /// THIS WILL MOST PROBABLY CHANGE. 
+        /// </summary>
+        public const string ResourceName = "dynamiconstraints";
+
+        /// <summary>
+        /// The reference parameter
+        /// </summary>
+        private const string ReferencesQueryParameter = "reference";
+
+        /// <summary>
+        /// ALL wild card
+        /// </summary>
+        private const string WildCard = "ALL";
+
         /// <summary>
         /// The data query
         /// </summary>
         private readonly IRestDataQuery _dataQuery;
 
         /// <summary>
-        /// THIS WILL MOST PROBABLY CHANGE. 
+        /// Reference value, can be null which means none, any which means all and either the URN class of <see cref="SdmxStructureEnumType.Dsd"/> <see cref="SdmxStructureEnumType.CodeList"/> <see cref="SdmxStructureEnumType.Dataflow"/> <see cref="SdmxStructureEnumType.ConceptScheme"/> 
         /// </summary>
-        private const string ResourceName = "dynamiconstraints";
+        private readonly SdmxStructureType _specificStructure;
 
-        private const string ReferencesQueryParameter = "references";
+        /// <summary>
+        /// The component ids
+        /// </summary>
+        private readonly List<string> _componentIds = new List<string>();
 
-        private static readonly int _length = ResourceName.Length;
-
-
+        /// <inheritdoc />
         public RestDynamicConstraintQuery(string reststring, IDictionary<string, string> queryParameter)
         {
             if (reststring == null)
@@ -61,35 +80,59 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new System.ArgumentNullException("reststring");
             }
 
-            if (!reststring.StartsWith(ResourceName, StringComparison.Ordinal))
+            int dataIndex = reststring.IndexOf(ResourceName + "/", StringComparison.Ordinal);
+            if (dataIndex == -1)
             {
-                throw new SdmxSemmanticException("available data query must start with either available/data/ or available/count/");
+                throw new SdmxSyntaxException("Query not for resource :" + ResourceName);
             }
 
-            if (queryParameter != null)
+            if (dataIndex > 0 && reststring[dataIndex - 1] != '/')
             {
-                string referenceValue;
-                if (queryParameter.TryGetValue(ReferencesQueryParameter, out referenceValue))
+                throw new SdmxSyntaxException("Query not for resource :" + ResourceName);
+            }
+
+            // TODO the following depends if provider ref makes it in the standard (open question at this time)
+            if (queryParameter == null)
+            {
+                queryParameter = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            }
+
+            var path = UrnUtil.ExtractPathAndQueryParameters(reststring.Substring(dataIndex), queryParameter);
+            List<string> fakeDataPath = new List<string>();
+            fakeDataPath.Add("data");
+
+            // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
+            for (int i = 1; i < Math.Min(path.Count, 4); i++)
+            {
+                fakeDataPath.Add(path[i]);
+            }
+
+            if (path.Count > 4)
+            {
+                var componentPart = path[4];
+                if (!WildCard.Equals(componentPart, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(componentPart))
                 {
-                    queryParameter.Remove(ReferencesQueryParameter);
+                    this._componentIds.AddRange(componentPart.Split('+'));
                 }
-
-                
             }
 
-            int start = _length + 1;
-            int dataIndex = reststring.IndexOf('/', start);
-            var fakeRestDataQuery = string.Format(CultureInfo.InvariantCulture, "data{0}", reststring.Substring(dataIndex));
-            _dataQuery = new RESTDataQueryCore(fakeRestDataQuery, queryParameter);
+            string referenceValue;
+            if (queryParameter.TryGetValue(ReferencesQueryParameter, out referenceValue))
+            {
+                queryParameter.Remove(ReferencesQueryParameter);
+            }
+
+            // all -> Any , none-> null, others expect to be codelist, conceptscheme, datastructure, dataflow
+            _specificStructure = ParseReference(referenceValue);
+
+            _dataQuery = new RESTDataQueryCore(fakeDataPath, queryParameter);
             if (_dataQuery.FlowRef == null)
             {
                 throw new SdmxSemmanticException("At least the Dataflow id must be specified");
             }
-
-            
-        
         }
 
+        /// <inheritdoc />
         public ISdmxDate EndPeriod
         {
             get
@@ -98,6 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
         public IStructureReference FlowRef
         {
             get
@@ -106,6 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
         public IStructureReference ProviderRef
         {
             get
@@ -114,6 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
         public IList<ISet<string>> QueryList
         {
             get
@@ -122,67 +168,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
         public string RestQuery
         {
             get
             {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
+                return this.ToString();
             }
         }
 
+        /// <inheritdoc />
         public ISdmxDate StartPeriod
         {
             get
             {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
+                return this._dataQuery.StartPeriod;
             }
         }
 
+        /// <inheritdoc />
         public ISdmxDate UpdatedAfter
         {
             get
             {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
+                return this._dataQuery.UpdatedAfter;
             }
         }
 
+        /// <inheritdoc />
         public SdmxStructureType SpecificStructureReference
         {
             get
             {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
+                return this._specificStructure;
             }
         }
 
+        /// <inheritdoc />
         public IList<string> ComponentIds
         {
             get
             {
-                throw new NotImplementedException();
-            }
-            set
-            {
-                throw new NotImplementedException();
+                return this._componentIds.ToArray();
             }
         }
 
-                /// <summary>
+        /// <summary>
         ///     Returns a <see cref="System.String" /> that represents this instance.
         /// </summary>
         /// <returns>
@@ -190,92 +221,110 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </returns>
         public override string ToString()
         {
-            var sb = new StringBuilder();
-            sb.Append(ResourceName);
-            sb.Append('/');
+            var path = new List<string>();
 
+            path.Add(ResourceName);
 
             IMaintainableRefObject flowRefMaint = this.FlowRef.MaintainableReference;
-            string flowAgency = flowRefMaint.AgencyId ?? "ALL";
-            string flowId = flowRefMaint.MaintainableId ?? "ALL";
-            string flowVersion = flowRefMaint.Version ?? "ALL";
-            sb.Append(flowAgency + "," + flowId + "," + flowVersion);
+            string flowAgency = flowRefMaint.AgencyId ?? WildCard;
+            string flowId = flowRefMaint.MaintainableId ?? WildCard;
+            string flowVersion = flowRefMaint.Version ?? WildCard;
+            path.Add(flowAgency + "," + flowId + "," + flowVersion);
 
-            sb.Append("/");
-            string concat = string.Empty;
             if (!ObjectUtil.ValidCollection(this.QueryList))
             {
-                sb.Append("ALL");
+                path.Add(WildCard);
             }
             else
             {
+                List<string> dimensionValues = new List<string>();
                 foreach (ISet<string> currentQuery in this.QueryList)
                 {
-                    sb.Append(concat);
-                    concat = string.Empty;
+                    dimensionValues.Add(string.Join("+", currentQuery));
 
-                    foreach (string code in currentQuery)
-                    {
-                        sb.Append(concat);
-                        sb.Append(code);
-                        concat = "+";
-                    }
-
-                    concat = ".";
                 }
+
+                path.Add(string.Join(".", dimensionValues));
             }
 
-            sb.Append("/");
             if (this._dataQuery.ProviderRef == null)
             {
-                sb.Append("ALL");
+                path.Add(WildCard);
             }
             else
             {
                 IMaintainableRefObject provRefMaint = this._dataQuery.ProviderRef.MaintainableReference;
 
-                string provAgency = provRefMaint.AgencyId ?? "ALL";
-                string provId = (this._dataQuery.ProviderRef.ChildReference == null) ? "ALL" : this._dataQuery.ProviderRef.ChildReference.Id;
-                sb.Append(provAgency + "," + provId);
+                string provAgency = provRefMaint.AgencyId ?? WildCard;
+                string provId = (this._dataQuery.ProviderRef.ChildReference == null) ? WildCard : this._dataQuery.ProviderRef.ChildReference.Id;
+                path.Add(provAgency + "," + provId);
             }
-
 
             if (!ObjectUtil.ValidCollection(this.ComponentIds))
             {
-                sb.Append("ALL");
+                path.Add(WildCard);
             }
             else
             {
-                sb.Append(string.Join("+", this.ComponentIds));
+                path.Add(string.Join("+", this.ComponentIds));
             }
 
-            concat = "?";
+            var queryParameters = new List<KeyValuePair<string, string>>();
             if (this.StartPeriod != null)
             {
-                sb.Append(concat + "startPeriod=" + this.StartPeriod.DateInSdmxFormat);
-                concat = "&";
+                queryParameters.Add(new KeyValuePair<string, string>("startPeriod", this.StartPeriod.DateInSdmxFormat));
             }
 
             if (this.EndPeriod != null)
             {
-                sb.Append(concat + "endPeriod=" + this.EndPeriod.DateInSdmxFormat);
-                concat = "&";
+                queryParameters.Add(new KeyValuePair<string, string>("endPeriod", this.EndPeriod.DateInSdmxFormat));
             }
 
             if (this.UpdatedAfter != null)
             {
-                sb.Append(concat + "updatedAfter=" + this.UpdatedAfter.DateInSdmxFormat);
-                concat = "&";
+                queryParameters.Add(new KeyValuePair<string, string>("updatedAfter", this.UpdatedAfter.DateInSdmxFormat));
             }
 
             if (this.SpecificStructureReference != null)
             {
-                // TODO any
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}{1}={2}", concat, ReferencesQueryParameter, this.SpecificStructureReference.UrnClass);
-                concat = "&";
+                if (this.SpecificStructureReference.EnumType == SdmxStructureEnumType.Any)
+                {
+                    queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, WildCard));
+                }
+                else
+                {
+                    queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, this.SpecificStructureReference.UrnClass));
+                }
+            }
+            else
+            {
+                queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, "none"));
             }
 
-            return sb.ToString();
+            var pathStr = string.Join("/", path);
+            if (queryParameters.Count > 0)
+            {
+                var queryParameter = string.Join("&", queryParameters.Select(x => string.Format(CultureInfo.InvariantCulture, "{0}={1}", x.Key, x.Value)));
+                return string.Format(CultureInfo.InvariantCulture, "{0}?{1}", pathStr, queryParameter);
+            }
+
+            return pathStr;
         }
+        
+        private SdmxStructureType ParseReference(string referenceValue)
+        {
+            if (string.IsNullOrWhiteSpace(referenceValue))
+            {
+                return null;
+            }
+
+            if (WildCard.Equals(referenceValue, StringComparison.OrdinalIgnoreCase))
+            {
+                return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
+            }
+
+            return SdmxStructureType.ParseClass(referenceValue);
+        }
+
     }
 }
