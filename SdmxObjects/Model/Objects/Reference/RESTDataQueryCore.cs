@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
@@ -156,35 +157,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentException("Data query expected to start with 'data/'");
             }
 
-            string querystring = reststring.Substring(dataIndex);
             if (queryParameters == null)
             {
                 queryParameters = new Dictionary<string, string>();
             }
 
-            // Parse any additional parameters
-            int indexOfQuestionMark = querystring.IndexOf('?');
-            if (indexOfQuestionMark > 0)
-            {
-                string paras = querystring.Substring(indexOfQuestionMark + 1);
-                querystring = querystring.Substring(0, indexOfQuestionMark);
+            string querystring = reststring.Substring(dataIndex);
+            var path = UrnUtil.ExtractPathAndQueryParameters(querystring, queryParameters);
 
-                /* foreach */
-                string[] currentParams = paras.Split('&');
-                foreach (string currentParam in currentParams)
-                {
-                    string[] param = currentParam.Split('=');
-                    if (param.Length < 2)
-                    {
-                        throw new SdmxSemmanticException(
-                            "Incomplete assignment in data query! Parameter at fault: " + param);
-                    }
-
-                    queryParameters.Add(param[0], param[1]);
-                }
-            }
-
-            this.ParserQuerystring(querystring.Split('/'));
+            this.ParserQuerystring(path);
             this.ParserQueryParameters(queryParameters);
         }
 
