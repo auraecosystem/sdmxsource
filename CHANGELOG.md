@@ -1,5 +1,23 @@
 # Changelog
 
+## sdmxsource.net v1.10.0 (2018-04-30)
+
+## Details v1.10.0
+
+1. SDMX v2.1 Time Range support. Timezone Offset support. Improved support for Reporting Period and support for translating it to Time Range. All SDMX v2.1 time formats are recognised. 
+1. Support for data availability via REST. New model API for retrieving dynamic constraints
+
+## Tickets v1.10.0
+
+The following new features added:
+
+- SDMXRI-669: Support for partial/special codelists in REST in .NET
+- SDMXRI-667: SDMX v2.1 Time Range in .NET
+
+The following bugs have been corrected:
+
+- SDMXRI-716: SDMX REST structure query parameter detail=referencestubs not supported
+
 ## sdmxsource.net v1.9.0 (2018-03-15)
 
 ## Details v1.9.0
