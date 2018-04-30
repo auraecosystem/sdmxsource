@@ -26,7 +26,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     #region Using directives
 
     using System;
+    using System.Collections.Generic;
     using System.Globalization;
+    using System.Web.UI.WebControls;
 
     using log4net;
 
@@ -63,6 +65,48 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             string[] splitUrn = SplitUrn(urn);
             string urnPrefix = splitUrn[0];
             return SdmxStructureType.ParsePrefix(urnPrefix);
+        }
+        
+        /// <summary>
+        /// Extract the REST query path and query parameters from <paramref name="querystring"/>. Path will be returned and the query parameters will be added to <paramref name="queryParameters"/>
+        /// </summary>
+        /// <param name="querystring">The query parameter to parse</param>
+        /// <param name="queryParameters">The dictionary to populate with query parameter name as key and the value as value</param>
+        /// <returns>The path parts</returns>
+        public static IList<string> ExtractPathAndQueryParameters(string querystring, IDictionary<string, string> queryParameters)
+        {
+            if (querystring == null)
+            {
+                throw new ArgumentNullException("querystring");
+            }
+
+            if (queryParameters == null)
+            {
+                throw new ArgumentNullException("queryParameters");
+            }
+
+            // Parse any additional parameters
+            int indexOfQuestionMark = querystring.IndexOf('?');
+            if (indexOfQuestionMark > 0)
+            {
+                string paras = querystring.Substring(indexOfQuestionMark + 1);
+                querystring = querystring.Substring(0, indexOfQuestionMark);
+
+                /* foreach */
+                string[] currentParams = paras.Split('&');
+                foreach (string currentParam in currentParams)
+                {
+                    string[] param = currentParam.Split('=');
+                    if (param.Length < 2)
+                    {
+                        throw new SdmxSemmanticException("Incomplete assignment in query! Parameter at fault: " + param);
+                    }
+
+                    queryParameters.Add(param[0], param[1]);
+                }
+            }
+
+            return querystring.Split('/');
         }
 
         /// <summary>
