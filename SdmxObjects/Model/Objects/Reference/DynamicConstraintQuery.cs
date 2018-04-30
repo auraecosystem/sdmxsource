@@ -245,6 +245,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxSemmanticException"></exception>
         private List<IComponent> ProcessComponents(IRestDynamicConstraintQuery query)
         {
+            if (query.ComponentIds.Count == 0)
+            {
+                return new List<IComponent>(DataStructure.GetDimensions());
+            }
             var components = new List<IComponent>();
             for (int i = 0; i < query.ComponentIds.Count; i++)
             {
