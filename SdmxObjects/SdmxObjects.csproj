@@ -27,6 +27,7 @@
     <DocumentationFile>bin\Debug\SdmxObjects.XML</DocumentationFile>
     <CodeAnalysisRuleSet>..\codeanalysis.sdmxsource.sdmxobjects.ruleset</CodeAnalysisRuleSet>
     <RunCodeAnalysis>true</RunCodeAnalysis>
+    <LangVersion>6</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -188,6 +189,7 @@
     <Compile Include="Model\Objects\Reference\Complex\TimeRangeCore.cs" />
     <Compile Include="Model\Objects\Reference\CrossReferencingTreeCore.cs" />
     <Compile Include="Model\Objects\Reference\DataAndMetadataSetReferenceCore.cs" />
+    <Compile Include="Model\Objects\Reference\DynamicConstraintQuery.cs" />
     <Compile Include="Model\Objects\Reference\RESTDataQueryCore.cs" />
     <Compile Include="Model\Objects\Reference\RestDynamicConstraintQuery.cs" />
     <Compile Include="Model\Objects\Reference\RESTSchemaQueryCore.cs" />
