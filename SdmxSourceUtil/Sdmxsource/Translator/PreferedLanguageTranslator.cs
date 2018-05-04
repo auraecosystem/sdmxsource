@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Translator
         }
 
         /// <summary>
-        /// 
+        /// Get the text Type
         /// </summary>
         /// <param name="textTypeWrapperList"></param>
         /// <returns></returns>

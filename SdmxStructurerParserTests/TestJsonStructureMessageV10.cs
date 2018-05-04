@@ -93,6 +93,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/CS_HIERARCHY+OECD+1.0.xml")]
         [TestCase("tests/codelist_ECB_CL_CURRENCY.xml")]
+        [TestCase("tests/ESTAT_DSD.xml")]
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
