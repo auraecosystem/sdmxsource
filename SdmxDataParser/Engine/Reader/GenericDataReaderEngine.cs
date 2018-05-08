@@ -608,7 +608,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             }
                             else if (this.IsTwoPointOne)
                             {
-                                if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
+                                if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || ElementNameTable.Obs.Is(nodeName))
                                 {
                                     return null;
                                 }
