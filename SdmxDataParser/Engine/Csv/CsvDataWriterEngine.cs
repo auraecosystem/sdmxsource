@@ -389,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._obsevationValueIndex = index++;
 
             // Attributes
-            foreach (var attr in dataStructure.AttributeList.Attributes)
+            foreach (var attr in dataStructure.Attributes)
             {
                 this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++);
                 this.csvWriter.WriteField(this.GetColumn(attr));
