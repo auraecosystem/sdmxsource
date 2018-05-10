@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._currentDataflow;
+                return this._currentDataflow??this._dataflow;
             }
         }
 

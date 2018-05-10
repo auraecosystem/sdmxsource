@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AbstractDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-05-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._currentDataflow;
+                return this._currentDataflow??this._defaultDataflow;
             }
         }
 
