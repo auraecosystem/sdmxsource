@@ -205,6 +205,39 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_flat.xml", 810, 810)]
+        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_series.xml", 135, 810)]
+        public void TestGenericDataReader(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount)
+        {
+            var sdmxObjects = GetSdmxObjects(dsdFile);
+            var dsd = sdmxObjects.DataStructures.First();
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            {
+                var seriesCount = 0;
+                var observationCount = 0;
+
+                using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd))
+                {
+                    if (dataReaderEngine.MoveNextDataset())
+                    {
+                        while (dataReaderEngine.MoveNextKeyable())
+                        {
+                            seriesCount++;
+
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                observationCount++;
+                            }
+                        }
+                    }
+                }
+
+                Assert.AreEqual(expectedSeriesCount, seriesCount);
+                Assert.AreEqual(expectedObservationCount, observationCount);
+            }
+        }
+
         /// <summary>
         /// Test unit for <see cref="IDataReaderEngine"/> 
         /// </summary>
