@@ -86,6 +86,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataQueryDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DimensionAtObservation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DynamicConstraintQueryMode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\EndpointType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ExceptionCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Agency.cs" />

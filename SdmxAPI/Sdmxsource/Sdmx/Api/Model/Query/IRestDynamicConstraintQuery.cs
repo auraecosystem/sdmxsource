@@ -85,5 +85,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// The component identifier.
         /// </value>
         IList<string> ComponentIds { get; }
+
+        /// <summary>
+        /// The mmode (TODO Parameter name might change) of the query
+        /// </summary>
+        DynamicConstraintQueryMode Mode { get; }
     }
 }

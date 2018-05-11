@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             DataProvider = RetrieveDataProviders(query, retrievalManger);
             Selections = ParseKeyValues(query);
             SpecificStructureReference = query.SpecificStructureReference;
-
+            Mode = query.Mode;
             Components = ProcessComponents(query);
         }
 
@@ -154,6 +154,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <value>The component identifier.</value>
         public IList<IComponent> Components { get; private set; }
+
+        /// <inheritdoc />
+        public DynamicConstraintQueryMode Mode { get; private set; }
 
         /// <summary>
         /// Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id

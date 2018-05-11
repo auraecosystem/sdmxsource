@@ -53,6 +53,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private const string ReferencesQueryParameter = "reference";
 
         /// <summary>
+        /// The mode parameter
+        /// </summary>
+        private const string ModeQueryParameter = "mode";
+
+        /// <summary>
         /// ALL wild card
         /// </summary>
         private const string WildCard = "ALL";
@@ -116,11 +121,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            string referenceValue;
-            if (queryParameter.TryGetValue(ReferencesQueryParameter, out referenceValue))
-            {
-                queryParameter.Remove(ReferencesQueryParameter);
-            }
+            var referenceValue = GetReferenceValue(queryParameter);
+
+            Mode = GetMode(queryParameter);
 
             // all -> Any , none-> null, others expect to be codelist, conceptscheme, datastructure, dataflow
             _specificStructure = ParseReference(referenceValue);
@@ -213,6 +216,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
+        public DynamicConstraintQueryMode Mode { get; private set; }
+
         /// <summary>
         ///     Returns a <see cref="System.String" /> that represents this instance.
         /// </summary>
@@ -301,6 +307,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 queryParameters.Add(new KeyValuePair<string, string>(ReferencesQueryParameter, "none"));
             }
 
+            queryParameters.Add(new KeyValuePair<string, string>(ModeQueryParameter, Mode.ToString("G").ToLowerInvariant()));
+
             var pathStr = string.Join("/", path);
             if (queryParameters.Count > 0)
             {
@@ -311,6 +319,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return pathStr;
         }
         
+        private static DynamicConstraintQueryMode GetMode(IDictionary<string, string> queryParameter)
+        {
+            string mode;
+            if (queryParameter.TryGetValue(ModeQueryParameter, out mode))
+            {
+                queryParameter.Remove(ModeQueryParameter);
+            }
+
+            DynamicConstraintQueryMode modeType;
+            if (mode != null && Enum.TryParse(mode, true, out modeType))
+            {
+               return modeType;
+            }
+
+            return DynamicConstraintQueryMode.Exact;
+        }
+
+        private static string GetReferenceValue(IDictionary<string, string> queryParameter)
+        {
+            string referenceValue;
+            if (queryParameter.TryGetValue(ReferencesQueryParameter, out referenceValue))
+            {
+                queryParameter.Remove(ReferencesQueryParameter);
+            }
+
+            return referenceValue;
+        }
+
         private SdmxStructureType ParseReference(string referenceValue)
         {
             if (string.IsNullOrWhiteSpace(referenceValue))
