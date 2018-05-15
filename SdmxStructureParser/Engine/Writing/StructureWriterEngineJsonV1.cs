@@ -816,11 +816,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteNumberField("maxValue", textFormat.MaxValue.Value);
                 }
 
-                if (textFormat.StartTime != null && textFormat.StartTime.Date.HasValue)
+                if (textFormat.StartTime != null)
                 {
                     WriteDateProperty("startTime", textFormat.StartTime.Date);
                 }
-                if (textFormat.EndTime != null && textFormat.EndTime.Date.HasValue)
+                if (textFormat.EndTime != null)
                 {
                     WriteDateProperty("endTime", textFormat.EndTime.Date);
                 }
@@ -969,18 +969,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteBooleanField("isFinal", maintainableObject.IsFinal.IsTrue);
                 }
 
-                if (maintainableObject.StartDate != null && maintainableObject.StartDate.Date.HasValue)
+                if (maintainableObject.StartDate != null)
                 {
                     _jsonGenerator.WriteStringField(
                         "validFrom",
-                        DateUtil.FormatDate(maintainableObject.StartDate.Date.Value, TimeFormatEnumType.DateTime));
+                        DateUtil.FormatDate(maintainableObject.StartDate.Date, TimeFormatEnumType.DateTime));
                 }
 
-                if (maintainableObject.EndDate != null && maintainableObject.EndDate.Date.HasValue)
+                if (maintainableObject.EndDate != null)
                 {
                     _jsonGenerator.WriteStringField(
                         "validTo",
-                        DateUtil.FormatDate(maintainableObject.EndDate.Date.Value, TimeFormatEnumType.DateTime));
+                        DateUtil.FormatDate(maintainableObject.EndDate.Date, TimeFormatEnumType.DateTime));
                 }
 
                 WriteNameableObject(maintainableObject);            
