@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
-// <copyright file="IRestDynamicConstraintQuery.cs" company="EUROSTAT">
-//   Date Created : 2018-4-26
+// <copyright file="IRestAvailableConstraintQuery.cs" company="EUROSTAT">
+//   Date Created : 2018-04-26
 //   Copyright (c) 2018 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// <summary>
     /// REST query interface for dynamic constraints. TODO name might change Jus
     /// </summary>
-    public interface IRestDynamicConstraintQuery
+    public interface IRestAvailableConstraintQuery
     {
         /// <summary>
         ///     Gets the end date to  the data from, or null if undefined
@@ -89,6 +89,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// The mmode (TODO Parameter name might change) of the query
         /// </summary>
-        DynamicConstraintQueryMode Mode { get; }
+        AvailableConstraintQueryMode Mode { get; }
     }
 }

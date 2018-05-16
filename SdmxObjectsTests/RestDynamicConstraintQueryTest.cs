@@ -22,14 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using NUnit.Framework;
-
 namespace SdmxObjectsTests
 {
     using System.Collections;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using NUnit.Framework;
+
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
@@ -41,7 +40,7 @@ namespace SdmxObjectsTests
         [TestCaseSource("TestCases")]
         public void ParsingRestDynamicConstraing(string restString, IStructureReference expectedFlowRef, IList<string> componentIds, string startPeriod, string endPeriod, IList<ISet<string>> key, SdmxStructureEnumType? specificStructure)
         {
-            var restQuery = new RestDynamicConstraintQuery(restString, null);
+            var restQuery = new RestAvailableConstraintQuery(restString, null);
             Assert.That(restQuery.FlowRef, Is.EqualTo(expectedFlowRef));
             
             Assert.That(restQuery.ComponentIds, Is.EquivalentTo(componentIds));
@@ -79,13 +78,13 @@ namespace SdmxObjectsTests
         {
             get
             {
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow) , new string[0], null, null, new List<ISet<string>>(), null );
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ" }, null, null, new List<ISet<string>>(), null);
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>(), null);
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>() { new HashSet<string>() {"A", "M"}, new HashSet<string>(), new HashSet<string>() {"K"}}, null);
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", null, new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, null);
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01&endPeriod=2011-03", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", "2011-03", new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, null);
-                yield return new TestCaseData(RestDynamicConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01&endPeriod=2011-03&reference=codelist", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", "2011-03", new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, SdmxStructureEnumType.CodeList);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow) , new string[0], null, null, new List<ISet<string>>(), null );
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ" }, null, null, new List<ISet<string>>(), null);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/ALL/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>(), null);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, null, null, new List<ISet<string>>() { new HashSet<string>() {"A", "M"}, new HashSet<string>(), new HashSet<string>() {"K"}}, null);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", null, new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, null);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01&endPeriod=2011-03", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", "2011-03", new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, null);
+                yield return new TestCaseData(RestAvailableConstraintQuery.ResourceName + "/ESTAT,NA_MAIN,1.3/A+M..K/ALL/FREQ+REF_AREA?startPeriod=2001-01&endPeriod=2011-03&references=codelist", new StructureReferenceImpl("ESTAT", "NA_MAIN", "1.3", SdmxStructureEnumType.Dataflow), new string[] { "FREQ", "REF_AREA" }, "2001-01", "2011-03", new List<ISet<string>>() { new HashSet<string>() { "A", "M" }, new HashSet<string>(), new HashSet<string>() { "K" } }, SdmxStructureEnumType.CodeList);
             }
         }
 

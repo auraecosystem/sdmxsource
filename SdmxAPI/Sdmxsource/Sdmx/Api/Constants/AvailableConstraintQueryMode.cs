@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
-// <copyright file="DynamicConstraintQueryMode.cs" company="EUROSTAT">
-//   Date Created : 2018-5-11
+// <copyright file="AvailableConstraintQueryMode.cs" company="EUROSTAT">
+//   Date Created : 2018-5-16
 //   Copyright (c) 2018 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -25,9 +25,9 @@
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
     /// <summary>
-    /// The dynamic constraint (TODO name might change)
+    /// The available constraint
     /// </summary>
-    public enum DynamicConstraintQueryMode
+    public enum AvailableConstraintQueryMode
     {
         /// <summary>
         /// Get the exact match from the query

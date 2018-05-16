@@ -1,22 +1,22 @@
 // -----------------------------------------------------------------------
-// <copyright file="RestDynamicConstraintQuery.cs" company="EUROSTAT">
-//   Date Created : 2018-4-26
+// <copyright file="RestAvailableConstraintQuery.cs" company="EUROSTAT">
+//   Date Created : 2018-04-26
 //   Copyright (c) 2018 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-//     This file is part of SdmxObjectsTests.
-//     SdmxObjectsTests is free software: you can redistribute it and/or modify
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-//     SdmxObjectsTests is distributed in the hope that it will be useful,
+//     SdmxObjects is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
 //     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjectsTests.  If not, see <http://www.gnu.org/licenses/>.
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
@@ -40,17 +40,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// <summary>
     /// Stores a DynamicConstration aka ActualConstraint aka Cube aka AvalableData REST query
     /// </summary>
-    public class RestDynamicConstraintQuery : IRestDynamicConstraintQuery
+    public class RestAvailableConstraintQuery : IRestAvailableConstraintQuery
     {
         /// <summary>
         /// THIS WILL MOST PROBABLY CHANGE. 
         /// </summary>
-        public const string ResourceName = "dynamiconstraints";
+        public const string ResourceName = "availableconstraint";
 
         /// <summary>
         /// The reference parameter
         /// </summary>
-        private const string ReferencesQueryParameter = "reference";
+        private const string ReferencesQueryParameter = "references";
 
         /// <summary>
         /// The mode parameter
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private readonly List<string> _componentIds = new List<string>();
 
         /// <inheritdoc />
-        public RestDynamicConstraintQuery(string reststring, IDictionary<string, string> queryParameter)
+        public RestAvailableConstraintQuery(string reststring, IDictionary<string, string> queryParameter)
         {
             if (reststring == null)
             {
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <inheritdoc />
-        public DynamicConstraintQueryMode Mode { get; private set; }
+        public AvailableConstraintQueryMode Mode { get; private set; }
 
         /// <summary>
         ///     Returns a <see cref="System.String" /> that represents this instance.
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return pathStr;
         }
         
-        private static DynamicConstraintQueryMode GetMode(IDictionary<string, string> queryParameter)
+        private static AvailableConstraintQueryMode GetMode(IDictionary<string, string> queryParameter)
         {
             string mode;
             if (queryParameter.TryGetValue(ModeQueryParameter, out mode))
@@ -327,13 +327,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 queryParameter.Remove(ModeQueryParameter);
             }
 
-            DynamicConstraintQueryMode modeType;
+            AvailableConstraintQueryMode modeType;
             if (mode != null && Enum.TryParse(mode, true, out modeType))
             {
                return modeType;
             }
 
-            return DynamicConstraintQueryMode.Exact;
+            return AvailableConstraintQueryMode.Exact;
         }
 
         private static string GetReferenceValue(IDictionary<string, string> queryParameter)

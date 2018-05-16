@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
-// <copyright file="DynamicConstraintQuery.cs" company="EUROSTAT">
-//   Date Created : 2018-4-28
+// <copyright file="AvailableConstraintQuery.cs" company="EUROSTAT">
+//   Date Created : 2018-04-28
 //   Copyright (c) 2018 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
 
@@ -43,11 +44,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// <summary>
     /// Class DynamicConstraintQuery.
     /// </summary>
-    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Query.IDynamicConstraintQuery" />
-    public class DynamicConstraintQuery : IDynamicConstraintQuery
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Query.IAvailableConstraintQuery" />
+    public class AvailableConstraintQuery : IAvailableConstraintQuery
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DynamicConstraintQuery" /> class.
+        /// Initializes a new instance of the <see cref="AvailableConstraintQuery" /> class.
         /// </summary>
         /// <param name="query">The query.</param>
         /// <param name="retrievalManger">The retrieval manger.</param>
@@ -57,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxNoResultsException">Cannot find dataflow for query " + query.FlowRef
         /// or
         /// Cannot find datasetructure for query " + Dataflow.DataStructureRef</exception>
-        public DynamicConstraintQuery(IRestDynamicConstraintQuery query, ISdmxObjectRetrievalManager retrievalManger)
+        public AvailableConstraintQuery(IRestAvailableConstraintQuery query, ISdmxObjectRetrievalManager retrievalManger)
         {
             if (query == null)
             {
@@ -156,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public IList<IComponent> Components { get; private set; }
 
         /// <inheritdoc />
-        public DynamicConstraintQueryMode Mode { get; private set; }
+        public AvailableConstraintQueryMode Mode { get; private set; }
 
         /// <summary>
         /// Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
@@ -185,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <returns>ISet&lt;IDataProvider&gt;.</returns>
-        private static ISet<IDataProvider> RetrieveDataProviders(IRestDynamicConstraintQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        private static ISet<IDataProvider> RetrieveDataProviders(IRestAvailableConstraintQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
             if (dataQuery.ProviderRef != null)
@@ -212,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="query">The query.</param>
         /// <returns>List&lt;IKeyValues&gt;.</returns>
         /// <exception cref="SdmxSemmanticException"></exception>
-        private List<IKeyValues> ParseKeyValues(IRestDynamicConstraintQuery query)
+        private List<IKeyValues> ParseKeyValues(IRestAvailableConstraintQuery query)
         {
             var selections = new List<IKeyValues>();
             if (query.QueryList.Count > 0)
@@ -246,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="query">The query.</param>
         /// <returns>List&lt;IComponent&gt;.</returns>
         /// <exception cref="SdmxSemmanticException"></exception>
-        private List<IComponent> ProcessComponents(IRestDynamicConstraintQuery query)
+        private List<IComponent> ProcessComponents(IRestAvailableConstraintQuery query)
         {
             if (query.ComponentIds.Count == 0)
             {

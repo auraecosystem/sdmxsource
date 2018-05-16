@@ -74,6 +74,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ArtifactType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAssignmentStatus.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAttachmentLevel.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\AvailableConstraintQueryMode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseConstantType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseDataFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseQueryMessageType.cs" />
@@ -86,7 +87,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataQueryDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DimensionAtObservation.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DynamicConstraintQueryMode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\EndpointType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ExceptionCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Agency.cs" />
@@ -228,8 +228,8 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Webservice\IRESTStructureQueryManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Validation\IDataValidationManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Base\TimeDuration.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IDynamicConstraintQuery.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IRestDynamicConstraintQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IAvailableConstraintQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IRestAvailableConstraintQuery.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IAnnotableSuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IAnnotationSuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\SuperObjects\Base\IComponentSuperObject.cs" />

@@ -1,32 +1,27 @@
 // -----------------------------------------------------------------------
-// <copyright file="IDynamicConstraintQuery.cs" company="EUROSTAT">
+// <copyright file="IAvailableConstraintQuery.cs" company="EUROSTAT">
 //   Date Created : 2018-04-28
-//   Copyright (c) 2012, 2018 by the European Union. 
-// 
+//   Copyright (c) 2018 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
 //    which accompanies this distribution, and is available at
 //    http://www.gnu.org/licenses/lgpl.html
-// 
 //     This file is part of SdmxAPI.
-// 
 //     SdmxAPI is free software: you can redistribute it and/or modify
 //     it under the terms of the GNU Lesser General Public License as published by
 //     the Free Software Foundation, either version 3 of the License, or
 //     (at your option) any later version.
-// 
 //     SdmxAPI is distributed in the hope that it will be useful,
 //     but WITHOUT ANY WARRANTY; without even the implied warranty of
 //     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 //     GNU Lesser General Public License for more details.
-// 
 //     You should have received a copy of the GNU Lesser General Public License
 //     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
 //     Contributors:
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     using System.Collections.Generic;
@@ -40,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// <summary>
     /// Dynamic constraint query
     /// </summary>
-    public interface IDynamicConstraintQuery
+    public interface IAvailableConstraintQuery
     {
         /// <summary>
         /// Gets the component identifiers.
@@ -101,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// The mmode (TODO Parameter name might change) of the query
         /// </summary>
-        DynamicConstraintQueryMode Mode { get; }
+        AvailableConstraintQueryMode Mode { get; }
 
         /// <summary>
         ///     Gets the set of selections for this group - these are implicitly ANDED
