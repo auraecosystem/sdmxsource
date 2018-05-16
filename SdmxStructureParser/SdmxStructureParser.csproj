@@ -65,7 +65,9 @@
     <Compile Include="Builder\Constraint\ConstraintBuilder.cs" />
     <Compile Include="Builder\GenericXmlBuilder.cs" />
     <Compile Include="Builder\ICategorisedBuilder.cs" />
+    <Compile Include="Builder\SdmxObjects\SdmxObjectsJsonV1Builder.cs" />
     <Compile Include="Builder\SdmxObjects\SdmxObjectsJsonBuilder.cs" />
+    <Compile Include="Engine\Writing\StructureWriterEngineJsonV1.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineJson.cs" />
     <Compile Include="Engine\Writing\UpdateNamespace.cs" />
     <Compile Include="Factory\IBuilderFactory.cs" />

@@ -78,7 +78,7 @@ namespace SdmxStructureParserTests
                 },
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator);
+            SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.Json);
             
             IDataflowMutableObject dataflow = new DataflowMutableCore();
             dataflow.AgencyId = "OECD";
@@ -150,7 +150,7 @@ namespace SdmxStructureParserTests
                 structureWritingManager.WriteStructures(objects, sdmxStructureFormat, stream);
             }
 
-            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, new PreferedLanguageTranslator(null, null, CultureInfo.GetCultureInfo("en")));
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, new PreferedLanguageTranslator(null, null, CultureInfo.GetCultureInfo("en")), StructureOutputFormatEnumType.Json);
             IStructureParsingManager parsingManager = new StructureParsingJsonManager(sdmxStructureJsonFormat);
             ISdmxObjects CompareObjects = new SdmxObjectsImpl();
 

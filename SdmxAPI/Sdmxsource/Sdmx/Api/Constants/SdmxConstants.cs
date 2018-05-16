@@ -285,6 +285,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public const string StructureNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure";
 
         /// <summary>
+        /// The structure Json 1.0
+        /// </summary>
+        public const string StructureJsonV10 = "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/1.0/sdmx-json-structure-schema.json";
+
+        /// <summary>
         ///     The structure root node.
         /// </summary>
         public const string StructureRootNode = "Structure";

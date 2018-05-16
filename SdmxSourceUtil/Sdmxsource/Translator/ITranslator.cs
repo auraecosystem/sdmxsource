@@ -45,6 +45,11 @@ namespace Org.Sdmxsource.Translator
         CultureInfo SelectedLanguage { get; }
 
         /// <summary>
+        /// Gets the default language.
+        /// </summary>
+        CultureInfo DefaultLanguage { get; }
+
+        /// <summary>
         /// Gets the translation using the selected or default language.
         /// </summary>
         /// <param name="textTypeWrapperList">
@@ -65,5 +70,12 @@ namespace Org.Sdmxsource.Translator
         /// The translation.
         /// </returns>
         string GetTranslation(IDictionary<CultureInfo, string> translationDictionary);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="textTypeWrapperList"></param>
+        /// <returns></returns>
+        ITextTypeWrapper GetSelectedText(IList<ITextTypeWrapper> textTypeWrapperList);
     }
 }

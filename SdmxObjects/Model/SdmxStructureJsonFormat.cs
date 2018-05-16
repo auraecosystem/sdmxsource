@@ -48,6 +48,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// </summary>
         private readonly SdmxStructureEnumType _requestedStructureType;
 
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxStructureJsonFormat"/> class. 
+        /// </summary>
+        /// <param name="encoding">
+        /// The encoding.
+        /// </param>
+        /// <param name="translator">
+        /// The translator.
+        /// </param>
+        /// /// <param name="structureOutputFormatType">
+        /// The output format type.
+        /// </param>
+        /// <exception cref="System.ArgumentNullException">
+        /// encoding
+        /// or
+        /// translator
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// STRUCTURE_OUTPUT_FORMAT can not be null
+        /// </exception>
+        public SdmxStructureJsonFormat(Encoding encoding, ITranslator translator, StructureOutputFormatEnumType structureOutputFormatType)
+        : this(SdmxStructureEnumType.Any, encoding, translator, structureOutputFormatType)
+        {
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxStructureJsonFormat"/> class. 
         /// </summary>
@@ -60,6 +86,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <param name="translator">
         /// The translator.
         /// </param>
+        /// /// <param name="structureOutputFormatType">
+        /// The output format type.
+        /// </param>
         /// <exception cref="System.ArgumentNullException">
         /// encoding
         /// or
@@ -68,9 +97,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <exception cref="ArgumentException">
         /// STRUCTURE_OUTPUT_FORMAT can not be null
         /// </exception>
-        public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator)
-            : base(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json))
+        public SdmxStructureJsonFormat(SdmxStructureEnumType requestedStructureType, Encoding encoding, ITranslator translator, StructureOutputFormatEnumType structureOutputFormatType)
+            : base(StructureOutputFormat.GetFromEnum(structureOutputFormatType))
         {
+            if (!(structureOutputFormatType == StructureOutputFormatEnumType.Json || structureOutputFormatType == StructureOutputFormatEnumType.JsonV10))
+            {
+                throw new ArgumentException("Output format type must be Json or JsonV10");
+            }
+
             if (encoding == null)
             {
                 throw new ArgumentNullException("encoding");

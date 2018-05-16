@@ -75,6 +75,30 @@ namespace Org.Sdmxsource.Translator
         public CultureInfo SelectedLanguage { get; private set; }
 
         /// <summary>
+        /// Gets the default language.
+        /// </summary>
+        public CultureInfo DefaultLanguage
+        {
+            get { return _defaultLanguage; }
+        }
+
+        /// <summary>
+        /// Get the text Type
+        /// </summary>
+        /// <param name="textTypeWrapperList"></param>
+        /// <returns></returns>
+        public ITextTypeWrapper GetSelectedText(IList<ITextTypeWrapper> textTypeWrapperList)
+        {
+            if (textTypeWrapperList == null)
+            {
+                return null;
+            }
+
+            return textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this.SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
+                            ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
         /// Gets the translation using the selected or default language.
         /// </summary>
         /// <param name="textTypeWrapperList">

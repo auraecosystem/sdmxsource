@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.9.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2018-03-16T21:32:10.6245526+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:OrganisationSchemes>
+      <structure:AgencyScheme id="AGENCIES" urn="urn:sdmx:org.sdmx.infomodel.base.AgencyScheme=ESTAT:AGENCIES(1.0)" agencyID="ESTAT" version="1.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation id="fdsfs">
+            <common:AnnotationTitle>dsfds</common:AnnotationTitle>
+            <common:AnnotationText xml:lang="da">fdfdsfs</common:AnnotationText>
+            <common:AnnotationText xml:lang="lv">fdsfs</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="et">dsfds</common:Name>
+        <common:Name xml:lang="en">SDMX</common:Name>
+        <common:Description xml:lang="en">SDMX</common:Description>
+        <common:Description xml:lang="cs">DFDSF</common:Description>
+        <common:Description xml:lang="sv">FDSFDS</common:Description>
+        <common:Description xml:lang="hr">DSFSDF</common:Description>
+        <structure:Agency id="ESTAT" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.ESTAT">
+          <common:Name xml:lang="en">Eurostat</common:Name>
+          <common:Description xml:lang="en">Statistical office of the European Union</common:Description>
+        </structure:Agency>
+        <structure:Agency id="ECB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.ECB">
+          <common:Name xml:lang="en">European Central Bank</common:Name>
+          <common:Description xml:lang="en">The European Central Bank is the central bank for Europe's single currency, the euro.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="FAO" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.FAO">
+          <common:Name xml:lang="en">Food and Agriculture Organisation</common:Name>
+          <common:Description xml:lang="en">Food and Agriculture Organisation of the United Nations.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="WB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.WB">
+          <common:Name xml:lang="en">World Bank</common:Name>
+          <common:Description xml:lang="en">The World Bank</common:Description>
+        </structure:Agency>
+        <structure:Agency id="OECD" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.OECD">
+          <common:Name xml:lang="en">Organisation for Economic Co-operation and Development</common:Name>
+          <common:Description xml:lang="en">The Organisation for Economic Co-operation and Development (OECD).</common:Description>
+        </structure:Agency>
+        <structure:Agency id="BIS" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.BIS">
+          <common:Name xml:lang="en">Bank for International Settlements</common:Name>
+          <common:Description xml:lang="en">Bank for International Settlements.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="IMF" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.IMF">
+          <common:Name xml:lang="en">International Monetary Fund</common:Name>
+          <common:Description xml:lang="en">International Monetary Fund</common:Description>
+        </structure:Agency>
+        <structure:Agency id="UN" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.UN">
+          <common:Name xml:lang="en">United Nations</common:Name>
+        </structure:Agency>
+        <structure:Agency id="ADS" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.ADS">
+          <common:Name xml:lang="en">ADS agency</common:Name>
+          <common:Description xml:lang="en">description of the agency</common:Description>
+        </structure:Agency>
+        <structure:Agency id="TEST_AGENCY" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.TEST_AGENCY">
+          <common:Name xml:lang="en">Testing</common:Name>
+          <common:Description xml:lang="en">testing...</common:Description>
+        </structure:Agency>
+        <structure:Agency id="STRATOS" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT.STRATOS">
+          <common:Name xml:lang="en">test</common:Name>
+        </structure:Agency>
+      </structure:AgencyScheme>
+      <structure:AgencyScheme id="AGENCIES" urn="urn:sdmx:org.sdmx.infomodel.base.AgencyScheme=SDMX:AGENCIES(1.0)" agencyID="SDMX" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">List of agencies</common:Name>
+        <common:Name xml:lang="fr">Liste des agences</common:Name>
+        <common:Name xml:lang="ar">قائمة الوكالات</common:Name>
+        <structure:Agency id="SDMX" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SDMX">
+          <common:Name xml:lang="en">SDMX</common:Name>
+          <common:Name xml:lang="fr">SDMX</common:Name>
+          <common:Name xml:lang="ar">SDMX</common:Name>
+          <common:Description xml:lang="en">SDMX</common:Description>
+        </structure:Agency>
+        <structure:Agency id="ESTAT" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ESTAT">
+          <common:Name xml:lang="en">Eurostat</common:Name>
+          <common:Name xml:lang="fr">Eurostat</common:Name>
+          <common:Name xml:lang="ar">يوروستات</common:Name>
+          <common:Description xml:lang="en">Statistical office of the European Union</common:Description>
+        </structure:Agency>
+        <structure:Agency id="ECB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=ECB">
+          <common:Name xml:lang="en">European Central Bank</common:Name>
+          <common:Name xml:lang="fr">Banque Centrale Européenne</common:Name>
+          <common:Name xml:lang="ar">البنك المركزي الأوروبي</common:Name>
+          <common:Description xml:lang="en">The European Central Bank is the central bank for Europe's single currency, the euro.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="FAO" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=FAO">
+          <common:Name xml:lang="en">Food and Agriculture Organisation</common:Name>
+          <common:Name xml:lang="fr">Organisation pour l'alimentation et l'agriculture</common:Name>
+          <common:Name xml:lang="ar">منظمة الأغذية والزراعة</common:Name>
+          <common:Description xml:lang="en">Food and Agriculture Organisation of the United Nations.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="WB" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=WB">
+          <common:Name xml:lang="en">World Bank</common:Name>
+          <common:Name xml:lang="fr">Banque mondiale</common:Name>
+          <common:Name xml:lang="ar">بنك عالمي</common:Name>
+          <common:Description xml:lang="en">The World Bank</common:Description>
+        </structure:Agency>
+        <structure:Agency id="OECD" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=OECD">
+          <common:Name xml:lang="en">Organisation for Economic Co-operation and Development</common:Name>
+          <common:Name xml:lang="fr">Organisation de coopération et de développement économiques</common:Name>
+          <common:Name xml:lang="ar">منظمة التعاون والتنمية في الميدان الاقتصادي</common:Name>
+          <common:Description xml:lang="en">The Organisation for Economic Co-operation and Development (OECD).</common:Description>
+        </structure:Agency>
+        <structure:Agency id="BIS" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=BIS">
+          <common:Name xml:lang="en">Bank for International Settlements</common:Name>
+          <common:Name xml:lang="fr">Banque des règlements internationaux</common:Name>
+          <common:Name xml:lang="ar">بنك التسويات الدولية</common:Name>
+          <common:Description xml:lang="en">Bank for International Settlements.</common:Description>
+        </structure:Agency>
+        <structure:Agency id="IMF" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=IMF">
+          <common:Name xml:lang="en">International Monetary Fund</common:Name>
+          <common:Name xml:lang="fr">Fond monétaire international</common:Name>
+          <common:Name xml:lang="ar">صندوق النقد الدولي</common:Name>
+          <common:Description xml:lang="en">International Monetary Fund</common:Description>
+        </structure:Agency>
+        <structure:Agency id="UNSD" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=UNSD">
+          <common:Name xml:lang="en">United Nations</common:Name>
+          <common:Name xml:lang="fr">Les Nations Unies</common:Name>
+          <common:Name xml:lang="ar">الأمم المتحدة</common:Name>
+        </structure:Agency>
+        <structure:Agency id="TN1" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=TN1">
+          <common:Name xml:lang="en">INS Tunisia</common:Name>
+          <common:Name xml:lang="fr">INS Tunisie</common:Name>
+          <common:Name xml:lang="ar">إحصائيات تونس</common:Name>
+        </structure:Agency>
+        <structure:Agency id="MA_3" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=MA_3">
+          <common:Name xml:lang="en">Statistics Rwanda</common:Name>
+          <common:Name xml:lang="fr">Statistiques Rwanda</common:Name>
+        </structure:Agency>
+        <structure:Agency id="SPC" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=SPC">
+          <common:Name xml:lang="en">Pacific Community</common:Name>
+        </structure:Agency>
+        <structure:Agency id="MA_545" urn="urn:sdmx:org.sdmx.infomodel.base.Agency=MA_545">
+          <common:Name xml:lang="en">National Institute of Statistics of Cambodia</common:Name>
+        </structure:Agency>
+      </structure:AgencyScheme>
+    </structure:OrganisationSchemes>
+  </message:Structures>
+</message:Structure>

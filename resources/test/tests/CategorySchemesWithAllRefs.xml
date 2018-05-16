@@ -1,0 +1,1044 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.9.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2018-03-16T22:05:52.1638186+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="IRS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ECB:IRS(1.0)" agencyID="ECB" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Interest rate statistics</common:Name>
+        <common:Name xml:lang="fr">Statistiques sur les taux d'intérêt</common:Name>
+        <common:Name xml:lang="ar">إحصاءات أسعار الفائدة</common:Name>
+        <structure:Structure>
+          <Ref id="ECB_IRS1" version="1.0" agencyID="ECB" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="AGRI_CROPS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:AGRI_CROPS(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Agricultural land by crop type</common:Name>
+        <structure:Structure>
+          <Ref id="AGRI_CROPS" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="AGRI_CROPS_S" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:AGRI_CROPS_S(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Agricultural land by crop type (simplified)</common:Name>
+        <structure:Structure>
+          <Ref id="AGRI_CROPS_S" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="AGRI_CROPS_S2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:AGRI_CROPS_S2(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Agricultural land by crop type (simplified, with data)</common:Name>
+        <structure:Structure>
+          <Ref id="AGRI_CROPS_S" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_GROWTH" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:GDP_GROWTH(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">GDP contribution to the growth rate</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_DSD_GROWTH" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_GROWTH" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:GDP_GROWTH(1.1)" agencyID="MA_3" version="1.1" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">GDP contribution to the growth rate v1.1</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_DSD_GROWTH" version="1.1" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="POVERTY_GAP_RATIO" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:POVERTY_GAP_RATIO(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">1.02 Poverty gap ratio</common:Name>
+        <structure:Structure>
+          <Ref id="POVERTY_GAP_RATIO" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="SG_GEN_PARL" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:SG_GEN_PARL(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">3.03 Seats held by women in national parliament</common:Name>
+        <structure:Structure>
+          <Ref id="SG_GEN_PARL" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="SL_EMP_NAGR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_3:SL_EMP_NAGR(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">3.02 Share of women in wage employment in the non-agricultural sector</common:Name>
+        <structure:Structure>
+          <Ref id="SL_EMP_NAGR" version="1.0" agencyID="MA_3" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="CPI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:CPI(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Consumer Price Index</common:Name>
+        <structure:Structure>
+          <Ref id="CPI" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_STRUCT_CONST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:GDP_STRUCT_CONST(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Structure of GDP at constant prices</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_STRUCTURE_CONST" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_STRUCT_CUR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:GDP_STRUCT_CUR(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Structure of GDP at current prices</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_STRUCTURE_CUR" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="HH_FISH" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:HH_FISH(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Households with fishing activities</common:Name>
+        <structure:Structure>
+          <Ref id="HH_FISH" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="HH_FOREST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:HH_FOREST(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Households with forestry and hunting activities</common:Name>
+        <structure:Structure>
+          <Ref id="HH_FOREST" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="HH_LIVESTOCK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:HH_LIVESTOCK(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Households raising livestock and poultry</common:Name>
+        <structure:Structure>
+          <Ref id="HH_LIVESTOCK" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="KH_VISITORS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:KH_VISITORS(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Cambodian visitor to Cambodia by provinces</common:Name>
+        <structure:Structure>
+          <Ref id="KH_VISITORS" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="MILLED_RICE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:MILLED_RICE(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Milled rice</common:Name>
+        <structure:Structure>
+          <Ref id="MILLED_RICE" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="MILLED_RICE_SUR_DEF" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:MILLED_RICE_SUR_DEF(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Milled rice surplus or deficit</common:Name>
+        <structure:Structure>
+          <Ref id="MILLED_RICE_SUR_DEF" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="MONTHLY_ARRIVALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:MONTHLY_ARRIVALS(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Monthly tourist arrivals</common:Name>
+        <structure:Structure>
+          <Ref id="MONTHLY_ARRIVALS" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="SCHOOL_ATT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=MA_545:SCHOOL_ATT(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Percentage of persons who are currently attending school by education level</common:Name>
+        <structure:Structure>
+          <Ref id="SCHOOL_ATT" version="1.0" agencyID="MA_545" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="AGRIC_OUTLOOK_2011_2020" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:AGRIC_OUTLOOK_2011_2020(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Agricultural Outlook 2011-2020</common:Name>
+        <common:Name xml:lang="fr">Perspectives Agricoles de l’OCDE et de la FAO 2011-2020</common:Name>
+        <common:Description xml:lang="en">Outlook for prices, production, area harvested for selected agricultural products. Data is collected jointly by the Food and Agriculture Organisation (FAO) and the Organisation of Economic Cooperation and Development (OECD). Source OECD (http://stats.oecd.org/)</common:Description>
+        <structure:Structure>
+          <Ref id="HIGH_AGLINK_2011" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="Dataflow_GENERAL_DATASET_3DIM_PUBLIC" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:Dataflow_GENERAL_DATASET_3DIM_PUBLIC(1.3)" agencyID="OECD" version="1.3" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">GENERAL_DATASET_3DIM_PUBLIC</common:Name>
+        <common:Name xml:lang="fr">GENERAL_DATASET_3DIM_PUBLIC</common:Name>
+        <common:Description xml:lang="en">Test dataflow for GENERAL_DATASET_3DIM_PUBLIC</common:Description>
+        <structure:Structure>
+          <Ref id="GENERAL_DATASET_3DIM_PUBLIC" version="1.3" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_CUR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:GDP_CUR(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Gross domestic product (GDP) at current prices</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_CUR" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_CUR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:GDP_CUR(2.0)" agencyID="OECD" version="2.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Gross domestic product (GDP) at current prices</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_CUR" version="2.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_CUR_NEW" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:GDP_CUR_NEW(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Gross domestic product (GDP) at current prices - New DF</common:Name>
+        <structure:Structure>
+          <Ref id="GDP_CUR_NEW" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="GDP_CUR_TEST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:GDP_CUR_TEST(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Gross domestic product (GDP) at current prices</common:Name>
+        <common:Name xml:lang="fr">Produit intérieur brut (PIB) - Prix courants</common:Name>
+        <common:Description xml:lang="en">Gross domestic product (GDP) at current prices description</common:Description>
+        <common:Description xml:lang="fr">Produit intérieur brut (PIB) - Prix courants description</common:Description>
+        <structure:Structure>
+          <Ref id="GDP_CUR_NEW" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="POPULATION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:POPULATION(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Population broken down by country and sex for various indicators.</common:Name>
+        <common:Name xml:lang="fr">Population ventilée par pays et sexe pour différents indicateurs.</common:Name>
+        <common:Description xml:lang="en">Population broken down by country and sex for various indicators.</common:Description>
+        <structure:Structure>
+          <Ref id="POP_FIVE_HIST" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="DF_DkWater" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=SPC:DF_DkWater(1.0)" agencyID="SPC" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Source of drinking water and water apart from drinking water by division, district, village, block and HH Status.</common:Name>
+        <structure:Structure>
+          <Ref id="DSD5_DkWat" version="1.0" agencyID="SPC" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="DF_Ton_pop5" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=SPC:DF_Ton_pop5(1.0)" agencyID="SPC" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Population by sex, 5 years age groups, Block Village District Island and Country</common:Name>
+        <structure:Structure>
+          <Ref id="DSD1_PopAgeSexGeo" version="1.0" agencyID="SPC" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="CPI_DF_T" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TN1:CPI_DF_T(1.0)" agencyID="TN1" version="1.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Consumer Prices Index</common:Name>
+        <common:Name xml:lang="fr">Indice des prix a la consommation familiale</common:Name>
+        <common:Name xml:lang="ar">مؤشر أسعار المستهلك</common:Name>
+        <structure:Structure>
+          <Ref id="DSD_CPI_T" version="1.0" agencyID="TN1" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="DEMO_POP_EST2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TN1:DEMO_POP_EST2(1.0)" agencyID="TN1" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Estimated population on 1st July (with fixed hierarchy in REF_AREA)</common:Name>
+        <common:Name xml:lang="fr">Estimation de la population au 1er juillet</common:Name>
+        <common:Name xml:lang="ar">تقديرات السكان في غرة جويلية</common:Name>
+        <structure:Structure>
+          <Ref id="DEMO_POP_EST2" version="1.0" agencyID="TN1" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="DEMO_POP_INS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TN1:DEMO_POP_INS(1.0)" agencyID="TN1" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Demographic indicators</common:Name>
+        <common:Name xml:lang="fr">Indicateurs démographique</common:Name>
+        <common:Name xml:lang="ar">إنديكاتورس ديموغرافيك</common:Name>
+        <structure:Structure>
+          <Ref id="DEMO_POP_INS" version="1.0" agencyID="TN1" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="HEALTH_INFRA" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TN1:HEALTH_INFRA(1.0)" agencyID="TN1" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="ar">البنية التحتية الصحية للقطاع الخاص</common:Name>
+        <common:Name xml:lang="en">Private sector health infrastructure</common:Name>
+        <common:Name xml:lang="fr">Infrastructure sanitaire du sector prive</common:Name>
+        <structure:Structure>
+          <Ref id="HEALTH_INFRA" version="1.0" agencyID="TN1" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+      <structure:Dataflow id="WDI_POVERTY" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=WB:WDI_POVERTY(1.0)" agencyID="WB" version="1.0" isFinal="true">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation id="SERIES">
+            <common:AnnotationTitle>HCL</common:AnnotationTitle>
+            <common:AnnotationType>
+urn:sdmx:org.sdmx.infomodel.codelist.Hierarchical</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Poverty</common:Name>
+        <common:Description xml:lang="en">Income distribution Poverty rates Source: Wolrd Bank - World Development Indicators (WDI)</common:Description>
+        <structure:Structure>
+          <Ref id="WDI" version="1.0" agencyID="WB" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+    <structure:CategorySchemes>
+      <structure:CategoryScheme id="RW_CS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=MA_3:RW_CS(1.0)" agencyID="MA_3" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Rwanda category scheme</common:Name>
+        <structure:Category id="ECONOMY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ECONOMY">
+          <common:Name xml:lang="en">Economy</common:Name>
+          <structure:Category id="INCOME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ECONOMY.INCOME">
+            <common:Name xml:lang="en">Income</common:Name>
+          </structure:Category>
+          <structure:Category id="EMPLOYMENT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ECONOMY.EMPLOYMENT">
+            <common:Name xml:lang="en">Employment</common:Name>
+          </structure:Category>
+          <structure:Category id="DEBT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ECONOMY.DEBT">
+            <common:Name xml:lang="en">Debt</common:Name>
+          </structure:Category>
+          <structure:Category id="GDP" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ECONOMY.GDP">
+            <common:Name xml:lang="en">GDP</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="NUTRITION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).NUTRITION">
+          <common:Name xml:lang="en">Nutrition</common:Name>
+          <structure:Category id="MALNUTRITION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).NUTRITION.MALNUTRITION">
+            <common:Name xml:lang="en">Malnutrition</common:Name>
+          </structure:Category>
+          <structure:Category id="NUTRITION_OF_CHILDREN_ADULTS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).NUTRITION.NUTRITION_OF_CHILDREN_ADULTS">
+            <common:Name xml:lang="en">Nutrition of Children and Adults</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="EDUCATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).EDUCATION">
+          <common:Name xml:lang="en">Education</common:Name>
+          <structure:Category id="LITERACY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).EDUCATION.LITERACY">
+            <common:Name xml:lang="en">Literacy</common:Name>
+          </structure:Category>
+          <structure:Category id="PRIMARY_EDUCATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).EDUCATION.PRIMARY_EDUCATION">
+            <common:Name xml:lang="en">Primary Education</common:Name>
+          </structure:Category>
+          <structure:Category id="EDUCATION_ATTAINMENT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).EDUCATION.EDUCATION_ATTAINMENT">
+            <common:Name xml:lang="en">Education attainment</common:Name>
+          </structure:Category>
+          <structure:Category id="SECONDARY_EDUCATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).EDUCATION.SECONDARY_EDUCATION">
+            <common:Name xml:lang="en">Secondary Education</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="WOMEN" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).WOMEN">
+          <common:Name xml:lang="en">Women</common:Name>
+          <structure:Category id="EMPOWERMENT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).WOMEN.EMPOWERMENT">
+            <common:Name xml:lang="en">Empowerment</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="ENVIRONMENT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT">
+          <common:Name xml:lang="en">Environment</common:Name>
+          <structure:Category id="POLLUTION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT.POLLUTION">
+            <common:Name xml:lang="en">Pollution</common:Name>
+          </structure:Category>
+          <structure:Category id="ENVIRONMENT_RESOURCE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT.ENVIRONMENT_RESOURCE">
+            <common:Name xml:lang="en">Environmental Resources</common:Name>
+          </structure:Category>
+          <structure:Category id="WATER" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT.WATER">
+            <common:Name xml:lang="en">Water</common:Name>
+          </structure:Category>
+          <structure:Category id="SANITATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT.SANITATION">
+            <common:Name xml:lang="en">Sanitation</common:Name>
+          </structure:Category>
+          <structure:Category id="ENERGY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).ENVIRONMENT.ENERGY">
+            <common:Name xml:lang="en">Energy</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="INFORMATION_COMMUNICATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).INFORMATION_COMMUNICATION">
+          <common:Name xml:lang="en">Information and Communication</common:Name>
+          <structure:Category id="TELEPHONE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).INFORMATION_COMMUNICATION.TELEPHONE">
+            <common:Name xml:lang="en">Telephones</common:Name>
+          </structure:Category>
+          <structure:Category id="INTERNET" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).INFORMATION_COMMUNICATION.INTERNET">
+            <common:Name xml:lang="en">Internet</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="HEALTH" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH">
+          <common:Name xml:lang="en">Health</common:Name>
+          <structure:Category id="MATERNAL_SURVIVAL" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.MATERNAL_SURVIVAL">
+            <common:Name xml:lang="en">Maternal Survival</common:Name>
+          </structure:Category>
+          <structure:Category id="IMMUNIZATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.IMMUNIZATION">
+            <common:Name xml:lang="en">Immunization</common:Name>
+          </structure:Category>
+          <structure:Category id="MALARIA" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.MALARIA">
+            <common:Name xml:lang="en">Malaria</common:Name>
+          </structure:Category>
+          <structure:Category id="HIVAIDS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.HIVAIDS">
+            <common:Name xml:lang="en">HIV/AIDS</common:Name>
+          </structure:Category>
+          <structure:Category id="SAFE_MOTHERHOOD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.SAFE_MOTHERHOOD">
+            <common:Name xml:lang="en">Safe Motherhood</common:Name>
+          </structure:Category>
+          <structure:Category id="CHILD_SURVIVAL" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.CHILD_SURVIVAL">
+            <common:Name xml:lang="en">Child Survival</common:Name>
+          </structure:Category>
+          <structure:Category id="DIARRHEA" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.DIARRHEA">
+            <common:Name xml:lang="en">Diarrhea</common:Name>
+          </structure:Category>
+          <structure:Category id="POPULATION_SURVIVAL" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.POPULATION_SURVIVAL">
+            <common:Name xml:lang="en">Population Survival</common:Name>
+          </structure:Category>
+          <structure:Category id="FERTILITY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.FERTILITY">
+            <common:Name xml:lang="en">Fertility</common:Name>
+          </structure:Category>
+          <structure:Category id="SANITATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).HEALTH.SANITATION">
+            <common:Name xml:lang="en">Sanitation</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="DEMOGRAPHY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).DEMOGRAPHY">
+          <common:Name xml:lang="en">Demography</common:Name>
+          <structure:Category id="POPULATION" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).DEMOGRAPHY.POPULATION">
+            <common:Name xml:lang="en">Population</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="AGRICULTURE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).AGRICULTURE">
+          <common:Name xml:lang="en">Agriculture</common:Name>
+          <structure:Category id="LAND_USE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).AGRICULTURE.LAND_USE">
+            <common:Name xml:lang="en">Land Use</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="INFRASTRUCTURE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).INFRASTRUCTURE">
+          <common:Name xml:lang="en">Infrastructure</common:Name>
+          <structure:Category id="WATER_AND_ENERGY" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_3:RW_CS(1.0).INFRASTRUCTURE.WATER_AND_ENERGY">
+            <common:Name xml:lang="en">Water and Energy</common:Name>
+          </structure:Category>
+        </structure:Category>
+      </structure:CategoryScheme>
+      <structure:CategoryScheme id="CAM_CAT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=MA_545:CAM_CAT(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Category scheme for National Institute of Statistics of Cambodia</common:Name>
+        <structure:Category id="AGRI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).AGRI">
+          <common:Name xml:lang="en">Agriculture</common:Name>
+          <structure:Category id="YIELD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).AGRI.YIELD">
+            <common:Name xml:lang="en">Yield</common:Name>
+          </structure:Category>
+          <structure:Category id="LIVESTOCK" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).AGRI.LIVESTOCK">
+            <common:Name xml:lang="en">Livestock</common:Name>
+          </structure:Category>
+          <structure:Category id="FOREST" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).AGRI.FOREST">
+            <common:Name xml:lang="en">Forestry</common:Name>
+          </structure:Category>
+          <structure:Category id="FISH" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).AGRI.FISH">
+            <common:Name xml:lang="en">Fisheries</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="DEMO" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).DEMO">
+          <common:Name xml:lang="en">Demography</common:Name>
+        </structure:Category>
+        <structure:Category id="ECO" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).ECO">
+          <common:Name xml:lang="en">Economy</common:Name>
+          <structure:Category id="GDP" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).ECO.GDP">
+            <common:Name xml:lang="en">GDP</common:Name>
+          </structure:Category>
+          <structure:Category id="CPI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).ECO.CPI">
+            <common:Name xml:lang="en">Consumer Price Index</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="EDU" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).EDU">
+          <common:Name xml:lang="en">Education</common:Name>
+          <structure:Category id="EDU_CHAR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).EDU.EDU_CHAR">
+            <common:Name xml:lang="en">Educational Characteristic</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="EMP" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).EMP">
+          <common:Name xml:lang="en">Employment</common:Name>
+        </structure:Category>
+        <structure:Category id="ENV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).ENV">
+          <common:Name xml:lang="en">Environment</common:Name>
+        </structure:Category>
+        <structure:Category id="GENDER" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).GENDER">
+          <common:Name xml:lang="en">Gender</common:Name>
+        </structure:Category>
+        <structure:Category id="GOV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).GOV">
+          <common:Name xml:lang="en">Governance</common:Name>
+        </structure:Category>
+        <structure:Category id="HEALTH_NUT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).HEALTH_NUT">
+          <common:Name xml:lang="en">Health and Nutrition</common:Name>
+        </structure:Category>
+        <structure:Category id="IDPOOR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).IDPOOR">
+          <common:Name xml:lang="en">IDPoor</common:Name>
+        </structure:Category>
+        <structure:Category id="INFRA" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).INFRA">
+          <common:Name xml:lang="en">Infrastructure</common:Name>
+        </structure:Category>
+        <structure:Category id="SOC" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).SOC">
+          <common:Name xml:lang="en">Social</common:Name>
+        </structure:Category>
+        <structure:Category id="TOURISM" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).TOURISM">
+          <common:Name xml:lang="en">Tourism</common:Name>
+          <structure:Category id="VISIT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=MA_545:CAM_CAT(1.0).TOURISM.VISIT">
+            <common:Name xml:lang="en">Visitor</common:Name>
+          </structure:Category>
+        </structure:Category>
+      </structure:CategoryScheme>
+      <structure:CategoryScheme id="OECDCS1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=OECD:OECDCS1(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Dissemination category scheme</common:Name>
+        <common:Name xml:lang="fr">FR_Dissemination category scheme</common:Name>
+        <common:Name xml:lang="ar">AR_Dissemination category scheme</common:Name>
+        <structure:Category id="AGRI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).AGRI">
+          <common:Name xml:lang="en">Agriculture and fisheries</common:Name>
+          <common:Name xml:lang="fr">Agriculture et pêche</common:Name>
+          <common:Name xml:lang="ar">الزراعة ومصايد الأسماك</common:Name>
+        </structure:Category>
+        <structure:Category id="DEMO" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).DEMO">
+          <common:Name xml:lang="en">Demography and population</common:Name>
+          <common:Name xml:lang="fr">Démographie et population</common:Name>
+          <common:Name xml:lang="ar">الديموغرافيا والسكان</common:Name>
+          <structure:Category id="DEMO1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).DEMO.DEMO1">
+            <common:Name xml:lang="en">Deaths, births and marriages</common:Name>
+            <common:Name xml:lang="fr">Décès, naissances et mariages</common:Name>
+            <common:Name xml:lang="ar">الوفيات والولادات والزواج</common:Name>
+          </structure:Category>
+          <structure:Category id="DEMO2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).DEMO.DEMO2">
+            <common:Name xml:lang="en">Population</common:Name>
+            <common:Name xml:lang="fr">Population</common:Name>
+            <common:Name xml:lang="ar">السكان</common:Name>
+          </structure:Category>
+        </structure:Category>
+        <structure:Category id="ECO" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).ECO">
+          <common:Name xml:lang="en">Economy and finance</common:Name>
+          <common:Name xml:lang="fr">Économie et finance</common:Name>
+          <common:Name xml:lang="ar">الاقتصاد والمالية</common:Name>
+        </structure:Category>
+        <structure:Category id="ENV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).ENV">
+          <common:Name xml:lang="en">Environment and energy</common:Name>
+          <common:Name xml:lang="fr">Environnement et énergie</common:Name>
+          <common:Name xml:lang="ar">البيئة والطاقة</common:Name>
+        </structure:Category>
+        <structure:Category id="IND_TOUR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).IND_TOUR">
+          <common:Name xml:lang="en">Industry and tourism</common:Name>
+          <common:Name xml:lang="fr">Industrie et tourisme</common:Name>
+          <common:Name xml:lang="ar">الصناعة والسياحة</common:Name>
+        </structure:Category>
+        <structure:Category id="INT_TRADE" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).INT_TRADE">
+          <common:Name xml:lang="en">International trade</common:Name>
+          <common:Name xml:lang="fr">Échange international</common:Name>
+          <common:Name xml:lang="ar">التجارة العالمية</common:Name>
+        </structure:Category>
+        <structure:Category id="LAB" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).LAB">
+          <common:Name xml:lang="en">Labour and income</common:Name>
+          <common:Name xml:lang="fr">Travail et revenu</common:Name>
+          <common:Name xml:lang="ar">العمل والدخل</common:Name>
+        </structure:Category>
+        <structure:Category id="SCI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).SCI">
+          <common:Name xml:lang="en">Science, technology, digital society</common:Name>
+          <common:Name xml:lang="fr">Science, technologie, société numérique</common:Name>
+          <common:Name xml:lang="ar">العلوم والتكنولوجيا والعالم الدجتلي</common:Name>
+        </structure:Category>
+        <structure:Category id="SOC" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).SOC">
+          <common:Name xml:lang="en">Social conditions</common:Name>
+          <common:Name xml:lang="fr">Conditions sociales</common:Name>
+          <common:Name xml:lang="ar">الحالات الإجتماعية</common:Name>
+        </structure:Category>
+        <structure:Category id="TRAN" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:OECDCS1(1.0).TRAN">
+          <common:Name xml:lang="en">Transport</common:Name>
+          <common:Name xml:lang="fr">Transport</common:Name>
+          <common:Name xml:lang="ar">وسائل النقل</common:Name>
+        </structure:Category>
+      </structure:CategoryScheme>
+      <structure:CategoryScheme id="TESTAUT_CS1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=OECD:TESTAUT_CS1(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Test Automation category scheme</common:Name>
+        <common:Name xml:lang="fr">FR Test automation category scheme</common:Name>
+        <structure:Category id="TESTAUT_CAT1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:TESTAUT_CS1(1.0).TESTAUT_CAT1">
+          <common:Name xml:lang="en">Test Automation Category 1</common:Name>
+          <common:Name xml:lang="fr">FR Test Automation Category 1</common:Name>
+        </structure:Category>
+        <structure:Category id="TESTAUT_CAT2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:TESTAUT_CS1(1.0).TESTAUT_CAT2">
+          <common:Name xml:lang="en">Test Automation Category 2</common:Name>
+          <common:Name xml:lang="fr">FR Test Automation Category 2</common:Name>
+          <structure:Category id="TESTAUT_CAT3" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:TESTAUT_CS1(1.0).TESTAUT_CAT2.TESTAUT_CAT3">
+            <common:Name xml:lang="en">Test Automation Category 3</common:Name>
+            <common:Name xml:lang="fr">FR Test Automation Category 3</common:Name>
+          </structure:Category>
+          <structure:Category id="TESTAUT_CAT4" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=OECD:TESTAUT_CS1(1.0).TESTAUT_CAT2.TESTAUT_CAT4">
+            <common:Name xml:lang="en">Test Automation Category 4</common:Name>
+            <common:Name xml:lang="fr">FR Test Automation Category 4</common:Name>
+          </structure:Category>
+        </structure:Category>
+      </structure:CategoryScheme>
+    </structure:CategorySchemes>
+    <structure:Categorisations>
+      <structure:Categorisation id="CAT1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ECB:CAT1(1.0)" agencyID="ECB" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOWECB:IRS(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="IRS" version="1.0" agencyID="ECB" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CAT_DEMO_POP2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=INS:CAT_DEMO_POP2(1.0)" agencyID="INS" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOW INS:DEMO_POP_INS(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="DEMO_POP_INS" version="1.0" agencyID="TN1" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="DEMO.DEMO2" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CROPS_CAT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:CROPS_CAT(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Crops dataflow categorisation</common:Name>
+        <structure:Source>
+          <Ref id="AGRI_CROPS" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CROPS_CAT2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:CROPS_CAT2(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Crops dataflow categorisation v2</common:Name>
+        <structure:Source>
+          <Ref id="AGRI_CROPS_S" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CROPS_CAT2s" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:CROPS_CAT2s(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Crops dataflow categorisation v2</common:Name>
+        <structure:Source>
+          <Ref id="AGRI_CROPS_S2" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CROPS_CAT_nr2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:CROPS_CAT_nr2(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Crops dataflow categorisation nr 2</common:Name>
+        <structure:Source>
+          <Ref id="AGRI_CROPS" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_GROWTH_CAT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:GDP_GROWTH_CAT(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP growth dataflow categorisation 2</common:Name>
+        <structure:Source>
+          <Ref id="GDP_GROWTH" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_GROWTH_CAT1_1" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:GDP_GROWTH_CAT1_1(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP growth dataflow categorisation for v 1.1</common:Name>
+        <structure:Source>
+          <Ref id="GDP_GROWTH" version="1.1" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="POVERTY_GAP_RATIO" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:POVERTY_GAP_RATIO(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP growth dataflow categorisation for v 1.1</common:Name>
+        <structure:Source>
+          <Ref id="POVERTY_GAP_RATIO" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="SG_GEN_PARL" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:SG_GEN_PARL(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">3.03 Seats held by women in national parliament</common:Name>
+        <structure:Source>
+          <Ref id="SG_GEN_PARL" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="SOC" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="SL_EMP_NAGR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_3:SL_EMP_NAGR(1.0)" agencyID="MA_3" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">3.02 Share of women in wage employment in the non-agricultural sector</common:Name>
+        <structure:Source>
+          <Ref id="SL_EMP_NAGR" version="1.0" agencyID="MA_3" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="SOC" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CPI@MA_545@10@CAM_CAT@10@CPI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:CPI@MA_545@10@CAM_CAT@10@CPI(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">CPI@MA_545@10@CAM_CAT@10@CPI</common:Name>
+        <structure:Source>
+          <Ref id="CPI" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO.CPI" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_STRUCT_CONST@MA_545@10@CAM_CAT@10@GDP" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:GDP_STRUCT_CONST@MA_545@10@CAM_CAT@10@GDP(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP_STRUCT_CONST@MA_545@10@CAM_CAT@10@GDP</common:Name>
+        <structure:Source>
+          <Ref id="GDP_STRUCT_CONST" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO.GDP" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_STRUCT_CUR@MA_545@10@CAM_CAT@10@GDP" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:GDP_STRUCT_CUR@MA_545@10@CAM_CAT@10@GDP(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP_STRUCT_CUR@MA_545@10@CAM_CAT@10@GDP</common:Name>
+        <structure:Source>
+          <Ref id="GDP_STRUCT_CUR" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO.GDP" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="HH_FISH@MA_545@10@CAM_CAT@10@FISH" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:HH_FISH@MA_545@10@CAM_CAT@10@FISH(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">HH_FISH@MA_545@10@CAM_CAT@10@FISH</common:Name>
+        <structure:Source>
+          <Ref id="HH_FISH" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI.FISH" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="HH_FOREST@MA_545@10@CAM_CAT@10@FOREST" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:HH_FOREST@MA_545@10@CAM_CAT@10@FOREST(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">HH_FOREST@MA_545@10@CAM_CAT@10@FOREST</common:Name>
+        <structure:Source>
+          <Ref id="HH_FOREST" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI.FOREST" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="HH_LIVESTOCK@MA_545@10@CAM_CAT@10@LIVESTOCK" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:HH_LIVESTOCK@MA_545@10@CAM_CAT@10@LIVESTOCK(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">HH_LIVESTOCK@MA_545@10@CAM_CAT@10@LIVESTOCK</common:Name>
+        <structure:Source>
+          <Ref id="HH_LIVESTOCK" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI.LIVESTOCK" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="KH_VISITORS@MA_545@10@CAM_CAT@10@VISIT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:KH_VISITORS@MA_545@10@CAM_CAT@10@VISIT(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">KH_VISITORS@MA_545@10@CAM_CAT@10@VISIT</common:Name>
+        <structure:Source>
+          <Ref id="KH_VISITORS" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="TOURISM.VISIT" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="MILLED_RICE@MA_545@10@CAM_CAT@10@YIELD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:MILLED_RICE@MA_545@10@CAM_CAT@10@YIELD(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">MILLED_RICE@MA_545@10@CAM_CAT@10@YIELD</common:Name>
+        <structure:Source>
+          <Ref id="MILLED_RICE" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI.YIELD" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="MILLED_RICE_SUR_DEF@MA_545@10@CAM_CAT@10@YIELD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:MILLED_RICE_SUR_DEF@MA_545@10@CAM_CAT@10@YIELD(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">MILLED_RICE_SUR_DEF@MA_545@10@CAM_CAT@10@YIELD</common:Name>
+        <structure:Source>
+          <Ref id="MILLED_RICE_SUR_DEF" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI.YIELD" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="MONTHLY_ARRIVALS@MA_545@10@CAM_CAT@10@VISIT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:MONTHLY_ARRIVALS@MA_545@10@CAM_CAT@10@VISIT(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">MONTHLY_ARRIVALS@MA_545@10@CAM_CAT@10@VISIT</common:Name>
+        <structure:Source>
+          <Ref id="MONTHLY_ARRIVALS" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="TOURISM.VISIT" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="SCHOOL_ATT@MA_545@10@CAM_CAT@10@EDU_CHAR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=MA_545:SCHOOL_ATT@MA_545@10@CAM_CAT@10@EDU_CHAR(1.0)" agencyID="MA_545" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">SCHOOL_ATT@MA_545@10@CAM_CAT@10@EDU_CHAR</common:Name>
+        <structure:Source>
+          <Ref id="SCHOOL_ATT" version="1.0" agencyID="MA_545" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="EDU.EDU_CHAR" maintainableParentID="CAM_CAT" maintainableParentVersion="1.0" agencyID="MA_545" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="AFB7894F-2BBF-88F9-D83A-81203798D83B" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:AFB7894F-2BBF-88F9-D83A-81203798D83B(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOWOECD:POPULATION(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="POPULATION" version="1.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="DEMO.DEMO2" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CAT2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:CAT2(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOW OECD:AGRIC_OUTLOOK(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="AGRIC_OUTLOOK_2011_2020" version="1.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="AGRI" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_CUR" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:GDP_CUR(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation of Gross domestic product (GDP) at current prices</common:Name>
+        <structure:Source>
+          <Ref id="GDP_CUR" version="1.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_CUR2" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:GDP_CUR2(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation of Gross domestic product (GDP) at current prices</common:Name>
+        <structure:Source>
+          <Ref id="GDP_CUR" version="2.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_CUR3" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:GDP_CUR3(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation of Gross domestic product (GDP) at current prices</common:Name>
+        <structure:Source>
+          <Ref id="GDP_CUR_NEW" version="1.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="GDP_CUR_TEST" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:GDP_CUR_TEST(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">GDP ategorisation</common:Name>
+        <structure:Source>
+          <Ref id="GDP_CUR_TEST" version="1.0" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="TESTAUT_CAT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=OECD:TESTAUT_CAT(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Crops dataflow categorisation</common:Name>
+        <structure:Source>
+          <Ref id="Dataflow_GENERAL_DATASET_3DIM_PUBLIC" version="1.3" agencyID="OECD" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="TESTAUT_CAT1" maintainableParentID="TESTAUT_CS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="15fc272a-66e7-53c1-22f0-273a6420cfa6" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=SPC:15fc272a-66e7-53c1-22f0-273a6420cfa6(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation of Dataflow 'SPC:DF_Ton_pop5(1.0)'</common:Name>
+        <structure:Source>
+          <Ref id="DF_Ton_pop5" version="1.0" agencyID="SPC" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="DEMO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="cc4a204d-bbc3-3cda-dbef-968c4fad9b4a" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=SPC:cc4a204d-bbc3-3cda-dbef-968c4fad9b4a(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Categorisation of Dataflow 'SPC:DF_DkWater(1.0)'</common:Name>
+        <structure:Source>
+          <Ref id="DF_DkWater" version="1.0" agencyID="SPC" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="SOC" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CAT_DEMO_POP4" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=TN1:CAT_DEMO_POP4(1.0)" agencyID="TN1" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOW INS:DEMO_POP_EST2(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="DEMO_POP_EST2" version="1.0" agencyID="TN1" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="DEMO.DEMO2" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="CPI_CAT3" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=TN1:CPI_CAT3(1.0)" agencyID="TN1" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">CPI categorisation</common:Name>
+        <structure:Source>
+          <Ref id="CPI_DF_T" version="1.0" agencyID="TN1" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="HEALTH_INFRA_CAT" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=TN1:HEALTH_INFRA_CAT(1.0)" agencyID="TN1" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Health infrastructure categorisation</common:Name>
+        <structure:Source>
+          <Ref id="HEALTH_INFRA" version="1.0" agencyID="TN1" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="SOC" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+      <structure:Categorisation id="0CEE58C8-50E7-419C-807A-4E9D9AC86F5F" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=WB:0CEE58C8-50E7-419C-807A-4E9D9AC86F5F(1.0)" agencyID="WB" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Categorise: DATAFLOWWB:WDI_POVERTY(1.0)</common:Name>
+        <structure:Source>
+          <Ref id="WDI_POVERTY" version="1.0" agencyID="WB" package="datastructure" class="Dataflow" />
+        </structure:Source>
+        <structure:Target>
+          <Ref id="ECO" maintainableParentID="OECDCS1" maintainableParentVersion="1.0" agencyID="OECD" package="categoryscheme" class="Category" />
+        </structure:Target>
+      </structure:Categorisation>
+    </structure:Categorisations>
+  </message:Structures>
+</message:Structure>
