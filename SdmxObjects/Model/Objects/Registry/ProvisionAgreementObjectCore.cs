@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                this.Validate(provisionAgreementMutable.Stub);
             }
             catch (SdmxSemmanticException e)
             {
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                this.Validate(false);
             }
             catch (SdmxSemmanticException e)
             {
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate();
+                this.Validate(false);
             }
             catch (SdmxSemmanticException e)
             {
@@ -438,23 +438,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The validate.
         /// </summary>
+        /// <param name="isStub"></param>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        private void Validate()
+        private void Validate(bool isStub)
         {
-            if (this._dataproviderRef == null)
+            if (!isStub)
             {
-                throw new SdmxSemmanticException("Provision Agreement missing reference to a data provider");
-            }
+                if (this._dataproviderRef == null)
+                {
+                    throw new SdmxSemmanticException("Provision Agreement missing reference to a data provider");
+                }
 
-            if (!this._dataproviderRef.MaintainableReference.Version.Equals(DataProviderScheme.FixedVersion))
-            {
-                throw new SdmxSemmanticException(
-                    "Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
-            }
+                if (!this._dataproviderRef.MaintainableReference.Version.Equals(DataProviderScheme.FixedVersion))
+                {
+                    throw new SdmxSemmanticException(
+                        "Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
+                }
 
-            if (this._structureUseage == null)
-            {
-                throw new SdmxSemmanticException("Provision Agreement missing reference to a data/metadata flows");
+                if (this._structureUseage == null)
+                {
+                    throw new SdmxSemmanticException(
+                        "Provision Agreement missing reference to a data/metadata flows");
+                }
             }
 
             base.ValidateAgencyId();
