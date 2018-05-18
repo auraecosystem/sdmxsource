@@ -63,6 +63,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestCrossDataReader.cs" />
     <Compile Include="TestDataReaderEngine.cs" />
+    <Compile Include="TestJsonV10DataWriters.cs" />
     <Compile Include="TestDataWriters.cs" />
     <Compile Include="TimeRangeInDataTest.cs" />
   </ItemGroup>
