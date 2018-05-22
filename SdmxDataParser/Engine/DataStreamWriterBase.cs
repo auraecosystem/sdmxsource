@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataStreamWriterBase.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -379,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this._keyFamilyBean.Version, 
                     GetDataFormat(this.DataFormatType));
             }
-            else
+            else if(this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 // TODO explict measure possibly in a different implementation ?
                 this._namespace = string.Format(
@@ -387,6 +387,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "{0}:ObsLevelDim:{1}", 
                     this._keyFamilyBean.Urn, 
                     this.DimensionAtObservation);
+            }
+            else
+            {
+                this.Namespace = this._keyFamilyBean.Urn + ":compact";
             }
 
             return new NamespacePrefixPair(this._namespace, this._namespacePrefix);

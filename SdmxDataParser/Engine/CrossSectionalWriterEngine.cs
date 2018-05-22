@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     The SDMX Version.
         /// </param>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion)
-            : this(writer, sdmxVersion, true)
+            : this(writer, sdmxVersion, false)
         {
         }
 
