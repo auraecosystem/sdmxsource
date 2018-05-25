@@ -304,14 +304,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
-            if (isTime)
-            {
-                this.JsonGenerator.WriteStringField("role", "time");
-            }
-            else
-            {
-                this.JsonGenerator.WriteNullField("role");
-            }
+
+            this.JsonGenerator.WriteArrayFieldStart("roles");
+            this.JsonGenerator.WriteString(component.ConceptRef.FullId); // Todo: to check!
+            this.JsonGenerator.WriteEndArray();
 
             _log.Debug("[values]");
             this.JsonGenerator.WriteArrayFieldStart("values");

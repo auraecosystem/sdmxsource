@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.JsonGenerator.WriteEnd();
 
                 if (this.CurrentPosition == DataPosition.SeriesKey || this.CurrentPosition == DataPosition.SeriesKeyAttribute || this.CurrentPosition == DataPosition.Observation
-                    || this.CurrentPosition == DataPosition.ObservationAttribute)
+                    || this.CurrentPosition == DataPosition.ObservationAttribute || this.CurrentPosition == DataPosition.Dataset)
                 {
                     this.JsonGenerator.WriteEnd();
 

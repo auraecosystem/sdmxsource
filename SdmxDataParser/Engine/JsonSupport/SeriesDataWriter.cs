@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SeriesDataWriter.cs" company="EUROSTAT">
 //   Date Created : 2016-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -303,14 +303,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
-            if (isTime)
-            {
-                this.JsonGenerator.WriteStringField("role", "time");
-            }
-            else
-            {
-                this.JsonGenerator.WriteNullField("role");
-            }
+
+            this.JsonGenerator.WriteStringField("role", component.ConceptRef.FullId); //Todo: to check!
 
             _log.Debug("[values]");
             this.JsonGenerator.WriteArrayFieldStart("values");

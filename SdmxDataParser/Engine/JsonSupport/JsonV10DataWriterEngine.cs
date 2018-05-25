@@ -24,6 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
+    using System.Collections.Generic;
     using System.IO;
     using System.Text;
 
@@ -157,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="dataflow">
         /// The dataflow.
         /// </param>
-        /// <param name="dataStructure">
+        /// <param name="dsd">
         /// The data structure.
         /// </param>
         /// <param name="header">
@@ -166,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="annotations">
         /// The annotations.
         /// </param>
-        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
+        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             if (!this._headerWritten)
             {
@@ -201,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this._jsonGenerator.WriteEndObject();
             }
 
-            this._internalWriter.StartDataset(dataflow, dataStructure, header, annotations);
+            this._internalWriter.StartDataset(dataflow, dsd, header, annotations);
         }
 
         /// <summary>
@@ -379,6 +380,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             string senderId = "unknown";
             string senderName = "unknown";
+            IList<ITextTypeWrapper> textTypeWrapper = null;
 
             if (partyObject != null)
             {
@@ -386,12 +388,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (ObjectUtil.ValidCollection(partyObject.Name))
                 {
-                    senderName = this._internalWriter.Translator.GetTranslation(partyObject.Name);
+                    textTypeWrapper = partyObject.Name;
                 }
             }
-
+                
             this._jsonGenerator.WriteStringField("id", senderId);
-            this._jsonGenerator.WriteStringField("name", senderName);
+
+            if(textTypeWrapper != null)
+            {
+                this._internalWriter.WriteLocalizedText("name", textTypeWrapper);
+            }
+            else
+            {
+                this._internalWriter.WriteLocalizedText("name", senderName);
+            }
         }
 
         /// <summary>
@@ -418,9 +428,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("{meta}");
             this._jsonGenerator.WriteObjectFieldStart("meta");
+            this._jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV10);
             this._jsonGenerator.WriteStringField("id", id);
             this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
             this._jsonGenerator.WriteBooleanField("test", isTest);
+            
+            _jsonGenerator.WriteArrayFieldStart("content-languages");
+
+            _jsonGenerator.WriteString(this._translator.SelectedLanguage.TwoLetterISOLanguageName);
+
+            if (this._translator.DefaultLanguage.TwoLetterISOLanguageName != this._translator.SelectedLanguage.TwoLetterISOLanguageName)
+            {
+                _jsonGenerator.WriteString(this._translator.DefaultLanguage.TwoLetterISOLanguageName);
+            }
+            _jsonGenerator.WriteEndArray();
 
             this.WriteSender();
             this.WriteReceiver();

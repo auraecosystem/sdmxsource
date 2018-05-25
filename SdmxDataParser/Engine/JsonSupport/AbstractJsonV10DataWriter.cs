@@ -48,6 +48,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
@@ -170,13 +171,63 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
 
-            if (isTime)
+            this.JsonGenerator.WriteArrayFieldStart("roles");
+            this.JsonGenerator.WriteString(component.Concept.Id);
+            this.JsonGenerator.WriteEndArray();
+
+            var attribute = component as IAttributeSuperObject;
+
+            if (attribute != null)
             {
-                this.JsonGenerator.WriteStringField("role", "time");
-            }
-            else
-            {
-                this.JsonGenerator.WriteNullField("role");
+                this.JsonGenerator.WriteObjectFieldStart("relationship");
+                
+
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DataSet)
+                {
+                    this.JsonGenerator.WriteObjectFieldStart("none");
+                    this.JsonGenerator.WriteEndObject();
+                }
+                else if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
+                {
+                    this.JsonGenerator.WriteArrayFieldStart("dimensions");
+
+                    foreach (var dimension in attribute.DimensionReferences)
+                    {
+                        this.JsonGenerator.WriteString(dimension);
+                    }
+
+                    this.JsonGenerator.WriteEndArray();
+                }
+                else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
+                {                    
+                    var dsd = attribute.BuiltFrom.IdentifiableParent.IdentifiableParent as IDataStructureObject;
+
+                    if (dsd == null)
+                    {
+                        throw new ArgumentException($"Missing DSD of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
+                    }
+                    var group = dsd.Groups.FirstOrDefault(g => g.Id.Equals(attribute.AttachmentGroup, StringComparison.InvariantCultureIgnoreCase));
+
+                    if (group == null)
+                    {
+                        throw new ArgumentException($"Missing Group ({attribute.AttachmentGroup}) of attribute {attribute.BuiltFrom.GetFullIdPath(true)}");
+                    }
+
+                    this.JsonGenerator.WriteArrayFieldStart("dimensions");
+
+                    foreach (var dimension in group.DimensionRefs)
+                    {
+                        this.JsonGenerator.WriteString(dimension);
+                    }
+
+                    this.JsonGenerator.WriteEndArray();
+                }
+                else if (attribute.AttachmentLevel == AttributeAttachmentLevel.Observation)
+                {
+                    this.JsonGenerator.WriteStringField("primaryMeasure", attribute.PrimaryMeasureReference);
+                }
+
+                this.JsonGenerator.WriteEndObject();
             }
 
             _log.Debug("[values]");
@@ -403,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         /// <param name="propertyName"></param>
         /// <param name="textTypeWrapper"></param>
-        protected void WriteLocalizedText(string propertyName, IList<ITextTypeWrapper> textTypeWrapper)
+        public void WriteLocalizedText(string propertyName, IList<ITextTypeWrapper> textTypeWrapper)
         {
             if (textTypeWrapper != null && propertyName != null && textTypeWrapper.Count > 0)
             {
@@ -418,13 +469,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-
         /// <summary>
         /// Write a localized Text
         /// </summary>
         /// <param name="propertyName"></param>
         /// <param name="texts"></param>
-        protected void WriteLocalizedText(string propertyName, IDictionary<CultureInfo, string> texts)
+        public void WriteLocalizedText(string propertyName, IDictionary<CultureInfo, string> texts)
         {
             if (texts != null && propertyName != null && texts.Count > 0)
             {
@@ -444,7 +494,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         /// <param name="propertyName"></param>
         /// <param name="text"></param>
-        protected void WriteLocalizedText(string propertyName, string text)
+        public void WriteLocalizedText(string propertyName, string text)
         {
             this.JsonGenerator.WriteObjectFieldStart(propertyName);
             this.JsonGenerator.WriteStringField(this.Translator.DefaultLanguage.TwoLetterISOLanguageName, text);
