@@ -328,24 +328,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             var dict = new Dictionary<string, int>();
 
-            var prefix = "DIM:";
-
             for (var i = 1; i < input.Length; i++)
             {
                 if (input[i].Equals("OBS_VALUE"))
                 {
                     this._valueIndex = i;
-                    prefix = "ATTR:";
                     continue;
                 }
 
                 var header = this.SanitizeValue(input[i]);
 
-                dict.Add(prefix + header, i);
+                dict.Add(header, i);
             }
 
             return dict;
-        } 
+        }
 
         private string SanitizeValue(string str)
         {
@@ -391,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             int index;
 
-            if (!this._csvHeaders.TryGetValue("DIM:" + dim.Id, out index))
+            if (!this._csvHeaders.TryGetValue(dim.Id, out index))
                 throw new SdmxSemmanticException(String.Format("Dimension with ID [{0}] is missing in a source", dim.Id));
 
             return index;
@@ -401,7 +398,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             int index;
 
-            if (!this._csvHeaders.TryGetValue("ATTR:" + attr.Id, out index))
+            if (!this._csvHeaders.TryGetValue(attr.Id, out index))
                 throw new SdmxSemmanticException(String.Format("Attribute with ID [{0}] is missing in a source", attr.Id));
 
             return index;
