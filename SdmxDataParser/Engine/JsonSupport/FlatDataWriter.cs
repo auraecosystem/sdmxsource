@@ -97,12 +97,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 this.JsonGenerator.WriteEnd();
 
-                if (this.CurrentPosition == DataPosition.SeriesKey || this.CurrentPosition == DataPosition.SeriesKeyAttribute || this.CurrentPosition == DataPosition.Observation
-                    || this.CurrentPosition == DataPosition.ObservationAttribute)
+                if (this.CurrentPosition == DataPosition.SeriesKey ||
+                    this.CurrentPosition == DataPosition.SeriesKeyAttribute ||
+                    this.CurrentPosition == DataPosition.Observation ||
+                    this.CurrentPosition == DataPosition.ObservationAttribute ||
+                    this.CurrentPosition == DataPosition.Dataset ||
+                    this.CurrentPosition == DataPosition.DatasetAttribute)
                 {
                     this.JsonGenerator.WriteEnd();
 
-                    if (this.CurrentPosition == DataPosition.Observation || this.CurrentPosition == DataPosition.ObservationAttribute)
+                    if (this.CurrentPosition == DataPosition.Observation ||
+                        this.CurrentPosition == DataPosition.ObservationAttribute)
                     {
                         this.JsonGenerator.WriteEnd();
                     }
