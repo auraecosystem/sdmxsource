@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var attr in this.CurrentDsdSuperObject.DatasetAttributes)
             {
-                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Concept.Id == a.Concept);
+                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Id == a.Concept);
 
                 if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
                 {

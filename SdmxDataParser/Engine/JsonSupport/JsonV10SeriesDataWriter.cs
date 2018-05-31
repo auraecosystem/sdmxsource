@@ -171,9 +171,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.JsonGenerator.WriteArrayFieldStart("series");
 
-            foreach (var dimension in this.DataStructureDefinition.GetSeriesAttributes(this.DimensionAtObservation))
+            // All dimension and group attributes (not depending on dimension at observation) are reported at series level
+            foreach (var dimension in this.DataStructureDefinition.Attributes.Where(a =>
+                (a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                 a.AttachmentLevel == AttributeAttachmentLevel.Group) &&
+                !a.DimensionReferences.Contains(this.DimensionAtObservation))
+            )
             {
-                var seriesAttributes = this.CurrentDsdSuperObject.SeriesAttributes;
+                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                    a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                    a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
                 foreach (var attributeSuperObject in seriesAttributes)
                 {
