@@ -62,9 +62,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             {
                 SdmxJsonDataFormat sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
 
-                return sdmxJsonDataFormat != null
+                if(sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json)
+                {
+                    return sdmxJsonDataFormat != null
                     ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, sdmxJsonDataFormat.Encoding)
                     : null;
+                }
+                else if (sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json10)
+                {
+                    return sdmxJsonDataFormat != null
+                    ? new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, sdmxJsonDataFormat.Encoding)
+                    : null;
+                }
             }
 
             return null;

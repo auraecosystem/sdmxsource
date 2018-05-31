@@ -1,4 +1,4 @@
-﻿<!--NSI Web Service v6.4.0-->
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
     <ID>IDREF1</ID>
@@ -65368,162 +65368,266 @@
               </LocalRepresentation>
             </TimeDimension>
           </DimensionList>
-          <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=IT1:264D_Consumer_Confiance(1.0).AttributeDescriptor">
-            <Attribute id="COMMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).COMMENT" assignmentStatus="Conditional">
+          <Group id="IdentifiedGroup" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=IT1:264D_Consumer_Confiance(1.0).IdentifiedGroup">
+            <GroupDimension>
+              <DimensionReference>
+                <Ref id="FREQ" xmlns="" />
+              </DimensionReference>
+            </GroupDimension>
+            <GroupDimension>
+              <DimensionReference>
+                <Ref id="ADJUSTMENT" xmlns="" />
+              </DimensionReference>
+            </GroupDimension>
+          </Group>
+		  <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=IT1:264D_Consumer_Confiance_2(2.0).AttributeDescriptor">
+            <Attribute id="COMMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).COMMENT" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="COMMENT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="COMMENT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
-                <TextFormat textType="String"/>
+                <TextFormat textType="String" />
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).CONF_STATUS" assignmentStatus="Conditional">
+            <Attribute id="CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).CONF_STATUS" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="CONF_STATUS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="CONF_STATUS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
                 <Enumeration>
-                  <Ref id="CL_OBS_CONF" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns=""/>
+                  <Ref id="CL_OBS_CONF" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
                 </Enumeration>
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="OBS_PRE_BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).OBS_PRE_BREAK" assignmentStatus="Conditional">
+            <Attribute id="OBS_PRE_BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).OBS_PRE_BREAK" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="OBS_PRE_BREAK" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="OBS_PRE_BREAK" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
-                <TextFormat textType="String"/>
+                <TextFormat textType="String" />
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).OBS_STATUS" assignmentStatus="Conditional">
+            <Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).OBS_STATUS" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="OBS_STATUS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="OBS_STATUS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
                 <Enumeration>
-                  <Ref id="CL_FLAG" version="1.1" agencyID="IT1" package="codelist" class="Codelist" xmlns=""/>
+                  <Ref id="CL_FLAG" version="1.1" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
                 </Enumeration>
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).DECIMALS" assignmentStatus="Conditional">
+            <Attribute id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).DECIMALS" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="DECIMALS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="DECIMALS" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
                 <Enumeration>
-                  <Ref id="CL_DECI" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns=""/>
+                  <Ref id="CL_DECI" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
                 </Enumeration>
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="NOTA_IT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).NOTA_IT" assignmentStatus="Conditional">
+            <Attribute id="NOTA_IT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).NOTA_IT" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="NOTA_IT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="NOTA_IT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="NOTA_EN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).NOTA_EN" assignmentStatus="Conditional">
+            <Attribute id="NOTA_EN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).NOTA_EN" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="NOTA_EN" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="NOTA_EN" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).BREAK" assignmentStatus="Conditional">
+            <Attribute id="BREAK" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).BREAK" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="BREAK" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="BREAK" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
-                <TextFormat textType="String"/>
+                <TextFormat textType="String" />
               </LocalRepresentation>
               <AttributeRelationship>
                 <PrimaryMeasure>
-                  <Ref id="OBS_VALUE" xmlns=""/>
+                  <Ref id="OBS_VALUE" xmlns="" />
                 </PrimaryMeasure>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).COLLECTION" assignmentStatus="Conditional">
+            <Attribute id="COLLECTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).COLLECTION" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="COLLECTION" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
-              </ConceptIdentity>
-              <LocalRepresentation>
-                <Enumeration>
-                  <Ref id="CL_COLLECTION" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns=""/>
-                </Enumeration>
-              </LocalRepresentation>
-              <AttributeRelationship>
-                <None/>
-              </AttributeRelationship>
-            </Attribute>
-            <Attribute id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).TIME_FORMAT" assignmentStatus="Conditional">
-              <ConceptIdentity>
-                <Ref id="TIME_FORMAT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="COLLECTION" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <LocalRepresentation>
                 <Enumeration>
-                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns=""/>
+                  <Ref id="CL_COLLECTION" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
                 </Enumeration>
               </LocalRepresentation>
               <AttributeRelationship>
-                <None/>
+                <None />
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).TITLE" assignmentStatus="Mandatory">
+            <Attribute id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TIME_FORMAT" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="TITLE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="TIME_FORMAT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <None />
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TITLE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TITLE" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref id="TITLE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <AttributeRelationship>
-                <None/>
+                <Dimension>
+                  <Ref id="FREQ" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="ADJUSTMENT" xmlns="" />
+                </Dimension>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="METADATA_EN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).METADATA_EN" assignmentStatus="Conditional">
+            <Attribute id="METADATA_EN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).METADATA_EN" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="METADATA_EN" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="METADATA_EN" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <AttributeRelationship>
-                <None/>
+                <Group>
+                  <Ref id="IdentifiedGroup" xmlns="" />
+                </Group>
               </AttributeRelationship>
             </Attribute>
-            <Attribute id="METADATA_IT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance(1.0).METADATA_IT" assignmentStatus="Conditional">
+            <Attribute id="METADATA_IT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).METADATA_IT" assignmentStatus="Conditional">
               <ConceptIdentity>
-                <Ref id="METADATA_IT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns=""/>
+                <Ref id="METADATA_IT" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
               <AttributeRelationship>
-                <None/>
+                <Dimension>
+                  <Ref id="FREQ" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="REF_AREA" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="IND_TYPE" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="ADJUSTMENT" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="MEASURE" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="ETA" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="SESSO" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="GRADO_ISTRUZ" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="CATEG_PROF" xmlns="" />
+                </Dimension>
               </AttributeRelationship>
             </Attribute>
-          </AttributeList>
+            <Attribute id="TEST_ATTR_DIM_CODED" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TEST_ATTR_CODED" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref id="TITLE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Dimension>
+                  <Ref id="FREQ" xmlns="" />
+                </Dimension>
+                <Dimension>
+                  <Ref id="ADJUSTMENT" xmlns="" />
+                </Dimension>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TEST_ATTR_GROUP_CODED" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TEST_ATTR_GROUP_CODED" assignmentStatus="Conditional">
+              <ConceptIdentity>
+                <Ref id="METADATA_EN" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <Group>
+                  <Ref id="IdentifiedGroup" xmlns="" />
+                </Group>
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TEST_ATTR_DATASET_CODED" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TEST_ATTR_DATASET_CODED" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref id="TITLE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <None />			  
+              </AttributeRelationship>
+            </Attribute>
+            <Attribute id="TEST_ATTR_DATASET_CODED2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=IT1:264D_Consumer_Confiance_2(2.0).TEST_ATTR_DATASET_CODED2" assignmentStatus="Mandatory">
+              <ConceptIdentity>
+                <Ref id="TITLE" maintainableParentID="CROSS_DOMAIN" maintainableParentVersion="1.1" agencyID="IT1" package="conceptscheme" class="Concept" xmlns="" />
+              </ConceptIdentity>
+              <LocalRepresentation>
+                <Enumeration>
+                  <Ref id="CL_TIME_FORMAT" version="1.0" agencyID="IT1" package="codelist" class="Codelist" xmlns="" />
+                </Enumeration>
+              </LocalRepresentation>
+              <AttributeRelationship>
+                <None />			  
+              </AttributeRelationship>
+            </Attribute>
+			</AttributeList>
           <MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=IT1:264D_Consumer_Confiance(1.0).MeasureDescriptor">
             <PrimaryMeasure id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=IT1:264D_Consumer_Confiance(1.0).OBS_VALUE">
               <ConceptIdentity>

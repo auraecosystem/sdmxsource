@@ -78,7 +78,11 @@
     <Compile Include="Engine\IDataValidationEngine.cs" />
     <Compile Include="Engine\IFixedConceptEngine.cs" />
     <Compile Include="Engine\IReportedDateEngine.cs" />
+    <Compile Include="Engine\JsonSupport\AbstractJsonV10DataWriter.cs" />
     <Compile Include="Engine\JsonSupport\AbstractJsonDataWriter.cs" />
+    <Compile Include="Engine\JsonSupport\JsonV10FlatDataWriter.cs" />
+    <Compile Include="Engine\JsonSupport\JsonV10DataWriterEngine.cs" />
+    <Compile Include="Engine\JsonSupport\JsonV10SeriesDataWriter.cs" />
     <Compile Include="Engine\JsonSupport\SeriesDataWriter.cs" />
     <Compile Include="Engine\NoGregorianPeriodDataWriterEngine.cs" />
     <Compile Include="Engine\ReportingPeriodDataWriterEngine.cs" />

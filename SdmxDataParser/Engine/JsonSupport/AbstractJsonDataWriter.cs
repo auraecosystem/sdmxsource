@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AbstractJsonDataWriter.cs" company="EUROSTAT">
 //   Date Created : 2016-08-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -165,14 +165,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
 
-            if (isTime)
-            {
-                this.JsonGenerator.WriteStringField("role", "time");
-            }
-            else
-            {
-                this.JsonGenerator.WriteNullField("role");
-            }
+            this.JsonGenerator.WriteStringField("role", component.Concept.Id);
 
             _log.Debug("[values]");
             this.JsonGenerator.WriteArrayFieldStart("values");
@@ -233,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var attr in this.CurrentDsdSuperObject.DatasetAttributes)
             {
-                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Concept.Id == a.Concept);
+                var currentKeyValue = datasetAttributes.FirstOrDefault(a => attr.Id == a.Concept);
 
                 if (currentKeyValue == null || string.IsNullOrWhiteSpace(currentKeyValue.Code))
                 {

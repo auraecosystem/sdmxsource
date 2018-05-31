@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SeriesDataWriter.cs" company="EUROSTAT">
 //   Date Created : 2016-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -170,9 +170,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.JsonGenerator.WriteArrayFieldStart("series");
 
-            foreach (var dimension in this.DataStructureDefinition.GetSeriesAttributes(this.DimensionAtObservation))
+            // All dimension and group attributes (not depending on dimension at observation) are reported at series level
+            foreach (var dimension in this.DataStructureDefinition.Attributes.Where(a =>
+                (a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                 a.AttachmentLevel == AttributeAttachmentLevel.Group) &&
+                !a.DimensionReferences.Contains(this.DimensionAtObservation))
+            )
             {
-                var seriesAttributes = this.CurrentDsdSuperObject.SeriesAttributes;
+                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                    a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                    a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
                 foreach (var attributeSuperObject in seriesAttributes)
                 {
@@ -303,14 +310,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             var isTime = component.Id.Equals(DimensionObject.TimeDimensionFixedId);
-            if (isTime)
-            {
-                this.JsonGenerator.WriteStringField("role", "time");
-            }
-            else
-            {
-                this.JsonGenerator.WriteNullField("role");
-            }
+
+            this.JsonGenerator.WriteStringField("role", component.ConceptRef.FullId); //Todo: to check!
 
             _log.Debug("[values]");
             this.JsonGenerator.WriteArrayFieldStart("values");
@@ -401,7 +402,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[attributes]");
                 this.JsonGenerator.WriteArrayFieldStart("attributes");
 
-                var seriesAttributes = this.CurrentDsdSuperObject.SeriesAttributes;
+                // All dimension and group attributes (not depending on dimension at observation) are reported at series level.
+                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                    a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                    a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
                 foreach (var sBean in seriesAttributes)
                 {

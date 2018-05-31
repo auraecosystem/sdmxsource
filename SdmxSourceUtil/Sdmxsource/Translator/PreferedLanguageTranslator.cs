@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="PreferedLanguageTranslator.cs" company="EUROSTAT">
 //   Date Created : 2016-07-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -96,6 +96,28 @@ namespace Org.Sdmxsource.Translator
 
             return textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this.SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
                             ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// Get the Text in the seleted lang
+        /// </summary>
+        /// <param name="translationDictionary"></param>
+        /// <returns></returns>
+        public KeyValuePair<string, string> GetSelectedText(IDictionary<CultureInfo, string> translationDictionary)
+        {
+            if (translationDictionary == null)
+            {
+                return default(KeyValuePair<string, string>);
+            }
+
+            var selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this.SelectedLanguage));
+
+            if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
+            {
+                selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this._defaultLanguage));
+            }
+
+            return new KeyValuePair<string, string>(selectedText.Key.TwoLetterISOLanguageName, selectedText.Value);
         }
 
         /// <summary>

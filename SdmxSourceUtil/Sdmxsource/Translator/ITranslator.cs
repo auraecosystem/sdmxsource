@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ITranslator.cs" company="EUROSTAT">
 //   Date Created : 2016-07-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -72,10 +72,17 @@ namespace Org.Sdmxsource.Translator
         string GetTranslation(IDictionary<CultureInfo, string> translationDictionary);
 
         /// <summary>
-        /// 
+        /// Get the Text in the seleted lang
         /// </summary>
         /// <param name="textTypeWrapperList"></param>
         /// <returns></returns>
         ITextTypeWrapper GetSelectedText(IList<ITextTypeWrapper> textTypeWrapperList);
+
+        /// <summary>
+        /// Get the Text in the seleted lang
+        /// </summary>
+        /// <param name="translationDictionary"></param>
+        /// <returns></returns>
+        KeyValuePair<string, string> GetSelectedText(IDictionary<CultureInfo, string> translationDictionary);
     }
 }
