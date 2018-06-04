@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxErrorCodeEnumType.SemanticError, 
                         150, 
                         "Semantic Error", 
-                        400)
+                        403)
                     }, 
                     {
                         SdmxErrorCodeEnumType.InternalServerError, 
