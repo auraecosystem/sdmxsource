@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -209,13 +210,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             throw new SdmxSemmanticException("unable to parse value for key " + key, e);
                         }
                     }
+                    else if (key.Equals("format", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.Format = value;
+                    }
+                    else if (key.Equals("formatVersion", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.FormatVersion = value;
+                    }
+                    
                     else
                     {
                         throw new SdmxSemmanticException("Unknown query parameter : " + key);
                     }
                 }
+
+                
             }
         }
+
+        /// <inheritdoc />
+        public string FormatVersion { get; set; }
+
+        /// <inheritdoc />
+        /// <summary>
+        /// Gets or sets the format.
+        /// </summary>
+        /// <value>
+        /// The format.
+        /// </value>
+        public string Format { get; set; }
 
         /// <summary>
         ///     Parsers the querystring.

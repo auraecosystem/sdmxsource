@@ -104,6 +104,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
+            this.Format = dataQuery.Format;
+
+            this.FormatVersion = dataQuery.FormatVersion;
             this.RetrieveDataflow(dataQuery, retrievalManager);
 
             this.RetrieveDsd(retrievalManager);
@@ -114,6 +117,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.ValidateQuery();
         }
+
+        /// <inheritdoc />
+        public string FormatVersion { get; set; }
+
+        /// <inheritdoc />
+        /// <summary>
+        /// Gets or sets the format.
+        /// </summary>
+        /// <value>
+        /// The format.
+        /// </value>
+        public string Format { get; set; }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
