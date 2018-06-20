@@ -103,5 +103,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
                 return new DataflowObjectCore(this);
             }
         }
+
+        /// <inheritdoc />
+        public DateTime DataLastUpdate { get; set; }
     }
 }

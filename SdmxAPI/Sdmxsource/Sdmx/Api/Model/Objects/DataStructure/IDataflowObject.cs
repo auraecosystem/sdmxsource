@@ -68,5 +68,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     attribute
         /// </param>
         new IDataflowObject GetStub(Uri actualLocation, bool isServiceUrl);
+
+        /// <summary>
+        /// Gets or sets the data last update.
+        /// </summary>
+        /// <value>
+        /// The data last update.
+        /// </value>
+        DateTime DataLastUpdate { get; set; }
     }
 }
