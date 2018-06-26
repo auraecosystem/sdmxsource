@@ -1,10 +1,32 @@
 # Changelog
 
+## sdmxsource.net v1.11.0 (2018-06-26)
+
+## Details v1.11.0
+
+1. OECD improvements on SDMX-CSV and SDMX-JSON
+1. Reafactor data availability to match the [latest changes](https://github.com/sdmx-twg/sdmx-rest/blob/develop/v2_1/ws/rest/docs/4_6_1_other_queries.md)
+1. Bugfixes related to Data transformation, reading and writing
+
+## Tickets v1.11.0
+
+The following new features added:
+
+- SDMXRI-727: New SDMX-JSON data message format
+- SDMXRI-672: NSI Web Client .NET to use SDMX-CSV
+- SDMXRI-702: SDMX JSON Structure Reader & Writer
+- SDMXRI-721: Adjust REST data availability according the SDMX TWG proposal
+
+The following bugs have been corrected:
+
+- SDMXRI-724: GenericDataReader for flat file format throws an error while calling MoveNextDataset method
+- SDMXRI-723: SDMX-CSV writer fails when DSD has no attributes
+
 ## sdmxsource.net v1.10.0 (2018-04-30)
 
 ## Details v1.10.0
 
-1. SDMX v2.1 Time Range support. Timezone Offset support. Improved support for Reporting Period and support for translating it to Time Range. All SDMX v2.1 time formats are recognised. 
+1. SDMX v2.1 Time Range support. Timezone Offset support. Improved support for Reporting Period and support for translating it to Time Range. All SDMX v2.1 time formats are recognised.
 1. Support for data availability via REST. New model API for retrieving dynamic constraints
 
 ## Tickets v1.10.0
