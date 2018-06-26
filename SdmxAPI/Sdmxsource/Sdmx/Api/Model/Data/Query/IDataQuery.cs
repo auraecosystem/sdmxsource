@@ -70,21 +70,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// </summary>
         /// <value> </value>
         IList<IDataQuerySelectionGroup> SelectionGroups { get; }
-
-        /// <summary>
-        /// Gets or sets the format.
-        /// </summary>
-        /// <value>
-        /// The format.
-        /// </value>
-        string Format { get; set; }
-
-        /// <summary>
-        /// Gets or sets the format version.
-        /// </summary>
-        /// <value>
-        /// The format version.
-        /// </value>
-        string FormatVersion { get; set; }
     }
 }

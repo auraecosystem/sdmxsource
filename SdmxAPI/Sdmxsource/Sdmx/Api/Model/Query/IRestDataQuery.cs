@@ -91,20 +91,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the updated after date to  the data from, or null if undefined
         /// </summary>
         ISdmxDate UpdatedAfter { get; }
-
-        /// <summary>
-        /// Gets or sets the format.
-        /// </summary>
-        /// <value>
-        /// The format.
-        /// </value>
-        string Format { get; set; }
-        /// <summary>
-        /// Gets or sets the format version.
-        /// </summary>
-        /// <value>
-        /// The format version.
-        /// </value>
-        string FormatVersion { get; set; }
     }
 }

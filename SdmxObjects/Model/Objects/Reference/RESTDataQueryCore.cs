@@ -657,14 +657,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetDetail(value);
                     }
-                    else if (key.Equals("format", StringComparison.OrdinalIgnoreCase))
-                    {
-                        Format = value;
-                    }
-                    else if (key.Equals("formatVersion", StringComparison.OrdinalIgnoreCase))
-                    {
-                        FormatVersion = value;
-                    }
                     else
                     {
                         throw new SdmxSemmanticException(
@@ -676,18 +668,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 
             }
         }
-
-        /// <inheritdoc />
-        public string FormatVersion { get; set; }
-
-        /// <inheritdoc />
-        /// <summary>
-        /// Gets or sets the format.
-        /// </summary>
-        /// <value>
-        /// The format.
-        /// </value>
-        public string Format { get; set; }
 
         /// <summary>
         ///     Parsers the query string.

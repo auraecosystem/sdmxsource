@@ -50,12 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// <value> </value>
         new IDataflowObject ImmutableInstance { get; }
 
-        /// <summary>
-        /// Gets or sets the data last update.
-        /// </summary>
-        /// <value>
-        /// The data last update.
-        /// </value>
-        DateTime DataLastUpdate { get; set; }
+        
     }
 }

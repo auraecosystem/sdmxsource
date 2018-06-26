@@ -50,21 +50,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the reference detail for this structure query, can not be null
         /// </summary>
         StructureReferenceDetail StructureReferenceDetail { get; }
-
-        /// <summary>
-        /// Gets or sets the format.
-        /// </summary>
-        /// <value>
-        /// The format.
-        /// </value>
-        string Format { get; set; }
-
-        /// <summary>
-        /// Gets or sets the format version.
-        /// </summary>
-        /// <value>
-        /// The format version.
-        /// </value>
-        string FormatVersion { get; set; }
     }
 }

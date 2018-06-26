@@ -76,7 +76,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this._keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
-            this.DataLastUpdate = itemMutableObject.DataLastUpdate;
             try
             {
                 this.Validate();
@@ -92,13 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        /// <summary>
-        /// Gets or sets the data last update.
-        /// </summary>
-        /// <value>
-        /// The data last update.
-        /// </value>
-        public DateTime DataLastUpdate { get; set; }
+        
         
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -210,14 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             throw new SdmxSemmanticException("unable to parse value for key " + key, e);
                         }
                     }
-                    else if (key.Equals("format", StringComparison.OrdinalIgnoreCase))
-                    {
-                        this.Format = value;
-                    }
-                    else if (key.Equals("formatVersion", StringComparison.OrdinalIgnoreCase))
-                    {
-                        this.FormatVersion = value;
-                    }
+                   
                     
                     else
                     {
@@ -228,18 +221,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 
             }
         }
-
-        /// <inheritdoc />
-        public string FormatVersion { get; set; }
-
-        /// <inheritdoc />
-        /// <summary>
-        /// Gets or sets the format.
-        /// </summary>
-        /// <value>
-        /// The format.
-        /// </value>
-        public string Format { get; set; }
 
         /// <summary>
         ///     Parsers the querystring.
