@@ -499,6 +499,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
                 this._codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
+
+                // partial codelist might not have parent
+                if (this.Partial)
+                {
+                    return;
+                }
+
                 foreach (ICode code in this.Items)
                 {
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
