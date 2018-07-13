@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            if (inSeries)
+            if (inSeries && !string.IsNullOrEmpty(obsConcept))
             {
                 this.BuildCurrentKeyAndObs(key, attributes, obsValue);
             }
