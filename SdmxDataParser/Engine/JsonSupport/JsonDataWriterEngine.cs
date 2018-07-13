@@ -125,7 +125,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, encoding));
-            this._jsonGenerator.WriteStartObject();
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._translator = translator;
@@ -170,6 +169,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (!this._headerWritten)
             {
+                this._jsonGenerator.WriteStartObject();
+
                 // Create the appropriate internal writer.
                 string dimensionAtObservation = null;
 
