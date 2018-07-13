@@ -1,9 +1,9 @@
-DATAFLOW,FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ,CATEG_PROF,TIME_PERIOD,OBS_VALUE,COMMENT,CONF_STATUS,OBS_PRE_BREAK,OBS_STATUS,DECIMALS,NOTA_IT,NOTA_EN,BREAK,COLLECTION,TIME_FORMAT,TITLE,METADATA_EN,METADATA_IT
-IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,C,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,C,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,C,,,,,,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,C,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,,,,,,,,A,P1Y,Test csv,dataset level attribute,
-IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,
+DATAFLOW,FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ,CATEG_PROF,TIME_PERIOD,OBS_VALUE,COMMENT,CONF_STATUS,OBS_PRE_BREAK,OBS_STATUS,DECIMALS,NOTA_IT,NOTA_EN,BREAK,COLLECTION,TIME_FORMAT,TITLE,METADATA_EN,METADATA_IT,TEST_ATTR_DIM_CODED,TEST_ATTR_GROUP_CODED,TEST_ATTR_DATASET_CODED,TEST_ATTR_DATASET_CODED2
+IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,C,,p_0,4,,some note here,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,C,,p_z,,,,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,C,,,,,,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,C,,,,,,obs level attribute,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,66002,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,,,p_0,4,,some note here,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,66002,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,,,p_z,,,,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,66002,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,,,,,,,,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,
+IT1:264D_264_SALDI(1.0),A,66002,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,,,,,,,obs level attribute,A,P1Y,Test csv,group lvl attribute,dimension lvl attribute,,,dataset lvl attribute,

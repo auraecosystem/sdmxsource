@@ -38,12 +38,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private bool _readNextObservation = false;
         private List<KeyValuePair<string, int>> _dimensions;
         private List<KeyValuePair<string, int>> _obsAttributes;
-        private List<KeyValuePair<string, int>> _seriesAttributes;
         private List<IKeyValue> _datasetAttributes;
 
         private string[] _buffer;
         private string _seriesKey;
-        private static readonly Regex urnRegex = new Regex(@"(.+):(.+)\(((\d\.){1,2}\d)\)", RegexOptions.Compiled);
+        private static readonly Regex urnRegex = new Regex(@"(.+):(.+)\(((\d+\.){1,2}\d+)\)", RegexOptions.Compiled);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CsvDataReaderEngine" /> class.
@@ -102,9 +101,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         protected override IKeyable LazyLoadKey()
         {
             var key         = this.BuildKey(this._dimensions);
-            var attributes  = this.BuildKey(this._seriesAttributes);
 
-            return this.CreateKeyable(key, attributes, TimeFormat.GetFromEnum(TimeFormatEnumType.Null)); ;
+            return this.CreateKeyable(key, null, TimeFormat.GetFromEnum(TimeFormatEnumType.Null)); ;
         }
 
         /// <summary>
@@ -207,7 +205,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._buffer = this._csvReader.CurrentRecord;
             this._dimensions = new List<KeyValuePair<string, int>>();
             this._obsAttributes = new List<KeyValuePair<string, int>>();
-            this._seriesAttributes = new List<KeyValuePair<string, int>>();
             var datasetAttribues = new List<KeyValuePair<string, int>>();
 
 
@@ -243,19 +240,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         attrList = datasetAttribues;
                         break;
                     }
-                    case AttributeAttachmentLevel.DimensionGroup:
-                    {
-                        attrList = this._seriesAttributes;
-                        break;
-                    }
-                    case AttributeAttachmentLevel.Observation:
+                    default:
                     {
                         attrList = this._obsAttributes;
                         break;
-                    }
-                    default:
-                    {
-                        continue;
                     }
                 }
 
