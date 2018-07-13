@@ -56,7 +56,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The referenced stubs.
         /// </summary>
-        ReferencedStubs
+        ReferencedStubs,
+        
+        /// <summary>
+        ///     The reference partial.
+        /// </summary>
+        ReferencePartial
 
         // TODODODODODODOD ********
     }
@@ -99,6 +104,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         StructureQueryDetailEnumType
                         .ReferencedStubs, 
                         "referencestubs")
+                    },
+                    {
+                        StructureQueryDetailEnumType
+                        .ReferencePartial,
+                        new StructureQueryDetail(
+                        StructureQueryDetailEnumType
+                        .ReferencePartial,
+                        "referencepartial")
                     }
                 };
 
