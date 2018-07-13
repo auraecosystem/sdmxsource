@@ -60,8 +60,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private readonly ICrossReference _keyFamilyRef;
 
-        private DateTime _dataLastUpdate;
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
         /// </summary>
