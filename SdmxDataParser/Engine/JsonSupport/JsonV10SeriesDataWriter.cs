@@ -326,7 +326,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("{}");
                 this.JsonGenerator.WriteStartObject();
                 var id = currentCode;
-                bool isCode = false;
 
                 if (isTime)
                 {
@@ -346,7 +345,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         if (code != null)
                         {
                             id = code.Id;
-                            isCode = true;
                             this.JsonGenerator.WriteStringField("id", id);
                             WriteLocalizedText("name", code.Names);
 
@@ -355,7 +353,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                                 var parentCode = code.Parent;
                                 this.JsonGenerator.WriteStringField("parent", parentCode.Id);
 
-                                if (!parentCodes.ContainsKey(parentCode.Id))
+                                //Add parent code only if not already present in allCodes
+                                if (!(parentCodes.ContainsKey(parentCode.Id) || allCodes.Contains(parentCode.Id)))
                                 {
                                     parentCodes.Add(parentCode.Id, parentCode);
                                 }
@@ -365,20 +364,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                                 {
                                     parentCode = parentCode.Parent;
 
-                                    if (!parentCodes.ContainsKey(parentCode.Id))
+                                    //Add parent code only if not already present in allCodes
+                                    if (!(parentCodes.ContainsKey(parentCode.Id) || allCodes.Contains(parentCode.Id)))
                                     {
                                         parentCodes.Add(parentCode.Id, parentCode);
                                     }
                                 }
                             }
                         }
+                        else
+                        {
+                            this.JsonGenerator.WriteStringField("id", id);
+                            WriteLocalizedText("name", currentCode); //Add for default value the Code associated to default lang
+                        }
                     }
-                }
-
-                if (!isCode)
-                {
-                    this.JsonGenerator.WriteStringField("id", id);
-                    WriteLocalizedText("name", currentCode); //Add for default value the Code associated to default lang
                 }
 
                 _log.Debug("{/}");
