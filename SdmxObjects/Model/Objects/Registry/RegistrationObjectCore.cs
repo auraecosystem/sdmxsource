@@ -182,17 +182,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public RegistrationObjectCore(RegistrationType registrationType)
             : base(
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration), 
-                null, 
-                null, 
-                null, 
-                TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
-                "NA", 
-                null, 
-                null, 
-                null, 
-                null, 
-                TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
-                null)
+                endDate0: null, 
+                startDate1: null, 
+                version2: null, 
+                isFinal3: TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
+                agencyId4: "NA", 
+                id: registrationType.id, 
+                uri: null, 
+                name: null, 
+                description: null, 
+                isExternalReference: TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
+                annotationsType: null)
         {
             if (registrationType == null)
             {
