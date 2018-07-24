@@ -264,5 +264,13 @@ namespace SdmxSourceUtilTests
         {
             UrnUtil.ValidateURN(urn, SdmxStructureType.GetFromEnum(structure));
         }
+
+        [TestCase("AGENCY:ID(1.2)")]
+        public void TestGenerateURN(string halfUrn)
+        {
+            SdmxStructureType sdmxStructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
+            var x = sdmxStructureType.UrnPrefix + halfUrn;
+            UrnUtil.ValidateURN(x, sdmxStructureType);
+        }
     }
 }
