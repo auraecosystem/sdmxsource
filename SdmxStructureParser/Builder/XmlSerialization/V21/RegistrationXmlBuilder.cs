@@ -100,12 +100,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     queryableDataSource.DataURL = dataUrl;
                     if (dataSource.WsdlUrl != null)
                     {
-                        queryableDataSource.WADLURL = dataSource.WsdlUrl;
+                        queryableDataSource.WSDLURL = dataSource.WsdlUrl;
                     }
 
                     if (dataSource.WadlUrl != null)
                     {
-                        queryableDataSource.WSDLURL = dataSource.WadlUrl;
+                        queryableDataSource.WADLURL = dataSource.WadlUrl;
                     }
 
                     if (dataSource.RESTDatasource)
