@@ -75,6 +75,7 @@
     <Compile Include="TestComponentRoles.cs" />
     <Compile Include="TestDataQueryParser.cs" />
     <Compile Include="TestJsonStructureMessageV10.cs" />
+    <Compile Include="TestRegistrationObject.cs" />
     <Compile Include="TestSdmxV20ToV21.cs" />
     <Compile Include="TestsQueryParsingManager.cs" />
     <Compile Include="TestStructureWorkspace.cs" />

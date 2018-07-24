@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:RegistryInterface xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:reg="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>IDREF914</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2018-07-24T15:52:01.515Z</mes:Prepared>
+    <mes:Sender id="SDMX"/>
+    <mes:Receiver id="Unknown"/>
+  </mes:Header>
+  <mes:SubmitRegistrationsResponse>
+    <reg:RegistrationStatus>
+      <reg:Registration id="ded510863efdb24">
+        <reg:ProvisionAgreement>
+          <URN>urn:sdmx:org.sdmx.infomodel.registry.ProvisionAgreement=ESTAT:PA_NAMAIN_IDC_N(1.0)</URN>
+        </reg:ProvisionAgreement>
+        <reg:Datasource>
+          <reg:QueryableDataSource isRESTDatasource="false" isWebServiceDatasource="true">
+            <com:DataURL>https://webgate.ec.europa.eu/nsi-jax-ws/rest/</com:DataURL>
+            <com:WADLURL>https://webgate.ec.europa.eu/nsi-jax-ws/NSIStdV21Service?wsdl</com:WADLURL>
+          </reg:QueryableDataSource>
+        </reg:Datasource>
+      </reg:Registration>
+      <reg:StatusMessage status="Success"/>
+    </reg:RegistrationStatus>
+  </mes:SubmitRegistrationsResponse>
+</mes:RegistryInterface>
