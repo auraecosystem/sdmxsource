@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -663,6 +664,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             + "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
                     }
                 }
+
+                
             }
         }
 

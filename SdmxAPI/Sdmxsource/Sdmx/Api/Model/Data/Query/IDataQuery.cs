@@ -27,6 +27,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 
     using System.Collections.Generic;
 
+    using Constants;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
     #endregion

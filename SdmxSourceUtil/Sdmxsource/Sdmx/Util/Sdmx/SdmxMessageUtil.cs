@@ -674,6 +674,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                             throw new SdmxInternalServerException(reader.Value);
                                         case SdmxErrorCodeEnumType.Conflict:
                                             throw new SdmxConflictException(reader.Value);
+                                        case SdmxErrorCodeEnumType.NotModified:
+                                            throw new SdmxNotModifiedException(reader.Value);
                                         default:
                                             throw new SdmxException(reader.Value, errorCode);
                                     }

@@ -149,6 +149,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxInternalServerException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxNoResultsException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxNotImplementedException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxNotModifiedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxReferenceException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxResponseSizeExceedsLimitException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxResponseTooLargeException.cs" />

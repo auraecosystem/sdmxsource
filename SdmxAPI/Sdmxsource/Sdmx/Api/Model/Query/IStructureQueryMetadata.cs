@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IStructureQueryMetadata.cs" company="EUROSTAT">
 //   Date Created : 2013-03-11
 //   Copyright (c) 2012, 2016 by the European Union. 

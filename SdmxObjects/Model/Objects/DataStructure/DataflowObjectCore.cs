@@ -74,7 +74,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this._keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
-
             try
             {
                 this.Validate();
@@ -89,6 +88,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 Log.Debug("IDataflowObject Built " + base.Urn);
             }
         }
+
+        
+        
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////

@@ -87,7 +87,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     There is a conflict
         /// </summary>
-        Conflict
+        Conflict,
+        /// <summary>
+        /// The not modified
+        /// </summary>
+        NotModified
     }
 
     /// <summary>
@@ -139,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxErrorCodeEnumType.SemanticError, 
                         150, 
                         "Semantic Error", 
-                        400)
+                        403)
                     }, 
                     {
                         SdmxErrorCodeEnumType.InternalServerError, 
@@ -184,6 +188,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         160,
                         "Conflict",
                         409)
+                    },
+                    {
+                        SdmxErrorCodeEnumType.NotModified,
+                        new SdmxErrorCode(
+                            SdmxErrorCodeEnumType.NotModified,
+                            304,
+                            "No Results Found",
+                            304)
                     }
                 };
 
