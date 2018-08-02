@@ -1,5 +1,29 @@
 # Changelog
 
+## sdmxsource.net v1.12.0 (2018-08-03)
+
+## Details v1.12.0
+
+1. Applied bug fixes from OECD
+   1. Fixes for JSON writers - The JSON response was started in the constructor of the writer - This lead exception in NSI WS when no data should be presented (404 Not found) but streaming has already started.
+   1. Time format related exception when reading an SDMX-ML file without observations caused by missing time dimension value.
+   1. Fix duplicated codes for `data+json;version=1.0.0`
+   1. SDMX-CSV Read group & dimension level attributes in Observation object
+1. `SdmxSemanticException` is now associated with `HTTP` status code `403`
+1. Data Registration fixes:
+   1. ID was ignored
+   1. In Data Source the `WADL` and `WSDL` were mixed up
+1. Merge support for content constrains from OECD
+
+## Tickets v1.12.0
+
+The following new features added:
+
+- SDMXRI-760: Attribute management fix in csv,  json, xml (abstract, generic readers)
+- SDMXRI-673: SDMX RI  support for SDMX REST v1.2.0  (QTM6-2017.SC000281,QTM8-2017.SC000281)
+- SDMXRI-675: POST & Update support in .NET (QTM6-2017.SC000281)
+- SDMXRI-596: Support for applying content constrains to codelists in REST (COLLAB,DevelopedByOECD,QTM6-2017.SC000281,QTM8-2017.SC000281)
+
 ## sdmxsource.net v1.11.0 (2018-07-02)
 
 ## Details v1.11.0
