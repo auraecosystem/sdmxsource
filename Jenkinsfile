@@ -14,7 +14,7 @@ pipeline {
           }
 
 
-          bat "\"${tool type:'msbuild'}\" /t:Build /p:Configuration=Release build.proj"
+          bat "\"${tool name:'MSBuild v15', type:'msbuild'}\" /t:Build /p:Configuration=Release build.proj"
         }
 
       }
