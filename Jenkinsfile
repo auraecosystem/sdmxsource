@@ -12,11 +12,9 @@ pipeline {
           {
             bat "\"${JENKINS_HOME}/nuget/nuget.exe\" restore ${slns[i]}"
           }
-
-
-          bat "\"${tool name:'MSBuild v15', type:'msbuild'}\" /t:Build /p:Configuration=Release build.proj"
         }
 
+        bat '\\"${tool name:\'MSBuild v15\', type:\'msbuild\'}/msbuild.exe\\" /t:Build /p:Configuration=Release build.proj'
       }
     }
     stage('Results') {
