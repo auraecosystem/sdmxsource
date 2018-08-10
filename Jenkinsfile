@@ -2,6 +2,7 @@ pipeline {
   agent any
   stages {
     stage('Build') {
+      agent any
       steps {
         script {
           final slns = findFiles(glob: '*.sln');
@@ -9,11 +10,11 @@ pipeline {
 
           for (i=0;i<slns.length ; i++)
           {
-            bat "${nuget} restore ${slns[i]}"
+            bat "\"${JENKINS_HOME}/nuget/nuget.exe\" restore ${slns[i]}"
           }
 
 
-          bat "\"${msbuild}/msbuild.exe\" /t:Build /p:Configuration=Release build.proj"
+          bat "\"${tool type:'msbuild'}\" /t:Build /p:Configuration=Release build.proj"
         }
 
       }
