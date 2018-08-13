@@ -1,16 +1,23 @@
 pipeline {
   agent any
   stages {
+    stage('Prepare') {
+      steps {
+        dir('build') {
+          bat 'del *.nupkg'
+          bat 'del *.zip'
+        }
+      }
+    }
     stage('Build') {
       agent any
       steps {
         script {
           final slns = findFiles(glob: '*.sln');
 
-
           for (i=0;i<slns.length ; i++)
           {
-            bat "\"${JENKINS_HOME}/nuget/nuget.exe\" restore ${slns[i]}"
+            bat "\"${nugetExe}\" restore ${slns[i]}"
           }
         }
 
@@ -20,9 +27,30 @@ pipeline {
 
       }
     }
+    stage('Archive') {
+      when { branch "release/*" }
+      steps {
+        script {
+          bat "\"${tool name:'Default', type:'git'}\" build\\source.zip HEAD"
+         
+          dir('build') {
+            archiveArtifacts(artifacts: '*.nupkg', onlyIfSuccessful: true)
+            archiveArtifacts(artifacts: '*.zip', onlyIfSuccessful: true)
+          }
+        }
+      }
+    }
     stage('Results') {
       steps {
-        archiveArtifacts(artifacts: 'build/*.nupkg', onlyIfSuccessful: true)
+        dir('build') {
+          script {
+            final n = findFiles(glob: '*.symbols.nupkg');
+            for (i=0;i<n.length ; i++)
+            {
+              bat "\"${nugetExe}\" add ${n[i]} -Source \"${nugetLocal}\""
+            }
+          }
+        }
       }
     }
   }
