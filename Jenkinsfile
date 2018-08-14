@@ -48,7 +48,7 @@ pipeline {
       steps {
         dir(path: 'build') {
           script {
-            final n = findFiles(glob: '*.symbols.nupkg');
+            echo "Current folder :" + pwd() ; bat 'dir /b *.symbols.nupkg' ; final n = findFiles(glob: '*.symbols.nupkg');
             echo "Found nupkg ${n.length}"
             for (i=0;i<n.length ; i++)
             {
