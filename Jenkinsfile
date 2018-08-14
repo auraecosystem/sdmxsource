@@ -1,18 +1,16 @@
 pipeline {
   agent any
   stages {
-    stage('Prepare') {
+    stage('Build') {
+        
       steps {
         dir(path: 'build') {
-          bat 'del *.nupkg'
-          bat 'del *.zip'
-        }
+          script {
+            bat 'del *.nupkg'
+            bat 'del *.zip'
+          }
+        } 
 
-      }
-    }
-    stage('Build') {
-      agent any
-      steps {
         script {
           final slns = findFiles(glob: '*.sln');
 
@@ -25,7 +23,6 @@ pipeline {
         script {
           bat "\"${tool name:'MSBuild v15', type:'msbuild'}/msbuild.exe\" /t:Build /p:Configuration=Release build.proj"
         }
-
       }
     }
     stage('Archive') {
@@ -34,6 +31,7 @@ pipeline {
       }
       steps {
         script {
+          
           bat "\"${tool name:'Default', type:'git'}\" build\\source.zip HEAD"
 
           dir('build') {
@@ -48,7 +46,9 @@ pipeline {
       steps {
         dir(path: 'build') {
           script {
-            echo "Current folder :" + pwd() ; bat 'dir /b *.symbols.nupkg' ; final n = findFiles(glob: '*.symbols.nupkg');
+            echo "Current folder :" + pwd();
+            bat 'dir /b *.symbols.nupkg'; 
+            final n = findFiles(glob: '*.symbols.nupkg');
             echo "Found nupkg ${n.length}"
             for (i=0;i<n.length ; i++)
             {
