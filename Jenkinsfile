@@ -45,8 +45,10 @@ pipeline {
         dir('build') {
           script {
             final n = findFiles(glob: '*.symbols.nupkg');
+            echo n.length
             for (i=0;i<n.length ; i++)
             {
+              echo "Copy ${n[i]} to \"${nugetLocal}\""
               bat "\"${nugetExe}\" add ${n[i]} -Source \"${nugetLocal}\""
             }
           }
