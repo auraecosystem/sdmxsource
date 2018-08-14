@@ -3,10 +3,11 @@ pipeline {
   stages {
     stage('Prepare') {
       steps {
-        dir('build') {
+        dir(path: 'build') {
           bat 'del *.nupkg'
           bat 'del *.zip'
         }
+
       }
     }
     stage('Build') {
@@ -28,31 +29,36 @@ pipeline {
       }
     }
     stage('Archive') {
-      when { branch "release/*" }
+      when {
+        branch 'release/*'
+      }
       steps {
         script {
           bat "\"${tool name:'Default', type:'git'}\" build\\source.zip HEAD"
-         
+
           dir('build') {
             archiveArtifacts(artifacts: '*.nupkg', onlyIfSuccessful: true)
             archiveArtifacts(artifacts: '*.zip', onlyIfSuccessful: true)
           }
         }
+
       }
     }
     stage('Results') {
       steps {
-        dir('build') {
+        dir(path: 'build') {
           script {
             final n = findFiles(glob: '*.symbols.nupkg');
-            echo n.length
+            echo "Found nupkg ${n.length}"
             for (i=0;i<n.length ; i++)
             {
               echo "Copy ${n[i]} to \"${nugetLocal}\""
               bat "\"${nugetExe}\" add ${n[i]} -Source \"${nugetLocal}\""
             }
           }
+
         }
+
       }
     }
   }
