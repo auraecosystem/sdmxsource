@@ -7,7 +7,7 @@ pipeline {
     stage('Build') {
         
       steps {
-        dotNetBuild nugetExe: "${nugetExe"}, nugetLocal: "${nugetLocal}", target: 'Build', configuration:'Release'
+        dotNetBuild nugetExe: "${nugetExe}", nugetLocal: "${nugetLocal}", target: 'Build', configuration:'Release'
       }
     }
     stage('Archive') {
