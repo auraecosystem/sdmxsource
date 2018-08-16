@@ -1,28 +1,12 @@
+#!groovy
+@Library('dotnetutils')
 pipeline {
   agent any
   stages {
     stage('Build') {
         
       steps {
-        dir(path: 'build') {
-          script {
-            bat 'del *.nupkg'
-            bat 'del *.zip'
-          }
-        } 
-
-        script {
-          final slns = findFiles(glob: '*.sln');
-
-          for (i=0;i<slns.length ; i++)
-          {
-            bat "\"${nugetExe}\" restore ${slns[i]}"
-          }
-        }
-
-        script {
-          bat "\"${tool name:'MSBuild v15', type:'msbuild'}/msbuild.exe\" /t:Build /p:Configuration=Release build.proj"
-        }
+        dotNetBuild nugetExe: "${nugetExe"}, nugetLocal: "${nugetLocal}", target: 'Build', configuration:'Release'
       }
     }
     stage('Archive') {
