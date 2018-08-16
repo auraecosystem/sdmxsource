@@ -43,6 +43,10 @@ pipeline {
       }
     }
     stage('Results') {
+      when {
+        not { branch 'SDMXRI-*' }
+      }
+
       steps {
         dir(path: 'build') {
           script {
