@@ -19,7 +19,7 @@ pipeline {
         not { branch 'SDMXRI-*' }
       }
       steps {
-        dotNetResults()
+        dotNetResult()
       }
     }
   }
