@@ -11,7 +11,7 @@ pipeline {
     }
     stage('Archive') {
       steps {
-        dotNetArchive
+        dotNetArchive()
       }
     }
     stage('Results') {
@@ -19,7 +19,7 @@ pipeline {
         not { branch 'SDMXRI-*' }
       }
       steps {
-        dotNetResults
+        dotNetResults()
       }
     }
   }
