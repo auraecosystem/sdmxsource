@@ -550,7 +550,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 if (textFormatData["isSequence"] != null)
                 {
-                    textFormatMutableObject.Sequence = TertiaryBool.ParseBoolean(textFormatData.Value<bool>("interval"));
+                    textFormatMutableObject.Sequence = TertiaryBool.ParseBoolean(textFormatData.Value<bool>( "isSequence" ) );
                 }
 
                 if (textFormatData["maxLength"] != null)
