@@ -22,11 +22,5 @@ pipeline {
         dotNetResult()
       }
     }
-    stage('Dependencies') {
-      when { branch 'develop' }
-      steps {
-        dotNetBuildDeps(['estat_sdmxsource_extension.net'])
-      }
-    }
   }
 }
