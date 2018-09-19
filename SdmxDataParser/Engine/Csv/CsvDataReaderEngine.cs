@@ -209,10 +209,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
 
             // map headers
-
+            // Verification based on the implmenetation of the \SdmxDataParser\Engine\Reader\CompactDataReaderEngine.cs #587
             if (currentDsd.TimeDimension == null)
             {
-                throw new SdmxNotImplementedException(string.Format("The DSD: {0} has no time dimension. This is unsupported!", currentDsd.Id));
+                throw new SdmxNotImplementedException(string.Format("The DSD: {0} has no time dimension.", currentDsd.Id));
             }
 
             foreach (var dim in currentDsd.DimensionList.Dimensions)
@@ -272,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             var marker = new string(buffer);
 
             if(!marker.Substring(0,8).Equals("DATAFLOW"))
-                throw new InvalidOperationException("Wrong sdmx-csv input sream");
+                throw new InvalidOperationException("The DATAFLOW column is missing.");
 
             this._csvReader = new CsvReader(new StreamReader(this.DataLocation.InputStream), new CsvConfiguration()
             {
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             var match = urnRegex.Match(urn);
 
             if(!match.Success)
-                throw new InvalidOperationException(string.Format("Dataflow id in a wrong format: [{0}]", urn));
+                throw new InvalidOperationException(string.Format("Dataflow id is in a wrong format: [{0}], it should be 'AgencyId:DataflowId(Version)'", urn));
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
@@ -377,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             int index;
 
             if (!this._csvHeaders.TryGetValue(dim.Id, out index))
-                throw new SdmxSemmanticException(String.Format("Dimension with ID [{0}] is missing in a source", dim.Id));
+                throw new SdmxSemmanticException(String.Format("Dimension with ID [{0}] is missing in the csv file", dim.Id));
 
             return index;
         }
@@ -387,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             int index;
 
             if (!this._csvHeaders.TryGetValue(attr.Id, out index))
-                throw new SdmxSemmanticException(String.Format("Attribute with ID [{0}] is missing in a source", attr.Id));
+                throw new SdmxSemmanticException(String.Format("Attribute with ID [{0}] is missing in the csv file", attr.Id));
 
             return index;
         }
