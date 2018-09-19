@@ -852,11 +852,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
 
-            //// if (this.IsCrossSectional)
-            //// {
-            this.WriteAttributeString(AttributeNameTable.id, obsConcept);
-
-            //// }
+            if (this.IsCrossSectional)
+            {
+                this.WriteAttributeString(AttributeNameTable.id, obsConcept);
+            }
             this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
             this.WriteEndElement();
         }
