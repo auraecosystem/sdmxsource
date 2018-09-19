@@ -1,5 +1,24 @@
 # Changelog
 
+## sdmxsource.net v1.12.1 (2018-09-19)
+
+## Details v1.12.1
+
+1. Changes in the SDMX CSV writer error messages (OECD)
+1. Align SDMX v2.1 Generic Data output to the Java version
+1. Fix text format issue in SDMX JSON Structure parser (OECD)
+
+## Tickets v1.12.1
+
+The following new features added:
+
+- SDMXRI-686: Generic 21 Format and ObsDimension TAG (QTM1-2018.SC000641)
+- SDMXRI-642: SDMX-csv writer .NET (OECD)
+
+The following bugs have been corrected:
+
+- SDMXRI-781: SDMX Structure JSON parser (V10) text format issue (OECD)
+
 ## sdmxsource.net v1.12.0 (2018-08-03)
 
 ## Details v1.12.0
