@@ -455,7 +455,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 foreach (var sBean in seriesAttributes)
                 {
-                    var id = sBean.Concept.Id;
+                    var id = sBean.Id;
 
                     // If this is Time Series query against the Series Key.
                     var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
