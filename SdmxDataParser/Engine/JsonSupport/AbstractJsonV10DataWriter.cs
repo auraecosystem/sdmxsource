@@ -233,7 +233,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("[values]");
             this.JsonGenerator.WriteArrayFieldStart("values");
             var allCodes = this.GetReportedValues(component.Id);
-            var parentCodes = new Dictionary<string, ICodeSuperObject>();
 
             foreach (var currentCode in allCodes)
             {
@@ -263,30 +262,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         id = code.Id;
                         this.JsonGenerator.WriteStringField("id", id);
                         WriteLocalizedText("name", code.Names);
-
-                        if (code.HasParent())
-                        {
-                            var parentCode = code.Parent;
-                            this.JsonGenerator.WriteStringField("parent", parentCode.Id);
-
-                            //Add parent code only if not already present in allCodes
-                            if(!(parentCodes.ContainsKey(parentCode.Id) || allCodes.Contains(parentCode.Id)))
-                            {
-                                parentCodes.Add(parentCode.Id, parentCode);
-                            }
-                            
-                            //Loop to the root to include the complete hierachy
-                            while (parentCode.HasParent())
-                            {
-                                parentCode = parentCode.Parent;
-
-                                //Add parent code only if not already present in allCodes
-                                if (!(parentCodes.ContainsKey(parentCode.Id) || allCodes.Contains(parentCode.Id)))
-                                {
-                                    parentCodes.Add(parentCode.Id, parentCode);
-                                }
-                            }
-                        }
                     }
                     else
                     {
@@ -296,22 +271,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
 
                 _log.Debug("{/}");
-                this.JsonGenerator.WriteEndObject();
-            }
-
-            //Support for code parents to return complete upper-level hierarchies.
-            foreach(var parentCode in parentCodes)
-            {
-                this.JsonGenerator.WriteStartObject();
-
-                this.JsonGenerator.WriteStringField("id", parentCode.Value.Id);
-                WriteLocalizedText("name", parentCode.Value.Names);
-
-                if (parentCode.Value.HasParent())
-                {
-                    this.JsonGenerator.WriteStringField("parent", parentCode.Value.Parent.Id);
-                }
-
                 this.JsonGenerator.WriteEndObject();
             }
 
