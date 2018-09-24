@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             Id = orderedDim[i].Id
                         };
                         keyValue.KeyValues.AddAll(query.QueryList[i]);
-                        Selections.Add(new KeyValuesCore(keyValue, null));
+                        selections.Add(new KeyValuesCore(keyValue, null));
                     }
                 }
             }
