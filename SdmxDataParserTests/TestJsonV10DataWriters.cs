@@ -54,6 +54,8 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util.Io;
 
+    using DataType = Org.Sdmxsource.Sdmx.Api.Constants.DataType;
+
     /// <summary>
     ///     Test unit for SDMX Data Writers
     /// </summary>
@@ -65,17 +67,21 @@ namespace SdmxDataParserTests
         /// <summary>
         /// 
         /// </summary>
-        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.flat.xml")]
-        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml")]
-        public void TestJsonV10DataWriterEngine(string dsdFile, string dataFile)
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
+        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
+        public void TestJsonV10DataWriterEngine(string dsdFile, string dataFile, string dimensionAtObservation)
         {
             DataType dataType = DataType.GetFromEnum(DataEnumType.Json10);
             ISdmxObjects sdmxObjects = GetSdmxObjects(dsdFile);
             IDataStructureObject dsd = sdmxObjects.DataStructures.First();
 
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+
             var fileName = dataFile.Replace(".xml",".json");
-            string dimensionAtObservation;
+            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+            {
+                fileName = fileName.Replace(".series.", ".flat.");
+            }
 
             var preferedLanguageTranslator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
@@ -92,10 +98,9 @@ namespace SdmxDataParserTests
                 CultureInfo.GetCultureInfo("en"));
 
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), new ReportedDateEngine()), null);
-            IReadableDataLocationFactory _factory = new ReadableDataLocationFactory();
-            int seriesCount = 0, observationCount = 0;
+            IReadableDataLocationFactory factory = new ReadableDataLocationFactory();
 
-            using (var sourceData = _factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            using (var sourceData = factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
                 {
@@ -109,7 +114,11 @@ namespace SdmxDataParserTests
                             writer))
                         {
                             dataWriter.WriteHeader(dataReaderEngine.Header);
-                            dimensionAtObservation = dataReaderEngine.Header.Structures.First().DimensionAtObservation;
+
+                            if (string.IsNullOrEmpty(dimensionAtObservation))
+                            {
+                                dimensionAtObservation = dataReaderEngine.Header.Structures.First().DimensionAtObservation;
+                            }
 
                             IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
                             IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
@@ -119,6 +128,11 @@ namespace SdmxDataParserTests
                             //--
                             if (dataReaderEngine.MoveNextDataset())
                             {
+                                foreach (var att in dataReaderEngine.DatasetAttributes)
+                                {
+                                    dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                }
+
                                 dataWriter.StartSeries();
 
                                 while (dataReaderEngine.MoveNextKeyable())
@@ -127,16 +141,18 @@ namespace SdmxDataParserTests
                                     
                                     if (currentKey.Series)
                                     {
-                                        seriesCount++;
-
                                         foreach (var kv in currentKey.Key)
                                         {
                                             dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
                                         }
 
+                                        foreach (var att in currentKey.Attributes)
+                                        {
+                                            dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                        }
+
                                         while (dataReaderEngine.MoveNextObservation())
                                         {
-                                            observationCount++;
                                             IObservation currentObservation = dataReaderEngine.CurrentObservation;
                                             
                                             dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime, currentObservation.ObservationValue);
@@ -161,36 +177,41 @@ namespace SdmxDataParserTests
 
             VerifyJsonResult(result);
 
+            // Common checks
             VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
 
             VerifyJObject("\"Households Economic Conditions and Disparities - Consumer confidence\"", result, "data.structure.name.en");
 
-            if(dimensionAtObservation == DatasetStructureReference.AllDimensions)
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"name\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // Format specific checks
+            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
             {
                 VerifyJObject("{\"id\":\"FREQ\",\"name\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"name\":{\"en\":\"annual\"}},{\"id\":\"Q\",\"name\":{\"en\":\"quarterly\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("\"ITF\"", result, "data.structure.dimensions.observation[1].values[0].parent");
-
-                VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[]}",
-                    result, "data.structure.attributes.dataSet[0]");
-
-                VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[]}",
-                    result, "data.structure.attributes.observation[0]");
-
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.observation[8]");
+
+                VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+                VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[9].values[0].name");
             }
             else
             {
                 VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[]}",
-                    result, "data.structure.attributes.dataSet[0]");
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
+                    result, "data.structure.attributes.series[0]");
 
-                VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
-                    result, "data.structure.attributes.observation[0]");
+                VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+                VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[0].values[0].name");
             }
         }
 

@@ -721,7 +721,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 if (component is IDimension)
                 {
                     var dimension = component as IDimension;
-                    _jsonGenerator.WriteNumberField("position", dimension.Position);
+                    // Note that a Dimensions' position is 1 indexed, but we need it 0-indexed, so subtract 1
+                    _jsonGenerator.WriteNumberField("position", dimension.Position - 1);
                     _jsonGenerator.WriteStringField("type", component.StructureType.UrnClass);
 
                     WriteConceptRoles(dimension.ConceptRole);
@@ -751,7 +752,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteArrayFieldStart("conceptRoles");
                 foreach (var conceptRole in conceptRoles)
                 {
-                    _jsonGenerator.WriteString(conceptRole.MaintainableId);
+                    _jsonGenerator.WriteString(conceptRole.TargetUrn.ToString());
                 }
 
                 _jsonGenerator.WriteEndArray();

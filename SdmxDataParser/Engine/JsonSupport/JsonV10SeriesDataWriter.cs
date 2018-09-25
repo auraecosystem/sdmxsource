@@ -333,6 +333,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
                     this.JsonGenerator.WriteStringField("start", start);
                     this.JsonGenerator.WriteStringField("end", end);
+                    this.JsonGenerator.WriteStringField("id", id);
+                    this.WriteLocalizedText("name", currentCode);
                 }
                 else
                 {
