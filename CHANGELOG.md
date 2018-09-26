@@ -6,7 +6,11 @@
 
 1. Changes in the SDMX CSV writer error messages (OECD)
 1. Align SDMX v2.1 Generic Data output to the Java version
+1. Fix available constraint query handling
 1. Fix text format issue in SDMX JSON Structure parser (OECD)
+1. Fix time period output in SDMX-JSON data (OECD)
+1. Fix SDMX-JSON DSD dimension position, it starts now from 0. (OECD)
+1. Fix SDMX-JSON DSD concept role output, it now has the full URN instead of the id. (OECD)
 
 ## Tickets v1.12.1
 
@@ -18,6 +22,9 @@ The following new features added:
 The following bugs have been corrected:
 
 - SDMXRI-781: SDMX Structure JSON parser (V10) text format issue (OECD)
+- SDMXRI-789: "id" and "name" missing for the TIME_PERIOD in JSON (3rd-level-support) (OECD)
+- SDMXRI-669: Support for partial/special codelists in REST in .NET (QTM6-2017.SC000281)
+- SDMXRI-785: SDMX JSON v1.0 structural metadata writer possibly issues (OECD)
 
 ## sdmxsource.net v1.12.0 (2018-08-03)
 
