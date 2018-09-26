@@ -1,6 +1,6 @@
 # Changelog
 
-## sdmxsource.net v1.12.1 (2018-09-19)
+## sdmxsource.net v1.12.1 (2018-09-26)
 
 ## Details v1.12.1
 
