@@ -26,6 +26,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System;
     using System.Collections.Generic;
 
+    using Builder.SdmxObjects;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,6 +42,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Log;
+
+    using SdmxObjects.Model;
 
     /// <summary>
     ///     The structure parsing manager implementation.
@@ -64,14 +68,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The structure parser factory
         /// </summary>
         private readonly IList<IStructureParserFactory> _structureParserFactories;
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
-        /// </summary>
-        public StructureParsingManager()
-            : this((IStructureParserFactory[])null)
-        {
-        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
@@ -104,6 +100,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
+        /// </summary>
+        public StructureParsingManager()
+            : this((IStructureParserFactory[])null)
+        {
+        }
+        /// <summary>
         ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
         /// </summary>
         /// <param name="structureParserFactory">
@@ -114,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             if (!ObjectUtil.ValidCollection<IStructureParserFactory>(structureParserFactory))
             {
-                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory() };
+                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(),new SdmxJsonStructureParserFactoryV1WS<SdmxObjectsJsonV1Builder>(new SdmxObjectsJsonV1Builder()) };
             }
             else
             {

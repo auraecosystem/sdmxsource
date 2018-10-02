@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureParserFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-03-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -185,6 +185,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             _log.Debug("Schema Version : " + schemaVersion.EnumType);
 
             if (schemaVersion.EnumType == SdmxSchemaEnumType.Edi)
+            {
+                return null;
+            }
+
+            if (schemaVersion.EnumType == SdmxSchemaEnumType.Json)
             {
                 return null;
             }
