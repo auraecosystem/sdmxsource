@@ -59,24 +59,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public StructureParsingJsonManager(SdmxStructureJsonFormat sdmxStructureJsonFormat)
         {
             this._structureParserFactories = new List<IStructureParserFactory>();
-                                                 //{
-                                                 //    //new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
-                                                 //    //    null,
-                                                 //    //    sdmxStructureJsonFormat),
-                                                 //    new SdmxJsonStructureParserFactory<SdmxObjectsJsonV2Builder>(
-                                                 //        null,
-                                                 //        sdmxStructureJsonFormat)
-                                                 //};
+            //{
+            //    //new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
+            //    //    null,
+            //    //    sdmxStructureJsonFormat),
+            //    new SdmxJsonStructureParserFactory<SdmxObjectsJsonV2Builder>(
+            //        null,
+            //        sdmxStructureJsonFormat)
+            //};
 
-            if(sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.Json)
+            if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.Json)
             {
-                this._structureParserFactories.Add(new SdmxJsonStructureParserFactoryV1WS<SdmxObjectsJsonBuilder>(
+                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonBuilder>(
                     null,
                     sdmxStructureJsonFormat));
             }
             else if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == Api.Constants.StructureOutputFormatEnumType.JsonV10)
             {
-                this._structureParserFactories.Add(new SdmxJsonStructureParserFactoryV1WS<SdmxObjectsJsonV1Builder>(
+                this._structureParserFactories.Add(new SdmxJsonStructureParserFactory<SdmxObjectsJsonV1Builder>(
                     null,
                     sdmxStructureJsonFormat));
             }

@@ -1,3 +1,32 @@
+// -----------------------------------------------------------------------
+// <copyright file="SdmxJsonStructureParserFactoryV1WS.cs" company="EUROSTAT">
+//   Date Created : 2018-10-01
+//   Copyright (c) 2012, 2018 by the European Union. 
+// 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+// 
+//     This file is part of SdmxStructureParser.
+// 
+//     SdmxStructureParser is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+// 
+//     SdmxStructureParser is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+// 
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
+//     
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System;
@@ -5,7 +34,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using System.Security;
     using System.Xml;
 
-    using Api.Builder;
     using Api.Constants;
     using Api.Exception;
     using Api.Factory;
@@ -19,26 +47,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
 
-    using SdmxObjects.Model;
-
     using Util.Sdmx;
 
     /// <inheritdoc />
     /// <summary>
     /// </summary>
-    /// <typeparam name="T"></typeparam>
     /// <seealso cref="T:Org.Sdmxsource.Sdmx.Api.Factory.IStructureParserFactory" />
-    internal class SdmxJsonStructureParserFactoryV1WS<T> : IStructureParserFactory where T : class, IBuilder<ISdmxObjects, JObject>
+    internal class SdmxJsonStructureParserFactoryV1WS : IStructureParserFactory
+
     {
         /// <summary>
         ///     The log.
         /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactoryV1WS<T>));
+        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxJsonStructureParserFactoryV1WS));
 
         /// <summary>
         ///     The sdmx objects builder.
         /// </summary>
-        private readonly T _sdmxBeansJsonBuilder;
+        private readonly SdmxObjectsJsonV1Builder _sdmxBeansJsonBuilder;
 
         /// <summary>
         ///     If set to a value other than <see cref="SdmxSchemaEnumType.Null" />, this SDMX schema will be assumed for all input
@@ -53,42 +79,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         //{
         //}
 
+        /// <inheritdoc />
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
+        ///     Initializes a new instance of the <see cref="T:Org.Sdmxsource.Sdmx.Structureparser.Factory.SdmxJsonStructureParserFactory`1" /> class.
         /// </summary>
-        /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
-        public SdmxJsonStructureParserFactoryV1WS(
-            T sdmxBeansJsonBuilder)
-            : this(sdmxBeansJsonBuilder, null)
-        {
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxJsonStructureParserFactory" /> class.
-        /// </summary>
-        /// <param name="sdmxBeansJsonBuilder">The SDMX beans builder.</param>
-        /// <param name="sdmxStructureJsonFormat">The SDMX Structure Json Format.</param>
-        public SdmxJsonStructureParserFactoryV1WS(
-            T sdmxBeansJsonBuilder,
-            SdmxStructureJsonFormat sdmxStructureJsonFormat)
+        public SdmxJsonStructureParserFactoryV1WS()
         {
             this._sdmxSchema = SdmxSchemaEnumType.Json;
-            if (sdmxBeansJsonBuilder == null)
-            {
-                if (sdmxStructureJsonFormat.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json)
-                {
-                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonBuilder(sdmxStructureJsonFormat)) as T;
-                }
-                else
-                {
-                    this._sdmxBeansJsonBuilder = (new SdmxObjectsJsonV1Builder(sdmxStructureJsonFormat)) as T;
-                }
-
-            }
-            else
-            {
-                this._sdmxBeansJsonBuilder = sdmxBeansJsonBuilder;
-            }
+            this._sdmxBeansJsonBuilder = new SdmxObjectsJsonV1Builder();
         }
 
         /// <summary>
@@ -115,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 throw new ArgumentNullException("dataLocation");
             }
 
-            SdmxSchema schemaVersion =
+            var schemaVersion =
                 SdmxSchema.GetFromEnum(
                     this._sdmxSchema == SdmxSchemaEnumType.Null
                         ? SdmxMessageUtil.GetSchemaVersion(dataLocation)
@@ -132,8 +130,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             {
                 try
                 {
-                    using (StreamReader sr = new StreamReader(dataLocation.InputStream))
-                    using (JsonTextReader reader = new JsonTextReader(sr))
+                    using (var sr = new StreamReader(dataLocation.InputStream))
+                    using (var reader = new JsonTextReader(sr))
                     {
                         return this.ParseSdmxJsonStructureMessage((JObject)JToken.ReadFrom(reader));
                     }
