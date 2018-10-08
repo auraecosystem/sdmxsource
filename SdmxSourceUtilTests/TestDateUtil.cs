@@ -28,6 +28,7 @@ namespace SdmxSourceUtilTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
@@ -254,6 +255,21 @@ namespace SdmxSourceUtilTests
             var dateTime = DateUtil.FormatDate(dateStr);
             var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             Assert.That(roundTrip, Is.EqualTo(dateStr));
+        }
+
+        [TestCase("2005-01-01", "2004-W53")]
+        [TestCase("2001-01-01", "2001-W01")]
+        [TestCase("2000-12-31", "2000-W52")]
+        [TestCase("2007-12-31", "2008-W01")]
+        [TestCase("2018-05-14", "2018-W20")]
+        [TestCase("2018-05-21", "2018-W21")]
+        [TestCase("2018-01-01", "2018-W01")]
+        public void TestWeekly(string givenDate, string expectedWeek)
+        {
+            var sdmxDate = new SdmxDateCore(givenDate);
+            var date = sdmxDate.Date;
+            var week = new SdmxDateCore(date, TimeFormatEnumType.Week);
+            Assert.That(week.DateInSdmxFormat, Is.EqualTo(expectedWeek));
         }
 
         /// <summary>

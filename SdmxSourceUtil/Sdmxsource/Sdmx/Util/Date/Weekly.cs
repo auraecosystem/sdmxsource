@@ -295,12 +295,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public string ToString(DateTime time)
         {
             var normTime = SetDateToStartOfTheWeek(time);
+            var weekOfYear = this._calendar.GetWeekOfYear(normTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            int year = weekOfYear >= 52 && normTime.Month == 1 ? normTime.Year - 1 : normTime.Year;
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             return string.Format(
                 fmt, 
-                SdmxDateTimeFormat, 
-                normTime,
-                _calendar.GetWeekOfYear(normTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday));
+                SdmxDateTimeFormat,
+                new DateTime(year, 1, 1),
+                weekOfYear);
         }
 
         /// <summary>
@@ -317,20 +319,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             IFormatProvider fmt = CultureInfo.InvariantCulture;
             var normTime = SetDateToStartOfTheWeek(time);
             var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+            int year = GetWeekYear(weekOfYear, normTime);
             if (time.Offset == TimeSpan.Zero)
             {
                 return string.Format(
                     fmt, 
                     SdmxDateTimeFormat, 
-                    normTime,
+                    new DateTime(year, 1, 1),
                     weekOfYear);
             }
 
             return string.Format(
                 fmt, 
                     SdmxDateTimeFormatWithOffset, 
-                normTime,
+                    new DateTime(year, 1, 1),
                     weekOfYear);
+        }
+
+        private static int GetWeekYear(int weekOfYear, DateTimeOffset normTime)
+        {
+            if (weekOfYear >= 52 && normTime.Month == 1)
+            {
+                return normTime.Year - 1;
+            }
+            else if (weekOfYear == 1 && normTime.Month == 12)
+            {
+                return normTime.Year + 1;
+            }
+            else
+            {
+                return normTime.Year;
+            }
         }
 
         /// <summary>
@@ -364,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             // Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
             // be the same week# as whatever Thursday, Friday or Saturday are,
             // and we always get those right
-            DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(startDate);
+            DayOfWeek day = this._calendar.GetDayOfWeek(startDate);
             if (day >= DayOfWeek.Monday && day <= DayOfWeek.Wednesday)
             {
                 startDate = startDate.AddDays(3);
