@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataReaderWriterTransformTests.cs" company="EUROSTAT">
 //   Date Created : 2016-09-02
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -274,7 +274,6 @@ namespace SdmxDataParserTests
             var xElement2 = xDocument.Descendants().First(x => x.Name.LocalName == "Obs");
             var obs = xElement2.Descendants();
 
-            Assert.That(obs.ElementAt(0).FirstAttribute.Value, Is.EqualTo("TIME_PERIOD"));
             Assert.That(obs.ElementAt(0).LastAttribute.Value, Is.EqualTo("Q"));
             Assert.That(obs.ElementAt(1).FirstAttribute.Value, Is.EqualTo("0"));
 
