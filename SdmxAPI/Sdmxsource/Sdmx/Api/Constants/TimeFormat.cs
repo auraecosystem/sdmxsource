@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             // SDMX v2.1 specific formats. They do not exist in SdmxSource proper. Do not delete after re-sync
             _reportingMonth = new TimeFormat(TimeFormatEnumType.ReportingMonth, "M", "Reporting Month", "P1M");
-            _reportingYear = new TimeFormat(TimeFormatEnumType.ReportingYear, "Y", "Reporting Year", "P1Y");
+            _reportingYear = new TimeFormat(TimeFormatEnumType.ReportingYear, "A", "Reporting Year", "P1Y");
             _reportingDay = new TimeFormat(TimeFormatEnumType.ReportingDay, "D", "Reporting Day", "P1D");
             _timeRange = new TimeFormat(TimeFormatEnumType.TimeRange, "R", "Time Range", null);
 
