@@ -84,6 +84,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxObjectsJsonV1Builder"/> class.
+        /// </summary>
+        public SdmxObjectsJsonV1Builder()
+        {
+        }
+
+        /// <summary>
         /// Build beans from Json Structure Document
         /// </summary>
         /// <param name="buildFrom">

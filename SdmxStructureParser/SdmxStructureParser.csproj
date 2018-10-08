@@ -265,6 +265,7 @@
     <Compile Include="Engine\Writing\SchemaLocationWriter.cs" />
     <Compile Include="Factory\SdmxErrorWriterFactory.cs" />
     <Compile Include="Factory\SdmxJsonStructureParserFactory.cs" />
+    <Compile Include="Factory\SdmxJsonStructureParserFactoryV1WS.cs" />
     <Compile Include="Factory\SdmxJsonStructureWriterFactory.cs" />
     <Compile Include="Factory\SdmxStructureParserFactory.cs" />
     <Compile Include="Factory\SdmxStructureWriterFactory.cs" />
