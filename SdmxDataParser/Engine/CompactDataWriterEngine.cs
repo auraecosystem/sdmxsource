@@ -596,7 +596,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="header">
         ///     The dataset header
         /// </param>
-        protected override void WriteFormatDataSet(IDatasetHeader header)
+        /// <param name="dataflow"></param>
+        protected override void WriteFormatDataSet(IDatasetHeader header, IDataflowObject dataflow)
         {
             if (this._startedDataSet)
             {
@@ -611,6 +612,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                                 : this.Namespaces.Message;
             this.WriteStartElement(dataSetNS, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);
+            if (dataflow != null)
+            {
+                this.WriteDataflowValues(header, dataflow);
+            }
             this._startedDataSet = true;
         }
 

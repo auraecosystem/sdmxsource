@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            base.StartDataset(null, dsd, header);
+            base.StartDataset(dataflow, dsd, header);
             if (dsd.CrossSectionalMeasures.Count == 0)
             {
                 this._primaryMeasureName = dsd.PrimaryMeasure.ConceptRef.ChildReference.Id;
@@ -558,13 +558,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             return null;
         }
 
+        /// <inheritdoc />
         /// <summary>
-        ///     Conditionally start the DataSet if <see cref="_startedDataSet" /> is false
+        ///     Conditionally start the DataSet if <see cref="F:Org.Sdmxsource.Sdmx.DataParser.Engine.CrossSectionalWriterEngine._startedDataSet" /> is false
         /// </summary>
         /// <param name="header">
         ///     The Dataset header
         /// </param>
-        protected override void WriteFormatDataSet(IDatasetHeader header)
+        /// <param name="dataflow"></param>
+        protected override void WriteFormatDataSet(IDatasetHeader header, IDataflowObject dataflow)
         {
             if (this._startedDataSet)
             {
@@ -573,6 +575,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);
+            if (dataflow != null)
+            {
+                this.WriteDataflowValues(header,dataflow);
+            }
             this._startedDataSet = true;
         }
 

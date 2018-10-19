@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._startedHeader = true;
             }
 
-            this.WriteFormatDataSet(header);
+            this.WriteFormatDataSet(header,dataflow);
             this._startedDataSet = true;
         }
 
@@ -589,7 +589,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="header">
         ///     The dataset header
         /// </param>
-        protected abstract void WriteFormatDataSet(IDatasetHeader header);
+        /// <param name="dataflow"></param>
+        protected abstract void WriteFormatDataSet(IDatasetHeader header, IDataflowObject dataflow);
 
         /// <summary>
         ///     This method is used to write the root xml tag and *Data tag
@@ -800,6 +801,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 throw new ArgumentException(
                     "One or more of the required namespaces are not set. Please set Message, Common, Xsi and either DataSetStructureSpecific or Generic namespaces. Else use another ctor to use the defaults.");
+            }
+        }
+
+        /// <summary>
+        /// Writes the dataflow values.
+        /// </summary>
+        /// <param name="header">The header.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        protected void WriteDataflowValues(IDatasetHeader header, IDataflowObject dataflow)
+        {
+            if (header != null)
+            {
+                this.TryWriteAttribute(AttributeNameTable.dataflowID, dataflow.Id);
+                this.TryWriteAttribute(AttributeNameTable.dataflowAgencyID, dataflow.AgencyId);
             }
         }
     }
