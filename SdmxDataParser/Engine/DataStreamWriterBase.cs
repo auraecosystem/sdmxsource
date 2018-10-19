@@ -807,15 +807,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         /// Writes the dataflow values.
         /// </summary>
-        /// <param name="header">The header.</param>
         /// <param name="dataflow">The dataflow.</param>
-        protected void WriteDataflowValues(IDatasetHeader header, IDataflowObject dataflow)
+        protected void WriteDataflowValues(IDataflowObject dataflow)
         {
-            if (header != null)
-            {
-                this.TryWriteAttribute(AttributeNameTable.dataflowID, dataflow.Id);
-                this.TryWriteAttribute(AttributeNameTable.dataflowAgencyID, dataflow.AgencyId);
-            }
+            this.TryWriteAttribute(AttributeNameTable.dataflowID, dataflow.Id);
+            this.TryWriteAttribute(AttributeNameTable.dataflowAgencyID, dataflow.AgencyId);
         }
     }
 }

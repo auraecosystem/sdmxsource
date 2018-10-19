@@ -38,14 +38,20 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
@@ -367,7 +373,7 @@ namespace SdmxDataParserTests
         {
             ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsd();
             var fileInfo = new FileInfo("cross-TestCrossWriterNoXSMeasureWithTime.xml");
-            WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject);
+            WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject, null, null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
             using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
@@ -390,7 +396,39 @@ namespace SdmxDataParserTests
             }
         }
 
+        [Test]
+        public void TestDataflowInformationV20()
+        {
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsd();
+            var fileInfo = new FileInfo("cross-TestCrossWriterNoXSMeasureWithTime.xml");
+            var sdmxObjects = GetSdmxObjects("tests/v21/Dataflow.xml");
+            WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject,sdmxObjects.Dataflows.First(), null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
+            {
+                Assert.NotNull(dataReaderEngine);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableId, sdmxObjects.Dataflows.First().Id);
+                Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.AgencyId, sdmxObjects.Dataflows.First().AgencyId);
+            }
+        }
 
+        private static ISdmxObjects GetSdmxObjects(string fileName)
+        {
+            ISdmxObjects objects;
+            var file = new FileInfo(fileName);
+            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
+            using (var readable = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
+                objects = structureWorkspace.GetStructureObjects(false);
+            }
+
+            return objects;
+        }
         /// <summary>
         ///     Tests the cross writer no XS measure with time.
         /// </summary>
@@ -399,7 +437,7 @@ namespace SdmxDataParserTests
         {
             ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdPMConceptName();
             var fileInfo = new FileInfo("cross-TestCrossWriterNoXSMeasureWithCustomPMConcept.xml");
-            WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject);
+            WriteCrossData(fileInfo.ToString(), crossSectionalDataStructureObject, null, null, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
             using (var sourceData = this._factory.GetReadableDataLocation(fileInfo))
@@ -816,13 +854,16 @@ namespace SdmxDataParserTests
         /// <param name="crossSectionalDataStructureObject">
         /// The cross sectional data structure object.
         /// </param>
-        private static void WriteCrossData(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
+        /// <param name="dataflowObject"></param>
+        /// <param name="datasetHeader"></param>
+        /// <param name="sdmxSchema"></param>
+        private static void WriteCrossData(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject, IDataflowObject dataflowObject, IDatasetHeader datasetHeader, SdmxSchema sdmxSchema)
         {
             using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings { Indent = true }))
-            using (ICrossSectionalWriterEngine crossSectionalWriter = new CrossSectionalWriterEngine(writer, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo)))
+            using (ICrossSectionalWriterEngine crossSectionalWriter = new CrossSectionalWriterEngine(writer, sdmxSchema))
             {
                 crossSectionalWriter.WriteHeader(new HeaderImpl("TEST_ID", "TEST_SENDER"));
-                crossSectionalWriter.StartDataset(null, crossSectionalDataStructureObject, null);
+                crossSectionalWriter.StartDataset(dataflowObject, crossSectionalDataStructureObject, datasetHeader);
                 crossSectionalWriter.StartXSGroup();
                 crossSectionalWriter.WriteXSGroupKeyValue("FREQ", "Q");
                 crossSectionalWriter.WriteXSGroupKeyValue("TIME_PERIOD", "2005-Q1");

@@ -612,9 +612,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                                 : this.Namespaces.Message;
             this.WriteStartElement(dataSetNS, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);
-            if (dataflow != null)
+            if (dataflow != null && !this.IsTwoPointOne)
             {
-                this.WriteDataflowValues(header, dataflow);
+                this.WriteDataflowValues(dataflow);
             }
             this._startedDataSet = true;
         }

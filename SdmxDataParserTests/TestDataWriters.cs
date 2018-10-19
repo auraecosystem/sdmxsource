@@ -868,6 +868,47 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase(SdmxSchemaEnumType.VersionTwo)]
+        [TestCase(SdmxSchemaEnumType.VersionTwoPointOne)]
+        public void TestDataflowInformation(SdmxSchemaEnumType version)
+        {
+            var sdmxObjects = GetSdmxObjects("tests/v21/264D_264_SALDI+2.1.xml");
+            var fileInfo = new FileInfo("dataflowtest.xml");
+            using (XmlWriter writer = XmlWriter.Create(fileInfo.Name, new XmlWriterSettings { Indent = true }))
+            using (var compactDataWriterEngine = new CompactDataWriterEngine(writer, SdmxSchema.GetFromEnum(version)))
+            {
+                compactDataWriterEngine.WriteHeader(new HeaderImpl("TEST_ID", "TEST_SENDER"));
+                compactDataWriterEngine.StartDataset(sdmxObjects.Dataflows.First(), sdmxObjects.DataStructures.First(), null);
+                var annotation = new AnnotationMutableCore() { Title = "TEST_TITLE", Type = "TEST_TYPE" };
+                annotation.AddText("en", "TEST_TEXT");
+                var a = new AnnotationObjectCore(annotation, null);
+                compactDataWriterEngine.StartSeries(a);
+                compactDataWriterEngine.WriteSeriesKeyValue("A","B");
+                compactDataWriterEngine.WriteSeriesKeyValue("C", "D");
+                compactDataWriterEngine.WriteSeriesKeyValue("E", "F");
+                compactDataWriterEngine.WriteAttributeValue("DECIMALS", "3");
+            }
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(fileInfo))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, sdmxObjects.DataStructures.First(), null))
+            {
+                Assert.NotNull(dataReaderEngine);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                if (version == SdmxSchemaEnumType.VersionTwo)
+                {
+                    Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableStructureEnumType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableId, sdmxObjects.Dataflows.First().Id);
+                    Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.AgencyId, sdmxObjects.Dataflows.First().AgencyId);
+                }
+                else
+                {
+                    Assert.AreNotEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableStructureEnumType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                }
+            }
+        }
+
         /// <summary>
         /// Tests the data writer engine all dimensions.
         /// </summary>
