@@ -1,5 +1,28 @@
 # Changelog
 
+## sdmxsource.net v1.13.0 (2018-10-31)
+
+## Details v1.13.0
+
+1. Synchronize .NET SDMX v2.0 Dataset element ouput to Java
+1. Fix Frequency code for reporting period
+1. Support JSON Submit Structure
+1. JSON fixes by OECD:
+   1. Fix for the missing series level attributes when the component id is not identical to the concept id in json data messages
+   1. Parent codes no longer presented at code lists with hierarchy in structure section of `data+json;version=1.0.0`
+
+## Tickets v1.13.0
+
+The following new features added:
+
+- SDMXRI-835: Include the dataflowId and the dataflowAgencyId in Compact Data Dataset
+- SDMXRI-712: SDMX-JSON structure submit via REST in NSI WS (COLLAB,OECD,QTM1-2018.SC000641)
+
+The following bugs have been corrected:
+
+- SDMXRI-760: Attribute management fix in csv,  json, xml (abstract, generic readers) (OECD)
+- SDMXRI-667: SDMX v2.1 Time Range in .NET (QTM6-2017.SC000281)
+
 ## sdmxsource.net v1.12.1 (2018-09-26)
 
 ## Details v1.12.1
