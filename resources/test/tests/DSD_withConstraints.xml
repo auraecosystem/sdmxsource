@@ -1,0 +1,3259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:xml="http://www.w3.org/XML/1998/namespace"
+    xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+    xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+    xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+    xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message SDMXMessage.xsd">
+    <mes:Header>
+        <mes:ID>STES</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2018-01-26T16:26:46</mes:Prepared>
+        <mes:Sender id="6O0"/>
+    </mes:Header>
+    <mes:Structures>
+        <str:Dataflows>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@BTS(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@BTS" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Business tendency surveys</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@CPI(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@CPI" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Consumer prices</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@CS(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@CS" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Consumer surveys</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@FINMARK(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@FINMARK" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Financial markets</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@INDSERV(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@INDSERV" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Production, sales, work started and orders</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@LABMARK(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@LABMARK" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Labour Market</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@MONAGG(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@MONAGG" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Monetary aggregates</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@PPI(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@PPI" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Producer prices</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+            <str:Dataflow
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:STES@TRADE(1.0)"
+                isExternalReference="false" agencyID="OECD" id="STES@TRADE" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Imports and exports</com:Name>
+                <str:Structure>
+                    <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                        class="DataStructure"/>
+                </str:Structure>
+            </str:Dataflow>
+        </str:Dataflows>
+        <str:Codelists>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_ACTIVITY(1.1)"
+                isExternalReference="false" agencyID="OECD" id="CL_ACTIVITY" isFinal="true"
+                version="1.1">
+                <com:Name xml:lang="en">Activity</com:Name>
+                <com:Description xml:lang="en">ISIC Rev. 4 classifications of economic
+                    activities</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1)._T"
+                    id="_T">
+                    <com:Name xml:lang="en">Total - All activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1)._Z"
+                    id="_Z">
+                    <com:Name xml:lang="en">Not applicable</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).ATSXC"
+                    id="ATSXC">
+                    <com:Name xml:lang="en">Non-manufacturing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).A"
+                    id="A">
+                    <com:Name xml:lang="en">Agriculture, forestry and fishing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).B"
+                    id="B">
+                    <com:Name xml:lang="en">Mining and quarrying</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).BTE"
+                    id="BTE">
+                    <com:Name xml:lang="en">Industry (except construction)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).BTF"
+                    id="BTF">
+                    <com:Name xml:lang="en">Industry and construction</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).BTN"
+                    id="BTN">
+                    <com:Name xml:lang="en">Business economy</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).BTS"
+                    id="BTS">
+                    <com:Name xml:lang="en">Industry, construction and services (except activities
+                        of households as employers and extra-territorial organisations and
+                        bodies)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).BTD"
+                    id="BTD">
+                    <com:Name xml:lang="en">Mining, Manufacturing, and Energy</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).B_C"
+                    id="B_C">
+                    <com:Name xml:lang="en">Manufacturing and mining</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).C"
+                    id="C">
+                    <com:Name xml:lang="en">Manufacturing</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).C10T12"
+                    id="C10T12">
+                    <com:Name xml:lang="en">Manufacture of food products; beverages and tobacco
+                        products</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).D"
+                    id="D">
+                    <com:Name xml:lang="en">Electricity, gas, steam and air conditioning
+                        supply</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).D_E"
+                    id="D_E">
+                    <com:Name xml:lang="en">Energy</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).D351"
+                    id="D351">
+                    <com:Name xml:lang="en">Electric power generation, transmission and
+                        distribution</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).E"
+                    id="E">
+                    <com:Name xml:lang="en">Water supply; sewerage, waste management and remediation
+                        activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).F"
+                    id="F">
+                    <com:Name xml:lang="en">Construction</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).F41"
+                    id="F41">
+                    <com:Name xml:lang="en">Construction of buildings</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).G"
+                    id="G">
+                    <com:Name xml:lang="en">Wholesale and retail trade; repair of motor vehicles and
+                        motorcycles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).G45"
+                    id="G45">
+                    <com:Name xml:lang="en">Wholesale and retail trade and repair of motor vehicles
+                        and motorcycles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).G46"
+                    id="G46">
+                    <com:Name xml:lang="en">Wholesale trade, except of motor vehicles and
+                        motorcycles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).G47"
+                    id="G47">
+                    <com:Name xml:lang="en">Retail trade, except of motor vehicles and
+                        motorcycles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).G451"
+                    id="G451">
+                    <com:Name xml:lang="en">Sale of motor vehicles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).GTU"
+                    id="GTU">
+                    <com:Name xml:lang="en">Services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).H"
+                    id="H">
+                    <com:Name xml:lang="en">Transportation and storage</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).HTN_RTS"
+                    id="HTN_RTS">
+                    <com:Name xml:lang="en">Business services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).I"
+                    id="I">
+                    <com:Name xml:lang="en">Accommodation and food service activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).J"
+                    id="J">
+                    <com:Name xml:lang="en">Information and communication</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).K"
+                    id="K">
+                    <com:Name xml:lang="en">Financial and insurance activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).L"
+                    id="L">
+                    <com:Name xml:lang="en">Real estate activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).M"
+                    id="M">
+                    <com:Name xml:lang="en">Professional, scientific and technical
+                        activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).N"
+                    id="N">
+                    <com:Name xml:lang="en">Administrative and support service activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).O"
+                    id="O">
+                    <com:Name xml:lang="en">Public administration and defence; compulsory social
+                        security</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).OTU"
+                    id="OTU">
+                    <com:Name xml:lang="en">Public administration and defence; compulsory social
+                        security; education; human health and social work activities; arts,
+                        entertainment and recreation, repair of household goods and other
+                        services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).P"
+                    id="P">
+                    <com:Name xml:lang="en">Education</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).Q"
+                    id="Q">
+                    <com:Name xml:lang="en">Human health and social work activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).R"
+                    id="R">
+                    <com:Name xml:lang="en">Arts, entertainment and recreation</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).S"
+                    id="S">
+                    <com:Name xml:lang="en">Other service activities</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).T"
+                    id="T">
+                    <com:Name xml:lang="en">Activities of households as employers; undifferentiated
+                        goods- and services-producing activities of households for own
+                        use</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ACTIVITY(1.1).U"
+                    id="U">
+                    <com:Name xml:lang="en">Activities of extraterritorial organisations and
+                        bodies</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist
+                urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_ADJUSTMENT(2.0)"
+                isExternalReference="false" agencyID="OECD" id="CL_ADJUSTMENT" isFinal="true"
+                version="2.0">
+                <com:Name xml:lang="en">Adjustment</com:Name>
+                <com:Description xml:lang="en">Raw data, seasonally adjusted, or calendar
+                    adjusted</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ADJUSTMENT(2.0)._Z"
+                    id="_Z">
+                    <com:Name xml:lang="en">Not applicable</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ADJUSTMENT(2.0).N"
+                    id="N">
+                    <com:Name xml:lang="en">Neither seasonally adjusted nor calendar adjusted
+                        data</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ADJUSTMENT(2.0).S"
+                    id="S">
+                    <com:Name xml:lang="en">Seasonally adjusted data, not calendar
+                        adjusted</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ADJUSTMENT(2.0).W"
+                    id="W">
+                    <com:Name xml:lang="en">Calendar adjusted data, not seasonally
+                        adjusted</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ADJUSTMENT(2.0).Y"
+                    id="Y">
+                    <com:Name xml:lang="en">Calendar and seasonally adjusted data</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_AGE(2.0)"
+                isExternalReference="false" agencyID="OECD" id="CL_AGE" isFinal="true" version="2.0">
+                <com:Name xml:lang="en">Age</com:Name>
+                <com:Description xml:lang="en">Age of statistical population</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0)._T"
+                    id="_T">
+                    <com:Name xml:lang="en">Total</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y15T24"
+                    id="Y15T24">
+                    <com:Name xml:lang="en">Aged 15-24</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y16T24"
+                    id="Y16T24">
+                    <com:Name xml:lang="en">Aged 16-24</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y25T54"
+                    id="Y25T54">
+                    <com:Name xml:lang="en">Aged 25-54</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y55T64"
+                    id="Y55T64">
+                    <com:Name xml:lang="en">Aged 55-64</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y15T64"
+                    id="Y15T64">
+                    <com:Name xml:lang="en">Aged 15-64</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y16T64"
+                    id="Y16T64">
+                    <com:Name xml:lang="en">Aged 16-64</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y65T69"
+                    id="Y65T69">
+                    <com:Name xml:lang="en">Aged 65-69</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y70T74"
+                    id="Y70T74">
+                    <com:Name xml:lang="en">Aged 70-74</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y15T74"
+                    id="Y15T74">
+                    <com:Name xml:lang="en">Aged 15-74</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y16T74"
+                    id="Y16T74">
+                    <com:Name xml:lang="en">Aged 16-74</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y_GE15"
+                    id="Y_GE15">
+                    <com:Name xml:lang="en">Aged 15 and over</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y_GE16"
+                    id="Y_GE16">
+                    <com:Name xml:lang="en">Aged 16 and over</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y_GE25"
+                    id="Y_GE25">
+                    <com:Name xml:lang="en">Aged 25 and over</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y15T19"
+                    id="Y15T19">
+                    <com:Name xml:lang="en">Aged 15-19</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y20T24"
+                    id="Y20T24">
+                    <com:Name xml:lang="en">Aged 20-24</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y25T29"
+                    id="Y25T29">
+                    <com:Name xml:lang="en">Aged 25-29</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y30T34"
+                    id="Y30T34">
+                    <com:Name xml:lang="en">Aged 30-34</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y35T39"
+                    id="Y35T39">
+                    <com:Name xml:lang="en">Aged 35-39</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y40T44"
+                    id="Y40T44">
+                    <com:Name xml:lang="en">Aged 40-44</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y45T49"
+                    id="Y45T49">
+                    <com:Name xml:lang="en">Aged 45-49</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y50T54"
+                    id="Y50T54">
+                    <com:Name xml:lang="en">Aged 50-54</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y55T59"
+                    id="Y55T59">
+                    <com:Name xml:lang="en">Aged 55-59</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y60T64"
+                    id="Y60T64">
+                    <com:Name xml:lang="en">Aged 60-64</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AGE(2.0).Y_GE75"
+                    id="Y_GE75">
+                    <com:Name xml:lang="en">Aged 75 and over</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_AREA(1.3)"
+                isExternalReference="false" agencyID="OECD" id="CL_AREA" isFinal="true"
+                version="1.3">
+                <com:Name xml:lang="en">Reference area</com:Name>
+                <com:Description xml:lang="en">Country providing data</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).AR"
+                    id="AR">
+                    <com:Name xml:lang="en">Argentina</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).AT"
+                    id="AT">
+                    <com:Name xml:lang="en">Austria</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).AU"
+                    id="AU">
+                    <com:Name xml:lang="en">Australia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).BE"
+                    id="BE">
+                    <com:Name xml:lang="en">Belgium</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).BG"
+                    id="BG">
+                    <com:Name xml:lang="en">Bulgaria</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).BR"
+                    id="BR">
+                    <com:Name xml:lang="en">Brazil</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CA"
+                    id="CA">
+                    <com:Name xml:lang="en">Canada</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CH"
+                    id="CH">
+                    <com:Name xml:lang="en">Switzerland</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CL"
+                    id="CL">
+                    <com:Name xml:lang="en">Chile</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CN"
+                    id="CN">
+                    <com:Name xml:lang="en">China (People's Republic of)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CO"
+                    id="CO">
+                    <com:Name xml:lang="en">Colombia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CR"
+                    id="CR">
+                    <com:Name xml:lang="en">Costa Rica</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).CZ"
+                    id="CZ">
+                    <com:Name xml:lang="en">Czech Republic</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).DE"
+                    id="DE">
+                    <com:Name xml:lang="en">Germany</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).DK"
+                    id="DK">
+                    <com:Name xml:lang="en">Denmark</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).EE"
+                    id="EE">
+                    <com:Name xml:lang="en">Estonia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).ES"
+                    id="ES">
+                    <com:Name xml:lang="en">Spain</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).FI"
+                    id="FI">
+                    <com:Name xml:lang="en">Finland</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).FR"
+                    id="FR">
+                    <com:Name xml:lang="en">France</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).GB"
+                    id="GB">
+                    <com:Name xml:lang="en">United Kingdom</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).GR"
+                    id="GR">
+                    <com:Name xml:lang="en">Greece</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).HU"
+                    id="HU">
+                    <com:Name xml:lang="en">Hungary</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).ID"
+                    id="ID">
+                    <com:Name xml:lang="en">Indonesia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).IE"
+                    id="IE">
+                    <com:Name xml:lang="en">Ireland</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).IL"
+                    id="IL">
+                    <com:Name xml:lang="en">Israel</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).IN"
+                    id="IN">
+                    <com:Name xml:lang="en">India</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).IS"
+                    id="IS">
+                    <com:Name xml:lang="en">Iceland</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).IT"
+                    id="IT">
+                    <com:Name xml:lang="en">Italy</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).JP"
+                    id="JP">
+                    <com:Name xml:lang="en">Japan</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).KR"
+                    id="KR">
+                    <com:Name xml:lang="en">Korea</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).KZ"
+                    id="KZ">
+                    <com:Name xml:lang="en">Kazakhstan</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).LT"
+                    id="LT">
+                    <com:Name xml:lang="en">Lithuania</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).LU"
+                    id="LU">
+                    <com:Name xml:lang="en">Luxembourg</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).LV"
+                    id="LV">
+                    <com:Name xml:lang="en">Latvia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).MA"
+                    id="MA">
+                    <com:Name xml:lang="en">Morocco</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).MX"
+                    id="MX">
+                    <com:Name xml:lang="en">Mexico</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).NL"
+                    id="NL">
+                    <com:Name xml:lang="en">Netherlands</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).NO"
+                    id="NO">
+                    <com:Name xml:lang="en">Norway</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).NZ"
+                    id="NZ">
+                    <com:Name xml:lang="en">New Zealand</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).PE"
+                    id="PE">
+                    <com:Name xml:lang="en">Peru</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).PL"
+                    id="PL">
+                    <com:Name xml:lang="en">Poland</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).PT"
+                    id="PT">
+                    <com:Name xml:lang="en">Portugal</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).RO"
+                    id="RO">
+                    <com:Name xml:lang="en">Romania</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).RU"
+                    id="RU">
+                    <com:Name xml:lang="en">Russian Federation</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).SA"
+                    id="SA">
+                    <com:Name xml:lang="en">Saudi Arabia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).SE"
+                    id="SE">
+                    <com:Name xml:lang="en">Sweden</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).SI"
+                    id="SI">
+                    <com:Name xml:lang="en">Slovenia</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).SK"
+                    id="SK">
+                    <com:Name xml:lang="en">Slovak Republic</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).TR"
+                    id="TR">
+                    <com:Name xml:lang="en">Turkey</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).US"
+                    id="US">
+                    <com:Name xml:lang="en">United States</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).ZA"
+                    id="ZA">
+                    <com:Name xml:lang="en">South Africa</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).B0"
+                    id="B0">
+                    <com:Name xml:lang="en">EU (Member States and Institutions of the European
+                        Union) changing composition</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).B5"
+                    id="B5">
+                    <com:Name xml:lang="en">EU28 (fixed composition)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).U2"
+                    id="U2">
+                    <com:Name xml:lang="en">Euro area (Member States and Institutions of the Euro
+                        Area) changing composition</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).I8"
+                    id="I8">
+                    <com:Name xml:lang="en">Euro area 19 (fixed composition)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).P0"
+                    id="P0">
+                    <com:Name xml:lang="en">OECD countries (evolving composition)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_AREA(1.3).P1"
+                    id="P1">
+                    <com:Name xml:lang="en">OECD countries (fixed composition)</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_COICOP(1.0)"
+                isExternalReference="false" agencyID="OECD" id="CL_COICOP" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Household expenditure by purpose</com:Name>
+                <com:Description xml:lang="en">Classification of individual consumption according to
+                    purpose</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0)._T"
+                    id="_T">
+                    <com:Name xml:lang="en">Total</com:Name>
+                    <com:Description xml:lang="en">To code all items for both harmonised and
+                        national price indices.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0)._Z"
+                    id="_Z">
+                    <com:Name xml:lang="en">Not applicable</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGREN"
+                    id="CPGREN">
+                    <com:Name xml:lang="en">OECD group: Energy</com:Name>
+                    <com:Description xml:lang="en">COICOP 04.5: Electricity, gas and other fuels +
+                        COICOP 07.2.2: Fuels and lubricants for personal transport
+                        equipment</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRGO"
+                    id="CPGRGO">
+                    <com:Name xml:lang="en">OECD group: Goods</com:Name>
+                    <com:Description xml:lang="en">COICOP 01: Food and non-alcoholic beverages +
+                        COICOP 02: Alcoholic beverages, tobacco and narcotics + COICOP 03.1.1:
+                        Clothing materials + COICOP 03.1.2: Garments + COICOP 03.1.3: Other articles
+                        of clothing and clothing accessories + COICOP 03.2.1: Shoes and other
+                        footwear + COICOP 04.3.1: Materials for the maintenance and repair of the
+                        dwelling + COICOP 04.4.1: Water supply + COICOP 04.5: Electricity, gas and
+                        other fuels + COICOP 05.1.1: Furniture and furnishings + COICOP 05.1.2:
+                        Carpets and other floor coverings + COICOP 05.2: Household textiles + COICOP
+                        05.3.1: Major household appliances whether electric or not + COICOP 05.3.2:
+                        Small electric household appliances + COICOP 05.4: Glassware, tableware and
+                        household utensils + COICOP 05.5: Tools and equipment for house and garden +
+                        COICOP 05.6.1: Non-durable household goods + COICOP 06.1.0 : Medical
+                        products, appliances and equipment + COICOP 07.1.0: Purchase of vehicles +
+                        COICOP 07.2.1: Spare parts and accessories for personal transport equipment
+                        + COICOP 07.2.2: Fuels and lubricants for personal transport equipment +
+                        COICOP 08.2: Telephone and telefax equipment + COICOP 09.1.1: Equipment for
+                        the reception, recording and reproduction of sound and pictures + COICOP
+                        09.1.2: Photographic and cinematographic equipment and optical instruments +
+                        COICOP 09.1.3: Information processing equipment + COICOP 09.1.4: Recording
+                        media + COICOP 09.2.1: Major durables for outdoor recreation + COICOP
+                        09.2.2: Musical instruments and major durables for indoor recreation +
+                        COICOP 09.3.1: Games, toys and hobbies + COICOP 09.3.2: Equipment for sport,
+                        camping and open-air recreation + COICOP 09.3.3: Gardens, plants and flowers
+                        + COICOP 09.3.4: Pets and related products + COICOP 09.5: Newspapers, books
+                        and stationery + COICOP 12.1.2: Electric appliances for personal care +
+                        COICOP 12.1.3: Other appliances, articles and products for personal care +
+                        COICOP 12.3: Personal effects n.e.c.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRHO"
+                    id="CPGRHO">
+                    <com:Name xml:lang="en">OECD group: Housing</com:Name>
+                    <com:Description xml:lang="en">COICOP 04.1: Actual rentals for housing + COICOP
+                        04.2: Imputed rentals for housing + COICOP 04.3: Maintenance and repair of
+                        the dwelling</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRHOLR"
+                    id="CPGRHOLR">
+                    <com:Name xml:lang="en">OECD group: Housing: Housing excluding imputed
+                        rent</com:Name>
+                    <com:Description xml:lang="en">COICOP 04.1: Actual rentals for housing + COICOP
+                        04.3: Maintenance and repair of the dwelling</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRLE"
+                    id="CPGRLE">
+                    <com:Name xml:lang="en">OECD group: All items less food less energy</com:Name>
+                    <com:Description xml:lang="en">COICOP 01-12: All items - (COICOP 01 Food and
+                        non-alcoholic beverages + COICOP 04.5: Electricity, gas and other fuels +
+                        COICOP 07.2.2: Fuels and lubricants for personal transport
+                        equipment)</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRLH"
+                    id="CPGRLH">
+                    <com:Name xml:lang="en">OECD group: Services less housing</com:Name>
+                    <com:Description xml:lang="en">Services - (COICOP 04.1: Actual rentals for
+                        housing + COICOP 04.2: Imputed rentals for housing + COICOP 04.3.2:Services
+                        for the maintenance and repair of the dwelling)</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRLHLR"
+                    id="CPGRLHLR">
+                    <com:Name xml:lang="en">OECD group: Services less housing: Housing excluding
+                        Imputed rentals for housing</com:Name>
+                    <com:Description xml:lang="en">Services - (COICOP 04.1: Actual rentals for
+                        housing + COICOP 04.3.2 :Services for the maintenance and repair of the
+                        dwelling)</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPGRSE"
+                    id="CPGRSE">
+                    <com:Name xml:lang="en">OECD group: Services</com:Name>
+                    <com:Description xml:lang="en">COICOP 03.1.4: Cleaning, repair and hire of
+                        clothing + COICOP 03.2.2: Repair and hire of footwear + COICOP 04.1: Actual
+                        rentals for housing + COICOP 04.2. Imputed rentals for housing + COICOP
+                        04.3.2: Services for the maintenance and repair of the dwelling + COICOP
+                        04.4.2: Refuse collection + COICOP 04.4.3: Sewage collection + COICOP
+                        04.4.4:Other services relating to the dwelling n.e.c. + COICOP 05.1.3:
+                        Repair of furniture, furnishings and floor coverings + COICOP 05.3.3: Repair
+                        of household appliances + COICOP 05.6.2: Domestic services and household
+                        services + COICOP 06.2: Outpatient services + COICOP 06.3: Hospital services
+                        + COICOP 07.2.3: Maintenance and repair of personal transport equipment +
+                        COICOP 07.2.4:Other services in respect of personal transport equipment +
+                        COICOP 07.3: Transport services + COICOP 08.1: Postal services + COICOP
+                        08.3: Telephone and telefax services + COICOP 09.1.5: Repair of
+                        audio-visual, photographic and information processing equipment + COICOP
+                        09.2.3: Maintenance and repair of other major durables for recreation and
+                        culture + COICOP 09.3.5: Veterinary and other services for pets + COICOP
+                        09.4: Recreational and Cultural services + COICOP 09.6: Package holidays +
+                        COICOP 10: Education + COICOP 11.1: Catering services + COICOP 11.2:
+                        Accommodation services + COICOP 12.1.1: Hairdressing salons and personal
+                        grooming establishments + COICOP 12.4.0: Social protection + COICOP 12.5:
+                        Insurance + COICOP12.6: Financial services n.e.c. + COICOP12.7: Other
+                        services n.e.c.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CPCI"
+                    id="CPCI">
+                    <com:Name xml:lang="en">Product basket for core inflation</com:Name>
+                    <com:Description xml:lang="en">To code core inflation in combination with
+                        subject: national consumer prices.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP01"
+                    id="CP01">
+                    <com:Name xml:lang="en">Food and non-alcoholic beverages</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP011"
+                    id="CP011">
+                    <com:Name xml:lang="en">Food</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0111"
+                    id="CP0111">
+                    <com:Name xml:lang="en">Bread and cereals</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0112"
+                    id="CP0112">
+                    <com:Name xml:lang="en">Meat</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0113"
+                    id="CP0113">
+                    <com:Name xml:lang="en">Fish and seafood</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0114"
+                    id="CP0114">
+                    <com:Name xml:lang="en">Milk, cheese and eggs</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0115"
+                    id="CP0115">
+                    <com:Name xml:lang="en">Oils and fats</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0116"
+                    id="CP0116">
+                    <com:Name xml:lang="en">Fruit</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0117"
+                    id="CP0117">
+                    <com:Name xml:lang="en">Vegetables</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0118"
+                    id="CP0118">
+                    <com:Name xml:lang="en">Sugar, jam, honey, chocolate and
+                        confectionery</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0119"
+                    id="CP0119">
+                    <com:Name xml:lang="en">Food products n.e.c.</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP012"
+                    id="CP012">
+                    <com:Name xml:lang="en">Non-alcoholic beverages</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0121"
+                    id="CP0121">
+                    <com:Name xml:lang="en">Coffee, tea and cocoa</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0122"
+                    id="CP0122">
+                    <com:Name xml:lang="en">Mineral waters, soft drinks, fruit and vegetable
+                        juices</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP02"
+                    id="CP02">
+                    <com:Name xml:lang="en">Alcoholic beverages, tobacco and narcotics</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP021"
+                    id="CP021">
+                    <com:Name xml:lang="en">Alcoholic beverages</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0211"
+                    id="CP0211">
+                    <com:Name xml:lang="en">Spirits</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0212"
+                    id="CP0212">
+                    <com:Name xml:lang="en">Wine</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0213"
+                    id="CP0213">
+                    <com:Name xml:lang="en">Beer</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP022"
+                    id="CP022">
+                    <com:Name xml:lang="en">Tobacco</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP03"
+                    id="CP03">
+                    <com:Name xml:lang="en">Clothing and footwear</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP031"
+                    id="CP031">
+                    <com:Name xml:lang="en">Clothing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0311"
+                    id="CP0311">
+                    <com:Name xml:lang="en">Clothing materials</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0312"
+                    id="CP0312">
+                    <com:Name xml:lang="en">Garments</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0313"
+                    id="CP0313">
+                    <com:Name xml:lang="en">Other articles of clothing and clothing
+                        accessories</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0314"
+                    id="CP0314">
+                    <com:Name xml:lang="en">Cleaning, repair and hire of clothing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP032"
+                    id="CP032">
+                    <com:Name xml:lang="en">Footwear</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP04"
+                    id="CP04">
+                    <com:Name xml:lang="en">Housing, water, electricity, gas and other
+                        fuels</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP041"
+                    id="CP041">
+                    <com:Name xml:lang="en">Actual rentals for housing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP042"
+                    id="CP042">
+                    <com:Name xml:lang="en">Imputed rentals for housing</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP043"
+                    id="CP043">
+                    <com:Name xml:lang="en">Maintenance and repair of the dwelling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0431"
+                    id="CP0431">
+                    <com:Name xml:lang="en">Materials for the maintenance and repair of the
+                        dwelling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0432"
+                    id="CP0432">
+                    <com:Name xml:lang="en">Services for the maintenance and repair of the
+                        dwelling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP044"
+                    id="CP044">
+                    <com:Name xml:lang="en">Water supply and miscellaneous services relating to the
+                        dwelling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0441"
+                    id="CP0441">
+                    <com:Name xml:lang="en">Water supply</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0442"
+                    id="CP0442">
+                    <com:Name xml:lang="en">Refuse collection</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0443"
+                    id="CP0443">
+                    <com:Name xml:lang="en">Sewerage collection</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0444"
+                    id="CP0444">
+                    <com:Name xml:lang="en">Other services relating to the dwelling
+                        n.e.c.</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0442T0444"
+                    id="CP0442T0444">
+                    <com:Name xml:lang="en">Miscellaneous services relating to the
+                        dwelling</com:Name>
+                    <com:Description xml:lang="en">Added for STES (COICOP 04.4.2 and 04.4.3 and
+                        04.4.4)</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP045"
+                    id="CP045">
+                    <com:Name xml:lang="en">Electricity, gas and other fuels</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0451"
+                    id="CP0451">
+                    <com:Name xml:lang="en">Electricity</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0452"
+                    id="CP0452">
+                    <com:Name xml:lang="en">Gas</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0453"
+                    id="CP0453">
+                    <com:Name xml:lang="en">Liquid fuels</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0454"
+                    id="CP0454">
+                    <com:Name xml:lang="en">Solid fuels</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0455"
+                    id="CP0455">
+                    <com:Name xml:lang="en">Heat energy</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP05"
+                    id="CP05">
+                    <com:Name xml:lang="en">Furnishings, household equipment and routine household
+                        maintenance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP051"
+                    id="CP051">
+                    <com:Name xml:lang="en">Furniture and furnishings, carpets and other floor
+                        coverings</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0511"
+                    id="CP0511">
+                    <com:Name xml:lang="en">Furniture and furnishings</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0512"
+                    id="CP0512">
+                    <com:Name xml:lang="en">Carpets and other floor coverings</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0513"
+                    id="CP0513">
+                    <com:Name xml:lang="en">Repair of furniture, furnishings and floor
+                        coverings</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP052"
+                    id="CP052">
+                    <com:Name xml:lang="en">Household textiles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP053"
+                    id="CP053">
+                    <com:Name xml:lang="en">Household appliances</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0531_0532"
+                    id="CP0531_0532">
+                    <com:Name xml:lang="en">Major household appliances whether electric or not and
+                        small electric household appliances</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0533"
+                    id="CP0533">
+                    <com:Name xml:lang="en">Repair of household appliances</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP054"
+                    id="CP054">
+                    <com:Name xml:lang="en">Glassware, tableware and household utensils</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP055"
+                    id="CP055">
+                    <com:Name xml:lang="en">Tools and equipment for house and garden</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP056"
+                    id="CP056">
+                    <com:Name xml:lang="en">Goods and services for routine household
+                        maintenance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0561"
+                    id="CP0561">
+                    <com:Name xml:lang="en">Non-durable household goods</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0562"
+                    id="CP0562">
+                    <com:Name xml:lang="en">Domestic services and household services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP06"
+                    id="CP06">
+                    <com:Name xml:lang="en">Health</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP061"
+                    id="CP061">
+                    <com:Name xml:lang="en">Medical products, appliances and equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0611"
+                    id="CP0611">
+                    <com:Name xml:lang="en">Pharmaceutical products</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0612_0613"
+                    id="CP0612_0613">
+                    <com:Name xml:lang="en">Other medical products, therapeutic appliances and
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP062"
+                    id="CP062">
+                    <com:Name xml:lang="en">Out-patient services</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0621_0623"
+                    id="CP0621_0623">
+                    <com:Name xml:lang="en">Medical services; paramedical services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0622"
+                    id="CP0622">
+                    <com:Name xml:lang="en">Dental services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP063"
+                    id="CP063">
+                    <com:Name xml:lang="en">Hospital services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP07"
+                    id="CP07">
+                    <com:Name xml:lang="en">Transport</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP071"
+                    id="CP071">
+                    <com:Name xml:lang="en">Purchase of vehicles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0711"
+                    id="CP0711">
+                    <com:Name xml:lang="en">Motor cars</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0712T0714"
+                    id="CP0712T0714">
+                    <com:Name xml:lang="en">Motor cycles, bicycles and animal drawn
+                        vehicles</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP072"
+                    id="CP072">
+                    <com:Name xml:lang="en">Operation of personal transport equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0721"
+                    id="CP0721">
+                    <com:Name xml:lang="en">Spares parts and accessories for personal transport
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0722"
+                    id="CP0722">
+                    <com:Name xml:lang="en">Fuels and lubricants for personal transport
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0723"
+                    id="CP0723">
+                    <com:Name xml:lang="en">Maintenance and repair of personal transport
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0724"
+                    id="CP0724">
+                    <com:Name xml:lang="en">Other services in respect of personal transport
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP073"
+                    id="CP073">
+                    <com:Name xml:lang="en">Transport services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0731"
+                    id="CP0731">
+                    <com:Name xml:lang="en">Passenger transport by railway</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0732"
+                    id="CP0732">
+                    <com:Name xml:lang="en">Passenger transport by road</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0733"
+                    id="CP0733">
+                    <com:Name xml:lang="en">Passenger transport by air</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0734"
+                    id="CP0734">
+                    <com:Name xml:lang="en">Passenger transport by sea and inland
+                        waterway</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0735"
+                    id="CP0735">
+                    <com:Name xml:lang="en">Combined passenger transport</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0736"
+                    id="CP0736">
+                    <com:Name xml:lang="en">Other purchased transport services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP08"
+                    id="CP08">
+                    <com:Name xml:lang="en">Communications</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP081"
+                    id="CP081">
+                    <com:Name xml:lang="en">Postal services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP082"
+                    id="CP082">
+                    <com:Name xml:lang="en">Telephone and telefax equipment</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP082_083"
+                    id="CP082_083">
+                    <com:Name xml:lang="en">Telephone and telefax equipment and services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP083"
+                    id="CP083">
+                    <com:Name xml:lang="en">Telephone and telefax services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP09"
+                    id="CP09">
+                    <com:Name xml:lang="en">Recreation and culture</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP091"
+                    id="CP091">
+                    <com:Name xml:lang="en">Audio-visual, photographic and information processing
+                        equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0911"
+                    id="CP0911">
+                    <com:Name xml:lang="en">Equipment for the reception, recording and reproduction
+                        of sound and picture</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0912"
+                    id="CP0912">
+                    <com:Name xml:lang="en">Photographic and cinematographic equipment and optical
+                        instruments</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0913"
+                    id="CP0913">
+                    <com:Name xml:lang="en">Information processing equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0914"
+                    id="CP0914">
+                    <com:Name xml:lang="en">Recording media</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0915"
+                    id="CP0915">
+                    <com:Name xml:lang="en">Repair of audio-visual, photographic and information
+                        processing equipment</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP092"
+                    id="CP092">
+                    <com:Name xml:lang="en">Other major durables for recreation and
+                        culture</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0921_0922"
+                    id="CP0921_0922">
+                    <com:Name xml:lang="en">Major durables for indoor and outdoor recreation
+                        including musical instruments</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0923"
+                    id="CP0923">
+                    <com:Name xml:lang="en">Maintenance and repair of other major durables for
+                        recreation and culture</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP093"
+                    id="CP093">
+                    <com:Name xml:lang="en">Other recreational items and equipment, gardens and
+                        pets</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0931"
+                    id="CP0931">
+                    <com:Name xml:lang="en">Games, toys and hobbies</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0932"
+                    id="CP0932">
+                    <com:Name xml:lang="en">Equipment for sport, camping and open-air
+                        recreation</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0933"
+                    id="CP0933">
+                    <com:Name xml:lang="en">Gardens, plants and flowers</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0934_0935"
+                    id="CP0934_0935">
+                    <com:Name xml:lang="en">Pets and related products; veterinary and other services
+                        for pets</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP094"
+                    id="CP094">
+                    <com:Name xml:lang="en">Recreational and cultural services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0941"
+                    id="CP0941">
+                    <com:Name xml:lang="en">Recreational and sporting services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0942"
+                    id="CP0942">
+                    <com:Name xml:lang="en">Cultural services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0943"
+                    id="CP0943">
+                    <com:Name xml:lang="en">Games of chance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP095"
+                    id="CP095">
+                    <com:Name xml:lang="en">Newspapers, books and stationery</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0951"
+                    id="CP0951">
+                    <com:Name xml:lang="en">Books</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0952"
+                    id="CP0952">
+                    <com:Name xml:lang="en">Newspapers and periodicals</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP0953_954"
+                    id="CP0953_954">
+                    <com:Name xml:lang="en">Miscellaneous printed matter; stationery and drawing
+                        materials</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP096"
+                    id="CP096">
+                    <com:Name xml:lang="en">Package holidays</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP10"
+                    id="CP10">
+                    <com:Name xml:lang="en">Education</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP11"
+                    id="CP11">
+                    <com:Name xml:lang="en">Restaurants and hotels</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP111"
+                    id="CP111">
+                    <com:Name xml:lang="en">Catering services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1111"
+                    id="CP1111">
+                    <com:Name xml:lang="en">Restaurants, cafés and the like</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1112"
+                    id="CP1112">
+                    <com:Name xml:lang="en">Canteens</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP112"
+                    id="CP112">
+                    <com:Name xml:lang="en">Accommodation services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP12"
+                    id="CP12">
+                    <com:Name xml:lang="en">Miscellaneous goods and services</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP121"
+                    id="CP121">
+                    <com:Name xml:lang="en">Personal care</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1211"
+                    id="CP1211">
+                    <com:Name xml:lang="en">Hairdressing salons and personal grooming
+                        establishments</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1212_1213"
+                    id="CP1212_1213">
+                    <com:Name xml:lang="en">Electrical appliances for personal care; other
+                        appliances, articles and products for personal care</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP123"
+                    id="CP123">
+                    <com:Name xml:lang="en">Personal effects n.e.c.</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1231"
+                    id="CP1231">
+                    <com:Name xml:lang="en">Jewellery, clocks and watches</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1232"
+                    id="CP1232">
+                    <com:Name xml:lang="en">Other personal effects</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP124"
+                    id="CP124">
+                    <com:Name xml:lang="en">Social protection</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP125"
+                    id="CP125">
+                    <com:Name xml:lang="en">Insurance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1252"
+                    id="CP1252">
+                    <com:Name xml:lang="en">Insurance connected with the dwelling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1253"
+                    id="CP1253">
+                    <com:Name xml:lang="en">Insurance connected with health</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1254"
+                    id="CP1254">
+                    <com:Name xml:lang="en">Insurance connected with transport</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP1255"
+                    id="CP1255">
+                    <com:Name xml:lang="en">Other insurance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP126"
+                    id="CP126">
+                    <com:Name xml:lang="en">Financial services n.e.c.</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_COICOP(1.0).CP127"
+                    id="CP127">
+                    <com:Name xml:lang="en">Other services n.e.c.</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_DOMAIN(1.0)"
+                isExternalReference="false" agencyID="OECD" id="CL_DOMAIN" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Domain</com:Name>
+                <com:Description xml:lang="en">Subject domain</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).BTS"
+                    id="BTS">
+                    <com:Name xml:lang="en">Business tendency surveys</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).CPI"
+                    id="CPI">
+                    <com:Name xml:lang="en">Consumer prices</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).CS"
+                    id="CS">
+                    <com:Name xml:lang="en">Consumer surveys</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).FINMARK"
+                    id="FINMARK">
+                    <com:Name xml:lang="en">Financial markets</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).INDSERV"
+                    id="INDSERV">
+                    <com:Name xml:lang="en">Production, sales, work started and orders</com:Name>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).LABMARK"
+                    id="LABMARK">
+                    <com:Name xml:lang="en">Labour Market</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).LFS"
+                    id="LFS">
+                    <com:Name xml:lang="en">Infra-annual labour force survey</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).MONAGG"
+                    id="MONAGG">
+                    <com:Name xml:lang="en">Monetary aggregates</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).PPI"
+                    id="PPI">
+                    <com:Name xml:lang="en">Producer prices</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DOMAIN(1.0).TRADE"
+                    id="TRADE">
+                    <com:Name xml:lang="en">Imports and exports</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_SEX(2.0)"
+                isExternalReference="false" agencyID="OECD" id="CL_SEX" isFinal="true" version="2.0">
+                <com:Name xml:lang="en">Sex</com:Name>
+                <com:Description xml:lang="en">Sex of statistical population</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SEX(2.0)._T"
+                    id="_T">
+                    <com:Name xml:lang="en">Total</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SEX(2.0)._Z"
+                    id="_Z">
+                    <com:Name xml:lang="en">Not applicable</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SEX(2.0).F" id="F">
+                    <com:Name xml:lang="en">Female</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SEX(2.0).M" id="M">
+                    <com:Name xml:lang="en">Male</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SEX(2.0).U" id="U">
+                    <com:Name xml:lang="en">Not specified or unknown</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_SUBJECT(3.1)"
+                isExternalReference="false" agencyID="OECD" id="CL_SUBJECT" isFinal="true"
+                version="3.1">
+                <com:Name xml:lang="en">Subject</com:Name>
+                <com:Description xml:lang="en">Economic indicator</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NCP"
+                    id="NCP">
+                    <com:Name xml:lang="en">National consumer prices</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CPI</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).HCP"
+                    id="HCP">
+                    <com:Name xml:lang="en">Harmonised consumer prices</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CPI</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NCPCY"
+                    id="NCPCY">
+                    <com:Name xml:lang="en">Consumer prices in capital cities</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CPI</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PIEAT"
+                    id="PIEAT">
+                    <com:Name xml:lang="en">Producer price index: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PIEAD"
+                    id="PIEAD">
+                    <com:Name xml:lang="en">Producer price index: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPFGT"
+                    id="PISPFGT">
+                    <com:Name xml:lang="en">Producer price index by stage of processing: Finished
+                        goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPFGD"
+                    id="PISPFGD">
+                    <com:Name xml:lang="en">Producer price index by stage of processing: Finished
+                        goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPIGT"
+                    id="PISPIGT">
+                    <com:Name xml:lang="en">Producer price index by stage of processing:
+                        Intermediate goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPIGD"
+                    id="PISPIGD">
+                    <com:Name xml:lang="en">Producer price index by stage of processing:
+                        Intermediate goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPPRT"
+                    id="PISPPRT">
+                    <com:Name xml:lang="en">Producer price index by stage of processing: Primary
+                        products: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PISPPRD"
+                    id="PISPPRD">
+                    <com:Name xml:lang="en">Producer price index by stage of processing: Primary
+                        products: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGCDT"
+                    id="PITGCDT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Durable consumer
+                        goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGCDD"
+                    id="PITGCDD">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Durable consumer
+                        goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGCGT"
+                    id="PITGCGT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Consumer goods:
+                        Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGCGD"
+                    id="PITGCGD">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Consumer goods:
+                        Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGIGT"
+                    id="PITGIGT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Intermediate
+                        goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGIGD"
+                    id="PITGIGD">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Intermediate
+                        goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGNDT"
+                    id="PITGNDT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Non-durable
+                        consumer goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGNDD"
+                    id="PITGNDD">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Non-durable
+                        consumer goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGVGT"
+                    id="PITGVGT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Investments
+                        goods: Total economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGVGD"
+                    id="PITGVGD">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Investments
+                        goods: Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGENT"
+                    id="PITGENT">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Energy: Total
+                        economy</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PITGEND"
+                    id="PITGEND">
+                    <com:Name xml:lang="en">Producer price index by type of goods: Energy:
+                        Domestic</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        PPI</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).JVUV"
+                    id="JVUV">
+                    <com:Name xml:lang="en">Unfilled job vacancies</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).JVNV"
+                    id="JVNV">
+                    <com:Name xml:lang="en">New job vacancies</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EAH"
+                    id="EAH">
+                    <com:Name xml:lang="en">Hourly earnings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EAW"
+                    id="EAW">
+                    <com:Name xml:lang="en">Weekly earnings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EAM"
+                    id="EAM">
+                    <com:Name xml:lang="en">Monthly earnings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EAMR"
+                    id="EAMR">
+                    <com:Name xml:lang="en">Monthly real earnings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).LCH"
+                    id="LCH">
+                    <com:Name xml:lang="en">Hourly labour costs</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).WRH"
+                    id="WRH">
+                    <com:Name xml:lang="en">Hourly wage rates</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).WRHMIN"
+                    id="WRHMIN">
+                    <com:Name xml:lang="en">Minimum hourly wage rate</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).WRMMIN"
+                    id="WRMMIN">
+                    <com:Name xml:lang="en">Minimum monthly wage rate</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NULC_HW"
+                    id="NULC_HW">
+                    <com:Name xml:lang="en">Hours-based national unit labour costs</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NULC_PS"
+                    id="NULC_PS">
+                    <com:Name xml:lang="en">Employment-based national unit labour costs</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNRG"
+                    id="UNRG">
+                    <com:Name xml:lang="en">Registered unemployment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).HOW"
+                    id="HOW">
+                    <com:Name xml:lang="en">Weekly hours worked</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).HOM"
+                    id="HOM">
+                    <com:Name xml:lang="en">Monthly hours worked</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).OVW"
+                    id="OVW">
+                    <com:Name xml:lang="en">Weekly overtime hours worked</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).OVM"
+                    id="OVM">
+                    <com:Name xml:lang="en">Monthly overtime hours worked</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LABMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).BUFT"
+                    id="BUFT">
+                    <com:Name xml:lang="en">Business situation: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).BUTE"
+                    id="BUTE">
+                    <com:Name xml:lang="en">Business situation: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).BUCT"
+                    id="BUCT">
+                    <com:Name xml:lang="en">Business situation: Current</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).BCICP"
+                    id="BCICP">
+                    <com:Name xml:lang="en">Composite confidence indicator</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).CURT"
+                    id="CURT">
+                    <com:Name xml:lang="en">Rate of capacity utilisation</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMFT"
+                    id="EMFT">
+                    <com:Name xml:lang="en">Employment: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMTE"
+                    id="EMTE">
+                    <com:Name xml:lang="en">Employment: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).FGLV"
+                    id="FGLV">
+                    <com:Name xml:lang="en">Finished goods stocks: Level</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).OBLV"
+                    id="OBLV">
+                    <com:Name xml:lang="en">Order books: Level</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).ODFT"
+                    id="ODFT">
+                    <com:Name xml:lang="en">Order intentions or demand: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).ODTE"
+                    id="ODTE">
+                    <com:Name xml:lang="en">Order intentions or demand: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).OITE"
+                    id="OITE">
+                    <com:Name xml:lang="en">Orders inflow: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRFT"
+                    id="PRFT">
+                    <com:Name xml:lang="en">Production: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRTE"
+                    id="PRTE">
+                    <com:Name xml:lang="en">Production: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).RMTE"
+                    id="RMTE">
+                    <com:Name xml:lang="en">Raw material stocks: Tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).SPFT"
+                    id="SPFT">
+                    <com:Name xml:lang="en">Selling prices: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).VSLV"
+                    id="VSLV">
+                    <com:Name xml:lang="en">Volume of stocks: Level</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).XRLV"
+                    id="XRLV">
+                    <com:Name xml:lang="en">Export order books or demand: Level</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        BTS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).CCICP"
+                    id="CCICP">
+                    <com:Name xml:lang="en">Composite confidence indicator</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).ESFT"
+                    id="ESFT">
+                    <com:Name xml:lang="en">Economic situation: Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).INFT"
+                    id="INFT">
+                    <com:Name xml:lang="en">Consumer prices (inflation): Future tendency</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        CS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).CCMA"
+                    id="CCMA">
+                    <com:Name xml:lang="en">Exchange rates: Average of daily rates</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).CCSP"
+                    id="CCSP">
+                    <com:Name xml:lang="en">Exchange rates: Spot, end of period</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRCBRM01"
+                    id="IRCBRM01">
+                    <com:Name xml:lang="en">Interest rates: Central bank rate</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRGBRM03"
+                    id="IRGBRM03">
+                    <com:Name xml:lang="en">Interest rates: Three month government bond
+                        yields</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRGBRY01"
+                    id="IRGBRY01">
+                    <com:Name xml:lang="en">Interest rates: One year government bond
+                        yields</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRGBRY02"
+                    id="IRGBRY02">
+                    <com:Name xml:lang="en">Interest rates: Two year government bond
+                        yields</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRGBRY05"
+                    id="IRGBRY05">
+                    <com:Name xml:lang="en">Interest rates: Five year government bond
+                        yields</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRGBRY10"
+                    id="IRGBRY10">
+                    <com:Name xml:lang="en">Interest rates: Ten year government bond
+                        yields</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRIBRM00"
+                    id="IRIBRM00">
+                    <com:Name xml:lang="en">Interest rates: Call money or interbank rate
+                        (overnight)</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IRIBRM03"
+                    id="IRIBRM03">
+                    <com:Name xml:lang="en">Interest rates: Three month interbank rates</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).SP"
+                    id="SP">
+                    <com:Name xml:lang="en">Share prices (all shares or broad index)</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        FINMARK</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IS"
+                    id="IS">
+                    <com:Name xml:lang="en">Inventories to shipment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IV"
+                    id="IV">
+                    <com:Name xml:lang="en">Inventories</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NOVL"
+                    id="NOVL">
+                    <com:Name xml:lang="en">New orders: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NOVM"
+                    id="NOVM">
+                    <com:Name xml:lang="en">New orders: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).NODW"
+                    id="NODW">
+                    <com:Name xml:lang="en">Permits issued for dwellings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRKGVM"
+                    id="PRKGVM">
+                    <com:Name xml:lang="en">Production: Capital goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRCGVM"
+                    id="PRCGVM">
+                    <com:Name xml:lang="en">Production: Consumer goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRCGDVM"
+                    id="PRCGDVM">
+                    <com:Name xml:lang="en">Production: Durable goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRIGVM"
+                    id="PRIGVM">
+                    <com:Name xml:lang="en">Production: Intermediate goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRCGNVM"
+                    id="PRCGNVM">
+                    <com:Name xml:lang="en">Production: Non-durable goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).PRVM"
+                    id="PRVM">
+                    <com:Name xml:lang="en">Production: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCA"
+                    id="TOCA">
+                    <com:Name xml:lang="en">Car registrations</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCAPA"
+                    id="TOCAPA">
+                    <com:Name xml:lang="en">Passenger car registrations</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOKGVL"
+                    id="TOKGVL">
+                    <com:Name xml:lang="en">Turnover: Capital goods: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOKGVM"
+                    id="TOKGVM">
+                    <com:Name xml:lang="en">Turnover: Capital goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGVL"
+                    id="TOCGVL">
+                    <com:Name xml:lang="en">Turnover: Consumer goods: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGVM"
+                    id="TOCGVM">
+                    <com:Name xml:lang="en">Turnover: Consumer goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGDVL"
+                    id="TOCGDVL">
+                    <com:Name xml:lang="en">Turnover: Durable goods: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGDVM"
+                    id="TOCGDVM">
+                    <com:Name xml:lang="en">Turnover: Durable goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOIGVL"
+                    id="TOIGVL">
+                    <com:Name xml:lang="en">Turnover: Intermediate goods: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOIGVM"
+                    id="TOIGVM">
+                    <com:Name xml:lang="en">Turnover: Intermediate goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGNVL"
+                    id="TOCGNVL">
+                    <com:Name xml:lang="en">Turnover: Non-durable goods: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOCGNVM"
+                    id="TOCGNVM">
+                    <com:Name xml:lang="en">Turnover: Non-durable goods: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOVL"
+                    id="TOVL">
+                    <com:Name xml:lang="en">Turnover: Value</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).TOVM"
+                    id="TOVM">
+                    <com:Name xml:lang="en">Turnover: Volume</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).WSDW"
+                    id="WSDW">
+                    <com:Name xml:lang="en">Construction work started on dwellings</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        INDSERV</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).M1"
+                    id="M1">
+                    <com:Name xml:lang="en">Monetary aggregates: M1</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        MONAGG</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).M2"
+                    id="M2">
+                    <com:Name xml:lang="en">Monetary aggregates: M2</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        MONAGG</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).M3"
+                    id="M3">
+                    <com:Name xml:lang="en">Monetary aggregates: M3</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        MONAGG</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EXPORTG"
+                    id="EXPORTG">
+                    <com:Name xml:lang="en">Exports of goods</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        TRADE</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).IMPORTG"
+                    id="IMPORTG">
+                    <com:Name xml:lang="en">Imports of goods</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        TRADE</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).ACT"
+                    id="ACT">
+                    <com:Name xml:lang="en">Active population</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMP"
+                    id="EMP">
+                    <com:Name xml:lang="en">Employment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPD"
+                    id="EMPD">
+                    <com:Name xml:lang="en">Employees</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPFT"
+                    id="EMPFT">
+                    <com:Name xml:lang="en">Full time employment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPH"
+                    id="EMPH">
+                    <com:Name xml:lang="en">Harmonized employment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPOA"
+                    id="EMPOA">
+                    <com:Name xml:lang="en">Persons working on own account</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPPT"
+                    id="EMPPT">
+                    <com:Name xml:lang="en">Part time employment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPR"
+                    id="EMPR">
+                    <com:Name xml:lang="en">Employers</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPROA"
+                    id="EMPROA">
+                    <com:Name xml:lang="en">Employers and persons working on own account</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPUF"
+                    id="EMPUF">
+                    <com:Name xml:lang="en">Unpaid family workers</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).INACT"
+                    id="INACT">
+                    <com:Name xml:lang="en">Inactive population</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).POPLFS"
+                    id="POPLFS">
+                    <com:Name xml:lang="en">Population (LFS basis)</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNEMP"
+                    id="UNEMP">
+                    <com:Name xml:lang="en">Unemployed population</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNEMPH"
+                    id="UNEMPH">
+                    <com:Name xml:lang="en">Harmonised unemployment</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNEMPLT"
+                    id="UNEMPLT">
+                    <com:Name xml:lang="en">Long term unemployment (one year and over)</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNEMPST"
+                    id="UNEMPST">
+                    <com:Name xml:lang="en">Short term employment (less than one year)</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).EMPPOP"
+                    id="EMPPOP">
+                    <com:Name xml:lang="en">Employment to population ratio</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+                <str:Code
+                    urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_SUBJECT(3.1).UNEMPPOP"
+                    id="UNEMPPOP">
+                    <com:Name xml:lang="en">Unemployment to population ratio</com:Name>
+                    <com:Description xml:lang="en">Corresponding domain attribute is
+                        LFS</com:Description>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_UNIT(2.1)"
+                isExternalReference="false" agencyID="OECD" id="CL_UNIT" isFinal="true"
+                version="2.1">
+                <com:Name xml:lang="en">Unit</com:Name>
+                <com:Description xml:lang="en">Unit of measure</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CD"
+                    id="CD">
+                    <com:Name xml:lang="en">National currency per US dollar (unit for exchange rates
+                        and PPP)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CE"
+                    id="CE">
+                    <com:Name xml:lang="en">National currency per Euro (unit for exchange rates and
+                        PPP)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).G1"
+                    id="G1">
+                    <com:Name xml:lang="en">Growth rate, period on period</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).GY"
+                    id="GY">
+                    <com:Name xml:lang="en">Growth rate, over 1 year</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).IX"
+                    id="IX">
+                    <com:Name xml:lang="en">Index</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PR"
+                    id="PR">
+                    <com:Name xml:lang="en">Permits</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).RG"
+                    id="RG">
+                    <com:Name xml:lang="en">Registrations</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).DW"
+                    id="DW">
+                    <com:Name xml:lang="en">Dwelling units</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).MQ"
+                    id="MQ">
+                    <com:Name xml:lang="en">Square Metres</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).MC"
+                    id="MC">
+                    <com:Name xml:lang="en">Cubic Metres</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PA"
+                    id="PA">
+                    <com:Name xml:lang="en">Percent per annum</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PC"
+                    id="PC">
+                    <com:Name xml:lang="en">Percentage change</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PB"
+                    id="PB">
+                    <com:Name xml:lang="en">Percent balance</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PS"
+                    id="PS">
+                    <com:Name xml:lang="en">Persons</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PT"
+                    id="PT">
+                    <com:Name xml:lang="en">Percent</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).RO"
+                    id="RO">
+                    <com:Name xml:lang="en">Ratio</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).WT"
+                    id="WT">
+                    <com:Name xml:lang="en">Weight</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).ARS"
+                    id="ARS">
+                    <com:Name xml:lang="en">Argentine peso</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).AUD"
+                    id="AUD">
+                    <com:Name xml:lang="en">Australian dollar</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).BGN"
+                    id="BGN">
+                    <com:Name xml:lang="en">Bulgarian lev</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).BRL"
+                    id="BRL">
+                    <com:Name xml:lang="en">Brazilian real</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CAD"
+                    id="CAD">
+                    <com:Name xml:lang="en">Canadian dollar</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CHF"
+                    id="CHF">
+                    <com:Name xml:lang="en">Swiss franc</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CLP"
+                    id="CLP">
+                    <com:Name xml:lang="en">Chilean peso</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CNY"
+                    id="CNY">
+                    <com:Name xml:lang="en">Chinese yuan renminbi</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).COP"
+                    id="COP">
+                    <com:Name xml:lang="en">Colombian peso</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CRC"
+                    id="CRC">
+                    <com:Name xml:lang="en">Costa Rican colon</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).CZK"
+                    id="CZK">
+                    <com:Name xml:lang="en">Czech koruna</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).DKK"
+                    id="DKK">
+                    <com:Name xml:lang="en">Danish krone</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).EUR"
+                    id="EUR">
+                    <com:Name xml:lang="en">Euro</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).GBP"
+                    id="GBP">
+                    <com:Name xml:lang="en">UK pound sterling</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).HRK"
+                    id="HRK">
+                    <com:Name xml:lang="en">Croatian kuna</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).HUF"
+                    id="HUF">
+                    <com:Name xml:lang="en">Hungarian forint</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).IDR"
+                    id="IDR">
+                    <com:Name xml:lang="en">Indonesian rupiah</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).ILS"
+                    id="ILS">
+                    <com:Name xml:lang="en">Israeli shekel</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).INR"
+                    id="INR">
+                    <com:Name xml:lang="en">Indian rupee</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).ISK"
+                    id="ISK">
+                    <com:Name xml:lang="en">Iceland krona</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).JPY"
+                    id="JPY">
+                    <com:Name xml:lang="en">Japanese yen</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).KRW"
+                    id="KRW">
+                    <com:Name xml:lang="en">Korean won (Republic)</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).MXN"
+                    id="MXN">
+                    <com:Name xml:lang="en">Mexican peso</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).NOK"
+                    id="NOK">
+                    <com:Name xml:lang="en">Norwegian krone</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).NZD"
+                    id="NZD">
+                    <com:Name xml:lang="en">New Zealand dollar</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).PLN"
+                    id="PLN">
+                    <com:Name xml:lang="en">Polish zloty</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).RON"
+                    id="RON">
+                    <com:Name xml:lang="en">Romanian leu</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).RUB"
+                    id="RUB">
+                    <com:Name xml:lang="en">Rouble</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).SEK"
+                    id="SEK">
+                    <com:Name xml:lang="en">Swedish krona</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).TRY"
+                    id="TRY">
+                    <com:Name xml:lang="en">Turkish lira</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).USD"
+                    id="USD">
+                    <com:Name xml:lang="en">US dollar</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).ZAR"
+                    id="ZAR">
+                    <com:Name xml:lang="en">South African rand</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).VC"
+                    id="VC">
+                    <com:Name xml:lang="en">Job vacancies</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_UNIT(2.1).HR"
+                    id="HR">
+                    <com:Name xml:lang="en">Hours</com:Name>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_FREQ(2.0)"
+                isExternalReference="false" agencyID="SDMX" id="CL_FREQ" isFinal="true"
+                version="2.0">
+                <com:Name xml:lang="en">Frequency</com:Name>
+                <com:Description xml:lang="en">This code list provides a set of values indicating
+                    the "frequency" of the data (e.g. weekly, monthly, quarterly). The concept
+                    “frequency” may refer to various stages in the production process, e.g. data
+                    collection or data dissemination. For example, a time series could be
+                    disseminated at annual frequency but the underlying data are compiled monthly.
+                    The code list is applicable for all different uses of "frequency". This code
+                    list was formally adopted on 4 December 2013. More information about and
+                    supporting material for this code list and SDMX code lists in general (e.g. list
+                    of generic codes for expressing general concepts like "Total", "Unknown", etc.;
+                    syntaxes for the creation of further codes; general guidelines for the creation
+                    of SDMX code lists) can be found at this address:
+                    https://sdmx.org/?page_id=4345.</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).A" id="A">
+                    <com:Name xml:lang="en">Annual</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every year.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).S" id="S">
+                    <com:Name xml:lang="en">Half-yearly, semester</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every semester.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).Q" id="Q">
+                    <com:Name xml:lang="en">Quarterly</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every quarter.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).M" id="M">
+                    <com:Name xml:lang="en">Monthly</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every month.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).W" id="W">
+                    <com:Name xml:lang="en">Weekly</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every week.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).D" id="D">
+                    <com:Name xml:lang="en">Daily</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every day.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).H" id="H">
+                    <com:Name xml:lang="en">Hourly</com:Name>
+                    <com:Description xml:lang="en">To be used for data collected or disseminated
+                        every hour.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).B" id="B">
+                    <com:Name xml:lang="en">Daily – businessweek</com:Name>
+                    <com:Description xml:lang="en">Similar to "daily", however there are no
+                        observations for Saturdays and Sundays (so, neither "missing values" nor
+                        "numeric values" should be provided for Saturday and Sunday). This treatment
+                        ("business") is one way to deal with such cases, but it is not the only
+                        option. Such a time series could alternatively be considered daily ("D"),
+                        thus, with missing values in the weekend.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).N" id="N">
+                    <com:Name xml:lang="en">Minutely</com:Name>
+                    <com:Description xml:lang="en">While N denotes "minutely", usually, there may be
+                        no observations every minute (for several series the frequency is usually
+                        "irregular" within a day/days). And though observations may be sparse (not
+                        collected or disseminated every minute), missing values do not need to be
+                        given for the minutes when no observations exist: in any case the time stamp
+                        determines when an observation is observed.</com:Description>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist
+                urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_OBS_STATUS(2.0)"
+                isExternalReference="false" agencyID="SDMX" id="CL_OBS_STATUS" isFinal="true"
+                version="2.0">
+                <com:Name xml:lang="en">Observation Status</com:Name>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).A"
+                    id="A">
+                    <com:Name xml:lang="en">Normal value</com:Name>
+                    <com:Description xml:lang="en">To be used as default value if no value is
+                        provided or when no special coded qualification is assumed. Usually, it can
+                        be assumed that the source agency assigns sufficient confidence to the
+                        provided observation and/or the value is not expected to be dramatically
+                        revised.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).B"
+                    id="B">
+                    <com:Name xml:lang="en">Time series break</com:Name>
+                    <com:Description xml:lang="en">Observations are characterised as such when
+                        different content exists or a different methodology has been applied to this
+                        observation as compared with the preceding one (the one given for the
+                        previous period).</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).D"
+                    id="D">
+                    <com:Name xml:lang="en">Definition differs</com:Name>
+                    <com:Description xml:lang="en">Used to indicate slight deviations from the
+                        established methodology (footnote-type information); these divergences do
+                        not imply a break in time series.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).E"
+                    id="E">
+                    <com:Name xml:lang="en">Estimated value</com:Name>
+                    <com:Description xml:lang="en">Observation obtained through an estimation
+                        methodology (e.g. to produce back-casts) or based on the use of a limited
+                        amount of data or ad hoc sampling and through additional calculations (e.g.
+                        to produce a value at an early stage of the production stage while not all
+                        data are available). It may also be used in case of experimental data (e.g.
+                        in the context of a pilot ahead of a full scale production process) or in
+                        case of data of (anticipated/assessed) low quality. If needed, additional
+                        (uncoded) information can be provided through (free text) "comments" at the
+                        observation level or at a higher level.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).F"
+                    id="F">
+                    <com:Name xml:lang="en">Forecast value</com:Name>
+                    <com:Description xml:lang="en">Value deemed to assess the magnitude which a
+                        quantity will assume at some future point of time (as distinct from
+                        "estimated value" which attempts to assess the magnitude of an already
+                        existent quantity).</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).G"
+                    id="G">
+                    <com:Name xml:lang="en">Experimental value</com:Name>
+                    <com:Description xml:lang="en">Data collected on the basis of definitions or
+                        (alternative) collection methods under development. Data not of guaranteed
+                        quality as normally expected from provider.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).I"
+                    id="I">
+                    <com:Name xml:lang="en">Imputed value (CCSA definition)</com:Name>
+                    <com:Description xml:lang="en">Observation imputed by international
+                        organisations to replace or fill gaps in national data series, in line with
+                        the recommendations of the United Nations Committee for the Coordination of
+                        Statistical Activities (CCSA).</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).O"
+                    id="O">
+                    <com:Name xml:lang="en">Missing value</com:Name>
+                    <com:Description xml:lang="en">This code is to be used when no breakdown is made
+                        between the reasons why data are missing. Data can be missing due to many
+                        reasons: data cannot exist, data exist but are not collected (e.g. because
+                        they are below a certain threshold or subject to a derogation clause), data
+                        are unreliable, etc.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).M"
+                    id="M">
+                    <com:Name xml:lang="en">Missing value; data cannot exist</com:Name>
+                    <com:Description xml:lang="en">Used to denote empty cells resulting from the
+                        impossibility to collect a statistical value (e.g. a particular education
+                        level or type of institution may be not applicable to a given country's
+                        education system).</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).P"
+                    id="P">
+                    <com:Name xml:lang="en">Provisional value</com:Name>
+                    <com:Description xml:lang="en">An observation is characterised as "provisional"
+                        when the source agency - while it bases its calculations on its standard
+                        production methodology - considers that the data, almost certainly, are
+                        expected to be revised.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).S"
+                    id="S">
+                    <com:Name xml:lang="en">Strike and other special events</com:Name>
+                    <com:Description xml:lang="en">Special circumstances (e.g. strike) affecting the
+                        observation or causing a missing value.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).L"
+                    id="L">
+                    <com:Name xml:lang="en">Missing value; data exist but were not
+                        collected</com:Name>
+                    <com:Description xml:lang="en">Used, for example, when some data are not
+                        reported/disseminated because they are below a certain
+                        threshold.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).H"
+                    id="H">
+                    <com:Name xml:lang="en">Missing value; holiday or weekend</com:Name>
+                    <com:Description xml:lang="en">Used in some daily data flows.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).Q"
+                    id="Q">
+                    <com:Name xml:lang="en">Missing value; suppressed</com:Name>
+                    <com:Description xml:lang="en">Used, for example, when data are suppressed due
+                        to statistical confidentiality considerations.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).J"
+                    id="J">
+                    <com:Name xml:lang="en">Derogation</com:Name>
+                    <com:Description xml:lang="en">Clause in an agreement (e.g. legal act,
+                        gentlemen's agreement) stating that some provisions in the agreement are not
+                        to be implemented by designated parties; these derogations may affect the
+                        observation or cause a missing value. In general, derogations are limited in
+                        time.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).N"
+                    id="N">
+                    <com:Name xml:lang="en">Not significant</com:Name>
+                    <com:Description xml:lang="en">Used to indicate a value which is not a "real"
+                        zero (e.g. a result of 0.0004 rounded to zero).</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).U"
+                    id="U">
+                    <com:Name xml:lang="en">Low reliability</com:Name>
+                    <com:Description xml:lang="en">This indicates existing observations, but for
+                        which the user should also be aware of the low quality
+                        assigned.</com:Description>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_OBS_STATUS(2.0).V"
+                    id="V">
+                    <com:Name xml:lang="en">Unvalidated value</com:Name>
+                    <com:Description xml:lang="en">Observation as received from the respondent
+                        without further evaluation of data quality.</com:Description>
+                </str:Code>
+            </str:Codelist>
+            <str:Codelist urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_UNIT_MULT(1.0)"
+                isExternalReference="false" agencyID="SDMX" id="CL_UNIT_MULT" isFinal="true"
+                version="1.0">
+                <com:Name xml:lang="en">Unit Multiplier</com:Name>
+                <com:Description xml:lang="en">This code list provides code values for indicating
+                    the magnitude in the units of measurement. It was released in 2009. More
+                    information about this code list and SDMX code lists in general (e.g. list of
+                    generic codes for expressing general concepts like "Total", "Unknown", etc.;
+                    syntaxes for the creation of further codes; general guidelines for the creation
+                    of SDMX code lists) can be found at this address:
+                    https://sdmx.org/?page_id=4345.</com:Description>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).0"
+                    id="0">
+                    <com:Name xml:lang="en">Units</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).1"
+                    id="1">
+                    <com:Name xml:lang="en">Tens</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).2"
+                    id="2">
+                    <com:Name xml:lang="en">Hundreds</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).3"
+                    id="3">
+                    <com:Name xml:lang="en">Thousands</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).4"
+                    id="4">
+                    <com:Name xml:lang="en">Tens of thousands</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).6"
+                    id="6">
+                    <com:Name xml:lang="en">Millions</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).9"
+                    id="9">
+                    <com:Name xml:lang="en">Billions</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).12"
+                    id="12">
+                    <com:Name xml:lang="en">Trillions</com:Name>
+                </str:Code>
+                <str:Code urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_UNIT_MULT(1.0).15"
+                    id="15">
+                    <com:Name xml:lang="en">Quadrillions</com:Name>
+                </str:Code>
+            </str:Codelist>
+        </str:Codelists>
+        <str:Concepts>
+            <str:ConceptScheme
+                urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=OECD:CS_STES(3.1)"
+                isExternalReference="false" agencyID="OECD" id="CS_STES" isFinal="true"
+                version="3.1">
+                <com:Name xml:lang="en">Concept scheme for Short-term Economic Statistics</com:Name>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).DOMAIN"
+                    id="DOMAIN">
+                    <com:Name xml:lang="en">Domain</com:Name>
+                    <com:Description xml:lang="en">Subject domain</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_DOMAIN" version="1.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).REFERENCE_AREA"
+                    id="REFERENCE_AREA">
+                    <com:Name xml:lang="en">Reference area</com:Name>
+                    <com:Description xml:lang="en">Country providing data</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_AREA" version="1.3"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).SUBJECT"
+                    id="SUBJECT">
+                    <com:Name xml:lang="en">Subject</com:Name>
+                    <com:Description xml:lang="en">Economic indicator</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_SUBJECT" version="3.1"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).AGE"
+                    id="AGE">
+                    <com:Name xml:lang="en">Age</com:Name>
+                    <com:Description xml:lang="en">Age of statistical population</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_AGE" version="2.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).SEX"
+                    id="SEX">
+                    <com:Name xml:lang="en">Sex</com:Name>
+                    <com:Description xml:lang="en">Sex of statistical population</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_SEX" version="2.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).EXPENDITURE"
+                    id="EXPENDITURE">
+                    <com:Name xml:lang="en">Household expenditure by purpose</com:Name>
+                    <com:Description xml:lang="en">Classification of individual consumption
+                        according to purpose</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_COICOP" version="1.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).ACTIVITY"
+                    id="ACTIVITY">
+                    <com:Name xml:lang="en">Activity</com:Name>
+                    <com:Description xml:lang="en">ISIC Rev. 4 classifications of economic
+                        activities</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_ACTIVITY" version="1.1"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).ADJUSTMENT"
+                    id="ADJUSTMENT">
+                    <com:Name xml:lang="en">Adjustment</com:Name>
+                    <com:Description xml:lang="en">Raw data, seasonally adjusted, or calendar
+                        adjusted</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_ADJUSTMENT" version="2.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).UNIT_MEASURE"
+                    id="UNIT_MEASURE">
+                    <com:Name xml:lang="en">Unit</com:Name>
+                    <com:Description xml:lang="en">Unit of measure</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="OECD" id="CL_UNIT" version="2.1"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).BASE_PERIOD"
+                    id="BASE_PERIOD">
+                    <com:Name xml:lang="en">Base period</com:Name>
+                    <com:Description xml:lang="en">Period that data are based to</com:Description>
+                    <str:CoreRepresentation>
+                        <str:TextFormat textType="String"/>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).FREQ"
+                    id="FREQ">
+                    <com:Name xml:lang="en">Frequency</com:Name>
+                    <com:Description xml:lang="en">Frequency of the time series (e.g.
+                        quarterly)</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="SDMX" id="CL_FREQ" version="2.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).TIME_PERIOD"
+                    id="TIME_PERIOD">
+                    <com:Name xml:lang="en">Time period</com:Name>
+                    <com:Description xml:lang="en">Timespan or point in time to which the
+                        observation actually refers</com:Description>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).OBS_VALUE"
+                    id="OBS_VALUE">
+                    <com:Name xml:lang="en">Observation value</com:Name>
+                    <com:Description xml:lang="en">Value of a particular variable</com:Description>
+                    <str:CoreRepresentation>
+                        <str:TextFormat textType="Decimal"/>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).OBS_STATUS"
+                    id="OBS_STATUS">
+                    <com:Name xml:lang="en">Observation status</com:Name>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="SDMX" id="CL_OBS_STATUS" version="2.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                    </str:CoreRepresentation>
+                </str:Concept>
+                <str:Concept
+                    urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_STES(3.1).UNIT_MULT"
+                    id="UNIT_MULT">
+                    <com:Name xml:lang="en">Unit multiplier</com:Name>
+                    <com:Description xml:lang="en">Exponent in base 10 specified so that multiplying
+                        the observation numeric values by 10^UNIT_MULT gives a value expressed in
+                        the unit of measure</com:Description>
+                    <str:CoreRepresentation>
+                        <str:Enumeration>
+                            <Ref package="codelist" agencyID="SDMX" id="CL_UNIT_MULT" version="1.0"
+                                class="Codelist"/>
+                        </str:Enumeration>
+                        <str:EnumerationFormat/>
+                    </str:CoreRepresentation>
+                </str:Concept>
+            </str:ConceptScheme>
+        </str:Concepts>
+        <str:DataStructures>
+            <str:DataStructure
+                urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=OECD:STES(3.1)"
+                isExternalReference="false" agencyID="OECD" id="STES" isFinal="true" version="3.1">
+                <com:Name xml:lang="en">Short-term economic statistics</com:Name>
+                <str:DataStructureComponents>
+                    <str:DimensionList
+                        urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=OECD:STES(3.1).DimensionDescriptor"
+                        id="DimensionDescriptor">
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).REFERENCE_AREA"
+                            id="REFERENCE_AREA" position="1">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD"
+                                    id="REFERENCE_AREA" class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_AREA"
+                                        version="1.3" class="Codelist"/>
+                                </str:Enumeration>
+                                <str:EnumerationFormat/>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).SUBJECT"
+                            id="SUBJECT" position="2">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="SUBJECT"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_SUBJECT"
+                                        version="3.1" class="Codelist"/>
+                                </str:Enumeration>
+                                <str:EnumerationFormat/>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).EXPENDITURE"
+                            id="EXPENDITURE" position="3">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="EXPENDITURE"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_COICOP"
+                                        version="1.0" class="Codelist"/>
+                                </str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).ACTIVITY"
+                            id="ACTIVITY" position="4">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="ACTIVITY"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_ACTIVITY"
+                                        version="1.1" class="Codelist"/>
+                                </str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).ADJUSTMENT"
+                            id="ADJUSTMENT" position="5">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="ADJUSTMENT"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_ADJUSTMENT"
+                                        version="2.0" class="Codelist"/>
+                                </str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).UNIT_MEASURE"
+                            id="UNIT_MEASURE" position="6">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD"
+                                    id="UNIT_MEASURE" class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_UNIT"
+                                        version="2.1" class="Codelist"/>
+                                </str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:Dimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:STES(3.1).FREQ"
+                            id="FREQ" position="7">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="FREQ"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="SDMX" id="CL_FREQ"
+                                        version="2.0" class="Codelist"/>
+                                </str:Enumeration>
+                            </str:LocalRepresentation>
+                        </str:Dimension>
+                        <str:TimeDimension
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=OECD:STES(3.1).TIME_PERIOD"
+                            id="TIME_PERIOD" position="8">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="TIME_PERIOD"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="ReportingTimePeriod"/>
+                            </str:LocalRepresentation>
+                        </str:TimeDimension>
+                    </str:DimensionList>
+                    <str:AttributeList
+                        urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=OECD:STES(3.1).AttributeDescriptor"
+                        id="AttributeDescriptor">
+                        <str:Attribute
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:STES(3.1).DOMAIN"
+                            assignmentStatus="Mandatory" id="DOMAIN">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="DOMAIN"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="OECD" id="CL_DOMAIN"
+                                        version="1.0" class="Codelist"/>
+                                </str:Enumeration>
+                                <str:EnumerationFormat/>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Dimension>
+                                    <Ref id="SUBJECT"/>
+                                </str:Dimension>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <str:Attribute
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:STES(3.1).BASE_PERIOD"
+                            assignmentStatus="Conditional" id="BASE_PERIOD">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="BASE_PERIOD"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="String"/>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Dimension>
+                                    <Ref id="REFERENCE_AREA"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="SUBJECT"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="EXPENDITURE"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="ACTIVITY"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="ADJUSTMENT"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="UNIT_MEASURE"/>
+                                </str:Dimension>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <str:Attribute
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:STES(3.1).OBS_STATUS"
+                            assignmentStatus="Conditional" id="OBS_STATUS">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="OBS_STATUS"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="SDMX" id="CL_OBS_STATUS"
+                                        version="2.0" class="Codelist"/>
+                                </str:Enumeration>
+                                <str:EnumerationFormat/>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:PrimaryMeasure>
+                                    <Ref id="OBS_VALUE"/>
+                                </str:PrimaryMeasure>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <str:Attribute
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:STES(3.1).UNIT_MULT"
+                            assignmentStatus="Conditional" id="UNIT_MULT">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.1" agencyID="OECD" id="UNIT_MULT"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>
+                                    <Ref package="codelist" agencyID="SDMX" id="CL_UNIT_MULT"
+                                        version="1.0" class="Codelist"/>
+                                </str:Enumeration>
+                                <str:EnumerationFormat/>
+                            </str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Dimension>
+                                    <Ref id="REFERENCE_AREA"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="SUBJECT"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="EXPENDITURE"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="ACTIVITY"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="ADJUSTMENT"/>
+                                </str:Dimension>
+                                <str:Dimension>
+                                    <Ref id="UNIT_MEASURE"/>
+                                </str:Dimension>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                    </str:AttributeList>
+                    <str:MeasureList
+                        urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=OECD:STES(3.1).MeasureDescriptor"
+                        id="MeasureDescriptor">
+                        <str:PrimaryMeasure
+                            urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=OECD:STES(3.1).OBS_VALUE"
+                            id="OBS_VALUE">
+                            <str:ConceptIdentity>
+                                <Ref maintainableParentID="CS_STES" package="conceptscheme"
+                                    maintainableParentVersion="3.0" agencyID="OECD" id="OBS_VALUE"
+                                    class="Concept"/>
+                            </str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="Decimal"/>
+                            </str:LocalRepresentation>
+                        </str:PrimaryMeasure>
+                    </str:MeasureList>
+                </str:DataStructureComponents>
+            </str:DataStructure>
+        </str:DataStructures>
+        <str:Constraints>
+            <str:ContentConstraint
+                urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=OECD:CR_BTS(1.0)"
+                isExternalReference="false" agencyID="OECD" id="CR_BTS" isFinal="true"
+                type="Allowed" version="1.0">
+                <com:Name xml:lang="en">Business tendency surveys</com:Name>
+                <str:ConstraintAttachment>
+                    <str:Dataflow>
+                        <Ref package="datastructure" agencyID="OECD" id="STES@BTS" version="1.0"
+                            class="Dataflow"/>
+                    </str:Dataflow>
+                </str:ConstraintAttachment>  
+                <str:CubeRegion include="true">
+                    <com:KeyValue id="EXPENDITURE">
+                        <com:TimeRange>
+                            <com:StartPeriod>2002-02-02</com:StartPeriod>
+                            <com:EndPeriod>2003-03-03</com:EndPeriod>
+                        </com:TimeRange>
+                    </com:KeyValue>
+                    <com:KeyValue id="UNIT_MEASURE">
+                        <com:Value>PB</com:Value>
+                    </com:KeyValue>
+                    <com:KeyValue id="SUBJECT">
+                        <com:Value>BUFT</com:Value>
+                        <com:Value>BUTE</com:Value>
+                        <com:Value>BUCT</com:Value>
+                        <com:Value>BCICP</com:Value>
+                        <com:Value>CURT</com:Value>
+                        <com:Value>EMFT</com:Value>
+                        <com:Value>EMTE</com:Value>
+                        <com:Value>FGLV</com:Value>
+                        <com:Value>OBLV</com:Value>
+                        <com:Value>ODFT</com:Value>
+                        <com:Value>ODTE</com:Value>
+                        <com:Value>OITE</com:Value>
+                        <com:Value>PRFT</com:Value>
+                        <com:Value>PRTE</com:Value>
+                        <com:Value>RMTE</com:Value>
+                        <com:Value>SPFT</com:Value>
+                        <com:Value>XRLV</com:Value>
+                    </com:KeyValue>
+                    <com:KeyValue id="DOMAIN">
+                        <com:Value>BTS</com:Value>
+                    </com:KeyValue>
+                </str:CubeRegion>
+                <str:CubeRegion include="false">
+                    <com:KeyValue id="EXPENDITURE">
+                        <com:Value>_X</com:Value>
+                    </com:KeyValue>
+                </str:CubeRegion>
+            </str:ContentConstraint>
+            <str:ContentConstraint
+                urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=OECD:CR_STES(1.0)"
+                isExternalReference="false" agencyID="OECD" id="CR_STES" isFinal="true"
+                type="Allowed" version="1.0">
+                <com:Name xml:lang="en">Consumer prices</com:Name>
+                <str:ConstraintAttachment>
+                    <str:DataStructure>
+                        <Ref package="datastructure" agencyID="OECD" id="STES" version="3.1"
+                            class="DataStructure"/>
+                    </str:DataStructure>
+                </str:ConstraintAttachment>
+                <str:CubeRegion include="true">
+                    <com:KeyValue id="ACTIVITY">
+                        <com:Value>_Z</com:Value>
+                    </com:KeyValue>
+                    <com:KeyValue id="DOMAIN">
+                        <com:Value>CPI</com:Value>
+                    </com:KeyValue>
+                    <com:KeyValue id="SUBJECT">
+                        <com:Value>NCP</com:Value>
+                        <com:Value>HCP</com:Value>
+                        <com:Value>NCPCY</com:Value>
+                    </com:KeyValue>
+                    <com:KeyValue id="UNIT_MEASURE">
+                        <com:Value>IX</com:Value>
+                        <com:Value>WT</com:Value>
+                    </com:KeyValue>
+                </str:CubeRegion>
+            </str:ContentConstraint>
+           </str:Constraints>
+    </mes:Structures>
+</mes:Structure>
