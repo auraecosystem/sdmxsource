@@ -1,465 +1,192 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{206D467D-2C89-4FA4-826E-CEFDE000A334}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Org</RootNamespace>
-    <AssemblyName>SdmxSourceUtil</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Debug\SdmxSourceUtil.XML</DocumentationFile>
-    <CodeAnalysisRuleSet>..\codeanalysis.sdmxsource.ruleset</CodeAnalysisRuleSet>
-    <RunCodeAnalysis>true</RunCodeAnalysis>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Release\SdmxSourceUtil.XML</DocumentationFile>
-    <LangVersion>6</LangVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugTest|AnyCPU'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\DebugTest\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <DocumentationFile>bin\Debug\SdmxSourceUtil.XML</DocumentationFile>
-    <DebugType>full</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <AssemblyVersion>1.13.0.0</AssemblyVersion>
+    <FileVersion>1.13.0.0</FileVersion>
+    <Version>1.13.0</Version>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="log4net">
-      <HintPath>..\packages\log4net.2.0.5\lib\net40-full\log4net.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net40\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Web" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Xml" />
+    <Compile Remove="Properties\ExceptionMessages.Designer.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ExceptionMessages.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ExceptionMessages.resx</DependentUpon>
-    </Compile>
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="..\VersionInfo.cs">
-      <Link>Properties\VersionInfo.cs</Link>
-    </Compile>
-    <Compile Include="Sdmxsource\Json\JsonGenerator.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateTimeOffsetDuration.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingDay.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingYear.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Annual.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\BasePeriodicity.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateFormat.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateTimeExtension.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Hourly.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Daily.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\FrequencyConstants.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\GesmesPeriod.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\EdiTimeFormat.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\IPeriodicity.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingMonthly.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Monthly.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityFactory.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityHelper.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Quarterly.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingTimePeriod.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\ReportingTimePeriodValues.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\SDMXGregorianPeriod.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Semester.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\TimeRangePeriodicity.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Triannual.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\Weekly.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Extension\ComponentRoleExtension.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Extension\ReadableDataLocationExtension.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Extension\StructureExtension.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\AnnotationConstant.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\CodedTimeDimensionAnnotationBuilder.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\IAnnotationBuilder.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\ConceptRefUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\AgencyMetadataImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\MutableObjectsImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SuperObjects.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsInfoImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\DataStructureUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\LocaleUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\MaintainableUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\CrossReferenceImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\IdentifiableRefObjetcImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\StructureReferenceImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SDMXObjectUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Sdmxv2ConceptRoleBuilder.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObjectRefUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\UrnUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\ValidationUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\DateUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Exception\ParseException.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Exception\SchemaValidationException.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Sdmx\SdmxMessageUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Sort\IdentifiableComparator.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Sort\MaintainableSortByIdentifiers.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Sort\NameableComparator.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Xml\SoapUtils.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Xml\StaxUtil.cs" />
-    <Compile Include="Sdmxsource\Translator\ITranslator.cs" />
-    <Compile Include="Sdmxsource\Translator\PreferedLanguageTranslator.cs" />
-    <Compile Include="Sdmxsource\Util\Attributes\ValidatedNotNullAttribute.cs" />
-    <Compile Include="Sdmxsource\Util\Collections\DictionaryOfLists.cs" />
-    <Compile Include="Sdmxsource\Util\Collections\DictionaryOfSets.cs" />
-    <Compile Include="Sdmxsource\Util\Email\EmailValidation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Extensions\CollectionsExtensionMethods.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Extensions\NullCheckExtension.cs" />
-    <Compile Include="Sdmxsource\Util\Extensions\ReflectionExtensionMethods.cs" />
-    <Compile Include="Sdmxsource\Util\Io\BaseReadableDataLocation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\FileReadableDataLocation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\FileUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\ISdmxXmlStream.cs" />
-    <Compile Include="Sdmxsource\Util\Io\MemoryReadableLocation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\ReadableDataLocationFactory.cs" />
-    <Compile Include="Sdmxsource\Util\Io\ReadableDataLocationTmp.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\SdmxXmlStream.cs" />
-    <Compile Include="Sdmxsource\Util\Io\StreamUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\URIUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\URLUtil.cs" />
-    <Compile Include="Sdmxsource\Util\Io\WriteableDataLocationFactory.cs" />
-    <Compile Include="Sdmxsource\Util\Io\WriteableDataLocationTmp.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Io\XmlDocReadableDataLocation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Log\LoggingUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Model\Impl\ErrorReport.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\ObjectUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Random\RandomUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Reflect\ReflectUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\ResourceBundle\MessageDecoder.cs" />
-    <Compile Include="Sdmxsource\Util\Text\Scanner.cs" />
-    <Compile Include="Sdmxsource\Util\Url\UriExtensionMethods.cs" />
-    <Compile Include="Sdmxsource\Util\Url\UriUtils.cs" />
-    <Compile Include="Sdmxsource\Util\VersionableUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\Util\Xml\XmlUtil.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Sdmxsource\XmlHelper\XmlEmbededResourceResolver.cs" />
-    <Compile Include="Sdmxsource\XmlHelper\XMLParser.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
-      <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
-      <Name>SdmxAPI</Name>
-    </ProjectReference>
+    <None Remove="xsd\1_0\SDMXCommon.xsd" />
+    <None Remove="xsd\1_0\SDMXCompactData.xsd" />
+    <None Remove="xsd\1_0\SDMXCrossSectionalData.xsd" />
+    <None Remove="xsd\1_0\SDMXGenericData.xsd" />
+    <None Remove="xsd\1_0\SDMXMessage.xsd" />
+    <None Remove="xsd\1_0\SDMXQuery.xsd" />
+    <None Remove="xsd\1_0\SDMXStructure.xsd" />
+    <None Remove="xsd\1_0\SDMXUtilityData.xsd" />
+    <None Remove="xsd\1_0\xml.xsd" />
+    <None Remove="xsd\2_0\SDMXCommon.xsd" />
+    <None Remove="xsd\2_0\SDMXCompactData.xsd" />
+    <None Remove="xsd\2_0\SDMXCrossSectionalData.xsd" />
+    <None Remove="xsd\2_0\SDMXGenericData.xsd" />
+    <None Remove="xsd\2_0\SDMXGenericMetadata.xsd" />
+    <None Remove="xsd\2_0\SDMXMessage.xsd" />
+    <None Remove="xsd\2_0\SDMXMetadataReport.xsd" />
+    <None Remove="xsd\2_0\SDMXQuery.xsd" />
+    <None Remove="xsd\2_0\SDMXRegistry.xsd" />
+    <None Remove="xsd\2_0\SDMXStructure.xsd" />
+    <None Remove="xsd\2_0\SDMXUtilityData.xsd" />
+    <None Remove="xsd\2_0\xml.xsd" />
+    <None Remove="xsd\2_1\SDMXCommon.xsd" />
+    <None Remove="xsd\2_1\SDMXCommonReferences.xsd" />
+    <None Remove="xsd\2_1\SDMXDataGeneric.xsd" />
+    <None Remove="xsd\2_1\SDMXDataGenericBase.xsd" />
+    <None Remove="xsd\2_1\SDMXDataGenericTimeSeries.xsd" />
+    <None Remove="xsd\2_1\SDMXDataStructureSpecific.xsd" />
+    <None Remove="xsd\2_1\SDMXDataStructureSpecificBase.xsd" />
+    <None Remove="xsd\2_1\SDMXDataStructureSpecificTimeSeries.xsd" />
+    <None Remove="xsd\2_1\SDMXMessage.xsd" />
+    <None Remove="xsd\2_1\SDMXMessageFooter.xsd" />
+    <None Remove="xsd\2_1\SDMXMetadataGeneric.xsd" />
+    <None Remove="xsd\2_1\SDMXMetadataStructureSpecific.xsd" />
+    <None Remove="xsd\2_1\SDMXQuery.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryBase.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryCategorisation.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryCategory.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryCodelist.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryConcept.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryConstraint.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryData.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryDataflow.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryDataStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryHierarchicalCodelist.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryMetadata.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryMetadataflow.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryMetadataStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryOrganisation.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryProcess.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryProvisionAgreement.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryReportingTaxonomy.xsd" />
+    <None Remove="xsd\2_1\SDMXQuerySchema.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryStructures.xsd" />
+    <None Remove="xsd\2_1\SDMXQueryStructureSet.xsd" />
+    <None Remove="xsd\2_1\SDMXRegistry.xsd" />
+    <None Remove="xsd\2_1\SDMXRegistryBase.xsd" />
+    <None Remove="xsd\2_1\SDMXRegistryRegistration.xsd" />
+    <None Remove="xsd\2_1\SDMXRegistryStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXRegistrySubscription.xsd" />
+    <None Remove="xsd\2_1\SDMXStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureBase.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureCategorisation.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureCategory.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureCodelist.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureConcept.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureConstraint.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureDataflow.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureDataStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureHierarchicalCodelist.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureMetadataflow.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureMetadataStructure.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureOrganisation.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureProcess.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureProvisionAgreement.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureReportingTaxonomy.xsd" />
+    <None Remove="xsd\2_1\SDMXStructureStructureSet.xsd" />
+    <None Remove="xsd\2_1\xml.xsd" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="ExceptionMessages.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
+      <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ExceptionMessages.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXCommon.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXCompactData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXCrossSectionalData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXGenericData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXMessage.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXQuery.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\SDMXUtilityData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\1_0\xml.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXCommon.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXCompactData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXCrossSectionalData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXGenericData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXGenericMetadata.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXMessage.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXMetadataReport.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXQuery.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXRegistry.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\SDMXUtilityData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_0\xml.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXCommon.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXCommonReferences.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataGeneric.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataGenericBase.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataGenericTimeSeries.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecific.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecificBase.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecificTimeSeries.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXMessage.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXMessageFooter.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXMetadataGeneric.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXMetadataStructureSpecific.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQuery.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryBase.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryCategorisation.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryCategory.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryCodelist.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryConcept.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryConstraint.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryData.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryDataflow.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryDataStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryHierarchicalCodelist.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadata.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadataflow.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadataStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryOrganisation.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryProcess.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryProvisionAgreement.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryReportingTaxonomy.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQuerySchema.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryStructures.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXQueryStructureSet.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXRegistry.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXRegistryBase.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXRegistryRegistration.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXRegistryStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXRegistrySubscription.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureBase.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureCategorisation.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureCategory.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureCodelist.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureConcept.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureConstraint.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureDataflow.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureDataStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureHierarchicalCodelist.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureMetadataflow.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureMetadataStructure.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureOrganisation.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureProcess.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureProvisionAgreement.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureReportingTaxonomy.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\SDMXStructureStructureSet.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="xsd\2_1\xml.xsd">
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
+    <EmbeddedResource Include="xsd\1_0\SDMXCommon.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXCompactData.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXCrossSectionalData.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXGenericData.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXMessage.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXQuery.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXStructure.xsd" />
+    <EmbeddedResource Include="xsd\1_0\SDMXUtilityData.xsd" />
+    <EmbeddedResource Include="xsd\1_0\xml.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXCommon.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXCompactData.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXCrossSectionalData.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXGenericData.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXGenericMetadata.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXMessage.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXMetadataReport.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXQuery.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXRegistry.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_0\SDMXUtilityData.xsd" />
+    <EmbeddedResource Include="xsd\2_0\xml.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXCommon.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXCommonReferences.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataGeneric.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataGenericBase.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataGenericTimeSeries.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecific.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecificBase.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXDataStructureSpecificTimeSeries.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXMessage.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXMessageFooter.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXMetadataGeneric.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXMetadataStructureSpecific.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQuery.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryBase.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryCategorisation.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryCategory.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryCodelist.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryConcept.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryConstraint.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryData.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryDataflow.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryDataStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryHierarchicalCodelist.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadata.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadataflow.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryMetadataStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryOrganisation.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryProcess.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryProvisionAgreement.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryReportingTaxonomy.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQuerySchema.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryStructures.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXQueryStructureSet.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXRegistry.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXRegistryBase.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXRegistryRegistration.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXRegistryStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXRegistrySubscription.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureBase.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureCategorisation.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureCategory.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureCodelist.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureConcept.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureConstraint.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureDataflow.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureDataStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureHierarchicalCodelist.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureMetadataflow.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureMetadataStructure.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureOrganisation.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureProcess.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureProvisionAgreement.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureReportingTaxonomy.xsd" />
+    <EmbeddedResource Include="xsd\2_1\SDMXStructureStructureSet.xsd" />
+    <EmbeddedResource Include="xsd\2_1\xml.xsd" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Sdmxsource\Util\Thread\" />
+    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
-    <None Include="packages.config" />
-    <None Include="Settings.StyleCop" />
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
-</Project>
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="ExceptionMessages.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ExceptionMessages.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+ </Project>

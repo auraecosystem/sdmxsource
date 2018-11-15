@@ -1,124 +1,27 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Xml.Schema.Linq</RootNamespace>
-    <AssemblyName>Xml.Schema.Linq</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <StartupObject>
-    </StartupObject>
-    <SignAssembly>true</SignAssembly>
-    <DelaySign>false</DelaySign>
-    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <OldToolsVersion>3.5</OldToolsVersion>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
-    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
-  </PropertyGroup>
-  <PropertyGroup>
-    <LinqToXsdBinDir Condition="'$(LinqToXsdBinDir)' == ''">$(SolutionDir)\bin\$(Configuration)</LinqToXsdBinDir>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>0</WarningLevel>
-    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageLicenseUrl>http://opensource.org/licenses/EUPL-1.1</PackageLicenseUrl>
+    <FileVersion>1.13.0.0</FileVersion>
+    <AssemblyVersion>1.13.0.0</AssemblyVersion>
+    <Version>1.13.0</Version>
+    <Copyright>Copyright © 2009-2018 Eurostat</Copyright>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    <Folder Include="Cmdline\Properties\" />
+    <Folder Include="Properties\" />
+    <Folder Include="XOTask\Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Build.Framework">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\Microsoft.Build.Framework.dll</HintPath>
     </Reference>
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Microsoft.Build.Utilities.v4.0">
+      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\Microsoft.Build.Utilities.v4.0.dll</HintPath>
+    </Reference>
+    <Reference Include="System.CodeDom">
+      <HintPath>C:\Users\boboc\.nuget\packages\system.codedom\4.4.0\ref\netstandard2.0\System.CodeDom.dll</HintPath>
+    </Reference>
   </ItemGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>0</WarningLevel>
-    <RunCodeAnalysis>false</RunCodeAnalysis>
-    <DocumentationFile>bin\Release\Xml.Schema.Linq.XML</DocumentationFile>
-    <LangVersion>6</LangVersion>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugTest|AnyCPU'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\DebugTest\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <DebugType>full</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <ErrorReport>prompt</ErrorReport>
-    <RunCodeAnalysis>false</RunCodeAnalysis>
-    <WarningLevel>0</WarningLevel>
-  </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="Src\Enums.cs" />
-    <Compile Include="Src\FSM.cs" />
-    <Compile Include="Src\API\FsmXObjects.cs" />
-    <Compile Include="Src\API\XObjectsSimpleType.cs" />
-    <Compile Include="Src\ClrAnnotation.cs" />
-    <Compile Include="Src\ClrSimpleTypeInfo.cs" />
-    <Compile Include="Src\CompiledFacets.cs" />
-    <Compile Include="Src\FacetChecker.cs" />
-    <Compile Include="Src\API\ContentModel.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Src\API\Interfaces.cs" />
-    <Compile Include="Src\API\XObjects.cs" />
-    <Compile Include="Src\API\XObjectsQueryExtension.cs" />
-    <Compile Include="Src\ClrPropertyInfo.cs" />
-    <Compile Include="Src\ClrTypeInfo.cs" />
-    <Compile Include="Src\CodeDomHelper.cs" />
-    <Compile Include="Src\Constants.cs" />
-    <Compile Include="Src\FSMGenerator.cs" />
-    <Compile Include="Src\FXT\Base.cs" />
-    <Compile Include="Src\FXT\Deanonymize.cs" />
-    <Compile Include="Src\FXT\DmlExtensions.cs" />
-    <Compile Include="Src\FXT\Linq2Xsd.cs" />
-    <Compile Include="Src\FXT\QueryExtensions.cs" />
-    <Compile Include="Src\NameMangler.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Src\NamespaceList.cs" />
-    <Compile Include="Src\PropertyBuilder.cs" />
-    <Compile Include="Src\SimpleTypeCodeDomHelper.cs" />
-    <Compile Include="Src\SOMQueryExtensions.cs" />
-    <Compile Include="Src\TypeBuilder.cs" />
-    <Compile Include="Src\TypesToCodeDom.cs" />
-    <Compile Include="Src\XmlComplianceUtil.cs" />
-    <Compile Include="Src\XmlConvert.cs" />
-    <Compile Include="Src\XObjectException.cs" />
-    <Compile Include="Src\XObjectsSettings.cs" />
-    <Compile Include="Src\XsdToTypesConverter.cs" />
-    <Compile Include="Src\SimpleTypeValidator.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="key.snk" />
-  </ItemGroup>
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
-  <PropertyGroup>
-    <PostBuildEvent>
-    </PostBuildEvent>
-  </PropertyGroup>
 </Project>

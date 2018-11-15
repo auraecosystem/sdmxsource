@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestSdmxException.cs" company="EUROSTAT">
 //   Date Created : 2014-04-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -97,7 +97,7 @@ namespace SdmxApiTests
         {
             var exception = new SdmxNotImplementedException(ExceptionCode.ReferenceErrorUnexpectedResultsCount, "Any");
             SdmxException.SetMessageResolver(new MessageDecoder());
-            Assert.AreEqual("Not Implemented - 607 - Unexpected number of results for {0} with arguments {1} expected {2} got {3} ", exception.Message);
+            Assert.AreEqual("Not Implemented - 607 - Unexpected number of results for {0} with arguments {1} expected {2} got {3}", exception.Message);
         }
     }
 }
