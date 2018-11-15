@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestTextTypeWrapper.cs" company="EUROSTAT">
 //   Date Created : 2016-10-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -64,11 +64,17 @@ namespace SdmxObjectsTests
         [TestCase("sr-CYRL")]
         [TestCase("sr-cyrl")]
         [TestCase("la", IgnoreReason = "Works only on Windows 10 / Server 2016 or later.")]
-        [TestCase("zz", ExpectedException = typeof(SdmxSemmanticException))]
         public void TestLocale(string locale)
         {
             var text = new TextTypeWrapperImpl(locale, "Test value", null);
             Assert.That(text.Locale, Is.EqualTo(locale));
+        }
+
+
+        [TestCase("zz")]
+        public void TestLocaleException(string locale)
+        {
+            Assert.Throws<SdmxSemmanticException>(() => new TextTypeWrapperImpl(locale, "Test value", null));
         }
     }
 }
