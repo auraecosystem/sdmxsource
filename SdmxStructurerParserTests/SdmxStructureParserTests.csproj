@@ -36,30 +36,14 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Org.Sdmx.Resources.SdmxMl.Schemas.V10, Version=1.13.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\bin\Debug\netstandard2.0\Org.Sdmx.Resources.SdmxMl.Schemas.V10.dll</HintPath>
-    </Reference>
-    <Reference Include="Org.Sdmx.Resources.SdmxMl.Schemas.V20, Version=1.13.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\bin\Debug\netstandard2.0\Org.Sdmx.Resources.SdmxMl.Schemas.V20.dll</HintPath>
-    </Reference>
-    <Reference Include="Org.Sdmx.Resources.SdmxMl.Schemas.V21, Version=1.13.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\bin\Debug\netstandard2.0\Org.Sdmx.Resources.SdmxMl.Schemas.V21.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
     <Reference Include="Xml.Schema.Linq">
       <HintPath>C:\Users\boboc\.nuget\packages\xml.schema.linq.netstandard2\1.0.0\lib\netstandard2.0\Xml.Schema.Linq.dll</HintPath>
-    </Reference>
-    <Reference Include="XObjects">
-      <HintPath>..\XObjects\bin\Debug\netstandard2.0\XObjects.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -91,6 +75,18 @@
     <Compile Include="Utils.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\Org.Sdmx.Resources.SdmxMl.Schemas.V10.csproj">
+      <Project>{a288bfa3-8192-c141-a356-812a0262f2cf}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V10</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
+      <Project>{aa97e1e9-e028-fc4d-8736-13372b3712dd}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V20</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj">
+      <Project>{af1e630b-a511-437e-ba63-1bc874403749}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V21</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
@@ -118,6 +114,10 @@
     <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
       <Project>{61F796E4-E355-4B6B-AD00-89791BAB3900}</Project>
       <Name>SdmxStructureRetrieval</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\XObjects\XObjects.csproj">
+      <Project>{29ff8e34-fd09-47df-8f6c-df847e4b3aab}</Project>
+      <Name>XObjects</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
