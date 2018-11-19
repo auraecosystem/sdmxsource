@@ -15,14 +15,8 @@
     <Folder Include="XOTask\Properties\" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.Build.Framework">
-      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\Microsoft.Build.Framework.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Build.Utilities.v4.0">
-      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.2\Microsoft.Build.Utilities.v4.0.dll</HintPath>
-    </Reference>
-    <Reference Include="System.CodeDom">
-      <HintPath>C:\Users\boboc\.nuget\packages\system.codedom\4.4.0\ref\netstandard2.0\System.CodeDom.dll</HintPath>
-    </Reference>
+    <PackageReference Include="Microsoft.Build" Version="15.8.166" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="15.8.166" />
+    <PackageReference Include="System.CodeDom" Version="4.5.0" />
   </ItemGroup>
 </Project>
