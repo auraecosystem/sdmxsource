@@ -3,10 +3,11 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <PackageLicenseUrl>http://opensource.org/licenses/EUPL-1.1</PackageLicenseUrl>
-    <FileVersion>1.13.0.0</FileVersion>
-    <AssemblyVersion>1.13.0.0</AssemblyVersion>
-    <Version>1.13.0</Version>
+    <FileVersion>1.14.0.0</FileVersion>
+    <AssemblyVersion>1.14.0.0</AssemblyVersion>
+    <Version>1.14.0</Version>
     <Copyright>Copyright © 2009-2018 Eurostat</Copyright>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
