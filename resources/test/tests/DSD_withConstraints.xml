@@ -3178,7 +3178,7 @@
             <str:ContentConstraint
                 urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=OECD:CR_BTS(1.0)"
                 isExternalReference="false" agencyID="OECD" id="CR_BTS" isFinal="true"
-                type="Allowed" version="1.0">
+                type="Actual" version="1.0">
                 <com:Name xml:lang="en">Business tendency surveys</com:Name>
                 <str:ConstraintAttachment>
                     <str:Dataflow>

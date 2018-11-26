@@ -237,15 +237,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (sdmxObjects.ContentConstraintObjects.Count > 0)
             {
-                _log.Debug("{constraint}");
-                _jsonGenerator.WriteArrayFieldStart("constraints");
+                _log.Debug("{contentConstraints}");
+                _jsonGenerator.WriteArrayFieldStart("contentConstraints");
 
                 foreach (var contentConstraint in sdmxObjects.ContentConstraintObjects)
                 {
                     WriteContentConstraint(contentConstraint);
                 }
 
-
+                _log.Debug("{/contentConstraints}");
                 _jsonGenerator.WriteEndArray();
             }
 
@@ -789,6 +789,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             //Write top level information
             WriteIMaintainableObject(contentConstraint);
 
+            _jsonGenerator.WriteStringField("type", contentConstraint.IsDefiningActualDataPresent == true ? "Actual" : "Allowed");
+            
             //Write constraintAttachment
             WriteConstraintAttachment(contentConstraint.ConstraintAttachment);
 
@@ -849,7 +851,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteConstraintAttachment(IConstraintAttachment constraintAttachment)
         {
-            _jsonGenerator.WriteObjectFieldStart("constraintAttachment");
+            if (constraintAttachment != null)
+                return;
 
             //Write all dataProvider attachments
             ICrossReference dataProvider = constraintAttachment.StructureReference.FirstOrDefault(x => x.TargetReference.EnumType == SdmxStructureEnumType.DataProvider);
