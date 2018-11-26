@@ -112,9 +112,14 @@ namespace Org.Sdmxsource.Translator
 
             var selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this.SelectedLanguage));
 
+            //If label for selected language is missing, select default language
             if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
             {
                 selectedText = translationDictionary.FirstOrDefault(x => x.Key.Equals(this._defaultLanguage));
+
+                //If label for default language is missing, select default language
+                if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
+                    return default(KeyValuePair<string, string>);
             }
 
             return new KeyValuePair<string, string>(selectedText.Key.TwoLetterISOLanguageName, selectedText.Value);
