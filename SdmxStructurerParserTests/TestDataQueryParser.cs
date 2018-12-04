@@ -96,7 +96,7 @@ namespace SdmxStructureParserTests
         /// <summary>
         /// The init.
         /// </summary>
-        [TestFixtureSetUp]
+        [SetUp]
         public void Init()
         {
             IStructureWorkspace structureWorkspace;
@@ -319,7 +319,7 @@ namespace SdmxStructureParserTests
             }
         }
 
-        [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml", 2, Ignore = true, IgnoreReason = "Moved to Estat SdmxSource Extension")]
+        [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml", 2, Ignore = "true", IgnoreReason = "Moved to Estat SdmxSource Extension")]
         public void TestNestedAndInOrV21(string file, string dataflowFile, string dsdFile, int expectedDataSelectionGroup)
         {
             // To be analysed  in SDMXRI-124

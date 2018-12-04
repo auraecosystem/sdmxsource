@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxSourceUtilTests
 {
     using NUnit.Framework;
@@ -69,43 +72,7 @@ namespace SdmxSourceUtilTests
         /// <param name="version">
         /// The version.
         /// </param>
-        [TestCase(null, null, null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, null, "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, null, " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, " ", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, " ", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, " ", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", null, null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", null, null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", null, "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", null, " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", " ", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", " ", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", " ", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", null, null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", null, null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", null, "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", null, " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", "", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", " ", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", "", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", "", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", " ", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", " ", " ", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, null, "1.0", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "", "1.0", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(" ", " ", "1.0", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "TEST", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "TEST", null, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("", "TEST", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "TEST", "", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase(null, "TEST", "1.0", ExpectedException = typeof(SdmxSemmanticException))]
+       
         [TestCase("AGENCY", "TEST", null)]
         [TestCase("AGENCY", "TEST", " ")]
         [TestCase("AGENCY", "TEST", "")]
@@ -138,6 +105,73 @@ namespace SdmxSourceUtilTests
                     CollectionAssert.IsNotEmpty(cross.IdentifiableIds);
                 }
             }
+        }
+
+        [TestCase(null, null, null, typeof(SdmxSemmanticException))]
+        [TestCase(null, null, "", typeof(SdmxSemmanticException))]
+        [TestCase(null, null, " ", typeof(SdmxSemmanticException))]
+        [TestCase(null, "", null, typeof(SdmxSemmanticException))]
+        [TestCase(null, " ", null, typeof(SdmxSemmanticException))]
+        [TestCase(null, "", "", typeof(SdmxSemmanticException))]
+        [TestCase(null, "", " ", typeof(SdmxSemmanticException))]
+        [TestCase(null, " ", "", typeof(SdmxSemmanticException))]
+        [TestCase(null, " ", " ", typeof(SdmxSemmanticException))]
+        [TestCase("", null, null, typeof(SdmxSemmanticException))]
+        [TestCase("", null, null, typeof(SdmxSemmanticException))]
+        [TestCase("", null, "", typeof(SdmxSemmanticException))]
+        [TestCase("", null, " ", typeof(SdmxSemmanticException))]
+        [TestCase("", "", null, typeof(SdmxSemmanticException))]
+        [TestCase("", " ", null, typeof(SdmxSemmanticException))]
+        [TestCase("", "", "", typeof(SdmxSemmanticException))]
+        [TestCase("", "", " ", typeof(SdmxSemmanticException))]
+        [TestCase("", " ", "", typeof(SdmxSemmanticException))]
+        [TestCase("", " ", " ", typeof(SdmxSemmanticException))]
+        [TestCase(" ", null, null, typeof(SdmxSemmanticException))]
+        [TestCase(" ", null, null, typeof(SdmxSemmanticException))]
+        [TestCase(" ", null, "", typeof(SdmxSemmanticException))]
+        [TestCase(" ", null, " ", typeof(SdmxSemmanticException))]
+        [TestCase(" ", "", null, typeof(SdmxSemmanticException))]
+        [TestCase(" ", " ", null, typeof(SdmxSemmanticException))]
+        [TestCase(" ", "", "", typeof(SdmxSemmanticException))]
+        [TestCase(" ", "", " ", typeof(SdmxSemmanticException))]
+        [TestCase(" ", " ", "", typeof(SdmxSemmanticException))]
+        [TestCase(" ", " ", " ", typeof(SdmxSemmanticException))]
+        [TestCase(null, null, "1.0", typeof(SdmxSemmanticException))]
+        [TestCase("", "", "1.0", typeof(SdmxSemmanticException))]
+        [TestCase(" ", " ", "1.0", typeof(SdmxSemmanticException))]
+        [TestCase(null, "TEST", null, typeof(SdmxSemmanticException))]
+        [TestCase("", "TEST", null, typeof(SdmxSemmanticException))]
+        [TestCase("", "TEST", "", typeof(SdmxSemmanticException))]
+        [TestCase(null, "TEST", "", typeof(SdmxSemmanticException))]
+        [TestCase(null, "TEST", "1.0", typeof(SdmxSemmanticException))]
+        public void TestCrossReference2Exception(string agency, string id, string version,Type type)
+        {
+            Assert.Throws(type, (() => {
+                ICodelistObject immutableInstance = CreateSampleCodelist();
+                foreach (SdmxStructureType sdmxStructureType in SdmxStructureType.Values)
+                {
+                    if (sdmxStructureType.IsMaintainable)
+                    {
+                        string maintainableId = GetID(sdmxStructureType, id);
+                        var cross = new CrossReferenceImpl(immutableInstance, agency, maintainableId, version, sdmxStructureType);
+                        Assert.AreEqual(agency, cross.AgencyId);
+                        Assert.AreEqual(maintainableId, cross.MaintainableId);
+                        string versionToTest = string.IsNullOrWhiteSpace(version) ? "1.0" : version;
+                        Assert.AreEqual(versionToTest, cross.Version);
+                    }
+                    else if (sdmxStructureType.IsIdentifiable && !sdmxStructureType.HasFixedId)
+                    {
+                        var cross = new CrossReferenceImpl(
+                            immutableInstance, agency, id, version, sdmxStructureType.EnumType, "ENA", "DYO", "TRIA");
+                        Assert.AreEqual(agency, cross.AgencyId);
+                        Assert.AreEqual(id, cross.MaintainableId);
+                        string versionToTest = string.IsNullOrWhiteSpace(version) ? "1.0" : version;
+                        Assert.AreEqual(versionToTest, cross.Version);
+                        CollectionAssert.IsNotEmpty(cross.IdentifiableIds);
+                    }
+                }
+            }));
+            
         }
 
         /// <summary>
@@ -240,7 +274,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, false)]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute, 
             true)]

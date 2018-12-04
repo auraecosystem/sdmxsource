@@ -1,187 +1,53 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{3AB57B0F-5650-4144-8561-634DD06848F7}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>SdmxObjectsTests</RootNamespace>
-    <AssemblyName>SdmxObjectsTests</AssemblyName>
-    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <NoWarn>CS0649</NoWarn>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <TargetFramework>netcoreapp2.1</TargetFramework>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
+    <PackageReference Include="FluentAssertions" Version="5.5.3" />
+    <PackageReference Include="nunit" Version="3.11.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="3.11.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="15.9.0" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AttributeMutableSuperObjectTests.cs" />
-    <Compile Include="AttributeSuperObjectTests.cs" />
-    <Compile Include="CategorisationSuperObjectTests.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="CategoryMutableSuperObjectTests.cs" />
-    <Compile Include="CategorySchemeMutableSuperObjectTests.cs" />
-    <Compile Include="CategorySchemeSuperObjectTests.cs" />
-    <Compile Include="CategorySuperObjectTests.cs" />
-    <Compile Include="CodelistMutableSuperObjectTests.cs" />
-    <Compile Include="CodelistSuperObjectTests.cs" />
-    <Compile Include="CodeMutableSuperObjectTests.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="CodeRefMutableSuperObjectTests.cs" />
-    <Compile Include="CodeRefSuperObjectTests.cs" />
-    <Compile Include="CodeSuperObjectTests.cs" />
-    <Compile Include="CompositesTest.cs" />
-    <Compile Include="ConceptMutableSuperObjectTests.cs" />
-    <Compile Include="ConceptSchemeSuperObjectTests.cs" />
-    <Compile Include="ConceptSuperObjectTests.cs" />
-    <Compile Include="DataflowMutableSuperObjectTests.cs" />
-    <Compile Include="DataflowSuperObjectTests.cs" />
-    <Compile Include="DataStructureMutableSuperObjectTests.cs" />
-    <Compile Include="DataStructureSuperObjectTests.cs" />
-    <Compile Include="DimensionMutableSuperObjectTests.cs" />
-    <Compile Include="DimensionSuperObjectTests.cs" />
-    <Compile Include="GroupSuperObjectTests.cs" />
-    <Compile Include="HierarchicalCodelistMutableSuperObjectTests.cs" />
-    <Compile Include="HierarchicalCodelistSuperObjectTests.cs" />
-    <Compile Include="HierarchyMutableSuperObjectTests.cs" />
-    <Compile Include="HierarchySuperObjectTests.cs" />
-    <Compile Include="MetadataReportSuperObjectTests.cs" />
-    <Compile Include="MetadataSetSuperObjectTests.cs" />
-    <Compile Include="MetadataSuperObjectTests.cs" />
-    <Compile Include="PrimaryMeasureMutableSuperObjectTests.cs" />
-    <Compile Include="PrimaryMeasureSuperObjectTests.cs" />
-    <Compile Include="ProcessSuperObjectTests.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ProvisionAgreementSuperObjectTests.cs" />
-    <Compile Include="ReferenceValueSuperObjectTests.cs" />
-    <Compile Include="RegistrationSuperObjectTests.cs" />
-    <Compile Include="ReportedAttributeSuperObjectTests.cs" />
-    <Compile Include="RestDynamicConstraintQueryTest.cs" />
-    <Compile Include="TargetSuperObjectTests.cs" />
-    <Compile Include="TestCategoryReference.cs" />
-    <Compile Include="TestCodelistPerformance.cs" />
-    <Compile Include="TestContactObject.cs" />
-    <Compile Include="TestDataQuery.cs" />
-    <Compile Include="TestDSD.cs" />
-    <Compile Include="TestHeaderImpl.cs" />
-    <Compile Include="TestMutableImmutable.cs" />
-    <Compile Include="TestOrganisation.cs" />
-    <Compile Include="TestSdmxObjectCore.cs" />
-    <Compile Include="TestTextTypeWrapper.cs" />
-    <Compile Include="Utils.cs" />
+    <Folder Include="Properties\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\lgplv3.0.licenseheader">
-      <Link>lgplv3.0.licenseheader</Link>
+    <TestFiles Include="$(SolutionDir)\resources\test\**\*.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="StructureReferences\CodelistsForHierarchical.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\HierarchicalCodelists.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\Metadata.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\MetadataStructures.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\Process.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\ProvisionAgreement.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\Registration.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="StructureReferences\Structures.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\Org.Sdmx.Resources.SdmxMl.Schemas.V10.csproj">
-      <Project>{a288bfa3-8192-c141-a356-812a0262f2cf}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V10</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
-      <Project>{aa97e1e9-e028-fc4d-8736-13372b3712dd}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V20</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj">
-      <Project>{af1e630b-a511-437e-ba63-1bc874403749}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V21</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
-      <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
-      <Name>SdmxAPI</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
-      <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
-      <Name>SdmxObjects</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
-      <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>
-      <Name>SdmxSourceUtil</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj">
-      <Project>{E5923FA6-6095-4560-8B2C-8CA64E744DB4}</Project>
-      <Name>SdmxStructureParser</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
-      <Project>{61F796E4-E355-4B6B-AD00-89791BAB3900}</Project>
-      <Name>SdmxStructureRetrieval</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\XObjects\XObjects.csproj">
-      <Project>{29ff8e34-fd09-47df-8f6c-df847e4b3aab}</Project>
-      <Name>XObjects</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="StructureReferences\CodelistsForHierarchical.xml" />
-    <Content Include="StructureReferences\HierarchicalCodelists.xml" />
-    <Content Include="StructureReferences\Metadata.xml" />
-    <Content Include="StructureReferences\MetadataStructures.xml" />
-    <Content Include="StructureReferences\Process.xml" />
-    <Content Include="StructureReferences\ProvisionAgreement.xml" />
-    <Content Include="StructureReferences\Registration.xml" />
-    <Content Include="StructureReferences\Structures.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="FluentAssertions">
-      <Version>5.5.0</Version>
-    </PackageReference>
-    <PackageReference Include="log4net">
-      <Version>2.0.8</Version>
-    </PackageReference>
-    <PackageReference Include="Newtonsoft.Json">
-      <Version>11.0.2</Version>
-    </PackageReference>
-    <PackageReference Include="NUnit">
-      <Version>2.6.4</Version>
-    </PackageReference>
-    <PackageReference Include="Xml.Schema.Linq.NetStandard2">
-      <Version>1.0.0</Version>
-    </PackageReference>
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="$(SolutionDir)\tests\test-files.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <Target Name="CopyCustomContent" AfterTargets="AfterBuild">
+    <Message Text="Copying test files from $(SolutionDir)\resources\test to $(OutputPath)" />
+    <Copy SourceFiles="@(TestFiles)" DestinationFolder="$(OutputPath)\%(RecursiveDir)" UseHardlinksIfPossible="true" SkipUnchangedFiles="true" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

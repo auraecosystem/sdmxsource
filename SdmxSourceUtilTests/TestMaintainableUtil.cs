@@ -21,13 +21,14 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using NSubstitute;
+
 namespace SdmxSourceUtilTests
 {
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-
-    using Moq;
 
     using NUnit.Framework;
 
@@ -53,11 +54,11 @@ namespace SdmxSourceUtilTests
             var dataflows = new List<IDataflowObject>();
             for (int i = 0; i < 5; i++)
             {
-                var moq = new Mock<IDataflowObject>();
-                moq.Setup(o => o.AgencyId).Returns((i % 2) == 0 ? "ESTAT" : "TEST");
-                moq.Setup(o => o.Id).Returns("ID" + i.ToString(CultureInfo.InvariantCulture));
-                moq.Setup(o => o.Version).Returns("1." + i.ToString(CultureInfo.InvariantCulture));
-                dataflows.Add(moq.Object);
+                var o = Substitute.For<IDataflowObject>();
+                o.AgencyId.Returns((i % 2) == 0 ? "ESTAT" : "TEST");
+                o.Id.Returns("ID" + i.ToString(CultureInfo.InvariantCulture));
+                o.Version.Returns("1." + i.ToString(CultureInfo.InvariantCulture));
+                dataflows.Add(o);
             }
 
             var dataflowUtil = new MaintainableUtil<IDataflowObject>();

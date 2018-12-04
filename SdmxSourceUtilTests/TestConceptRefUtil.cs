@@ -21,10 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using NSubstitute;
+
 namespace SdmxSourceUtilTests
 {
-    using Moq;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -45,9 +46,9 @@ namespace SdmxSourceUtilTests
         [Test]
         public void TestBuildConceptRef()
         {
-            var moq = new Mock<IDimension>();
-            moq.Setup(dimension => dimension.Id).Returns("DIM1");
-            ICrossReference buildConceptRef = ConceptRefUtil.BuildConceptRef(moq.Object, "AGENCYTEST", "TESTCS", "1.2", "AGENCYTEST", "CAT1");
+            var dimension = Substitute.For<IDimension>();
+            dimension.Id.Returns("DIM1");
+            ICrossReference buildConceptRef = ConceptRefUtil.BuildConceptRef(dimension, "AGENCYTEST", "TESTCS", "1.2", "AGENCYTEST", "CAT1");
             Assert.NotNull(buildConceptRef);
             Assert.NotNull(buildConceptRef.ChildReference);
             Assert.AreEqual(buildConceptRef.ChildReference.StructureEnumType.EnumType, SdmxStructureEnumType.Concept);
@@ -60,11 +61,11 @@ namespace SdmxSourceUtilTests
         [Test]
         public void TestGetConceptId()
         {
-            var moq = new Mock<IStructureReference>();
-            moq.Setup(reference => reference.ChildReference.Id).Returns("CAT1");
-            moq.Setup(reference => reference.TargetReference).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
+            var structureReference = Substitute.For<IStructureReference>();
+            structureReference.ChildReference.Id.Returns("CAT1");
+            structureReference.TargetReference.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
            
-            IStructureReference conceptRef = moq.Object;
+            IStructureReference conceptRef = structureReference;
             string conceptId = ConceptRefUtil.GetConceptId(conceptRef);
             Assert.AreEqual("CAT1", conceptId);
         }

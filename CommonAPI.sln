@@ -21,7 +21,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxStructureRetrieval", "S
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxStructureParser", "SdmxStructureParser\SdmxStructureParser.csproj", "{E5923FA6-6095-4560-8B2C-8CA64E744DB4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XObjects", "XObjects\XObjects.csproj", "{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XObjects", "XObjects\XObjects.csproj", "{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{D8DA99A7-4E4F-41AA-BEB7-CC72BFCF28E0}"
 	ProjectSection(SolutionItems) = preProject
@@ -40,7 +40,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxEdiParser", "SdmxEdiDat
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxMlConstants", "SdmxMlConstants\SdmxMlConstants.csproj", "{F678D2FF-02C1-4D42-902E-A7B995A6731B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TabularWriters", "TabularWriters\TabularWriters.csproj", "{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TabularWriters", "TabularWriters\TabularWriters.csproj", "{6C1D24FB-085C-4D6E-A9DF-FAFF24C241D2}"
 EndProject
 Project("{7CF6DF6D-3B04-46F8-A40B-537D21BCA0B4}") = "ApiDocumentation", "ApiDocumentation\ApiDocumentation.shfbproj", "{9AC39CB7-95B1-48CE-A942-1FD20A822C40}"
 EndProject
@@ -91,8 +91,8 @@ Global
 		{206D467D-2C89-4FA4-826E-CEFDE000A334}.Release|Any CPU.Build.0 = Release|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|Any CPU.ActiveCfg = DebugTest|Any CPU
-		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|Any CPU.Build.0 = DebugTest|Any CPU
+		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Any CPU.Build.0 = Release|Any CPU
 		{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

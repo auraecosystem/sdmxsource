@@ -57,7 +57,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd)]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", SdmxStructureEnumType.Dataflow)]
@@ -85,7 +85,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", new[] { "ISO", "CL_3166A2", "AR" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", new[] { "TFFS", "CRED_EXT_DEBT" })]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", new[] { "SDMX", "SUBJECT_MATTER_DOMAINS", "1", "2" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
             new[] { "SDMX", "CONTACT_METADATA", "CONTACT_REPORT", "CONTACT_DETAILS", "CONTACT_NAME" })]
@@ -118,7 +118,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "ISO:CL_3166A2(1.0).AR")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "TFFS:CRED_EXT_DEBT(1.0)")]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
             "SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME")]
@@ -197,7 +197,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "urn:sdmx:org.sdmx.infomodel.codelist.Code")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure")]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", 
             "urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute")]
@@ -225,7 +225,7 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", "1.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", "1.0")]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", "1.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", "1.0")]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", "1.0")]
@@ -249,13 +249,11 @@ namespace SdmxSourceUtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Group)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", SdmxStructureEnumType.Dsd)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", SdmxStructureEnumType.Category)]
-        [TestCase("paok:ole", SdmxStructureEnumType.Category, ExpectedException = typeof(SdmxSyntaxException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Category, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0)", SdmxStructureEnumType.Category, ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd)]
 
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", SdmxStructureEnumType.Category)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataAttribute=SDMX:CONTACT_METADATA(1.0).CONTACT_REPORT.CONTACT_DETAILS.CONTACT_NAME", SdmxStructureEnumType.MetadataAttribute)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=TFFS.ABC:EXTERNAL_DEBT(1.0)", SdmxStructureEnumType.Dataflow)]
@@ -263,6 +261,16 @@ namespace SdmxSourceUtilTests
         public void TestValidateURN(string urn, SdmxStructureEnumType structure)
         {
             UrnUtil.ValidateURN(urn, SdmxStructureType.GetFromEnum(structure));
+        }
+
+
+        [TestCase("paok:ole", SdmxStructureEnumType.Category, typeof(SdmxSyntaxException))]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Category, typeof(SdmxSemmanticException))]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0)", SdmxStructureEnumType.Category, typeof(SdmxSemmanticException))]
+        public void TestValidateURNException(string urn, SdmxStructureEnumType structure,Type type)
+        {
+            Assert.Throws(type, () => { UrnUtil.ValidateURN(urn, SdmxStructureType.GetFromEnum(structure)); });
+
         }
 
         [TestCase("AGENCY:ID(1.2)")]

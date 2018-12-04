@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="Utils.cs" company="EUROSTAT">
 //   Date Created : 2016-02-22
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -134,7 +134,7 @@ namespace SdmxStructureParserTests
         {
             IStructureParsingManager manager = new StructureParsingManager();
             using (
-                var readable = new FileReadableDataLocation("../../StructureReferences/" + fileName)
+                var readable = new FileReadableDataLocation("StructureReferences/" + fileName)
                 )
             {
                 var structureWorkspace = manager.ParseStructures(readable);

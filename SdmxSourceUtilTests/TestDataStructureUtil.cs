@@ -123,7 +123,7 @@ namespace SdmxSourceUtilTests
             Action<IDataStructureObject> action = o =>
                 {
                     string result = DataStructureUtil.GetMeasureConcept(o);
-                    Assert.IsNotNullOrEmpty(result);
+                    Assert.False(string.IsNullOrWhiteSpace(result));
                 };
             ReadStructureWorkspace(
                 file, 
@@ -271,7 +271,7 @@ namespace SdmxSourceUtilTests
                     }
                     else
                     {
-                        Assert.IsNullOrEmpty(result);
+                        Assert.True(String.IsNullOrWhiteSpace(result));
                     }
                 };
             ReadStructureWorkspace(

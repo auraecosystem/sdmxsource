@@ -392,7 +392,7 @@ namespace SdmxDataParserTests
         [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
         [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
         [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
-        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml", Ignore = true, IgnoreReason = "Fix pending")]
+        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml", Ignore = "true", IgnoreReason = "Fix pending")]
         [TestCase(@"tests\Data\DK003037.xml", @"tests\v21\DataStructure-IMF.BOP(1.4).xml")]
         public void TestFull(string file, string dsd)
         {
@@ -488,9 +488,7 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Tests the like NSIWC.
         /// </summary>
-        /// <param name="file">
-        /// The file.
-        /// </param>
+        /// <param name="file">The file.</param>
         [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
         [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
         [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
@@ -520,8 +518,8 @@ namespace SdmxDataParserTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             if (currentObservation.CrossSection)
                             {
                                 Assert.IsNotNull(currentObservation.CrossSectionalValue);
@@ -580,8 +578,8 @@ namespace SdmxDataParserTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             if (currentObservation.CrossSection)
                             {
                                 Assert.IsNotNull(currentObservation.CrossSectionalValue);
@@ -642,8 +640,8 @@ namespace SdmxDataParserTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             if (currentObservation.CrossSection)
                             {
                                 Assert.IsNotNull(currentObservation.CrossSectionalValue);

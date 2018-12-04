@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestMutableImmutable.cs" company="EUROSTAT">
 //   Date Created : 2017-04-12
 //   Copyright (c) 2012, 2017 by the European Union. 
@@ -47,11 +47,12 @@ namespace SdmxObjectsTests
     [TestFixture]
     public class TestMutableImmutable
     {
-        private IMaintainableObject[] _maintainable = GetSdmxObjects().ToArray();
 
-        [Test, TestCaseSource("_maintainable")]
-        public void TestMutableToImmutableRoundTrip(IMaintainableObject artefact)
+        [Test]
+        public void TestMutableToImmutableRoundTrip()
         {
+            IMaintainableObject[] _maintainable = GetSdmxObjects().ToArray();
+            var artefact = _maintainable[0];
             var maintainableMutableObject = artefact.MutableInstance;
             var newImmutableInstance = maintainableMutableObject.ImmutableInstance;
 

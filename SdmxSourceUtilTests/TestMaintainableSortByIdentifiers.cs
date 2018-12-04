@@ -21,10 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using NSubstitute;
+
 namespace SdmxSourceUtilTests
 {
-    using Moq;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,43 +41,43 @@ namespace SdmxSourceUtilTests
         #region Public Methods and Operators
 
         /// <summary>
-        ///     Test method for <see cref="MaintainableSortByIdentifiers{T}.Compare" />
+        /// Test method for <see cref="MaintainableSortByIdentifiers{T}.Compare" />
         /// </summary>
         [Test]
         public void TestCompare()
         {
-            var moq = new Mock<ICodelistObject>();
-            moq.Setup(o => o.StructureType).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-            moq.Setup(o => o.Id).Returns("Test");
-            moq.Setup(o => o.AgencyId).Returns("TestAgency");
-            moq.Setup(o => o.Version).Returns("1.0");
+            var o = Substitute.For<ICodelistObject>();
+            o.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+            o.Id.Returns("Test");
+            o.AgencyId.Returns("TestAgency");
+            o.Version.Returns("1.0");
 
             var comp = new MaintainableSortByIdentifiers<ICodelistObject>();
-            Assert.IsTrue(comp.Compare(moq.Object, moq.Object) == 0);
+            Assert.IsTrue(comp.Compare(o, o) == 0);
 
-            var moq2 = new Mock<ICodelistObject>();
-            moq2.Setup(o => o.StructureType).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-            moq2.Setup(o => o.Id).Returns("Test");
-            moq2.Setup(o => o.AgencyId).Returns("TestAgency");
-            moq2.Setup(o => o.Version).Returns("1.0");
+            var o2 = Substitute.For<ICodelistObject>();
+            o2.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+            o2.Id.Returns("Test");
+            o2.AgencyId.Returns("TestAgency");
+            o2.Version.Returns("1.0");
 
             // when they are different object but have the same agency, id and version it would return -1. TODO check with MT.
-            Assert.IsTrue(comp.Compare(moq.Object, moq2.Object) == -1);
+            Assert.IsTrue(comp.Compare(o, o2) == -1);
 
-            var moq3 = new Mock<ICodelistObject>();
-            moq3.Setup(o => o.StructureType).Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-            moq3.Setup(o => o.Id).Returns("Test4");
-            moq3.Setup(o => o.AgencyId).Returns("TestAgency");
-            moq3.Setup(o => o.Version).Returns("1.0");
-            Assert.IsFalse(comp.Compare(moq.Object, moq3.Object) == 0);
-            moq3.Setup(o => o.Id).Returns("Test");
-            moq3.Setup(o => o.AgencyId).Returns("TestAgencyA");
-            Assert.IsFalse(comp.Compare(moq.Object, moq3.Object) == 0);
-            moq3.Setup(o => o.AgencyId).Returns("TestAgency");
-            moq3.Setup(o => o.Version).Returns("2.0");
-            Assert.IsFalse(comp.Compare(moq.Object, moq3.Object) == 0);
-            Assert.IsFalse(comp.Compare(moq.Object, null) == 0);
-            Assert.IsFalse(comp.Compare(null, moq3.Object) == 0);
+            var o3 = Substitute.For<ICodelistObject>();
+            o3.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+            o3.Id.Returns("Test4");
+            o3.AgencyId.Returns("TestAgency");
+            o3.Version.Returns("1.0");
+            Assert.IsFalse(comp.Compare(o, o3) == 0);
+            o3.Id.Returns("Test");
+            o3.AgencyId.Returns("TestAgencyA");
+            Assert.IsFalse(comp.Compare(o, o3) == 0);
+            o3.AgencyId.Returns("TestAgency");
+            o3.Version.Returns("2.0");
+            Assert.IsFalse(comp.Compare(o, o3) == 0);
+            Assert.IsFalse(comp.Compare(o, null) == 0);
+            Assert.IsFalse(comp.Compare(null, o3) == 0);
             Assert.IsTrue(comp.Compare(null, null) == 0);
         }
 

@@ -195,7 +195,6 @@ namespace SdmxSourceUtilTests
 
         [TestCase("2001-Q1", null, false)]
         [TestCase("2001-Q1", "--07-11", true)]
-        [TestCase("2001-M1", "--07-11", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("2001-M01", "--07-11", true)]
         [TestCase("2001-A1", null, false)]
         [TestCase("2001-T1", null, false)]
@@ -211,6 +210,11 @@ namespace SdmxSourceUtilTests
             Assert.That(isValid, Is.EqualTo(expectedValidity));
         }
 
+        [TestCase("2001-M1", "--07-11", false, typeof(SdmxSemmanticException))]
+        public void ValidateReportingPeriodException(string reportingPeriod, string reportingYearStartDate, bool expectedValidity,Type type)
+        {
+            Assert.Throws(type, () => { this._reportingTimePeriod.CheckReportingPeriod(reportingPeriod, reportingYearStartDate); });
+        }
         [TestCase("2010-Q1", "--04-01", "2010-04-01/P3M")]
         [TestCase("2009-Q3", "--07-01", "2010-01-01/P3M")]
         [TestCase("2010-S1", "--04-01", "2010-04-01/P6M")]

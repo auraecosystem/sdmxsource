@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestStructureWorkspace.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -71,7 +71,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
         [TestCase("tests/v20/CL_SEX_v1.1.xml")]
-        [TestCase("tests/v20/CR1_12_data_report.xml", ExpectedException = typeof(ArgumentException))]
+        
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
         [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml")]
         [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml")]
@@ -79,8 +79,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
         [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
-        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("tests/v20/query.xml", ExpectedException = typeof(ArgumentException))]
+        
         [TestCase("tests/v20/QueryProvisioningRequest.xml")]
         [TestCase("tests/v20/QueryProvisioningResponse.xml")]
         [TestCase("tests/v20/QueryRegistrationRequest.xml")]
@@ -91,21 +90,20 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/QueryStructureRequest.xml")]
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml")]
-        [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
+        
         [TestCase("tests/v20/SubmitProvisioningRequest.xml")]
         [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
-        [TestCase("tests/v20/SubmitRegistrationRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))]
+        
         [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
         [TestCase("tests/v20/SubmitStructureRequest.xml")]
         [TestCase("tests/v20/SubmitStructureResponse.xml")]
         [TestCase("tests/v20/response.xml")]
         [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml")]
-        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
-        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
+        
         [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
-        [TestCase("tests/v20/imf-stub-keyfamilies.xml", ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("tests/v20/global-registry-stub-keyfamily.xml")]
         public void TestIStructureParsingManagerV20(string file)
         {
@@ -117,6 +115,20 @@ namespace SdmxStructureParserTests
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 Assert.NotNull(structureBeans);
             }
+        }
+
+        [TestCase("tests/v20/CR1_12_data_report.xml", typeof(ArgumentException))]
+        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", typeof(SdmxSemmanticException))]
+        [TestCase("tests/v20/query.xml", typeof(ArgumentException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", typeof(SdmxSemmanticException))]
+        [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", typeof(ArgumentException))]
+        [TestCase("tests/v20/SubmitRegistrationRequest.xml", typeof(SdmxNotImplementedException))]
+        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", typeof(SdmxNotImplementedException))] // unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", typeof(SdmxNotImplementedException))] // unsuported schema version 2
+        [TestCase("tests/v20/imf-stub-keyfamilies.xml", typeof(SdmxSemmanticException))]
+        public void TestIStructureParsingManagerV20Exception(string file, Type type)
+        {
+            Assert.Throws(type, (() => TestIStructureParsingManagerV20(file)));
         }
 
         /// <summary>
@@ -172,7 +184,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
@@ -197,6 +209,11 @@ namespace SdmxStructureParserTests
             }
         }
 
+        [TestCase("tests/v21/response_demo_stub.xml", typeof(SdmxSemmanticException))]
+        public void TestIStructureParsingManagerV21Exception(string file, Type type)
+        {
+            Assert.Throws(type, (() => TestIStructureParsingManagerV21(file)));
+        }
         /// <summary>
         /// Tests the i structure parsing manager component map V21.
         /// </summary>
@@ -260,7 +277,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
@@ -297,6 +314,12 @@ namespace SdmxStructureParserTests
             {
                 XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwoPointOne);
             }
+        }
+
+        [TestCase("tests/v21/response_demo_stub.xml", typeof(SdmxSemmanticException))]
+        public void TestReadWriteSdmxV21Exception(string file, Type type)
+        {
+            Assert.Throws(type, (() => TestReadWriteSdmxV21(file)));
         }
 
         [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml", new [] { "VSTSOTHER_HOUR_Q", "STSOTHER_HOUR_Q" })]
@@ -355,7 +378,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(SdmxSemmanticException))]
+        
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
@@ -398,6 +421,11 @@ namespace SdmxStructureParserTests
             Assert.AreEqual(structureBeans.GetAllMaintainables().Count, objects2.GetAllMaintainables().Count);
         }
 
+        [TestCase("tests/v21/response_demo_stub.xml", typeof(SdmxSemmanticException))]
+        public void TestQueryParserManagerV20DeepException(string file,  Type type)
+        {
+            Assert.Throws(type, (() => TestReadWriteSdmxV21ObjectCount(file)));
+        }
         /// <summary>
         /// Tests the codelist with parent code.
         /// </summary>
@@ -426,7 +454,7 @@ namespace SdmxStructureParserTests
         [TestCase(100)]
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true, IgnoreReason = "Enable only when profiling")]
+        [TestCase(1000000, Ignore = "true", IgnoreReason = "Enable only when profiling")]
         public void TestWriteReadBigCodeListV20(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);
@@ -481,7 +509,7 @@ namespace SdmxStructureParserTests
         /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true, IgnoreReason = "Enable only when profiling")]
+        [TestCase(1000000, Ignore = "true", IgnoreReason = "Enable only when profiling")]
         public void TestWriteReadBigCodeListV21(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);
