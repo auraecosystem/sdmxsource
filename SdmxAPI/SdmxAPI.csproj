@@ -2,20 +2,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <PackageLicenseUrl>http://opensource.org/licenses/EUPL-1.1</PackageLicenseUrl>
-    <FileVersion>1.14.0.0</FileVersion>
-    <AssemblyVersion>1.14.0.0</AssemblyVersion>
-    <Version>1.14.0</Version>
-    <Copyright>Copyright © 2009-2018 Eurostat</Copyright>
-    <PackageProjectUrl>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse/SdmxAPI</PackageProjectUrl>
-    <Description>SdmxAPI</Description>
-    <Company>European Commission (Eurostat)</Company>
-    <Authors>European Commission (Eurostat)</Authors>
-    <PackageTags>SDMX;SdmxSource;</PackageTags>
+    <Description>The SDMX Common API library. This package contains only interfaces, constants, enums and Exceptions</Description>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DocumentationFile>bin\Release\\SdmxAPI.xml</DocumentationFile>
+    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="log4net" Version="2.0.8" />
