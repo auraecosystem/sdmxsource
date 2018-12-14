@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxAPI", "SdmxAPI\SdmxAPI.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxSourceUtil", "SdmxSourceUtil\SdmxSourceUtil.csproj", "{206D467D-2C89-4FA4-826E-CEFDE000A334}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxApiTests", "SdmxApiTests\SdmxApiTests.csproj", "{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxApiTests", "SdmxApiTests\SdmxApiTests.csproj", "{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxObjects", "SdmxObjects\SdmxObjects.csproj", "{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}"
 EndProject
@@ -27,6 +27,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		CommonAPI.sln.FxCop = CommonAPI.sln.FxCop
 		CustomDictionary.xml = CustomDictionary.xml
+		Directory.Build.props = Directory.Build.props
 		Settings.StyleCop = Settings.StyleCop
 	EndProjectSection
 EndProject
@@ -48,25 +49,25 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReUsingExamples", "ReUsingE
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxQueryBuilder", "SdmxQueryBuilder\SdmxQueryBuilder.csproj", "{F9407FC3-4D8E-4490-BEE7-0F055383624A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxObjectsTests", "SdmxObjectsTests\SdmxObjectsTests.csproj", "{3AB57B0F-5650-4144-8561-634DD06848F7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxObjectsTests", "SdmxObjectsTests\SdmxObjectsTests.csproj", "{3AB57B0F-5650-4144-8561-634DD06848F7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxStructureParserTests", "SdmxStructurerParserTests\SdmxStructureParserTests.csproj", "{E9345310-F740-4A22-9354-DB09C35E7C46}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxStructureParserTests", "SdmxStructurerParserTests\SdmxStructureParserTests.csproj", "{E9345310-F740-4A22-9354-DB09C35E7C46}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxStructureRetrievalTests", "SdmxStructureRetrievalTests\SdmxStructureRetrievalTests.csproj", "{8A00C31A-5351-4452-B052-03491929C01F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxStructureRetrievalTests", "SdmxStructureRetrievalTests\SdmxStructureRetrievalTests.csproj", "{8A00C31A-5351-4452-B052-03491929C01F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxSourceUtilTests", "SdmxSourceUtilTests\SdmxSourceUtilTests.csproj", "{81CED4A8-AC7C-4A01-9D15-6D6737153073}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxSourceUtilTests", "SdmxSourceUtilTests\SdmxSourceUtilTests.csproj", "{81CED4A8-AC7C-4A01-9D15-6D6737153073}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxStructureMutableParserTests", "SdmxStructureMutableParserTests\SdmxStructureMutableParserTests.csproj", "{032EEC90-438A-4BE4-80E4-31275AF5F00E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxStructureMutableParserTests", "SdmxStructureMutableParserTests\SdmxStructureMutableParserTests.csproj", "{032EEC90-438A-4BE4-80E4-31275AF5F00E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxDataParserTests", "SdmxDataParserTests\SdmxDataParserTests.csproj", "{BFA3E9CC-BD12-4A26-8B76-4A4D27D31190}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxDataParserTests", "SdmxDataParserTests\SdmxDataParserTests.csproj", "{BFA3E9CC-BD12-4A26-8B76-4A4D27D31190}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxEdiDataWriterTests", "SdmxEdiDataWriterTests\SdmxEdiDataWriterTests.csproj", "{91A6BE66-6E30-408E-A8FD-416397261930}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxEdiDataWriterTests", "SdmxEdiDataWriterTests\SdmxEdiDataWriterTests.csproj", "{91A6BE66-6E30-408E-A8FD-416397261930}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxMlConstantsTests", "SdmxMIConstantsTests\SdmxMlConstantsTests.csproj", "{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxMlConstantsTests", "SdmxMIConstantsTests\SdmxMlConstantsTests.csproj", "{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuideTests", "GuideTests\GuideTests.csproj", "{6F4A2092-E4D4-415C-8995-82992F562858}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxQueryBuilderTests", "SdmxQueryBuilderTests\SdmxQueryBuilderTests.csproj", "{361CA040-CF51-48EF-A64D-E1E325EAA8DD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SdmxQueryBuilderTests", "SdmxQueryBuilderTests\SdmxQueryBuilderTests.csproj", "{361CA040-CF51-48EF-A64D-E1E325EAA8DD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuideTests.SdmxWebService", "GuideTests.SdmxWebService\GuideTests.SdmxWebService.csproj", "{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}"
 EndProject
