@@ -2,8 +2,8 @@
  <PropertyGroup>
     <Version>1.14.0</Version>
     <Authors>European Commission (Eurostat)</Authors>
-    <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata.</Description>
-    <Copyright>European Commission (Eurostat) 2017</Copyright>
+    <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata. This is a port from Java of Eurostat's fork of Metadata Technologies SdmxSource v1.1.4.</Description>
+    <Copyright>European Commission (Eurostat) 2013</Copyright>
     <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
      <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageProjectUrl>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse</PackageProjectUrl>
