@@ -28,6 +28,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using NSubstitute;
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -50,8 +52,6 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
-
-    using Rhino.Mocks;
 
     [TestFixture]
     internal class DataReaderWriterTransformTests
@@ -168,49 +168,36 @@ namespace SdmxDataParserTests
         [Test]
         public void CopyToWriterWithMockForTimePeriod()
         {
-            var mock = new MockRepository();
-            var engine = mock.DynamicMock<IDataWriterEngine>();
-            using (mock.Record())
-            {
-                Expect.Call(delegate { engine.WriteObservation("TIME_PERIOD", "2005-Q1","0",null); });
-                Expect.Call(delegate { engine.WriteSeriesKeyValue("FREQ", "Q"); });
-            }
-            using (mock.Playback())
-            {
-                var dsd = BuildDsd();
-                using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
-                {
-                    var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
-                    dataReaderEngine.MoveNextDataset();
-                    var dataReaderWriterTransform = CreateSUT();
-                    dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "TIME_PERIOD", true);
-                }    
-            }
+            var engine = Substitute.For<IDataWriterEngine>();
             
+            var dsd = BuildDsd();
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
+            {
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                dataReaderEngine.MoveNextDataset();
+                var dataReaderWriterTransform = CreateSUT();
+                dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "TIME_PERIOD", true);
+            }
+            engine.Received().WriteObservation("TIME_PERIOD", "2005-Q1", "0", null);
+            engine.Received().WriteSeriesKeyValue("FREQ", "Q");
         }
 
         [Test]
         public void CopyToWriterWithMockWithoutTimePeriod()
         {
-            var mock = new MockRepository();
-            var engine = mock.DynamicMock<IDataWriterEngine>();
-            using (mock.Record())
+            var engine = Substitute.For<IDataWriterEngine>();
+            
+            var dsd = BuildDsd();
+            using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
             {
-                Expect.Call(delegate { engine.WriteObservation("TIME_PERIOD", "Q", "0", null); });
-                Expect.Call(delegate { engine.WriteSeriesKeyValue("ADJUSTMENT", "N"); });
-            }
-            using (mock.Playback())
-            {
-                var dsd = BuildDsd();
-                using (var sourceData = new ReadableDataLocationFactory().GetReadableDataLocation(new FileInfo(@"tests\Data\Generic-VersionTwoPointOne.xml")))
-                {
-                    var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
-                    dataReaderEngine.MoveNextDataset();
-                    var dataReaderWriterTransform = CreateSUT();
-                    dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "FREQ", true);
-                }
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
+                dataReaderEngine.MoveNextDataset();
+                var dataReaderWriterTransform = CreateSUT();
+                dataReaderWriterTransform.CopyToWriter(dataReaderEngine, engine, "FREQ", true);
             }
 
+            engine.Received().WriteObservation("TIME_PERIOD", "Q", "0", null);
+            engine.Received().WriteSeriesKeyValue("ADJUSTMENT", "N");
         }
 
 

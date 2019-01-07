@@ -21,10 +21,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using NSubstitute;
+
 namespace SdmxSourceUtilTests
 {
-    using Moq;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -109,14 +110,14 @@ namespace SdmxSourceUtilTests
             Assert.AreEqual(hasAgency, maintRef.HasAgencyId());
             Assert.AreEqual(hasVersion, maintRef.HasVersion());
             Assert.AreEqual(hasId, maintRef.HasMaintainableId());
-            var moq = new Mock<IMaintainableRefObject>();
-            moq.Setup(o => o.MaintainableId).Returns("TEST");
-            moq.Setup(o => o.AgencyId).Returns("AGENCY");
-            moq.Setup(o => o.Version).Returns("2.0");
-            moq.Setup(o => o.HasAgencyId()).Returns(true);
-            moq.Setup(o => o.HasVersion()).Returns(true);
-            moq.Setup(o => o.HasMaintainableId()).Returns(true);
-            Assert.AreEqual(equals, maintRef.Equals(moq.Object));
+            var o = Substitute.For<IMaintainableRefObject>();
+            o.MaintainableId.Returns("TEST");
+            o.AgencyId.Returns("AGENCY");
+            o.Version.Returns("2.0");
+            o.HasAgencyId().Returns(true);
+            o.HasVersion().Returns(true);
+            o.HasMaintainableId().Returns(true);
+            Assert.AreEqual(equals, maintRef.Equals(o));
         }
     }
 }

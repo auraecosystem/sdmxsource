@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestSdmxStructureMutableParser.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxStructureMutableParserTests
 {
     using System.Diagnostics;
@@ -187,8 +190,6 @@ namespace SdmxStructureMutableParserTests
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml", 14)]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", 13)]
         [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml", 15)]
-        [TestCase("tests/v20/validation-error-structure.xml", 0, ExpectedException = typeof(XmlSchemaValidationException))]
-        [TestCase("tests/v20/not_well_formed-structure.xml", 0, ExpectedException = typeof(XmlException))]
         public void TestStructureReaderV2(string file, int expectedNumberOfMaintainable)
         {
             var structureReader = new StructureReaderV2();
@@ -207,6 +208,32 @@ namespace SdmxStructureMutableParserTests
                     Assert.AreEqual(expectedNumberOfMaintainable, structure.GetAllMaintainables().Count);
                 }
             }
+        }
+
+        [TestCase("tests/v20/validation-error-structure.xml", 0, typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/not_well_formed-structure.xml", 0, typeof(XmlException))]
+        public void TestStructureReaderV2Exception(string file, int expectedNumberOfMaintainable,Type type)
+        {
+            Assert.Throws(type, (() =>
+            {
+                var structureReader = new StructureReaderV2();
+                var fileInfo = new FileInfo(file);
+                XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
+                settings.ValidationEventHandler += OnValidationEventHandler;
+                using (FileStream stream = fileInfo.OpenRead())
+                {
+                    settings.NameTable = NameTableCache.Instance.NameTable;
+                    using (XmlReader reader = XmlReader.Create(stream, settings))
+                    {
+                        IMutableObjects mutableObjects = structureReader.Read(reader);
+                        Assert.NotNull(mutableObjects);
+                        ISdmxObjects structure = mutableObjects.ImmutableObjects;
+                        Assert.NotNull(structure);
+                        Assert.AreEqual(expectedNumberOfMaintainable, structure.GetAllMaintainables().Count);
+                    }
+                }
+            }));
+
         }
 
         /// <summary>
@@ -246,8 +273,6 @@ namespace SdmxStructureMutableParserTests
         [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
         [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
-        [TestCase("tests/v20/validation-error-structure.xml", ExpectedException = typeof(XmlSchemaValidationException))]
-        [TestCase("tests/v20/not_well_formed-structure.xml", ExpectedException = typeof(XmlException))]
         public void TestStructureReaderWriteV2(string file)
         {
             var structureReader = new StructureReaderV2() { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
@@ -320,6 +345,14 @@ namespace SdmxStructureMutableParserTests
             }
         }
 
+        [TestCase("tests/v20/validation-error-structure.xml", typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/not_well_formed-structure.xml",  typeof(XmlException))]
+        public void TestStructureReaderWriteV2Exception(string file,Type type)
+        {
+            Assert.Throws(type, () => TestStructureReaderWriteV2(file));
+        }
+
+
         /// <summary>
         /// Tests the structure reader write v2 DSD.
         /// </summary>
@@ -337,8 +370,6 @@ namespace SdmxStructureMutableParserTests
         [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
         [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
-        [TestCase("tests/v20/validation-error-structure.xml", ExpectedException = typeof(XmlSchemaValidationException))]
-        [TestCase("tests/v20/not_well_formed-structure.xml", ExpectedException = typeof(XmlException))]
         public void TestStructureReaderWriteV2Dsd(string file)
         {
             var structureReader = new StructureReaderV2() { ComponentRoleBuilder = new Sdmxv2ConceptRoleBuilder() };
@@ -389,6 +420,13 @@ namespace SdmxStructureMutableParserTests
 
                 CompareArtefacts(newStructure.DataStructures, structure.GetDataStructures);
             }
+        }
+
+        [TestCase("tests/v20/validation-error-structure.xml", typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/not_well_formed-structure.xml", typeof(XmlException))]
+        public void TestStructureReaderWriteV2DsdException(string file,Type type)
+        {
+            Assert.Throws(type, (() => TestStructureReaderWriteV2Dsd(file)));
         }
 
         /// <summary>
@@ -448,7 +486,7 @@ namespace SdmxStructureMutableParserTests
         /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
-        [TestCase(1000000, Ignore = true, IgnoreReason ="Enable only when profiling")]
+        [TestCase(1000000, Ignore = "true", IgnoreReason ="Enable only when profiling")]
         public void TestWriteReadBigCodeList(int count)
         {
             string countStr = count.ToString(CultureInfo.InvariantCulture);

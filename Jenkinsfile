@@ -6,7 +6,7 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        dotNetBuild target: 'Build', configuration:'Release'
+        dotNetBuild target: 'Pack', configuration:'Release'
       } 
     }
     stage('Archive') {

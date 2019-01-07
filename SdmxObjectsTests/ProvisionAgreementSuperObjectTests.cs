@@ -41,8 +41,6 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Registry;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
-using Rhino.Mocks;
-
 namespace SdmxObjectsTests
 {
     [TestFixture]

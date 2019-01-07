@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestsQueryParsingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxStructureParserTests
 {
     using System.Collections.Generic;
@@ -52,8 +55,6 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/query_demo_stub.xml")]
         [TestCase("tests/v21/query_esms_children.xml")]
         [TestCase("tests/v21/query_esms_descendants.xml")]
-        [TestCase("tests/v21/query_dataflow_nodataflowwhere.xml", ExpectedException = typeof(SdmxSyntaxException))]
-        [TestCase("tests/v21/query_structure_nostructurewhere.xml", ExpectedException = typeof(SdmxSyntaxException))]
         public void TestQueryParserManagerV21(string file)
         {
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
@@ -63,6 +64,13 @@ namespace SdmxStructureParserTests
                 Assert.IsNotNull(queryWorkspace);
                 Assert.IsNotNull(queryWorkspace.ComplexStructureQuery);
             }
+        }
+
+        [TestCase("tests/v21/query_dataflow_nodataflowwhere.xml", typeof(SdmxSyntaxException))]
+        [TestCase("tests/v21/query_structure_nostructurewhere.xml", typeof(SdmxSyntaxException))]
+        public void TestQueryParserManagerV21Exception(string file,Type type)
+        {
+            Assert.Throws(type, ()=> TestQueryParserManagerV21(file));
         }
 
         /// <summary>
@@ -81,7 +89,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/StructureRequest/get a concept scheme.xml")]
         [TestCase("tests/v20/StructureRequest/get a dataflow resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily resolve ref.xml")]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(SdmxSyntaxException))]
+        
         [TestCase("tests/v20/StructureRequest/get all codelist.xml")]
         [TestCase("tests/v20/StructureRequest/get all concept schemes.xml")]
         [TestCase("tests/v20/StructureRequest/get all concept schemes resolve ref.xml")]
@@ -98,6 +106,14 @@ namespace SdmxStructureParserTests
                 Assert.IsNotEmpty(queryWorkspace.SimpleStructureQueries);
             }
         }
+
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", typeof(SdmxSyntaxException))]
+        public void TestQueryParserManagerV20Exception(string file,Type type)
+        {
+            Assert.Throws(type, (() => TestQueryParserManagerV20(file)));
+        }
+
+
 
         /// <summary>
         /// The test query parser manager v 20 deep.
@@ -120,7 +136,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/StructureRequest/get a concept scheme.xml", new[] { SdmxStructureEnumType.ConceptScheme }, false)]
         [TestCase("tests/v20/StructureRequest/get a dataflow resolve ref.xml", new[] { SdmxStructureEnumType.Dataflow }, true)]
         [TestCase("tests/v20/StructureRequest/get a keyfamily resolve ref.xml", new[] { SdmxStructureEnumType.Dsd }, true)]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", new[] { SdmxStructureEnumType.CodeList }, false, ExpectedException = typeof(SdmxSyntaxException))]
+        
         [TestCase("tests/v20/StructureRequest/get all codelist.xml", new[] { SdmxStructureEnumType.CodeList }, false)]
         [TestCase("tests/v20/StructureRequest/get all concept schemes.xml", new[] { SdmxStructureEnumType.ConceptScheme }, false)]
         [TestCase("tests/v20/StructureRequest/get all concept schemes resolve ref.xml", new[] { SdmxStructureEnumType.ConceptScheme }, true)]
@@ -149,6 +165,12 @@ namespace SdmxStructureParserTests
             }
         }
 
+
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", new[] { SdmxStructureEnumType.CodeList }, false, typeof(SdmxSyntaxException))]
+        public void TestQueryParserManagerV20DeepException(string file, SdmxStructureEnumType[] requests, bool resolveRefs, Type type)
+        {
+            Assert.Throws(type, (() => TestQueryParserManagerV20Deep(file,requests,resolveRefs)));
+        }
         #endregion
     }
 }

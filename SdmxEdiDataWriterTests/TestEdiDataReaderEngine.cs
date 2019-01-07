@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestEdiDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-07-30
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -131,8 +131,8 @@ namespace SdmxEdiDataWriterTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             Assert.IsFalse(currentObservation.CrossSection);
                             dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
                             ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);
@@ -182,8 +182,8 @@ namespace SdmxEdiDataWriterTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             Assert.IsFalse(currentObservation.CrossSection);
                             dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
                             ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);
@@ -234,8 +234,8 @@ namespace SdmxEdiDataWriterTests
                             }
 
                             IObservation currentObservation = compact.CurrentObservation;
-                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
-                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObservationValue));
+                            Assert.False(String.IsNullOrWhiteSpace(currentObservation.ObsTime));
                             Assert.IsFalse(currentObservation.CrossSection);
                             dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
                             ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);

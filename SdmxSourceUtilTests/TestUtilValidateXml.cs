@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxSourceUtilTests
 {
     using System.IO;
@@ -112,7 +115,6 @@ namespace SdmxSourceUtilTests
         [TestCase("tests/v20/StructureRequest/get a dataflow.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily.xml")]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(SdmxSyntaxException))]
         [TestCase("tests/v20/StructureRequest/get all categories resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get all categories.xml")]
         [TestCase("tests/v20/StructureRequest/get all codelist.xml")]
@@ -138,39 +140,39 @@ namespace SdmxSourceUtilTests
             }
         }
 
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", typeof(SdmxSyntaxException))]
+        public void TestValidateXmlV20Exception(string file,Type type)
+        {
+            Assert.Throws(type, () =>
+            {
+                using (FileStream stream = File.OpenRead(file))
+                {
+                    XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwo);
+                }
+            });
+
+        }
         /// <summary>
         /// The test validate xml v 20 error.
         /// </summary>
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase("tests/v20/not_well_formed-structure.xml")]
-        [TestCase("tests/v20/not_well_formed.xml")]
-        [ExpectedException(typeof(XmlException))]
-        public void TestValidateXmlV20Error(string file)
+        [TestCase("tests/v20/not_well_formed-structure.xml", typeof(XmlException))]
+        [TestCase("tests/v20/not_well_formed.xml", typeof(XmlException))]
+        [TestCase("tests/v20/validation-error-structure.xml", typeof(SdmxSyntaxException))]
+        [TestCase("tests/v20/validation-error.xml", typeof(SdmxSyntaxException))]
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", typeof(SdmxSyntaxException))]
+        public void TestValidateXmlV20Error(string file,Type type)
         {
-            using (FileStream stream = File.OpenRead(file))
+            Assert.Throws(type, () =>
             {
-                XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwo);
-            }
-        }
-
-        /// <summary>
-        /// The test validate xml v 20 validation error.
-        /// </summary>
-        /// <param name="file">
-        /// The file.
-        /// </param>
-        [TestCase("tests/v20/validation-error-structure.xml")]
-        [TestCase("tests/v20/validation-error.xml")]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml")]
-        [ExpectedException(typeof(SdmxSyntaxException))]
-        public void TestValidateXmlV20ValidationError(string file)
-        {
-            using (FileStream stream = File.OpenRead(file))
-            {
-                XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwo);
-            }
+                using (FileStream stream = File.OpenRead(file))
+                {
+                    XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwo);
+                }
+            });
+            
         }
 
         /// <summary>

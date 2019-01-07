@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxSourceUtilTests
 {
     using System.Collections.Generic;
@@ -48,13 +51,17 @@ namespace SdmxSourceUtilTests
         /// </param>
         [TestCase("en", "This is a test")]
         [TestCase("fr-FR", "This is another test")]
-        [TestCase("el", "Μια δοκιμή")]
-        [TestCase("INVALID_LOCALE", "SHOULD FAIL", ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("el", "ΓΓ©Γ΅ Γ¤Γ―ΓªΓ©Γ¬Γ")]
         public void Test(string locale, string text)
         {
             LocaleUtil.BuildLocalMap(new List<ITextTypeWrapper> { new TextTypeWrapperImpl(locale, text, null) });
         }
 
+        [TestCase("INVALID_LOCALE", "SHOULD FAIL", typeof(SdmxSemmanticException))]
+        public void TestException(string locale, string text,Type type)
+        {
+            Assert.Throws(type,()=>LocaleUtil.BuildLocalMap(new List<ITextTypeWrapper> { new TextTypeWrapperImpl(locale, text, null) }));
+        }
         /// <summary>
         /// Tests the get string by default locale.
         /// </summary>

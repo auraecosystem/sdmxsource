@@ -13,6 +13,7 @@
   <ItemGroup>
     <Solution Include="$(SourceHome)*.sln">
       <AdditionalProperties>Configuration=$(Configuration);Platform=$(Platform)</AdditionalProperties>
+      <AdditionalProperties>IncludeSymbols=true;IncludeSource=true</AdditionalProperties>
     </Solution>
   </ItemGroup>
 
@@ -33,6 +34,14 @@
   <Target Name="Rebuild" DependsOnTargets="RestorePackages">
     <MSBuild Targets="Rebuild"
              Projects="@(Solution)" />
+  </Target>
+
+  <Target Name="Pack" DependsOnTargets="Build">
+    <ItemGroup>
+      <NugetFile Include="$(SourceHome)*\bin\$(Configuration)\*.nupkg"/>
+    </ItemGroup>
+    <Message Text="NuGet File found : @(NugetFile)" />
+    <Copy SourceFiles="@(NugetFile)" DestinationFolder="$(SourceHome)build" />
   </Target>
 
 </Project>

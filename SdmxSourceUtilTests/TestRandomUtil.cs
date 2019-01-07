@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxSourceUtilTests
 {
     using NUnit.Framework;
@@ -62,7 +65,7 @@ namespace SdmxSourceUtilTests
         public void TestGenerateRandomString()
         {
             string generateRandomString = RandomUtil.GenerateRandomString();
-            Assert.IsNotNullOrEmpty(generateRandomString);
+            Assert.False(String.IsNullOrWhiteSpace(generateRandomString));
             for (int i = 0; i < 10; i++)
             {
                 Assert.AreNotEqual(generateRandomString, RandomUtil.GenerateRandomString());

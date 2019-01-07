@@ -68,18 +68,18 @@ namespace Org.Sdmxsource.XmlHelper
         /// </summary>
         static XMLParser()
         {
-            var schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("Org.xsd._1_0") };
+            var schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("SdmxSourceUtil.xsd._1_0") };
             schemaSet.Add(null, "res:///SDMXMessage.xsd");
             schemaSet.Compile();
             _schemaLocations.Add(SdmxSchemaEnumType.VersionOne, schemaSet);
 
-            schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("Org.xsd._2_0") };
+            schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("SdmxSourceUtil.xsd._2_0") };
             schemaSet.Add(null, "res:///SDMXMessage.xsd");
 
             // TODO do we add ESTAT or MT Extensions ?!?
             _schemaLocations.Add(SdmxSchemaEnumType.VersionTwo, schemaSet);
 
-            schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("Org.xsd._2_1") };
+            schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("SdmxSourceUtil.xsd._2_1") };
             schemaSet.Add(null, "res:///SDMXMessage.xsd");
             _schemaLocations.Add(SdmxSchemaEnumType.VersionTwoPointOne, schemaSet);
         }

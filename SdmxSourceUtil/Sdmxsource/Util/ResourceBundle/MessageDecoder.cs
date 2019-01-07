@@ -36,6 +36,8 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
+    using SdmxSourceUtil;
+
     #endregion
 
     /// <summary>

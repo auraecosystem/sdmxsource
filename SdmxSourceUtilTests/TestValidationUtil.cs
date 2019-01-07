@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestValidationUtil.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System;
+
 namespace SdmxSourceUtilTests
 {
     using NUnit.Framework;
@@ -56,20 +59,12 @@ namespace SdmxSourceUtilTests
         [TestCase("paok@4_ole", false)]
         [TestCase("paok@4-*ole*", false)]
         [TestCase("paok_$4-@*ole*_1234_", false)]
-        [TestCase("1233k_$4-@*ole*_1234_", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("1233", true)]
         [TestCase("123$3@", true)]
-        [TestCase("123A-Z", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase(null, true)]
         [TestCase(null, false)]
         [TestCase("", true)]
         [TestCase("", false)]
-        [TestCase("(1.0)", false, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("(1.0)", true, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("STS)", true, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("STS)", false, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("123STS)", true, ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("$@STS)", false, ExpectedException = typeof(SdmxSemmanticException))]
         public void TestCleanAndValidateId(string id, bool startWithInteger)
         {
             string validateId = ValidationUtil.CleanAndValidateId(id, startWithInteger);
@@ -81,6 +76,31 @@ namespace SdmxSourceUtilTests
             {
                 Assert.IsNull(validateId);
             }
+        }
+
+        [TestCase("1233k_$4-@*ole*_1234_", false, typeof(SdmxSemmanticException))]
+        [TestCase("123A-Z", false, typeof(SdmxSemmanticException))]
+        [TestCase("(1.0)", false, typeof(SdmxSemmanticException))]
+        [TestCase("(1.0)", true, typeof(SdmxSemmanticException))]
+        [TestCase("STS)", true, typeof(SdmxSemmanticException))]
+        [TestCase("STS)", false, typeof(SdmxSemmanticException))]
+        [TestCase("123STS)", true, typeof(SdmxSemmanticException))]
+        [TestCase("$@STS)", false, typeof(SdmxSemmanticException))]
+        public void TestCleanAndValidateIdException(string id, bool startWithInteger,Type type)
+        {
+            Assert.Throws(type, () =>
+            {
+                string validateId = ValidationUtil.CleanAndValidateId(id, startWithInteger);
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    Assert.AreEqual(id, validateId);
+                }
+                else
+                {
+                    Assert.IsNull(validateId);
+                }
+            });
+            
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MetadataSetSuperObjectTests.cs" company="EUROSTAT">
 //   Date Created : 2016-03-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -41,7 +41,7 @@ namespace SdmxObjectsTests
         [SetUp]
         public virtual void SetUp()
         {
-            var sdmxObjects = new FileInfo("../../StructureReferences/MetadataStructures.xml").GetSdmxObjects(new StructureParsingManager());
+            var sdmxObjects = new FileInfo("StructureReferences/MetadataStructures.xml").GetSdmxObjects(new StructureParsingManager());
             retMan = new InMemoryRetrievalManager(sdmxObjects);
         }
 

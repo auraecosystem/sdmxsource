@@ -42,7 +42,7 @@ namespace SdmxObjectsTests
         [SetUp]
         public virtual void SetUp()
         {
-            var sdmxObjects = new FileInfo("../../StructureReferences/MetadataStructures.xml").GetSdmxObjects(new StructureParsingManager());
+            var sdmxObjects = new FileInfo("StructureReferences/MetadataStructures.xml").GetSdmxObjects(new StructureParsingManager());
             retMan = new InMemoryRetrievalManager(sdmxObjects);
             report = Utils.Metadata.MetadataSet.FirstOrDefault().Reports.FirstOrDefault();
         }
