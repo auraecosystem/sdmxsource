@@ -48,9 +48,6 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
   </ItemGroup>
@@ -73,18 +70,6 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\Org.Sdmx.Resources.SdmxMl.Schemas.V10.csproj">
-      <Project>{A288BFA3-8192-C141-A356-812A0262F2CF}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V10</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
-      <Project>{AA97E1E9-E028-FC4D-8736-13372B3712DD}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V20</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj">
-      <Project>{AF1E630B-A511-437E-BA63-1BC874403749}</Project>
-      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V21</Name>
-    </ProjectReference>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>

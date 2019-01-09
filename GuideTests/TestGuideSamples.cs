@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestGuideSamples.cs" company="EUROSTAT">
 //   Date Created : 2013-04-19
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -24,7 +24,6 @@
 namespace GuideTests
 {
     using System.IO;
-    using System.Web;
 
     using Chapter3WritingData;
 
