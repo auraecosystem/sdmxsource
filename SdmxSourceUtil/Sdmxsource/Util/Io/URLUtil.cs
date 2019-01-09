@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Net.Http;
+using Org.Sdmxsource.Util.Extensions;
+
 namespace Org.Sdmxsource.Util.Io
 {
     using System;
@@ -150,23 +154,44 @@ namespace Org.Sdmxsource.Util.Io
         /// <param name="url">
         ///     The input url.
         /// </param>
+        /// <param name="count"></param>
         /// <returns>
         ///     The web response <see cref="WebResponse" />.
         /// </returns>
-        private static WebResponse GetConnection(Uri url)
+        private static WebResponse GetConnection(Uri url, int count = 0)
         {
+            if (count > 10)
+            {
+                throw new SdmxServiceUnavailableException(ExceptionCode.WebServiceBadConnection, url);
+            }
             _log.Debug("Get URLConnection: " + url);
-
+            HttpClient client = new HttpClient();
             // Make connection, use post mode, and send query   
             WebRequest req = WebRequest.Create(url);
             HttpWebRequest httpReq = (HttpWebRequest)req;
-            httpReq.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate; 
+            httpReq.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+            httpReq.AllowAutoRedirect = true;
 ////            httpReq.Headers["Accept-Encoding"] = "gzip";
 
             WebResponse resp = null;
             try
             {
                 resp = req.GetResponse();
+            }
+            catch (WebException e)
+            {
+                HttpWebResponse httpResponse = e.Response as HttpWebResponse;
+                
+                // workaround .NET Core bug, 302 is not recognized as a redirection
+                if (httpResponse != null && httpResponse.StatusCode.IsOneOf(HttpStatusCode.Found, HttpStatusCode.Moved, HttpStatusCode.MovedPermanently))
+                {
+                    string location = httpResponse.GetResponseHeader(nameof(HttpResponseHeader.Location));
+                    return GetConnection(new Uri(location), count++);
+                }
+                else
+                {
+                    throw new SdmxServiceUnavailableException(e.Message, e);
+                }
             }
             catch (IOException e)
             {
@@ -207,7 +232,7 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             string encoding = ((HttpWebResponse)resp).ContentEncoding;
-            if (encoding.Equals("gzip"))
+            if ("gzip".Equals(encoding))
             {
                 _log.Debug("Response received as GZIP");
                 try
