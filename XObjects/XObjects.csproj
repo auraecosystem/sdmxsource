@@ -8,13 +8,10 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="Cmdline\Properties\" />
-    <Folder Include="Properties\" />
-    <Folder Include="XOTask\Properties\" />
+    <PackageReference Include="System.CodeDom" Version="4.5.0" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Build" Version="15.8.166" />
-    <PackageReference Include="Microsoft.Build.Utilities.Core" Version="15.8.166" />
-    <PackageReference Include="System.CodeDom" Version="4.5.0" />
+    <Folder Include="Cmdline\Properties\" />
+    <Folder Include="Properties\" />
   </ItemGroup>
 </Project>
