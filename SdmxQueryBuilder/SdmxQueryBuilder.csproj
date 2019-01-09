@@ -4,6 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
+    <AssemblyName>Estat.SdmxSource.SdmxQueryBuilder</AssemblyName>
+    <RootNamespace>Org.Sdmxsource.Sdmx.SdmxQueryBuilder</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj" />

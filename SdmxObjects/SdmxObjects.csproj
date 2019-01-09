@@ -4,6 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
+    <AssemblyName>Estat.SdmxSource.SdmxObjects</AssemblyName>
+    <RootNamespace>Org.Sdmxsource.Sdmx.SdmxObjects</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="Properties\" />

@@ -4,6 +4,8 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
+    <AssemblyName>Estat.SdmxSource.StructureMutableParser</AssemblyName>
+    <RootNamespace>Estat.Sri.SdmxStructureMutableParser</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />

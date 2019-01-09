@@ -5,6 +5,8 @@
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
+    <AssemblyName>Estat.SdmxSource.SdmxSourceUtil</AssemblyName>
+    <RootNamespace>Org</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Properties\ExceptionMessages.Designer.cs" />
