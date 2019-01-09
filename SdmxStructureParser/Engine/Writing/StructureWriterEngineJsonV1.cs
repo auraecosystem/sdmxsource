@@ -450,7 +450,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             WriteIMaintainableObject(dataflow);
 
             // Write DSD Ref
-            _jsonGenerator.WriteStringField("structure", dataflow.DataStructureRef.TargetUrn.ToString());
+            if(dataflow.DataStructureRef != null)
+                _jsonGenerator.WriteStringField("structure", dataflow.DataStructureRef.TargetUrn.ToString());
 
             _jsonGenerator.WriteEndObject();
         }
@@ -686,14 +687,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="dimensionList"></param>
         private void WriteDimensionList(IDimensionList dimensionList)
         {
-            _jsonGenerator.WriteObjectFieldStart("dimensionList");
-            WriteIdentifiableObject(dimensionList);
+            if (dimensionList != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("dimensionList");
+                WriteIdentifiableObject(dimensionList);
 
-            WriteDimension(dimensionList.Dimensions, "dimensions", SdmxStructureEnumType.Dimension);
-            WriteDimension(dimensionList.Dimensions, "measureDimensions", SdmxStructureEnumType.MeasureDimension);
-            WriteDimension(dimensionList.Dimensions, "timeDimensions", SdmxStructureEnumType.TimeDimension);
+                WriteDimension(dimensionList.Dimensions, "dimensions", SdmxStructureEnumType.Dimension);
+                WriteDimension(dimensionList.Dimensions, "measureDimensions", SdmxStructureEnumType.MeasureDimension);
+                WriteDimension(dimensionList.Dimensions, "timeDimensions", SdmxStructureEnumType.TimeDimension);
 
-            _jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
+            }
         }
 
         /// <summary>
@@ -702,17 +706,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="measureList"></param>
         private void WriteMeasureList(IMeasureList measureList)
         {
-            _jsonGenerator.WriteObjectFieldStart("measureList");
+            if (measureList != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("measureList");
 
-            WriteIdentifiableObject(measureList);
+                WriteIdentifiableObject(measureList);
 
-            _jsonGenerator.WriteObjectFieldStart("primaryMeasure");
+                _jsonGenerator.WriteObjectFieldStart("primaryMeasure");
 
-            WriteComponent(measureList.PrimaryMeasure);
+                WriteComponent(measureList.PrimaryMeasure);
 
-            _jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
 
-            _jsonGenerator.WriteEndObject();
+                _jsonGenerator.WriteEndObject();
+            }
         }
 
         /// <summary>
