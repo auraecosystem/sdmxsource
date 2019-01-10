@@ -1,6 +1,6 @@
 # Changelog
 
-## sdmxsource.net v1.14.0 (2019-01-10)
+## sdmxsource.net v1.14.0 (2019-01-15)
 
 ## Details v1.14.0
 
