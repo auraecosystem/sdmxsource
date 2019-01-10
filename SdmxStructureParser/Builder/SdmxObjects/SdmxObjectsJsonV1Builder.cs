@@ -924,7 +924,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 get
                 {
-                    return _jidentifiableObject["uri"] != null ? new Uri(_jidentifiableObject.Value<string>("uri")) : null;
+                    var jToken = _jidentifiableObject["uri"];
+                    if (jToken == null)
+                    {
+                        return null;
+                    }
+
+                    var uriString = _jidentifiableObject.Value<string>("uri");
+
+                    // uri might be returned as an empty string
+                    return !string.IsNullOrWhiteSpace(uriString)? new Uri(uriString) : null;
+
                 }
 
                 set
