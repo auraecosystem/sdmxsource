@@ -44,6 +44,7 @@ namespace GuideTests
         public TestGuideSamples()
         {
             _creator = new StructuresCreator();
+            Directory.SetCurrentDirectory(TestContext.CurrentContext.TestDirectory);
         }
 
         /// <summary>
