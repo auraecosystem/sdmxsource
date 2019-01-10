@@ -1,5 +1,49 @@
 # Changelog
 
+## sdmxsource.net v1.14.0 (2019-01-10)
+
+## Details v1.14.0
+
+*WARNING* this version targets .NET Standard 2.0
+
+1. Switched to package references. As a result Visual Studio versions earlier than 2017 are no longer supported.
+1. This version targets .NET Standard 2.0. Applications using SdmxSource must target either
+   1. .NET Standard 2.0 or later
+   1. .NET Framework 4.6.2 or later
+   1. .NET Core 2.1 or later
+1. The tests require .NET Core 2.1 except for GuideTests which require .NET Framework 4.6.2. Tests now use NUnit 3.11
+1. NuGet package split into multiple packages.
+   1. Estat.SdmxSource.SdmxAPI
+   1. Estat.SdmxSource.SdmxDataParser
+   1. Estat.SdmxSource.SdmxEdiParser
+   1. Estat.SdmxSource.SdmxMlConstants
+   1. Estat.SdmxSource.SdmxObjects
+   1. Estat.SdmxSource.SdmxParseBase
+   1. Estat.SdmxSource.SdmxQueryBuilder
+   1. Estat.SdmxSource.SdmxSourceUtil
+   1. Estat.SdmxSource.SdmxStructureParser
+   1. Estat.SdmxSource.SdmxStructureRetrieval
+   1. Estat.SdmxSource.StructureMutableParser
+   1. Org.Sdmx.Resources.SdmxMl.Schemas.V10
+   1. Org.Sdmx.Resources.SdmxMl.Schemas.V20
+   1. Org.Sdmx.Resources.SdmxMl.Schemas.V21
+1. SDMX-JSON data and structure format fixes
+1. SDMX-JSON support for content constraints
+
+## Tickets v1.14.0
+
+The following new features added:
+
+- SDMXRI-868: Rename nuget packages (QTM1-2018.SC000641)
+- SDMXRI-838: SDMX RI libraries to target .NET Standard 2.0 (QTM1-2018.SC000641)
+- SDMXRI-837: Add support for content constraints for JSON SDMX (OECD,QTM6-2018.SC000641)
+
+The following bugs have been corrected:
+
+- SDMXRI-826: SDMX-JSON requesting dataflow results to NPE
+- SDMXRI-850: Querying for JSON-SDMX data message fails if selected language labels are missing
+- Fix NPE in empty `uri` in SDMX-JSON Structure files
+
 ## sdmxsource.net v1.13.0 (2018-10-31)
 
 ## Details v1.13.0
