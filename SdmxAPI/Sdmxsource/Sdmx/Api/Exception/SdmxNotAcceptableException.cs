@@ -70,6 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// Initializes a new instance of the <see cref="SdmxNotAcceptableException"/> class.
         /// </summary>
         /// <param name="errorMessage">The error message</param>
+        /// <param name="innerException">The inner exception</param>
         public SdmxNotAcceptableException(string errorMessage, System.Exception innerException) : base(innerException, _errorCode, errorMessage)
         {
         }
