@@ -91,7 +91,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// The not modified
         /// </summary>
-        NotModified
+        NotModified,
+
+        /// <summary>
+        /// This represents the HTTP code 406. 
+        /// </summary>
+        /// <seealso href="https://tools.ietf.org/html/rfc7231#section-6.5.6"/>
+        NotAcceptable,
     }
 
     /// <summary>
@@ -196,7 +202,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                             304,
                             "No Results Found",
                             304)
-                    }
+                    },
+                    {
+                        SdmxErrorCodeEnumType.NotAcceptable,
+                        new SdmxErrorCode(
+                            SdmxErrorCodeEnumType.NotAcceptable,
+                            406,
+                            "Not Acceptable",
+                            406)
+                    },
                 };
 
         /// <summary>
