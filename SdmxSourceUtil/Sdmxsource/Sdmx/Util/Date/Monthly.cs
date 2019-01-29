@@ -169,7 +169,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public override DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start)
         {
-            return PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
+            var date = PeriodicityHelper.ConvertGregorianToDateTime(sdmxPeriod, SdmxDateTimeFormat, SdmxDateTimeFormatWithOffset);
+            return start ? date : date.AddMonths(1).AddDays(-1);
         }
 
         /// <inheritdoc />

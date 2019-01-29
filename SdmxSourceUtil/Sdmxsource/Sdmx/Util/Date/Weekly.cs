@@ -185,6 +185,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Calendar.AddWeeks(dateTime, 1);
         }
 
+        // https://www.epochconverter.com/weeks/2004
         /// <summary>
         ///     Convert an SDMX Time Period type to a System.DateTime object
         /// </summary>
@@ -226,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             int normalizeDayOfWeek = ((int)this._calendar.GetDayOfWeek(ret.DateTime) + 6) % 7;
             ret = ret.AddDays(-normalizeDayOfWeek);
 
-            return ret;
+            return start ? ret : ret.AddDays(6);
         }
 
         /// <inheritdoc />
