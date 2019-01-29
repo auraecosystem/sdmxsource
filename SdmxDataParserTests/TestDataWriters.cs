@@ -1643,97 +1643,104 @@ namespace SdmxDataParserTests
                 result, "structure.attributes.series[0]");
         }
 
-         [Test]
+
+        [Test]
+        public void TestCsvDataWriterNormalizeTime()
+        {
+            var csvOptions = new SdmxCsvOptions() { UseLabels = false, UseNormalizedTime = true};
+
+            var lines = WriteCsvFile(csvOptions, true, out var dsd, (dataWriter) =>
+            {
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "ITF11");
+                dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "1");
+                dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
+                dataWriter.WriteSeriesKeyValue("SESSO", "1");
+                dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
+                dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2015", "101");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-S1", "102");
+                dataWriter.WriteObservation("TIME_PERIOD", "2016-S2", "103");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q1", "104");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q2", "105");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q3", "106");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-Q4", "107");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-02", "108");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-10", "109");
+                dataWriter.WriteObservation("TIME_PERIOD", "2016-02", "110");
+                dataWriter.WriteObservation("TIME_PERIOD", "2016-12", "111");
+                dataWriter.WriteObservation("TIME_PERIOD", "2004-W01", "112");
+                dataWriter.WriteObservation("TIME_PERIOD", "2017-W01", "113");
+                dataWriter.WriteObservation("TIME_PERIOD", "2019-W01", "114");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015-01-04", "115");
+            });
+
+            // ---------------------------------------
+
+            Assert.AreEqual(16, lines.Count);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,101", lines[1]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,102", lines[2]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,103", lines[3]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-03-31,104", lines[4]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,105", lines[5]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-09-30,106", lines[6]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,107", lines[7]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-02-28,108", lines[8]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-10-31,109", lines[9]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-02-29,110", lines[10]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,111", lines[11]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2004-01-04,112", lines[12]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2017-01-08,113", lines[13]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2019-01-06,114", lines[14]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-01-04,115", lines[15]);
+        }
+
+        [Test]
         public void TestCsvDataWriterEngineNoAttributes()
         {
-            var dataType = DataType.GetFromEnum(DataEnumType.Csv);
-            var sdmxObjects = GetSdmxObjects("tests/v21/264D_264_SALDI+2.1.xml");
-            var dataflow = sdmxObjects.Dataflows.First();
-            var dsd = sdmxObjects.DataStructures.First();
-            var mutable = dsd.MutableInstance;
-            mutable.Attributes.Clear();
-            mutable.AttributeList = null;
-            dsd = mutable.ImmutableInstance;
-            var dataWriterManager = new DataWriterManager(new SdmxCsvDataWriterFactory());
-            var fileName = "TestCsvDataWriterEngineNoAttributes-output.csv";
+            var csvOptions = new SdmxCsvOptions() { UseLabels = false };
 
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("it"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
-                CultureInfo.GetCultureInfo("en"));
-
-            using (Stream writer = File.Create(fileName))
+            var lines = WriteCsvFile(csvOptions, true, out var dsd, (dataWriter) =>
             {
-                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
-                    new SdmxCsvDataFormat(
-                            new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects)
-                            ,new SdmxCsvOptions() { UseLabels = false}
-                            , preferedLanguageTranslator
-                            , dataType
-                        ), 
-                    writer))
-                {
-                    dataWriter.StartDataset(dataflow, dsd, null);
-
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "ITF11");
-                    dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
-                    dataWriter.WriteSeriesKeyValue("MEASURE", "1");
-                    dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
-                    dataWriter.WriteSeriesKeyValue("SESSO", "1");
-                    dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
-                    dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "ITF11");
+                dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "1");
+                dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
+                dataWriter.WriteSeriesKeyValue("SESSO", "1");
+                dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
+                dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
 
 
-                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
 
-                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "066002");
+                dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "1");
+                dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
+                dataWriter.WriteSeriesKeyValue("SESSO", "1");
+                dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
+                dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
 
-                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+            });
 
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "066002");
-                    dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
-                    dataWriter.WriteSeriesKeyValue("MEASURE", "1");
-                    dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
-                    dataWriter.WriteSeriesKeyValue("SESSO", "1");
-                    dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
-                    dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
-
-                    dataWriter.Close();
-                }
-            }
-
-            var lines = new List<string>();
-
-            using (var r = new StreamReader(fileName))
-            {
-                while (!r.EndOfStream)
-                {
-                    lines.Add(r.ReadLine());
-                }
-            }
+            // ---------------------------------------
 
             var dimensions = dsd.DimensionList.Dimensions;
             var csvHeaders = lines[0].Split(',');
@@ -1757,14 +1764,110 @@ namespace SdmxDataParserTests
             Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453", lines[8]);
         }
 
-
         [Test]
         public void TestCsvDataWriterEngine()
+        {
+            var csvOptions = new SdmxCsvOptions() {UseLabels = false};
+
+            var lines = WriteCsvFile(csvOptions, false, out var dsd, (dataWriter) =>
+            {
+                dataWriter.WriteAttributeValue("COLLECTION", "A");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+                dataWriter.WriteAttributeValue("TITLE", "Test csv");
+                dataWriter.WriteAttributeValue("METADATA_EN", "dataset level attribute");
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "ITF11");
+                dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "1");
+                dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
+                dataWriter.WriteSeriesKeyValue("SESSO", "1");
+                dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
+                dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
+
+                dataWriter.WriteAttributeValue("CONF_STATUS", "C");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                dataWriter.WriteAttributeValue("OBS_STATUS", "p_0");
+                dataWriter.WriteAttributeValue("DECIMALS", "4");
+                dataWriter.WriteAttributeValue("NOTA_EN", "some note here");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                dataWriter.WriteAttributeValue("OBS_STATUS", "p_z");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                dataWriter.WriteAttributeValue("BREAK", "obs level attribute");
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "066002");
+                dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "1");
+                dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
+                dataWriter.WriteSeriesKeyValue("SESSO", "1");
+                dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
+                dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
+                dataWriter.WriteAttributeValue("OBS_STATUS", "p_0");
+                dataWriter.WriteAttributeValue("DECIMALS", "4");
+                dataWriter.WriteAttributeValue("NOTA_EN", "some note here");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
+                dataWriter.WriteAttributeValue("OBS_STATUS", "p_z");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
+                dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
+                dataWriter.WriteAttributeValue("BREAK", "obs level attribute");
+            });
+
+            // ---------------------------------------
+
+            var dimensions = dsd.DimensionList.Dimensions;
+            var attributes = dsd.AttributeList.Attributes;
+            var csvHeaders = lines[0].Split(',');
+
+            Assert.AreEqual(9, lines.Count);
+            Assert.AreEqual("DATAFLOW", lines[0].Substring(0, 8));
+            Assert.AreEqual(2 + dimensions.Count + attributes.Count, csvHeaders.Length);
+
+            for (var i = 0; i < dimensions.Count; i++)
+                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 1]);
+
+            Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 1]);
+
+            for (var i = 0; i < attributes.Count; i++)
+                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + dimensions.Count]);
+
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,C,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[1]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,C,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[2]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,C,,,,,,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[3]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,C,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,,,,,", lines[4]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[5]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[6]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,,,,,,,,A,P1Y,Test csv,dataset level attribute,,,,,", lines[7]);
+            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,,,,,", lines[8]);
+        }
+
+        private List<string> WriteCsvFile(SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
         {
             var dataType = DataType.GetFromEnum(DataEnumType.Csv);
             var sdmxObjects = GetSdmxObjects("tests/v21/264D_264_SALDI+2.1.xml");
             var dataflow = sdmxObjects.Dataflows.First();
-            var dsd = sdmxObjects.DataStructures.First();
+            dsd = sdmxObjects.DataStructures.First();
+
+            if (clearAttributes)
+            {
+                var mutable = dsd.MutableInstance;
+                mutable.Attributes.Clear();
+                mutable.AttributeList = null;
+                dsd = mutable.ImmutableInstance;
+            }
+
             var dataWriterManager = new DataWriterManager(new SdmxCsvDataWriterFactory());
             var fileName = "output.csv";
 
@@ -1787,67 +1890,14 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxCsvDataFormat(
                             new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects)
-                            ,new SdmxCsvOptions() { UseLabels = false}
+                            , csvOptions
                             , preferedLanguageTranslator
                             , dataType
-                        ), 
+                        ),
                     writer))
                 {
                     dataWriter.StartDataset(dataflow, dsd, null);
-                    dataWriter.WriteAttributeValue("COLLECTION", "A");
-                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
-                    dataWriter.WriteAttributeValue("TITLE", "Test csv");
-                    dataWriter.WriteAttributeValue("METADATA_EN", "dataset level attribute");
-
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "ITF11");
-                    dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
-                    dataWriter.WriteSeriesKeyValue("MEASURE", "1");
-                    dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
-                    dataWriter.WriteSeriesKeyValue("SESSO", "1");
-                    dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
-                    dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
-
-                    dataWriter.WriteAttributeValue("CONF_STATUS", "C");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
-                    dataWriter.WriteAttributeValue("OBS_STATUS", "p_0");
-                    dataWriter.WriteAttributeValue("DECIMALS", "4");
-                    dataWriter.WriteAttributeValue("NOTA_EN", "some note here");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
-                    dataWriter.WriteAttributeValue("OBS_STATUS", "p_z");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
-                    dataWriter.WriteAttributeValue("BREAK", "obs level attribute");
-
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "066002");
-                    dataWriter.WriteSeriesKeyValue("IND_TYPE", "COF");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "C");
-                    dataWriter.WriteSeriesKeyValue("MEASURE", "1");
-                    dataWriter.WriteSeriesKeyValue("ETA", "Y0-14");
-                    dataWriter.WriteSeriesKeyValue("SESSO", "1");
-                    dataWriter.WriteSeriesKeyValue("GRADO_ISTRUZ", "1");
-                    dataWriter.WriteSeriesKeyValue("CATEG_PROF", "1");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2012", "3656.221957");
-                    dataWriter.WriteAttributeValue("OBS_STATUS", "p_0");
-                    dataWriter.WriteAttributeValue("DECIMALS", "4");
-                    dataWriter.WriteAttributeValue("NOTA_EN", "some note here");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
-                    dataWriter.WriteAttributeValue("OBS_STATUS", "p_z");
-
-                    dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
-                    dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
-                    dataWriter.WriteAttributeValue("BREAK", "obs level attribute");
-
-                    dataWriter.Close();
+                    writeCsv(dataWriter); 
                 }
             }
 
@@ -1861,30 +1911,7 @@ namespace SdmxDataParserTests
                 }
             }
 
-            var dimensions = dsd.DimensionList.Dimensions;
-            var attributes = dsd.AttributeList.Attributes;
-            var csvHeaders = lines[0].Split(',');
-
-            Assert.AreEqual(9, lines.Count);
-            Assert.AreEqual("DATAFLOW", lines[0].Substring(0, 8));
-            Assert.AreEqual(2 + dimensions.Count + attributes.Count, csvHeaders.Length);
-
-            for (var i = 0; i < dimensions.Count; i++)
-                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 1]);
-
-            Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 1]);
-
-            for (var i = 0; i < attributes.Count; i++)
-                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + dimensions.Count]);
-
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,C,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,", lines[1]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,C,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,", lines[2]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,C,,,,,,,A,P1Y,Test csv,dataset level attribute,", lines[3]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,C,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,", lines[4]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2012,3656.221957,,,,p_0,4,,some note here,,A,P1Y,Test csv,dataset level attribute,", lines[5]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2013,4807.252229,,,,p_z,,,,,A,P1Y,Test csv,dataset level attribute,", lines[6]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2014,5669.606888,,,,,,,,,A,P1Y,Test csv,dataset level attribute,", lines[7]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,", lines[8]);
+            return lines;
         }
 
         #endregion
