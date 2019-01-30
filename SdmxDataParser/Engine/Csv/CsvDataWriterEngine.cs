@@ -321,9 +321,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this._currentPosition = DataPosition.Observation;
             this._currentObsBuffer = new string[this._currentObsBuffer.Length];
-            this._currentObsBuffer[column.Index] = obsConceptValue;
+            this._currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
             this._currentObsBuffer[this._obsevationValueIndex] = obsValue;
             this._flushObsRequired = true;
+        }
+
+
+        private string NormalizeTimeFormat(Column column, string dateStr)
+        {
+            return column == null || !column.IsTime || string.IsNullOrEmpty(dateStr) || !_csvOptions.UseNormalizedTime
+                    ? dateStr
+                    : DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, false), TimeFormatEnumType.Date);
         }
 
         /// <summary>
@@ -380,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             // Dimensions
             foreach (var dim in dataStructure.DimensionList.Dimensions)
             {
-                this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++);
+                this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension);
                 this.csvWriter.WriteField(this.GetColumn(dim));
             }
 
@@ -458,12 +466,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             private bool _codelistInited;
             private ICodelistSuperObject _codelist;
             private string _id;
-            public int Index { get; private set; }
+            public int Index { get;}
+            public bool IsTime { get;}
 
-            public Column(string id, int index)
+            public Column(string id, int index, bool isTime=false)
             {
                 this._id = id;
                 this.Index = index;
+                this.IsTime = isTime;
             }
 
             public string GetCodeLabel(IDataStructureSuperObject currentDsdSuperObject, ITranslator translator, string value)

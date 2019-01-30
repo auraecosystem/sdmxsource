@@ -606,5 +606,48 @@ namespace SdmxSourceUtilTests
             var result = DateUtil.FormatDate(normalizeTimeRange, TimeFormat.TimeRange);
             Assert.That(result, Is.EqualTo(expectedValue));
         }
+
+        [TestCase("2015", "2015-01-01")]
+        [TestCase("2015-S1", "2015-01-01")]
+        [TestCase("2016-S2", "2016-07-01")]
+        [TestCase("2015-Q1", "2015-01-01")]
+        [TestCase("2015-Q2", "2015-04-01")]
+        [TestCase("2015-Q3", "2015-07-01")]
+        [TestCase("2015-Q4", "2015-10-01")]
+        [TestCase("2015-02" ,"2015-02-01")]
+        [TestCase("2015-10", "2015-10-01")]
+        [TestCase("2016-02", "2016-02-01")]
+        [TestCase("2016-12", "2016-12-01")]
+        [TestCase("2004-W01", "2003-12-29")]
+        [TestCase("2017-W01", "2017-01-02")]
+        [TestCase("2019-W01", "2018-12-31")]
+        [TestCase("2015-01-04", "2015-01-04")]
+        public void PeriodStart(string dateStr, string expectedDateString)
+        {
+            var resultDateString = DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, true), TimeFormatEnumType.Date);
+            Assert.AreEqual(expectedDateString, resultDateString);
+        }
+
+
+        [TestCase("2015", "2015-12-31")]
+        [TestCase("2015-S1", "2015-06-30")]
+        [TestCase("2016-S2", "2016-12-31")]
+        [TestCase("2015-Q1", "2015-03-31")]
+        [TestCase("2015-Q2", "2015-06-30")]
+        [TestCase("2015-Q3", "2015-09-30")]
+        [TestCase("2015-Q4", "2015-12-31")]
+        [TestCase("2015-02", "2015-02-28")]
+        [TestCase("2015-10", "2015-10-31")]
+        [TestCase("2016-02", "2016-02-29")]
+        [TestCase("2016-12", "2016-12-31")]
+        [TestCase("2004-W01", "2004-01-04")]
+        [TestCase("2017-W01", "2017-01-08")]
+        [TestCase("2019-W01", "2019-01-06")]
+        [TestCase("2015-01-04", "2015-01-04")]
+        public void PeriodEnd(string dateStr, string expectedDateString)
+        {
+            var resultDateString = DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, false), TimeFormatEnumType.Date);
+            Assert.AreEqual(expectedDateString, resultDateString);
+        }
     }
 }
