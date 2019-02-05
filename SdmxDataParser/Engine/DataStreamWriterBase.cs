@@ -617,10 +617,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             // <?xml version="1.0" encoding="UTF-8"?>
-            if (!this.Wrapped)
-            {
-                this.SdmxMLWriter.WriteStartDocument();
-            }
+            TryWriteStartDocument();
 
             // Generated File comment
             if (!string.IsNullOrEmpty(this._generatedFileComment))

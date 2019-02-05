@@ -48,7 +48,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <summary>
         ///     A value indicating if <see cref="_writer" /> was already started and therefore expected to close outside
         /// </summary>
-        private readonly bool _wrapped;
+        private bool _wrapped;
 
         /// <summary>
         ///     The internal field used to store the XmlTextWriter object that is used
@@ -1112,11 +1112,27 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
+        /// Try writing the XML prolog, only if the <see cref="XmlWriter.WriteState"/> is <see cref="WriteState.Start"/>
+        /// </summary>
+        protected void TryWriteStartDocument()
+        {
+            if (this._wrapped || _writer.WriteState != WriteState.Start)
+            {
+                _wrapped = true;
+                return;
+            }
+
+            // It is wrapped e.g. in a SOAP envelope
+            _writer.WriteStartDocument();
+            _wrapped = false;
+        }
+
+        /// <summary>
         ///     Write end document and flush
         /// </summary>
         protected void WriteEndDocument()
         {
-            if (this.Wrapped)
+            if (this._wrapped)
             {
                 return;
             }
@@ -1154,10 +1170,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteMessageTag(ElementNameTable message)
         {
-            if (!this._wrapped)
-            {
-                this._writer.WriteStartDocument();
-            }
+            TryWriteStartDocument();
 
             this.WriteStartElement(this.Namespaces.Message, message);
             var namespaces = new[]
