@@ -280,28 +280,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
             }
 
-            // Write the annotation values.
-            foreach (var currentAnnotation in obs.SeriesKey.Annotations)
-            {
-                if (!this.Annotations.Contains(currentAnnotation))
-                {
-                    this.Annotations.Add(currentAnnotation);
-                }
+            // https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md#observations
 
-                var idx = this.Annotations.IndexOf(currentAnnotation);
-                this.JsonGenerator.WriteNumber(idx);
-            }
-
-            foreach (var currentAnnotation in obs.Annotations)
-            {
-                if (!this.Annotations.Contains(currentAnnotation))
-                {
-                    this.Annotations.Add(currentAnnotation);
-                }
-
-                var idx = this.Annotations.IndexOf(currentAnnotation);
-                this.JsonGenerator.WriteNumber(idx);
-            }
+            this.WriteAnnotationReferences(obs.SeriesKey.Annotations);
+            this.WriteAnnotationReferences(obs.Annotations);
 
             _log.Debug("[/'variable series key']");
             this.JsonGenerator.WriteEndArray();

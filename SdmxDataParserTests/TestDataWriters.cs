@@ -1360,17 +1360,17 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
-            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}", 
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":\"LOCATION\",\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}", 
                 result, "structure.dimensions.observation[0]");
-            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":\"SUBJECT\",\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"}]}",
                 result, "structure.dimensions.observation[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"TIME\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"},{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\"}]}",
                 result, "structure.dimensions.observation[2]");
-            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":\"CURRENCY\",\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
                 result, "structure.attributes.dataSet[0]");
-            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":\"OBS_STATUS\",\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
                 result, "structure.attributes.observation[0]");
-            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":\"TIME_FORMAT\",\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
                 result, "structure.attributes.observation[1]");
         }
 
@@ -1436,13 +1436,13 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
-            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":\"LOCATION\",\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
                 result, "structure.dimensions.observation[0]");
-            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":\"SUBJECT\",\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.observation[1]");
-            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[]}",
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":\"CURRENCY\",\"values\":[]}",
                 result, "structure.attributes.dataSet[0]");
-            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[]}",
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":\"OBS_STATUS\",\"values\":[]}",
                 result, "structure.attributes.observation[0]");
         }
 
@@ -1514,17 +1514,17 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
-            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":\"LOCATION\",\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
                 result, "structure.dimensions.series[0]");
-            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":\"SUBJECT\",\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.series[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"TIME\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
-            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":\"CURRENCY\",\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"}]}",
                 result, "structure.attributes.dataSet[0]");
-            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":\"OBS_STATUS\",\"values\":[{\"id\":\"E\",\"name\":\"Estimated value\"}]}",
                 result, "structure.attributes.observation[0]");
-            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":\"TIME_FORMAT\",\"values\":[{\"id\":\"P1Y\",\"name\":\"Annual\"}]}",
                 result, "structure.attributes.series[0]");
         }
 
@@ -1629,17 +1629,17 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Dataset general public avec Flag\"", result, "structure.name");
             VerifyJObject("\"FR description\"", result, "structure.description");
-            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":null,\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
+            VerifyJObject("{\"id\":\"LOCATION\",\"name\":\"Pays\",\"keyPosition\":0,\"role\":\"LOCATION\",\"values\":[{\"id\":\"FRA\",\"name\":\"France\"}]}",
                 result, "structure.dimensions.series[0]");
-            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":null,\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
+            VerifyJObject("{\"id\":\"SUBJECT\",\"name\":\"Sujet\",\"keyPosition\":1,\"role\":\"SUBJECT\",\"values\":[{\"id\":\"SUB1\",\"name\":\"Sujet 1\"},{\"id\":\"SUB2\",\"name\":\"Sujet 2\"}]}",
                 result, "structure.dimensions.series[1]");
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"time\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Temps\",\"keyPosition\":2,\"role\":\"TIME\",\"values\":[{\"start\":\"2000-01-01T00:00:00\",\"end\":\"2000-12-31T23:59:59\",\"id\":\"2000\",\"name\":\"2000\"},{\"start\":\"2001-01-01T00:00:00\",\"end\":\"2001-12-31T23:59:59\",\"id\":\"2001\",\"name\":\"2001\"}]}",
                 result, "structure.dimensions.observation[0]");
-            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":null,\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
+            VerifyJObject("{\"id\":\"CURRENCY\",\"name\":\"Devise\",\"role\":\"CURRENCY\",\"values\":[{\"id\":\"EUR\",\"name\":\"Euro\"},{\"id\":\"USD\",\"name\":\"Dollar\"},{\"id\":\"HUF\",\"name\":\"Forint\"}]}",
                 result, "structure.attributes.dataSet[0]");
-            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":null,\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
+            VerifyJObject("{\"id\":\"OBS_STATUS\",\"name\":\"Observation Status\",\"role\":\"OBS_STATUS\",\"values\":[{\"id\":\"B\",\"name\":\"Break\"},{\"id\":\"C\",\"name\":\"Non-publishable and confidential value\"},{\"id\":\"E\",\"name\":\"Estimated value\"},{\"id\":\"D\",\"name\":\"Difference in methodology\"}]}",
                 result, "structure.attributes.observation[0]");
-            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":null,\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
+            VerifyJObject("{\"id\":\"TIME_FORMAT\",\"name\":\"Time Format\",\"role\":\"TIME_FORMAT\",\"values\":[{\"id\":\"P1M\",\"name\":\"Monthly\"},{\"id\":\"P1Y\",\"name\":\"Annual\"},{\"id\":\"P3M\",\"name\":\"Quarterly\"},{\"id\":\"P6M\",\"name\":\"Half-yearly\"}]}",
                 result, "structure.attributes.series[0]");
         }
 

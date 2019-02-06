@@ -448,21 +448,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 _log.Debug("[annotations]");
                 this.JsonGenerator.WriteArrayFieldStart("annotations");
-
-                // Write the annotation values.
-                foreach (var currentAnnotation in obs.SeriesKey.Annotations)
-                {
-                    if (!this.Annotations.Contains(currentAnnotation))
-                    {
-                        this.Annotations.Add(currentAnnotation);
-                    }
-
-                    var index = this.Annotations.IndexOf(currentAnnotation);
-                    this.JsonGenerator.WriteNumber(index);
-                }
-
+                this.WriteAnnotationReferences(obs.SeriesKey.Annotations);
                 _log.Debug("[/annotations]");
                 this.JsonGenerator.WriteEndArray();
+
                 _log.Debug("{observations}");
                 this.JsonGenerator.WriteObjectFieldStart("observations");
 
@@ -522,16 +511,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
             }
 
-            foreach (var currentAnnotation in obs.Annotations)
-            {
-                if (!this.Annotations.Contains(currentAnnotation))
-                {
-                    this.Annotations.Add(currentAnnotation);
-                }
-
-                var index = this.Annotations.IndexOf(currentAnnotation);
-                this.JsonGenerator.WriteNumber(index);
-            }
+            this.WriteAnnotationReferences(obs.Annotations);
 
             _log.Debug("[/'variable series key']");
             this.JsonGenerator.WriteEndArray();
