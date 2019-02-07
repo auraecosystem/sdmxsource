@@ -1,5 +1,24 @@
 # Changelog
 
+## sdmxsource.net v1.14.1 (2019-02-07)
+
+## Details v1.14.1
+
+*WARNING* this version targets .NET Standard 2.0
+
+1. Include SDMX-CSV improvements from OECD
+1. Change internally the behavior of data writers to avoid starting/ending XML documents when they are in SOAP messages.
+   This was required by new ASP.NET Core NSIWS
+1. Add support for HTTP code 406 in a new SDMX Exception. This is not mapped to SDMX error but it is part of the HTTP Content Negotiation that SDMX REST is using.
+
+## Tickets v1.14.1
+
+The following new features added:
+
+- SDMXRI-839: Migrate NSI WS and MAWS to .NET Core (QTM1-2018.SC000641)
+- SDMXRI-902: Apply timeFormat in csv writer to normalize date outputs (QTM6-2018.SC000641)
+- SDMXRI-873: SdmxSource support HTTP 406 status code
+
 ## sdmxsource.net v1.14.0 (2019-01-15)
 
 ## Details v1.14.0
