@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
+<?xml version="1.0" encoding="utf-8"?>
+<Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
   <Header>
     <ID>IDREF1</ID>
     <Test>false</Test>
@@ -1897,6 +1897,13 @@
         <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Periodicità</Name>
         <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Frequency</Name>
         <Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).A">
+           <common:Annotations>
+            <common:Annotation id="AN_A">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">2</common:AnnotationText>
+              <common:AnnotationText xml:lang="it">2</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>         
           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">annuale</Name>
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">annual</Name>
         </Code>
@@ -1921,6 +1928,13 @@
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">monthly</Name>
         </Code>
         <Code id="Q" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_FREQ(1.0).Q">
+          <common:Annotations>
+            <common:Annotation id="AN_Q">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">5</common:AnnotationText>
+              <common:AnnotationText xml:lang="it">1</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">trimestrale</Name>
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">quarterly</Name>
         </Code>
@@ -44778,6 +44792,13 @@
           </Parent>
         </Code>
         <Code id="ITF11" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_REFAREA(1.2).ITF11">
+          <common:Annotations>
+            <common:Annotation id="AN_ITF11">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">999</common:AnnotationText>
+              <common:AnnotationText xml:lang="it">777</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>          
           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">L'Aquila</Name>
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">L'Aquila</Name>
           <Parent>
@@ -64534,6 +64555,13 @@
         <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Sesso</Name>
         <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Gender</Name>
         <Code id="1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=IT1:CL_SESSO(1.0).1">
+          <common:Annotations>
+            <common:Annotation id="AN_MALE">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">1</common:AnnotationText>
+              <common:AnnotationText xml:lang="it">999</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
           <Name xml:lang="it" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Maschi</Name>
           <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Males</Name>
         </Code>

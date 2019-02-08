@@ -27,6 +27,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
@@ -63,6 +66,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// The _log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
+        private readonly IList<IAnnotation> _annotations;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractJsonDataWriter"/> class.
@@ -76,9 +81,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        protected AbstractJsonV10DataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
-            : base(superObjectRetrievalManager)
+        protected AbstractJsonV10DataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator) : base(superObjectRetrievalManager)
         {
+            this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
+            this._annotations = new List<IAnnotation>();
             this.JsonGenerator = jsonGenerator;
             this.Translator = translator;
         }
@@ -87,11 +93,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// Gets the translator.
         /// </summary>
         public ITranslator Translator { get; private set; }
-
-        /// <summary>
-        /// Gets the annotations.
-        /// </summary>
-        protected IList<IAnnotation> Annotations { get; private set; }
 
         /// <summary>
         /// Gets the current key.
@@ -126,15 +127,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             this.JsonGenerator.WriteObjectFieldStart("data");
-
             base.StartDataset(dataflow, dsd, header, annotations);
-
-            if (annotations != null)
-            {
-                this.Annotations = new List<IAnnotation>(annotations);
-            }
-
-            this.WriteJsonDataSet(header);
+            this.WriteJsonDataSet(header, annotations);
         }
 
         /// <summary>
@@ -251,17 +245,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
-                    ICodelistSuperObject codelist;
-
-                    codelist = component.GetCodelist(true);
-
-                    var code = (codelist != null) ? codelist.GetCodeByValue(currentCode) : null;
+                    var codelist = component.GetCodelist(true);
+                    var code = FindCodelistItemByValue(codelist, currentCode);
 
                     if (code != null)
                     {
-                        id = code.Id;
-                        this.JsonGenerator.WriteStringField("id", id);
-                        WriteLocalizedText("name", code.Names);
+                        this.JsonGenerator.WriteStringField("id", code.Item1.Id);
+                        this.JsonGenerator.WriteNumberField("order", code.Item2);
+                        WriteLocalizedText("name", code.Item1.Names);
+
+                        if (code.Item1.Annotations!=null && code.Item1.Annotations.Any())
+                        {
+                            this.JsonGenerator.WriteArrayFieldStart("annotations");
+                            this.WriteAnnotationReferences(code.Item1.Annotations);
+                            this.JsonGenerator.WriteEndArray();
+                        }
                     }
                     else
                     {
@@ -279,6 +277,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("{/}");
             this.JsonGenerator.WriteEndObject();
+        }
+
+       
+
+        private Tuple<ICode, int> FindCodelistItemByValue(ICodelistSuperObject codelist, string code)
+        {
+            if (codelist == null || string.IsNullOrEmpty(code))
+                return null;
+
+            if(!_codelistItemOrderMap.ContainsKey(codelist.Id))
+            {
+                var dict = codelist.BuiltFrom.Items
+                    .Select((c, i) => new Tuple<ICode, int>(c, i))
+                    .ToDictionary(x => x.Item1.Id, x => x);
+
+                _codelistItemOrderMap.Add(codelist.Id, dict);
+            }
+
+            return _codelistItemOrderMap[codelist.Id].TryGetValue(code, out var result)
+                ? result
+                : null;
         }
 
         /// <summary>
@@ -478,7 +497,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
-        /// The write annotation.
+        /// Stores annotation object at the global storage (structure/annotations), and writes index from this storage as a reference
+        /// </summary>
+        /// <param name="annotations"></param>
+        protected void WriteAnnotationReferences(IList<IAnnotation> annotations)
+        {
+            foreach (var annotation in annotations)
+            {
+                if (!this._annotations.Contains(annotation))
+                    this._annotations.Add(annotation);
+
+                var idx = this._annotations.IndexOf(annotation);
+                this.JsonGenerator.WriteNumber(idx);
+            }
+        }
+
+        /// <summary>
+        /// Writes annotation object to structure/annotations, this object is referenced by index from other artifacts
+        /// https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md#annotation
         /// </summary>
         /// <param name="annotation">
         /// The annotation.
@@ -508,27 +544,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.JsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
-            if (annotation.Text.Count > 0)
-            {
-                var text = annotation.Text;
-                var defaultLocale = TextTypeUtil.GetDefaultLocale(text);
-                this.JsonGenerator.WriteStringField("text", defaultLocale.Value);
-            }
+            WriteLocalizedText("texts", annotation.Text);
 
             _log.Debug("{/}");
             this.JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
-        /// The write annotations.
+        /// Writes annotation array at structure/annotations
         /// </summary>
         private void WriteAnnotations()
         {
             this.JsonGenerator.WriteArrayFieldStart("annotations");
 
-            if (this.Annotations != null)
+            if (this._annotations != null)
             {
-                foreach (var annotation in this.Annotations)
+                foreach (var annotation in this._annotations)
                 {
                     this.WriteAnnotation(annotation);
                 }
@@ -538,12 +569,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
-        /// The write json data set.
+        /// 
         /// </summary>
-        /// <param name="datasetHeader">
-        /// The dataset header.
-        /// </param>
-        private void WriteJsonDataSet(IDatasetHeader datasetHeader)
+        /// <param name="datasetHeader"></param>
+        /// <param name="annotations"></param>
+        private void WriteJsonDataSet(IDatasetHeader datasetHeader, IAnnotation[] annotations)
         {
             _log.Debug("[dataSets]");
             this.JsonGenerator.WriteArrayFieldStart("dataSets");
@@ -589,22 +619,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.JsonGenerator.WriteStringField("action", action.Action);
 
-            if (this.Annotations != null)
+            if (annotations != null)
             {
                 _log.Debug("[annotations]");
                 this.JsonGenerator.WriteArrayFieldStart("annotations");
-
-                foreach (var currentAnnotation in this.Annotations)
-                {
-                    if (!this.Annotations.Contains(currentAnnotation))
-                    {
-                        this.Annotations.Add(currentAnnotation);
-                    }
-
-                    var idx = this.Annotations.IndexOf(currentAnnotation);
-                    this.JsonGenerator.WriteNumber(idx);
-                }
-
+                this.WriteAnnotationReferences(annotations);
                 _log.Debug("[/annotations]");
                 this.JsonGenerator.WriteEndArray();
             }

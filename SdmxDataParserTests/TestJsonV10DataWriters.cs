@@ -182,7 +182,7 @@ namespace SdmxDataParserTests
 
             VerifyJObject("\"Households Economic Conditions and Disparities - Consumer confidence\"", result, "data.structure.name.en");
 
-            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"name\":{\"en\":\"Beginning of period\"}}]}",
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
             VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
@@ -191,7 +191,7 @@ namespace SdmxDataParserTests
             // Format specific checks
             if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
             {
-                VerifyJObject("{\"id\":\"FREQ\",\"name\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"name\":{\"en\":\"annual\"}},{\"id\":\"Q\",\"name\":{\"en\":\"quarterly\"}}]}",
+                VerifyJObject("{\"id\":\"FREQ\",\"name\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
                 result, "data.structure.dimensions.observation[0]");
 
                 VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
