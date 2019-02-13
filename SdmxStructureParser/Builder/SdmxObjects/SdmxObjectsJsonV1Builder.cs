@@ -53,6 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
 
     /// <summary>
     ///     This is the Parser for Json V1 Structure message.
@@ -192,9 +193,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         mutable.Type = joAnnotation.Value<string>("type");
                     }
 
-                    if (joAnnotation["text"] != null)
+                    if (joAnnotation["texts"] != null)
                     {
-                        setLocalTexts((JObject)joAnnotation["text"], mutable.Text);
+                        setLocalTexts((JObject)joAnnotation["texts"], mutable.Text);
                     }
 
                     if (joAnnotation["links"] != null)
@@ -425,7 +426,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), core.agencyID, core.identifiable.Id, core.version);
+                        throw new MaintainableObjectException(th, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), core.agencyID, core.identifiable.Id, core.version);
                     }
                 }
             }
@@ -782,8 +783,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         {
             if (data != null && nameableObject != null)
             {
-                setLocalTexts((JObject)data["name"], nameableObject.Names);
-                setLocalTexts((JObject)data["description"], nameableObject.Descriptions);
+                setLocalTexts((JObject)data["names"], nameableObject.Names);
+
+                setLocalTexts((JObject)data["descriptions"], nameableObject.Descriptions);
 
                 this.ProcessAnnotations(data, nameableObject);
             }

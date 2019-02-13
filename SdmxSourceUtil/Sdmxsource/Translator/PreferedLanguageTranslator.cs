@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Translator
         /// <summary>
         /// Initializes a new instance of the <see cref="PreferedLanguageTranslator"/> class.
         /// </summary>
-        /// <param name="preferedLanguages">
+        /// <param name="preferredLanguages">
         /// The preferred languages.
         /// </param>
         /// <param name="availableLanguages">
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Translator
         /// <param name="defaultLanguage">
         /// The default language.
         /// </param>
-        public PreferedLanguageTranslator(IList<CultureInfo> preferedLanguages, IList<CultureInfo> availableLanguages, CultureInfo defaultLanguage)
+        public PreferedLanguageTranslator(IList<CultureInfo> preferredLanguages, IList<CultureInfo> availableLanguages, CultureInfo defaultLanguage)
         {
             if (defaultLanguage == null)
             {
@@ -66,7 +66,10 @@ namespace Org.Sdmxsource.Translator
             }
 
             this._defaultLanguage = defaultLanguage;
-            this.SelectedLanguage = this.GetSelectedLanguage(preferedLanguages, availableLanguages) ?? defaultLanguage;
+
+            this.PreferredLanguages = preferredLanguages != null ? new List<CultureInfo>(preferredLanguages).AsReadOnly() : null;
+
+            this.SelectedLanguage = this.GetSelectedLanguage(preferredLanguages, availableLanguages) ?? defaultLanguage;
         }
 
         /// <summary>
@@ -75,11 +78,43 @@ namespace Org.Sdmxsource.Translator
         public CultureInfo SelectedLanguage { get; private set; }
 
         /// <summary>
+        /// Gets the list of preferred languages proveded to the translator
+        /// </summary>
+        public IReadOnlyList<CultureInfo> PreferredLanguages { get; private set; }
+
+        public IReadOnlyList<string> UsedLanguages
+        {
+            get
+            {
+                return new List<string>() { SelectedLanguage.Name, DefaultLanguage.Name }.AsReadOnly();
+            }
+        }
+
+        /// <summary>
         /// Gets the default language.
         /// </summary>
         public CultureInfo DefaultLanguage
         {
-            get { return _defaultLanguage; }
+            get
+            {
+                return _defaultLanguage;
+            }
+        }
+
+        /// <summary>
+        /// Gets the list of used languages.
+        /// </summary>
+        public IEnumerable<string> SelectedLanguages {
+            get 
+            {
+                var selectedLanguages = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
+
+                selectedLanguages.Add(SelectedLanguage.Name);
+
+                selectedLanguages.Add(DefaultLanguage.Name);
+
+                return selectedLanguages;
+            }
         }
 
         /// <summary>
@@ -95,7 +130,7 @@ namespace Org.Sdmxsource.Translator
             }
 
             return textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this.SelectedLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase))
-                            ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
+                ?? textTypeWrapperList.FirstOrDefault(x => x.Locale.Equals(this._defaultLanguage.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>
@@ -119,10 +154,52 @@ namespace Org.Sdmxsource.Translator
 
                 //If label for default language is missing, select default language
                 if (selectedText.Equals(default(KeyValuePair<CultureInfo, string>)))
+                {
                     return default(KeyValuePair<string, string>);
+                }
             }
 
             return new KeyValuePair<string, string>(selectedText.Key.TwoLetterISOLanguageName, selectedText.Value);
+        }
+
+        public IList<KeyValuePair<string, string>> GetSelectedTextInPreferredLanguages(IDictionary<CultureInfo, string> translationDictionary, bool provideAtLeastOneItem = false)
+        {
+            var selectedText = GetSelectedText(translationDictionary);
+
+            if (selectedText.Equals(default(KeyValuePair<string, string>)))
+            {
+                if (provideAtLeastOneItem && translationDictionary.Any())
+                {
+                    var translationItem = translationDictionary.First();
+
+                    selectedText = new KeyValuePair<string, string>(translationItem.Key.Name, translationItem.Value);
+                }
+                else
+                {
+                    return new List<KeyValuePair<string, string>>();
+                }
+            }
+
+            return new[] { selectedText };
+        }
+
+        public IList<ITextTypeWrapper> GetSelectedTextInPreferredLanguages(IList<ITextTypeWrapper> textTypeWrapperList, bool provideAtLeastOneItem = false)
+        {
+            var selectedText = GetSelectedText(textTypeWrapperList);
+
+            if (selectedText == null)
+            {
+                if (provideAtLeastOneItem && textTypeWrapperList.Any())
+                {
+                    selectedText = textTypeWrapperList.First();
+                }
+                else
+                {
+                    return new List<ITextTypeWrapper>();
+                }
+            }
+
+            return new[] { selectedText };
         }
 
         /// <summary>
@@ -164,7 +241,7 @@ namespace Org.Sdmxsource.Translator
         /// <summary>
         /// Gets the selected language.
         /// </summary>
-        /// <param name="preferedLanguages">
+        /// <param name="preferredLanguages">
         /// The prefered languages.
         /// </param>
         /// <param name="availableLanguages">
@@ -173,14 +250,14 @@ namespace Org.Sdmxsource.Translator
         /// <returns>
         /// The selected language as a <see cref="CultureInfo"/>
         /// </returns>
-        private CultureInfo GetSelectedLanguage(IList<CultureInfo> preferedLanguages, IList<CultureInfo> availableLanguages)
+        private CultureInfo GetSelectedLanguage(IList<CultureInfo> preferredLanguages, IList<CultureInfo> availableLanguages)
         {
-            if (preferedLanguages == null || availableLanguages == null)
+            if (preferredLanguages == null || availableLanguages == null)
             {
                 return null;
             }
 
-            foreach (var language in preferedLanguages)
+            foreach (var language in preferredLanguages)
             {
                 var selectedLanguage = availableLanguages.FirstOrDefault(x => x.TwoLetterISOLanguageName.Equals(language.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase));
 

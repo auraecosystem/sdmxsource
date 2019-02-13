@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestJsonStructureWritingMessage.cs" company="EUROSTAT">
 //   Date Created : 2016-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -64,18 +64,14 @@ namespace SdmxStructureParserTests
         {
             ISdmxObjects objects = new SdmxObjectsImpl(new HeaderImpl("Test_case_NSI_WS", "OECD"));
 
-            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
                 new List<CultureInfo>()
                 {
                     CultureInfo.GetCultureInfo("it"),
                     CultureInfo.GetCultureInfo("fr"),
                     CultureInfo.GetCultureInfo("en")
                 },
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en")
-                },
+                objects,
                 CultureInfo.GetCultureInfo("en"));
 
             SdmxStructureJsonFormat sdmxStructureFormat = new SdmxStructureJsonFormat(SdmxStructureEnumType.Dataflow, System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.Json);

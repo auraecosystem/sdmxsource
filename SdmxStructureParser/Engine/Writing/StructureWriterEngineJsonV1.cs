@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using Api.Model.Objects.Codelist;
@@ -50,6 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Api.Model.Data;
     using Api.Model.Objects.MetadataStructure;
     using Api.Model.Objects.Registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
@@ -137,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _jsonGenerator.WriteStartObject(); // The container for the message
 
-            WriteDocumentHeader(sdmxObjects);
+            var header = WriteDocumentHeader(sdmxObjects);
 
             _log.Debug("{data}");
             _jsonGenerator.WriteObjectFieldStart("data");
@@ -194,7 +199,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
-
             if (sdmxObjects.ConceptSchemes.Count > 0)
             {
                 _log.Debug("{conceptSchemes}");
@@ -234,7 +238,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
-
             if (sdmxObjects.ContentConstraintObjects.Count > 0)
             {
                 _log.Debug("{contentConstraints}");
@@ -249,10 +252,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
-
-
             _log.Debug("{/data}");
+
             _jsonGenerator.WriteEndObject();
+
+            WriteMetaTag(sdmxObjects, header);
 
             _jsonGenerator.Flush();
             _jsonGenerator.Close();
@@ -340,7 +344,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
-            WriteITextTypeWrapper("text", annotation.Text);
+            WriteITextTypeWrapper("text", "texts", annotation.Text);
 
             _jsonGenerator.WriteEndObject();
         }
@@ -427,9 +431,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteStringField("id", contact.Id);
                 }
 
-                WriteITextTypeWrapper("name", contact.Name);
-                WriteITextTypeWrapper("department", contact.Departments);
-                WriteITextTypeWrapper("role", contact.Role);
+                WriteITextTypeWrapper("name", "names", contact.Name);
+                WriteITextTypeWrapper("department", "departments", contact.Departments);
+                WriteITextTypeWrapper("role", "roles", contact.Role);
                 WriteArray("email", contact.Email);
                 WriteArray("fax", contact.Fax);
                 WriteArray("telephone", contact.Telephone);
@@ -1357,31 +1361,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="beans">
         /// The Header to write.
         /// </param>
-        private void WriteDocumentHeader(ISdmxObjects beans)
+        private StructureHeaderType WriteDocumentHeader(ISdmxObjects beans)
         {
             //IHeader header = beans.Header;
 
             var headerType = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureHeaderType();
             Builder.XmlSerialization.Registry.Response.V21.V21Helper.SetHeader(headerType, beans);
 
-            //string id;
-            //DateTime prepared;
-            //bool isTest;
-            
-            //if (header != null)
-            //{
-                //id = header.Id;
-                //prepared = header.Prepared.GetValueOrDefault(DateTime.Now);
+            return headerType;
+        }
 
-                //// there is no option for null DateTime in C#
-                //isTest = header.Test;
-            //}
-            //else
-            //{
-            //    id = Guid.NewGuid().ToString();
-            //    prepared = DateTime.Now;
-            //    isTest = false;
-            //}
+        private void WriteMetaTag(ISdmxObjects beans, StructureHeaderType headerType)
+        {
             _log.Debug("{meta}");
 
             _jsonGenerator.WriteObjectFieldStart("meta");
@@ -1389,29 +1380,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             _jsonGenerator.WriteArrayFieldStart("content-languages");
 
-            _jsonGenerator.WriteString(_sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName);
-            
-            if (_sdmxStructureJsonFormat.Translator.DefaultLanguage.TwoLetterISOLanguageName != _sdmxStructureJsonFormat.Translator.SelectedLanguage.TwoLetterISOLanguageName)
+            foreach (var lang in _sdmxStructureJsonFormat.Translator.SelectedLanguages)
             {
-                _jsonGenerator.WriteString(_sdmxStructureJsonFormat.Translator.DefaultLanguage.TwoLetterISOLanguageName);
+                _jsonGenerator.WriteString(lang);
             }
+
             _jsonGenerator.WriteEndArray();
 
             _jsonGenerator.WriteStringField("id", headerType.ID);
             WriteDateProperty("prepared", DateTime.Parse(headerType.Prepared.ToString()));
             _jsonGenerator.WriteBooleanField("test", headerType.Test);
 
-            //todo: Check how to implement the header
-            //if (header != null)
-            //{
-            //    WriteITextTypeWrapper("name", headerType.Name);
-            //    WriteSender(header.Sender);
-            //    WriteReceivers(header.Receiver);
-            //}
+            WriteSender(new PartyCore(headerType.Sender));
+
+            WriteReceivers(headerType.Receiver.Select(r => (IParty) new PartyCore(r)).ToList());
 
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/meta}");
         }
+
+
+
 
         /// <summary>
         /// Write an Identifiable Object
@@ -1558,19 +1547,37 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// Write a list of TextTypeWrapper
         /// </summary>
         /// <param name="propertyName"></param>
+        /// <param name="arrayPropertyName"></param>
         /// <param name="textTypeWrapper"></param>
-        private void WriteITextTypeWrapper(string propertyName, IList<ITextTypeWrapper> textTypeWrapper)
+        /// <param name="provideAtLeastOneItem"></param>
+        private void WriteITextTypeWrapper(string propertyName, string arrayPropertyName, IList<ITextTypeWrapper> textTypeWrapper, bool provideAtLeastOneItem = false)
         {
-            if(textTypeWrapper!= null && propertyName != null && textTypeWrapper.Count > 0)
+            if(textTypeWrapper!= null && !string.IsNullOrWhiteSpace(propertyName) && !string.IsNullOrWhiteSpace(arrayPropertyName) && textTypeWrapper.Count > 0)
             {
-                ITextTypeWrapper text = _sdmxStructureJsonFormat.Translator.GetSelectedText(textTypeWrapper);
+                ITextTypeWrapper textBestLanguageMatch = _sdmxStructureJsonFormat.Translator.GetSelectedText(textTypeWrapper);
 
-                if (text != null)
+                var bestLanguageTranslation = textBestLanguageMatch == null ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
+
+                if (string.IsNullOrEmpty(bestLanguageTranslation))
                 {
-                    _jsonGenerator.WriteObjectFieldStart(propertyName);
-                    _jsonGenerator.WriteStringField(text.Locale, text.Value);
-                    _jsonGenerator.WriteEndObject();
+                    return;
                 }
+
+                _jsonGenerator.WriteStringField(propertyName, bestLanguageTranslation);
+
+                IList<ITextTypeWrapper> preferredTranslations = _sdmxStructureJsonFormat.Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
+
+                _jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
+
+                if (preferredTranslations != null && preferredTranslations.Count > 0)
+                {
+                    foreach (var localizedText in preferredTranslations)
+                    {
+                        _jsonGenerator.WriteStringField(localizedText.Locale, localizedText.Value);
+                    }
+                }
+
+                _jsonGenerator.WriteEndObject();
             }
         }
 
@@ -1582,8 +1589,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if(nameableObject !=null)
             {
-                WriteITextTypeWrapper("name", nameableObject.Names);
-                WriteITextTypeWrapper("description", nameableObject.Descriptions);
+                // Nameable objects expected to have name property, so at least one translation is request even if there are no translation for preferred languages.
+                WriteITextTypeWrapper("name", "names", nameableObject.Names, true);
+                WriteITextTypeWrapper("description", "descriptions", nameableObject.Descriptions);
             }
         }
 
@@ -1664,12 +1672,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (partyObject != null)
             {
-                if(partyObject.Id != null)
+                if(!string.IsNullOrEmpty(partyObject.Id))
                 {
                     _jsonGenerator.WriteStringField("id", partyObject.Id);
                 }
 
-                WriteITextTypeWrapper("name", partyObject.Name);
+                WriteITextTypeWrapper("name", "names", partyObject.Name);
 
                 if (ObjectUtil.ValidCollection(partyObject.Contacts) && partyObject.Contacts.Count > 0)
                 {
