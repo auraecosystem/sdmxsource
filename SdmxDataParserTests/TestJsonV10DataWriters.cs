@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -62,18 +63,17 @@ namespace SdmxDataParserTests
     [TestFixture]
     public class TestJsonV10DataWriters
     {
-        #region Public Methods and Operators
-
         /// <summary>
         /// 
         /// </summary>
-        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
-        [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
-        public void TestJsonV10DataWriterEngine(string dsdFile, string dataFile, string dimensionAtObservation)
+        [TestCaseSource("TestCases")]
+        public void TestJsonV10DataWriterEngine(string dsdFile, string dataFile, string dimensionAtObservation, Action<JObject> validate)
         {
-            DataType dataType = DataType.GetFromEnum(DataEnumType.Json10);
-            ISdmxObjects sdmxObjects = GetSdmxObjects(dsdFile);
-            IDataStructureObject dsd = sdmxObjects.DataStructures.First();
+            var dataType = DataType.GetFromEnum(DataEnumType.Json10);
+            var sdmxObjects = GetSdmxObjects(dsdFile);
+            var dsd = sdmxObjects.DataStructures.First();
+            var dataflow = sdmxObjects.Dataflows.First();
+            IHeader header = null;
 
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
@@ -104,6 +104,8 @@ namespace SdmxDataParserTests
             {
                 using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
                 {
+                    header = dataReaderEngine.Header;
+
                     using (Stream writer = File.Create(fileName))
                     {
                         using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
@@ -120,10 +122,10 @@ namespace SdmxDataParserTests
                                 dimensionAtObservation = dataReaderEngine.Header.Structures.First().DimensionAtObservation;
                             }
 
-                            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+                            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation);
                             IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
 
-                            dataWriter.StartDataset(null, dsd, datasetHeader, null);
+                            dataWriter.StartDataset(dataflow, dsd, datasetHeader, null);
 
                             //--
                             if (dataReaderEngine.MoveNextDataset())
@@ -163,11 +165,8 @@ namespace SdmxDataParserTests
                                             }
                                         }
                                     }
-
                                 }
                             }
-
-                            dataWriter.Close();
                         }
                     }
                 }
@@ -175,12 +174,48 @@ namespace SdmxDataParserTests
 
             JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
 
-            VerifyJsonResult(result);
+            Assert.IsNotNull(result.SelectToken("meta.id"));
+            Assert.IsNotNull(result.SelectToken("meta.schema"));
+            Assert.IsNotNull(result.SelectToken("meta.prepared").Value<DateTime>());
+            Assert.AreEqual(header.Test, result.SelectToken("meta.test").Value<bool>());
+            Assert.AreEqual(header.Sender.Id, result.SelectToken("meta.sender.id").Value<string>());
 
+            validate(result);
+        }
+
+        public static IEnumerable<TestCaseData> TestCases
+        {
+            get
+            {
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", 
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", 
+                    DatasetStructureReference.AllDimensions, 
+                    new Action<JObject>(ValidateFlat)
+                );
+
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml",
+                    null,
+                    new Action<JObject>(ValidateSeries)
+                );
+
+                yield return new TestCaseData(
+                    "tests/v21/TEST_ANN.xml",
+                    "tests/Data/TEST_ANN_generic_2.1.xml",
+                    DatasetStructureReference.AllDimensions,
+                    new Action<JObject>(ValidateAnnotationsFlat)
+                );
+            }
+        }
+
+        private static void ValidateFlat(JObject result)
+        {
             // Common checks
             VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
 
-            VerifyJObject("\"Households Economic Conditions and Disparities - Consumer confidence\"", result, "data.structure.name.en");
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name.en");
 
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
@@ -188,36 +223,90 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
-            // Format specific checks
-            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
-            {
-                VerifyJObject("{\"id\":\"FREQ\",\"name\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
+            // -------
+
+            VerifyJObject("{\"id\":\"FREQ\",\"name\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
-                    result, "data.structure.attributes.observation[8]");
+            VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
+                result, "data.structure.attributes.observation[8]");
 
-                VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
+            VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
 
-                VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[9].values[0].name");
-            }
-            else
-            {
-                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":{\"en\":\"2018-Q1\"}}]}",
-                result, "data.structure.dimensions.observation[0]");
-
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
-                    result, "data.structure.attributes.series[0]");
-
-                VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
-
-                VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[0].values[0].name");
-            }
+            VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[9].values[0].name");
         }
 
-        #endregion
+        private static void ValidateSeries(JObject result)
+        {
+            VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
 
-        #region Methods
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name.en");
+
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // -------
+
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":{\"en\":\"2018-Q1\"}}]}",
+                result, "data.structure.dimensions.observation[0]");
+
+            VerifyJObject("{\"id\":\"TITLE\",\"name\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":{\"en\":\"This is a sample TITLE\"}}]}",
+                result, "data.structure.attributes.series[0]");
+
+            VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+            VerifyJObject("{\"en\":\"2002\"}", result, "data.structure.dimensions.observation[0].values[0].name");
+        }
+
+        private static void ValidateAnnotationsFlat(JObject result)
+        {
+            var dimensions = result.SelectToken("data.structure.dimensions.observation") as JArray;
+            var attributes = result.SelectToken("data.structure.attributes.observation") as JArray;
+            var annotations = result.SelectToken("data.structure.annotations") as JArray;
+
+            Assert.IsNotNull(annotations);
+            Assert.IsNotNull(dimensions);
+            Assert.IsNotNull(attributes);
+
+            Assert.AreEqual(22, annotations.Count);
+            Assert.AreEqual(9, dimensions.Count);
+            Assert.AreEqual(3, attributes.Count);
+
+            // dataflow level annotations
+
+            var dfAnn = annotations.SelectToken("$[?(@.id == 'DF_ANNOTATION')]") as JObject;
+            var dataSetsAnnotations = result.SelectToken("data.dataSets[0].annotations") as JArray;
+
+            Assert.IsNotNull(dfAnn);
+            Assert.IsNotNull(dataSetsAnnotations);
+            Assert.AreEqual(1, dataSetsAnnotations.Count);
+            Assert.AreEqual(annotations.IndexOf(dfAnn), dataSetsAnnotations[0].Value<int>());
+
+            // component level, dimension annotations
+
+            var annRow = annotations.SelectToken("$[?(@.id == 'ANN_ROW')]") as JObject;
+            var dimAnn = annotations.SelectToken("$[?(@.id == 'DIM_ANN')]") as JObject;
+
+            Assert.IsNotNull(annRow);
+            Assert.IsNotNull(dimAnn);
+
+            Assert.AreEqual("LAYOUT_ROW", annRow["type"].Value<string>());
+            Assert.AreEqual("FULL_NAME", dimAnn["type"].Value<string>());
+
+            var dimensionRow = dimensions.SelectToken("$[?(@.id == 'DIMENSION_ROW')]") as JObject;
+
+            Assert.IsNotNull(dimensionRow);
+
+            var dimensionRowAnnotations = dimensionRow["annotations"] as JArray;
+
+            Assert.IsNotNull(dimensionRowAnnotations);
+            Assert.AreEqual(2, dimensionRowAnnotations.Count);
+            Assert.AreEqual(annotations.IndexOf(annRow), dimensionRowAnnotations[0].Value<int>());
+            Assert.AreEqual(annotations.IndexOf(dimAnn), dimensionRowAnnotations[1].Value<int>());
+        }
 
         /// <summary>
         /// Gets the SDMX objects.
@@ -237,22 +326,10 @@ namespace SdmxDataParserTests
             return objects;
         }
 
-        private static void VerifyJsonResult(JObject jObject)
-        {
-            Assert.IsNotNull(jObject.SelectToken("meta.id"));
-            Assert.IsNotNull(jObject.SelectToken("meta.schema"));
-            Assert.IsNotNull(jObject.SelectToken("meta.prepared").Value<DateTime>());
-            Assert.AreEqual(false, jObject.SelectToken("meta.test").Value<bool>());
-
-            VerifyJObject("\"ESTAT\"", jObject, "meta.sender.id");
-        }
-
         private static void VerifyJObject(string expected, JObject jObject, string path)
         {
             Assert.IsNotNull(jObject.SelectToken(path));
             Assert.AreEqual(expected, jObject.SelectToken(path).ToString(Newtonsoft.Json.Formatting.None));
         }
-
-        #endregion
     }
 }

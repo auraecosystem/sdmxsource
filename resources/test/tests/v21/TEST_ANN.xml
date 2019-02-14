@@ -1,0 +1,765 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.16.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF1</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2019-02-11T17:24:10.0770566+01:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="TEST_ANN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD:TEST_ANN(1.0)" agencyID="OECD" version="1.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation id="DF_ANNOTATION">
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Test of annotations</common:Name>
+        <common:Name xml:lang="fr">Test pour les annotationes</common:Name>
+        <structure:Structure>
+          <Ref id="DSD_ANN_TEST" version="1.0" agencyID="OECD" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+    <structure:Codelists>
+      <structure:Codelist id="CL_MOTHER_TONGUE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=KH_NIS:CL_MOTHER_TONGUE(1.0)" agencyID="KH_NIS" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Mother tongues</common:Name>
+        <structure:Code id="C" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).C">
+          <common:Name xml:lang="en">Chinese</common:Name>
+        </structure:Code>
+        <structure:Code id="K" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).K">
+          <common:Name xml:lang="en">Khmer</common:Name>
+        </structure:Code>
+        <structure:Code id="L" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).L">
+          <common:Name xml:lang="en">Lao</common:Name>
+        </structure:Code>
+        <structure:Code id="TH" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).TH">
+          <common:Name xml:lang="en">Thai</common:Name>
+        </structure:Code>
+        <structure:Code id="V" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).V">
+          <common:Name xml:lang="en">Vietnamese</common:Name>
+        </structure:Code>
+        <structure:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).M">
+          <common:Name xml:lang="en">Minority</common:Name>
+        </structure:Code>
+        <structure:Code id="O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0).O">
+          <common:Name xml:lang="en">Other</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_MOTHER_TONGUE(1.0)._T">
+          <common:Name xml:lang="en">Total</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=KH_NIS:CL_OBS_STATUS(1.0)" agencyID="KH_NIS" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Observation Status</common:Name>
+        <structure:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).A">
+          <common:Name xml:lang="en">Normal value</common:Name>
+          <common:Description xml:lang="en">To be used as default value if no value is provided or when no special coded qualification is assumed. Usually, it can be assumed that the source agency assigns sufficient confidence to the provided observation and/or the value is not expected to be drama</common:Description>
+        </structure:Code>
+        <structure:Code id="B" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).B">
+          <common:Name xml:lang="en">Time series break</common:Name>
+          <common:Description xml:lang="en">Observations are characterised as such when different content exists or a different methodology has been applied to this observation as compared with the preceding one (the one given for the previous period).</common:Description>
+        </structure:Code>
+        <structure:Code id="D" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).D">
+          <common:Name xml:lang="en">Definition differs</common:Name>
+          <common:Description xml:lang="en">Used to indicate slight deviations from the established methodology (footnote-type information); these divergences do not imply a break in time series.</common:Description>
+        </structure:Code>
+        <structure:Code id="E" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).E">
+          <common:Name xml:lang="en">Estimated value</common:Name>
+          <common:Description xml:lang="en">Observation obtained through an estimation methodology (e.g. to produce back-casts) or based on the use of a limited amount of data or ad hoc sampling and through additional calculations (e.g. to produce a value at an early stage of the production stage w</common:Description>
+        </structure:Code>
+        <structure:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).F">
+          <common:Name xml:lang="en">Forecast value</common:Name>
+          <common:Description xml:lang="en">Value deemed to assess the magnitude which a quantity will assume at some future point of time (as distinct from "estimated value" which attempts to assess the magnitude of an already existent quantity).</common:Description>
+        </structure:Code>
+        <structure:Code id="G" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).G">
+          <common:Name xml:lang="en">Experimental value</common:Name>
+          <common:Description xml:lang="en">Data collected on the basis of definitions or (alternative) collection methods under development. Data not of guaranteed quality as normally expected from provider.</common:Description>
+        </structure:Code>
+        <structure:Code id="H" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).H">
+          <common:Name xml:lang="en">Missing value; holiday or weekend</common:Name>
+          <common:Description xml:lang="en">Used in some daily data flows.</common:Description>
+        </structure:Code>
+        <structure:Code id="I" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).I">
+          <common:Name xml:lang="en">Imputed value (CCSA definition)</common:Name>
+          <common:Description xml:lang="en">Observation imputed by international organisations to replace or fill gaps in national data series, in line with the recommendations of the United Nations Committee for the Coordination of Statistical Activities (CCSA).</common:Description>
+        </structure:Code>
+        <structure:Code id="J" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).J">
+          <common:Name xml:lang="en">Derogation</common:Name>
+          <common:Description xml:lang="en">Clause in an agreement (e.g. legal act, gentlemen�s agreement) stating that some provisions in the agreement are not to be implemented by designated parties; these derogations may affect the observation or cause a missing value. In general, derogations ar</common:Description>
+        </structure:Code>
+        <structure:Code id="K" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).K">
+          <common:Name xml:lang="en">Data included in another category</common:Name>
+          <common:Description xml:lang="en">This code is used when data for a given category are missing and are included in another category, sub-total or total. Generally where code �K� is used there should be a corresponding code "W - Includes data from another category" assigned to the over-cov</common:Description>
+        </structure:Code>
+        <structure:Code id="L" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).L">
+          <common:Name xml:lang="en">Missing value; data exist but were not collected</common:Name>
+          <common:Description xml:lang="en">Used, for example, when some data are not reported/disseminated because they are below a certain threshold.</common:Description>
+        </structure:Code>
+        <structure:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).M">
+          <common:Name xml:lang="en">Missing value; data cannot exist</common:Name>
+          <common:Description xml:lang="en">Used to denote empty cells resulting from the impossibility to collect a statistical value (e.g. a particular education level or type of institution may be not applicable to a given country's education system).</common:Description>
+        </structure:Code>
+        <structure:Code id="N" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).N">
+          <common:Name xml:lang="en">Not significant</common:Name>
+          <common:Description xml:lang="en">Used to indicate a value which is not a "real" zero (e.g. a result of 0.0004 rounded to zero).</common:Description>
+        </structure:Code>
+        <structure:Code id="O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).O">
+          <common:Name xml:lang="en">Missing value</common:Name>
+          <common:Description xml:lang="en">This code is to be used when no breakdown is made between the reasons why data are missing. Data can be missing due to many reasons: data cannot exist, data exist but are not collected (e.g. because they are below a certain threshold or subject to a derog</common:Description>
+        </structure:Code>
+        <structure:Code id="P" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).P">
+          <common:Name xml:lang="en">Provisional value</common:Name>
+          <common:Description xml:lang="en">An observation is characterised as "provisional" when the source agency � while it bases its calculations on its standard production methodology � considers that the data, almost certainly, are expected to be revised.</common:Description>
+        </structure:Code>
+        <structure:Code id="Q" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).Q">
+          <common:Name xml:lang="en">Missing value; suppressed</common:Name>
+          <common:Description xml:lang="en">Used, for example, when data are suppressed due to statistical confidentiality considerations.</common:Description>
+        </structure:Code>
+        <structure:Code id="S" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).S">
+          <common:Name xml:lang="en">Strike and other special events</common:Name>
+          <common:Description xml:lang="en">Special circumstances (e.g. strike) affecting the observation or causing a missing value.</common:Description>
+        </structure:Code>
+        <structure:Code id="U" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).U">
+          <common:Name xml:lang="en">Low reliability</common:Name>
+          <common:Description xml:lang="en">This indicates existing observations, but for which the user should also be aware of the low quality assigned.</common:Description>
+        </structure:Code>
+        <structure:Code id="V" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).V">
+          <common:Name xml:lang="en">Unvalidated value</common:Name>
+          <common:Description xml:lang="en">Observation as received from the respondent without further evaluation of data quality.</common:Description>
+        </structure:Code>
+        <structure:Code id="W" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=KH_NIS:CL_OBS_STATUS(1.0).W">
+          <common:Name xml:lang="en">Includes data from another category</common:Name>
+          <common:Description xml:lang="en">This code is used when data include another category, or go beyond the scope of the data collection and are therefore over-covered. Generally, where code "W" is used there should be a corresponding code "K - Data included in another category" assigned to</common:Description>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_EDU_LEVEL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_EDU_LEVEL(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Education level</common:Name>
+        <structure:Code id="PRE_PRIMARY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).PRE_PRIMARY">
+          <common:Name xml:lang="en">Pre-primary</common:Name>
+        </structure:Code>
+        <structure:Code id="PRIMARY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).PRIMARY">
+          <common:Name xml:lang="en">Primary</common:Name>
+        </structure:Code>
+        <structure:Code id="SECONDARY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).SECONDARY">
+          <common:Name xml:lang="en">Secondary</common:Name>
+        </structure:Code>
+        <structure:Code id="LOWER_SEC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).LOWER_SEC">
+          <common:Name xml:lang="en">Lower secondary</common:Name>
+        </structure:Code>
+        <structure:Code id="UPPER_SEC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).UPPER_SEC">
+          <common:Name xml:lang="en">Upper secondary</common:Name>
+        </structure:Code>
+        <structure:Code id="TERTIARY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0).TERTIARY">
+          <common:Name xml:lang="en">Tertiary</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_EDU_LEVEL(1.0)._T">
+          <common:Name xml:lang="en">Total</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_GRADE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_GRADE(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Grade</common:Name>
+        <structure:Code id="GR1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR1">
+          <common:Name xml:lang="en">Grade 1</common:Name>
+        </structure:Code>
+        <structure:Code id="GR2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR2">
+          <common:Name xml:lang="en">Grade 2</common:Name>
+        </structure:Code>
+        <structure:Code id="GR3" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR3">
+          <common:Name xml:lang="en">Grade 3</common:Name>
+        </structure:Code>
+        <structure:Code id="GR4" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR4">
+          <common:Name xml:lang="en">Grade 4</common:Name>
+        </structure:Code>
+        <structure:Code id="GR5" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR5">
+          <common:Name xml:lang="en">Grade 5</common:Name>
+        </structure:Code>
+        <structure:Code id="GR6" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR6">
+          <common:Name xml:lang="en">Grade 6</common:Name>
+        </structure:Code>
+        <structure:Code id="GR7" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR7">
+          <common:Name xml:lang="en">Grade 7</common:Name>
+        </structure:Code>
+        <structure:Code id="GR8" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR8">
+          <common:Name xml:lang="en">Grade 8</common:Name>
+        </structure:Code>
+        <structure:Code id="GR9" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR9">
+          <common:Name xml:lang="en">Grade 9</common:Name>
+        </structure:Code>
+        <structure:Code id="GR10" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR10">
+          <common:Name xml:lang="en">Grade 10</common:Name>
+        </structure:Code>
+        <structure:Code id="GR11" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR11">
+          <common:Name xml:lang="en">Grade 11</common:Name>
+        </structure:Code>
+        <structure:Code id="GR12" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0).GR12">
+          <common:Name xml:lang="en">Grade 12</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_GRADE(1.0)._T">
+          <common:Name xml:lang="en">Total</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_PROVINCES" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_PROVINCES(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Provinces of Cambodia</common:Name>
+        <structure:Code id="ASIKHM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM">
+          <common:Name xml:lang="en">Cambodia</common:Name>
+        </structure:Code>
+        <structure:Code id="ASIKHM001" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM001">
+          <common:Name xml:lang="en">Banteay Meanchey</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM002" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM002">
+          <common:Name xml:lang="en">Battambang</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM003" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM003">
+          <common:Name xml:lang="en">Kampong Cham</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM004" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM004">
+          <common:Name xml:lang="en">Kampong Chhnang</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM005" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM005">
+          <common:Name xml:lang="en">Kampong Speu</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM006" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM006">
+          <common:Name xml:lang="en">Kampong Thom</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM007" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM007">
+          <common:Name xml:lang="en">Kampot</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM008" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM008">
+          <common:Name xml:lang="en">Kandal</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM009" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM009">
+          <common:Name xml:lang="en">Koh Kong</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM010" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM010">
+          <common:Name xml:lang="en">Kratie</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM011" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM011">
+          <common:Name xml:lang="en">Mondul Kiri</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM012" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM012">
+          <common:Name xml:lang="en">Phnom Penh</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM013" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM013">
+          <common:Name xml:lang="en">Preah Vihear</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM014" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM014">
+          <common:Name xml:lang="en">Prey Veng</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM015" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM015">
+          <common:Name xml:lang="en">Pursat</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM016" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM016">
+          <common:Name xml:lang="en">Ratanak Kiri</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM017" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM017">
+          <common:Name xml:lang="en">Siem Reap</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM018" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM018">
+          <common:Name xml:lang="en">Preah Sihanouk</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM019" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM019">
+          <common:Name xml:lang="en">Stung Treng</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM020" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM020">
+          <common:Name xml:lang="en">Svay Rieng</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM021" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM021">
+          <common:Name xml:lang="en">Takeo</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM022" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM022">
+          <common:Name xml:lang="en">Otdar Meanchey</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM023" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM023">
+          <common:Name xml:lang="en">Kep</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM024" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM024">
+          <common:Name xml:lang="en">Pailin</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="ASIKHM025" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_PROVINCES(1.0).ASIKHM025">
+          <common:Name xml:lang="en">Tboung Khmum</common:Name>
+          <structure:Parent>
+            <Ref id="ASIKHM" />
+          </structure:Parent>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_RELIGION" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_RELIGION(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Religions</common:Name>
+        <structure:Code id="B" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_RELIGION(1.0).B">
+          <common:Name xml:lang="en">Buddhism</common:Name>
+        </structure:Code>
+        <structure:Code id="C" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_RELIGION(1.0).C">
+          <common:Name xml:lang="en">Christianity</common:Name>
+        </structure:Code>
+        <structure:Code id="I" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_RELIGION(1.0).I">
+          <common:Name xml:lang="en">Islam</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_RELIGION(1.0)._T">
+          <common:Name xml:lang="en">Total</common:Name>
+        </structure:Code>
+        <structure:Code id="O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_RELIGION(1.0).O">
+          <common:Name xml:lang="en">Other</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_SECTOR_GDP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_SECTOR_GDP(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">List of sectors</common:Name>
+        <structure:Code id="AGRI" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SECTOR_GDP(1.0).AGRI">
+          <common:Name xml:lang="en">Agriculture</common:Name>
+        </structure:Code>
+        <structure:Code id="IND" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SECTOR_GDP(1.0).IND">
+          <common:Name xml:lang="en">Industry</common:Name>
+        </structure:Code>
+        <structure:Code id="SERV" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SECTOR_GDP(1.0).SERV">
+          <common:Name xml:lang="en">Service</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_SEX" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MA_545:CL_SEX(1.0)" agencyID="MA_545" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Sex</common:Name>
+        <structure:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SEX(1.0).F">
+          <common:Name xml:lang="en">Female</common:Name>
+        </structure:Code>
+        <structure:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SEX(1.0).M">
+          <common:Name xml:lang="en">Male</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=MA_545:CL_SEX(1.0)._T">
+          <common:Name xml:lang="en">Total</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_ORDERED_LIST" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_ORDERED_LIST(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Codelist with annotations to define explicit order</common:Name>
+        <structure:Code id="AAA" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).AAA">
+          <common:Annotations>
+            <common:Annotation id="AN_AAA">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">5</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">1</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Aaa</common:Name>
+          <common:Name xml:lang="fr">Aaa</common:Name>
+        </structure:Code>
+        <structure:Code id="BBB" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).BBB">
+          <common:Annotations>
+            <common:Annotation id="ANN_B">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">4</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">2</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Bbb</common:Name>
+          <common:Name xml:lang="fr">Bbb</common:Name>
+        </structure:Code>
+        <structure:Code id="CCC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).CCC">
+          <common:Annotations>
+            <common:Annotation id="ANN_C">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">3</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">3</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Ccc</common:Name>
+          <common:Name xml:lang="fr">Ccc</common:Name>
+        </structure:Code>
+        <structure:Code id="DDD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).DDD">
+          <common:Annotations>
+            <common:Annotation id="ANN_D">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">3</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">4</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Ddd</common:Name>
+          <common:Name xml:lang="fr">Ddd</common:Name>
+        </structure:Code>
+        <structure:Code id="EEE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).EEE">
+          <common:Annotations>
+            <common:Annotation id="ANN_E">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">2</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">5</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Eee</common:Name>
+          <common:Name xml:lang="fr">Eee</common:Name>
+        </structure:Code>
+        <structure:Code id="FFF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).FFF">
+          <common:Annotations>
+            <common:Annotation id="ANN_F">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="fr">6</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fff</common:Name>
+          <common:Name xml:lang="fr">Fff</common:Name>
+        </structure:Code>
+        <structure:Code id="GGG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).GGG">
+          <common:Annotations>
+            <common:Annotation id="ANN_G">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">1</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">7</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Ggg</common:Name>
+          <common:Name xml:lang="fr">Ggg</common:Name>
+        </structure:Code>
+        <structure:Code id="HHH" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).HHH">
+          <common:Annotations>
+            <common:Annotation id="ANN_H">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="fr">8</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Hhh</common:Name>
+          <common:Name xml:lang="fr">Hhh</common:Name>
+        </structure:Code>
+        <structure:Code id="III" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).III">
+          <common:Annotations>
+            <common:Annotation id="ANN_I">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="fr">9</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Iii</common:Name>
+          <common:Name xml:lang="fr">Iii</common:Name>
+        </structure:Code>
+        <structure:Code id="JJJ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_ORDERED_LIST(1.0).JJJ">
+          <common:Annotations>
+            <common:Annotation id="ANN_J">
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Jjj</common:Name>
+          <common:Name xml:lang="fr">Jjj</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+    </structure:Codelists>
+    <structure:Concepts>
+      <structure:ConceptScheme id="CS_ANN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=OECD:CS_ANN(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">Concept scheme to test annotations</common:Name>
+        <structure:Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).OBS_VALUE">
+          <common:Name xml:lang="en">Observation value</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).TIME_PERIOD">
+          <common:Name xml:lang="en">Time period</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_ROW" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_ROW">
+          <common:Annotations>
+            <common:Annotation id="DIM_ANN">
+              <common:AnnotationType>FULL_NAME</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">Dimension to be shown in row section - full description</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Dimension to be shown in row section</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_COLUMN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_COLUMN">
+          <common:Name xml:lang="en">Dimension to be shown in columns</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_SECTION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_SECTION">
+          <common:Name xml:lang="en">Dimension to be shown in section</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_HIDDEN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_HIDDEN">
+          <common:Name xml:lang="en">Hidden dimension</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_COLUMN2" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_COLUMN2">
+          <common:Name xml:lang="en">Dimension to be shown in column 2</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_SECTION2" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_SECTION2">
+          <common:Name xml:lang="en">Dimension to be shown in section 2</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_SECTION3" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_SECTION3">
+          <common:Name xml:lang="en">Dimension to be shown in section 3</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).OBS_STATUS">
+          <common:Annotations>
+            <common:Annotation id="ATTR_ANN">
+              <common:AnnotationType>FULL_NAME</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">Observation status full description</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Observation status</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).TIME_FORMAT">
+          <common:Name xml:lang="en">Time format</common:Name>
+        </structure:Concept>
+        <structure:Concept id="PREF_SCALE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).PREF_SCALE">
+          <common:Name xml:lang="en">Preferred scale</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DECIMALS">
+          <common:Name xml:lang="en">Decimals</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DIMENSION_HIDDEN2" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD:CS_ANN(1.0).DIMENSION_HIDDEN2">
+          <common:Name xml:lang="en">Hidden dimension 2</common:Name>
+        </structure:Concept>
+      </structure:ConceptScheme>
+    </structure:Concepts>
+    <structure:DataStructures>
+      <structure:DataStructure id="DSD_ANN_TEST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=OECD:DSD_ANN_TEST(1.0)" agencyID="OECD" version="1.0" isFinal="true">
+        <common:Name xml:lang="en">DSD for tests of annotations</common:Name>
+        <common:Name xml:lang="fr">DSD pour les tests d'annotation</common:Name>
+        <structure:DataStructureComponents>
+          <structure:DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=OECD:DSD_ANN_TEST(1.0).DimensionDescriptor">
+            <structure:Dimension id="DIMENSION_ROW" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_ROW" position="1">
+              <common:Annotations>
+                <common:Annotation id="ANN_ROW">
+                  <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_ROW" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_ORDERED_LIST" version="1.0" agencyID="OECD" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_COLUMN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_COLUMN" position="2">
+              <common:Annotations>
+                <common:Annotation id="ANN_COL1">
+                  <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_COLUMN" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_EDU_LEVEL" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_SECTION" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_SECTION" position="3">
+              <common:Annotations>
+                <common:Annotation id="ANN_SEC1">
+                  <common:AnnotationType>LAYOUT_ROW_SECTION</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_SECTION" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_SEX" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_HIDDEN" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_HIDDEN" position="4">
+              <common:Annotations>
+                <common:Annotation id="ANN_HD1">
+                  <common:AnnotationType>NOT_DISPLAYED</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_HIDDEN" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_RELIGION" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_COLUMN2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_COLUMN2" position="5">
+              <common:Annotations>
+                <common:Annotation id="ANN_COL2">
+                  <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_COLUMN2" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_GRADE" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_SECTION2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_SECTION2" position="6">
+              <common:Annotations>
+                <common:Annotation id="ANN_SEC2">
+                  <common:AnnotationType>LAYOUT_ROW_SECTION</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_SECTION2" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_MOTHER_TONGUE" version="1.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_SECTION3" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_SECTION3" position="7">
+              <common:Annotations>
+                <common:Annotation id="ANN_SEC3">
+                  <common:AnnotationType>LAYOUT_ROW_SECTION</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_SECTION3" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_PROVINCES" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="DIMENSION_HIDDEN2" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD:DSD_ANN_TEST(1.0).DIMENSION_HIDDEN2" position="8">
+              <common:Annotations>
+                <common:Annotation id="ANN_HD2">
+                  <common:AnnotationType>NOT_DISPLAYED</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="DIMENSION_HIDDEN2" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_SECTOR_GDP" version="1.0" agencyID="MA_545" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:TimeDimension id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=OECD:DSD_ANN_TEST(1.0).TIME_PERIOD" position="9">
+              <common:Annotations>
+                <common:Annotation id="ANN_ROW2">
+                  <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+                </common:Annotation>
+              </common:Annotations>
+              <structure:ConceptIdentity>
+                <Ref id="TIME_PERIOD" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="ObservationalTimePeriod" />
+              </structure:LocalRepresentation>
+            </structure:TimeDimension>
+          </structure:DimensionList>
+          <structure:AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=OECD:DSD_ANN_TEST(1.0).AttributeDescriptor">
+            <structure:Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:DSD_ANN_TEST(1.0).OBS_STATUS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_STATUS" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_OBS_STATUS" version="1.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:DSD_ANN_TEST(1.0).DECIMALS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="DECIMALS" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="PREF_SCALE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD:DSD_ANN_TEST(1.0).PREF_SCALE" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="PREF_SCALE" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+          </structure:AttributeList>
+          <structure:MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=OECD:DSD_ANN_TEST(1.0).MeasureDescriptor">
+            <structure:PrimaryMeasure id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=OECD:DSD_ANN_TEST(1.0).OBS_VALUE">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_VALUE" maintainableParentID="CS_ANN" maintainableParentVersion="1.0" agencyID="OECD" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+            </structure:PrimaryMeasure>
+          </structure:MeasureList>
+        </structure:DataStructureComponents>
+      </structure:DataStructure>
+    </structure:DataStructures>
+  </message:Structures>
+</message:Structure>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestJsonStructureWritingMessage.cs" company="EUROSTAT">
 //   Date Created : 2016-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+
 namespace SdmxStructureParserTests
 {
     using System.Collections.Generic;
@@ -31,26 +34,14 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Translator;
-    using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Extension;
 
@@ -89,19 +80,19 @@ namespace SdmxStructureParserTests
         [TestCase("tests/AgencySchemes.xml")]
         [TestCase("tests/CategorySchemesWithAllRefs.xml")]
         [TestCase("tests/CodeListsWithRef.xml")]
-        [TestCase("tests/v21/DataStructure-IMF.BOP(1.4).xml")]
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/CS_HIERARCHY+OECD+1.0.xml")]
         [TestCase("tests/codelist_ECB_CL_CURRENCY.xml")]
         [TestCase("tests/ESTAT_DSD.xml")]
         [TestCase("tests/DSD_withConstraints.xml")]
         [TestCase("tests/Constraints.xml")]
+        [TestCase("tests/v21/TEST_ANN.xml")]
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
-            var sdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
+            var sourceSdmxObjects = new FileInfo(file).GetSdmxObjects(this._parsingManager);
 
-            sdmxObjects.Header.Sender = BuildSender();
+            sourceSdmxObjects.Header.Sender = BuildSender();
 
             var preferedLanguageTranslator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
@@ -120,24 +111,32 @@ namespace SdmxStructureParserTests
             SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
             
             var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.json", file);
-            if (File.Exists(outputFileName))
-                File.Delete(outputFileName);
 
             IStructureWriterManager jsonStructureWritingManager = new StructureWriterManager(new SdmxJsonStructureWriterFactory());
 
             //Write result to Json file
-            using (FileStream stream = File.Create(outputFileName))
+            using (FileStream stream = new FileStream(outputFileName, FileMode.Create, FileAccess.Write, FileShare.Read))
             {
-                jsonStructureWritingManager.WriteStructures(sdmxObjects, sdmxStructureJsonFormat, stream);
+                jsonStructureWritingManager.WriteStructures(sourceSdmxObjects, sdmxStructureJsonFormat, stream);
             }
             
             //Get the sdmx objects from the newly created JSON file
             var jsonResultobjects = new FileInfo(outputFileName).GetSdmxObjects(this._parsingManager);
-            
-            //Test if the newly created SDMX-JSON objects has same number of objects as the first SDMX-ML source objects
-            //TODO: this fails because the SDMXObjectJsonV1Builder doesn't return Constraints
-            //Assert.AreEqual(sdmxObjects.GetAllMaintainables().Count, jsonResultobjects.GetAllMaintainables().Count);
-            
+
+            // dataflows
+
+            Assert.AreEqual(sourceSdmxObjects.Dataflows.Count, jsonResultobjects.Dataflows.Count);
+
+            foreach(var sourceDataflow in sourceSdmxObjects.Dataflows)
+            {
+                var jsonDataflow = jsonResultobjects.Dataflows.FirstOrDefault(x => x.Id == sourceDataflow.Id);
+
+                Assert.IsNotNull(jsonDataflow);
+
+                // currently json writes only 1 language so includeFinalProperties=false to ignore it.
+
+                Assert.IsTrue(sourceDataflow.DeepEquals(jsonDataflow, false), jsonDataflow.AsReference.MaintainableReference.ToString());
+            }
         }
     }
 }
