@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             this.JsonGenerator.WriteObjectFieldStart("data");
             base.StartDataset(dataflow, dsd, header, null);
-            this.WriteJsonDataSet(header, annotations ?? dataflow?.Annotations);
+            this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
         }
 
         /// <summary>
@@ -583,11 +583,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteEndArray();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="datasetHeader"></param>
-        /// <param name="annotations"></param>
+
         private void WriteJsonDataSet(IDatasetHeader datasetHeader, IList<IAnnotation> annotations)
         {
             _log.Debug("[dataSets]");
@@ -638,6 +634,36 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[/annotations]");
                 this.JsonGenerator.WriteEndArray();
             }
+        }
+
+        private IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
+        {
+            if (!ObjectUtil.ValidCollection(dataflowAnnotations))
+                return dsdAnnotations;
+
+            if (!ObjectUtil.ValidCollection(dsdAnnotations))
+                return dataflowAnnotations;
+
+            var typeHash = new HashSet<string>();
+            var result = new List<IAnnotation>();
+
+            foreach (var ann in dataflowAnnotations)
+            {
+                if (!string.IsNullOrEmpty(ann.Type))
+                    typeHash.Add(ann.Type);
+
+                result.Add(ann);
+            }
+
+            foreach (var ann in dsdAnnotations)
+            {
+                if(!string.IsNullOrEmpty(ann.Type) && typeHash.Contains(ann.Type))
+                    continue;
+
+                result.Add(ann);
+            }
+
+            return result;
         }
     }
 }

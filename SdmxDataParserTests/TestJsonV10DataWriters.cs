@@ -125,7 +125,7 @@ namespace SdmxDataParserTests
                             IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation);
                             IDatasetHeader datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
 
-                            dataWriter.StartDataset(dataflow, dsd, datasetHeader, null);
+                            dataWriter.StartDataset(dataflow, dsd, datasetHeader);
 
                             //--
                             if (dataReaderEngine.MoveNextDataset())
