@@ -5,6 +5,8 @@
 ## Details v1.15.0
 
 1. SDMX-JSON writer improvements from OECD
+   1. Annotations added at all levels to json data & structure messages according to spec [https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md](https://github.com/sdmx-twg/sdmx-json/blob/master/data-message/docs/1-sdmx-json-field-guide.md)
+   1. Dataflow & DSD annotations are merged in json data message, if the annotation with the same type present then lower level takes priority.
 
 ## Tickets v1.15.0
 
