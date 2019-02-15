@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.15.0 (2019-02-15)
+
+## Details v1.15.0
+
+1. SDMX-JSON writer improvements from OECD
+
+## Tickets v1.15.0
+
+The following new features added:
+
+- SDMXRI-907: Add order property and annotations to component value object in json writer.
+
 ## sdmxsource.net v1.14.1 (2019-02-07)
 
 ## Details v1.14.1
