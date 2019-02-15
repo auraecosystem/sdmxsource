@@ -777,6 +777,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 //todo: What about HasCodedRepresentation ??
                 WriteRepresentation("localRepresentation", component.Representation);
+                WriteAnnotations(component.Annotations);
             }
         }
 

@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v6.16.0-->
+<message:GenericData xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <message:Header>
+    <message:ID>IREF279a6edc992c46b384c8a9c1006d2be6</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2019-02-11T17:26:51</message:Prepared>
+    <message:Sender id=".Stat v8" />
+    <message:Structure structureID="OECD_DSD_ANN_TEST_1_0" dimensionAtObservation="TIME_PERIOD">
+      <common:Structure>
+        <Ref agencyID="OECD" id="DSD_ANN_TEST" version="1.0" />
+      </common:Structure>
+    </message:Structure>
+    <message:DataSetAction>Information</message:DataSetAction>
+  </message:Header>
+  <message:DataSet action="Information" structureRef="OECD_DSD_ANN_TEST_1_0">
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="AAA" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRE_PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="C" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="34.533" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="AAA" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="_T" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="488" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="AAA" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="C" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="636.045" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="BBB" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="C" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="2354.4" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="BBB" />
+        <generic:Value id="DIMENSION_COLUMN" value="SECONDARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="C" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="47457.78" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="BBB" />
+        <generic:Value id="DIMENSION_COLUMN" value="LOWER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="C" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="4747" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="CCC" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="L" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="4747" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="CCC" />
+        <generic:Value id="DIMENSION_COLUMN" value="SECONDARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="V" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="3636" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="CCC" />
+        <generic:Value id="DIMENSION_COLUMN" value="LOWER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="K" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="47647" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="CCC" />
+        <generic:Value id="DIMENSION_COLUMN" value="UPPER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="M" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="5234" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="DDD" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRE_PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="_T" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="4785" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="DDD" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="K" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="246" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="DDD" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="V" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="36477" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="DDD" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="TH" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="87" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="EEE" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="TH" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="3577" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="EEE" />
+        <generic:Value id="DIMENSION_COLUMN" value="UPPER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="K" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="4747" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="EEE" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="TH" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="5758" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="EEE" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR10" />
+        <generic:Value id="DIMENSION_SECTION2" value="L" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="36" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="FFF" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="L" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="3566" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="GGG" />
+        <generic:Value id="DIMENSION_COLUMN" value="UPPER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="_T" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="585684" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="GGG" />
+        <generic:Value id="DIMENSION_COLUMN" value="TERTIARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="M" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="IND" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="747" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="HHH" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="_T" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="M" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="SERV" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="3536" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="HHH" />
+        <generic:Value id="DIMENSION_COLUMN" value="SECONDARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="O" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="_T" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2018" />
+        <generic:ObsValue value="475" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="III" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRE_PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="L" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2016" />
+        <generic:ObsValue value="356" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="III" />
+        <generic:Value id="DIMENSION_COLUMN" value="PRE_PRIMARY" />
+        <generic:Value id="DIMENSION_SECTION" value="M" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR11" />
+        <generic:Value id="DIMENSION_SECTION2" value="V" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2017" />
+        <generic:ObsValue value="4747" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+    <generic:Series>
+      <generic:SeriesKey>
+        <generic:Value id="DIMENSION_ROW" value="JJJ" />
+        <generic:Value id="DIMENSION_COLUMN" value="LOWER_SEC" />
+        <generic:Value id="DIMENSION_SECTION" value="F" />
+        <generic:Value id="DIMENSION_HIDDEN" value="_T" />
+        <generic:Value id="DIMENSION_COLUMN2" value="GR12" />
+        <generic:Value id="DIMENSION_SECTION2" value="TH" />
+        <generic:Value id="DIMENSION_SECTION3" value="ASIKHM" />
+        <generic:Value id="DIMENSION_HIDDEN2" value="AGRI" />
+      </generic:SeriesKey>
+      <generic:Obs>
+        <generic:ObsDimension id="TIME_PERIOD" value="2015" />
+        <generic:ObsValue value="36377" />
+        <generic:Attributes>
+          <generic:Value id="OBS_STATUS" value="A" />
+          <generic:Value id="DECIMALS" value="2" />
+          <generic:Value id="PREF_SCALE" value="2" />
+        </generic:Attributes>
+      </generic:Obs>
+    </generic:Series>
+  </message:DataSet>
+</message:GenericData>

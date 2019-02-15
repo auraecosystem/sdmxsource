@@ -127,8 +127,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             this.JsonGenerator.WriteObjectFieldStart("data");
-            base.StartDataset(dataflow, dsd, header, annotations);
-            this.WriteJsonDataSet(header, annotations);
+            base.StartDataset(dataflow, dsd, header, null);
+            this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
         }
 
         /// <summary>
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         this.JsonGenerator.WriteNumberField("order", code.Item2);
                         WriteLocalizedText("name", code.Item1.Names);
 
-                        if (code.Item1.Annotations!=null && code.Item1.Annotations.Any())
+                        if (ObjectUtil.ValidCollection(code.Item1.Annotations))
                         {
                             this.JsonGenerator.WriteArrayFieldStart("annotations");
                             this.WriteAnnotationReferences(code.Item1.Annotations);
@@ -274,6 +274,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("[/values]");
             this.JsonGenerator.WriteEndArray();
+
+            // Component annotations
+
+            if (component.HasAnnotations() || component.Concept.HasAnnotations())
+            {
+                this.JsonGenerator.WriteArrayFieldStart("annotations");
+
+                if(component.HasAnnotations())
+                    this.WriteAnnotationReferences(component.BuiltFrom.Annotations);
+
+                if (component.Concept.HasAnnotations())
+                    this.WriteAnnotationReferences(component.Concept.BuiltFrom.Annotations);
+
+                this.JsonGenerator.WriteEndArray();
+            }
 
             _log.Debug("{/}");
             this.JsonGenerator.WriteEndObject();
@@ -568,24 +583,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteEndArray();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="datasetHeader"></param>
-        /// <param name="annotations"></param>
-        private void WriteJsonDataSet(IDatasetHeader datasetHeader, IAnnotation[] annotations)
+
+        private void WriteJsonDataSet(IDatasetHeader datasetHeader, IList<IAnnotation> annotations)
         {
             _log.Debug("[dataSets]");
             this.JsonGenerator.WriteArrayFieldStart("dataSets");
 
             _log.Debug("{}");
             this.JsonGenerator.WriteStartObject();
-            DatasetAction action = DatasetActionEnumType.Information;
+            this.JsonGenerator.WriteStringField("action", (datasetHeader?.Action ?? DatasetActionEnumType.Information).Action);
 
             if (datasetHeader != null)
             {
-                action = datasetHeader.Action;
-
                 if (datasetHeader.ReportingBeginDate != default(DateTime))
                 {
                     this.JsonGenerator.WriteStringField("reportingBegin", DateUtil.FormatDate(datasetHeader.ReportingBeginDate));
@@ -617,9 +626,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
             }
 
-            this.JsonGenerator.WriteStringField("action", action.Action);
-
-            if (annotations != null)
+            if (ObjectUtil.ValidCollection(annotations))
             {
                 _log.Debug("[annotations]");
                 this.JsonGenerator.WriteArrayFieldStart("annotations");
@@ -627,6 +634,36 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[/annotations]");
                 this.JsonGenerator.WriteEndArray();
             }
+        }
+
+        private IList<IAnnotation> MergeStructureAnnotations(IList<IAnnotation> dataflowAnnotations, IList<IAnnotation> dsdAnnotations)
+        {
+            if (!ObjectUtil.ValidCollection(dataflowAnnotations))
+                return dsdAnnotations;
+
+            if (!ObjectUtil.ValidCollection(dsdAnnotations))
+                return dataflowAnnotations;
+
+            var typeHash = new HashSet<string>();
+            var result = new List<IAnnotation>();
+
+            foreach (var ann in dataflowAnnotations)
+            {
+                if (!string.IsNullOrEmpty(ann.Type))
+                    typeHash.Add(ann.Type);
+
+                result.Add(ann);
+            }
+
+            foreach (var ann in dsdAnnotations)
+            {
+                if(!string.IsNullOrEmpty(ann.Type) && typeHash.Contains(ann.Type))
+                    continue;
+
+                result.Add(ann);
+            }
+
+            return result;
         }
     }
 }
