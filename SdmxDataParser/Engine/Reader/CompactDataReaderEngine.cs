@@ -584,10 +584,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             if (currentDsd.TimeDimension == null)
             {
-                throw new SdmxNotImplementedException(string.Format(CultureInfo.InvariantCulture, "The DSD: {0} has no time dimension. This is unsupported!", currentDsd.Id));
+                if (!IsTwoPointOne)
+                {
+                    // CompactData with no TimeDimension is no possible,
+                    //throw new SdmxNotImplementedException("The DSD: " + dsd.getId() + " has no time dimension. This is unsupported!");
+                    throw new SdmxSemmanticException(ExceptionCode.DsdMissingTimeDimension, currentDsd.Id);
+                }
+            }
+            else
+            {
+                this._timeConcept = currentDsd.TimeDimension.Id;
             }
 
-            this._timeConcept = currentDsd.TimeDimension.Id;
 
             foreach (var dsdGroup in currentDsd.Groups)
             {
