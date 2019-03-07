@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>SDMXRI930</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2018-11-14T14:43:04.554Z</mes:Prepared>
+    <mes:Sender id="DSW"/>
+    <mes:Receiver id="unknown"/>
+  </mes:Header>
+  <mes:Structures>
+    <str:OrganisationSchemes>
+      <str:DataProviderScheme id="DATA_PROVIDERS" agencyID="ESTAT" version="1.0" isFinal="false">
+        <com:Annotations>
+          <com:Annotation id="TEST_DP_SCH"/>
+        </com:Annotations>
+        <com:Name xml:lang="en">Test DP</com:Name>
+        <str:DataProvider id="TEST1">
+          <com:Name xml:lang="en">TEST DP</com:Name>
+        </str:DataProvider>
+        <str:DataProvider id="TEST2">
+          <com:Annotations>
+            <com:Annotation>
+              <com:AnnotationType>TEST DP type</com:AnnotationType>
+            </com:Annotation>
+          </com:Annotations>
+          <com:Name xml:lang="en">TEST 2 DP</com:Name>
+        </str:DataProvider>
+      </str:DataProviderScheme>
+    </str:OrganisationSchemes>
+    <str:Constraints>
+      <str:ContentConstraint id="CN_DP" uri="" urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=TEST:CN_DP(1.0)" agencyID="TEST" version="1.0" isFinal="false" type="Allowed">
+        <com:Name xml:lang="en">DP constraint</com:Name>
+        <str:ConstraintAttachment>
+          <str:DataProvider>
+            <Ref id="TEST1" agencyID="ESTAT" maintainableParentID="DATA_PROVIDERS"/>
+          </str:DataProvider>
+        </str:ConstraintAttachment>
+        <str:CubeRegion include="true">
+          <com:KeyValue id="SEX">
+            <com:Value>F</com:Value>
+            <com:Value>M</com:Value>
+          </com:KeyValue>
+        </str:CubeRegion>
+      </str:ContentConstraint>
+      <str:ContentConstraint id="CN_DS" uri="" urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=TEST:CN_DS(1.0)" agencyID="TEST" version="1.0" isFinal="false" type="Allowed">
+        <com:Name xml:lang="en">Dataset constraint</com:Name>
+        <str:ConstraintAttachment>
+          <str:DataSet>
+            <com:DataProvider>
+              <Ref id="TEST2" agencyID="ESTAT" maintainableParentID="DATA_PROVIDERS"/>
+            </com:DataProvider>
+            <com:ID>DATASET_TEST</com:ID>
+          </str:DataSet>
+        </str:ConstraintAttachment>
+        <str:CubeRegion include="true">
+          <com:KeyValue id="SEX">
+            <com:Value>F</com:Value>
+            <com:Value>M</com:Value>
+          </com:KeyValue>
+        </str:CubeRegion>
+      </str:ContentConstraint>
+      <str:ContentConstraint id="CN_MDS" uri="" urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=TEST:CN_MDS(1.0)" agencyID="TEST" version="1.0" isFinal="false" type="Allowed">
+        <com:Name xml:lang="en">Dataset constraint</com:Name>
+        <str:ConstraintAttachment>
+          <str:MetadataSet>
+            <com:DataProvider>
+              <Ref id="TEST2" agencyID="ESTAT" maintainableParentID="DATA_PROVIDERS"/>
+            </com:DataProvider>
+            <com:ID>METADATA_DATASET_TEST</com:ID>
+          </str:MetadataSet>
+        </str:ConstraintAttachment>
+        <str:CubeRegion include="true">
+          <com:KeyValue id="SEX">
+            <com:Value>F</com:Value>
+            <com:Value>M</com:Value>
+          </com:KeyValue>
+        </str:CubeRegion>
+      </str:ContentConstraint>
+    </str:Constraints>
+  </mes:Structures>
+</mes:Structure>

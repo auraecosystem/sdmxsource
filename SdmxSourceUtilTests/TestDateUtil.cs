@@ -120,6 +120,7 @@ namespace SdmxSourceUtilTests
         [TestCase("2004-1", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-B3", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-Q5", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2004-Q4PAOKOLE", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-Q0", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-Q", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("20040", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
@@ -127,6 +128,7 @@ namespace SdmxSourceUtilTests
         [TestCase("2003-T11", TimeFormatEnumType.ThirdOfYear, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2003-T01", TimeFormatEnumType.ThirdOfYear, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2003-W53", TimeFormatEnumType.Week, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2003-W500", TimeFormatEnumType.Week, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("1920-M00", TimeFormatEnumType.ReportingMonth, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("190-M01", TimeFormatEnumType.ReportingMonth, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("1990-M13", TimeFormatEnumType.ReportingMonth, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
@@ -228,6 +230,8 @@ namespace SdmxSourceUtilTests
             Assert.That(roundTrip, Is.EqualTo(dateStr));
         }
 
+        [TestCase("2004-Q4PAOKOLE", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2003-W500", TimeFormatEnumType.Week, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-01-00", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-00-01", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-13-01", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
@@ -358,6 +362,8 @@ namespace SdmxSourceUtilTests
             Assert.That(roundTrip, Is.EqualTo(dateStr));
         }
 
+        [TestCase("2004-Q4PAOKOLE", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2003-W500", TimeFormatEnumType.Week, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-13", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-00", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-1", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
@@ -472,6 +478,8 @@ namespace SdmxSourceUtilTests
             Assert.That(roundTrip, Is.EqualTo(dateStr));
         }
 
+        [TestCase("2004-Q4PAOKOLE", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
+        [TestCase("2003-W500", TimeFormatEnumType.Week, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-13", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-00", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
         [TestCase("2004-1", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
