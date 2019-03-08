@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v1.16.0 (2019-03-08)
+
+## Details v1.16.0
+
+1. New tests cases discovered while synchronizing date/time with Java
+1. Support Structure Specific Data for SDMX v2.1 DSD without Time Dimension.
+
+## Tickets v1.16.0
+
+The following new features added:
+
+- SDMXRI-883: Support reading data for v2.1 timedimension less Dsd (.NET only) (QTM6-2018.SC000641)
+
+The following bugs have been corrected:
+
+- SDMXRI-958: Support for leap years in SdmxSource.NET Reporting Days
+
 ## sdmxsource.net v1.15.0 (2019-02-15)
 
 ## Details v1.15.0
