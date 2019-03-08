@@ -277,7 +277,6 @@ namespace SdmxSourceUtilTests
             
         }
 
-
         [TestCase("2005-01-01", "2004-W53")]
         [TestCase("2001-01-01", "2001-W01")]
         [TestCase("2000-12-31", "2000-W52")]
@@ -477,6 +476,44 @@ namespace SdmxSourceUtilTests
             var dateTime = DateUtil.FormatDateWithOffSet(dateStr, true);
             var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             Assert.That(roundTrip, Is.EqualTo(dateStr));
+        }
+
+        [TestCase("2012-12-31T00:00:00/P1M", "P1M")]
+        [TestCase("2012-12-31T00:00:00/P1Y1M", "P1Y1M")]
+        [TestCase("2012-12-31T00:00:00/P1Y1MT22H", "P1Y1MT22H")]
+        public void TestFormatDateOffsetTimeRangeDuration(string dateStr, string expectedDuration)
+        {
+            var dateTime = DateUtil.FormatDateOffSetDuration(dateStr);
+            Assert.That(dateTime.Duration.ToString(), Is.EqualTo(expectedDuration));
+        }
+
+        [TestCase("2012-12-31T00:00:00/P1M", 2012, 12, 31)]
+        [TestCase("2012-12-31T00:00:00Z/P1M", 2012, 12, 31)]
+        [TestCase("2012-12-31T00:00:00+03:00/P1M", 2012, 12, 31)]
+        [TestCase("2012-12-31/P1M", 2012, 12, 31)]
+        [TestCase("2012-01-01T00:00:00/P1Y1M", 2012, 01, 01)]
+        [TestCase("2020-02-29T00:00:00/P1Y1MT22H", 2020, 02, 29)]
+        [TestCase("2020-02-29/P1Y1MT22H", 2020, 02, 29)]
+        public void TestFormatDateOffsetTimeRangeDate(string dateStr, int expectedYear, int expectedMonth, int expectedDate)
+        {
+            var dateTime = DateUtil.FormatDateOffSetDuration(dateStr);
+            Assert.That(dateTime.Date.Year, Is.EqualTo(expectedYear));
+            Assert.That(dateTime.Date.Month, Is.EqualTo(expectedMonth));
+            Assert.That(dateTime.Date.Day, Is.EqualTo(expectedDate));
+        }
+
+        [TestCase("2012-12-31T00:00:00/P1M", 0)]
+        [TestCase("2012-12-31T00:00:00Z/P1M", 0)]
+        [TestCase("2012-12-31T00:00:00+03:00/P1M", 3)]
+        [TestCase("2012-12-31T00:00:00-03:00/P1M", -3)]
+        [TestCase("2012-12-31/P1M", 0)]
+        [TestCase("2012-01-01T00:00:00/P1Y1M", 0)]
+        [TestCase("2020-02-29T00:00:00/P1Y1MT22H", 0)]
+        [TestCase("2020-02-29/P1Y1MT22H", 0)]
+        public void TestFormatDateOffsetTimeRangeOffset(string dateStr, int expectedHourOffset)
+        {
+            var dateTime = DateUtil.FormatDateOffSetDuration(dateStr);
+            Assert.That(dateTime.Date.Offset.Hours, Is.EqualTo(expectedHourOffset));
         }
 
         [TestCase("2004-Q4PAOKOLE", TimeFormatEnumType.Null, typeof(Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException))]
