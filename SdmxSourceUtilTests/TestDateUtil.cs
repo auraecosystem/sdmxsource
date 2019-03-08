@@ -99,6 +99,7 @@ namespace SdmxSourceUtilTests
         [TestCase("1920-M01", TimeFormatEnumType.ReportingMonth)]
         [TestCase("1920-A1", TimeFormatEnumType.ReportingYear)]
         [TestCase("1920-D001", TimeFormatEnumType.ReportingDay)]
+        [TestCase("2020-D366", TimeFormatEnumType.ReportingDay)]
         [TestCase("1920-D365", TimeFormatEnumType.ReportingDay)]
         [TestCase("1920-M12", TimeFormatEnumType.ReportingMonth)]
         [TestCase("1920-01-04/P1Y", TimeFormatEnumType.TimeRange)]

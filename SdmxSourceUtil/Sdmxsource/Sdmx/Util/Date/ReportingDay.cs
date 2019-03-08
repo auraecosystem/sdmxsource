@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         ///     The number of months in a period
         /// </summary>
-        private const short NumberOfPeriods = 365;
+        private const short NumberOfPeriods = 366;
 
         /// <summary>
         ///     The SDMX period only format
@@ -230,6 +230,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             {
                 if (PeriodicityHelper.HasValidYearIndicator(sdmxPeriod, FrequencyConstants.ReportingDay, "0123".ToCharArray()))
                 {
+                    int year;
+                    if (!int.TryParse(sdmxPeriod.Substring(0, 4), NumberStyles.None, CultureInfo.InvariantCulture, out year))
+                    {
+                        return false;
+                    }
+
+                    // is always interpreted as a year in the Gregorian calendar.
+                    int totalNumberOfDays = DateTime.IsLeapYear(year) ? 366 : 365;
+
                     var dayValue = sdmxPeriod.Substring(6, 3);
                     int result;
                     if (!int.TryParse(dayValue, NumberStyles.None, CultureInfo.InvariantCulture, out result))
@@ -237,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                         return false;
                     }
 
-                    if (result > 365 || result < 1)
+                    if (result > totalNumberOfDays || result < 1)
                     {
                         return false;
                     }
