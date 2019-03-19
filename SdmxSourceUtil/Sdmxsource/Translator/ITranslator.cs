@@ -45,6 +45,27 @@ namespace Org.Sdmxsource.Translator
         CultureInfo SelectedLanguage { get; }
 
         /// <summary>
+        /// Getst the selected languages.
+        /// </summary>
+        IEnumerable<string> SelectedLanguages { get; }
+
+        /// <summary>
+        /// Gets the list of preferred languages provided to the translator
+        /// </summary>
+        IReadOnlyList<CultureInfo> PreferredLanguages
+        {
+            get;
+        }
+
+        /// <summary>
+        /// Gets the list of languages actually used by the translator when matching localisations
+        /// </summary>
+        IReadOnlyList<string> UsedLanguages
+        {
+            get; 
+        }
+
+        /// <summary>
         /// Gets the default language.
         /// </summary>
         CultureInfo DefaultLanguage { get; }
@@ -59,6 +80,22 @@ namespace Org.Sdmxsource.Translator
         /// The translation.
         /// </returns>
         string GetTranslation(IList<ITextTypeWrapper> textTypeWrapperList);
+
+        /// <summary>
+        /// Get the translation using the preferred languages or the default language
+        /// </summary>
+        /// <param name="translationDictionary"></param>
+        /// <param name="provideAtLeastOneItem"></param>
+        /// <returns></returns>
+        IList<KeyValuePair<string, string>> GetSelectedTextInPreferredLanguages(IDictionary<CultureInfo, string> translationDictionary, bool provideAtLeastOneItem = false);
+
+        /// <summary>
+        /// Get the translation using the preferred languages or the default language
+        /// </summary>
+        /// <param name="textTypeWrapperList"></param>
+        /// <param name="provideAtLeastOneItem"></param>
+        /// <returns></returns>
+        IList<ITextTypeWrapper> GetSelectedTextInPreferredLanguages(IList<ITextTypeWrapper> textTypeWrapperList, bool provideAtLeastOneItem = false);
 
         /// <summary>
         /// Gets the translation using the selected or default language.

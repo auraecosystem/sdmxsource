@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// The data Json 1.0
         /// </summary>
-        public const string DataJsonV10 = "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/data-message/tools/schemas/1.0/sdmx-json-data-schema.json";
+        public const string DataJsonV10 = "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/master/data-message/tools/schemas/1.0/sdmx-json-data-schema.json";
 
         /// <summary>
         ///     The structure root node.

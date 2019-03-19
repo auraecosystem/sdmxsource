@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("{}");
             this.JsonGenerator.WriteStartObject();
             this.JsonGenerator.WriteStringField("id", component.Id);
-            base.WriteLocalizedText("name", superObject.Concept.Names);
+            base.WriteLocalizedText("name","names", superObject.Concept.Names);
 
             if (position >= 0)
             {
@@ -328,12 +328,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (isTime)
                 {
-                    var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
-                    var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
+                    var start = $"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime)}Z";
+                    var end = $"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime)}Z";
                     this.JsonGenerator.WriteStringField("start", start);
                     this.JsonGenerator.WriteStringField("end", end);
                     this.JsonGenerator.WriteStringField("id", id);
-                    this.WriteLocalizedText("name", currentCode);
+                    this.WriteLocalizedText("name", "names", currentCode);
                 }
                 else
                 {
@@ -347,12 +347,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         {
                             id = code.Id;
                             this.JsonGenerator.WriteStringField("id", id);
-                            WriteLocalizedText("name", code.Names);
+                            WriteLocalizedText("name", "names", code.Names);
                         }
                         else
                         {
-                            this.JsonGenerator.WriteStringField("id", id);
-                            WriteLocalizedText("name", currentCode); //Add for default value the Code associated to default lang
+                            WriteLocalizedText("name", "names", currentCode); //Add for default value the Code associated to default lang
                         }
                     }
                 }

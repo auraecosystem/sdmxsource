@@ -397,11 +397,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if(textTypeWrapper != null)
             {
-                this._internalWriter.WriteLocalizedText("name", textTypeWrapper);
+                this._internalWriter.WriteLocalizedText("name", "names", textTypeWrapper);
             }
             else
             {
-                this._internalWriter.WriteLocalizedText("name", senderName);
+                this._internalWriter.WriteLocalizedText("name", "names", senderName);
             }
         }
 
@@ -431,17 +431,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._jsonGenerator.WriteObjectFieldStart("meta");
             this._jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV10);
             this._jsonGenerator.WriteStringField("id", id);
-            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            this._jsonGenerator.WriteStringField("prepared", $"{DateUtil.FormatDate(prepared,TimeFormatEnumType.DateTime)}Z");
             this._jsonGenerator.WriteBooleanField("test", isTest);
             
             _jsonGenerator.WriteArrayFieldStart("content-languages");
 
-            _jsonGenerator.WriteString(this._translator.SelectedLanguage.TwoLetterISOLanguageName);
-
-            if (this._translator.DefaultLanguage.TwoLetterISOLanguageName != this._translator.SelectedLanguage.TwoLetterISOLanguageName)
+            foreach (var lang in _translator.SelectedLanguages)
             {
-                _jsonGenerator.WriteString(this._translator.DefaultLanguage.TwoLetterISOLanguageName);
+                _jsonGenerator.WriteString(lang);
             }
+
             _jsonGenerator.WriteEndArray();
 
             this.WriteSender();

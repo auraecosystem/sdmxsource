@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteStartObject();
             this.JsonGenerator.WriteStringField("id", component.Id);
             
-            WriteLocalizedText("name", component.Concept.Names);
+            WriteLocalizedText("name", "names", component.Concept.Names);
 
             if (position >= 0)
             {
@@ -236,12 +236,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (isTime)
                 {
-                    var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
-                    var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
+                    var start =$"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime)}Z";
+                    var end = $"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime)}Z";
                     this.JsonGenerator.WriteStringField("start", start);
                     this.JsonGenerator.WriteStringField("end", end);
                     this.JsonGenerator.WriteStringField("id", id);
-                    this.WriteLocalizedText("name", currentCode);
+                    this.WriteLocalizedText("name", "names", currentCode);
                 }
                 else
                 {
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     {
                         this.JsonGenerator.WriteStringField("id", code.Item1.Id);
                         this.JsonGenerator.WriteNumberField("order", code.Item2);
-                        WriteLocalizedText("name", code.Item1.Names);
+                        WriteLocalizedText("name", "names", code.Item1.Names);
 
                         if (!string.IsNullOrEmpty(code.Item1.ParentCode))
                         {
@@ -268,8 +268,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     }
                     else
                     {
-                        this.JsonGenerator.WriteStringField("id", id);
-                        WriteLocalizedText("name", currentCode); //Add for default value the Code associated to default lang
+                        WriteLocalizedText("name", "names", currentCode); //Add for default value the Code associated to default lang
                     }
                 }
 
@@ -435,8 +434,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var maint = this.Dataflow ?? (IMaintainableObject)this.CurrentDsdSuperObject.BuiltFrom;
 
-            WriteLocalizedText("name", maint.Names);
-            WriteLocalizedText("description", maint.Descriptions);
+            WriteLocalizedText("name", "names", maint.Names);
+            WriteLocalizedText("description", "descriptions", maint.Descriptions);
 
             this.WriteStructureDimensions();
             this.WriteAttributes();
@@ -452,52 +451,105 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// Write a localized Text
         /// </summary>
         /// <param name="propertyName"></param>
+        /// <param name="arrayPropertyName"></param>
         /// <param name="textTypeWrapper"></param>
-        public void WriteLocalizedText(string propertyName, IList<ITextTypeWrapper> textTypeWrapper)
+        /// <param name="provideAtLeastOneItem"></param>
+        public void WriteLocalizedText(string propertyName, string arrayPropertyName, IList<ITextTypeWrapper> textTypeWrapper, bool provideAtLeastOneItem = false)
         {
-            if (textTypeWrapper != null && propertyName != null && textTypeWrapper.Count > 0)
+            if (textTypeWrapper == null || string.IsNullOrWhiteSpace(propertyName) || string.IsNullOrWhiteSpace(arrayPropertyName) || (textTypeWrapper.Count == 0 && !provideAtLeastOneItem))
             {
-                ITextTypeWrapper text = this.Translator.GetSelectedText(textTypeWrapper);
+                return;
+            }
 
-                if (text != null)
+            ITextTypeWrapper textBestLanguageMatch = Translator.GetSelectedText(textTypeWrapper);
+
+            var translatedText = textBestLanguageMatch == null ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
+
+            if (string.IsNullOrEmpty(translatedText))
+            {
+                return;
+            }
+
+            JsonGenerator.WriteStringField(propertyName, translatedText);
+
+            var translations = Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
+
+            JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
+
+            if (translations != null)
+            {
+                foreach (var text in translations)
                 {
-                    this.JsonGenerator.WriteObjectFieldStart(propertyName);
-                    this.JsonGenerator.WriteStringField(text.Locale, text.Value);
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteStringField(text.Locale, text.Value);
                 }
             }
+
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
         /// Write a localized Text
         /// </summary>
         /// <param name="propertyName"></param>
+        /// <param name="arrayPropertyName"></param>
         /// <param name="texts"></param>
-        public void WriteLocalizedText(string propertyName, IDictionary<CultureInfo, string> texts)
+        /// <param name="provideAtLeastOneItem"></param>
+        public void WriteLocalizedText(string propertyName, string arrayPropertyName, IDictionary<CultureInfo, string> texts, bool provideAtLeastOneItem = false)
         {
-            if (texts != null && propertyName != null && texts.Count > 0)
+            if (texts == null || string.IsNullOrWhiteSpace(propertyName) || string.IsNullOrWhiteSpace(arrayPropertyName) || (texts.Count == 0 && !provideAtLeastOneItem))
             {
-                KeyValuePair <string, string> text = this.Translator.GetSelectedText(texts);
+                return;
+            }
 
-                if (!text.Equals(default(KeyValuePair<CultureInfo, string>)))
+            KeyValuePair<string, string> textBestLanguageMatch = Translator.GetSelectedText(texts);
+
+            var translatedText = textBestLanguageMatch.Equals(default(KeyValuePair<string, string>)) ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
+
+            if (string.IsNullOrEmpty(translatedText))
+            {
+                return;
+            }
+
+            JsonGenerator.WriteStringField(propertyName, translatedText);
+
+            var translations = Translator.GetSelectedTextInPreferredLanguages(texts, provideAtLeastOneItem);
+
+            JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
+
+            if (translations != null)
+            {
+                foreach (var translation in translations)
                 {
-                    this.JsonGenerator.WriteObjectFieldStart(propertyName);
-                    this.JsonGenerator.WriteStringField(text.Key, text.Value);
-                    this.JsonGenerator.WriteEndObject();
+                    JsonGenerator.WriteStringField(translation.Key, translation.Value);
                 }
             }
+
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
         /// Write a Text with default language
         /// </summary>
         /// <param name="propertyName"></param>
+        /// <param name="arrayPropertyName"></param>
         /// <param name="text"></param>
-        public void WriteLocalizedText(string propertyName, string text)
+        public void WriteLocalizedText(string propertyName, string arrayPropertyName, string text)
         {
-            this.JsonGenerator.WriteObjectFieldStart(propertyName);
-            this.JsonGenerator.WriteStringField(this.Translator.DefaultLanguage.TwoLetterISOLanguageName, text);
-            this.JsonGenerator.WriteEndObject();
+            if (string.IsNullOrWhiteSpace(propertyName) || string.IsNullOrWhiteSpace(arrayPropertyName))
+            {
+                return;
+            }
+
+            JsonGenerator.WriteStringField(propertyName, string.IsNullOrEmpty(text) ? $"[{propertyName}]" : text);
+
+            JsonGenerator.WriteObjectFieldStart(arrayPropertyName);
+
+            if (!string.IsNullOrEmpty(text))
+            {
+                JsonGenerator.WriteStringField(Translator.PreferredLanguages.FirstOrDefault()?.Name ?? Translator.DefaultLanguage.Name, text);
+            }
+
+            JsonGenerator.WriteEndObject();
         }
 
         /// <summary>
@@ -564,7 +616,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.JsonGenerator.WriteStringField("uri", annotation.Uri.ToString());
             }
 
-            WriteLocalizedText("texts", annotation.Text);
+            WriteLocalizedText("text", "texts", annotation.Text);
 
             _log.Debug("{/}");
             this.JsonGenerator.WriteEndObject();
@@ -628,6 +680,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 if (ObjectUtil.ValidString(datasetHeader.PublicationPeriod))
                 {
                     this.JsonGenerator.WriteStringField("publicationPeriod", datasetHeader.PublicationPeriod);
+                }
+
+                if (datasetHeader.DataStructureReference != null)
+                {
+                    this.JsonGenerator.WriteArrayFieldStart("links");
+
+                    this.JsonGenerator.WriteStartObject();
+
+                    this.JsonGenerator.WriteStringField("urn", datasetHeader.DataStructureReference.StructureReference.TargetUrn.ToString());
+                    this.JsonGenerator.WriteStringField("rel", datasetHeader.DataStructureReference.StructureReference.TargetReference.UrnClass);
+
+                    this.JsonGenerator.WriteEndObject();
+
+                    this.JsonGenerator.WriteEndArray();
                 }
             }
 
