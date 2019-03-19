@@ -254,6 +254,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         this.JsonGenerator.WriteNumberField("order", code.Item2);
                         WriteLocalizedText("name", code.Item1.Names);
 
+                        if (!string.IsNullOrEmpty(code.Item1.ParentCode))
+                        {
+                            this.JsonGenerator.WriteStringField("parent", code.Item1.ParentCode);
+                        }
+
                         if (ObjectUtil.ValidCollection(code.Item1.Annotations))
                         {
                             this.JsonGenerator.WriteArrayFieldStart("annotations");
