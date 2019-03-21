@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v1.16.1 (2019-03-21)
+
+## Details v1.16.1
+
+1. OECD SDMX Json format enhancements:
+   1. Changes of data and structure message formats in JSON standard applied on JSON v1.0 components
+   1. JSON data message. Set codelist code's parent ID in case of hierarchical codelist
+
+## Tickets v1.16.1
+
+The following new features added:
+
+- SDMXRI-906: Change in localised text in SDMX-JSON data and structure messages
+
 ## sdmxsource.net v1.16.0 (2019-03-08)
 
 ## Details v1.16.0
