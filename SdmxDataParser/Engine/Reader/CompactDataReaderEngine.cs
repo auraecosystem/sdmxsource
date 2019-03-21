@@ -47,8 +47,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Xml;
     using Org.Sdmxsource.Util.Extensions;
 
-    using SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The compact data reader engine.
     /// </summary>

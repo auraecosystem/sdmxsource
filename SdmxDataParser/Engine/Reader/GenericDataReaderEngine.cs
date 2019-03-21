@@ -46,18 +46,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
-    using SdmxObjects.Model.Objects.Base;
-
     /// <summary>
     ///     The generic data reader engine.
     /// </summary>
     public sealed class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
     {
-        /// <summary>
-        /// The reporting time period
-        /// </summary>
-        private readonly ReportingTimePeriod _reportingTimePeriod;
-
         /// <summary>
         ///     The attributes on dataset node
         /// </summary>
@@ -110,7 +103,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
-            this._reportingTimePeriod = new ReportingTimePeriod();
         }
 
         /// <summary>
