@@ -3,6 +3,9 @@
 
 pipeline {
   agent any
+   options {
+     buildDiscarder(logRotator(artifactDaysToKeepStr: '', artifactNumToKeepStr: '', daysToKeepStr: '10', numToKeepStr: '5')) 
+  }
   stages {
     stage('Build') {
       steps {
