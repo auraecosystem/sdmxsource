@@ -100,10 +100,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        /// <param name="encoding">
-        /// The encoding.
-        /// </param>
-        public JsonV10DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, Encoding encoding)
+        public JsonV10DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
         {
             if (outStream == null)
             {
@@ -120,12 +117,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentNullException("translator");
             }
 
-            if (encoding == null)
-            {
-                throw new ArgumentNullException("encoding");
-            }
 
-            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, encoding));
+            this._jsonGenerator = new JsonGenerator(new StreamWriter(outStream, new UTF8Encoding(false)));
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._translator = translator;

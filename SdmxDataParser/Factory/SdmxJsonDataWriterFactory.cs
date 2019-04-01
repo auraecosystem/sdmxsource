@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataWriterFactory.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -65,13 +65,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 if(sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json)
                 {
                     return sdmxJsonDataFormat != null
-                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, sdmxJsonDataFormat.Encoding)
+                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator)
                     : null;
                 }
                 else if (sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json10)
                 {
                     return sdmxJsonDataFormat != null
-                    ? new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, sdmxJsonDataFormat.Encoding)
+                    ? new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator)
                     : null;
                 }
             }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxDataFormatCore.cs" company="EUROSTAT">
 //   Date Created : 2013-03-14
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -25,7 +25,6 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -36,11 +35,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     /// </summary>
     public class SdmxJsonDataFormat : SdmxDataFormatCore
     {
-        /// <summary>
-        /// The encoding
-        /// </summary>
-        private readonly Encoding _encoding;
-
         /// <summary>
         /// The SDMX super object retrieval manager
         /// </summary>
@@ -67,17 +61,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="translator">
         /// The translator.
         /// </param>
-        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType, Encoding encoding, ITranslator translator)
+        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType,  ITranslator translator)
             : base(dataType)
         {
             if (sdmxSuperObjectRetrievalManager == null)
             {
                 throw new ArgumentNullException("sdmxSuperObjectRetrievalManager");
-            }
-
-            if (encoding == null)
-            {
-                throw new ArgumentNullException("encoding");
             }
 
             if (translator == null)
@@ -86,20 +75,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
 
             this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
-            this._encoding = encoding;
             this._translator = translator;
         }
 
-        /// <summary>
-        /// Gets the encoding.
-        /// </summary>
-        public Encoding Encoding
-        {
-            get
-            {
-                return this._encoding;
-            }
-        }
 
         /// <summary>
         /// Gets the SdmxSuperObjectRetrievalManager.

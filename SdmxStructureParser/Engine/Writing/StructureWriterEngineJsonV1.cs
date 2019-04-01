@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentException("Output format must be Json V10");
             }
 
-            _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
+            _jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, new UTF8Encoding(false)));
 
             _sdmxStructureJsonFormat = sdmxStructureJsonFormat;
         }

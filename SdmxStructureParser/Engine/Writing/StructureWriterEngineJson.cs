@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
-            this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, Encoding.UTF8));
+            this._jsonGenerator = new JsonGenerator(new StreamWriter(outputStream, new UTF8Encoding(false)));
             this._jsonGenerator.WriteStartObject(); // The container for the message
 
             this._sdmxStructureJsonFormat = sdmxStructureJsonFormat;
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 }
             }
 
-            // Categorisation has no meaning in the Data Discovery use case, SDMX-JSON doesn’t return that artefact but returns DataFlows directly 
+            // Categorisation has no meaning in the Data Discovery use case, SDMX-JSON doesnâ€™t return that artefact but returns DataFlows directly 
             // as children of Categories, resolving the relationship dynamically
             /*foreach (ICategorisationObject cat in sdmxObjects.Categorisations)
                 WriteCategorisation(cat);
