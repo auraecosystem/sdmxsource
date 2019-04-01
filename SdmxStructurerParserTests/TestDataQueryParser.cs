@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+
 namespace SdmxStructureParserTests
 {
     using System.Collections.Generic;
@@ -241,6 +244,8 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/query/TestQuery_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notEqual.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TestQuery_notequal_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValue.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValueThan.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/get-structure-specific-nested-and-in-or.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         public void TestDataQueryParserManagerV21(string file, string dataflowFile, string dsdFile)
         {
@@ -263,6 +268,39 @@ namespace SdmxStructureParserTests
                 var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
             }
+        }
+
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValue.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", OrderedOperatorEnumType.GreaterThanOrEqual)]
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValueThan.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", OrderedOperatorEnumType.GreaterThan)]
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValueGeneric.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", OrderedOperatorEnumType.GreaterThanOrEqual)]
+        [TestCase("tests/v21/query/TestQuery_timeDimensionValueThanGeneric.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", OrderedOperatorEnumType.GreaterThan)]
+        public void TestTimeDimensionValueOperator(string file, string dataflowFile, string dsdFile, OrderedOperatorEnumType expectedOperator)
+        {
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            var retrievalManager = new InMemoryRetrievalManager(objects);
+            IList<IComplexDataQuery> dataQuery;
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                Assert.IsNotEmpty(dataQuery);
+            }
+
+            Assert.IsNotEmpty(dataQuery[0].SelectionGroups);
+            Assert.IsNotNull(dataQuery[0].SelectionGroups[0].DateFrom);
+            Assert.IsNotNull(dataQuery[0].SelectionGroups[0].DateFromOperator);
+            Assert.That(dataQuery[0].SelectionGroups[0].DateFromOperator.EnumType, Is.EqualTo(expectedOperator));
         }
 
         [TestCase("tests/v21/query/query-with-reportingYearStartDay.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml", "2010-04-01/P3M")]
