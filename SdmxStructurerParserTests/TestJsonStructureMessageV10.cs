@@ -110,7 +110,7 @@ namespace SdmxStructureParserTests
                 },
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(preferedLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
             
             var outputFileName = string.Format(CultureInfo.InvariantCulture, "{0}-output.json", file);
 
@@ -176,7 +176,7 @@ namespace SdmxStructureParserTests
                 sdmxObjects,
                 CultureInfo.GetCultureInfo("en"));
 
-            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(System.Text.Encoding.UTF8, preferredLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
+            SdmxStructureJsonFormat sdmxStructureJsonFormat = new SdmxStructureJsonFormat(preferredLanguageTranslator, StructureOutputFormatEnumType.JsonV10);
 
             var outputFileName = TestContext.CurrentContext.TestDirectory + "\\" + string.Format(CultureInfo.InvariantCulture, "{0}-output-bestlangmatch.json", file);
             if (File.Exists(outputFileName))

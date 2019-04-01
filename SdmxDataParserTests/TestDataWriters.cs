@@ -1322,7 +1322,6 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                         dataType,
-                        Encoding.UTF8,
                         preferedLanguageTranslator),
                     writer))
                 {
@@ -1402,7 +1401,6 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                         dataType,
-                        Encoding.UTF8,
                         preferedLanguageTranslator),
                     writer))
                 {
@@ -1472,7 +1470,6 @@ namespace SdmxDataParserTests
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
                     new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                         dataType,
-                        Encoding.UTF8,
                         preferedLanguageTranslator),
                     writer))
                 {
@@ -1556,7 +1553,6 @@ namespace SdmxDataParserTests
                         dataWriterManager.GetDataWriterEngine(
                             new SdmxJsonDataFormat(new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
                                 dataType,
-                                Encoding.UTF8,
                                 preferedLanguageTranslator),
                             writer))
                 {
