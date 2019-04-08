@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 version = this.ParseQueryString(queryString[3]);
             }
 
-            if (queryString.Length >= 5 && !String.IsNullOrWhitespace(queryString[4]))
+            if (queryString.Length >= 5 && !string.IsNullOrWhiteSpace(queryString[4]))
             {
                 foreach (var filterValue in queryString[4].Split('+'))
                 {

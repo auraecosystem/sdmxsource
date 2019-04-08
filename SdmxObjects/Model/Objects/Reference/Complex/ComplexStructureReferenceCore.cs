@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///     The child ref.
         /// </summary>
-        private readonly List<IComplexIdentifiableReferenceObject> _childRef;
+        private readonly IList<IComplexIdentifiableReferenceObject> _childRef;
 
         /// <summary>
         ///     The id.
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///     Gets the child reference.
         /// </summary>
-        public virtual List<IComplexIdentifiableReferenceObject> ChildReference
+        public virtual IList<IComplexIdentifiableReferenceObject> ChildReference
         {
             get
             {

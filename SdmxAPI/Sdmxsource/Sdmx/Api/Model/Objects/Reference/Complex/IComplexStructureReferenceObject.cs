@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         /// <summary>
         ///     Gets the child reference
         /// </summary>
-        List<IComplexIdentifiableReferenceObject> ChildReference { get; }
+        IList<IComplexIdentifiableReferenceObject> ChildReference { get; }
 
         /// <summary>
         ///     Gets the id.
