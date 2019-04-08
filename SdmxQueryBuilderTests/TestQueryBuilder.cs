@@ -338,6 +338,22 @@ namespace SdmxQueryBuilderTests
             Assert.IsTrue(buildStructureQuery.StartsWith(restQuery));
         }
 
+        [TestCase("conceptscheme/ESTAT/CENSUSHUB_CONCEPTS/1.0/TOPIC+HC+SOME")]
+        public void TestRestStructureQueryWithFilter(string restQuery)
+        {
+            var restStructureQueryCore = new RESTStructureQueryCore(restQuery);
+            Assert.That(restStructureQueryCore.SpecificItems.Contains("TOPIC"));
+            Assert.That(restStructureQueryCore.SpecificItems.Contains("HC"));
+            Assert.That(restStructureQueryCore.SpecificItems.Contains("SOME"));
+        }
+
+        [TestCase("conceptscheme/ESTAT/CENSUSHUB_CONCEPTS/1.0/SOME")]
+        public void TestRestStructureQueryWithFilterAndOneValue(string restQuery)
+        {
+            var restStructureQueryCore = new RESTStructureQueryCore(restQuery);
+            Assert.That(restStructureQueryCore.SpecificItems.Contains("SOME"));
+        }
+
         private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();

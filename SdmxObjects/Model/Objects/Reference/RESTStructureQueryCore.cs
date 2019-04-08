@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private IStructureReference _structureReference;
 
-        private ISet<string> _specificItems = new HashSet<string>();
+        private readonly ISet<string> _specificItems = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.

@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
     using System;
@@ -235,19 +238,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             // .GetCategorySchemeWhere();
             IList<ItemWhere> itemWhereList = categorySchemeWhere.ItemWhere;
-            IComplexIdentifiableReferenceObject childRef = null;
+            List<IComplexIdentifiableReferenceObject> childRefs = new List<IComplexIdentifiableReferenceObject>();
             if (itemWhereList != null && itemWhereList.Count > 0)
             {
-                if (itemWhereList.Count > 1)
+                foreach (var itemWhere in itemWhereList)
                 {
-                    // TODO warning or error that is not supported?????
+                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category)));
                 }
-
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category));
+                
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRefs);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
@@ -275,19 +277,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             // .getConceptSchemeWhere();
             IList<ItemWhere> itemWhereList = conceptSchemeWhere.ItemWhere;
-            IComplexIdentifiableReferenceObject childRef = null;
+            var childRefs = new List<IComplexIdentifiableReferenceObject>();
             if (itemWhereList != null && itemWhereList.Count > 0)
             {
-                if (itemWhereList.Count > 1)
+                foreach (var itemWhere in itemWhereList)
                 {
-                    // TODO warning or error that is not supported?????
+                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept)));
                 }
-
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRefs);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
@@ -315,19 +315,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             // .getCodelistWhere();
             IList<ItemWhere> itemWhereList = codelistWhere.ItemWhere;
-            IComplexIdentifiableReferenceObject childRef = null;
+            var childRefs = new List<IComplexIdentifiableReferenceObject>();
             if (itemWhereList != null && itemWhereList.Count > 0)
             {
-                if (itemWhereList.Count > 1)
+                foreach (var itemWhere in itemWhereList)
                 {
-                    // TODO warning or error that is not supported?????
+                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code)));
                 }
-
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRefs);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
@@ -412,18 +410,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             IList<ItemWhere> itemWhereList = organisationSchemeWhere.ItemWhere;
             IComplexIdentifiableReferenceObject childRef = null;
+            var childRefs = new List<IComplexIdentifiableReferenceObject>();
             if (itemWhereList != null && itemWhereList.Count > 0)
             {
-                if (itemWhereList.Count > 1)
+                foreach (var itemWhere in itemWhereList)
                 {
-                    // TODO warning or error that is not supported?????
+                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, orgType));
                 }
-
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, orgType);
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRefs);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
@@ -449,19 +446,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             // process codelist specific clauses.
             ReportingTaxonomyWhereType reportingTaxonomyWhere = (ReportingTaxonomyWhereType)query.StructuralMetadataWhere.Content; // .getReportingTaxonomyWhere();
             IList<ItemWhere> itemWhereList = reportingTaxonomyWhere.ItemWhere;
-            IComplexIdentifiableReferenceObject childRef = null;
+            var childRefs = new List<IComplexIdentifiableReferenceObject>();
             if (itemWhereList != null && itemWhereList.Count > 0)
             {
-                if (itemWhereList.Count > 1)
+                foreach (var itemWhere in itemWhereList)
                 {
-                    // TODO warning or error that is not supported?????
+                    childRefs.Add(this.BuildIdentifiableReference(itemWhere.Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory)));
                 }
-
-                childRef = this.BuildIdentifiableReference(itemWhereList[0].Content, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingCategory));
             }
 
             // process common clauses for all maintainables along with specific from child references.
-            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRef);
+            IComplexStructureReferenceObject structureRef = BuildMaintainableWhere(query.StructuralMetadataWhere.Content, childRefs);
             return new ComplexStructureQueryCore(structureRef, queryMetadata);
         }
 
@@ -649,9 +644,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// Builds the maintainable where.
         /// </summary>
         /// <param name="maintainableWhere">The maintainable where.</param>
-        /// <param name="childRef">The child reference.</param>
+        /// <param name="childRefs">The child reference.</param>
         /// <returns>The <see cref="IComplexStructureReferenceObject"/></returns>
-        private static IComplexStructureReferenceObject BuildMaintainableWhere(MaintainableWhereType maintainableWhere, IComplexIdentifiableReferenceObject childRef)
+        private static IComplexStructureReferenceObject BuildMaintainableWhere(MaintainableWhereType maintainableWhere, IEnumerable<IComplexIdentifiableReferenceObject> childRefs)
         {
             QueryNestedIDType agencyIDType = maintainableWhere.AgencyID;
             IComplexTextReference agencyId = null;
@@ -707,7 +702,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.TypedValue);
             }
 
-            return new ComplexStructureReferenceCore(agencyId, id, versionRef, structureType, annotationRef, nameRef, descriptionRef, new List<IComplexIdentifiableReferenceObject>(){childRef});
+            return new ComplexStructureReferenceCore(agencyId, id, versionRef, structureType, annotationRef, nameRef, descriptionRef, childRefs.ToList());
         }
 
         /// <summary>
