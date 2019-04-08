@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexStructureReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
     #region Using directives
@@ -46,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///     The child ref.
         /// </summary>
-        private readonly IComplexIdentifiableReferenceObject _childRef;
+        private readonly List<IComplexIdentifiableReferenceObject> _childRef;
 
         /// <summary>
         ///     The id.
@@ -93,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             IComplexAnnotationReference annotationRef, 
             IComplexTextReference nameRef, 
             IComplexTextReference descriptionRef, 
-            IComplexIdentifiableReferenceObject childRef)
+            List<IComplexIdentifiableReferenceObject> childRef)
             : base(structureType, annotationRef, nameRef, descriptionRef)
         {
             this._id = id;
@@ -118,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///     Gets the child reference.
         /// </summary>
-        public virtual IComplexIdentifiableReferenceObject ChildReference
+        public virtual List<IComplexIdentifiableReferenceObject> ChildReference
         {
             get
             {

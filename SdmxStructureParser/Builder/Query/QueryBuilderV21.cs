@@ -707,7 +707,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.TypedValue);
             }
 
-            return new ComplexStructureReferenceCore(agencyId, id, versionRef, structureType, annotationRef, nameRef, descriptionRef, childRef);
+            return new ComplexStructureReferenceCore(agencyId, id, versionRef, structureType, annotationRef, nameRef, descriptionRef, new List<IComplexIdentifiableReferenceObject>(){childRef});
         }
 
         /// <summary>

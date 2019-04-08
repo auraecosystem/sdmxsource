@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IRestStructureQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-05-10
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     #region Using directives
@@ -44,5 +47,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     queried
         /// </summary>
         IStructureReference StructureReference { get; }
+
+        /// <summary>Property used for storing specific item filter</summary>
+        ISet<string> SpecificItems { get; }
     }
 }
