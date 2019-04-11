@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RESTStructureQueryCore.cs" company="EUROSTAT">
 //   Date Created : 2013-06-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
@@ -57,6 +60,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     The structure reference.
         /// </summary>
         private IStructureReference _structureReference;
+
+        private readonly ISet<string> _specificItems = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.
@@ -214,6 +219,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
+        public ISet<string> SpecificItems => this._specificItems;
+
         /// <summary>
         ///     The to string.
         /// </summary>
@@ -303,6 +311,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             if (queryString.Length >= 4)
             {
                 version = this.ParseQueryString(queryString[3]);
+            }
+
+            if (queryString.Length >= 5 && !string.IsNullOrWhiteSpace(queryString[4]))
+            {
+                foreach (var filterValue in queryString[4].Split('+'))
+                {
+                    _specificItems.Add(filterValue);
+                }
             }
 
             this._structureReference = new StructureReferenceImpl(agencyId, id, version, structureType);

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexStructureReferenceObject.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
     /// <summary>
@@ -36,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         /// <summary>
         ///     Gets the child reference
         /// </summary>
-        IComplexIdentifiableReferenceObject ChildReference { get; }
+        IList<IComplexIdentifiableReferenceObject> ChildReference { get; }
 
         /// <summary>
         ///     Gets the id.
