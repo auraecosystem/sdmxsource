@@ -1,5 +1,29 @@
 # Changelog
 
+## sdmxsource.net v1.18.0 (2019-04-25)
+
+## Details v1.18.0
+
+1. Modify SdmxSource structure query classes to support item queries in both REST and SOAP v2.1.
+
+## Tickets v1.18.0
+
+The following new features added:
+
+- SDMXRI-713: Get references for specific items (in ItemSchemes) only .net (COLLAB,OECD,QTM6-2018.SC000641)
+
+## sdmxsource.net v1.17.0 (2019-04-03)
+
+## Details v1.17.0
+
+1. SDMX-JSON hardcoded to use UTF-8 without the BOM. (Changes from OECD)
+
+## Tickets v1.17.0
+
+The following bugs have been corrected:
+
+- SDMXRI-983: Use hardcoded UTF8 without BOM in json writers (OECD)
+
 ## sdmxsource.net v1.16.1 (2019-03-21)
 
 ## Details v1.16.1
