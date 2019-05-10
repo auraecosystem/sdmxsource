@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureType.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -577,7 +577,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The organisation scheme.
         /// </summary>
-        OrganisationScheme
+        OrganisationScheme,
+
+        /// <summary>The allowed constraint</summary>
+        AllowedConstraint,
+        /// <summary>The actual constraint</summary>
+        ActualConstraint,
     }
 
     /// <summary>
@@ -1281,7 +1286,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "registry", 
                         "ContentConstraint", 
                         "Content Constraint")
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.AllowedConstraint,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.AllowedConstraint,
+                            typeof(IContentConstraintObject),
+                            "registry",
+                            "AllowedConstraint",
+                            "Content Constraint")
+                    },
+                    {
+                        SdmxStructureEnumType.ActualConstraint,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.ActualConstraint,
+                            typeof(IContentConstraintObject),
+                            "registry",
+                            "ActualConstraint",
+                            "Content Constraint")
+                    },
                     {
                         // MAPPING        
                         SdmxStructureEnumType.StructureSet, 
