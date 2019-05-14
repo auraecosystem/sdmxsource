@@ -1,22 +1,19 @@
-<Project>
- <PropertyGroup>
-    <VersionPrefix>1.18.0</VersionPrefix>
+<?xml version="1.0" encoding="UTF-8"?><Project>
+  <PropertyGroup>
+    <VersionPrefix>1.19.0</VersionPrefix>
     <Authors>European Commission (Eurostat)</Authors>
     <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata. This is a port from Java of Eurostat's fork of Metadata Technologies SdmxSource v1.1.4.</Description>
     <Copyright>European Commission (Eurostat) 2013</Copyright>
     <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
-     <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageProjectUrl>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse</PackageProjectUrl>
-    <RepositoryUrl>https://webgate.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl> 
+    <RepositoryUrl>https://webgate.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl>
     <RepositoryType>GIT</RepositoryType>
     <PackageTags>SDMX;ESTAT;SdmxSource</PackageTags>
     <PackageReleaseNotes>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse/CHANGELOG.md</PackageReleaseNotes>
-
-    <!--Workaround log4net 2.0.8 and publish -->
     <NoWarn>NU1605</NoWarn>
   </PropertyGroup>
-  <!-- Libraries should be CLSCompliant to minimize warnings in tools that use them -->
   <ItemGroup>
-    <Compile Condition="!$(ProjectName.Contains('Test'))" Include="$(SolutionDir)GlobalAssemblyInfo.cs" />
+    <Compile Condition="!$(ProjectName.Contains('Test'))" Include="$(SolutionDir)GlobalAssemblyInfo.cs"/>
   </ItemGroup>
- </Project>
+</Project>
