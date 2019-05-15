@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <mes:Header>
+    <mes:ID>SDMXRI930</mes:ID>
+    <mes:Test>false</mes:Test>
+    <mes:Prepared>2018-11-14T14:43:04.554Z</mes:Prepared>
+    <mes:Sender id="DSW"/>
+    <mes:Receiver id="unknown"/>
+  </mes:Header>
+  <mes:Structures>
+    <str:Constraints>
+      <str:ContentConstraint id="CN_SIMPLE_DATA_SOURCE" uri="" agencyID="TEST" version="1.0" isFinal="false" type="Allowed">
+        <com:Name xml:lang="en">DP constraint</com:Name>
+        <str:ConstraintAttachment>
+          <str:SimpleDataSource>http://example.com/datafile.xml</str:SimpleDataSource>
+        </str:ConstraintAttachment>
+        <str:CubeRegion include="true">
+          <com:KeyValue id="SEX">
+            <com:Value>F</com:Value>
+            <com:Value>M</com:Value>
+          </com:KeyValue>
+        </str:CubeRegion>
+      </str:ContentConstraint>
+    </str:Constraints>
+  </mes:Structures>
+</mes:Structure>
