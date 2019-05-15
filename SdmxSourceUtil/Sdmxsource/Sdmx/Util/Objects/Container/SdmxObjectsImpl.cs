@@ -1978,6 +1978,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
 
                 case SdmxStructureEnumType.ContentConstraint:
+                case SdmxStructureEnumType.ActualConstraint:
+                case SdmxStructureEnumType.AllowedConstraint:
                     {
                         returnSet.AddAll(this._contentConstraints);
                         break;
