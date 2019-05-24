@@ -84,8 +84,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._dataSources = new List<IDataSource>();
             if (mutable.DataOrMetadataSetReference != null)
             {
-                this._dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(
-                    mutable.DataOrMetadataSetReference);
+                var crossReferenceImpl = new CrossReferenceImpl(this, mutable.DataOrMetadataSetReference.DataSetReference);
+                this._dataOrMetadataSetReference = new DataAndMetadataSetReferenceCore(crossReferenceImpl,
+                    mutable.DataOrMetadataSetReference.SetId,
+                    mutable.DataOrMetadataSetReference.IsDataSetReference);
             }
 
             if (mutable.StructureReference != null)
