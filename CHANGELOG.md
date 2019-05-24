@@ -1,5 +1,21 @@
 # Changelog
 
+## sdmxsource.net v1.19.0 (2019-05-24)
+
+## Details v1.19.0
+
+1. Bugfixes releated to Content Constraint support
+1. Content Constraint test files added
+1. Support for Actual / Allowed content constrain queries
+
+## Tickets v1.19.0
+
+The following new features added:
+
+- SDMXRI-1045: SdmxSource fix support for Content Constraints DataSet or Metadataset (.net)
+- SDMXRI-930: Content Constraint support attaching to Item and Data Sources (SQL) (QTM6-2018.SC000641)
+- SDMXRI-711: Get feature for (Valid and/or Actual) ContentContraints (.net) (COLLAB,OECD,QTM6-2018.SC000641)
+
 ## sdmxsource.net v1.18.0 (2019-04-25)
 
 ## Details v1.18.0
