@@ -366,18 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>True if parse</returns>
         private bool ParseLocale(string locale)
         {
-            try
-            {
-                var value = CultureInfo.GetCultureInfo(locale);
-
-                // needed for Windows 10/Server 2016 or higher
-                return !value.CultureTypes.HasFlag(CultureTypes.UserCustomCulture);
-            }
-            catch (CultureNotFoundException)
-            {
-                // Needed for Windows prior Windows 10/Server 2016
-                return false;
-            }
+            return LocaleConstants.ValidLocaleSet.Contains(locale);
         }
 
         /// <summary>
