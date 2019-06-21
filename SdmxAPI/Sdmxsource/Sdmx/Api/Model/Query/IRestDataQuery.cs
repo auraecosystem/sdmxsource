@@ -49,6 +49,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// </summary>
         int? FirstNObservations { get; }
 
+
+        /// <summary>Gets a value indicating whether [include history].</summary>
+        /// <value>
+        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
+        bool IncludeHistory { get; }
         /// <summary>
         ///     Gets the dataflow reference
         /// </summary>
