@@ -110,6 +110,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private ISdmxDate _updatedAfter;
 
+        private bool _includeHistory;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
         ///     Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be
@@ -219,6 +221,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 return this._firstNObs;
             }
         }
+
+        /// <summary>Gets a value indicating whether [include history].</summary>
+        /// <value>
+        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
+        public virtual bool IncludeHistory => this._includeHistory;
 
         /// <summary>
         ///     Gets the dataflow reference
@@ -657,6 +664,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetDetail(value);
                     }
+                    else if
+                        (key.Equals("includeHistory", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetIncludeHistory(value);
+                    }
+
                     else
                     {
                         throw new SdmxSemmanticException(
@@ -666,6 +679,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
 
                 
+            }
+        }
+
+        private void SetIncludeHistory(string value)
+        {
+            if (bool.TryParse(value,out bool includeHistory))
+            {
+                this._includeHistory = includeHistory;
+            }
+            else
+            {
+                throw new SdmxSemmanticException(
+                    "Query parameter 'firstNObservations' expects a boolean string, was given: " + value,
+                    null);
             }
         }
 

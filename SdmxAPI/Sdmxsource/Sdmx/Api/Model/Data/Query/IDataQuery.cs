@@ -70,5 +70,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// </summary>
         /// <value> </value>
         IList<IDataQuerySelectionGroup> SelectionGroups { get; }
+
+        /// <summary>Gets or sets a value indicating whether [include history].</summary>
+        /// <value>
+        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
+        bool IncludeHistory { get; set; }
     }
 }

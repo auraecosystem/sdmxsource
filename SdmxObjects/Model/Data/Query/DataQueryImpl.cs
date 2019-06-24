@@ -99,6 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.FirstNObservations = dataQuery.FirstNObservations;
             this.LastNObservations = dataQuery.LastNObsertations;
+            this.IncludeHistory = dataQuery.IncludeHistory;
             if (ObjectUtil.ValidString(dataQuery.DimensionAtObservation))
             {
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
@@ -114,6 +115,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.ValidateQuery();
         }
+
+        /// <summary>Gets or sets a value indicating whether [include history].</summary>
+        /// <value>
+        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
+        public bool IncludeHistory { get; set; }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.

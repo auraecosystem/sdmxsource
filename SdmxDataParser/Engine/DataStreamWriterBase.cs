@@ -551,8 +551,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
                 }
 
-                this.TryWriteAttribute(AttributeNameTable.validFrom, header.ValidFrom);
-                this.TryWriteAttribute(AttributeNameTable.validTo, header.ValidTo);
+                if (header.ValidFrom > DateTime.MinValue)
+                {
+                    this.TryWriteAttribute(AttributeNameTable.validFromDate, header.ValidFrom.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                }
+
+                if (header.ValidTo > DateTime.MinValue)
+                {
+                    this.TryWriteAttribute(AttributeNameTable.validToDate, header.ValidTo.ToString("s", DateTimeFormatInfo.InvariantInfo));
+                }
+
                 this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
 
                 //// TODO MessageGroup support
