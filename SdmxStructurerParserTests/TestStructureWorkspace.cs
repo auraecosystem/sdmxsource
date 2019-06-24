@@ -193,6 +193,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/TEST_5+ESTAT+1.0.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         [TestCase("tests/v21/Structure/AGENCIES+ESTAT+1.0.xml")]
+        [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         [TestCase("tests/v21/Constraint_Sample1.xml")]
         [TestCase("tests/v21/Constraint_Sample2.xml")]
@@ -292,6 +293,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Constraint_Sample2.xml")]
         [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         [TestCase("tests/v21/Structure/CN_DP_DS_MDS.xml")]
+        [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -393,6 +395,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Constraint_Sample1.xml")]
         [TestCase("tests/v21/Constraint_Sample2.xml")]
         [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
+        [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
