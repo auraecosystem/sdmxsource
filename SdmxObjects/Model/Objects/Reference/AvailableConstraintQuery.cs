@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
 
@@ -91,6 +93,70 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             Mode = query.Mode;
             Components = ProcessComponents(query);
         }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AvailableConstraintQuery"/> class.
+        /// </summary>
+        /// <param name="query">The query.</param>
+        /// <exception cref="ArgumentNullException">query</exception>
+        /// <exception cref="SdmxNoResultsException">
+        /// Cannot find dataflow for query " + query.Dataflow.AsReference
+        /// or
+        /// Cannot find datasetructure for query " + Dataflow.DataStructureRef
+        /// </exception>
+        public AvailableConstraintQuery(IDataQuery query)
+        {
+            if (query == null)
+            {
+                throw new ArgumentNullException(nameof(query));
+            }
+
+            Dataflow = query.Dataflow;
+            if (Dataflow == null)
+            {
+                throw new SdmxNoResultsException("Cannot find dataflow for query " + query.Dataflow.AsReference);
+            }
+
+            DataStructure = query.DataStructure;
+            if (DataStructure == null)
+            {
+                throw new SdmxNoResultsException("Cannot find datasetructure for query " + Dataflow.DataStructureRef);
+            }
+
+            LastUpdatedDate = query.LastUpdatedDate;
+            DataProvider = query.DataProvider;
+            IncludeHistory = query.IncludeHistory;
+            Selections = GetSelections(query);
+        }
+
+        private IList<IKeyValues> GetSelections(IDataQuery query)
+        {
+            var selections = new List<IKeyValues>();
+            var dataQuerySelectionGroup = query.SelectionGroups.FirstOrDefault();
+            if (dataQuerySelectionGroup == null)
+            {
+                return selections;
+            }
+            foreach (var selection in dataQuerySelectionGroup.Selections)
+            {
+                var keyValue = new KeyValuesMutableImpl
+                {
+                    Id = selection.ComponentId
+                };
+                keyValue.KeyValues.AddAll(selection.Values);
+                selections.Add(new KeyValuesCore(keyValue, null));
+            }
+
+            return selections;
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether [include history].
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.
+        /// </value>
+        public bool IncludeHistory { get; set; }
 
         /// <summary>
         /// Gets the Dataflow that the query is returning data for.
