@@ -1,5 +1,28 @@
 # Changelog
 
+## sdmxsource.net v1.20.0 (2019-06-25)
+
+## Details v1.20.0
+
+1. Bugfixes related to Locales and recent Windows from OECD
+1. Minor API changes for Include History
+1. Test files
+
+## Tickets v1.20.0
+
+The following new features added:
+
+- SDMXRI-1029: SdmxSource fix output for Agency with Contact (.net) (ISTAT,QTM2-2018-SC000941,future-QTM)
+- SDMXRI-861: Implement ''include history'' in SDMX REST (.net) (QTM6-2018.SC000641)
+
+The following bugs have been corrected:
+
+- SDMXRI-1071: Estat.Sri.Mapping.Tool.exe on w2k16 server throws an exception saying `Illegal Locale: en' when you try to init/update a mappingstore db
+
+Tests for not yet implemented features added:
+
+- SDMXRI-1029: SdmxSource fix output for Agency with Contact (.net) (ISTAT,QTM2-2018-SC000941,future-QTM)
+
 ## sdmxsource.net v1.19.0 (2019-05-24)
 
 ## Details v1.19.0
