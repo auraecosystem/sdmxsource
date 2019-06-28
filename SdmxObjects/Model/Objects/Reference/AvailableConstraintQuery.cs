@@ -125,7 +125,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             LastUpdatedDate = query.LastUpdatedDate;
             DataProvider = query.DataProvider;
-            IncludeHistory = query.IncludeHistory;
             Selections = GetSelections(query);
         }
 
@@ -149,14 +148,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             return selections;
         }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether [include history].
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.
-        /// </value>
-        public bool IncludeHistory { get; set; }
 
         /// <summary>
         /// Gets the Dataflow that the query is returning data for.

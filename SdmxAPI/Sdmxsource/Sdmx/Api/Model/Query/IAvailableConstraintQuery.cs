@@ -110,14 +110,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         SdmxStructureType SpecificStructureReference { get; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [include history].
-        /// </summary>
-        /// <value>
-        ///   <c>true</c> if [include history]; otherwise, <c>false</c>.
-        /// </value>
-        bool IncludeHistory { get; set; }
-
-        /// <summary>
         ///     Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
         /// </summary>
         /// <param name="componentId">The component Id. </param>
