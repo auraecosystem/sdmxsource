@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._wsdlUrl, that.WadlUrl))
+                if (!ObjectUtil.Equivalent(this._wsdlUrl, that.WsdlUrl))
                 {
                     return false;
                 }
