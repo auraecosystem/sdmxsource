@@ -274,9 +274,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             this.SetDataOrMetadataReference(type, bean);
 
-            SetDataSources(type, bean);
-
             this.SetAttachment(type, bean);
+            SetDataSources(type, bean);
         }
 
         /// <summary>

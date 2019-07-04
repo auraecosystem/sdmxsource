@@ -353,7 +353,7 @@ namespace SdmxStructureParserTests
             }
         }
 
-        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml", IgnoreReason = "Needs to be looked at if the input is valid")]
+        [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
         [TestCase("tests/v21/Structure/CN_DP_DS_MDS.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
