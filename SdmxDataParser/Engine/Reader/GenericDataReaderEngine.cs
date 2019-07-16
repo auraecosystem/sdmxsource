@@ -412,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            if (inSeries && !string.IsNullOrEmpty(obsConcept))
+            if (NoSeries)
             {
                 this.BuildCurrentKeyAndObs(key, attributes, obsValue);
             }
