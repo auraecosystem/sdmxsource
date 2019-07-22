@@ -1,5 +1,25 @@
 # Changelog
 
+## sdmxsource.net v1.21.0 (2019-07-19)
+
+### Details v1.21.0
+
+1. In coorporation with OECD fixes related to SDMX v2.1 flat Generic Data
+1. Bug fixes related to Content Constraints and `QueryableDataSource`
+   1. Fix Content Constraint output when `QueryableDataSource` was used.
+   1. Fix equality tests for Content Constraints
+1. Refactoring regarding `includeHistory` and available constraint
+   1. `includeHistory` should not be part of the Available Constraint query model
+
+### Tickets v1.21.0
+
+The following new features added:
+
+- SDMXRI-1093: Support for flat SDMX v2.1 Generic Data data (OECD)
+- SDMXRI-1098: SdmxSource produces ContentConstrain in 2.1 xml in some cases (.NET) (future-QTM)
+- SDMXRI-1096: SdmxSource DataSource Bean/Object bug (.NET) (future-QTM)
+- SDMXRI-861: Implement ''include history'' in SDMX REST (.net) (QTM6-2018.SC000641)
+
 ## sdmxsource.net v1.20.0 (2019-06-25)
 
 ## Details v1.20.0
