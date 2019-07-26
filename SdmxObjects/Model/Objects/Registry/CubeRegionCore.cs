@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.KeyValues)
                 {
-                    if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
+                    if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues) || keyValuesMutable.TimeRange !=null)
                     {
                         this._keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
