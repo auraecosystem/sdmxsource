@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     #region Using directives
 
     using System;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the end date.
         /// </summary>
-        DateTime? EndDate { get; set; }
+        ISdmxDate EndDate { get; set; }
 
         /// <summary>
         ///     Gets or sets a value indicating whether the date is included in the range.
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the start date.
         /// </summary>
-        DateTime? StartDate { get; set; }
+        ISdmxDate StartDate { get; set; }
 
         /// <summary>
         ///     The create immutable instance.

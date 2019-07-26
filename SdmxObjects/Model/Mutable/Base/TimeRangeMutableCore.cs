@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
@@ -47,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The end date.
         /// </summary>
-        private DateTime? _endDate;
+        private ISdmxDate _endDate;
 
         /// <summary>
         ///     The is end inclusive.
@@ -62,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The start date.
         /// </summary>
-        private DateTime? _startDate;
+        private ISdmxDate _startDate;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TimeRangeMutableCore" /> class.
@@ -89,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (immutable.StartDate != null)
             {
-                this._startDate = immutable.StartDate.Date;
+                this._startDate = immutable.StartDate;
             }
 
             if (immutable.EndDate != null)
             {
-                this._endDate = immutable.EndDate.Date;
+                this._endDate = immutable.EndDate;
             }
 
             this._isIsRange = immutable.Range;
@@ -126,28 +127,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._isIsRange = false;
 
                 // FUNC 2.1 ObservationalTimePeriodType - does this work?
-                this._endDate = DateUtil.FormatDate(type.AfterPeriod.TypedValue, true);
+                this._endDate = new SdmxDateCore(DateUtil.FormatDate(type.AfterPeriod.TypedValue, true));
                 this._isEndInclusive = type.AfterPeriod.isInclusive;
             }
 
             if (type.BeforePeriod != null)
             {
                 this._isIsRange = false;
-                this._startDate = DateUtil.FormatDate(type.BeforePeriod.TypedValue, true);
+                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.BeforePeriod.TypedValue, true));
                 this._isStartInclusive = type.BeforePeriod.isInclusive;
             }
 
             if (type.StartPeriod != null)
             {
                 this._isIsRange = true;
-                this._startDate = DateUtil.FormatDate(type.StartPeriod.TypedValue, true);
+                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.StartPeriod.TypedValue, true));
                 this._isStartInclusive = type.StartPeriod.isInclusive;
             }
 
             if (type.EndPeriod != null)
             {
                 this._isIsRange = true;
-                this._startDate = DateUtil.FormatDate(type.EndPeriod.TypedValue, true);
+                this._startDate = new SdmxDateCore(DateUtil.FormatDate(type.EndPeriod.TypedValue, true));
                 this._isEndInclusive = type.EndPeriod.isInclusive;
             }
 
@@ -157,13 +158,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the end date.
         /// </summary>
-        public virtual DateTime? EndDate
+        public virtual ISdmxDate EndDate
         {
             get
             {
                 if (this._endDate != null)
                 {
-                    return new DateTime((this._endDate.Value.Ticks / 10000) * 10000);
+                    DateTime ? endDateTime = this._endDate.Date;
+                    return new SdmxDateCore((endDateTime.Value.Ticks / 10000) * 10000);
                 }
 
                 return null;
@@ -226,13 +228,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the start date.
         /// </summary>
-        public virtual DateTime? StartDate
+        public virtual ISdmxDate StartDate
         {
             get
             {
                 if (this._startDate != null)
                 {
-                    return new DateTime((this._startDate.Value.Ticks / 10000) * 10000);
+                    DateTime? startdDateTime = this._startDate.Date;
+                    return new SdmxDateCore((startdDateTime.Value.Ticks / 10000) * 10000);
                 }
 
                 return null;
@@ -275,8 +278,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 {
                     throw new SdmxSemmanticException("Time period with a range requires both a start and end period");
                 }
+                DateTime? startdDateTime = this._startDate.Date;
+                DateTime? endDateTime = this._endDate.Date;
 
-                if ((this._startDate.Value.Ticks / 10000) > (this._endDate.Value.Ticks / 10000))
+                if ((startdDateTime.Value.Ticks / 10000) > (endDateTime.Value.Ticks / 10000))
                 {
                     throw new SdmxSemmanticException("Time range can not specify start period after end period");
                 }
