@@ -162,13 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                if (this._endDate != null)
-                {
-                    DateTime ? endDateTime = this._endDate.Date;
-                    return new SdmxDateCore((endDateTime.Value.Ticks / 10000) * 10000);
-                }
-
-                return null;
+                return this._endDate;
             }
 
             set
@@ -232,13 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                if (this._startDate != null)
-                {
-                    DateTime? startdDateTime = this._startDate.Date;
-                    return new SdmxDateCore((startdDateTime.Value.Ticks / 10000) * 10000);
-                }
-
-                return null;
+                return this._startDate;
             }
 
             set

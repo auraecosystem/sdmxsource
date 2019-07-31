@@ -84,12 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (mutable.StartDate != null)
             {
-                this._startDate = new SdmxDateCore(mutable.StartDate);
+                this._startDate = mutable.StartDate;
             }
 
             if (mutable.EndDate != null)
             {
-                this._endDate = new SdmxDateCore(mutable.EndDate);
+                this._endDate = mutable.EndDate;
             }
 
             this._isRange = mutable.IsRange;
