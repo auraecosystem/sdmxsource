@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
                 if (this._startDate.IsLater(this._endDate))
                 {
-                       throw new SdmxSemmanticException("Time range can not specify start period after end period");
+                    throw new SdmxSemmanticException("Time range can not specify start period after end period");
                 }
             }
             else
