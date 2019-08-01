@@ -266,12 +266,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 {
                     throw new SdmxSemmanticException("Time period with a range requires both a start and end period");
                 }
-                DateTime? startdDateTime = this._startDate.Date;
-                DateTime? endDateTime = this._endDate.Date;
 
-                if ((startdDateTime.Value.Ticks / 10000) > (endDateTime.Value.Ticks / 10000))
+                if (this._startDate.IsLater(this._endDate))
                 {
-                    throw new SdmxSemmanticException("Time range can not specify start period after end period");
+                       throw new SdmxSemmanticException("Time range can not specify start period after end period");
                 }
             }
             else
