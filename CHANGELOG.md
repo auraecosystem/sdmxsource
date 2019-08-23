@@ -1,5 +1,14 @@
 # Changelog
 
+## sdmxsource.net v1.22.0 (2019-08-23)
+
+### Tickets v1.22.0
+
+The following new features added:
+
+- SDMXRI-1013: SDMX REST support detail=allcompletestubs (.NET)
+- SDMXRI-899: Support for Content Constraint Reference Period and Time Range (.NET)
+
 ## sdmxsource.net v1.21.0 (2019-07-19)
 
 ### Details v1.21.0
