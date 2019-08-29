@@ -62,8 +62,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var organisationUnitType = new OrganisationUnit();
                     returnType.Organisation.Add(organisationUnitType);
-                    this._organisationXmlAssembler.Assemble(organisationUnitType, item);
                     this.AssembleNameable(organisationUnitType.Content, item);
+                    this._organisationXmlAssembler.Assemble(organisationUnitType, item);
                     if (item.HasParentUnit)
                     {
                         LocalItemReferenceType parent = new LocalAgencyReferenceType();
