@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="OrganisationXmlAssembler.cs" company="EUROSTAT">
 //   Date Created : 2013-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -69,11 +69,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     contact.id = currentContact.Id;
                 }
 
-                if (ObjectUtil.ValidCollection(currentContact.Departments))
-                {
-                    contact.Department = this.GetTextType(currentContact.Departments);
-                }
-
                 if (ObjectUtil.ValidCollection(currentContact.Name))
                 {
                     if (contact.Name == null)
@@ -85,6 +80,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     {
                         contact.Name.Add(new Name { TypedValue = name.Value, lang = name.Locale });
                     }
+                }
+
+                if (ObjectUtil.ValidCollection(currentContact.Departments))
+                {
+                    contact.Department = this.GetTextType(currentContact.Departments);
                 }
 
                 if (ObjectUtil.ValidCollection(currentContact.Role))
