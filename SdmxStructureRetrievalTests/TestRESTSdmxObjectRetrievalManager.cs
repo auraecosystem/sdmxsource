@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestRESTSdmxObjectRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2015-05-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -49,7 +49,7 @@ namespace SdmxStructureRetrievalTests
         [Category("RequiresInternet")]
         public void TestGetMaintainableObjects()
         {
-            ISdmxObjectRetrievalManager retrievalManager = new RESTSdmxObjectRetrievalManager("https://registry.sdmx.org/ws/rest", new StructureQueryBuilderRest(), new StructureParsingManager(), new ReadableDataLocationFactory());
+            ISdmxObjectRetrievalManager retrievalManager = new RESTSdmxObjectRetrievalManager("https://registry.sdmx.org/ws/public/sdmxapi/rest", new StructureQueryBuilderRest(), new StructureParsingManager(), new ReadableDataLocationFactory());
             ISet<ICodelistObject> maintainableObjects = retrievalManager.GetMaintainableObjects<ICodelistObject>(new MaintainableRefObjectImpl(null, "CL_FREQ", null), false, true);
             Assert.IsNotEmpty(maintainableObjects);
         }

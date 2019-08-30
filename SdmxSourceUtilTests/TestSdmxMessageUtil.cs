@@ -258,62 +258,52 @@ namespace SdmxSourceUtilTests
             }
         }
 
-        [TestCase("tests/Data/Compact-VersionTwo.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Generic-VersionTwo.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Generic-VersionTwoPointOne.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Compact-VersionTwoPointOne.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CL_SEX_v1.1.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CR1_12_data_report.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+STS+2.0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/query.xml", QueryMessageEnumType.DataWhere)]
-        [TestCase("tests/v20/QueryProvisioningRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryProvisioningResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryRegistrationRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryRegistrationResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/queryResponse-estat-sts.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryResponseDataflowCategories.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryStructureRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryStructureResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitProvisioningRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitProvisioningResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitRegistrationRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitRegistrationResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitStructureRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitStructureResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/demography.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/ecb_exr_ng_full.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/response_demo_stub.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/repsonse_cl_all.xml", QueryMessageEnumType.Null, typeof(ArgumentException))]
-        public void TestGetQueryMessageTypesException(string file, QueryMessageEnumType expectedResult,Type type)
+        [TestCase("tests/Data/Compact-VersionTwo.xml")]
+        [TestCase("tests/Data/Generic-VersionTwo.xml")]
+        [TestCase("tests/Data/Generic-VersionTwoPointOne.xml")]
+        [TestCase("tests/Data/Compact-VersionTwoPointOne.xml")]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
+        [TestCase("tests/v20/CL_SEX_v1.1.xml")]
+        [TestCase("tests/v20/CR1_12_data_report.xml")]
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml")]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml")]
+        [TestCase("tests/v20/QueryProvisioningRequest.xml")]
+        [TestCase("tests/v20/QueryProvisioningResponse.xml")]
+        [TestCase("tests/v20/QueryRegistrationRequest.xml")]
+        [TestCase("tests/v20/QueryRegistrationResponse.xml")]
+        [TestCase("tests/v20/queryResponse-estat-sts.xml")]
+        [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
+        [TestCase("tests/v20/QueryStructureRequest.xml")]
+        [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
+        [TestCase("tests/v20/QueryStructureResponse.xml")]
+        [TestCase("tests/v20/SubmitProvisioningRequest.xml")]
+        [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
+        [TestCase("tests/v20/SubmitRegistrationRequest.xml")]
+        [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
+        [TestCase("tests/v20/SubmitStructureRequest.xml")]
+        [TestCase("tests/v20/SubmitStructureResponse.xml")]
+        [TestCase("tests/v20/SubmitSubscriptionRequest.xml")]
+        [TestCase("tests/v20/SubmitSubscriptionResponse.xml")]
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/response_demo_stub.xml")]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        public void TestGetQueryMessageTypesException(string file)
         {
-            Assert.Throws(type, (() =>
-            {
+            Assert.Throws<ArgumentException>(() => {
                 using (var readable = new FileReadableDataLocation(file))
                 {
-                    IList<QueryMessageEnumType> queryMessageEnumTypes = SdmxMessageUtil.GetQueryMessageTypes(readable);
-                    Assert.IsNotNull(queryMessageEnumTypes);
-                    if (expectedResult != QueryMessageEnumType.Null)
-                    {
-                        Assert.IsNotEmpty(queryMessageEnumTypes);
-                        var messageEnumTypes = from x in queryMessageEnumTypes where x == expectedResult select x;
-                        CollectionAssert.AreEquivalent(queryMessageEnumTypes, messageEnumTypes);
-                    }
+                    SdmxMessageUtil.GetQueryMessageTypes(readable);
                 }
-            }));
-            
+            });
         }
 
         /// <summary>
@@ -353,64 +343,63 @@ namespace SdmxSourceUtilTests
             }
         }
 
-        [TestCase("tests/Data/Compact-VersionTwo.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Generic-VersionTwo.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Generic-VersionTwoPointOne.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/Data/Compact-VersionTwoPointOne.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CL_SEX_v1.1.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/CR1_12_data_report.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+STS+2.0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/query.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/demography.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/ecb_exr_ng_full.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/response_demo_stub.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/repsonse_cl_all.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/query_cl_all.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/query_cl_regions.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/query_demo_stub.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        [TestCase("tests/v21/query_esms_children.xml", RegistryMessageEnumType.Null, typeof(ArgumentException))]
-        public void TestGetRegistryMessageTypeException(string file, RegistryMessageEnumType expectedResult,Type type)
+        [TestCase("tests/Data/Compact-VersionTwo.xml")]
+        [TestCase("tests/Data/Generic-VersionTwo.xml")]
+        [TestCase("tests/Data/Generic-VersionTwoPointOne.xml")]
+        [TestCase("tests/Data/Compact-VersionTwoPointOne.xml")]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
+        [TestCase("tests/v20/CL_SEX_v1.1.xml")]
+        [TestCase("tests/v20/CR1_12_data_report.xml")]
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml")]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml")]
+        [TestCase("tests/v20/query.xml")]
+        [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml")]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml")]
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/response_demo_stub.xml")]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/query_cl_all.xml")]
+        [TestCase("tests/v21/query_cl_regions.xml")]
+        [TestCase("tests/v21/query_demo_stub.xml")]
+        [TestCase("tests/v21/query_esms_children.xml")]
+        public void TestGetRegistryMessageTypeException(string file)
         {
-            Assert.Throws(type, (() => {
+            Assert.Throws<ArgumentException>(() => {
                 using (var readable = new FileReadableDataLocation(file))
                 {
-                    RegistryMessageEnumType registryMessageEnumType = SdmxMessageUtil.GetRegistryMessageType(readable);
-                    Assert.AreEqual(expectedResult, registryMessageEnumType);
+                    SdmxMessageUtil.GetRegistryMessageType(readable);
                 }
-            }));
+            });
             
         }
 
