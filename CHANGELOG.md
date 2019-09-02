@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.23.0 (2019-09-02)
+
+### Details v1.23.0
+
+1. Fix XML output for Organisation related Artefacts when Contact was included in the artefact.
+
+### Tickets v1.23.0
+
+The following new features added:
+
+- SDMXRI-1029: SdmxSource fix output for Agency with Contact (.net) (ISTAT,QTM2-2018-SC000941,future-QTM)
+
 ## sdmxsource.net v1.22.0 (2019-08-23)
 
 ### Tickets v1.22.0
