@@ -863,7 +863,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteConstraintAttachment(IConstraintAttachment constraintAttachment)
         {
-            if (constraintAttachment != null)
+            if (constraintAttachment == null)
                 return;
 
             //Write all dataProvider attachments
