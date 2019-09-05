@@ -74,7 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto.uri = assembleFrom.Uri;
             }
 
-            assembleInto.urn = assembleFrom.Urn;
+            if (HeaderScope.WriteUrn)
+            {
+                assembleInto.urn = assembleFrom.Urn;
+            }
         }
     }
 }
