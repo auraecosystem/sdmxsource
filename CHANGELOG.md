@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v1.24.0 (2019-09-09)
+
+### Details v1.24.0
+
+1. SdmxSource will no longer output URN by default in XML and JSON
+1. Bugfixes by ISTAT and OECD in SDMX-JSON Content Constraint parsing
+
+### Tickets v1.24.0
+
+The following new features added:
+
+- SDMXRI-720: Do not include URN in structural metadata output (COLLAB,OECD)
+
+The following bugs have been corrected:
+
+- SDMXRI-1114: Bug in SDMX JSON Content Contstraint parser (OECD, ISTAT)
+
 ## sdmxsource.net v1.23.0 (2019-09-02)
 
 ### Details v1.23.0
