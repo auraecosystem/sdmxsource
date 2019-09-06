@@ -66,7 +66,10 @@ namespace Org.Sdmxsource.Util
                 var contentType = new ContentType(contentTypeHeader);
                 if (contentType.Parameters != null)
                 {
-                    _writeUrn = contentType.Parameters.ContainsKey("urn") && bool.Parse(contentType.Parameters["urn"]);
+                    if (contentType.Parameters.ContainsKey("urn") && bool.TryParse(contentType.Parameters["urn"], out var writeUrn))
+                    {
+                        _writeUrn = writeUrn;
+                    }
                 }
             }
         }
