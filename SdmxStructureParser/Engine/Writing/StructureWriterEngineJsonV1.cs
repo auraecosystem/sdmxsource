@@ -24,6 +24,7 @@
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
@@ -1410,7 +1411,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             _jsonGenerator.WriteStringField("id", identifiableObject.Id);
 
-            if (identifiableObject.Urn != null)
+            if (identifiableObject.Urn != null && HeaderScope.WriteUrn)
             {
                 _jsonGenerator.WriteStringField("urn", identifiableObject.Urn.ToString());
             }
@@ -1495,7 +1496,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteStartObject();
 
             _jsonGenerator.WriteStringField("rel", "self");
-            _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
+            if (HeaderScope.WriteUrn)
+            {
+                _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
+            }
+           
             _jsonGenerator.WriteStringField("type", nameable.StructureType.UrnClass.ToLower());
             //todo: Add href, check Service URL
             

@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Util;
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
 {
     using System;
@@ -74,7 +78,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto.uri = assembleFrom.Uri;
             }
 
-            assembleInto.urn = assembleFrom.Urn;
+            if (HeaderScope.WriteUrn)
+            {
+                assembleInto.urn = assembleFrom.Urn;
+            }
         }
     }
 }
