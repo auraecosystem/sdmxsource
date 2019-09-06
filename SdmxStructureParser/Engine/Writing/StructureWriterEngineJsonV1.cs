@@ -24,6 +24,7 @@
 
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Util;
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {

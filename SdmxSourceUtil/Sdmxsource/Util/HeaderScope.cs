@@ -27,7 +27,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Mime;
 
-namespace Org
+namespace Org.Sdmxsource.Util
 {
     /// <inheritdoc />
     /// <summary>
