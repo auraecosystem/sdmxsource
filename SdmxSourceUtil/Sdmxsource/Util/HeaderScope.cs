@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Util
                 _range = ParseHeaderString(header);
             }
 
-            var contentTypeHeader = headerCollection[HttpRequestHeader.ContentType];
+            var contentTypeHeader = headerCollection[HttpRequestHeader.Accept];
 
             if (contentTypeHeader != null)
             {
