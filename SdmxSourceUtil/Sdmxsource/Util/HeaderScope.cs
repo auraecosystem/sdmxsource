@@ -48,10 +48,11 @@ namespace Org.Sdmxsource.Util
         [ThreadStatic] private static bool _writeUrn;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderScope"/> class.
+        /// Initializes a new instance of the <see cref="HeaderScope" /> class.
         /// </summary>
         /// <param name="headerCollection">The header collection.</param>
-        public HeaderScope(WebHeaderCollection headerCollection)
+        /// <param name="writeUrn">if set to <c>true</c> [write urn].</param>
+        public HeaderScope(WebHeaderCollection headerCollection, bool writeUrn)
         {
             var header = headerCollection[HttpRequestHeader.Range];
             if (header != null)
@@ -59,19 +60,7 @@ namespace Org.Sdmxsource.Util
                 _range = ParseHeaderString(header);
             }
 
-            var contentTypeHeader = headerCollection[HttpRequestHeader.Accept];
-
-            if (contentTypeHeader != null)
-            {
-                var contentType = new ContentType(contentTypeHeader);
-                if (contentType.Parameters != null)
-                {
-                    if (contentType.Parameters.ContainsKey("urn") && bool.TryParse(contentType.Parameters["urn"], out var writeUrn))
-                    {
-                        _writeUrn = writeUrn;
-                    }
-                }
-            }
+            _writeUrn = writeUrn;
         }
 
 
