@@ -56,6 +56,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
 
@@ -253,7 +254,7 @@ namespace SdmxDataParserTests
         {
             var sdmxObjects = GetSdmxObjects(dsdFile);
             var dsd = sdmxObjects.DataStructures.First();
-
+            HashSet<string> dataSetAttributes = dsd.DatasetAttributes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 var seriesCount = 0;
@@ -263,15 +264,25 @@ namespace SdmxDataParserTests
                 {
                     if (dataReaderEngine.MoveNextDataset())
                     {
+                        CheckAttributes(dataSetAttributes,  dataReaderEngine.DatasetAttributes, "DataSet");
+                        Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
+                        Assert.That(dataReaderEngine.CurrentDatasetHeader.DataStructureReference, Is.Not.Null);
+                        string dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
+                        // 
+                        var seriesAttributes = dsd.GetSeriesAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+                        var obsAttributes = dsd.GetObservationAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
                         while (dataReaderEngine.MoveNextKeyable())
                         {
                             Assert.That(dataReaderEngine.CurrentKey, Is.Not.Null);
                             seriesCount++;
                             if (dataReaderEngine.CurrentKey.Series)
                             {
+                                CheckAttributes(seriesAttributes, dataReaderEngine.CurrentKey.Attributes, "Series/DimensionGroup");
+
                                 while (dataReaderEngine.MoveNextObservation())
                                 {
                                     Assert.That(dataReaderEngine.CurrentObservation, Is.Not.Null);
+                                    CheckAttributes(obsAttributes, dataReaderEngine.CurrentObservation.Attributes, "Observation");
                                     observationCount++;
                                 }
                             }
@@ -281,6 +292,17 @@ namespace SdmxDataParserTests
 
                 Assert.AreEqual(expectedSeriesCount, seriesCount);
                 Assert.AreEqual(expectedObservationCount, observationCount);
+            }
+        }
+
+        private static void CheckAttributes(HashSet<string> dataSetAttributes, IList<IKeyValue> inputFileAttributes, string level)
+        {
+            if (ObjectUtil.ValidCollection(inputFileAttributes))
+            {
+                foreach (IKeyValue keyValue in inputFileAttributes)
+                {
+                    Assert.That(dataSetAttributes, Has.Member(keyValue.Concept), "Attribute {0} not a {1} attribute", keyValue.Concept, level);
+                }
             }
         }
 

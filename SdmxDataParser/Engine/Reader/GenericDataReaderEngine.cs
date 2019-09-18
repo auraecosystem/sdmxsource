@@ -43,6 +43,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
@@ -489,8 +490,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             var obsAttributes = new List<IKeyValue>();
 
             // TODO Possible bug the variable is not updated
-            var obsAttributeIds = new HashSet<string>(StringComparer.Ordinal);
-
+            var obsAttributeIds = DataStructureUtil.GetObservationConcepts(CurrentDsdInternal);
             if (attributes != null)
             {
                 foreach (var attribute in attributes)
