@@ -118,6 +118,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this.Validate();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DatasetStructureReferenceCore"/> class.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <param name="structureReference">The structure reference.</param>
+        /// <param name="serviceUrl">The service URL.</param>
+        /// <param name="structureUrl">The structure URL.</param>
+        /// <param name="dimensionAtObservation">The dimension at observation.</param>
+        /// <param name="isExplicitMeasures">if set to <c>true</c> [is explicit measures].</param>
+        public DatasetStructureReferenceCore(
+            string id,
+            IStructureReference structureReference,
+            Uri serviceUrl,
+            Uri structureUrl,
+            string dimensionAtObservation,
+            bool isExplicitMeasures)
+        {
+            this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            this._id = id;
+            this._structureReference = structureReference;
+            this._serviceUrl = serviceUrl;
+            this._structureUrl = structureUrl;
+            if (!string.IsNullOrWhiteSpace(dimensionAtObservation))
+            {
+                this._dimensionAtObservation = dimensionAtObservation;
+            }
+
+            IsExplicitMeasures = isExplicitMeasures;
+            this.Validate();
+        }
+
         // ///////////////////////////////////////////////////////////////////////////////////////////////////
         // ////////////BUILD FROM V2.1 XMLStreamReader    ///////////////////////////////////////////////////////
         // ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -279,6 +310,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 return this._dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
             }
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this instance is explicit measures.
+        /// </summary>
+        /// <value>
+        /// <c>true</c> if this instance is explicit measures; otherwise, <c>false</c>.
+        /// </value>
+        public bool IsExplicitMeasures { get; set; }
 
         /// <summary>
         ///     The validate.

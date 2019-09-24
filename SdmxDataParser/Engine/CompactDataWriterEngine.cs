@@ -471,7 +471,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 }
             }
 
-            this.WriteAttributeString(observationConceptId, obsConceptValue);
+            if (this._datasetHeader != null && this._datasetHeader.DataStructureReference.IsExplicitMeasures && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            {
+                this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0}:{1}",
+                    this.Namespaces.DataSetStructureSpecific.Prefix,
+                    obsConceptValue));
+            }
+            else
+            {
+                this.WriteAttributeString(observationConceptId, obsConceptValue);
+            }
+           
+            
+
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             this.TryWriteAttribute(this._primaryMeasureConcept, obsValue);
             this._startedObservation = true;

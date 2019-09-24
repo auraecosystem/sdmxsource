@@ -659,7 +659,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.EndDataSet();
             }
 
-            this._dimensionAtObservation = this.GetDimensionAtObservation(header);
+            this._datasetHeader = header;
+
+            this._dimensionAtObservation = this.GetDimensionAtObservation();
 
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);
