@@ -553,7 +553,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <returns>
         ///     The dimension at observation
         /// </returns>
-        protected override string GetDimensionAtObservation(IDatasetHeader header)
+        protected override string GetDimensionAtObservation()
         {
             return null;
         }

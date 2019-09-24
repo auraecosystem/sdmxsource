@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     The KeyFamily used by the dataset
         /// </summary>
-        private IDataStructureObject _keyFamilyBean;
+        protected IDataStructureObject _keyFamilyBean;
 
         /// <summary>
         ///     The optional internal field used to store the namespace Uri
@@ -111,6 +111,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     A value indicating whether the header has been written
         /// </summary>
         private bool _startedHeader;
+
+        protected IDatasetHeader _datasetHeader;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataStreamWriterBase" /> class.
@@ -310,6 +312,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dataStructure");
             }
 
+            this._datasetHeader = header;
+
             this._componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
@@ -320,13 +324,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (!this._startedHeader)
             {
-                this._dimensionAtObservation = this.GetDimensionAtObservation(header);
+                this._dimensionAtObservation = this.GetDimensionAtObservation();
 
                 this.WriteMessageTag();
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                headerWriter.WriteHeader(this._header, this._dimensionAtObservation, dataStructure);
+                headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference,dataStructure);
                 this.ParseAction(this._header);
                 if (this.IsDeleteMessage)
                 {
@@ -387,6 +391,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "{0}:ObsLevelDim:{1}", 
                     this._keyFamilyBean.Urn, 
                     this.DimensionAtObservation);
+
+                if (this._datasetHeader!= null && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
+                {
+                    this._namespace += ":explicit";
+                }
             }
             else
             {
@@ -493,14 +502,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <returns>
         ///     The dimension at observation
         /// </returns>
-        protected virtual string GetDimensionAtObservation(IDatasetHeader header)
+        protected virtual string GetDimensionAtObservation()
         {
             string dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            if (header != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
-                && (header.DataStructureReference != null
-                    && !string.IsNullOrWhiteSpace(header.DataStructureReference.DimensionAtObservation)))
+            if (this._datasetHeader != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                && (this._datasetHeader.DataStructureReference != null
+                    && !string.IsNullOrWhiteSpace(this._datasetHeader.DataStructureReference.DimensionAtObservation)))
             {
-                dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+                dimensionAtObservation = this._datasetHeader.DataStructureReference.DimensionAtObservation;
             }
 
             return dimensionAtObservation;

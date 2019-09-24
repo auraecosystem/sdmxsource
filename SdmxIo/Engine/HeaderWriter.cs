@@ -114,7 +114,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         public void WriteHeader(IHeader header)
         {
-            this.WriteHeader(header, null);
+            this.WriteHeader(header, null,null);
         }
 
         /// <summary>
@@ -127,13 +127,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <param name="dimensionAtObservation">
         ///     The dimension At Observation.
         /// </param>
+        /// <param name="datasetStructureReference"></param>
         /// <param name="dataStructureObjects">
         ///     The data Structure Objects.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="dataStructureObjects"/> is <see langword="null" />.</exception>
-        public void WriteHeader(
-            IHeader header, 
-            string dimensionAtObservation, 
+        public void WriteHeader(IHeader header,
+            string dimensionAtObservation,
+            IDatasetStructureReference datasetStructureReference,
             params IDataStructureObject[] dataStructureObjects)
         {
             IHeader providedHeader = header;
@@ -210,6 +211,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
                         this.WriteAttributeString(
                             AttributeNameTable.@namespace, 
                             this.Namespaces.DataSetStructureSpecific.NS);
+
+                        if (datasetStructureReference != null && datasetStructureReference.IsExplicitMeasures)
+                        {
+                            this.WriteAttributeString(AttributeNameTable.explicitMeasures, "true");
+                        }
                     }
 
                     // dimension at observation attribute

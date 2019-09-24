@@ -83,5 +83,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         /// </summary>
         /// <value> </value>
         bool Timeseries { get; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this instance is explicit measures.
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if this instance is explicit measures; otherwise, <c>false</c>.
+        /// </value>
+        bool IsExplicitMeasures { get; set; }
     }
 }
