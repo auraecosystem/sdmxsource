@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v1.24.1 (2019-09-27)
+
+### Tickets v1.24.1
+
+The following new features added:
+
+- SDMXRI-1053: Add support in SdmxSource for explicit measures in structure reference (.NET) (QTM2-2018-SC000941,sync-needed)
+- SDMXRI-720: Do not include URN in structural metadata output (COLLAB,OECD)
+
+The following bugs have been corrected:
+
+- SDMXRI-1093: Support for flat SDMX v2.1 Generic Data data
+
 ## sdmxsource.net v1.24.0 (2019-09-09)
 
 ### Details v1.24.0
