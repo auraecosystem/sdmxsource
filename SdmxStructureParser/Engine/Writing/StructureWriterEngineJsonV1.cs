@@ -814,7 +814,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 //TODO: Fix potential but, the CubRegion is always set the Include, event though the include flag in the SDMX ML is set to false 
                 WriteCubeRegion(contentConstraint.IncludedCubeRegion, true);
-
                 WriteCubeRegion(contentConstraint.ExcludedCubeRegion, false);
 
                 _jsonGenerator.WriteEndArray();
@@ -825,15 +824,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 _jsonGenerator.WriteArrayFieldStart("dataKeySets");
 
-                if (contentConstraint.IncludedSeriesKeys != null)
-                {
-                    WriteDataKeySet(contentConstraint.IncludedSeriesKeys.ConstrainedDataKeys, true);
-                }
-
-                if (contentConstraint.ExcludedSeriesKeys != null)
-                {
-                    WriteDataKeySet(contentConstraint.ExcludedSeriesKeys.ConstrainedDataKeys, false);
-                }
+                WriteDataKeySet(contentConstraint.IncludedSeriesKeys?.ConstrainedDataKeys, true);
+                WriteDataKeySet(contentConstraint.ExcludedSeriesKeys?.ConstrainedDataKeys, false);
 
                 _jsonGenerator.WriteEndArray();
             }
@@ -843,15 +835,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 _jsonGenerator.WriteArrayFieldStart("metadataKeySets");
 
-                if (contentConstraint.IncludedMetadataKeys != null)
-                {
-                    WriteMetadataKeySet(contentConstraint.IncludedMetadataKeys.ConstrainedDataKeys, true, contentConstraint.MetadataTargetRegion);
-                }
-
-                if (contentConstraint.ExcludedMetadataKeys != null)
-                {
-                    WriteMetadataKeySet(contentConstraint.ExcludedMetadataKeys.ConstrainedDataKeys, false, contentConstraint.MetadataTargetRegion);
-                }
+                WriteMetadataKeySet(contentConstraint.IncludedMetadataKeys?.ConstrainedDataKeys, true, contentConstraint.MetadataTargetRegion);
+                WriteMetadataKeySet(contentConstraint.ExcludedMetadataKeys?.ConstrainedDataKeys, false, contentConstraint.MetadataTargetRegion);
 
                 _jsonGenerator.WriteEndArray();
             }
@@ -866,6 +851,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (constraintAttachment == null)
                 return;
+
+            _jsonGenerator.WriteObjectFieldStart("constraintAttachment");
 
             //Write all dataProvider attachments
             ICrossReference dataProvider = constraintAttachment.StructureReference.FirstOrDefault(x => x.TargetReference.EnumType == SdmxStructureEnumType.DataProvider);
@@ -974,7 +961,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteEndArray();
         }
 
-
         private void WriteCubeRegion(ICubeRegion cubeRegion, bool isIncluded)
         {
             if (cubeRegion != null)
@@ -990,7 +976,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndObject();
             }
         }
-
 
         private void WriteValueSet(string propertyName, IEnumerable<IKeyValues> keyValues)
         {
@@ -1069,23 +1054,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteDataKeySet(IList<IConstrainedDataKey> dataKeySet, bool isIncluded)
         {
-            if (dataKeySet != null && dataKeySet.Any())
+            if (dataKeySet==null || !dataKeySet.Any())
+                return;
+
+            _jsonGenerator.WriteStartObject();
+            _jsonGenerator.WriteBooleanField("isIncluded", isIncluded);
+
+            _jsonGenerator.WriteArrayFieldStart("keys");
+            foreach (var constrainedDataKey in dataKeySet)
             {
-                _jsonGenerator.WriteStartObject();
-
-                _jsonGenerator.WriteBooleanField("isIncluded", isIncluded);
-
-                _jsonGenerator.WriteArrayFieldStart("keys");
-
-                foreach (var constrainedDataKey in dataKeySet)
-                {
-                    WriteDataKey(constrainedDataKey);
-                }
-
-                _jsonGenerator.WriteEndArray();
-
-                _jsonGenerator.WriteEndObject();
+                WriteDataKey(constrainedDataKey);
             }
+            _jsonGenerator.WriteEndArray();
+
+            _jsonGenerator.WriteEndObject();
         }
 
         private void WriteDataKey(IConstrainedDataKey constrainedDataKey)
@@ -1114,44 +1096,45 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteMetadataKeySet(IList<IConstrainedDataKey> dataKeySet, bool isIncluded, IMetadataTargetRegion targetRegion)
         {
-            if (dataKeySet != null && dataKeySet.Any())
+            if (dataKeySet == null || !dataKeySet.Any())
+                return;
+
+            _jsonGenerator.WriteStartObject();
+            _jsonGenerator.WriteBooleanField("isIncluded", isIncluded);
+
+            // --- start array -----
+
+            _jsonGenerator.WriteArrayFieldStart("keys");
+
+            foreach (var constrainedDataKey in dataKeySet)
             {
                 _jsonGenerator.WriteStartObject();
 
-                _jsonGenerator.WriteBooleanField("isIncluded", isIncluded);
+                _jsonGenerator.WriteStringField("metadataTarget", targetRegion.MetadataTarget);
+                _jsonGenerator.WriteStringField("report", targetRegion.Report);
 
-                _jsonGenerator.WriteArrayFieldStart("keys");
-
-                foreach (var constrainedDataKey in dataKeySet)
-                {
-                    _jsonGenerator.WriteStartObject();
-
-                    _jsonGenerator.WriteStringField("metadataTarget", targetRegion.MetadataTarget);
-                    _jsonGenerator.WriteStringField("report", targetRegion.Report);
-
-                    WriteMetadataKeyValues(constrainedDataKey.KeyValues);
-
-                    _jsonGenerator.WriteEndArray();
-                    _jsonGenerator.WriteEndObject();
-                }
-
-                _jsonGenerator.WriteEndArray();
+                WriteMetadataKeyValues(constrainedDataKey.KeyValues);
 
                 _jsonGenerator.WriteEndObject();
             }
+
+            _jsonGenerator.WriteEndArray();
+
+            // --- end array -----
+
+            _jsonGenerator.WriteEndObject();
         }
 
-        private void WriteMetadataKeyValues(IEnumerable<IKeyValue> keyValues)
+        private void WriteMetadataKeyValues(IList<IKeyValue> keyValues)
         {
-            var keyValuesArray = keyValues as IKeyValue[] ?? keyValues.ToArray();
-            if (!keyValuesArray.Any())
-            {
+            if (keyValues == null || !keyValues.Any())
                 return;
-            }
+
+            // --- start array -----
 
             _jsonGenerator.WriteArrayFieldStart("keyValues");
 
-            foreach (var keyValue in keyValuesArray)
+            foreach (var keyValue in keyValues)
             {
                 _jsonGenerator.WriteStartObject();
 
@@ -1166,11 +1149,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
 
                 _jsonGenerator.WriteStringField("object", ""); //TODO: Locate source of this element
-
                 _jsonGenerator.WriteStringField("value", keyValue.Code);
 
                 _jsonGenerator.WriteEndObject();
             }
+
+            _jsonGenerator.WriteEndArray();
+
+            // --- end array -----
         }
 
         private void WriteMetadataTargetRegion(IMetadataTargetRegion targetRegion)
@@ -1492,9 +1478,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             //type: "A hint about the type of representation returned by the link."
             //hreflang: "The natural language of the external link, the same as used in the HTTP Accept-Language request header."
             //"href"
+
             //Self reference
             _jsonGenerator.WriteStartObject();
-
             _jsonGenerator.WriteStringField("rel", "self");
             if (HeaderScope.WriteUrn)
             {
@@ -1502,24 +1488,39 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
            
             _jsonGenerator.WriteStringField("type", nameable.StructureType.UrnClass.ToLower());
-            //todo: Add href, check Service URL
-            
             _jsonGenerator.WriteEndObject();
 
-            var structure = nameable as IStructureUsage;
+            var structure = nameable as IMaintainableObject;
 
             if(structure != null)
             {
+                if (structure.IsExternalReference != null && structure.IsExternalReference.IsTrue)
+                {
+                    _jsonGenerator.WriteStartObject();
+                    _jsonGenerator.WriteStringField("href", structure.StructureUrl?.ToString());
+                    _jsonGenerator.WriteStringField("rel", "external");
+
+                    if (HeaderScope.WriteUrn)
+                    {
+                        _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
+                    }
+
+                    _jsonGenerator.WriteEndObject();
+                }
+
                 foreach (var reference in nameable.CrossReferences)
                 {
                     if (reference.TargetReference.EnumType == SdmxStructureEnumType.Dsd || reference.TargetReference.EnumType == SdmxStructureEnumType.Msd)
                     {
                         _jsonGenerator.WriteStartObject();
-
                         _jsonGenerator.WriteStringField("rel", "structure");
-                        _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
-                        _jsonGenerator.WriteStringField("type", reference.TargetReference.UrnClass.ToLower());
 
+                        if (HeaderScope.WriteUrn)
+                        {
+                            _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
+                        }
+
+                        _jsonGenerator.WriteStringField("type", reference.TargetReference.UrnClass.ToLower());
                         _jsonGenerator.WriteEndObject();
                     }
                 }
