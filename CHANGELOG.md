@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.24.2 (2019-10-11)
+
+### Details v1.24.2
+
+1. SDMX JSON fixes from OECD
+
+### Tickets v1.24.2
+
+The following new features added:
+
+- SDMXRI-1145: Add external link to a json structure message when artifact has isExternalReference=true (OECD)
+
 ## sdmxsource.net v1.24.1 (2019-09-27)
 
 ### Tickets v1.24.1
