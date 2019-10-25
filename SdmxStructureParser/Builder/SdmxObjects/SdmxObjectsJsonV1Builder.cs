@@ -161,6 +161,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
         private void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
         {
+            if (dataStructures == null || beans == null)
+            {
+                return;
+            }
+
             foreach (var item in dataStructures)
             {
                 var dsd = JsonConvert.DeserializeObject<DataStructureDTO>(item.ToString());
