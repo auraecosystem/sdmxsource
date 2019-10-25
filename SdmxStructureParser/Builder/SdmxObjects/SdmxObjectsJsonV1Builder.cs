@@ -22,6 +22,10 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Newtonsoft.Json;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 {
     using Api.Model.Mutable.CategoryScheme;
@@ -57,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
     /// <summary>
     ///     This is the Parser for Json V1 Structure message.
-    ///     For the time being it handles Dataflow, AgencyScheme, CategoryScheme, Categorisation, ConceptScheme, CodeList requests
+    ///     For the time being it handles Dataflow, AgencyScheme, CategoryScheme, Categorisation, ConceptScheme, CodeList,DataStructure requests
     /// </summary>
     public class SdmxObjectsJsonV1Builder : AbstractSdmxObjectsBuilder, IBuilder<ISdmxObjects, JObject>
     {
@@ -149,10 +153,388 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 this.ProcessCategorisations(data["categorisations"], beans);
                 this.ProcessConceptSchemes(data["conceptSchemes"], beans);
                 this.ProcessCodeLists(data["codelists"], beans);
+                this.ProcessDatastructures(data["datastructures"], beans);
             }
 
             return beans;
         }
+
+        private void ProcessDatastructures(JToken dataStructures, SdmxObjectsImpl beans)
+        {
+            foreach (var item in dataStructures)
+            {
+                var dsd = JsonConvert.DeserializeObject<DataStructureDTO>(item.ToString());
+
+                IDataStructureMutableObject dataStructureMutableCore = new DataStructureMutableCore();
+                foreach (var name in dsd.Names)
+                {
+                    dataStructureMutableCore.AddName(name.Key, name.Value);
+                }
+                if (dsd.Description != null)
+                {
+                    foreach (var desc in dsd.Descriptions)
+                    {
+                        dataStructureMutableCore.AddName(desc.Key, desc.Value);
+                    }
+                }
+                dataStructureMutableCore.Id = dsd.Id;
+                dataStructureMutableCore.AgencyId = dsd.AgencyID;
+                dataStructureMutableCore.Version = dsd.Version;
+                if (dsd.ValidFrom > DateTime.MinValue)
+                {
+                    dataStructureMutableCore.StartDate = dsd.ValidFrom;
+                }
+                if (dsd.ValidTo > DateTime.MinValue)
+                {
+                    dataStructureMutableCore.EndDate = dsd.ValidTo;
+                }
+
+                dataStructureMutableCore.FinalStructure = TertiaryBool.ParseBoolean(dsd.IsFinal);
+
+                if (dsd.Annotations != null)
+                {
+                    foreach (var itemAnn in dsd.Annotations)
+                    {
+                        var annItemCore = new AnnotationMutableCore();
+                        if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                        {
+                            annItemCore.Id = itemAnn.Id;
+                        }
+                        if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                        {
+                            annItemCore.Title = itemAnn.Title;
+                        }
+                        if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                        {
+                            annItemCore.Type = itemAnn.Type;
+                        }
+                        if (itemAnn.Texts != null)
+                        {
+                            foreach (var itemTxt in itemAnn.Texts)
+                            {
+                                annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                            }
+                        }
+                        dataStructureMutableCore.AddAnnotation(annItemCore);
+                    }
+                }
+
+                if (dsd.DataStructureComponents != null)
+                {
+                    if (dsd.DataStructureComponents.AttributeList != null)
+                    {
+                        foreach (var itemAttr in dsd.DataStructureComponents.AttributeList.Attributes)
+                        {
+                            IAttributeMutableObject attr = new AttributeMutableCore();
+                            attr.Id = itemAttr.Id;
+                            attr.AssignmentStatus = itemAttr.AssignmentStatus;
+                            attr.ConceptRef = SetConceptRef(itemAttr.ConceptIdentity);
+                            attr.Representation = SetRappresentation(itemAttr.LocalRepresentation, true);
+                            if (itemAttr.AttributeRelationship != null)
+                            {
+                                if (!string.IsNullOrWhiteSpace(itemAttr.AttributeRelationship.PrimaryMeasure))
+                                {
+                                    attr.PrimaryMeasureReference = itemAttr.AttributeRelationship.PrimaryMeasure;
+                                    attr.AttachmentLevel = AttributeAttachmentLevel.Observation;
+                                }
+                                else if (itemAttr.AttributeRelationship.AttachmentGroups != null && itemAttr.AttributeRelationship.AttachmentGroups.Length > 0)
+                                {
+                                    attr.AttachmentGroup = itemAttr.AttributeRelationship.AttachmentGroups[0];
+                                    attr.AttachmentLevel = AttributeAttachmentLevel.Group;
+                                }
+                                else if (itemAttr.AttributeRelationship.Dimensions != null)
+                                {
+                                    attr.AttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
+                                    foreach (var itemStr in itemAttr.AttributeRelationship.Dimensions)
+                                    {
+                                        attr.DimensionReferences.Add(itemStr);
+                                    }
+                                }
+                                else
+                                {
+                                    attr.AttachmentLevel = AttributeAttachmentLevel.DataSet;
+                                }
+                            }
+                            if (itemAttr.Annotations != null)
+                            {
+                                foreach (var itemAnn in itemAttr.Annotations)
+                                {
+                                    var annItemCore = new AnnotationMutableCore();
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                                    {
+                                        annItemCore.Id = itemAnn.Id;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                                    {
+                                        annItemCore.Title = itemAnn.Title;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                                    {
+                                        annItemCore.Type = itemAnn.Type;
+                                    }
+                                    if (itemAnn.Texts != null)
+                                    {
+                                        foreach (var itemTxt in itemAnn.Texts)
+                                        {
+                                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                                        }
+                                    }
+                                    attr.AddAnnotation(annItemCore);
+                                }
+                            }
+                            dataStructureMutableCore.AddAttribute(attr);
+                        }
+                    }
+
+                    if (dsd.DataStructureComponents.DimensionList != null)
+                    {
+                        var allDim = new Dictionary<int, IDimensionMutableObject>();
+
+                        foreach (var itemDim in dsd.DataStructureComponents.DimensionList.Dimensions)
+                        {
+                            IDimensionMutableObject dim = new DimensionMutableCore();
+                            dim.Id = itemDim.Id;
+
+                            dim.ConceptRef = SetConceptRef(itemDim.ConceptIdentity);
+                            dim.Representation = SetRappresentation(itemDim.LocalRepresentation, true);
+                            if (dim.Id.Equals("FREQ", StringComparison.InvariantCultureIgnoreCase))
+                            {
+                                dim.FrequencyDimension = true;
+                            }
+                            if (itemDim.Annotations != null)
+                            {
+                                foreach (var itemAnn in itemDim.Annotations)
+                                {
+                                    var annItemCore = new AnnotationMutableCore();
+                                    annItemCore.Id = itemAnn.Id;
+                                    annItemCore.Title = itemAnn.Title;
+                                    annItemCore.Type = itemAnn.Type;
+                                    if (itemAnn.Texts != null)
+                                    {
+                                        foreach (var itemTxt in itemAnn.Texts)
+                                        {
+                                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                                        }
+                                    }
+                                    dim.AddAnnotation(annItemCore);
+                                }
+                            }
+                            var i = itemDim.Position;
+                            while (allDim.ContainsKey(i))
+                            {
+                                i++;
+                            }
+                            allDim.Add(i, dim);
+                        }
+                        foreach (var itemDim in dsd.DataStructureComponents.DimensionList.MeasureDimensions)
+                        {
+                            IDimensionMutableObject dim = new DimensionMutableCore();
+                            dim.Id = itemDim.Id;
+                            dim.MeasureDimension = true;
+                            dim.ConceptRef = SetConceptRef(itemDim.ConceptIdentity);
+                            dim.Representation = SetRappresentation(itemDim.LocalRepresentation, false);
+                            if (itemDim.Annotations != null)
+                            {
+                                foreach (var itemAnn in itemDim.Annotations)
+                                {
+                                    var annItemCore = new AnnotationMutableCore();
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                                    {
+                                        annItemCore.Id = itemAnn.Id;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                                    {
+                                        annItemCore.Title = itemAnn.Title;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                                    {
+                                        annItemCore.Type = itemAnn.Type;
+                                    }
+                                    if (itemAnn.Texts != null)
+                                    {
+                                        foreach (var itemTxt in itemAnn.Texts)
+                                        {
+                                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                                        }
+                                    }
+                                    dim.AddAnnotation(annItemCore);
+                                }
+                            }
+                            var i = itemDim.Position;
+                            while (allDim.ContainsKey(i))
+                            {
+                                i++;
+                            }
+                            allDim.Add(i, dim);
+                        }
+                        foreach (var itemDim in dsd.DataStructureComponents.DimensionList.TimeDimensions)
+                        {
+                            IDimensionMutableObject dim = new DimensionMutableCore();
+                            dim.Id = itemDim.Id;
+                            dim.TimeDimension = true;
+                            dim.ConceptRef = SetConceptRef(itemDim.ConceptIdentity);
+                            dim.Representation = SetRappresentation(itemDim.LocalRepresentation, true);
+                            if (itemDim.Annotations != null)
+                            {
+                                foreach (var itemAnn in itemDim.Annotations)
+                                {
+                                    var annItemCore = new AnnotationMutableCore();
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                                    {
+                                        annItemCore.Id = itemAnn.Id;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                                    {
+                                        annItemCore.Title = itemAnn.Title;
+                                    }
+                                    if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                                    {
+                                        annItemCore.Type = itemAnn.Type;
+                                    }
+                                    if (itemAnn.Texts != null)
+                                    {
+                                        foreach (var itemTxt in itemAnn.Texts)
+                                        {
+                                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                                        }
+                                    }
+                                    dim.AddAnnotation(annItemCore);
+                                }
+                            }
+                            var i = itemDim.Position;
+                            while (allDim.ContainsKey(i))
+                            {
+                                i++;
+                            }
+                            allDim.Add(i, dim);
+                        }
+
+                        var list = allDim.Keys.ToList();
+                        list.Sort();
+                        foreach (var key in list)
+                        {
+                            dataStructureMutableCore.AddDimension(allDim[key]);
+                        }
+                    }
+
+                    if (dsd.DataStructureComponents.MeasureList != null && dsd.DataStructureComponents.MeasureList.PrimaryMeasure != null)
+                    {
+                        dataStructureMutableCore.PrimaryMeasure = new PrimaryMeasureMutableCore();
+                        dataStructureMutableCore.PrimaryMeasure.ConceptRef = SetConceptRef(dsd.DataStructureComponents.MeasureList.PrimaryMeasure.ConceptIdentity);
+                        dataStructureMutableCore.PrimaryMeasure.Representation = SetRappresentation(dsd.DataStructureComponents.MeasureList.PrimaryMeasure.LocalRepresentation, true);
+                        if (dsd.DataStructureComponents.MeasureList.PrimaryMeasure.Annotations != null)
+                        {
+                            foreach (var itemAnn in dsd.DataStructureComponents.MeasureList.PrimaryMeasure.Annotations)
+                            {
+                                var annItemCore = new AnnotationMutableCore();
+                                if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                                {
+                                    annItemCore.Id = itemAnn.Id;
+                                }
+                                if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                                {
+                                    annItemCore.Title = itemAnn.Title;
+                                }
+                                if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                                {
+                                    annItemCore.Type = itemAnn.Type;
+                                }
+                                if (itemAnn.Texts != null)
+                                {
+                                    foreach (var itemTxt in itemAnn.Texts)
+                                    {
+                                        annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                                    }
+                                }
+                                dataStructureMutableCore.PrimaryMeasure.AddAnnotation(annItemCore);
+                            }
+                        }
+                    }
+
+                    if (dsd.DataStructureComponents.Groups != null)
+                    {
+                        foreach (var itemGrp in dsd.DataStructureComponents.Groups)
+                        {
+                            IGroupMutableObject group = new GroupMutableCore();
+                            group.Id = itemGrp.Id;
+                            foreach (var itemGrpDim in itemGrp.GroupDimensions)
+                            {
+                                group.DimensionRef.Add(itemGrpDim);
+                            }
+                            dataStructureMutableCore.AddGroup(group);
+                        }
+                    }
+
+                }
+                beans.AddDataStructure(dataStructureMutableCore.ImmutableInstance);
+            }
+        }
+
+        private StructureReferenceImpl SetConceptRef(string conceptIdentity)
+        {
+            if (string.IsNullOrWhiteSpace(conceptIdentity))
+            {
+                return null;
+            }
+            var conceptIdentitySplit = conceptIdentity.Split('=');
+            var conceptAgencyId = "";
+            var conceptId = "";
+            var conceptVersion = "";
+            string conceptType = null;
+            if (conceptIdentitySplit.Length > 1)
+            {
+                conceptIdentitySplit[1] = conceptIdentitySplit[1].Replace('(', '+').Replace(')', '+').Replace(':', '+');
+                var tmpSplit = conceptIdentitySplit[1].Split('+');
+                conceptAgencyId = tmpSplit[0];
+                conceptId = tmpSplit[1];
+                conceptVersion = tmpSplit[2];
+                if (tmpSplit.Length > 3)
+                {
+                    conceptType = tmpSplit[3].Replace(".", "");
+                }
+                return new StructureReferenceImpl
+                (
+                    conceptAgencyId,
+                    conceptId,
+                    conceptVersion,
+                    SdmxStructureEnumType.Concept,
+                    conceptType
+                );
+            }
+            return null;
+        }
+        private RepresentationMutableCore SetRappresentation(DataStructureDTO.Localrepresentation representation, bool codeList)
+        {
+            if (representation != null && !string.IsNullOrWhiteSpace(representation.Enumeration))
+            {
+                var rapIdentitySplit = representation.Enumeration.Split('=');
+                var rapAgencyId = "";
+                var rapId = "";
+                var rapVersion = "";
+                if (rapIdentitySplit.Length > 1)
+                {
+                    rapIdentitySplit[1] = rapIdentitySplit[1].Replace('(', '+').Replace(')', '+').Replace(':', '+');
+                    var tmpSplit = rapIdentitySplit[1].Split('+');
+                    rapAgencyId = tmpSplit[0];
+                    rapId = tmpSplit[1];
+                    rapVersion = tmpSplit[2];
+                    return new RepresentationMutableCore
+                    {
+                        Representation =
+                        new StructureReferenceImpl
+                        (
+                            rapAgencyId,
+                            rapId,
+                            rapVersion,
+                            codeList ? SdmxStructureEnumType.CodeList : SdmxStructureEnumType.ConceptScheme,
+                            null
+                        )
+                    };
+                }
+            }
+            return null;
+        }
+
 
         /// <summary>
         /// Create Annotations based on the input Annotations
@@ -708,7 +1090,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         if (joReceiver["name"] != null)
                         {
-                            //receiverName.Add(new TextTypeWrapperImpl(this._locale, joReceiver.Value<string>("name"), null));
+                            //receiverName.Add(new TextTypeWrapperImpl(this._locale, joReceiver.Value<string>("name"\), null));
                         }
 
                         receiver.Add(new PartyCore(receiverName, joReceiver.Value<string>("id"), new List<IContact>(), null));
@@ -964,5 +1346,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
+    }
+
+    public class Annotation
+    {
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public string Type { get; set; }
+        public string Text { get; set; }
+        public Dictionary<string, string> Texts { get; set; }
     }
 }
