@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v1.24.3 (2019-10-25)
+
+### Details v1.24.3
+
+1. Support parsing SDMX-JSON DataStructures (from ISTAT)
+1. Added Generic Flat test from SDMX TWG for Generic Data Reader Engine
+
+### Tickets v1.24.3
+
+The following new features added:
+
+- SDMXRI-1084: SDMX JSON DSD Parser (.NET) (ISTAT,QTM2-2018-SC000941)
+
+The following bugs have been corrected:
+
+- SDMXRI-1093: Support for flat SDMX v2.1 Generic Data data
+
 ## sdmxsource.net v1.24.2 (2019-10-11)
 
 ### Details v1.24.2
