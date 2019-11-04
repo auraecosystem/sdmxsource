@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DatasetInfoDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2016-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// <summary>
     /// DatasetInfoDataWriterEngine class.
     /// </summary>
-    public class DatasetInfoDataWriterEngine : DecoratedDataWriterEngine
+    public abstract class DatasetInfoDataWriterEngine : DecoratedDataWriterEngine
     {
         /// <summary>
         /// The _codes for component map.
@@ -169,7 +169,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var currentComponent in this.CurrentDsdSuperObject.Components)
             {
-                this._codesForComponentMap.Add(currentComponent.Id, new List<string>());
+                if (!this._codesForComponentMap.ContainsKey(currentComponent.Id))
+                {
+                    this._codesForComponentMap.Add(currentComponent.Id, new List<string>());
+                }
             }
 
             if (!this._codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))

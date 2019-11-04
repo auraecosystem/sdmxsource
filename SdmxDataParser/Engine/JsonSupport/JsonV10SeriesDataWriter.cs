@@ -28,6 +28,9 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Api.Model.Header;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
@@ -47,7 +50,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Model;
     using Org.Sdmxsource.Sdmx.Util.Date;
@@ -104,20 +106,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             try
             {
-                this.JsonGenerator.WriteEnd();
-                this.JsonGenerator.WriteEnd();
+                this.CloseDataSet();
 
-                if (this.CurrentPosition == DataPosition.SeriesKey || this.CurrentPosition == DataPosition.SeriesKeyAttribute || this.CurrentPosition == DataPosition.Observation
-                    || this.CurrentPosition == DataPosition.ObservationAttribute)
-                {
-                    this.JsonGenerator.WriteEnd();
-
-                    if (this.CurrentPosition == DataPosition.Observation || this.CurrentPosition == DataPosition.ObservationAttribute)
-                    {
-                        this.JsonGenerator.WriteEnd();
-                        this.JsonGenerator.WriteEnd();
-                    }
-                }
+                this.JsonGenerator.WriteEnd(); // Closes dataSets array
 
                 this.WriteStructure();
             }
@@ -146,6 +137,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 this._seriesArrayStarted = true;
             }
+        }
+
+        /// <summary>
+        /// Closes series array object if it has already been started
+        /// </summary>
+        protected override void CloseSeries()
+        {
+            if (!this._seriesArrayStarted)
+            {
+                return;
+            }
+
+            this.CloseObservations();
+
+            // If series array has been started at the previous dataset then close it
+             this.JsonGenerator.WriteEnd(); // Closes the last series key object written
+
+            this.JsonGenerator.WriteEnd(); // Closes "series" object
+
+            this._seriesArrayStarted = false;
+        }
+
+        /// <summary>
+        /// Closes last observation written and observations object
+        /// </summary>
+        protected override void CloseObservations()
+        {
+            if (this.CurrentPosition != DataPosition.Observation && this.CurrentPosition != DataPosition.ObservationAttribute)
+            {
+                return;
+            }
+
+            this.JsonGenerator.WriteEnd(); // Closes observations object
         }
 
         /// <summary>

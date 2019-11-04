@@ -133,6 +133,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
+        /// Closes a dataset object in JSON
+        /// </summary>
+        protected override void CloseDataSet()
+        {
+            // Not implemented as this version of Json writer does not comply with recent standard
+        }
+
+        /// <summary>
         /// Writes the attributes.
         /// </summary>
         protected abstract void WriteAttributes();

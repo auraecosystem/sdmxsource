@@ -163,6 +163,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (!this._headerWritten)
             {
+                // Start document
                 this._jsonGenerator.WriteStartObject();
 
                 // Create the appropriate internal writer.
@@ -189,11 +190,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 this.WriteDocumentHeader();
                 this._headerWritten = true;
-            }
-            else
-            {
-                // End previous dataset.
-                this._jsonGenerator.WriteEndObject();
             }
 
             this._internalWriter.StartDataset(dataflow, dsd, header, annotations);

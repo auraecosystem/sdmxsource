@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.Util.Date;
+
 namespace SdmxDataParserTests
 {
     using System;
@@ -772,6 +774,122 @@ namespace SdmxDataParserTests
         }
 
         /// <summary>
+        /// Test unit for <see cref="JsonV10DataWriterEngine"/>
+        /// </summary>
+        /// <param name="dimensionAtObservation">
+        /// The dimension at observation. When value is DatasetStructureReference.AllDimensions then output format is flat, othwerwise series.
+        /// </param>
+        [TestCase(DatasetStructureReference.AllDimensions)]
+        [TestCase(null)]
+        public void TestJsonV10DataWriterEngineMultiDataset(string dimensionAtObservation)
+        {
+            string outFileName = $"multi-dataset-{(dimensionAtObservation == DatasetStructureReference.AllDimensions ? "flat" : "series")}.json";
+
+            FileInfo outJson = new FileInfo(outFileName);
+
+            DataType dataType = DataType.GetFromEnum(DataEnumType.Json10);
+
+            var sdmxObjects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
+            IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
+
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var startTime = new DateTime(2012, 1, 1);
+
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("en")
+                },
+                new List<CultureInfo>()
+                {
+                    CultureInfo.GetCultureInfo("en")
+                },
+                CultureInfo.GetCultureInfo("en"));
+
+            using (Stream writer = outJson.Create())
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(
+                        new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                        dataType,
+                        preferedLanguageTranslator),
+                    writer))
+                {
+                    IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+
+                    var header = new HeaderImpl("IDTEST", "ESTAT");
+                    dataWriter.WriteHeader(header);
+
+                    IDatasetHeader dataSetHeader = new DatasetHeaderCore("UPDATE", DatasetAction.GetFromEnum(DatasetActionEnumType.Replace), dsRef);
+                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                    var getPeriod1 = GetPeriodFunc("M", startTime);
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat("M"));
+
+                    for (int i = 0; i < 5; i++)
+                    {
+                        string period = getPeriod1(i);
+                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, period, i.ToString(CultureInfo.InvariantCulture));
+                        dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+                    }
+
+                    IDatasetHeader dataSetHeaderDelete = new DatasetHeaderCore("DELETE", DatasetAction.GetFromEnum(DatasetActionEnumType.Delete), dsRef);
+                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeaderDelete);
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat("M"));
+
+                    var getPeriod = GetPeriodFunc("M", new DateTime(2006, 1, 1));
+
+                    for (int i = 0; i < 2; i++)
+                    {
+                        string period = getPeriod(i);
+                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, period, "NaN");
+                    }
+                }
+            }
+
+            JObject result = JObject.Parse(File.ReadAllText(outFileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+
+            VerifyJsonResult(result);
+
+            // Common checks
+            VerifyJObject("\"Replace\"", result, "data.dataSets[0].action");
+
+            VerifyJObject("\"Delete\"", result, "data.dataSets[1].action");
+
+            VerifyJObject("\"Short Term Statistics\"", result, "data.structure.name");
+
+            // Format specific checks
+            if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
+            {
+                VerifyJObject("4", result, "data.dataSets[0].observations.0:0:0:0:0:0:0:4[0]");
+
+                VerifyJObject("\"NaN\"", result, "data.dataSets[1].observations.1:0:0:0:0:0:0:6[0]");
+            }
+            else
+            {
+                VerifyJObject("4", result, "data.dataSets[0].series.0:0:0:0:0:0:0.observations.4[0]");
+
+                VerifyJObject("\"NaN\"", result, "data.dataSets[1].series.1:0:0:0:0:0:0.observations.6[0]");
+            }
+        }
+
+        /// <summary>
         /// Gets the SDMX objects.
         /// </summary>
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
@@ -803,6 +921,78 @@ namespace SdmxDataParserTests
         {
             Assert.IsNotNull(jObject.SelectToken(path));
             Assert.AreEqual(expected, jObject.SelectToken(path).ToString(Newtonsoft.Json.Formatting.None));
+        }
+
+        /// <summary>
+        /// Gets the period function.
+        /// </summary>
+        /// <param name="key">
+        /// The frequency code.
+        /// </param>
+        /// <param name="startTime">
+        /// The start time.
+        /// </param>
+        /// <returns>
+        /// The method that returns the period.
+        /// </returns>
+        private static Func<int, string> GetPeriodFunc(string key, DateTime startTime)
+        {
+            Func<int, string> getPeriod = null;
+            switch (key)
+            {
+                case "Q":
+                    getPeriod = i =>
+                    {
+                        DateTime months = startTime.AddMonths(3 * i);
+                        return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
+                    };
+                    break;
+                case "A":
+                    getPeriod = i =>
+                    {
+                        DateTime months = startTime.AddMonths(12 * i);
+                        return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
+                    };
+                    break;
+                case "M":
+                    getPeriod = i =>
+                    {
+                        DateTime months = startTime.AddMonths(i + 1);
+                        return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
+                    };
+                    break;
+                default:
+                    Assert.Fail("Test bug. Check CL_FREQ codes");
+                    break;
+            }
+
+            return getPeriod;
+        }
+
+        /// <summary>
+        /// Writes the time format.
+        /// </summary>
+        /// <param name="key">The frequency code.</param>
+        /// <returns>The TIme format.</returns>
+        private static string GetTimeFormat(string key)
+        {
+            switch (key)
+            {
+                case "Q":
+
+                    return "P3M";
+                case "A":
+
+                    return "P1Y";
+                case "M":
+
+                    return "P1M";
+                default:
+                    Assert.Fail("Test bug. Check CL_FREQ codes");
+                    break;
+            }
+
+            return null;
         }
     }
 }
