@@ -296,5 +296,5 @@ This is a .NET implementation of the  &amp;lt%3ba href=&amp;quot%3bhttp://www.sd
     <ContentLayout Include="Content Layout.content" />
   </ItemGroup>
   <!-- Import the SHFB build targets -->
-  <Import Project="$(SHFBROOT)\SandcastleHelpFileBuilder.targets" />
+  <Import Project="$(SHFBROOT)\SandcastleHelpFileBuilder.targets" Condition="Exists('$(SHFBROOT)\SandcastleHelpFileBuilder.targets')"/>
 </Project>

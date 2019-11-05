@@ -18,7 +18,10 @@
   </ItemGroup>
 
   <Target Name="RestorePackages">
-    <Exec Command="&quot;$(ToolsHome)NuGet.exe&quot; restore &quot;%(Solution.Identity)&quot;" />
+     <MSBuild Targets="Restore"
+      Projects="@(Solution)" />
+
+    <!--    <Exec Command="&quot;$(ToolsHome)NuGet.exe&quot; restore &quot;%(Solution.Identity)&quot;" /> -->
   </Target>
 
   <Target Name="Clean">
