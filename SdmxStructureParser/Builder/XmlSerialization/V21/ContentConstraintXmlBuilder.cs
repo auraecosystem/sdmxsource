@@ -201,15 +201,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             {
                 this._timeRangeXmlAssembler.Assemble(cvst.TimeRange = new TimeRangeValueType(), keyValues.TimeRange);
             }
-
-            foreach (string value in keyValues.Values)
+            else
             {
-                var simpleValueType = new SimpleValueType();
-                cvst.Value.Add(simpleValueType);
-                simpleValueType.TypedValue = value;
-                if (keyValues.IsCascadeValue(value))
+                foreach (string value in keyValues.Values)
                 {
-                    simpleValueType.cascadeValues = true;
+                    var simpleValueType = new SimpleValueType();
+                    cvst.Value.Add(simpleValueType);
+                    simpleValueType.TypedValue = value;
+                    if (keyValues.IsCascadeValue(value))
+                    {
+                        simpleValueType.cascadeValues = true;
+                    }
                 }
             }
         }
