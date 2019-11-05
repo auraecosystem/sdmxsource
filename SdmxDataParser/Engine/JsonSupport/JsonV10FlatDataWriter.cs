@@ -106,11 +106,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 {
                     this.JsonGenerator.WriteEnd();
 
-                    if (this.CurrentPosition == DataPosition.Observation ||
-                        this.CurrentPosition == DataPosition.ObservationAttribute)
-                    {
-                        this.JsonGenerator.WriteEnd();
-                    }
+                    this.CloseObservations();
                 }
 
                 this.WriteStructure();
@@ -142,6 +138,35 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 this._observationsArrayStarted = true;
             }
+        }
+
+        /// <summary>
+        /// Closes observations array object if it has already been started
+        /// </summary>
+        protected override void CloseSeries()
+        {
+            if (!this._observationsArrayStarted)
+            {
+                return;
+            }
+
+            // If observations array has been started at the previous dataset then close it
+            this.JsonGenerator.WriteEndObject();
+
+            this._observationsArrayStarted = false;
+        }
+
+        /// <summary>
+        /// Closes last observation written
+        /// </summary>
+        protected override void CloseObservations()
+        {
+            if (this.CurrentPosition != DataPosition.Observation && this.CurrentPosition != DataPosition.ObservationAttribute)
+            {
+                return;
+            }
+
+            this.JsonGenerator.WriteEnd();
         }
 
         /// <summary>

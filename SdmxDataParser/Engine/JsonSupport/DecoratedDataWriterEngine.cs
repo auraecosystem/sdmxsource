@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DecoratedDataWriterEngine.cs" company="EUROSTAT">
 //   Date Created : 2016-08-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// <summary>
     /// DecoratedDataWriterEngine class.
     /// </summary>
-    public class DecoratedDataWriterEngine : IDataWriterEngine
+    public abstract class DecoratedDataWriterEngine : IDataWriterEngine
     {
         /// <summary>
         /// The _attribute list.
@@ -189,6 +189,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         }
 
         /// <summary>
+        /// Closes writing of dataset object
+        /// </summary>
+        protected abstract void CloseDataSet();
+
+        /// <summary>
         /// Starts a dataset with the data conforming to the DSD.
         /// </summary>
         /// <param name="dataflow">
@@ -211,6 +216,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.FlushKey();
             this.FlushObs();
             this.ClearCurrentKeys();
+
+            this.CloseDataSet();
 
             this.Dataflow = dataflow;
             this.DataStructureDefinition = dsd;

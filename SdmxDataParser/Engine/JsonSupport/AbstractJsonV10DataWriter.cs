@@ -52,7 +52,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
@@ -68,6 +67,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
         private readonly IList<IAnnotation> _annotations;
+
+        /// <summary>
+        /// Flag indicating whether the dataset header was already written to JSON file
+        /// </summary>
+        protected bool jsonDatasetHeaderWritten;
+
+        /// <summary>
+        /// Flag indicating whether a dataset object was started in JSON result (and should be closed)
+        /// </summary>
+        protected bool jsonDatasetStarted;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractJsonDataWriter"/> class.
@@ -87,6 +96,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._annotations = new List<IAnnotation>();
             this.JsonGenerator = jsonGenerator;
             this.Translator = translator;
+
+            jsonDatasetHeaderWritten = false;
+            jsonDatasetStarted = false;
         }
 
         /// <summary>
@@ -126,10 +138,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            this.JsonGenerator.WriteObjectFieldStart("data");
+            if (!this.jsonDatasetHeaderWritten)
+            {
+                this.JsonGenerator.WriteObjectFieldStart("data");
+
+                if (!jsonDatasetHeaderWritten)
+                {
+                    _log.Debug("[dataSets]");
+                    this.JsonGenerator.WriteArrayFieldStart("dataSets");
+                }
+
+                this.jsonDatasetHeaderWritten = true;
+            }
+
             base.StartDataset(dataflow, dsd, header, null);
+
             this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
         }
+
+        /// <summary>
+        /// Closes started series/observations array object.
+        /// </summary>
+        protected abstract void CloseSeries();
+
+        /// <summary>
+        /// Closes last observation written and observations object when series format 
+        /// </summary>
+        protected abstract void CloseObservations();
 
         /// <summary>
         /// Writes the attributes.
@@ -640,14 +675,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteEndArray();
         }
 
+        protected override void CloseDataSet()
+        {
+            if (!this.jsonDatasetStarted)
+            {
+                return;
+            }
+
+            this.CloseSeries();
+
+            // Close previous Dataset JSON object
+            this.JsonGenerator.WriteEnd();
+
+            this.PrevKey = null;
+            this.CurrentKey = null;
+
+            this.jsonDatasetStarted = false;
+        }
 
         private void WriteJsonDataSet(IDatasetHeader datasetHeader, IList<IAnnotation> annotations)
         {
-            _log.Debug("[dataSets]");
-            this.JsonGenerator.WriteArrayFieldStart("dataSets");
-
             _log.Debug("{}");
             this.JsonGenerator.WriteStartObject();
+
+            this.jsonDatasetStarted = true;
+
             this.JsonGenerator.WriteStringField("action", (datasetHeader?.Action ?? DatasetActionEnumType.Information).Action);
 
             if (datasetHeader != null)
