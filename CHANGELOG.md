@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v1.24.5 (2019-11-15)
+
+### Details v1.24.5
+
+1. Fix SDMX v2.1 Content Constraint output issue, when there is a TimeRange inside a CubeRegion
+1. Multidataset support
+
+### Tickets v1.24.5
+
+The following new features added:
+
+- SDMXRI-1213: Invalid child element 'Value' in TimeRange of Actual Content Constraint
+- SDMXRI-1091: SDMX-JSON data multi-dataset support (.NET)
+
 ## sdmxsource.net v1.24.3 (2019-10-25)
 
 ### Details v1.24.3
