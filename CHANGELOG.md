@@ -5,7 +5,7 @@
 ### Details v1.24.5
 
 1. Fix SDMX v2.1 Content Constraint output issue, when there is a TimeRange inside a CubeRegion
-1. Multidataset support
+1. Multidataset support in SDMX-JSON v1
 
 ### Tickets v1.24.5
 
