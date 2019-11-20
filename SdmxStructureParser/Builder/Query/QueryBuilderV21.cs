@@ -899,7 +899,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference id = null;
             if (idType != null)
             {
-                id = BuildTextReference(null, idType.@operator.ToString(), idType.ToString());
+                id = BuildTextReference(null, idType.@operator.ToString(), idType.TypedValue);
             }
 
             IComplexAnnotationReference annotationRef = BuildAnnotationReference(itemWhereType.Annotation);
@@ -908,14 +908,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference nameRef = null;
             if (nameType != null)
             {
-                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.ToString());
+                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.TypedValue);
             }
 
             QueryTextType descriptionType = itemWhereType.Description;
             IComplexTextReference descriptionRef = null;
             if (descriptionType != null)
             {
-                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.ToString());
+                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.TypedValue);
             }
 
             IComplexIdentifiableReferenceObject childRef = null;
