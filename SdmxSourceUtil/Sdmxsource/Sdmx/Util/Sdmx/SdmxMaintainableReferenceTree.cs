@@ -229,15 +229,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 var current = queue.Dequeue();
                 var last = current.Last();
-                if (isVisited.Add(last))
-                {
+                //if (isVisited.Add(last))
+                //{
                     fullPaths.AddDescendants(current);
                     var children = GetChildReferences(last);
                     foreach (var child in children)
                     {
                         queue.Enqueue(new List<SdmxStructureType>(current) { child });
                     }
-                }
+                //}
             }
         }
 
