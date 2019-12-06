@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v1.24.6 (2019-11-21)
+
+### Details v1.24.6
+
+1. SdmxSource was not parsing SDMX v2.1 SOAP requests with CodeWhere correctly.
+
+### Tickets v1.24.6
+
+
+The following bugs have been corrected:
+
+- SDMXRI-1233: SOAP structure query doesn't return correct results on NSIWS.NET
+
 ## sdmxsource.net v1.24.5 (2019-11-15)
 
 ### Details v1.24.5
