@@ -35,11 +35,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     /// </summary>
     public class SdmxStructureRelation
     {
-        private readonly List<IReadOnlyList<SdmxStructureType>> _parentsAndSiblings = new List<IReadOnlyList<SdmxStructureType>>();
-        private readonly List<IReadOnlyList<SdmxStructureType>> _descendants = new List<IReadOnlyList<SdmxStructureType>>();
+        private readonly List<IReadOnlyList<StructureAndRelation>> _parentsAndSiblings = new List<IReadOnlyList<StructureAndRelation>>();
+        private readonly List<IReadOnlyList<StructureAndRelation>> _descendants = new List<IReadOnlyList<StructureAndRelation>>();
 
-        public IReadOnlyList<IReadOnlyList<SdmxStructureType>> ParentsAndSiblings => _parentsAndSiblings;
-        public IReadOnlyList<IReadOnlyList<SdmxStructureType>> Descendants => _descendants;
+        public IReadOnlyList<IReadOnlyList<StructureAndRelation>> ParentsAndSiblings => _parentsAndSiblings;
+        public IReadOnlyList<IReadOnlyList<StructureAndRelation>> Descendants => _descendants;
 
         public StructureReferenceDetail RequestedReference { get; }
         public SdmxStructureType Source { get; }
@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         {
         }
 
-        public void AddParentsAndSiblings(IReadOnlyList<SdmxStructureType> path)
+        public void AddParentsAndSiblings(IReadOnlyList<StructureAndRelation> path)
         {
             if (RequestedReference.EnumType.IsOneOf(StructureReferenceDetailEnumType.Parents, StructureReferenceDetailEnumType.ParentsSiblings, StructureReferenceDetailEnumType.Specific, StructureReferenceDetailEnumType.All)) {
                 _parentsAndSiblings.Add(path);
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             throw new InvalidOperationException("Add parents and siblings called but request was for " + RequestedReference.ToString());
         }
 
-        public void AddDescendants(IReadOnlyList<SdmxStructureType> path)
+        public void AddDescendants(IReadOnlyList<StructureAndRelation> path)
         {
             if (RequestedReference.EnumType.IsOneOf(StructureReferenceDetailEnumType.Children, StructureReferenceDetailEnumType.Descendants, StructureReferenceDetailEnumType.Specific, StructureReferenceDetailEnumType.All)) {
                 _descendants.Add(path);
@@ -82,5 +82,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
             throw new InvalidOperationException("Add descendants called but request was for " + RequestedReference.ToString());
         }
+    }
+
+    public class StructureAndRelation
+    {
+        public SdmxStructureType StructureType { get; set; }
+        public StructureRelation Relation { get; set; }
+    }
+
+    public enum StructureRelation
+    {
+        Child,
+        Parent
     }
 }

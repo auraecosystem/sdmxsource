@@ -175,13 +175,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
         private static void PopuplateParentsAndSiblings(SdmxStructureType source, SdmxStructureRelation fullPaths)
         {
-            List<SdmxStructureType> item = new List<SdmxStructureType> { source };
-            var queue = new Queue<List<SdmxStructureType>>();
-            var isVisited = new HashSet<SdmxStructureType>();
+            List<StructureAndRelation> item = new List<StructureAndRelation> { new StructureAndRelation
+                {StructureType = source} };
+            var queue = new Queue<List<StructureAndRelation>>();
+            var isVisited = new HashSet<StructureAndRelation>();
             // parents and siblings
             foreach (var parent in GetParentReferences(source))
             {
-                queue.Enqueue(new List<SdmxStructureType>(item) { parent });
+                queue.Enqueue(new List<StructureAndRelation>(item) { new StructureAndRelation(){StructureType = parent,Relation = StructureRelation.Parent} });
             }
 
             while (queue.Count > 0)
@@ -193,16 +194,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 {
                     if (current.Count == 2) // Only siblings , children are handled below 
                     {
-                        var siblings = GetChildReferences(last);
+                        var siblings = GetChildReferences(last.StructureType);
                         foreach (var child in siblings)
                         {
                             // categorisation can link a maintainable with a category but not 2 maintainables
-                            if ((last.EnumType != SdmxStructureEnumType.Categorisation
+                            if ((last.StructureType.EnumType != SdmxStructureEnumType.Categorisation
                                 || (source.EnumType == SdmxStructureEnumType.CategoryScheme || child.EnumType == SdmxStructureEnumType.CategoryScheme))
-                                && (!last.EnumType.IsOneOf(SdmxStructureEnumType.ActualConstraint, SdmxStructureEnumType.AllowedConstraint, SdmxStructureEnumType.ContentConstraint, SdmxStructureEnumType.AttachmentConstraint) ||
+                                && (!last.StructureType.EnumType.IsOneOf(SdmxStructureEnumType.ActualConstraint, SdmxStructureEnumType.AllowedConstraint, SdmxStructureEnumType.ContentConstraint, SdmxStructureEnumType.AttachmentConstraint) ||
                                 child == source))
                             {
-                                queue.Enqueue(new List<SdmxStructureType>(current) { child });
+                                queue.Enqueue(new List<StructureAndRelation>(current) { new StructureAndRelation(){StructureType = child }});
                             }
                         }
                     }
@@ -221,9 +222,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
         private static void PopulateDescendants(SdmxStructureType source, SdmxStructureRelation fullPaths)
         {
-            var queue = new Queue<List<SdmxStructureType>>();
-            var isVisited = new HashSet<SdmxStructureType>();
-            List<SdmxStructureType> item = new List<SdmxStructureType> { source };
+            var queue = new Queue<List<StructureAndRelation>>();
+            var isVisited = new HashSet<StructureAndRelation>();
+            List<StructureAndRelation> item = new List<StructureAndRelation> { new StructureAndRelation(){StructureType = source } };
             queue.Enqueue(item);
             while (queue.Count > 0)
             {
@@ -232,10 +233,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 //if (isVisited.Add(last))
                 //{
                     fullPaths.AddDescendants(current);
-                    var children = GetChildReferences(last);
+                    var children = GetChildReferences(last.StructureType);
                     foreach (var child in children)
                     {
-                        queue.Enqueue(new List<SdmxStructureType>(current) { child });
+                        queue.Enqueue(new List<StructureAndRelation>(current) { new StructureAndRelation() { StructureType = child} });
                     }
                 //}
             }
@@ -256,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             var fullPaths = new SdmxStructureRelation(source, StructureReferenceDetailEnumType.Specific);
             foreach(var path in GetParentsAndSiblings(source).ParentsAndSiblings)
             {
-                if (path.Last() == target)
+                if (path.Last().StructureType == target)
                 {
                     fullPaths.AddParentsAndSiblings(path);
                 }
@@ -264,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             foreach(var path in GetDescendants(source).Descendants)
             {
-                if (path.Last() == target)
+                if (path.Last().StructureType == target)
                 {
                     fullPaths.AddDescendants(path);
                 }
