@@ -142,18 +142,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 if (currentKv.TimeRange != null)
                 {
                     this._timeRangeXmlAssembler.Assemble(
-                        cubeRegionKeyType.TimeRange = new TimeRangeValueType(), 
+                        cubeRegionKeyType.TimeRange = new TimeRangeValueType(),
                         currentKv.TimeRange);
                 }
-
-                foreach (string valueren in currentKv.Values)
+                else
                 {
-                    var simpleValueType = new SimpleValueType();
-                    cubeRegionKeyType.Value.Add(simpleValueType);
-                    simpleValueType.TypedValue = valueren;
-                    if (currentKv.IsCascadeValue(valueren))
+                    foreach (string valueren in currentKv.Values)
                     {
-                        simpleValueType.cascadeValues = true;
+                        var simpleValueType = new SimpleValueType();
+                        cubeRegionKeyType.Value.Add(simpleValueType);
+                        simpleValueType.TypedValue = valueren;
+                        if (currentKv.IsCascadeValue(valueren))
+                        {
+                            simpleValueType.cascadeValues = true;
+                        }
                     }
                 }
             }
