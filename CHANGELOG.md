@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v1.24.8 (2019-12-20)
+
+### Details v1.24.8
+
+1. Remove incorrect SDMX Header ID check. It is allowed to start with a number.
+1. Introduce a set of new classes to help with the reference resolution based on the SDMX REST documentation
+
+### Tickets v1.24.8
+
+The following new features added:
+
+- SDMXRI-1148: SdmxSource fix Header ID validation (.NET) (QTM2-2019.0281,sync-needed)
+- SDMXRI-1194: Support for references parent/children for PA, Structure Set, MSD and MDF + Constraints (.NET) (ISTAT,OECD,QTM2-2019.0281)
+
 ## sdmxsource.net v1.24.6 (2019-11-21)
 
 ### Details v1.24.6
