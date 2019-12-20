@@ -152,11 +152,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentException("The ID may not be null");
             }
 
-            if (char.IsDigit(id, 0))
-            {
-                throw new ArgumentException("An ID may not start with a digit!");
-            }
-
             this._id = id;
             this._sender = new PartyCore(null, senderId, null, null);
             this._prepared = DateTime.Now;

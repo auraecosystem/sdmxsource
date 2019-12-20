@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestHeaderImpl.cs" company="EUROSTAT">
 //   Date Created : 2014-07-01
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -56,11 +56,11 @@ namespace SdmxObjectsTests
             var reportingBegin = new DateTime(2000, 1, 1);
             var reportingEnd = new DateTime(2010, 12, 31);
             bool isTest = true;
-            IHeader header = new HeaderImpl("TEST", prepared, reportingBegin, reportingEnd, receivers, sender, isTest);
+            IHeader header = new HeaderImpl("5TEST", prepared, reportingBegin, reportingEnd, receivers, sender, isTest);
 
             // Add DSD reference
             header.AddStructure(new DatasetStructureReferenceCore(new StructureReferenceImpl("DSD_AGENCY", "DSD_ID", "1.0", SdmxStructureEnumType.Dsd)));
-            Assert.AreEqual("TEST", header.Id);
+            Assert.AreEqual("5TEST", header.Id);
             Assert.AreEqual("TestSender", header.Sender.Id);
             Assert.AreEqual(1, header.Receiver.Count);
         }
@@ -76,6 +76,14 @@ namespace SdmxObjectsTests
             Assert.AreEqual("ZZ", header.Sender.Id);
         }
 
+
+        [Test]
+        public void TestChar()
+        {
+            IHeader header = new HeaderImpl("5EST", "ZZ");
+            Assert.AreEqual("5EST", header.Id);
+            Assert.AreEqual("ZZ", header.Sender.Id);
+        }
         #endregion
 
         #region Methods
