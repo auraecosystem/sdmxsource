@@ -357,6 +357,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
         [TestCase("tests/v21/Structure/CN_DP_DS_MDS.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
+        [TestCase("tests/v21/Structure/OECD+CR_DF_AIR_EMSSIONS+1.0.xml")]
         public void TestContentConstraintAttachmentRoundTrip(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);

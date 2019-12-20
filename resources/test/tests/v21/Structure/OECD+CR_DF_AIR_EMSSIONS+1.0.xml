@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v7.10.3.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF4677</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2019-11-08T16:19:06.4206933+00:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Constraints>
+      <structure:ContentConstraint id="CR_DF_AIR_EMISSIONS" agencyID="OECD" version="1.0" isFinal="true" type="Allowed">
+        <common:Name xml:lang="en">CR_DF_AIR_EMISSIONS</common:Name>
+        <structure:ConstraintAttachment>
+          <structure:Dataflow>
+            <Ref id="DF_AIR_EMISSIONS" version="1.1" agencyID="OECD" package="datastructure" class="Dataflow" />
+          </structure:Dataflow>
+        </structure:ConstraintAttachment>
+        <structure:CubeRegion include="true">
+          <common:KeyValue id="COU">
+            <common:Value>AUS</common:Value>
+            <common:Value>AUT</common:Value>
+            <common:Value>BEL</common:Value>
+            <common:Value>CAN</common:Value>
+          </common:KeyValue>
+          <common:KeyValue id="POL">
+            <common:Value>CO</common:Value>
+            <common:Value>NMVOC</common:Value>
+            <common:Value>NOX</common:Value>
+            <common:Value>PM10</common:Value>
+            <common:Value>PM2-5</common:Value>
+            <common:Value>SOX</common:Value>
+          </common:KeyValue>
+          <common:KeyValue id="VAR">
+            <common:Value>INDEX_1990</common:Value>
+            <common:Value>INDEX_2000</common:Value>
+            <common:Value>MISC</common:Value>
+            <common:Value>MISC_AGR</common:Value>
+            <common:Value>MISC_WASTE</common:Value>
+            <common:Value>MOB_OTHER</common:Value>
+            <common:Value>MOB_ROAD</common:Value>
+            <common:Value>MOB_TOT</common:Value>
+            <common:Value>STAT_COMB</common:Value>
+            <common:Value>STAT_COMB_IND</common:Value>
+            <common:Value>STAT_COMB_OTHER</common:Value>
+            <common:Value>STAT_IND_PROC</common:Value>
+            <common:Value>STAT_POW</common:Value>
+            <common:Value>STAT_TOT</common:Value>
+            <common:Value>TOT</common:Value>
+            <common:Value>TOT_CAP</common:Value>
+            <common:Value>TOT_GDP</common:Value>
+          </common:KeyValue>
+          <common:KeyValue id="TIME_PERIOD">
+            <common:TimeRange>
+              <common:StartPeriod isInclusive="false">2000-01-01T00:00:00</common:StartPeriod>
+              <common:EndPeriod isInclusive="false">2017-01-01T00:00:00</common:EndPeriod>
+            </common:TimeRange>
+          </common:KeyValue>
+        </structure:CubeRegion>
+      </structure:ContentConstraint>
+    </structure:Constraints>
+  </message:Structures>
+</message:Structure>
