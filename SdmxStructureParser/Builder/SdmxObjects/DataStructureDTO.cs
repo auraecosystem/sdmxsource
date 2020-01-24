@@ -84,6 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public string AssignmentStatus { get; set; }
             public Attributerelationship AttributeRelationship { get; set; }
             public Annotation[] Annotations { get; set; }
+            public IEnumerable<string> ConceptRoles { get; internal set; }
         }
 
         public class Localrepresentation
@@ -119,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public string ConceptIdentity { get; set; }
             public Localrepresentation LocalRepresentation { get; set; }
             public Annotation[] Annotations { get; set; }
+            public IEnumerable<string> ConceptRoles { get; internal set; }
         }
 
 
@@ -133,6 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public string ConceptIdentity { get; set; }
             public Localrepresentation LocalRepresentation { get; set; }
             public Annotation[] Annotations { get; set; }
+            public IEnumerable<string> ConceptRoles { get; internal set; }
         }
 
         public class Timedimension
@@ -145,6 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public string ConceptIdentity { get; set; }
             public Localrepresentation LocalRepresentation { get; set; }
             public Annotation[] Annotations { get; set; }
+            public IEnumerable<string> ConceptRoles { get; internal set; }
         }
 
         public class Textformat
