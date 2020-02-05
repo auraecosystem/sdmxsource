@@ -196,34 +196,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 dataStructureMutableCore.FinalStructure = TertiaryBool.ParseBoolean(dsd.IsFinal);
 
-                if (dsd.Annotations != null)
-                {
-                    foreach (var itemAnn in dsd.Annotations)
-                    {
-                        var annItemCore = new AnnotationMutableCore();
-                        if (!string.IsNullOrWhiteSpace(itemAnn.Id))
-                        {
-                            annItemCore.Id = itemAnn.Id;
-                        }
-                        if (!string.IsNullOrWhiteSpace(itemAnn.Title))
-                        {
-                            annItemCore.Title = itemAnn.Title;
-                        }
-                        if (!string.IsNullOrWhiteSpace(itemAnn.Type))
-                        {
-                            annItemCore.Type = itemAnn.Type;
-                        }
-                        if (itemAnn.Texts != null)
-                        {
-                            foreach (var itemTxt in itemAnn.Texts)
-                            {
-                                annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                            }
-                        }
-                        dataStructureMutableCore.AddAnnotation(annItemCore);
-                    }
-                }
-
+                AddAnnotations(dsd.Annotations, dataStructureMutableCore);
                 if (dsd.DataStructureComponents != null)
                 {
                     if (dsd.DataStructureComponents.AttributeList?.Attributes != null)
@@ -267,33 +240,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                     attr.AttachmentLevel = AttributeAttachmentLevel.DataSet;
                                 }
                             }
-                            if (itemAttr.Annotations != null)
-                            {
-                                foreach (var itemAnn in itemAttr.Annotations)
-                                {
-                                    var annItemCore = new AnnotationMutableCore();
-                                    if (!string.IsNullOrWhiteSpace(itemAnn.Id))
-                                    {
-                                        annItemCore.Id = itemAnn.Id;
-                                    }
-                                    if (!string.IsNullOrWhiteSpace(itemAnn.Title))
-                                    {
-                                        annItemCore.Title = itemAnn.Title;
-                                    }
-                                    if (!string.IsNullOrWhiteSpace(itemAnn.Type))
-                                    {
-                                        annItemCore.Type = itemAnn.Type;
-                                    }
-                                    if (itemAnn.Texts != null)
-                                    {
-                                        foreach (var itemTxt in itemAnn.Texts)
-                                        {
-                                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                                        }
-                                    }
-                                    attr.AddAnnotation(annItemCore);
-                                }
-                            }
+                            AddAnnotations(itemAttr.Annotations, attr);
                             dataStructureMutableCore.AddAttribute(attr);
                         }
                     }
@@ -320,24 +267,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 {
                                     dim.FrequencyDimension = true;
                                 }
-                                if (itemDim.Annotations != null)
-                                {
-                                    foreach (var itemAnn in itemDim.Annotations)
-                                    {
-                                        var annItemCore = new AnnotationMutableCore();
-                                        annItemCore.Id = itemAnn.Id;
-                                        annItemCore.Title = itemAnn.Title;
-                                        annItemCore.Type = itemAnn.Type;
-                                        if (itemAnn.Texts != null)
-                                        {
-                                            foreach (var itemTxt in itemAnn.Texts)
-                                            {
-                                                annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                                            }
-                                        }
-                                        dim.AddAnnotation(annItemCore);
-                                    }
-                                }
+                                AddAnnotations(itemDim.Annotations, dim);
                                 var i = itemDim.Position;
                                 while (allDim.ContainsKey(i))
                                 {
@@ -363,33 +293,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 dim.MeasureDimension = true;
                                 dim.ConceptRef = SetConceptRef(itemDim.ConceptIdentity);
                                 dim.Representation = SetRappresentation(itemDim.LocalRepresentation, false);
-                                if (itemDim.Annotations != null)
-                                {
-                                    foreach (var itemAnn in itemDim.Annotations)
-                                    {
-                                        var annItemCore = new AnnotationMutableCore();
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Id))
-                                        {
-                                            annItemCore.Id = itemAnn.Id;
-                                        }
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Title))
-                                        {
-                                            annItemCore.Title = itemAnn.Title;
-                                        }
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Type))
-                                        {
-                                            annItemCore.Type = itemAnn.Type;
-                                        }
-                                        if (itemAnn.Texts != null)
-                                        {
-                                            foreach (var itemTxt in itemAnn.Texts)
-                                            {
-                                                annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                                            }
-                                        }
-                                        dim.AddAnnotation(annItemCore);
-                                    }
-                                }
+                                DataStructureDTO.Annotation[] annotations = itemDim.Annotations;
+                                AddAnnotations(annotations, dim);
                                 var i = itemDim.Position;
                                 while (allDim.ContainsKey(i))
                                 {
@@ -414,33 +319,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 dim.TimeDimension = true;
                                 dim.ConceptRef = SetConceptRef(itemDim.ConceptIdentity);
                                 dim.Representation = SetRappresentation(itemDim.LocalRepresentation, true);
-                                if (itemDim.Annotations != null)
-                                {
-                                    foreach (var itemAnn in itemDim.Annotations)
-                                    {
-                                        var annItemCore = new AnnotationMutableCore();
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Id))
-                                        {
-                                            annItemCore.Id = itemAnn.Id;
-                                        }
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Title))
-                                        {
-                                            annItemCore.Title = itemAnn.Title;
-                                        }
-                                        if (!string.IsNullOrWhiteSpace(itemAnn.Type))
-                                        {
-                                            annItemCore.Type = itemAnn.Type;
-                                        }
-                                        if (itemAnn.Texts != null)
-                                        {
-                                            foreach (var itemTxt in itemAnn.Texts)
-                                            {
-                                                annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                                            }
-                                        }
-                                        dim.AddAnnotation(annItemCore);
-                                    }
-                                }
+                                AddAnnotations(itemDim.Annotations, dim);
                                 var i = itemDim.Position;
                                 while (allDim.ContainsKey(i))
                                 {
@@ -463,33 +342,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         dataStructureMutableCore.PrimaryMeasure = new PrimaryMeasureMutableCore();
                         dataStructureMutableCore.PrimaryMeasure.ConceptRef = SetConceptRef(dsd.DataStructureComponents.MeasureList.PrimaryMeasure.ConceptIdentity);
                         dataStructureMutableCore.PrimaryMeasure.Representation = SetRappresentation(dsd.DataStructureComponents.MeasureList.PrimaryMeasure.LocalRepresentation, true);
-                        if (dsd.DataStructureComponents.MeasureList.PrimaryMeasure.Annotations != null)
-                        {
-                            foreach (var itemAnn in dsd.DataStructureComponents.MeasureList.PrimaryMeasure.Annotations)
-                            {
-                                var annItemCore = new AnnotationMutableCore();
-                                if (!string.IsNullOrWhiteSpace(itemAnn.Id))
-                                {
-                                    annItemCore.Id = itemAnn.Id;
-                                }
-                                if (!string.IsNullOrWhiteSpace(itemAnn.Title))
-                                {
-                                    annItemCore.Title = itemAnn.Title;
-                                }
-                                if (!string.IsNullOrWhiteSpace(itemAnn.Type))
-                                {
-                                    annItemCore.Type = itemAnn.Type;
-                                }
-                                if (itemAnn.Texts != null)
-                                {
-                                    foreach (var itemTxt in itemAnn.Texts)
-                                    {
-                                        annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
-                                    }
-                                }
-                                dataStructureMutableCore.PrimaryMeasure.AddAnnotation(annItemCore);
-                            }
-                        }
+                        AddAnnotations(dsd.DataStructureComponents.MeasureList.PrimaryMeasure.Annotations, dataStructureMutableCore.PrimaryMeasure);
                     }
 
                     if (dsd.DataStructureComponents.Groups != null)
@@ -508,6 +361,48 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                 }
                 beans.AddDataStructure(dataStructureMutableCore.ImmutableInstance);
+            }
+        }
+
+        private static void AddAnnotations(DataStructureDTO.Annotation[] annotations, IAnnotableMutableObject annotable)
+        {
+            if (annotations != null)
+            {
+                foreach (var itemAnn in annotations)
+                {
+                    var annItemCore = new AnnotationMutableCore();
+                    if (!string.IsNullOrWhiteSpace(itemAnn.Id))
+                    {
+                        annItemCore.Id = itemAnn.Id;
+                    }
+                    if (!string.IsNullOrWhiteSpace(itemAnn.Title))
+                    {
+                        annItemCore.Title = itemAnn.Title;
+                    }
+                    if (!string.IsNullOrWhiteSpace(itemAnn.Type))
+                    {
+                        annItemCore.Type = itemAnn.Type;
+                    }
+                    if (itemAnn.Texts != null)
+                    {
+                        foreach (var itemTxt in itemAnn.Texts)
+                        {
+                            annItemCore.AddText(new TextTypeWrapperMutableCore { Locale = itemTxt.Key, Value = itemTxt.Value });
+                        }
+                    }
+
+                    // HACK not clear conversion between XML AnnotationUri and Json annotation.links
+                    if (itemAnn.Links != null)
+                    {
+                        var uri = itemAnn.Links.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.Urn)).Urn ?? itemAnn.Links.FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.Url)).Url;
+                        if (!string.IsNullOrWhiteSpace(uri))
+                        {
+                            annItemCore.Uri = new Uri(uri);
+                        }
+                    }
+
+                    annotable.AddAnnotation(annItemCore);
+                }
             }
         }
 
@@ -1393,14 +1288,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
-    }
-
-    public class Annotation
-    {
-        public string Id { get; set; }
-        public string Title { get; set; }
-        public string Type { get; set; }
-        public string Text { get; set; }
-        public Dictionary<string, string> Texts { get; set; }
     }
 }
