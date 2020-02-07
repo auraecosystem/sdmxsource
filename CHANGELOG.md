@@ -34,7 +34,6 @@ The following new features added:
 
 ### Tickets v1.24.6
 
-
 The following bugs have been corrected:
 
 - SDMXRI-1233: SOAP structure query doesn't return correct results on NSIWS.NET
