@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.24.9 (2020-02-07)
+
+### Details v1.24.9
+
+1. Merge fixes to JSON DSD parser from ISTAT
+
+### Tickets v1.24.9
+
+The following new features added:
+
+- SDMXRI-1084: SDMX JSON DSD Parser (.NET) (ISTAT,QTM2-2018-SC000941)
+
 ## sdmxsource.net v1.24.8 (2019-12-20)
 
 ### Details v1.24.8
