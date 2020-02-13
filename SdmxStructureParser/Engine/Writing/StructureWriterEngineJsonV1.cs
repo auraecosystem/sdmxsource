@@ -409,8 +409,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 WriteIMaintainableObject(categorisation);
 
-                _jsonGenerator.WriteStringField("source", categorisation.StructureReference.TargetUrn.ToString());
-                _jsonGenerator.WriteStringField("target", categorisation.CategoryReference.TargetUrn.ToString());
+                if(categorisation.StructureReference!=null)
+                {
+                    _jsonGenerator.WriteStringField("source", categorisation.StructureReference.TargetUrn.ToString());
+                }
+
+                if (categorisation.CategoryReference != null)
+                {
+                    _jsonGenerator.WriteStringField("target", categorisation.CategoryReference.TargetUrn.ToString());
+                }
 
                 _jsonGenerator.WriteEndObject();
             }
