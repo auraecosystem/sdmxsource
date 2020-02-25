@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMetadataWriterFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
     ///     A MetadataWriterFactory operates as a plug-in to a Manager which can request a MetadataWriterEngine, to which the
@@ -36,8 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         /// <summary>
         ///     Gets the metadata writer engine.
         /// </summary>
-        /// <param name="outputFormat">The output format.</param>
-        /// <returns> a MetadataWriterEngine if the output format is understood, if it is not known then NULL is returned</returns>
-        IMetadataWriterEngine GetMetadataWriterEngine(IMetadataFormat outputFormat);
+        /// <returns> a IMetadataParseEngine if the output format is understood, if it is not known then NULL is returned</returns>
+        IMetadataParseEngine GetMetadataWriterEngine();
     }
 }

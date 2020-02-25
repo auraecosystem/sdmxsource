@@ -8,10 +8,13 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.DataParser.Manager;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata;
+using Org.Sdmxsource.Util.Io;
 
 namespace SdmxDataParserTests
 {
@@ -151,12 +154,23 @@ namespace SdmxDataParserTests
 
 
             var format = new SdmxStructureSpecificMetadataFormat(StructureOutputFormatEnumType.JsonV10);
+
+            //Serializer
             var stream = new MemoryStream();
             IMetadataWriterEngine swe = new MetadataSetWriterEngineJsonV1(stream, format);
             swe.WriteMetadataSet(null, metadataObject.MetadataSet.ToArray());
-
-
+            
             var strJson = Encoding.UTF8.GetString(stream.ToArray());
+
+
+            //Deserializer
+            Encoding encoding = Encoding.UTF8;
+            MemoryReadableLocation mrl = new MemoryReadableLocation(encoding.GetBytes(strJson));
+            
+            IMetadatasetsParsingManager metaParsing = new MetadatasetsParsingJsonManager(format);
+            IMetadata metadataObjectParsed = metaParsing.BuildMetadataset(mrl);
+
+            
 
             Assert.AreEqual("a", "a");
         }
