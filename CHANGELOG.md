@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.25.0 (2020-02-27)
+
+### Details v1.25.0
+
+1. SDMX-JSON structure bug fix related to stub categorisation from OECD
+
+### Tickets v1.25.0
+
+The following bugs have been corrected:
+
+- SDMXRI-1286: Json writer bug writing categorisation with  allstubs detail (OECD, PR)
+
 ## sdmxsource.net v1.24.9 (2020-02-07)
 
 ### Details v1.24.9
