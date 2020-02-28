@@ -95,5 +95,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     Gets the targets that exist in the target object
         /// </summary>
         ISet<TargetType> Targets { get; }
+
+        /// <summary>
+        ///     Gets the Annotation.
+        /// </summary>
+        IList<IAnnotation> Annotations { get; }
     }
 }

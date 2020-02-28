@@ -108,5 +108,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         /// </summary>
         /// <value>  </value>
         ISdmxDate ValidToDate { get; }
+
+        /// <summary>
+        ///     Gets the Annotation.
+        /// </summary>
+        IList<IAnnotation> Annotations { get; }
+        
     }
 }

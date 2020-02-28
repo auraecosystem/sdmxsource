@@ -60,6 +60,14 @@ namespace SdmxDataParserTests
 
             newDataSet.structureRef = "urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=ESTAT:NATACC_MSD(1.5)";
 
+
+            newDataSet.Annotations = new Annotations();
+            newDataSet.Annotations.Annotation = new List<AnnotationType>();
+            var mainItemAnnotationType = new AnnotationType();
+            mainItemAnnotationType.id = "TEstAnnotationCreation";
+            mainItemAnnotationType.AnnotationText.Add(new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType { TypedValue = "aaaTEst test", lang = "en" });
+            newDataSet.Annotations.Annotation.Add(mainItemAnnotationType);
+
             var newReport = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.ReportType();
             newReport.id = "A";
 
@@ -71,6 +79,7 @@ namespace SdmxDataParserTests
 
             var itemAnnotationType = new AnnotationType();
             itemAnnotationType.id = "ReportId";
+            itemAnnotationType.AnnotationType1 = "testforType";
             itemAnnotationType.AnnotationText.Add(new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType { TypedValue = "18", lang = "en" });
             itemReportedAttributeType.Annotations.Annotation.Add(itemAnnotationType);
 
@@ -137,6 +146,15 @@ namespace SdmxDataParserTests
             itemReportedAttributeType = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.ReportedAttributeType();
             itemReportedAttributeType.id = "COMMENT_DSET";
             itemReportedAttributeType.value = "349";
+
+            itemAnnotationType = new AnnotationType();
+            itemAnnotationType.id = "ReportStateName";
+            itemAnnotationType.AnnotationText.Add(new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType { TypedValue = "testprova", lang = "en" });
+            itemAnnotationType.AnnotationText.Add(new Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType { TypedValue = "testprova ITA", lang = "it" });
+            itemReportedAttributeType.Annotations = new Annotations();
+            itemReportedAttributeType.Annotations.Annotation = new List<AnnotationType>();
+            itemReportedAttributeType.Annotations.Annotation.Add(itemAnnotationType);
+
             itemAttributeSetType.ReportedAttribute.Add(itemReportedAttributeType);
             newReport.AttributeSet = itemAttributeSetType;
             //END AttributeSet
@@ -170,9 +188,22 @@ namespace SdmxDataParserTests
             IMetadatasetsParsingManager metaParsing = new MetadatasetsParsingJsonManager(format);
             IMetadata metadataObjectParsed = metaParsing.BuildMetadataset(mrl);
 
-            
 
-            Assert.AreEqual("a", "a");
+            //Serializer
+            stream = new MemoryStream();
+            swe = new MetadataSetWriterEngineJsonV1(stream, format);
+            swe.WriteMetadataSet(null, metadataObject.MetadataSet.ToArray());
+
+            var strJson2 = Encoding.UTF8.GetString(stream.ToArray());
+
+
+            Assert.AreEqual(NormalizeJson(strJson), NormalizeJson(strJson2));
+        }
+
+        private string NormalizeJson(string json)
+        {
+            json = json.Replace("{\"meta\":{\"schema\":\"https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/metadata-message/tools/schemas/1.0/sdmx-json-metadata-schema.json\",\"id\":", "");
+            return json.Substring(45);
         }
     }
 }

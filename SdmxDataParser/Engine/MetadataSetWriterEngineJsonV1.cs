@@ -33,6 +33,7 @@ using Org.Sdmxsource.Json;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.Util.Date;
 
@@ -210,11 +211,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 _jsonGenerator.WritePropertyName("validTo");
                 _jsonGenerator.WriteValue(mdst.ValidToDate.DateInSdmxFormat);
             }
-            //Can't find annotations in mdst
-            //_jsonGenerator.WriteArrayFieldStart("annotations");
-            //_jsonGenerator.WriteStartObject();
-            //_jsonGenerator.WriteEndObject();
-            //_jsonGenerator.WriteEndArray();
+            CreateAnnotations(mdst.Annotations);
             //Can't find links in mdst
             //_jsonGenerator.WriteArrayFieldStart("links");
             //_jsonGenerator.WriteStartObject();
@@ -249,11 +246,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                     _jsonGenerator.WritePropertyName("id");
                     _jsonGenerator.WriteValue(report.Id);
-                    //Can't find annotations in report
-                    //_jsonGenerator.WriteArrayFieldStart("annotations");
-                    //_jsonGenerator.WriteStartObject();
-                    //_jsonGenerator.WriteEndObject();
-                    //_jsonGenerator.WriteEndArray();
+
+                    CreateAnnotations(report.Annotations);
+
                     if (report.Target != null)
                     {
                         _jsonGenerator.WritePropertyName("target");
@@ -286,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                         _jsonGenerator.WriteStartObject();
                                         //Can't find id in DataKey
                                         //_jsonGenerator.WritePropertyName("id");
-                                        //_jsonGenerator.WriteValue();
+                                        //_jsonGenerator.WriteValue(item.Id);
                                         _jsonGenerator.WritePropertyName("include");
                                         _jsonGenerator.WriteValue(item.Included);
                                         _jsonGenerator.WritePropertyName("value");
@@ -332,11 +327,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                             _jsonGenerator.WriteStartObject();
                             _jsonGenerator.WritePropertyName("id");
                             _jsonGenerator.WriteValue(attributeSet.Id);
-                            //Can't find annotations in report
-                            //_jsonGenerator.WriteArrayFieldStart("annotations");
-                            //_jsonGenerator.WriteStartObject();
-                            //_jsonGenerator.WriteEndObject();
-                            //_jsonGenerator.WriteEndArray();
+                            
+                            CreateAnnotations(attributeSet.Annotations);
+
                             if (attributeSet.HasSimpleValue())
                             {
                                 _jsonGenerator.WritePropertyName("value");
@@ -365,6 +358,32 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         }
 
+        private void CreateAnnotations(IList<IAnnotation> annotations)
+        {
+            _jsonGenerator.WriteArrayFieldStart("annotations");
+            
+            foreach (var itemAnnotation in annotations)
+            {
+                _jsonGenerator.WriteStartObject();
+                _jsonGenerator.WritePropertyName("id");
+                _jsonGenerator.WriteValue(itemAnnotation.Id);
+                _jsonGenerator.WritePropertyName("type");
+                _jsonGenerator.WriteValue(itemAnnotation.Type);
+
+                _jsonGenerator.WritePropertyName("texts");
+                _jsonGenerator.WriteStartObject();
+                foreach (var item in itemAnnotation.Text)
+                {
+                    _jsonGenerator.WritePropertyName(item.Locale);
+                    _jsonGenerator.WriteValue(item.Value);
+                }
+                _jsonGenerator.WriteEndObject();
+
+                _jsonGenerator.WriteEndObject();
+            }
+            
+            _jsonGenerator.WriteEndArray();
+        }
         
     }
 }
