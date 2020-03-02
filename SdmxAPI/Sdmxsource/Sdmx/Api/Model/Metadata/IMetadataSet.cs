@@ -39,6 +39,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
     public interface IMetadataSet : ISdmxObject
     {
         /// <summary>
+        ///     Action describing the intention of the data transmission
+        /// </summary> 
+        string Action { get; }
+
+        /// <summary>
         ///     Gets reference to the DataProvider
         /// </summary>
         /// <value> </value>
@@ -113,6 +118,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     Gets the Annotation.
         /// </summary>
         IList<IAnnotation> Annotations { get; }
-        
+
     }
 }

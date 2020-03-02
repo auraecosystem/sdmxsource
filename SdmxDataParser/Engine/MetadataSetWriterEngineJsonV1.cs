@@ -169,8 +169,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private void writeMetadataSetData(IMetadataSet mdst)
         {
             //Can't find action in mdst
-            //_jsonGenerator.WritePropertyName("action");
-            //_jsonGenerator.WriteValue("");
+            _jsonGenerator.WritePropertyName("action");
+            _jsonGenerator.WriteValue(mdst.Action);
             if (mdst.PublicationPeriod != null)
             {
                 _jsonGenerator.WritePropertyName("publicationPeriod");
@@ -279,9 +279,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                     foreach (var item in refValue.DataKeys)
                                     {
                                         _jsonGenerator.WriteStartObject();
-                                        //Can't find id in DataKey
-                                        //_jsonGenerator.WritePropertyName("id");
-                                        //_jsonGenerator.WriteValue(item.Id);
+                                        _jsonGenerator.WritePropertyName("id");
+                                        _jsonGenerator.WriteValue(item.Id);
                                         _jsonGenerator.WritePropertyName("include");
                                         _jsonGenerator.WriteValue(item.Included);
                                         _jsonGenerator.WritePropertyName("value");

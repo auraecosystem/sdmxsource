@@ -41,6 +41,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     public class DataKeyObjectCore : SdmxObjectCore, IDataKey
     {
         /// <summary>
+        ///     The id.
+        /// </summary>
+        private readonly string _id;
+
+        /// <summary>
         ///     The included.
         /// </summary>
         private readonly bool _included;
@@ -68,8 +73,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ArgumentNullException("type");
             }
 
+            this._id = type.id;
             this._included = type.include;
             this._keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
+        }
+
+        /// <summary>
+        ///     Gets the id value.
+        /// </summary>
+        /// 
+        public virtual string  Id
+        {
+            get
+            {
+                return this._id;
+            }
         }
 
         /// <summary>

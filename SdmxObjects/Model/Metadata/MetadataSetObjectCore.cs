@@ -45,6 +45,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     [Serializable]
     public class MetadataSetObjectCore : SdmxObjectCore, IMetadataSet
     {
+        private readonly string _action;
+
         /// <summary>
         ///     The data provider reference.
         /// </summary>
@@ -141,6 +143,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     break;
                 }
             }
+
+            _action = createdFrom.action;
 
             if (createdFrom.Name != null)
             {
@@ -556,6 +560,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return new List<IAnnotation>(this._annotations);
+            }
+        }
+
+        /// <summary>
+        ///     Action describing the intention of the data transmission
+        /// </summary>
+        public virtual string Action
+        {
+            get
+            {
+                return this._action;
             }
         }
 

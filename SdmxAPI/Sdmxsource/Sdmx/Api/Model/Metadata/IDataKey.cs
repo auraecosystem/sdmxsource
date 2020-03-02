@@ -36,6 +36,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
     public interface IDataKey : ISdmxObject
     {
         /// <summary>
+        ///     Gets the id value.
+        /// </summary>
+        string Id { get; }
+
+        /// <summary>
         ///     Gets a value indicating whether included.
         /// </summary>
         bool Included { get; }

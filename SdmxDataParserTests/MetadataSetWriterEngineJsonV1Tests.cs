@@ -46,6 +46,7 @@ namespace SdmxDataParserTests
             // TODO add DataSet to metadata
             var newDataSet = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.MetadataSetType();
 
+            newDataSet.action = "Replace";
             newDataSet.setID = "TEST_PRES";
 
             newDataSet.publicationPeriod = "20200201-20201201";
