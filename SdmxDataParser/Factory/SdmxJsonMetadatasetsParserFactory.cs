@@ -40,24 +40,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     public class SdmxJsonMetadatasetsParserFactory : IMetadataWriterFactory
     {
-        IMetadataFormat _structureOutputFormatType;
 
-        public SdmxJsonMetadatasetsParserFactory(IMetadataFormat structureOutputFormatType)
+        public SdmxJsonMetadatasetsParserFactory()
         {
-            _structureOutputFormatType = structureOutputFormatType;
+            
         }
         
-        public IMetadataParseEngine GetMetadataWriterEngine()
+        public IMetadataParseEngine GetMetadataWriterEngine(IMetadataFormat structureFormatType)
         {
-            if (_structureOutputFormatType == null)
+            if (structureFormatType == null)
             {
                 throw new ArgumentNullException("dataLocation");
             }
 
-            if (_structureOutputFormatType.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.Json ||
-                _structureOutputFormatType.SdmxOutputFormat.EnumType == StructureOutputFormatEnumType.JsonV10)
+            if (structureFormatType.SdmxFormat.EnumType == SdmxSchemaEnumType.Json)
             {
-                return new MetadataWriterEngine();
+                return new MetadataParserEngine();
             }
 
             return null;

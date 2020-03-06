@@ -172,7 +172,7 @@ namespace SdmxDataParserTests
 
 
 
-            var format = new SdmxStructureSpecificMetadataFormat(StructureOutputFormatEnumType.JsonV10);
+            var format = new SdmxStructureSpecificMetadataFormat(SdmxSchemaEnumType.Json);
 
             //Serializer
             var stream = new MemoryStream();

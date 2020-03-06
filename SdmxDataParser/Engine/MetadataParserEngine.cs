@@ -42,7 +42,7 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
-    public class MetadataWriterEngine : IMetadataParseEngine
+    public class MetadataParserEngine : IMetadataParseEngine
     {
         public IMetadata Build(IReadableDataLocation dataLocation)
         {

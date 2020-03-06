@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("sdmxStructureJsonFormat");
             }
 
-            if (sdmxStructureMetadataJsonFormat.SdmxOutputFormat.EnumType != StructureOutputFormatEnumType.JsonV10)
+            if (sdmxStructureMetadataJsonFormat.SdmxFormat.EnumType != SdmxSchemaEnumType.Json)
             {
                 throw new ArgumentException("Output format must be Json V10");
             }

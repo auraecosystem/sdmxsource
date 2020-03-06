@@ -38,6 +38,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         ///     Gets the metadata writer engine.
         /// </summary>
         /// <returns> a IMetadataParseEngine if the output format is understood, if it is not known then NULL is returned</returns>
-        IMetadataParseEngine GetMetadataWriterEngine();
+        IMetadataParseEngine GetMetadataWriterEngine(IMetadataFormat outputFormat);
     }
 }

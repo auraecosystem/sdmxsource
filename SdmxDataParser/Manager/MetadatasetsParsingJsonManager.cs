@@ -33,6 +33,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.DataParser.Factory;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
@@ -51,44 +52,47 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </summary>
         private readonly IList<IMetadataWriterFactory> _metadataWriterFactories;
 
-        public IMetadataFormat SdmxOutputFormat { get; }
+        private IMetadataFormat _sdmxFormat { get; }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MetadatasetsParsingJsonManager" /> class.
         /// </summary>
-        /// <param name="structureOutputFormatType">
+        /// <param name="structureFormatType">
         /// The output format type.
         /// </param>
-        public MetadatasetsParsingJsonManager(IMetadataFormat structureOutputFormatType)
+        public MetadatasetsParsingJsonManager(IMetadataFormat structureFormatType)
         {
-            if (!(structureOutputFormatType.SdmxOutputFormat == StructureOutputFormatEnumType.Json || structureOutputFormatType.SdmxOutputFormat == StructureOutputFormatEnumType.JsonV10))
+            if (structureFormatType.SdmxFormat.EnumType != SdmxSchemaEnumType.Json)
             {
                 throw new ArgumentException("Output format type must be Json or JsonV10");
             }
-            
 
-            if (structureOutputFormatType.SdmxOutputFormat == StructureOutputFormatEnumType.JsonV10)
+
+            if (structureFormatType.SdmxFormat.EnumType == SdmxSchemaEnumType.Json)
             {
                 if (_metadataWriterFactories == null)
                 {
                     _metadataWriterFactories = new List<IMetadataWriterFactory>();
                 }
-                this._metadataWriterFactories.Add(new SdmxJsonMetadatasetsParserFactory(structureOutputFormatType));
+                this._metadataWriterFactories.Add(new SdmxJsonMetadatasetsParserFactory());
             }
-            
+
+            _sdmxFormat = structureFormatType;
         }
 
         public IMetadata BuildMetadataset(IReadableDataLocation dataLocation)
         {
-            IMetadata metadataset = null;
-
             foreach (var item in _metadataWriterFactories)
             {
-                IMetadataParseEngine writeEngine = item.GetMetadataWriterEngine();
-                metadataset = writeEngine.Build(dataLocation);
+                if (item is SdmxStructureSpecificMetadataFormat)
+                {
+                    IMetadataParseEngine writeEngine = item.GetMetadataWriterEngine(_sdmxFormat);
+                    IMetadata metadataset = writeEngine.Build(dataLocation);
+                    return metadataset;
+                }
             }
 
-            return metadataset;
+            return null;
         }
     }
 }

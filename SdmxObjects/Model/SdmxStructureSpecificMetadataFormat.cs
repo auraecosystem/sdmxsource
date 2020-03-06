@@ -50,9 +50,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
             _xmlWriter = xmlWriter;
         }
 
-        public SdmxSchema SdmxFormat => SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwoPointOne);
+        public SdmxSchema SdmxFormat { get; }
 
-        public StructureOutputFormat SdmxOutputFormat { get; }
 
         /**
          * Gets the XML Stream Writer, in case it is provided.
@@ -78,14 +77,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         /// <exception cref="ArgumentException">
         /// STRUCTURE_OUTPUT_FORMAT can not be null
         /// </exception>
-        public SdmxStructureSpecificMetadataFormat(StructureOutputFormatEnumType structureOutputFormatType)
+        public SdmxStructureSpecificMetadataFormat(SdmxSchemaEnumType structureFormatType)
         {
-            if (!(structureOutputFormatType == StructureOutputFormatEnumType.Json || structureOutputFormatType == StructureOutputFormatEnumType.JsonV10))
+            if (structureFormatType != SdmxSchemaEnumType.Json)
             {
                 throw new ArgumentException("Output format type must be Json or JsonV10");
             }
-
-            SdmxOutputFormat = StructureOutputFormat.GetFromEnum(structureOutputFormatType);
+            SdmxFormat = SdmxSchema.GetFromEnum(structureFormatType);
         }
     }
 }

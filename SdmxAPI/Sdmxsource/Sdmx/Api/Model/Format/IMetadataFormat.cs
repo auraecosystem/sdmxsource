@@ -37,13 +37,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Format
         ///     The SDMX format.
         /// </value>
         SdmxSchema SdmxFormat { get; }
-
-        /// <summary>
-        ///     Gets the SDMX Structure Output Type that this interface is describing.
-        ///     If this is not describing an SDMX message then this will return null and the implementation class will be expected
-        ///     to expose additional methods
-        ///     to describe the output format
-        /// </summary>
-        StructureOutputFormat SdmxOutputFormat { get; }
     }
 }
