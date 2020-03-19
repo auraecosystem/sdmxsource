@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.25.1 (2020-03-19)
+
+### Details v1.25.1
+
+1. New language code support `Ladin Dolomitan`.
+
+### Tickets v1.25.1
+
+The following new features added:
+
+- SDMXRI-1310: Support `lld` ISO-639-3 Language code in SdmxSource.NET (ISTAT)
+
 ## sdmxsource.net v1.25.0 (2020-02-27)
 
 ### Details v1.25.0
