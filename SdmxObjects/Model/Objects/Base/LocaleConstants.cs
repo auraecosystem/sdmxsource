@@ -516,6 +516,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             "lg-UG",
             "lkt",
             "lkt-US",
+            "lld",
+            "lld-IT",
             "ln",
             "ln-AO",
             "ln-CD",
