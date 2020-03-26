@@ -44,7 +44,8 @@ namespace SdmxDataParserTests
                 IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
-            _outputStream = new MemoryStream();//new FileStream("CsvOutput.csv", FileMode.Create);
+            _outputStream = new MemoryStream();
+            _outputStream.Capacity = 4096;
             Mock<ISdmxSuperObjectRetrievalManager> superObjectRetrievalManage = new Mock<ISdmxSuperObjectRetrievalManager>(); ;
             Org.Sdmxsource.Translator.ITranslator translator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
@@ -171,14 +172,23 @@ namespace SdmxDataParserTests
             this._csvWriter.WriteObservation("2006-02", "1.61");
             this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
             this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
+            _outputStream.Position = 0;
 
-            //using(var streamReader = new StreamReader(_outputStream))
-            //{
-            //    var text = streamReader.ReadToEnd();
-            //}
-            FileStream file = new FileStream("CsvOutput.csv", FileMode.Create, FileAccess.Write);
-            _outputStream.WriteTo(file);
-           // _outputStream.Flush();
+            using(var streamReader = new StreamReader(_outputStream))
+            {
+                var csvLine = string.Empty;
+                List<string> rows = new List<string>();
+                do
+                {
+                    csvLine = streamReader.ReadLine();
+                    rows.Add(csvLine);
+                }
+                while (!string.IsNullOrWhiteSpace(csvLine));
+                for(var i = 1; i < 5; i++)
+                {
+                    Assert.True(rows[i].Contains("Testing compare contains with slash in it,PC,0,2"));
+                }
+            }
         }
     }
 }

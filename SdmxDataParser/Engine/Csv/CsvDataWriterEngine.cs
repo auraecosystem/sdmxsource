@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration()
             {
                 Encoding = options.Encoding,
-                Delimiter = new string(new [] {options.Delimiter})
+                Delimiter = new string(new [] {options.Delimiter}),
             });
         }
 
@@ -232,6 +232,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if(_currentPosition == DataPosition.SeriesKey)
             {
                 GenerateGroupBuffer();
+                _currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
             Column column;
