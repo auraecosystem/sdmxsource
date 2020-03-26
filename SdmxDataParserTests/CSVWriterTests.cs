@@ -32,7 +32,7 @@ namespace SdmxDataParserTests
         private IDataStructureObject _dataStructure;
         private IDatasetHeader _header;
         private IDataflowObject _dataflow;
-        private MemoryStream _outputStream;
+        private Stream _outputStream;
 
         public CSVWriterTests()
         {
@@ -44,8 +44,7 @@ namespace SdmxDataParserTests
                 IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
                 objects = structureWorkspace.GetStructureObjects(false);
             }
-            _outputStream = new MemoryStream();
-            _outputStream.Capacity = 4096;
+            _outputStream = new FileStream("Output.csv",FileMode.Create);
             Mock<ISdmxSuperObjectRetrievalManager> superObjectRetrievalManage = new Mock<ISdmxSuperObjectRetrievalManager>(); ;
             Org.Sdmxsource.Translator.ITranslator translator = new PreferedLanguageTranslator(
                 new List<CultureInfo>()
@@ -66,6 +65,14 @@ namespace SdmxDataParserTests
             var superStructure = superObjects.DataStructures.First();
             superObjectRetrievalManage.Setup(x => x.GetDataStructureSuperObject(It.IsAny<IMaintainableRefObject>())).Returns(superStructure);
             this._csvWriter = new CsvDataWriterEngine(_outputStream, superObjectRetrievalManage.Object, new SdmxCsvOptions(), translator);
+        }
+        [TearDown]
+        public void TearDown()
+        {
+            if (File.Exists("Output.csv"))
+            {
+                File.Delete("Output.csv");
+            }
         }
 
         [Test]
@@ -89,15 +96,15 @@ namespace SdmxDataParserTests
             this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
             this._csvWriter.WriteGroupKeyValue("STS_INSTITUTION", "1");
             this._csvWriter.WriteGroupKeyValue("STS_BASE_YEAR", "2000");
-            this._csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with slash in it");
-            this._csvWriter.WriteAttributeValue("UNIT_MULT", "0");
+            this._csvWriter.WriteAttributeValue("TITLE", "Testing compare contains with star in it");
+            this._csvWriter.WriteAttributeValue("UNIT_MULT", "1");
 
             this._csvWriter.StartGroup("Mitsos", null);
             this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
             this._csvWriter.WriteGroupKeyValue("STS_INDICATOR", "PROD");
             this._csvWriter.WriteGroupKeyValue("STS_ACTIVITY", "NS0020");
-            this._csvWriter.WriteAttributeValue("UNIT", "PC");
-            this._csvWriter.WriteAttributeValue("DECIMALS", "2");
+            this._csvWriter.WriteAttributeValue("UNIT", "PCI");
+            this._csvWriter.WriteAttributeValue("DECIMALS", "3");
 
             this._csvWriter.StartGroup("Mitsos", null);
             this._csvWriter.WriteGroupKeyValue("REF_AREA", "IT");
@@ -172,21 +179,27 @@ namespace SdmxDataParserTests
             this._csvWriter.WriteObservation("2006-02", "1.61");
             this._csvWriter.WriteAttributeValue("OBS_STATUS", "A");
             this._csvWriter.WriteAttributeValue("OBS_CONF", "F");
-            _outputStream.Position = 0;
+            
+            this._csvWriter.Dispose();
+            var lines = new List<string>();
+            using (var file = new StreamReader("Output.csv"))
+            { 
+                string line;
+                while ((line = file.ReadLine()) != null)
+                {
+                    lines.Add(line);
+                } 
+            }
 
-            using(var streamReader = new StreamReader(_outputStream))
+            for(var i = 1; i < 11; i++)
             {
-                var csvLine = string.Empty;
-                List<string> rows = new List<string>();
-                do
-                {
-                    csvLine = streamReader.ReadLine();
-                    rows.Add(csvLine);
+                if (i < 6)
+                { 
+                    Assert.True(lines[i].Contains("Testing compare contains with slash in it,PCI,0,3")); 
                 }
-                while (!string.IsNullOrWhiteSpace(csvLine));
-                for(var i = 1; i < 5; i++)
+                else
                 {
-                    Assert.True(rows[i].Contains("Testing compare contains with slash in it,PC,0,2"));
+                    Assert.True(lines[i].Contains("Testing compare contains with star in it,PC,1,2"));
                 }
             }
         }
