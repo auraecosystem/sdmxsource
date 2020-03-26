@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxCsvDataWriterFactory.cs" company="EUROSTAT">
 //   Date Created : 2018-01-09
 //    All rights reserved. This program and the accompanying materials are made

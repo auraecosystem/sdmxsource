@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System.IO;
-
+    using System.Linq;
     using Api.Constants;
     using Api.Constants.InterfaceConstant;
     using Api.Engine;
@@ -56,6 +56,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private string[] _seriesBuffer;
         private string[] _currentObsBuffer;
         private readonly CsvWriter csvWriter;
+        private readonly List<GroupValues> _groupValues = new List<GroupValues>();
+        private GroupValues _currentGroupValue = new GroupValues() {
+            Key = new List<KeyValuePair<string, string>>(),
+            Attributes = new List<KeyValuePair<string, string>>()
+        };
+        private string[] _groupBuffer;
         
 
         /// <summary>
@@ -169,6 +175,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.CheckDatasetStarted();
             this.FlushRow();
             this.ResetSeriesKey();
+            this.ResetGroupBuffer();
+            this.AddPreviousGroupValues();
 
             this._currentPosition = DataPosition.SeriesKey;
         }
@@ -199,6 +207,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 throw new InvalidOperationException("Invalid Dimension: " + id);
 
             this._seriesBuffer[column.Index] = this.GetValue(valueRen, column);
+            _currentGroupValue.Key.Add(new KeyValuePair<string, string>(id, valueRen));
         }
 
         /// <summary>
@@ -214,6 +223,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             this.CheckClosed();
             this.CheckDatasetStarted();
+
+            if(_currentPosition == DataPosition.Group)
+            {
+                this._currentGroupValue.Attributes.Add(new KeyValuePair<string, string>(id, valueRen));
+                return;
+            }
+            if(_currentPosition == DataPosition.SeriesKey)
+            {
+                GenerateGroupBuffer();
+            }
 
             Column column;
 
@@ -234,6 +253,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             arr[column.Index] = this.GetValue(valueRen, column);
         }
 
+        private void GenerateGroupBuffer()
+        {
+            var relevantGroupValues = this._groupValues.FindAll(x=>x.IsRelevant(_currentGroupValue));
+            if (relevantGroupValues != null)
+            {
+                foreach (var value in relevantGroupValues.SelectMany(x=>x.Attributes))
+                {
+                    Column column;
+                    if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key), out column))
+                        throw new InvalidOperationException("Invalid Attribute: " + value.Key);
+                    this._groupBuffer[column.Index] = this.GetValue(value.Value, column);
+                }
+            }
+        }
+
 
         /// <summary>
         /// Start a group.
@@ -248,8 +282,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             this.CheckClosed();
             this.CheckDatasetStarted();
-
+            this.AddPreviousGroupValues();
             this._currentPosition = DataPosition.Group;
+        }
+
+        private void AddPreviousGroupValues()
+        {
+            if (_currentGroupValue.Key.Any() && this._currentPosition == DataPosition.Group)
+            {
+                _groupValues.Add(_currentGroupValue);
+                _currentGroupValue = new GroupValues()
+                {
+                    Key = new List<KeyValuePair<string, string>>(),
+                    Attributes = new List<KeyValuePair<string, string>>()
+                };
+            }
         }
 
         /// <summary>
@@ -265,6 +312,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             this.CheckClosed();
             this.CheckDatasetStarted();
+            this._currentGroupValue.Key.Add(new KeyValuePair<string, string>(id, valueRen));
         }
 
 
@@ -406,6 +454,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._datasetBuffer = new string[index];
             this._seriesBuffer = new string[index];
             this._currentObsBuffer = new string[index];
+            this._groupBuffer = new string[index];
             this._datasetBuffer[0] = UrnUtil.GetUrnPostfix(dataflow.AgencyId, dataflow.Id, dataflow.Version);
 
             this.csvWriter.NextRecord();
@@ -448,7 +497,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             for (var i = 0; i < this._currentObsBuffer.Length; i++)
             {
-                this.csvWriter.WriteField(this._currentObsBuffer[i] ?? this._seriesBuffer[i] ?? this._datasetBuffer[i]);
+                this.csvWriter.WriteField(this._currentObsBuffer[i] ?? this._seriesBuffer[i] ?? this._datasetBuffer[i]?? this._groupBuffer[i]);
             }
 
             this.csvWriter.NextRecord();
@@ -457,6 +506,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private void ResetSeriesKey()
         {
             this._seriesBuffer = new string[this._seriesBuffer.Length];
+        }
+
+        private void ResetGroupBuffer()
+        {
+            this._groupBuffer = new string[this._groupBuffer.Length];
         }
 
         #endregion
