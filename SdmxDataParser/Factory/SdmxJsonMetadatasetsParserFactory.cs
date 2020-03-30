@@ -38,7 +38,7 @@ using Org.Sdmxsource.Sdmx.DataParser.Engine;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
-    public class SdmxJsonMetadatasetsParserFactory : IMetadataWriterFactory
+    public class SdmxJsonMetadatasetsParserFactory : IMetadataParsingFactory
     {
 
         public SdmxJsonMetadatasetsParserFactory()

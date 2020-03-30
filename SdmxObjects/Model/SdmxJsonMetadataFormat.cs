@@ -30,27 +30,28 @@ using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
-    public class SdmxStructureSpecificMetadataFormat : IMetadataFormat
+    public class SdmxJsonMetadataFormat : IMetadataFormat
     {
         private readonly XmlWriter _xmlWriter;
 
         /**
 	     * Default constructor
 	     */
-        public SdmxStructureSpecificMetadataFormat()
+        public SdmxJsonMetadataFormat()
         {
+            SdmxFormat = SdmxSchema.GetFromEnum(SdmxSchemaEnumType.Json);
         }
 
         /**
          * Constructor to use when an XmlWriter is already available e.g. a SOAP message
          * @param xmlWriter
          */
-        public SdmxStructureSpecificMetadataFormat(XmlWriter xmlWriter)
+        public SdmxJsonMetadataFormat(XmlWriter xmlWriter)
         {
             _xmlWriter = xmlWriter;
         }
 
-        public SdmxSchema SdmxFormat { get; }
+        public SdmxSchema SdmxFormat { get; private set; }
 
 
         /**
@@ -61,29 +62,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         public XmlWriter getXmlWriter()
         {
             return _xmlWriter;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureSpecificMetadataFormat"/> class. 
-        /// </summary>
-        /// <param name="structureOutputFormatType">
-        /// The output format type.
-        /// </param>
-        /// <exception cref="System.ArgumentNullException">
-        /// encoding
-        /// or
-        /// translator
-        /// </exception>
-        /// <exception cref="ArgumentException">
-        /// STRUCTURE_OUTPUT_FORMAT can not be null
-        /// </exception>
-        public SdmxStructureSpecificMetadataFormat(SdmxSchemaEnumType structureFormatType)
-        {
-            if (structureFormatType != SdmxSchemaEnumType.Json)
-            {
-                throw new ArgumentException("Output format type must be Json or JsonV10");
-            }
-            SdmxFormat = SdmxSchema.GetFromEnum(structureFormatType);
         }
     }
 }

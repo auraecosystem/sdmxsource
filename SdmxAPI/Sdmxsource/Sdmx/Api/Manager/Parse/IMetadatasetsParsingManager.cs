@@ -24,6 +24,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.Api.Util;
 
@@ -31,6 +32,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
 {
     public interface IMetadatasetsParsingManager
     {
-        IMetadata BuildMetadataset(IReadableDataLocation dataLocation);
+        IMetadata BuildMetadataset(IReadableDataLocation dataLocation, IMetadataFormat structureFormatType);
     }
 }

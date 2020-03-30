@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <summary>
         ///     The structure parser factory
         /// </summary>
-        private readonly IList<IMetadataWriterFactory> _metadataWriterFactories;
+        private readonly IList<IMetadataParsingFactory> _metadataWriterFactories;
 
         private IMetadataFormat _sdmxFormat { get; }
 
@@ -60,33 +60,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="structureFormatType">
         /// The output format type.
         /// </param>
-        public MetadatasetsParsingJsonManager(IMetadataFormat structureFormatType)
+        public MetadatasetsParsingJsonManager(IList<IMetadataParsingFactory> metadataWriterFactories)
         {
-            if (structureFormatType.SdmxFormat.EnumType != SdmxSchemaEnumType.Json)
-            {
-                throw new ArgumentException("Output format type must be Json or JsonV10");
-            }
-
-
-            if (structureFormatType.SdmxFormat.EnumType == SdmxSchemaEnumType.Json)
-            {
-                if (_metadataWriterFactories == null)
-                {
-                    _metadataWriterFactories = new List<IMetadataWriterFactory>();
-                }
-                this._metadataWriterFactories.Add(new SdmxJsonMetadatasetsParserFactory());
-            }
-
-            _sdmxFormat = structureFormatType;
+            _metadataWriterFactories = metadataWriterFactories;
         }
 
-        public IMetadata BuildMetadataset(IReadableDataLocation dataLocation)
+        public IMetadata BuildMetadataset(IReadableDataLocation dataLocation, IMetadataFormat structureFormatType)
         {
             foreach (var item in _metadataWriterFactories)
             {
-                if (item is SdmxStructureSpecificMetadataFormat)
+                if (item is SdmxJsonMetadataFormat)
                 {
-                    IMetadataParseEngine writeEngine = item.GetMetadataWriterEngine(_sdmxFormat);
+                    IMetadataParseEngine writeEngine = item.GetMetadataWriterEngine(structureFormatType);
                     IMetadata metadataset = writeEngine.Build(dataLocation);
                     return metadataset;
                 }

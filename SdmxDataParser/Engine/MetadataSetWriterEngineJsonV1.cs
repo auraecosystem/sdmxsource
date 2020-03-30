@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         /// The Structure jSON Format
         /// </summary>
-        private readonly SdmxStructureSpecificMetadataFormat _sdmxStructureMetadataJsonFormat;
+        private readonly SdmxJsonMetadataFormat _sdmxStructureMetadataJsonFormat;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MetadataSetWriterEngineJsonV1"/> class.
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// or
         /// encoding
         /// </exception>
-        public MetadataSetWriterEngineJsonV1(Stream outputStream, SdmxStructureSpecificMetadataFormat sdmxStructureMetadataJsonFormat)
+        public MetadataSetWriterEngineJsonV1(Stream outputStream, SdmxJsonMetadataFormat sdmxStructureMetadataJsonFormat)
         {
             if (outputStream == null)
             {

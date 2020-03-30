@@ -8,9 +8,11 @@ using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
+using Org.Sdmxsource.Sdmx.Api.Factory;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
 using Org.Sdmxsource.Sdmx.DataParser.Engine;
+using Org.Sdmxsource.Sdmx.DataParser.Factory;
 using Org.Sdmxsource.Sdmx.DataParser.Manager;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata;
@@ -172,7 +174,7 @@ namespace SdmxDataParserTests
 
 
 
-            var format = new SdmxStructureSpecificMetadataFormat(SdmxSchemaEnumType.Json);
+            var format = new SdmxJsonMetadataFormat();
 
             //Serializer
             var stream = new MemoryStream();
@@ -185,9 +187,11 @@ namespace SdmxDataParserTests
             //Deserializer
             Encoding encoding = Encoding.UTF8;
             MemoryReadableLocation mrl = new MemoryReadableLocation(encoding.GetBytes(strJson));
-            
-            IMetadatasetsParsingManager metaParsing = new MetadatasetsParsingJsonManager(format);
-            IMetadata metadataObjectParsed = metaParsing.BuildMetadataset(mrl);
+
+
+            var sdmxJsonMetadatasetsParserFactory = new List<IMetadataParsingFactory> { new SdmxJsonMetadatasetsParserFactory() };
+            IMetadatasetsParsingManager metaParsing = new MetadatasetsParsingJsonManager(sdmxJsonMetadatasetsParserFactory);
+            IMetadata metadataObjectParsed = metaParsing.BuildMetadataset(mrl, format);
 
 
             //Serializer

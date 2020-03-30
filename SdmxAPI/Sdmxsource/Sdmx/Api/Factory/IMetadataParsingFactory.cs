@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
     ///     implementation will
     ///     respond with an appropriate MetadataWriterEngine if it is able, otherwise it will return null
     /// </summary>
-    public interface IMetadataWriterFactory
+    public interface IMetadataParsingFactory
     {
         /// <summary>
         ///     Gets the metadata writer engine.
