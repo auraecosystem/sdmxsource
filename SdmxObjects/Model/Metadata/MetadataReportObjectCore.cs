@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
     using System;
     using System.Collections.Generic;
-
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -64,6 +64,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         private readonly string _id;
 
         /// <summary>
+        ///     The annotations.
+        /// </summary>
+        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="MetadataReportObjectCore" /> class.
         /// </summary>
         /// <param name="parent"> The parent. </param>
@@ -94,6 +99,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     {
                         this._reportedAttributes.Add(new ReportedAttributeObjectObjectCore(this, each));
                     }
+                }
+            }
+
+            if (report.Annotations?.Annotation != null)
+            {
+                foreach (var itemAnnotation in report.Annotations.Annotation)
+                {
+                    var annType = new AnnotationType();
+                    annType.AnnotationText = itemAnnotation.AnnotationText;
+                    annType.AnnotationTitle = itemAnnotation.AnnotationTitle;
+                    annType.AnnotationType1 = itemAnnotation.AnnotationType1;
+                    annType.AnnotationURL = itemAnnotation.AnnotationURL;
+                    annType.id = itemAnnotation.id;
+                    this._annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
@@ -305,6 +324,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.AddToCompositeSet(this._target, composites);
             this.AddToCompositeSet(this._reportedAttributes, composites);
             return composites;
+        }
+
+        /// <summary>
+        ///     Gets the annotaions.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(this._annotations);
+            }
         }
 
         /// <summary>

@@ -18,6 +18,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxDataParser\SdmxDataParser.csproj" />
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
     <ProjectReference Include="..\SdmxQueryBuilder\SdmxQueryBuilder.csproj" />
     <ProjectReference Include="..\SdmxStructureMutableParser\SdmxStructureMutableParser.csproj" />

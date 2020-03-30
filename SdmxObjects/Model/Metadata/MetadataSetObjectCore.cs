@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
     using System;
     using System.Collections.Generic;
-
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -45,6 +45,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     [Serializable]
     public class MetadataSetObjectCore : SdmxObjectCore, IMetadataSet
     {
+        private readonly string _action;
+
         /// <summary>
         ///     The data provider reference.
         /// </summary>
@@ -79,6 +81,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         ///     The reports.
         /// </summary>
         private readonly IList<IMetadataReport> _reports = new List<IMetadataReport>();
+
+        /// <summary>
+        ///     The annotations.
+        /// </summary>
+        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     The set identifier
@@ -137,6 +144,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 }
             }
 
+            _action = createdFrom.action;
+
             if (createdFrom.Name != null)
             {
                 this._names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
@@ -184,6 +193,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 foreach (ReportType currentReport in createdFrom.Report)
                 {
                     this._reports.Add(new MetadataReportObjectCore(this, currentReport));
+                }
+            }
+
+            if (createdFrom?.Annotations?.Annotation != null)
+            {
+                foreach (var itemAnnotation in createdFrom.Annotations.Annotation)
+                {
+                    var annType = new AnnotationType();
+                    annType.AnnotationText = itemAnnotation.AnnotationText;
+                    annType.AnnotationTitle = itemAnnotation.AnnotationTitle;
+                    annType.AnnotationType1 = itemAnnotation.AnnotationType1;
+                    annType.AnnotationURL = itemAnnotation.AnnotationURL;
+                    annType.id = itemAnnotation.id;
+                    this._annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
@@ -527,6 +550,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.AddToCompositeSet(this._names, composites);
             this.AddToCompositeSet(this._reports, composites);
             return composites;
+        }
+
+        /// <summary>
+        ///     Gets the annotaions.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(this._annotations);
+            }
+        }
+
+        /// <summary>
+        ///     Action describing the intention of the data transmission
+        /// </summary>
+        public virtual string Action
+        {
+            get
+            {
+                return this._action;
+            }
         }
 
         /// <summary>

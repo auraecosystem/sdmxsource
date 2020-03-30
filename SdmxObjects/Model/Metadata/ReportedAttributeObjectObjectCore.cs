@@ -62,6 +62,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         private readonly string _simpleValue;
 
         /// <summary>
+        ///     The annotations.
+        /// </summary>
+        private readonly IList<IAnnotation> _annotations = new List<IAnnotation>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="ReportedAttributeObjectObjectCore" /> class.
         /// </summary>
         /// <param name="parent">
@@ -103,6 +108,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 foreach (ReportedAttributeType currentType in type.AttributeSet.ReportedAttribute)
                 {
                     this._reportedAttribute.Add(new ReportedAttributeObjectObjectCore(this, currentType));
+                }
+            }
+
+            if (type.Annotations?.Annotation != null)
+            {
+                foreach (var itemAnnotation in type.Annotations.Annotation)
+                {
+                    var annType = new AnnotationType();
+                    annType.AnnotationText = itemAnnotation.AnnotationText;
+                    annType.AnnotationTitle = itemAnnotation.AnnotationTitle;
+                    annType.AnnotationType1 = itemAnnotation.AnnotationType1;
+                    annType.AnnotationURL = itemAnnotation.AnnotationURL;
+                    annType.id = itemAnnotation.id;
+                    this._annotations.Add(new AnnotationObjectCore(annType, null));
                 }
             }
 
@@ -228,6 +247,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.AddToCompositeSet(this._metadataText, composites);
             this.AddToCompositeSet(this._reportedAttribute, composites);
             return composites;
+        }
+
+        /// <summary>
+        ///     Gets the annotaions.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(this._annotations);
+            }
         }
 
         /// <summary>

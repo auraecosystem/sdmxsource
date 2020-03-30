@@ -73,5 +73,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     The <see cref="bool" /> .
         /// </returns>
         bool HasSimpleValue();
+
+        /// <summary>
+        ///     Gets the Annotation.
+        /// </summary>
+        IList<IAnnotation> Annotations { get; }
     }
 }

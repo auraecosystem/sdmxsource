@@ -1,6 +1,6 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="IMetadataWriterFactory.cs" company="EUROSTAT">
-//   Date Created : 2014-03-20
+// -----------------------------------------------------------------------
+// <copyright file="IMetadatasetsParsingManager.cs" company="EUROSTAT">
+//   Date Created : 2020-02-24
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -21,23 +21,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Factory
-{
-    using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Org.Sdmxsource.Sdmx.Api.Model.Format;
+using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Util;
 
-    /// <summary>
-    ///     A MetadataWriterFactory operates as a plug-in to a Manager which can request a MetadataWriterEngine, to which the
-    ///     implementation will
-    ///     respond with an appropriate MetadataWriterEngine if it is able, otherwise it will return null
-    /// </summary>
-    public interface IMetadataWriterFactory
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
+{
+    public interface IMetadatasetsParsingManager
     {
-        /// <summary>
-        ///     Gets the metadata writer engine.
-        /// </summary>
-        /// <param name="outputFormat">The output format.</param>
-        /// <returns> a MetadataWriterEngine if the output format is understood, if it is not known then NULL is returned</returns>
-        IMetadataWriterEngine GetMetadataWriterEngine(IMetadataFormat outputFormat);
+        IMetadata BuildMetadataset(IReadableDataLocation dataLocation, IMetadataFormat structureFormatType);
     }
 }
