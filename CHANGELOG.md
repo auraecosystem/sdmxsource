@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.25.2 (2020-04-09)
+
+### Details v1.25.2
+
+1. Support for de-serializing meta-datasets in JSON format. Implemented by ISTAT
+
+### Tickets v1.25.2
+
+The following new features added:
+
+- SDMXRI-1293: (De)Serialization of metadatasets in JSON in SdmxSource (ISTAT)
+
 ## sdmxsource.net v1.25.1 (2020-03-19)
 
 ### Details v1.25.1
