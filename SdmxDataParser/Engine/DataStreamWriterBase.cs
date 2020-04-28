@@ -330,7 +330,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference,dataStructure);
+                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+                {
+                    headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
+                }
+                else
+                {
+                    headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataStructure);
+                }
                 this.ParseAction(this._header);
                 if (this.IsDeleteMessage)
                 {
