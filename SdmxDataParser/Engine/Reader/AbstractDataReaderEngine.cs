@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using System;
     using System.Collections.Generic;
     using System.IO;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -185,6 +185,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     return DimensionObject.TimeDimensionFixedId;
                 }
 
+                if (DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value.Equals(this._datasetHeader.DataStructureReference.DimensionAtObservation))
+                {
+                    return this.DataStructure.DimensionList.Dimensions.Last().Id;
+                }
+
                 return this._datasetHeader.DataStructureReference.DimensionAtObservation;
             }
         }
@@ -337,11 +342,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return
+                return this.DataStructure?.TimeDimension != null && (
                     this.CrossSectionConcept.Equals(
                         DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
                     || this.CrossSectionConcept.Equals(
-                        DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
+                        DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value));
             }
         }
 

@@ -146,10 +146,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._isTimeSeries = false;
             this._crossSectionConcept = crossSectionConcept;
             this._obsTime = obsTime;
-            if (obsTime == null)
-            {
-                throw new SdmxSemmanticException("Cross sectional dataset missing time value for key : " + this);
-            }
+            //if (obsTime == null)
+            //{
+            //    throw new SdmxSemmanticException("Cross sectional dataset missing time value for key : " + this);
+            //}
         }
 
         /// <summary>
@@ -362,6 +362,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             get
             {
                 if (this._isTimeSeries)
+                {
+                    return null;
+                }
+
+                if (this._obsTime == null)
                 {
                     return null;
                 }

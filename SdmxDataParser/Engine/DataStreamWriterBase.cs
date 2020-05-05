@@ -554,7 +554,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="header">
         ///     The dataset header.
         /// </param>
+
         protected void WriteDataSetHeader(IDatasetHeader header)
+        {
+            WriteDataSetHeader(header, null);
+        }
+
+        /// <summary>
+        ///     Writes the dataset attributes.
+        /// </summary>
+        /// <param name="header">
+        ///     The dataset header.
+        /// </param>
+        /// <param name="dataflow">The dataflow (optional)</param>
+        protected void WriteDataSetHeader(IDatasetHeader header, IDataflowObject dataflow)
         {
             // populate dataset header
             if (header != null)
@@ -601,7 +614,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                             GetRef(this.KeyFamily));
                         break;
                     case BaseDataFormatEnumType.Generic:
-                        this.WriteAttributeString(AttributeNameTable.structureRef, GetRef(this.KeyFamily));
+                        string structureRef = dataflow != null ? GetRef(dataflow) : GetRef(this.KeyFamily);
+                        this.WriteAttributeString(AttributeNameTable.structureRef, structureRef);
                         break;
                 }
             }

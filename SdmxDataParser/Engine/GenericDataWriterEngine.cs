@@ -664,7 +664,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._dimensionAtObservation = this.GetDimensionAtObservation();
 
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);
-            this.WriteDataSetHeader(header);
+            this.WriteDataSetHeader(header, dataflow);
 
             if (this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
             {
