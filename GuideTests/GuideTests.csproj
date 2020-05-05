@@ -30,7 +30,14 @@
   <ItemGroup>
     <Content Include="Chapter12\DatabaseScripts\DDL.sql" />
   </ItemGroup>
- 
+  <ItemGroup>
+    <TestFiles Include="$(SolutionDir)\resources\test\**\*.*" />
+  </ItemGroup>
+  <Target Name="CopyCustomContent" AfterTargets="AfterBuild">
+    <Message Text="Copying test files from $(SolutionDir)\resources\test to $(OutputPath)"/>
+    <Copy SourceFiles="@(TestFiles)" DestinationFolder="$(OutputPath)\%(RecursiveDir)" UseHardlinksIfPossible="true" SkipUnchangedFiles="true" />
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="NUnit" Version="3.12.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="3.16.1" />
