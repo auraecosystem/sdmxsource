@@ -904,7 +904,7 @@ namespace SdmxDataParserTests
                 }
                 else
                 {
-                    Assert.AreNotEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableStructureEnumType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    Assert.AreEqual(dataReaderEngine.CurrentDatasetHeader.DataStructureReference.StructureReference.MaintainableStructureEnumType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                 }
             }
         }
