@@ -8,10 +8,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     {
         public List<KeyValuePair<string,string>> Key { get; set; }
         public List<KeyValuePair<string,string>> Attributes { get; set; }
-
-        internal bool IsRelevant(GroupValues seriesKey)
-        {
-            return Key.Intersect(seriesKey.Key).SequenceEqual(Key);
-        }
     }
 }
