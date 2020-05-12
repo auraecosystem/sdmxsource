@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     /// This class is responsible for writing SDMX-Csv data messages.
     /// https://github.com/sdmx-twg/sdmx-csv/blob/develop/data-message/docs/sdmx-csv-field-guide.md
     /// </summary>
-    public partial class CsvDataWriterEngine : IDataWriterEngine
+    public class CsvDataWriterEngine : IDataWriterEngine
     {
         private const string DATAFLOW_COLUMN_ID = "DATAFLOW";
         private const string VALUE_COLUMN_ID = "OBS_VALUE";
