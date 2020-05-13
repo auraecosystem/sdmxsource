@@ -1,5 +1,20 @@
 # Changelog
 
+## sdmxsource.net v1.25.3 (2020-05-13)
+
+### Details v1.25.3
+
+1. In SDMX v2.1 DSD it is now possible for an attribute to attach to the Time Dimension
+1. Support for groups in SDMX-CSV
+1. Support reading SDMX v2.1 data for dimensions without Time Dimension
+
+### Tickets v1.25.3
+
+The following new features added:
+
+- SDMXRI-1298: NSI WS recognises attributes attached to TIME_PERIOD as observation level attributes (.NET) (OECD,QTM6-2019.0281)
+- SDMXRI-1224: SDMX-CSV data writer support for groups (.NET) (OECD,QTM2-2019.0281)
+
 ## sdmxsource.net v1.25.2 (2020-04-09)
 
 ### Details v1.25.2
