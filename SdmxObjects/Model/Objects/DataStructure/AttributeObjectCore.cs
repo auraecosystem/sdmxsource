@@ -177,19 +177,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     var parentDsd = (IDataStructureObject)this.MaintainableParent;
 
-                    foreach (IDimension currentDimension in parentDsd.GetDimensions())
-                    {
-                        if (this._dimensionReferences.Contains(currentDimension.Id))
-                        {
-                            if (currentDimension.TimeDimension)
-                            {
-                                // REFERENCING THE TIME DIMENSION THEREFOR OBSERVATION LEVEL
-                                this._attachmentLevel = AttributeAttachmentLevel.Observation;
-                                break;
-                            }
-                        }
-                    }
-
                     if (ObjectUtil.ValidCollection(attRelationShip.AttachmentGroup))
                     {
                         this._attachmentGroup = RefUtil.CreateLocalIdReference(attRelationShip.AttachmentGroup.First());
