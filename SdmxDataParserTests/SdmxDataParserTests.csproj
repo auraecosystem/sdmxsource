@@ -4,6 +4,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Moq" Version="4.10.1" />
     <PackageReference Include="NSubstitute" Version="3.1.0" />
     <PackageReference Include="nunit" Version="3.11.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="3.11.0" />
@@ -23,7 +24,7 @@
     <TestFiles Include="$(SolutionDir)\resources\test\**\*.*" />
   </ItemGroup>
   <Target Name="CopyCustomContent" AfterTargets="AfterBuild">
-    <Message Text="Copying test files from $(SolutionDir)\resources\test to $(OutputPath)"/>
+    <Message Text="Copying test files from $(SolutionDir)\resources\test to $(OutputPath)" />
     <Copy SourceFiles="@(TestFiles)" DestinationFolder="$(OutputPath)\%(RecursiveDir)" UseHardlinksIfPossible="true" SkipUnchangedFiles="true" />
   </Target>
 </Project>
