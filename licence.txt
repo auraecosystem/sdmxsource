@@ -1,4 +1,4 @@
-SdmxSource.NET is © 2013 by the European Union.
+SdmxSource.NET is ï¿½ 2013 by the European Union.
 All rights reserved.
 
 SdmxSource.NET is published under the LGPL v3.0.
@@ -9,13 +9,22 @@ and the license under which each of them is released. If you do not
 accept these licenses, you are not allowed to make any use of the 
 SdmxSource or any parts thereof.
 
-Component							|	License
----------------------------------------------------------
-NUnit v2.x							| NUnit license
-Log4net v1.2.13 					| Apache License v2.0
-Moq									| New BSD license
-LINQ to XSD (XObjects)				| Microsoft Public License (Ms-PL)
-Newtonsoft.Json		|	MIT
-RhinoMocks              | BSD license
-FluentAssertions        | Apache License v2.0
+ | Reference              | Version  | Licence Type | License                                                                  |
+ |-----------------------------------------------------------------------------------------------------------------------------|
+ | CsvHelper              | 2.16.3.0 | Apache-2.0   | https://raw.githubusercontent.com/JoshClose/CsvHelper/master/LICENSE.txt |
+ | Newtonsoft.Json        | 11.0.2   | MIT          | https://raw.github.com/JamesNK/Newtonsoft.Json/master/LICENSE.md         |
+ | log4net                | 2.0.8    | Apache-2.0   | http://logging.apache.org/log4net/license.html                           |
+ | System.CodeDom         | 4.5.0    | MIT          | https://github.com/dotnet/corefx/blob/master/LICENSE.TXT                 |
+ | LINQ to XSD (XObjects) |          | MS-PL        | https://opensource.org/licenses/MS-PL                                    |
+
+Non-runtime dependencies, i.e. used for testing
+
+ | Reference              | Version  | Licence Type | License                                                                  |
+ |-----------------------------------------------------------------------------------------------------------------------------|
+ | FluentAssertions       | 5.5.3    | Apache-2.0   | https://github.com/fluentassertions/fluentassertions/blob/master/LICENSE |
+ | Microsoft.NET.Test.Sdk | 15.9.0   | MS-EULA      | http://www.microsoft.com/web/webpi/eula/net_library_eula_enu.htm         |
+ | Moq                    | 4.10.1   | BSD 3-Clause | https://raw.githubusercontent.com/moq/moq4/master/License.txt            |
+ | NSubstitute            | 3.1.0    | BSD          | https://github.com/nsubstitute/NSubstitute/raw/master/LICENSE.txt        |
+ | NUnit                  | 3.12.0   | NUnit License| https://github.com/nunit/docs/wiki/License                               |
+ | NUnit3TestAdapter      | 3.16.1   | NUnit License| https://github.com/nunit/docs/wiki/License                               |
 
