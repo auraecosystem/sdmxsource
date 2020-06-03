@@ -239,6 +239,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 throw new ArgumentNullException("sourceData");
             }
 
+            if (IsCsv(sourceData))
+            {
+                return MessageEnumType.SdmxCsv;
+            }
+
             if (IsEdi(sourceData))
             {
                 return MessageEnumType.SdmxEdi;
@@ -473,6 +478,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return SdmxSchemaEnumType.Edi;
             }
 
+            if (IsCsv(sourceData))
+            {
+                return SdmxSchemaEnumType.Csv;
+            }
+
             if (IsEcv(sourceData))
             {
                 return SdmxSchemaEnumType.Ecv;
@@ -702,18 +712,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// </exception>
         private static bool IsEcv(IReadableDataLocation sourceData)
         {
-            using (Stream stream = sourceData.InputStream)
-            {
-                char[] firstPortion;
-                using (TextReader br = new StreamReader(stream))
-                {
-                    firstPortion = new char[100];
-                    br.Read(firstPortion, 0, 100);
-                }
-
-                var str = new string(firstPortion); // $$$ UTF encoding
-                return str.ToUpperInvariant().StartsWith("ECV", StringComparison.Ordinal);
-            }
+            return ReadFirstPortion(sourceData).StartsWith("ECV", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
@@ -727,16 +726,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// </returns>
         private static bool IsEdi(IReadableDataLocation sourceData)
         {
-            char[] firstPortion;
-            using (Stream stream = sourceData.InputStream)
-            using (TextReader br = new StreamReader(stream))
-            {
-                firstPortion = new char[100];
-                br.Read(firstPortion, 0, 100);
-            }
+            return ReadFirstPortion(sourceData).StartsWith("UNA", StringComparison.OrdinalIgnoreCase);
+        }
 
-            var str = new string(firstPortion);
-            return str.ToUpperInvariant().StartsWith("UNA", StringComparison.Ordinal);
+        /// <summary>
+        /// The is csv.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> .
+        /// </returns>
+        private static bool IsCsv(IReadableDataLocation sourceData)
+        {
+            return ReadFirstPortion(sourceData).StartsWith("DATAFLOW", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
@@ -750,6 +754,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// </returns>
         private static bool IsJson(IReadableDataLocation sourceData)
         {
+            var firstPortion = ReadFirstPortion(sourceData);
+
+            return firstPortion.StartsWith("{", StringComparison.Ordinal) || firstPortion.StartsWith("[", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// Reads the first portion.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/>.
+        /// </returns>
+        private static string ReadFirstPortion(IReadableDataLocation sourceData)
+        {
             char[] firstPortion;
             using (Stream stream = sourceData.InputStream)
             using (TextReader br = new StreamReader(stream))
@@ -758,8 +778,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 br.Read(firstPortion, 0, 100);
             }
 
-            var str = new string(firstPortion);
-            return str.StartsWith("{", StringComparison.Ordinal) || str.StartsWith("[", StringComparison.Ordinal);
+            return new string(firstPortion);
         }
     }
 }

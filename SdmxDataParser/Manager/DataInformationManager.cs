@@ -155,6 +155,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.EdiTs));
             }
 
+            if (messageEnumType == MessageEnumType.SdmxCsv)
+            {
+                return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Csv));
+            }
+
             if (messageEnumType == MessageEnumType.Error)
             {
                 SdmxMessageUtil.ParseSdmxErrorMessage(sourceData);
