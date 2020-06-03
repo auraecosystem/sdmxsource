@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
@@ -129,6 +130,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             {
                 switch (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType)
                 {
+                    case BaseDataFormatEnumType.Csv:
+                        return new CsvDataReaderEngine(sourceData, null, dataflow, dsd);
                     case BaseDataFormatEnumType.Compact:
                         return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
@@ -208,6 +211,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             {
                 switch (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType)
                 {
+                    case BaseDataFormatEnumType.Csv:
+                        return new CsvDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Compact:
                         return new CompactDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Generic:
@@ -249,6 +254,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 case MessageEnumType.CrossSectionalData:
                 case MessageEnumType.UtilityData:
                 case MessageEnumType.SdmxEdi:
+                case MessageEnumType.SdmxCsv:
                     try
                     {
                         return this._dataInformationManager.GetDataType(sourceData);

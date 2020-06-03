@@ -104,7 +104,7 @@ namespace SdmxDataParserTests
 
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
-                using (var dataReaderEngine = new CsvDataReaderEngine(sourceData, retrievalManager, null, null))
+                using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
                 {
                     if (dataReaderEngine.MoveNextDataset())
                     {
@@ -143,58 +143,59 @@ namespace SdmxDataParserTests
 
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
-                var dataReaderEngine = new CsvDataReaderEngine(sourceData, retrievalManager, null, null);
+                using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
+                {
+                    Assert.IsNull(dataReaderEngine.Header);
+                    Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                    Assert.IsNotNull(dataReaderEngine.DatasetAttributes);
+                    Assert.AreEqual(4, dataReaderEngine.DatasetAttributes.Count);
 
-                Assert.IsNull(dataReaderEngine.Header);
-                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
-                Assert.IsNotNull(dataReaderEngine.DatasetAttributes);
-                Assert.AreEqual(4, dataReaderEngine.DatasetAttributes.Count);
+                    Assert.AreEqual("A", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "COLLECTION").Code);
+                    Assert.AreEqual("P1Y", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "TIME_FORMAT").Code);
+                    Assert.AreEqual("dataset lvl attribute", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "TEST_ATTR_DATASET_CODED").Code);
+                    Assert.AreEqual("", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "TEST_ATTR_DATASET_CODED2").Code);
 
-                Assert.AreEqual("A", dataReaderEngine.DatasetAttributes.First(a => a.Concept == "COLLECTION").Code);
-                Assert.AreEqual("P1Y", dataReaderEngine.DatasetAttributes.First(a=>a.Concept == "TIME_FORMAT").Code);
-                Assert.AreEqual("dataset lvl attribute", dataReaderEngine.DatasetAttributes.First(a=>a.Concept == "TEST_ATTR_DATASET_CODED").Code);
-                Assert.AreEqual("", dataReaderEngine.DatasetAttributes.First(a=>a.Concept == "TEST_ATTR_DATASET_CODED2").Code);
+                    Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
 
-                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                    Assert.AreEqual(9, dataReaderEngine.CurrentKey.Key.Count);
+                    Assert.IsTrue(dataReaderEngine.CurrentKey.Series);
+                    Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                    Assert.AreEqual("ITF11", dataReaderEngine.CurrentKey.GetKeyValue("REF_AREA"));
+                    Assert.AreEqual("COF", dataReaderEngine.CurrentKey.GetKeyValue("IND_TYPE"));
+                    Assert.AreEqual("C", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
+                    Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("MEASURE"));
+                    Assert.AreEqual("Y0-14", dataReaderEngine.CurrentKey.GetKeyValue("ETA"));
+                    Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("SESSO"));
+                    Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("GRADO_ISTRUZ"));
+                    Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("CATEG_PROF"));
 
-                Assert.AreEqual(9, dataReaderEngine.CurrentKey.Key.Count);
-                Assert.IsTrue(dataReaderEngine.CurrentKey.Series);
-                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
-                Assert.AreEqual("ITF11", dataReaderEngine.CurrentKey.GetKeyValue("REF_AREA"));
-                Assert.AreEqual("COF", dataReaderEngine.CurrentKey.GetKeyValue("IND_TYPE"));
-                Assert.AreEqual("C", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
-                Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("MEASURE"));
-                Assert.AreEqual("Y0-14", dataReaderEngine.CurrentKey.GetKeyValue("ETA"));
-                Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("SESSO"));
-                Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("GRADO_ISTRUZ"));
-                Assert.AreEqual("1", dataReaderEngine.CurrentKey.GetKeyValue("CATEG_PROF"));
+                    Assert.IsTrue(dataReaderEngine.MoveNextObservation());
 
-                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                    var obs = dataReaderEngine.CurrentObservation;
 
-                var obs = dataReaderEngine.CurrentObservation;
+                    Assert.AreEqual("2012", obs.ObsTime);
+                    Assert.IsNotNull(obs.Attributes);
+                    Assert.AreEqual(13, obs.Attributes.Count);
 
-                Assert.AreEqual("2012", obs.ObsTime);
-                Assert.IsNotNull(obs.Attributes);
-                Assert.AreEqual(13, obs.Attributes.Count);
-                
-                // observation lvl
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "COMMENT").Code);
-                Assert.AreEqual("C", obs.Attributes.First(a => a.Concept == "CONF_STATUS").Code);
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "OBS_PRE_BREAK").Code);
-                Assert.AreEqual("p_0", obs.Attributes.First(a => a.Concept == "OBS_STATUS").Code);
-                Assert.AreEqual("4", obs.Attributes.First(a => a.Concept == "DECIMALS").Code);
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "NOTA_IT").Code);
-                Assert.AreEqual("some note here", obs.Attributes.First(a => a.Concept == "NOTA_EN").Code);
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "BREAK").Code);
+                    // observation lvl
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "COMMENT").Code);
+                    Assert.AreEqual("C", obs.Attributes.First(a => a.Concept == "CONF_STATUS").Code);
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "OBS_PRE_BREAK").Code);
+                    Assert.AreEqual("p_0", obs.Attributes.First(a => a.Concept == "OBS_STATUS").Code);
+                    Assert.AreEqual("4", obs.Attributes.First(a => a.Concept == "DECIMALS").Code);
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "NOTA_IT").Code);
+                    Assert.AreEqual("some note here", obs.Attributes.First(a => a.Concept == "NOTA_EN").Code);
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "BREAK").Code);
 
-                // group & dimension lvl
-                Assert.AreEqual("Test csv", obs.Attributes.First(a => a.Concept == "TITLE").Code);
-                Assert.AreEqual("group lvl attribute", obs.Attributes.First(a => a.Concept == "METADATA_EN").Code);
-                Assert.AreEqual("dimension lvl attribute", obs.Attributes.First(a => a.Concept == "METADATA_IT").Code);
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "TEST_ATTR_DIM_CODED").Code);
-                Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "TEST_ATTR_GROUP_CODED").Code);
+                    // group & dimension lvl
+                    Assert.AreEqual("Test csv", obs.Attributes.First(a => a.Concept == "TITLE").Code);
+                    Assert.AreEqual("group lvl attribute", obs.Attributes.First(a => a.Concept == "METADATA_EN").Code);
+                    Assert.AreEqual("dimension lvl attribute", obs.Attributes.First(a => a.Concept == "METADATA_IT").Code);
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "TEST_ATTR_DIM_CODED").Code);
+                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "TEST_ATTR_GROUP_CODED").Code);
 
-                dataReaderEngine.Close();
+                    dataReaderEngine.Close();
+                }
             }
         }
 

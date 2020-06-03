@@ -88,7 +88,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The message group.
         /// </summary>
-        MessageGroup, 
+        MessageGroup,
+
+        /// <summary>
+        ///     The sdmx csv.
+        /// </summary>
+        SdmxCsv,
 
         /// <summary>
         ///     The sdmx edi.
