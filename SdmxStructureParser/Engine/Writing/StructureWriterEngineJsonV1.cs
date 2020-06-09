@@ -409,7 +409,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 WriteIMaintainableObject(categorisation);
 
-                if(categorisation.StructureReference!=null)
+                if (categorisation.StructureReference != null)
                 {
                     _jsonGenerator.WriteStringField("source", categorisation.StructureReference.TargetUrn.ToString());
                 }
@@ -462,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             WriteIMaintainableObject(dataflow);
 
             // Write DSD Ref
-            if(dataflow.DataStructureRef != null)
+            if (dataflow.DataStructureRef != null)
                 _jsonGenerator.WriteStringField("structure", dataflow.DataStructureRef.TargetUrn.ToString());
 
             _jsonGenerator.WriteEndObject();
@@ -810,7 +810,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             WriteIMaintainableObject(contentConstraint);
 
             _jsonGenerator.WriteStringField("type", contentConstraint.IsDefiningActualDataPresent == true ? "Actual" : "Allowed");
-            
+
             //Write constraintAttachment
             WriteConstraintAttachment(contentConstraint.ConstraintAttachment);
 
@@ -1061,7 +1061,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
         private void WriteDataKeySet(IList<IConstrainedDataKey> dataKeySet, bool isIncluded)
         {
-            if (dataKeySet==null || !dataKeySet.Any())
+            if (dataKeySet == null || !dataKeySet.Any())
                 return;
 
             _jsonGenerator.WriteStartObject();
@@ -1213,7 +1213,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteStartObject();
 
             _jsonGenerator.WriteStringField("id", metadataTargetRegionKey.Id);
-            
+
             _jsonGenerator.WriteArrayFieldStart("dataKeys");
             //TODO:
             _jsonGenerator.WriteEndArray();
@@ -1226,7 +1226,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 WriteValues("objects", metadataTargetRegionKey.ObjectReferences.Select(or => or.TargetUrn?.AbsoluteUri));
             }
-            
+
             WriteTimeRangeValue(metadataTargetRegionKey.TimeRange);
 
             WriteValues("values", metadataTargetRegionKey.Values);
@@ -1296,7 +1296,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     _jsonGenerator.WriteNumberField("minLength", textFormat.MinLength.Value);
                 }
 
-                if(textFormat.Pattern != null)
+                if (textFormat.Pattern != null)
                 {
                     _jsonGenerator.WriteStringField("pattern", textFormat.Pattern);
                 }
@@ -1330,7 +1330,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndObject();
             }
         }
-        
+
         /// <summary>
         /// Write a DateTime into a given property.
         /// </summary>
@@ -1372,7 +1372,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteObjectFieldStart("meta");
             _jsonGenerator.WriteStringField("schema", SdmxConstants.StructureJsonV10);
 
-            _jsonGenerator.WriteArrayFieldStart("content-languages");
+            _jsonGenerator.WriteArrayFieldStart("contentLanguages");
 
             foreach (var lang in _sdmxStructureJsonFormat.Translator.SelectedLanguages)
             {
@@ -1387,7 +1387,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             WriteSender(new PartyCore(headerType.Sender));
 
-            WriteReceivers(headerType.Receiver.Select(r => (IParty) new PartyCore(r)).ToList());
+            WriteReceivers(headerType.Receiver.Select(r => (IParty)new PartyCore(r)).ToList());
 
             _jsonGenerator.WriteEndObject();
             _log.Debug("{/meta}");
@@ -1403,11 +1403,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private void WriteIdentifiableObject(IIdentifiableObject identifiableObject)
         {
             _jsonGenerator.WriteStringField("id", identifiableObject.Id);
-
-            if (identifiableObject.Urn != null && HeaderScope.WriteUrn)
-            {
-                _jsonGenerator.WriteStringField("urn", identifiableObject.Urn.ToString());
-            }
 
             if (identifiableObject.Uri != null)
             {
@@ -1463,73 +1458,66 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                         DateUtil.FormatDate(maintainableObject.EndDate.Date, TimeFormatEnumType.DateTime));
                 }
 
-                WriteNameableObject(maintainableObject);            
+                WriteNameableObject(maintainableObject);
                 WriteAnnotations(maintainableObject.Annotations);
             }
         }
 
         /// <summary>
-        /// Links field is an array of link objects. If appropriate, a collection of links to additional external resources for the header.
+        /// Write links.
         /// </summary>
-        /// <param name="nameable"></param>
-        private void WriteLinks(IIdentifiableObject nameable)
+        /// <param name="identifiableObject">
+        /// The IdentifiableObject to write.
+        /// </param>
+        private void WriteLinks(IIdentifiableObject identifiableObject)
         {
+            var crossReferences = identifiableObject.CrossReferences
+                .Where(reference => reference.TargetReference.EnumType == SdmxStructureEnumType.Dsd || reference.TargetReference.EnumType == SdmxStructureEnumType.Msd)
+                .ToList();
+
+            var maintainableObject = identifiableObject as IMaintainableObject;
+
+            var shouldWriteSelfReference = HeaderScope.WriteUrn;
+            var shouldWriteCrossReferences = HeaderScope.WriteUrn && crossReferences.Any();
+            var shouldWriteExternalReference = maintainableObject?.IsExternalReference != null && maintainableObject.IsExternalReference.IsTrue;
+
+            if (!shouldWriteSelfReference && !shouldWriteExternalReference && !shouldWriteCrossReferences)
+            {
+                return;
+            }
+
             _jsonGenerator.WriteArrayFieldStart("links");
 
-            //"rel": "Relationship of the object to the external resource. See semantics below. 
-            //Use 'self' to indicate the urn to the parent object."
-            //->"structure: provides a reference to the data structure or metadata structure definition depending on the context. 
-            //Other SDMX artefact types can be specified, e.g. dataflow, provisionagreement, etc. For the others please see: https://tools.ietf.org/rfc/rfc5988.txt"
-            //urn: "The urn holds a valid SDMX Registry URN (see SDMX Registry Specification for details)."
-            //uri: "The uri attribute holds a URI that contains a link to additional information about the resource, such as a web page. This uri is not an SDMX resource."
-            //type: "A hint about the type of representation returned by the link."
-            //hreflang: "The natural language of the external link, the same as used in the HTTP Accept-Language request header."
-            //"href"
-
-            //Self reference
-            _jsonGenerator.WriteStartObject();
-            _jsonGenerator.WriteStringField("rel", "self");
-            if (HeaderScope.WriteUrn)
+            if (shouldWriteSelfReference)
             {
-                _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
+                _jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStringField("rel", "self");
+                _jsonGenerator.WriteStringField("urn", identifiableObject.Urn.ToString());
+                _jsonGenerator.WriteEndObject();
             }
-           
-            _jsonGenerator.WriteStringField("type", nameable.StructureType.UrnClass.ToLower());
-            _jsonGenerator.WriteEndObject();
 
-            var structure = nameable as IMaintainableObject;
-
-            if(structure != null)
+            if (shouldWriteExternalReference)
             {
-                if (structure.IsExternalReference != null && structure.IsExternalReference.IsTrue)
+                _jsonGenerator.WriteStartObject();
+                _jsonGenerator.WriteStringField("href", maintainableObject.StructureUrl?.ToString());
+                _jsonGenerator.WriteStringField("rel", "external");
+
+                if (HeaderScope.WriteUrn)
                 {
-                    _jsonGenerator.WriteStartObject();
-                    _jsonGenerator.WriteStringField("href", structure.StructureUrl?.ToString());
-                    _jsonGenerator.WriteStringField("rel", "external");
-
-                    if (HeaderScope.WriteUrn)
-                    {
-                        _jsonGenerator.WriteStringField("urn", nameable.Urn.ToString());
-                    }
-
-                    _jsonGenerator.WriteEndObject();
+                    _jsonGenerator.WriteStringField("urn", maintainableObject.Urn.ToString());
                 }
 
-                foreach (var reference in nameable.CrossReferences)
+                _jsonGenerator.WriteEndObject();
+            }
+
+            if (shouldWriteCrossReferences)
+            {
+                foreach (var reference in crossReferences)
                 {
-                    if (reference.TargetReference.EnumType == SdmxStructureEnumType.Dsd || reference.TargetReference.EnumType == SdmxStructureEnumType.Msd)
-                    {
-                        _jsonGenerator.WriteStartObject();
-                        _jsonGenerator.WriteStringField("rel", "structure");
-
-                        if (HeaderScope.WriteUrn)
-                        {
-                            _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
-                        }
-
-                        _jsonGenerator.WriteStringField("type", reference.TargetReference.UrnClass.ToLower());
-                        _jsonGenerator.WriteEndObject();
-                    }
+                    _jsonGenerator.WriteStartObject();
+                    _jsonGenerator.WriteStringField("rel", "structure");
+                    _jsonGenerator.WriteStringField("urn", reference.TargetUrn.ToString());
+                    _jsonGenerator.WriteEndObject();
                 }
             }
 
@@ -1565,7 +1553,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="provideAtLeastOneItem"></param>
         private void WriteITextTypeWrapper(string propertyName, string arrayPropertyName, IList<ITextTypeWrapper> textTypeWrapper, bool provideAtLeastOneItem = false)
         {
-            if(textTypeWrapper!= null && !string.IsNullOrWhiteSpace(propertyName) && !string.IsNullOrWhiteSpace(arrayPropertyName) && textTypeWrapper.Count > 0)
+            if (textTypeWrapper != null && !string.IsNullOrWhiteSpace(propertyName) && !string.IsNullOrWhiteSpace(arrayPropertyName) && textTypeWrapper.Count > 0)
             {
                 ITextTypeWrapper textBestLanguageMatch = _sdmxStructureJsonFormat.Translator.GetSelectedText(textTypeWrapper);
 
@@ -1600,7 +1588,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="nameableObject"></param>
         private void WriteNameableObject(INameableObject nameableObject)
         {
-            if(nameableObject !=null)
+            if (nameableObject != null)
             {
                 // Nameable objects expected to have name property, so at least one translation is request even if there are no translation for preferred languages.
                 WriteITextTypeWrapper("name", "names", nameableObject.Names, true);
@@ -1629,7 +1617,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 foreach (var item in items)
                 {
                     _jsonGenerator.WriteStartObject();
-                    
+
                     if (item.Id != null)
                     {
                         _jsonGenerator.WriteStringField("id", item.Id);
@@ -1657,13 +1645,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     }
 
                     var code = item as ICode;
-                    if(code != null && code.ParentCode != null)
+                    if (code != null && code.ParentCode != null)
                     {
                         _jsonGenerator.WriteStringField("parent", code.ParentCode);
                     }
 
                     var hierarchy = item as IHierarchicalItemObject<T>;
-                    if(hierarchy !=null && hierarchy.Items != null && hierarchy.Items.Count > 0)
+                    if (hierarchy != null && hierarchy.Items != null && hierarchy.Items.Count > 0)
                     {
                         WriteItems(hierarchy.Items, type);
                     }
@@ -1685,7 +1673,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (partyObject != null)
             {
-                if(!string.IsNullOrEmpty(partyObject.Id))
+                if (!string.IsNullOrEmpty(partyObject.Id))
                 {
                     _jsonGenerator.WriteStringField("id", partyObject.Id);
                 }
