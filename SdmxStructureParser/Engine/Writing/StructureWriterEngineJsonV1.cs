@@ -253,6 +253,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
+            if (sdmxObjects.HierarchicalCodelists.Count > 0)
+            {
+                _log.Debug("{hierarchicalCodelists}");
+                _jsonGenerator.WriteArrayFieldStart("hierarchicalCodelists");
+
+                foreach (var hcl in sdmxObjects.HierarchicalCodelists)
+                {
+                    WriteHierarchicalCodeList(hcl);
+                }
+
+                _log.Debug("{/hierarchicalCodelists}");
+                _jsonGenerator.WriteEndArray();
+            }
+
             _log.Debug("{/data}");
 
             _jsonGenerator.WriteEndObject();
@@ -262,6 +276,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.Flush();
             _jsonGenerator.Close();
         }
+
 
 
 
@@ -551,6 +566,181 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             if (codeList.Items != null)
             {
                 WriteItems(codeList.Items, "codes");
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a Hierarchical Codelist
+        /// </summary>
+        /// <param name="hcl"></param>
+        private void WriteHierarchicalCodeList(IHierarchicalCodelistObject hcl)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(hcl);
+
+            if (ObjectUtil.ValidCollection(hcl.Hierarchies))
+            {
+                _jsonGenerator.WriteArrayFieldStart("hierarchies");
+                foreach (var hierarchy in hcl.Hierarchies)
+                {
+                    WriteHierarchy(hierarchy);
+                }
+                _jsonGenerator.WriteEndArray();
+            }
+
+            if (ObjectUtil.ValidCollection(hcl.CodelistRef))
+            {
+                _jsonGenerator.WriteObjectFieldStart("includedCodelists");
+
+                foreach (var codelistRef in hcl.CodelistRef)
+                {
+                    _jsonGenerator.WriteStringField(codelistRef.Alias, codelistRef.CodelistReference.TargetUrn.ToString());
+                }
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        private void WriteHierarchy(IHierarchy hierarchy)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteNameableObject(hierarchy);
+
+            _jsonGenerator.WriteBooleanField("leveled", hierarchy.HasFormalLevels());
+
+            _jsonGenerator.WriteArrayFieldStart("hierarchicalCodes");
+            foreach (var code in hierarchy.HierarchicalCodeObjects)
+            {
+                WriteHierarchicalCode(code);
+            }
+            _jsonGenerator.WriteEndArray();
+
+            WriteLevel(hierarchy.Level);
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        private void WriteLevel(ILevelObject level)
+        {
+            if (level != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("level");
+                
+                WriteNameableObject(level);
+                WriteCodingTextFormat(level.CodingFormat);
+                WriteLevel(level.ChildLevel);
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+
+        private void WriteCodingTextFormat(ITextFormat textFormat)
+        {
+            if (textFormat != null)
+            {
+                _jsonGenerator.WriteObjectFieldStart("codingFormat");
+
+                if (textFormat.Interval > -1)
+                {
+                    _jsonGenerator.WriteNumberField("interval", textFormat.Interval.Value);
+                }
+
+                _jsonGenerator.WriteBooleanField("isSequence", textFormat.Sequence.IsTrue);
+
+                if (textFormat.MaxLength > -1)
+                {
+                    _jsonGenerator.WriteNumberField("maxLength", textFormat.MaxLength.Value);
+                }
+
+                if (textFormat.MaxValue.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("maxValue", textFormat.MaxValue.Value);
+                }
+
+                if (textFormat.MinLength > -1)
+                {
+                    _jsonGenerator.WriteNumberField("minLength", textFormat.MinLength.Value);
+                }
+
+                if (textFormat.MinValue.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("minValue", textFormat.MinValue.Value);
+                }
+
+                if (textFormat.Pattern != null)
+                {
+                    _jsonGenerator.WriteStringField("pattern", textFormat.Pattern);
+                }
+
+                if (textFormat.StartValue < textFormat.EndValue)
+                {
+                    _jsonGenerator.WriteNumberField("startValue", textFormat.StartValue.Value);
+                    _jsonGenerator.WriteNumberField("endValue", textFormat.EndValue.Value);
+                }
+
+                if (textFormat.TextType != null)
+                {
+                    _jsonGenerator.WriteStringField("textType", _dataTypeBuilder.Build(textFormat.TextType));
+                }
+
+                _jsonGenerator.WriteEndObject();
+            }
+        }
+
+        private void WriteHierarchicalCode(IHierarchicalCode code)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIdentifiableObject(code);
+
+            if (code.ValidFrom!=null)
+            {
+                _jsonGenerator.WriteStringField("validFrom", DateUtil.FormatDate(code.ValidFrom.Date, TimeFormatEnumType.DateTime));
+            }
+
+            if (code.ValidTo != null)
+            {
+                _jsonGenerator.WriteStringField("validTo", DateUtil.FormatDate(code.ValidTo.Date, TimeFormatEnumType.DateTime));
+            }
+
+            // version
+
+            if (code.CodeReference?.TargetUrn != null)
+            {
+                _jsonGenerator.WriteStringField("code", code.CodeReference.TargetUrn.ToString());
+            }
+
+            if (!string.IsNullOrEmpty(code.CodeId))
+            {
+                _jsonGenerator.WriteStringField("codeID", code.CodeId);
+            }
+
+            if (!string.IsNullOrEmpty(code.CodelistAliasRef))
+            {
+                _jsonGenerator.WriteStringField("codelistAliasRef", code.CodelistAliasRef);
+            }
+
+            if (ObjectUtil.ValidCollection(code.CodeRefs))
+            {
+                _jsonGenerator.WriteArrayFieldStart("hierarchicalCodes");
+                foreach (var codeRef in code.CodeRefs)
+                {
+                    WriteHierarchicalCode(codeRef);
+                }
+                _jsonGenerator.WriteEndArray();
+            }
+
+            var level = code.GetLevel(false);
+
+            if (level?.Urn != null)
+            {
+                _jsonGenerator.WriteStringField("level", level.Urn.ToString());
             }
 
             _jsonGenerator.WriteEndObject();
