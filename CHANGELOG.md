@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.25.4 (2020-06-12)
+
+### Details v1.25.4
+
+1. SDMX CSV improvements from OECD
+
+### Tickets v1.25.4
+
+The following new features added:
+
+- SDMXRI-1361: Add CSV support to SdmxDataReaderFactory (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v1.25.3 (2020-05-13)
 
 ### Details v1.25.3
