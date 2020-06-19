@@ -388,6 +388,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             inSeries = false;
                         }
                     }
+                    else if (ElementNameTable.ObsValue.Is(nodeName))
+                    { 
+                        obsValue = this.RunAheadParser.GetAttribute(AttributeNameTable.value);
+                    }
                 }
                 else if (xmlNodeType == XmlNodeType.Text)
                 {

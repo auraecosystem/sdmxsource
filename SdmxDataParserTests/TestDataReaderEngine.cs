@@ -249,10 +249,10 @@ namespace SdmxDataParserTests
             }
         }
 
-        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_flat.xml", 810, 810)]
-        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_series.xml", 135, 810)]
-        [TestCase("tests/v21/Structure/ecb_exr_rg_full.xml", "tests/Data/ecb_exr_rg_flat.xml", 17, 12)]
-        public void TestGenericDataReader21(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount)
+        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_flat.xml", 810, 810, 0)]
+        [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_series.xml", 135, 810, 0)]
+        [TestCase("tests/v21/Structure/ecb_exr_rg_full.xml", "tests/Data/ecb_exr_rg_flat.xml", 17, 12, 0)]
+        public void TestGenericDataReader21(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount, int expectedNullObservationCount)
         {
             var sdmxObjects = GetSdmxObjects(dsdFile);
             var dsd = sdmxObjects.DataStructures.First();
@@ -261,6 +261,7 @@ namespace SdmxDataParserTests
             {
                 var seriesCount = 0;
                 var observationCount = 0;
+                var nullObservationCount = 0;
 
                 using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd))
                 {
@@ -270,7 +271,7 @@ namespace SdmxDataParserTests
                         Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
                         Assert.That(dataReaderEngine.CurrentDatasetHeader.DataStructureReference, Is.Not.Null);
                         string dimAtObs = dataReaderEngine.CurrentDatasetHeader.DataStructureReference.DimensionAtObservation;
-                        // 
+
                         var seriesAttributes = dsd.GetSeriesAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
                         var obsAttributes = dsd.GetObservationAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
                         while (dataReaderEngine.MoveNextKeyable())
@@ -285,15 +286,22 @@ namespace SdmxDataParserTests
                                 {
                                     Assert.That(dataReaderEngine.CurrentObservation, Is.Not.Null);
                                     CheckAttributes(obsAttributes, dataReaderEngine.CurrentObservation.Attributes, "Observation");
+
                                     observationCount++;
+                                    
+                                    if (string.IsNullOrEmpty(dataReaderEngine.CurrentObservation.ObservationValue))
+                                    {
+                                        nullObservationCount++;
+                                    }
                                 }
                             }
                         }
                     }
                 }
 
-                Assert.AreEqual(expectedSeriesCount, seriesCount);
-                Assert.AreEqual(expectedObservationCount, observationCount);
+                Assert.AreEqual(expectedSeriesCount, seriesCount, nameof(seriesCount));
+                Assert.AreEqual(expectedObservationCount, observationCount, nameof(observationCount));
+                Assert.AreEqual(expectedNullObservationCount, nullObservationCount, nameof(nullObservationCount));
             }
         }
 
