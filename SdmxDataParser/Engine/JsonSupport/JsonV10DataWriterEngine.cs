@@ -423,7 +423,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._jsonGenerator.WriteStringField("prepared", $"{DateUtil.FormatDate(prepared,TimeFormatEnumType.DateTime)}Z");
             this._jsonGenerator.WriteBooleanField("test", isTest);
             
-            _jsonGenerator.WriteArrayFieldStart("content-languages");
+            _jsonGenerator.WriteArrayFieldStart("contentLanguages");
 
             foreach (var lang in _translator.SelectedLanguages)
             {
