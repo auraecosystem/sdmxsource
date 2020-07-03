@@ -1,0 +1,1361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v7.11.3.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF17832</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2020-06-09T10:42:06.101721+00:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:HierarchicalCodelists>
+      <structure:HierarchicalCodelist id="HCL_CN8_2019_2020" agencyID="NBB" version="1.0" validFrom="2020-01-01T00:00:00" validTo="2020-12-31T00:00:00" isFinal="false">
+        <common:Name xml:lang="en">Hierarchical Codelist CN8</common:Name>
+        <common:Name xml:lang="fr">Hierarchie des Codes Nomenclature CN8</common:Name>
+        <common:Name xml:lang="de">Nomenklatur CN8</common:Name>
+        <common:Name xml:lang="nl">Hierarchische Codelijst GN8</common:Name>
+        <common:Description xml:lang="en">Yearly Changes CN8</common:Description>
+        <common:Description xml:lang="fr">Changemant annuel CN8</common:Description>
+        <common:Description xml:lang="de">Jarliche änderungen KN8</common:Description>
+        <common:Description xml:lang="nl">Jaarlijkse conversielijst CN8</common:Description>
+        <structure:IncludedCodelist alias="CL_CN8@NBB@10">
+          <Ref id="CL_CN8" version="1.0" agencyID="NBB" package="codelist" class="Codelist" />
+        </structure:IncludedCodelist>
+        <structure:IncludedCodelist alias="CL_CN8@NBB@20">
+          <Ref id="CL_CN8" version="2.0" agencyID="NBB" package="codelist" class="Codelist" />
+        </structure:IncludedCodelist>
+        <structure:Hierarchy id="CN8" leveled="false">
+          <common:Name xml:lang="en">Value Based</common:Name>
+          <common:Name xml:lang="fr">CN8 Nomenclature</common:Name>
+          <common:Name xml:lang="de">CN8 Nomenclature</common:Name>
+          <common:Name xml:lang="nl">KN8 Nomenklatur</common:Name>
+          <common:Description xml:lang="en">Yearly Changes 2019-2020</common:Description>
+          <common:Description xml:lang="fr">Changements Annuel 2019-2020</common:Description>
+          <common:Description xml:lang="de">Jarliche änderungen 2019-2020</common:Description>
+          <common:Description xml:lang="nl">Jaarlijkse wijzigingen 2019-2020</common:Description>
+          <structure:HierarchicalCode id="19019099">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="19019099" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="19019095">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="19019095" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082027">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082027" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082016">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082016" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082029">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082029" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082018">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082018" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="22082019">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082019" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="22082028">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082028" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082040">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082040" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082069">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082069" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="22082088">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082088" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082064">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082064" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082069">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082069" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082087">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082087" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082066">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082066" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="22082089">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="22082089" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="22082066">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082066" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="22082069">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082069" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="22082088">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="22082088" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27101964">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27101964" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27101966">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27101966" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="27101967">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27101967" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27101968">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27101968" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27101967">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27101967" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27102015">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27102015" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27102016">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102016" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27102017">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27102017" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27102016">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102016" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27102031">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27102031" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27102032">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102032" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27102035">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27102035" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27102032">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102032" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="27102038">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102038" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="27102039">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="27102039" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="27102038">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="27102038" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="37079021">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="37079021" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="37079020">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="37079020" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="37079029">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="37079029" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="37079020">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="37079020" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="39269092">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="39269092" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="39269097">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="39269097" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="39269097">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="39269097" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="39269097">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="39269097" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="71042000">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="71042000" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="71042010">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="71042010" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="71042090">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="71042090" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="71049000">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="71049000" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="71049010">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="71049010" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="71049090">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="71049090" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="73071910">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="73071910" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="73071910">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73071910" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="73071990">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="73071990" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="73071910">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73071910" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="73071990">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73071990" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="73259910">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="73259910" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="73259910">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73259910" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="73259990">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="73259990" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="73259910">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73259910" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="73259990">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="73259990" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="84729030">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="84729030" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="84729080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="84729080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="84729040">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="84729040" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="84729080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="84729080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="84729090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="84729090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="84729080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="84729080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85045020">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85045020" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85045000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85045000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85045095">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85045095" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85045000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85045000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85049005">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85049005" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85049019">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85049019" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85049018">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85049018" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85049019">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85049019" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85049091">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85049091" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85049090">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85049090" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85049099">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85049099" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85049090">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85049090" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85181030">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85181030" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85181000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85181000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85181095">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85181095" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85181000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85181000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85182930">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85182930" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85182900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85182900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85182995">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85182995" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85182900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85182900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85183020">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85183020" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85183000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85183000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85183095">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85183095" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85183000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85183000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85184030">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85184030" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85184000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85184000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85184080">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85184080" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85184000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85184000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198111">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198111" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198115">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198115" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198121">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198121" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198125">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198125" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198131">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198131" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198135">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198135" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198145">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198145" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198151">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198151" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198170">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198170" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85198195">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85198195" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85198100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85198100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229020">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229020" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229030">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229030" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229041">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229041" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229049">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229049" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229070">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229070" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85229080">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85229080" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85229000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85229000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85271210">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85271210" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85271200">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85271200" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85271290">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85271290" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85271200">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85271200" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85271310">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85271310" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85271300">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85271300" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85271391">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85271391" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85271300">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85271300" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85271399">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85271399" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85271300">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85271300" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279111">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279111" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279119">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279119" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279135">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279135" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279191">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279191" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279199">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279199" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279100">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279100" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279210">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279210" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279200">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279200" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85279290">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85279290" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85279200">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85279200" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85291031">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85291031" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85291030">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85291030" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85291039">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85291039" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85291030">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85291030" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85369020">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85369020" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85369095">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85369095" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="85369095">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="85369095" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="85369095">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="85369095" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90111010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90111010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90111000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90111000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90111090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90111090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90111000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90111000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90119010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90119010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90119000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90119000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90119090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90119090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90119000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90119000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90121010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90121010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90121000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90121000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90121090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90121090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90121000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90121000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90129010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90129010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90129000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90129000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90129090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90129090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90129000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90129000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90151010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90151010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90151000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90151000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90151090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90151090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90151000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90151000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90152010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90152010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90152000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90152000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90152090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90152090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90152000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90152000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90154010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90154010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90154000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90154000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90154090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90154090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90154000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90154000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90248011">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90248011" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90248000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90248000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90248019">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90248019" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90248000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90248000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90248090">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90248090" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90248000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90248000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90251920">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90251920" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90251900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90251900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90251980">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90251980" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90251900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90251900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90278011">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90278011" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90278020">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278020" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90278013">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90278013" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90278080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90278017">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90278017" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90278080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90278091">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90278091" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90278080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90278099">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90278099" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90278020">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278020" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+            <structure:HierarchicalCode id="90278080">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90278080" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90279010">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90279010" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90279000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90279000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90279050">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90279050" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90279000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90279000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90279080">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90279080" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90279000">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90279000" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90303330">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90303330" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90303370">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90303370" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90303380">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90303380" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90303370">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90303370" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90308930">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90308930" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90308900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90308900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+          <structure:HierarchicalCode id="90308990">
+            <structure:CodelistAliasRef>CL_CN8@NBB@10</structure:CodelistAliasRef>
+            <structure:CodeID>
+              <Ref id="90308990" />
+            </structure:CodeID>
+            <structure:HierarchicalCode id="90308900">
+              <structure:CodelistAliasRef>CL_CN8@NBB@20</structure:CodelistAliasRef>
+              <structure:CodeID>
+                <Ref id="90308900" />
+              </structure:CodeID>
+            </structure:HierarchicalCode>
+          </structure:HierarchicalCode>
+        </structure:Hierarchy>
+      </structure:HierarchicalCodelist>
+    </structure:HierarchicalCodelists>
+  </message:Structures>
+</message:Structure>

@@ -87,8 +87,9 @@ namespace SdmxStructureParserTests
         [TestCase("tests/ESTAT_DSD.xml")]
         [TestCase("tests/DSD_withConstraints.xml")]
         [TestCase("tests/Constraints.xml")]
-		[TestCase("tests/v21/TEST_ANN.xml")]
+        [TestCase("tests/v21/TEST_ANN.xml")]
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml")]
+        [TestCase("tests/v21/Structure/HierarchicalCodelists.xml")]
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
