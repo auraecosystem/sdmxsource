@@ -247,7 +247,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     }
                 }
 
-                attrList.Add(new KeyValuePair<string, int>(attr.Id, this.GetIndex(attr)));
+                if(this.TryGetIndex(attr, out int index))
+                    attrList.Add(new KeyValuePair<string, int>(attr.Id, index));
             }
 
             this._datasetAttributes = this.BuildKey(datasetAttribues);
@@ -381,15 +382,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             return index;
         }
-
-        private int GetIndex(IAttributeObject attr)
+        
+        private bool TryGetIndex(IAttributeObject attr, out int index)
         {
-            int index;
-
-            if (!this._csvHeaders.TryGetValue(attr.Id, out index))
-                throw new SdmxSemmanticException(String.Format("Attribute with ID [{0}] is missing in the csv file", attr.Id));
-
-            return index;
+            if (!this._csvHeaders.TryGetValue(attr.Id, out index) && attr.Mandatory)
+                throw new SdmxSemmanticException($"Attribute with ID [{attr.Id}] is missing in the csv file");
+            
+            return index != 0;
         }
 
         private List<IKeyValue> BuildKey(List<KeyValuePair<string, int>> map)
