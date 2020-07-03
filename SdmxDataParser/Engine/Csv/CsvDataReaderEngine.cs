@@ -36,13 +36,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private int _valueIndex = -1;
         private int _timeIndex = -1;
         private bool _readNextObservation = false;
-        private List<KeyValuePair<string, int>> _dimensions;
-        private List<KeyValuePair<string, int>> _obsAttributes;
+        private List<KeyValuePair<string, Item>> _dimensions;
+        private List<KeyValuePair<string, Item>> _obsAttributes;
         private List<IKeyValue> _datasetAttributes;
 
         private string[] _buffer;
         private string _seriesKey;
         private static readonly Regex urnRegex = new Regex(@"(.+):(.+)\(((\d+\.){1,2}\d+)\)", RegexOptions.Compiled);
+        private const string IdLabelSeparator = ": ";
+        private bool _containsIdsAndLabels;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CsvDataReaderEngine" /> class.
@@ -135,6 +137,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (!this.Read())
                 return false;
 
+            if (this._csvReader.CurrentRecord.Any(x => x.Contains(IdLabelSeparator)))
+            {
+                _containsIdsAndLabels = true;
+            }
+
             this._csvHeaders = this.ReadHeaders(this._csvReader.CurrentRecord);
 
             // read 1-st data row to obtain dataflow ID
@@ -203,10 +210,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             // reset
 
             this._buffer = this._csvReader.CurrentRecord;
-            this._dimensions = new List<KeyValuePair<string, int>>();
-            this._obsAttributes = new List<KeyValuePair<string, int>>();
-            var datasetAttribues = new List<KeyValuePair<string, int>>();
-
+            this._dimensions = new List<KeyValuePair<string, Item>>();
+            this._obsAttributes = new List<KeyValuePair<string, Item>>();
+            var datasetAttribues = new List<KeyValuePair<string, Item>>();
 
             // map headers
             // Verification based on the implmenetation of the \SdmxDataParser\Engine\Reader\CompactDataReaderEngine.cs #587
@@ -225,13 +231,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
                 else
                 {
-                    this._dimensions.Add(new KeyValuePair<string, int>(dim.Id, index));
+                    this._dimensions.Add(new KeyValuePair<string, Item>(dim.Id, new Item(index, true)));
                 }
             }
 
             foreach (var attr in currentDsd.Attributes)
             {
-                List<KeyValuePair<string, int>> attrList;
+                List<KeyValuePair<string, Item>> attrList;
 
                 switch (attr.AttachmentLevel)
                 {
@@ -247,8 +253,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     }
                 }
 
-                if(this.TryGetIndex(attr, out int index))
-                    attrList.Add(new KeyValuePair<string, int>(attr.Id, index));
+                if (this.TryGetIndex(attr, out int index))
+                {
+                    attrList.Add(new KeyValuePair<string, Item>(attr.Id, new Item(index, attr.Representation?.TextFormat == null)));
+                }
             }
 
             this._datasetAttributes = this.BuildKey(datasetAttribues);
@@ -335,9 +343,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         private string SanitizeValue(string str)
         {
-            return string.IsNullOrEmpty(str) 
-                ? str 
-                : str.Split(new [] {": "}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
+            return string.IsNullOrEmpty(str) || !_containsIdsAndLabels
+                ? str
+                : str.Split(new[] {IdLabelSeparator}, StringSplitOptions.RemoveEmptyEntries)[0].Trim();
         }
 
         private IDatasetHeader GetHeader(string urn)
@@ -365,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         private string GetKey()
         {
-            return string.Join("_", this._dimensions.Select(kvp => this._buffer[kvp.Value]));
+            return string.Join("_", this._dimensions.Select(kvp => this._buffer[kvp.Value.Index]));
         }
 
         private bool Read()
@@ -391,10 +399,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             return index != 0;
         }
 
-        private List<IKeyValue> BuildKey(List<KeyValuePair<string, int>> map)
+        private List<IKeyValue> BuildKey(List<KeyValuePair<string, Item>> map)
         {
-            return new List<IKeyValue>(map.Select(kvp => new KeyValueImpl(this.SanitizeValue(this._buffer[kvp.Value]), kvp.Key)));
+            return new List<IKeyValue>(
+                map.Select(kvp => new KeyValueImpl(
+                    kvp.Value.Sanitize ? this.SanitizeValue(this._buffer[kvp.Value.Index]) : this._buffer[kvp.Value.Index],
+                    kvp.Key)));
+        }
+    }
+
+    internal class Item
+    {
+        public Item(int index, bool sanitize)
+        {
+            Index = index;
+            Sanitize = sanitize;
         }
 
+        public int Index { get; set; }
+        public bool Sanitize { get; set; }
     }
 }
