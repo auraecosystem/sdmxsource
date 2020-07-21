@@ -178,7 +178,7 @@ namespace SdmxDataParserTests
                     Assert.AreEqual(13, obs.Attributes.Count);
 
                     // observation lvl
-                    Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "COMMENT").Code);
+                    Assert.AreEqual("test: comment", obs.Attributes.First(a => a.Concept == "COMMENT").Code);
                     Assert.AreEqual("C", obs.Attributes.First(a => a.Concept == "CONF_STATUS").Code);
                     Assert.AreEqual("", obs.Attributes.First(a => a.Concept == "OBS_PRE_BREAK").Code);
                     Assert.AreEqual("p_0", obs.Attributes.First(a => a.Concept == "OBS_STATUS").Code);
