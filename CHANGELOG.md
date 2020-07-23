@@ -1,5 +1,50 @@
 # Changelog
 
+## sdmxsource.net v1.25.5 (2020-07-23)
+
+### Important changes v1.25.5
+
+#### Non backwards compatible changes/breaking changes v1.25.5
+
+SDMX-JSON message output has changed.
+
+##### meta changes in all messages
+
+`meta.content-languages` renamed to `meta.contentLanguages` in structure and data messages
+
+##### links array changes in structure messages
+
+- empty links array is never written
+- `link.type` is never written
+- `link.urn` is only written if the request had an accept header: `"urn=true"`
+- `link.rel` possible types
+  - `self`: only added if `"urn=true"` is defined
+  - `external`: only added if `isExternalReference=true`
+  - `href` is populated with structureURL
+  - `urn` only added if `"urn=true"` is defined
+  - `structure`: only added if `"urn=true"` is defined and the artefact has a DSD or MSD cross-reference
+  - direct `"urn"` artefact property is removed as it's not part of the standard and the same information can be found now in the links array with `"self"` `link.rel` type
+
+### Details v1.25.5
+
+1. SDMX-CSV and SDMX-JSON improvements from OECD
+1. Fix issue ignoring observation values when reading SDMX v2.1 Flat Generic Data from OECD
+1. Support for Hierarchical codelists in SDMX-JSON from OECD
+
+### Tickets v1.25.5
+
+The following new features added:
+
+- SDMXRI-1368: Add Hierarchical codelist support to JSON structure message  (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-1402: CsvDataReaderEngine to handle data with ids+labels along with freetext attributes having ": " (OECD,PULL_REQUEST)
+- SDMXRI-1397: Optional attributes are NOT required when importing data (not working for CSV import) (OECD,PULL_REQUEST)
+- SDMXRI-1367: Fix JSON format: contentLanguages, links (OECD,PULL_REQUEST)
+- SDMXRI-1384: GenericDataReaderEngine doesn't read observation value from flat data XML (OECD,PULL_REQUEST)
+- SDMXRI-1400: MAWEB/WS issues with 2020-07-03 release
+
 ## sdmxsource.net v1.25.4 (2020-06-12)
 
 ### Details v1.25.4
