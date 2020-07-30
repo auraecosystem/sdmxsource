@@ -121,6 +121,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         public bool IncludeHistory { get; set; }
 
+        /// <summary>Gets or sets a value indicating whether it is a point in time query.</summary>
+        /// <value>
+        ///   <c>true</c> if [isPit]; otherwise, <c>false</c>.</value>
+        public bool IsPit { get; set; }
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
