@@ -117,5 +117,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         ///     The <see cref="IDatasetHeader" /> .
         /// </returns>
         IDatasetHeader ModifyDataStructureReference(IDatasetStructureReference datasetStructureReference);
+
+        /// <summary>
+        /// Gets the structure usage
+        /// </summary>
+        SdmxStructureEnumType StructureUsage { get; }
     }
 }
