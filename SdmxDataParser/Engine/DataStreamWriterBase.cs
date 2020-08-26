@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && header.StructureUsage == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }

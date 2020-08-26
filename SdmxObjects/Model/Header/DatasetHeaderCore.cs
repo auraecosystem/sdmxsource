@@ -59,6 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///     The idataset structure reference.
         /// </summary>
         private readonly IDatasetStructureReference _datasetStructureReference;
+        private readonly SdmxStructureEnumType _structureUsage;
 
         /// <summary>
         ///     The publication period.
@@ -117,6 +118,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
 
             this._datasetStructureReference = datasetStructureReference;
+        }
+
+        public DatasetHeaderCore(
+            string datasetId,
+            DatasetAction action,
+            IDatasetStructureReference datasetStructureReference,
+            SdmxStructureEnumType structureUsage)
+        {
+            this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+            this._publicationYear = -1;
+            this._datasetId = datasetId;
+            if (action != null)
+            {
+                this._action = action;
+            }
+
+            this._datasetStructureReference = datasetStructureReference;
+            this._structureUsage = structureUsage;
         }
 
         /// <summary>
@@ -403,6 +422,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             get
             {
                 return this._validTo;
+            }
+        }
+
+        /// <summary>
+        /// Gets the structure usage
+        /// </summary>
+        public SdmxStructureEnumType StructureUsage
+        {
+            get
+            {
+                return this._structureUsage;
             }
         }
 
