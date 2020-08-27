@@ -43,6 +43,9 @@ namespace Org.Sdmxsource.Util
         private static Tuple<long?, long?> _range;
 
         [ThreadStatic]
+        private static bool _isPit;
+
+        [ThreadStatic]
         private static DateTime _dataLastUpdate;
 
         [ThreadStatic] private static bool _writeUrn;
@@ -58,6 +61,12 @@ namespace Org.Sdmxsource.Util
             if (header != null)
             {
                 _range = ParseHeaderString(header);
+            }
+
+            var releaseHeader = headerCollection["X-Release"];
+            if (!string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase))
+            {
+                _isPit = true;
             }
 
             _writeUrn = writeUrn;
@@ -95,6 +104,12 @@ namespace Org.Sdmxsource.Util
         /// The range.
         /// </value>
         public static Tuple<long?, long?> Range => _range;
+
+        /// <summary>Gets or sets a value indicating whether it is a point in time query.</summary>
+        /// <value>
+        ///   <c>true</c> if [point in time]; otherwise, <c>false</c>.
+        /// </value>
+        public static bool IsPit => _isPit;
 
         /// <summary>
         /// Gets or sets the data last update.

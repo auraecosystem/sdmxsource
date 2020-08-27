@@ -75,10 +75,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         bool IncludeHistory { get; set; }
-
-        /// <summary>Gets or sets a value indicating whether it is a point in time query.</summary>
-        /// <value>
-        ///   <c>true</c> if [point in time]; otherwise, <c>false</c>.</value>
-        bool IsPit { get; set; }
     }
 }
