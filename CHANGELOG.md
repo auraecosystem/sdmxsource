@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v1.25.6 (2020-09-02)
+
+### Details v1.25.6
+
+1. SDMX v2.1 data message Header can reference now either a dataflow or a DSD.
+
+### Tickets v1.25.6
+
+The following new features added:
+
+- SDMXRI-1414: NSIWS make StructureUsage configurable (.NET) (PUBLIC_2020,future-QTM)
+
 ## sdmxsource.net v1.25.5 (2020-07-23)
 
 ### Important changes v1.25.5
