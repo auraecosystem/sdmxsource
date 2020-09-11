@@ -22,6 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.Util.Date;
 
 namespace SdmxDataParserTests
@@ -790,6 +791,7 @@ namespace SdmxDataParserTests
             DataType dataType = DataType.GetFromEnum(DataEnumType.Json10);
 
             var sdmxObjects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
+            // The DSD definition does not define representation of primary measure, so the default "string" text type gets applied
             IDataStructureObject dataStructureObject = sdmxObjects.DataStructures.First();
 
             var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
@@ -877,17 +879,130 @@ namespace SdmxDataParserTests
             // Format specific checks
             if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
             {
-                VerifyJObject("4", result, "data.dataSets[0].observations.0:0:0:0:0:0:0:4[0]");
+                VerifyJObject("\"4\"", result, "data.dataSets[0].observations.0:0:0:0:0:0:0:4[0]");
 
                 VerifyJObject("\"NaN\"", result, "data.dataSets[1].observations.1:0:0:0:0:0:0:6[0]");
             }
             else
             {
-                VerifyJObject("4", result, "data.dataSets[0].series.0:0:0:0:0:0:0.observations.4[0]");
+                VerifyJObject("\"4\"", result, "data.dataSets[0].series.0:0:0:0:0:0:0.observations.4[0]");
 
                 VerifyJObject("\"NaN\"", result, "data.dataSets[1].series.1:0:0:0:0:0:0.observations.6[0]");
             }
         }
+
+        [TestCase("OBS_TYPE_DSD_STRING", true, "String ")]
+        [TestCase("OBS_TYPE_DSD_ALPHA", true, "AlphaOnly")]
+        [TestCase("OBS_TYPE_DSD_ALPHANUMERIC", true, "AlphaNumeric1234")]
+        [TestCase("OBS_TYPE_DSD_NUMERIC", true, "00002132132")]
+        [TestCase("OBS_TYPE_DSD_BIGINTEGER", false, "12345678901234567890")]
+        [TestCase("OBS_TYPE_DSD_LONG", false, "9223372036854775807")]
+        [TestCase("OBS_TYPE_DSD_INTEGER", false, "2147483647")]
+        [TestCase("OBS_TYPE_DSD_SHORT", false, "32767")]
+        [TestCase("OBS_TYPE_DSD_DECIMAL", false, "234457.9864")]
+        [TestCase("OBS_TYPE_DSD_FLOAT", false, "3.33E+38")]
+        [TestCase("OBS_TYPE_DSD_DOUBLE", false, "1.79E+308")]
+        [TestCase("OBS_TYPE_DSD_BOOLEAN", true, "true")]
+        [TestCase("OBS_TYPE_DSD_URI", true, "http://test.sdmx.org")]
+        [TestCase("OBS_TYPE_DSD_COUNT", false, "24")]
+        [TestCase("OBS_TYPE_DSD_INCLUSIVEVALUERANGE", false, "334457.9864")]
+        [TestCase("OBS_TYPE_DSD_EXCLUSIVEVALUERANGE", false, "434457.9864")]
+        [TestCase("OBS_TYPE_DSD_INCREMENTAL", false, "78")]
+        [TestCase("OBS_TYPE_DSD_OBSERVATIONALTIMEPERIOD", true, "")]
+        [TestCase("OBS_TYPE_DSD_STANDARDTIMEPERIOD", true, "2020-09-10Z")]
+        [TestCase("OBS_TYPE_DSD_BASICTIMEPERIOD", true, "2020-09-10Z")]
+        [TestCase("OBS_TYPE_DSD_GREGORIANTIMEPERIOD", true, "2020-09-10Z")]
+        [TestCase("OBS_TYPE_DSD_GREGORIANYEAR", true, "2020Z")]
+        [TestCase("OBS_TYPE_DSD_GREGORIANYEARMONTH", true, "2020-09Z")]
+        [TestCase("OBS_TYPE_DSD_GREGORIANDAY", true, "2020-09-10Z")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGTIMEPERIOD", true, "")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGYEAR", true, "2020-A1")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGSEMESTER", true, "2020-S2")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGTRIMESTER", true, "2020-T3")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGQUARTER", true, "2020-Q3")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGMONTH", true, "2020-M09")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGWEEK", true, "2020-W37")]
+        [TestCase("OBS_TYPE_DSD_REPORTINGDAY", true, "2020-D254")]
+        [TestCase("OBS_TYPE_DSD_DATETIME", true, "2020-09-10T14:13:12Z")]
+        [TestCase("OBS_TYPE_DSD_TIMERANGE", true, "2020-09-10T14:13:12Z/P1Y2M3DT4H5M6.7S")]
+        [TestCase("OBS_TYPE_DSD_MONTH", true, "--09Z")]
+        [TestCase("OBS_TYPE_DSD_MONTHDAY", true, "--09-10Z")]
+        [TestCase("OBS_TYPE_DSD_DAY", true, "---10Z")]
+        [TestCase("OBS_TYPE_DSD_TIME", true, "14:13:12Z")]
+        [TestCase("OBS_TYPE_DSD_DURATION", true, "-P1Y2M3DT4H5M6.7S")]
+        [TestCase("OBS_TYPE_DSD_CODED", true, "3C")]
+        public void TestJsonV10DataWriterEngineMeasureTypes(string dsdId, bool isStringType, string observationValue)
+        {
+            var sdmxObjects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-MeasureTypes.xml");
+
+            var preferedLanguageTranslator = new PreferedLanguageTranslator(
+                new List<CultureInfo>() {CultureInfo.GetCultureInfo("en")},
+                new List<CultureInfo>() {CultureInfo.GetCultureInfo("en")},
+                CultureInfo.GetCultureInfo("en"));
+
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+
+            // Series format
+            TestMeasureType(dsdId, isStringType, observationValue, sdmxObjects, dataWriterManager, preferedLanguageTranslator, null);
+            
+            // Flat format
+            TestMeasureType(dsdId, isStringType, observationValue, sdmxObjects, dataWriterManager, preferedLanguageTranslator, DatasetStructureReference.AllDimensions);
+        }
+
+        private void TestMeasureType(string dsdId, bool isStringType, string observationValue, ISdmxObjects sdmxObjects,  DataWriterManager dataWriterManager, PreferedLanguageTranslator preferedLanguageTranslator,  string dimensionAtObservation)
+        {
+            var isFlat = (dimensionAtObservation == DatasetStructureReference.AllDimensions);
+
+            var dataStructureObject = sdmxObjects.DataStructures.FirstOrDefault(dsd => dsd.Id.Equals(dsdId));
+
+            string outFileName = $"{dsdId}-measure-type-{(dimensionAtObservation == DatasetStructureReference.AllDimensions ? "flat" : "series")}.json";
+
+            FileInfo outJson = new FileInfo(outFileName);
+
+            var noOfObservations = 2;
+
+            using (Stream writer = outJson.Create())
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(
+                    new SdmxJsonDataFormat(
+                        new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                        DataType.GetFromEnum(DataEnumType.Json10),
+                        preferedLanguageTranslator),
+                    writer))
+                {
+                    IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dataStructureObject.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+
+                    var header = new HeaderImpl("IDTEST", "ESTAT");
+                    dataWriter.WriteHeader(header);
+
+                    IDatasetHeader dataSetHeader = new DatasetHeaderCore("UPDATE", DatasetAction.GetFromEnum(DatasetActionEnumType.Replace), dsRef);
+                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                    var getPeriod = GetPeriodFunc("M", new DateTime(2006, 1, 1));
+
+                    for (int i = 0; i < noOfObservations; i++)
+                    {
+                        string period = getPeriod(i);
+                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, period, observationValue);
+                    }
+                }
+            }
+            JObject result = null;
+
+            Assert.DoesNotThrow(() => { result = JObject.Parse(File.ReadAllText(outFileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore }); });
+
+            VerifyJsonResult(result);
+
+            var expectedResult = isStringType ? $"\"{observationValue}\"" : observationValue;
+            var seriesKey = isFlat ? "observations.0:" : "series.0.observations.";
+
+            for (int i = 0; i < noOfObservations; i++)
+            {
+                VerifyJObject(expectedResult, result, $"data.dataSets[0].{seriesKey}{i}[0]");
+            }
+        }
+
 
         /// <summary>
         /// Gets the SDMX objects.
