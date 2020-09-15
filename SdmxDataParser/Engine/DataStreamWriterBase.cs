@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && header.StructureUsage == SdmxStructureEnumType.Dataflow)
+                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && header?.StructureUsage == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
@@ -597,6 +597,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
+                string structureRef = header?.StructureUsage == SdmxStructureEnumType.Dataflow && dataflow != null ? GetRef(dataflow) : GetRef(this.KeyFamily);
                 switch (this.DataFormatType)
                 {
                     case BaseDataFormatEnumType.Compact:
@@ -611,10 +612,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         this.WriteAttributeString(
                             this.Namespaces.StructureSpecific21, 
                             AttributeNameTable.structureRef, 
-                            GetRef(this.KeyFamily));
+                            structureRef);
                         break;
                     case BaseDataFormatEnumType.Generic:
-                        string structureRef = dataflow != null ? GetRef(dataflow) : GetRef(this.KeyFamily);
                         this.WriteAttributeString(AttributeNameTable.structureRef, structureRef);
                         break;
                 }
