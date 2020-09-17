@@ -330,7 +330,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                if(dataflow != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && header?.StructureUsage == SdmxStructureEnumType.Dataflow)
+                var artefactForHeader = GetHeaderStructure(dataflow, dataStructure, _datasetHeader);
+                if(this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
@@ -597,7 +598,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
-                string structureRef = header?.StructureUsage == SdmxStructureEnumType.Dataflow && dataflow != null ? GetRef(dataflow) : GetRef(this.KeyFamily);
+                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
                 switch (this.DataFormatType)
                 {
                     case BaseDataFormatEnumType.Compact:
@@ -619,6 +620,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         break;
                 }
             }
+        }
+
+        private IMaintainableObject GetHeaderStructure(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader datasetHeader)
+        {
+            if (dataflow != null && (datasetHeader == null || datasetHeader.StructureUsage == SdmxStructureEnumType.Dataflow))
+            {
+                return dataflow;
+            }
+
+            return dataStructure;
         }
 
         /// <summary>
