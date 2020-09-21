@@ -877,8 +877,10 @@ namespace SdmxDataParserTests
             using (XmlWriter writer = XmlWriter.Create(fileInfo.Name, new XmlWriterSettings { Indent = true }))
             using (var compactDataWriterEngine = new CompactDataWriterEngine(writer, SdmxSchema.GetFromEnum(version)))
             {
-                compactDataWriterEngine.WriteHeader(new HeaderImpl("TEST_ID", "TEST_SENDER"));
-                compactDataWriterEngine.StartDataset(sdmxObjects.Dataflows.First(), sdmxObjects.DataStructures.First(), null);
+                HeaderImpl header = new HeaderImpl("TEST_ID", "TEST_SENDER");
+                compactDataWriterEngine.WriteHeader(header);
+                DatasetHeaderCore header1 = new DatasetHeaderCore((string)null, DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(sdmxObjects.Dataflows.First().AsReference), SdmxStructureEnumType.Dataflow);
+                compactDataWriterEngine.StartDataset(sdmxObjects.Dataflows.First(), sdmxObjects.DataStructures.First(), header1);
                 var annotation = new AnnotationMutableCore() { Title = "TEST_TITLE", Type = "TEST_TYPE" };
                 annotation.AddText("en", "TEST_TEXT");
                 var a = new AnnotationObjectCore(annotation, null);
