@@ -2,11 +2,16 @@
 
 ## sdmxsource.net v8.0.0 (2020-09-24)
 
+### Details v8.0.0
+
+Small bugfixes in SDMXRI
+
 ### Tickets v8.0.0
 
 The following bugs have been corrected:
 
 - SDMXRI-1440: MAWEB/WS issues with 2020-09-03 release
+
 ## sdmxsource.net v1.25.6 (2020-09-02)
 
 ### Details v1.25.6
