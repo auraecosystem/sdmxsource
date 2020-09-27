@@ -28,6 +28,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
@@ -77,6 +78,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// Flag indicating whether a dataset object was started in JSON result (and should be closed)
         /// </summary>
         protected bool jsonDatasetStarted;
+
+
+        /// <summary>
+        /// Flag indicating whether the JSON representation of the measure type (ie. text type) is string
+        /// </summary>
+        protected bool isPrimaryMeasureStringType;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractJsonDataWriter"/> class.
@@ -152,6 +159,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             base.StartDataset(dataflow, dsd, header, null);
+
+            // TextFormat is null when representation is enumeration (codelist)
+            var measureTextType = CurrentDsdSuperObject.PrimaryMeasure.TextFormat?.TextType.EnumType;
+
+            var nonStringTypes = new[]
+            {
+                TextEnumType.BigInteger,
+                TextEnumType.Count,
+                TextEnumType.Decimal,
+                TextEnumType.Double,
+                TextEnumType.ExclusiveValueRange,
+                TextEnumType.Float,
+                TextEnumType.InclusiveValueRange,
+                TextEnumType.Incremental,
+                TextEnumType.Integer,
+                TextEnumType.Long,
+                TextEnumType.Short
+            };
+
+            isPrimaryMeasureStringType = measureTextType == null || nonStringTypes.All(t => t != measureTextType);
 
             this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
         }
@@ -333,8 +360,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteEndObject();
         }
 
-       
-
         private Tuple<ICode, int> FindCodelistItemByValue(ICodelistSuperObject codelist, string code)
         {
             if (codelist == null || string.IsNullOrEmpty(code))
@@ -408,7 +433,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return "\"\"";
             }
 
-            return observationValue;
+            if (!isPrimaryMeasureStringType)
+
+            {
+                return observationValue;
+            }
+
+            return $"\"{observationValue}\"";  
         }
 
         /// <summary>
