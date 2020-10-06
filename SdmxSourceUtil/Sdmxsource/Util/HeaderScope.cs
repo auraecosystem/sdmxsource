@@ -64,10 +64,7 @@ namespace Org.Sdmxsource.Util
             }
 
             var releaseHeader = headerCollection["X-Release"];
-            if (!string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase))
-            {
-                _isPit = true;
-            }
+            _isPit = !string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase);
 
             _writeUrn = writeUrn;
         }
