@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v8.1.0 (2020-10-16)
+
+### Details v8.1.0
+
+1. SDMX-JSON support for non-numeric observation values
+1. Point in Time support in utility class for HTTP Header
+
+### Tickets v8.1.0
+
+The following new features added:
+
+- SDMXRI-1336: Point in Time support (OECD)
+
+The following bugs have been corrected:
+
+- SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
+
 ## sdmxsource.net v8.0.0 (2020-09-24)
 
 ### Details v8.0.0
