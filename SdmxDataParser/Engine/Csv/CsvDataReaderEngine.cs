@@ -116,9 +116,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         protected override IObservation LazyLoadObservation()
         {
             var attributes = this.BuildKey(this._obsAttributes);
-            var obsValue = this._buffer[this._valueIndex];
-            var obsTime = this._buffer[this._timeIndex];
+            var obsValue = this._valueIndex != -1 ? this._buffer[this._valueIndex] : null;
+            var obsTime = this._timeIndex != -1 ? this._buffer[this._timeIndex] : null;
 
+            // TODO manage null obsTime
             return new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, attributes);
         }
 
@@ -207,23 +208,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentDsd(currentDsd);
 
-            // reset
-
             this._buffer = this._csvReader.CurrentRecord;
             this._dimensions = new List<KeyValuePair<string, Item>>();
             this._obsAttributes = new List<KeyValuePair<string, Item>>();
             var datasetAttribues = new List<KeyValuePair<string, Item>>();
 
-            // map headers
-            // Verification based on the implmenetation of the \SdmxDataParser\Engine\Reader\CompactDataReaderEngine.cs #587
-            if (currentDsd.TimeDimension == null)
-            {
-                throw new SdmxNotImplementedException(string.Format("The DSD: {0} has no time dimension.", currentDsd.Id));
-            }
-
             foreach (var dim in currentDsd.DimensionList.Dimensions)
             {
-                var index = this.GetIndex(dim);
+                if (!this._csvHeaders.TryGetValue(dim.Id, out var index))
+                {
+                    throw new SdmxSemmanticException(
+                        new SdmxSemmanticException(string.Join(",", currentDsd.DimensionList.Dimensions.Select(x => x.Id)) + ";" +
+                                                   string.Join(",", currentDsd.Attributes.Select(x => x.Id))),
+                        ExceptionCode.SdmxCsvMissingDimensions);
+                }
 
                 if (dim.TimeDimension)
                 {
@@ -237,23 +235,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             foreach (var attr in currentDsd.Attributes)
             {
-                List<KeyValuePair<string, Item>> attrList;
+                var attrList = attr.AttachmentLevel == AttributeAttachmentLevel.DataSet ? datasetAttribues : this._obsAttributes;
 
-                switch (attr.AttachmentLevel)
-                {
-                    case AttributeAttachmentLevel.DataSet:
-                    {
-                        attrList = datasetAttribues;
-                        break;
-                    }
-                    default:
-                    {
-                        attrList = this._obsAttributes;
-                        break;
-                    }
-                }
-
-                if (this.TryGetIndex(attr, out int index))
+                if (this._csvHeaders.TryGetValue(attr.Id, out var index))
                 {
                     attrList.Add(new KeyValuePair<string, Item>(attr.Id, new Item(index, attr.Representation?.TextFormat == null)));
                 }
@@ -283,11 +267,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if(!marker.Substring(0,8).Equals("DATAFLOW"))
                 throw new InvalidOperationException("The DATAFLOW column is missing.");
 
-            this._csvReader = new CsvReader(new StreamReader(this.DataLocation.InputStream), new CsvConfiguration()
+            try
             {
-                Delimiter = marker.Substring(8),
-                HasHeaderRecord = false
-            });
+                this._csvReader = new CsvReader(
+                    new StreamReader(this.DataLocation.InputStream), 
+                    new CsvConfiguration()
+                    {
+                        Delimiter = marker.Substring(8), 
+                        HasHeaderRecord = false
+                    });
+            }
+            catch (CsvConfigurationException ex)
+            {
+                throw new SdmxSemmanticException(ExceptionCode.SdmxCsvInvalidDelimiter, ex);
+            }
         }
 
         private void CloseStreams()
@@ -379,24 +372,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private bool Read()
         {
             return this.HasNext = this._csvReader.Read();
-        }
-
-        private int GetIndex(IDimension dim)
-        {
-            int index;
-
-            if (!this._csvHeaders.TryGetValue(dim.Id, out index))
-                throw new SdmxSemmanticException(String.Format("Dimension with ID [{0}] is missing in the csv file", dim.Id));
-
-            return index;
-        }
-        
-        private bool TryGetIndex(IAttributeObject attr, out int index)
-        {
-            if (!this._csvHeaders.TryGetValue(attr.Id, out index) && attr.Mandatory)
-                throw new SdmxSemmanticException($"Attribute with ID [{attr.Id}] is missing in the csv file");
-            
-            return index != 0;
         }
 
         private List<IKeyValue> BuildKey(List<KeyValuePair<string, Item>> map)
