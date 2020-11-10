@@ -251,6 +251,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _identifierUnsupportedRepSchType = new ExceptionCode("1204");
 
         /// <summary>
+        ///     The _ sdmxCsv invalid delimiter.
+        /// </summary>
+        private static ExceptionCode _sdmxCsvInvalidDelimiter = new ExceptionCode("1301");
+
+        /// <summary>
+        ///     The _ sdmxCsv missing dimensions.
+        /// </summary>
+        private static ExceptionCode _sdmxCsvMissingDimensions = new ExceptionCode("1302");
+
+        /// <summary>
         ///     The _ invalid date format.
         /// </summary>
         private static ExceptionCode _invalidDateFormat = new ExceptionCode("404");
@@ -1416,6 +1426,38 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             set
             {
                 _identifierUnsupportedRepSchType = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the sdmxCsv invalid delimiter.
+        /// </summary>
+        public static ExceptionCode SdmxCsvInvalidDelimiter
+        {
+            get
+            {
+                return _sdmxCsvInvalidDelimiter;
+            }
+
+            set
+            {
+                _sdmxCsvInvalidDelimiter = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the sdmxCsv missing dimensions.
+        /// </summary>
+        public static ExceptionCode SdmxCsvMissingDimensions
+        {
+            get
+            {
+                return _sdmxCsvMissingDimensions;
+            }
+
+            set
+            {
+                _sdmxCsvMissingDimensions = value;
             }
         }
 
