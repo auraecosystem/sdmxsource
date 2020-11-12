@@ -125,28 +125,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             LastUpdatedDate = query.LastUpdatedDate;
             DataProvider = query.DataProvider;
-            Selections = GetSelections(query);
+            SetQueryFilters(query);
         }
 
-        private IList<IKeyValues> GetSelections(IDataQuery query)
+        private void SetQueryFilters(IDataQuery query)
         {
             var selections = new List<IKeyValues>();
             var dataQuerySelectionGroup = query.SelectionGroups.FirstOrDefault();
-            if (dataQuerySelectionGroup == null)
+
+            if (dataQuerySelectionGroup != null)
             {
-                return selections;
-            }
-            foreach (var selection in dataQuerySelectionGroup.Selections)
-            {
-                var keyValue = new KeyValuesMutableImpl
+                foreach (var selection in dataQuerySelectionGroup.Selections)
                 {
-                    Id = selection.ComponentId
-                };
-                keyValue.KeyValues.AddAll(selection.Values);
-                selections.Add(new KeyValuesCore(keyValue, null));
+                    var keyValue = new KeyValuesMutableImpl
+                    {
+                        Id = selection.ComponentId
+                    };
+                    keyValue.KeyValues.AddAll(selection.Values);
+                    selections.Add(new KeyValuesCore(keyValue, null));
+                }
+
+                DateFrom = dataQuerySelectionGroup.DateFrom;
+                DateTo = dataQuerySelectionGroup.DateTo;
             }
 
-            return selections;
+            Selections = selections;
         }
 
         /// <summary>
