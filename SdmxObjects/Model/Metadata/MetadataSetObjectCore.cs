@@ -151,18 +151,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 this._names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
             }
 
-            var reportingDate = createdFrom.reportingBeginDate as DateTime?;
+            var reportingDate = createdFrom.reportingBeginDate as string;
 
             if (reportingDate != null)
             {
-                this._reportingBeginDate = new SdmxDateCore(reportingDate, TimeFormatEnumType.DateTime);
+                this._reportingBeginDate = new SdmxDateCore(reportingDate);
             }
 
-            reportingDate = createdFrom.reportingEndDate as DateTime?;
+            reportingDate = createdFrom.reportingEndDate as string;
 
             if (reportingDate != null)
             {
-                this._reportingEndDate = new SdmxDateCore(reportingDate, TimeFormatEnumType.DateTime);
+                this._reportingEndDate = new SdmxDateCore(reportingDate);
             }
 
             if (createdFrom.publicationYear != null)
