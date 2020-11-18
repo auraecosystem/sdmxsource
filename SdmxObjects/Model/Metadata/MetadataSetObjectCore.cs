@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             if (createdFrom.publicationYear != null)
             {
-                this._publicationYear = new SdmxDateCore(createdFrom.publicationYear, TimeFormatEnumType.DateTime);
+                this._publicationYear = new SdmxDateCore(createdFrom.publicationYear, TimeFormatEnumType.Year);
             }
 
             if (createdFrom.validFromDate != null)

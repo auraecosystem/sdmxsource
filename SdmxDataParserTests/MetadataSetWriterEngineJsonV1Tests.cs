@@ -37,7 +37,7 @@ namespace SdmxDataParserTests
             metadataSet.reportingEndDate = "2020-02-01";
             metadataSet.publicationPeriod = "Q1 2005";
             metadataSet.structureRef = "MSD";
-           // metadataSet.publicationYear = new DateTime(2020, 1, 1);
+            metadataSet.PublicationYearString = "2004";
             ReportType report = new ReportType();
             report.id = "Test_report";
             report.Target = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType();
@@ -76,8 +76,10 @@ namespace SdmxDataParserTests
             metadata.Content.DataSet.Add(metadataSet);
 
             IMetadata metadataObject = new MetadataObjectCore(metadata);
-            Assert.That(metadataObject.MetadataSet[0].ReportingBeginDate, Is.Not.Null); // NULL!!!
+            Assert.That(metadataObject.MetadataSet[0].ReportingBeginDate, Is.Not.Null);
             Assert.That(metadataObject.MetadataSet[0].ReportingEndDate, Is.Not.Null);
+            Assert.That(metadataObject.MetadataSet[0].PublicationYear, Is.Not.Null);
+            Assert.That(metadataObject.MetadataSet[0].PublicationYear.DateInSdmxFormat, Is.EqualTo("2004"));
         }
 
         [Test]
