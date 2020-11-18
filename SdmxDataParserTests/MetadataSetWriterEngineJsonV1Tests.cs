@@ -6,6 +6,7 @@ using System.Text;
 using NUnit.Framework;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Engine;
 using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -26,6 +27,61 @@ namespace SdmxDataParserTests
     [TestFixture]
     public class MetadataSetWriterEngineJsonV1Tests
     {
+        [Test]
+        public void TestMetadataSetReportingDates()
+        {
+            var metadataSet = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.MetadataSetType();
+
+            metadataSet.reportingBeginDate = new DateTime(2020,02,01);
+
+            metadataSet.reportingEndDate = "2020-02-01";
+            metadataSet.publicationPeriod = "Q1 2005";
+            metadataSet.structureRef = "MSD";
+            metadataSet.PublicationYearString = "2004";
+            ReportType report = new ReportType();
+            report.id = "Test_report";
+            report.Target = new Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType();
+            report.Target.id = "TEST_TARGET";
+            ReferenceValueType referenceType = new ReferenceValueType();
+            referenceType.id = "REFERNCE_TYPE";
+            referenceType.ObjectReference = new ObjectReferenceType();
+            referenceType.ObjectReference.URN = new[] { new Uri("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)")  };
+            report.Target.ReferenceValue.Add(referenceType);
+            ReportedAttributeType attribute = new ReportedAttributeType();
+            attribute.id = "TEST_ATTR";
+            attribute.value = "123";
+            report.AttributeSet = new AttributeSetType();
+            report.AttributeSet.ReportedAttribute.Add(attribute);
+            metadataSet.Report.Add(report);
+            GenericMetadata metadata = new GenericMetadata();
+            metadata.Content.Header = new GenericMetadataHeaderType();
+            metadata.Content.Header.ID = "IREF0001";
+            metadata.Content.Header.Test = true;
+            metadata.Content.Header.Prepared = "2020-11-01T00:00:00.000";
+
+            var structureType = new GenericMetadataStructureType();
+            var structure = new MetadataStructureReferenceType();
+            var refType = new MetadataStructureRefType();
+
+            var substr = "ESTAT:MSD(1.0)";
+            refType.agencyID = substr.Split(':')[0];
+            refType.id = substr.Split(':')[1].Split('(')[0];
+            refType.version = substr.Split('(')[1].Split(')')[0];
+            structure.SetTypedRef(refType);
+            structureType.Structure = structure;
+            //            structureType.structureID = $"urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure={refType.agencyID}:{refType.id}({refType.version})";
+            structureType.structureID = metadataSet.structureRef;
+            metadata.Content.Header.Structure.Add(structureType);
+
+            metadata.Content.DataSet.Add(metadataSet);
+
+            IMetadata metadataObject = new MetadataObjectCore(metadata);
+            Assert.That(metadataObject.MetadataSet[0].ReportingBeginDate, Is.Not.Null);
+            Assert.That(metadataObject.MetadataSet[0].ReportingEndDate, Is.Not.Null);
+            Assert.That(metadataObject.MetadataSet[0].PublicationYear, Is.Not.Null);
+            Assert.That(metadataObject.MetadataSet[0].PublicationYear.DateInSdmxFormat, Is.EqualTo("2004"));
+        }
+
         [Test]
         public void TestSerializingMetadataSet()
         {
