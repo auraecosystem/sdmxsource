@@ -1,5 +1,26 @@
 # Changelog
 
+## sdmxsource.net v8.1.1 (2020-11-25)
+
+### Details v8.1.1
+
+1. HTTP header improvements for Point In Time support
+1. Available Constraint query was ignoring in some cases the start/end period
+1. Support for non-numeric observation values in SDMX-JSON data
+1. Handle SDMX-CSV errors better
+
+### Tickets v8.1.1
+
+The following new features added:
+
+- SDMXRI-1494: CsvDataReaderEngine additional exception handling (OECD)
+- SDMXRI-1336: Point in Time support (OECD,PULL_REQUEST,QTM10-2019.0281)
+
+The following bugs have been corrected:
+
+- SDMXRI-1504: AvailableConstraintQuery to use DateFrom, DateTo
+- SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
+
 ## sdmxsource.net v8.1.0 (2020-10-16)
 
 ### Details v8.1.0
