@@ -88,6 +88,7 @@ namespace SdmxDataParserTests
         [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data.csv", 4, 2, 8)]
         [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_with_labels.csv", 4, 2, 8)]
         [TestCase("tests/v21/264D_264_SALDI+2.1.xml", "tests/Data/264D_264_SALD_data_mixed.csv", 4, 2, 8)]
+        [TestCase("tests/v21/Structure/KH_NIS,DF_AGRI_NO_TIME,2.0.xml", "tests/Data/KH_NIS,DF_AGRI_NO_TIME,2.0-data.csv", 0, 183, 183)]
         public void TestCsvDataReaderCount(
             string dsdFile, 
             string dataFile, 
@@ -95,8 +96,11 @@ namespace SdmxDataParserTests
             int expectedSeries, 
             int expectedObservations)
         {
-            var retrievalManager = new InMemoryRetrievalManager();
-            retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
+            var sdmxObjects         = GetSdmxObjects(dsdFile);
+            var dsd                 = sdmxObjects.DataStructures.First();
+            var nonTimeDimCount     = dsd.DimensionList.Dimensions.Count(x => !x.TimeDimension);
+            var retrievalManager    = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(sdmxObjects);
 
             var datasetAttributes = 0;
             var seriesCount = 0;
@@ -114,8 +118,12 @@ namespace SdmxDataParserTests
                         {
                             seriesCount++;
 
+                            Assert.AreEqual(nonTimeDimCount, dataReaderEngine.CurrentKey.Key.Count);
+
                             while (dataReaderEngine.MoveNextObservation())
                             {
+                                Assert.That(dataReaderEngine.CurrentObservation, Is.Not.Null);
+
                                 observationCount++;
                             }
                         }
@@ -251,12 +259,16 @@ namespace SdmxDataParserTests
 
         [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_flat.xml", 810, 810, 0)]
         [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_series.xml", 135, 810, 0)]
-        [TestCase("tests/v21/Structure/ecb_exr_rg_full.xml", "tests/Data/ecb_exr_rg_flat.xml", 17, 12, 0)]
+        [TestCase("tests/v21/Structure/ecb_exr_rg_full.xml", "tests/Data/ecb_exr_rg_flat.xml", 12, 12, 0)]
+        [TestCase("tests/v21/Structure/KH_NIS,DF_AGRI_NO_TIME,2.0.xml", "tests/Data/KH_NIS,DF_AGRI_NO_TIME,2.0-data-generic.xml", 183, 183, 0)]
         public void TestGenericDataReader21(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount, int expectedNullObservationCount)
         {
             var sdmxObjects = GetSdmxObjects(dsdFile);
             var dsd = sdmxObjects.DataStructures.First();
+            var nonTimeDimCount = dsd.DimensionList.Dimensions.Count(x => !x.TimeDimension);
             HashSet<string> dataSetAttributes = dsd.DatasetAttributes.Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+            
+            
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
             {
                 var seriesCount = 0;
@@ -274,12 +286,17 @@ namespace SdmxDataParserTests
 
                         var seriesAttributes = dsd.GetSeriesAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
                         var obsAttributes = dsd.GetObservationAttributes(dimAtObs).Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+                        
                         while (dataReaderEngine.MoveNextKeyable())
                         {
                             Assert.That(dataReaderEngine.CurrentKey, Is.Not.Null);
-                            seriesCount++;
+                            
                             if (dataReaderEngine.CurrentKey.Series)
                             {
+                                seriesCount++;
+
+                                Assert.AreEqual(nonTimeDimCount, dataReaderEngine.CurrentKey.Key.Count);
+
                                 CheckAttributes(seriesAttributes, dataReaderEngine.CurrentKey.Attributes, "Series/DimensionGroup");
 
                                 while (dataReaderEngine.MoveNextObservation())

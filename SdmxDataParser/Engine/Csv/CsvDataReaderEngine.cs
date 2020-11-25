@@ -119,8 +119,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             var obsValue = this._valueIndex != -1 ? this._buffer[this._valueIndex] : null;
             var obsTime = this._timeIndex != -1 ? this._buffer[this._timeIndex] : null;
 
-            // TODO manage null obsTime
-            return new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, attributes);
+            return new ObservationImpl(
+                this.CurrentKeyValue, 
+                obsTime, 
+                obsValue, 
+                attributes,
+                crossSectionValue:null
+            );
         }
 
         /// <summary>

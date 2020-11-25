@@ -1,0 +1,1472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v7.11.1.0-->
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+    <message:Header>
+        <message:ID>IDREF1716</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2020-03-03T11:36:07.5915674+00:00</message:Prepared>
+        <message:Sender id="Unknown" />
+        <message:Receiver id="Unknown" />
+    </message:Header>
+    <message:Structures>
+        <structure:Dataflows>
+            <structure:Dataflow id="DF_AGRI_NO_TIME" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Annotations>
+                    <common:Annotation>
+                        <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+                        <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+                    </common:Annotation>
+                </common:Annotations>
+                <common:Name xml:lang="en">Agriculture Indicators With No Time</common:Name>
+                <structure:Structure>
+                    <Ref id="DSD_NO_TIME" version="2.0" agencyID="KH_NIS" package="datastructure" class="DataStructure" />
+                </structure:Structure>
+            </structure:Dataflow>
+        </structure:Dataflows>
+        <structure:Codelists>
+            <structure:Codelist id="CL_AGRI_INDICATOR" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Agricultural Indicators</common:Name>
+                <structure:Code id="VACCINATED_ANIMALS">
+                    <common:Name xml:lang="en">Vaccinated Animals</common:Name>
+                </structure:Code>
+                <structure:Code id="AGRICULTURAL_IRRIGATED_LAND">
+                    <common:Name xml:lang="en">Agricultural Irrigated Land</common:Name>
+                </structure:Code>
+                <structure:Code id="ANIMAL_PRODUCTION_IN_3_INCREMENTS">
+                    <common:Name xml:lang="en">Animal Production in 3% Increments</common:Name>
+                </structure:Code>
+                <structure:Code id="AQUACULTURE_PRODUCTION">
+                    <common:Name xml:lang="en">Aquaculture Production</common:Name>
+                </structure:Code>
+                <structure:Code id="DRIED_RUBBER_PRODUCTION">
+                    <common:Name xml:lang="en">Dried Rubber Production</common:Name>
+                </structure:Code>
+                <structure:Code id="COMMUNE_BASED_LAND_USE_PLAN">
+                    <common:Name xml:lang="en">Commune-based Land Use Plan</common:Name>
+                </structure:Code>
+                <structure:Code id="CULTIVATED_AREA_OF_PADDIES_AFFECTED_BY_NATURAL_CALAMITIES">
+                    <common:Name xml:lang="en">Cultivated Area of Paddies Affected by Natural Calamities</common:Name>
+                </structure:Code>
+                <structure:Code id="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS">
+                    <common:Name xml:lang="en">Cultivated Area for Fruit and Other Permanent Crops</common:Name>
+                </structure:Code>
+                <structure:Code id="CULTIVATED_AREAS_FOR_RUBBER">
+                    <common:Name xml:lang="en">Cultivated Areas for Rubber</common:Name>
+                </structure:Code>
+                <structure:Code id="DISTRICT_KHAN_BASED_MASTER_PLAN">
+                    <common:Name xml:lang="en">District/Khan-based Master Plan</common:Name>
+                </structure:Code>
+                <structure:Code id="FISH_CATCH">
+                    <common:Name xml:lang="en">Fish Catch</common:Name>
+                </structure:Code>
+                <structure:Code id="FISHERY_COMMUNITIES">
+                    <common:Name xml:lang="en">Fishery Communities</common:Name>
+                </structure:Code>
+                <structure:Code id="FOREST_BOUNDARY_DEMARCATION">
+                    <common:Name xml:lang="en">Forest Boundary Demarcation</common:Name>
+                </structure:Code>
+                <structure:Code id="FORESTRY_COMMUNITIES">
+                    <common:Name xml:lang="en">Forestry Communities</common:Name>
+                </structure:Code>
+                <structure:Code id="INDIGENOUS_LAND_COMMUNITIES_TITLING">
+                    <common:Name xml:lang="en">Indigenous Land Communities Titling</common:Name>
+                </structure:Code>
+                <structure:Code id="HOUSEHOLDS_WITH_FISHING_ACTIVITIES">
+                    <common:Name xml:lang="en">Households with Fishing Activities</common:Name>
+                </structure:Code>
+                <structure:Code id="HOUSEHOLDS_RAISING_LIVESTOCK_AND_POULTRY">
+                    <common:Name xml:lang="en">Households Raising Livestock and Poultry</common:Name>
+                </structure:Code>
+                <structure:Code id="HOUSEHOLDS_WITH_FORESTRY_AND_HUNTING_ACTIVITIES">
+                    <common:Name xml:lang="en">Households with Forestry and Hunting Activities</common:Name>
+                </structure:Code>
+                <structure:Code id="LIVESTOCK_BY_TYPE">
+                    <common:Name xml:lang="en">Livestock by Type</common:Name>
+                </structure:Code>
+                <structure:Code id="MILLED_RICE">
+                    <common:Name xml:lang="en">Milled Rice</common:Name>
+                </structure:Code>
+                <structure:Code id="MILLED_RICE_SURPLUS_OR_DEFICIT">
+                    <common:Name xml:lang="en">Milled Rice Surplus Or Deficit</common:Name>
+                </structure:Code>
+                <structure:Code id="LAND_UNDER_ALL_CROPS">
+                    <common:Name xml:lang="en">Land Under All Crops</common:Name>
+                </structure:Code>
+                <structure:Code id="MUNICIPALITY_BASED_MASTER_PLAN_AND_LAND_USE_PLAN">
+                    <common:Name xml:lang="en">Municipality-based Master Plan and Land Use Plan</common:Name>
+                </structure:Code>
+                <structure:Code id="NON_RICE_AREA_BY_LAND_USE_TYPE">
+                    <common:Name xml:lang="en">Non-rice Area by Land Use Type</common:Name>
+                </structure:Code>
+                <structure:Code id="SLAUGHTERHOUSES_WITH_GOOD_STANDARDS">
+                    <common:Name xml:lang="en">Slaughterhouses with Good Standards</common:Name>
+                </structure:Code>
+                <structure:Code id="NON_RICE_PRODUCTION">
+                    <common:Name xml:lang="en">Non-rice: Production</common:Name>
+                </structure:Code>
+                <structure:Code id="NON_RICE_AREA_BY_LAND_TYPE">
+                    <common:Name xml:lang="en">Non-rice Area by Land Type</common:Name>
+                </structure:Code>
+                <structure:Code id="PADDY_YIELD_PER_HECTARE">
+                    <common:Name xml:lang="en">Paddy Yield Per Hectare</common:Name>
+                </structure:Code>
+                <structure:Code id="PADDY_CULTIVATED_AREAS_IRRIGATED">
+                    <common:Name xml:lang="en">Rice Paddy: Cultivated Areas Irrigated</common:Name>
+                </structure:Code>
+                <structure:Code id="PRODUCTION_OF_CATTLES_AND_BUFFALOES">
+                    <common:Name xml:lang="en">Production of Cattles and Buffaloes</common:Name>
+                </structure:Code>
+                <structure:Code id="FISHING_LOTS_RELEASED_TO_LOCAL_COMMUNITIES">
+                    <common:Name xml:lang="en">Fishing Lots Released to Local Communities</common:Name>
+                </structure:Code>
+                <structure:Code id="RATE_OF_LAND_TITLE_CERTIFICATES_ISSUED_TO_FARMERS">
+                    <common:Name xml:lang="en">Rate of Land Title Certificates Issued to Farmers</common:Name>
+                </structure:Code>
+                <structure:Code id="REFORESTATION">
+                    <common:Name xml:lang="en">Reforestation</common:Name>
+                </structure:Code>
+                <structure:Code id="RICE_PADDY_BY_LAND_USE_TYPE">
+                    <common:Name xml:lang="en">Rice Paddy by Land use Type</common:Name>
+                </structure:Code>
+                <structure:Code id="RICE_PADDY_HARVESTED_AREA">
+                    <common:Name xml:lang="en">Rice Paddy by Land Type</common:Name>
+                </structure:Code>
+                <structure:Code id="RICE_PADDY_PRODUCTION">
+                    <common:Name xml:lang="en">Rice Paddy: Production</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_CROPS" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Crop</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="0574">
+                    <common:Name xml:lang="en">Pineapple</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_RAMBUTAN">
+                    <common:Name xml:lang="en">Rambutan</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_SAPODILLA">
+                    <common:Name xml:lang="en">Sapodilla</common:Name>
+                </structure:Code>
+                <structure:Code id="0486">
+                    <common:Name xml:lang="en">Banana</common:Name>
+                </structure:Code>
+                <structure:Code id="0687">
+                    <common:Name xml:lang="en">Black Pepper</common:Name>
+                </structure:Code>
+                <structure:Code id="0217">
+                    <common:Name xml:lang="en">Cashew</common:Name>
+                </structure:Code>
+                <structure:Code id="0249">
+                    <common:Name xml:lang="en">Coconut</common:Name>
+                </structure:Code>
+                <structure:Code id="0656">
+                    <common:Name xml:lang="en">Coffee</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_CUSTARD_APPLE">
+                    <common:Name xml:lang="en">Custard Apple</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_DURIAN">
+                    <common:Name xml:lang="en">Durian</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_GUAVA">
+                    <common:Name xml:lang="en">Guava</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_JACK_FRUIT">
+                    <common:Name xml:lang="en">Jack Fruit</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_LONGAN">
+                    <common:Name xml:lang="en">Longan</common:Name>
+                </structure:Code>
+                <structure:Code id="0603_MILK_FRUIT">
+                    <common:Name xml:lang="en">Milk Fruit</common:Name>
+                </structure:Code>
+                <structure:Code id="0490">
+                    <common:Name xml:lang="en">Orange</common:Name>
+                </structure:Code>
+                <structure:Code id="0257">
+                    <common:Name xml:lang="en">Palm Oil</common:Name>
+                </structure:Code>
+                <structure:Code id="0821_PALM_TREE">
+                    <common:Name xml:lang="en">Palm Tree</common:Name>
+                </structure:Code>
+                <structure:Code id="0571">
+                    <common:Name xml:lang="en">Mango</common:Name>
+                </structure:Code>
+                <structure:Code id="0028">
+                    <common:Name xml:lang="en">Rice</common:Name>
+                </structure:Code>
+                <structure:Code id="0125">
+                    <common:Name xml:lang="en">Cassava</common:Name>
+                </structure:Code>
+                <structure:Code id="0780">
+                    <common:Name xml:lang="en">Jute</common:Name>
+                </structure:Code>
+                <structure:Code id="0056">
+                    <common:Name xml:lang="en">Maize</common:Name>
+                </structure:Code>
+                <structure:Code id="0176_MUNG_BEANS">
+                    <common:Name xml:lang="en">Mung Bean</common:Name>
+                </structure:Code>
+                <structure:Code id="0242">
+                    <common:Name xml:lang="en">Peanut</common:Name>
+                </structure:Code>
+                <structure:Code id="0289">
+                    <common:Name xml:lang="en">Sesame</common:Name>
+                </structure:Code>
+                <structure:Code id="0236">
+                    <common:Name xml:lang="en">Soya Bean</common:Name>
+                </structure:Code>
+                <structure:Code id="0156">
+                    <common:Name xml:lang="en">Sugar Cane</common:Name>
+                </structure:Code>
+                <structure:Code id="0122">
+                    <common:Name xml:lang="en">Sweet Potato</common:Name>
+                </structure:Code>
+                <structure:Code id="0463">
+                    <common:Name xml:lang="en">Vegetable</common:Name>
+                </structure:Code>
+                <structure:Code id="0826">
+                    <common:Name xml:lang="en">Tobacco</common:Name>
+                </structure:Code>
+                <structure:Code id="0056_YELLOW_MAIZE">
+                    <common:Name xml:lang="en">Yellow Maize</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_DATASOURCE_AGRI" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Agriculture Datasource</common:Name>
+                <structure:Code id="ds_agri_1">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics 2014</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_2">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics 2015</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_3">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1981</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_4">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1982</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_5">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1983</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_6">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1984</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_7">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1985</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_8">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1986</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_9">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1987</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_10">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1988</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_11">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1989</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_12">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1990</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_13">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1991</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_14">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1992</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_15">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1993</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_16">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1994</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_17">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1995</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_18">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1996</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_19">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1997</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_20">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1998</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_21">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_1999</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_22">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2000</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_23">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2001</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_24">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2002</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_25">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2003</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_26">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2004</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_27">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2005</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_28">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2006</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_29">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2007</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_30">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2008</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_31">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2009</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_32">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2010</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_33">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2011</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_34">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2012</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_35">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2012011</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_36">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2013</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_37">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2014</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_38">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2015</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_39">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2016</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_40">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2017</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_41">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2018</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_42">
+                    <common:Name xml:lang="en">MAFF_Agricultural Statistics_2019</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_43">
+                    <common:Name xml:lang="en">MLMUC_Land Sector Statistics, Annual Report_2005</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_44">
+                    <common:Name xml:lang="en">MLMUC_Land Sector Statistics, Annual Report_2008</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_45">
+                    <common:Name xml:lang="en">MLMUC_Land Sector Statistics, Annual Report_2009</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_46">
+                    <common:Name xml:lang="en">MLMUC_Land Sector Statistics, Annual Report_2010</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_47">
+                    <common:Name xml:lang="en">MLMUC_Land Sector Statistics, Annual Report_2011</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_48">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2005</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_49">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2006</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_50">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2007</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_51">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2008</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_52">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2009</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_53">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2010</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_54">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2011</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_55">
+                    <common:Name xml:lang="en">MWRM_Irrigation System Statistics_2012</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_56">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2009_2010</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_57">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2010_2012</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_58">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2011_2013</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_59">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2012_2013</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_60">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2013_2014</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_61">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES) 2014_2015</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_62">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES)_2016</common:Name>
+                </structure:Code>
+                <structure:Code id="ds_agri_63">
+                    <common:Name xml:lang="en">MoP, NIS_Cambodia Socio-economic Surveys (CSES)_2017</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_FREQ" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Frequency</common:Name>
+                <structure:Code id="A">
+                    <common:Annotations>
+                        <common:Annotation id="ANN_DEFAULTCODE1">
+                            <common:AnnotationType>DEFAULT</common:AnnotationType>
+                        </common:Annotation>
+                    </common:Annotations>
+                    <common:Name xml:lang="en">Annual</common:Name>
+                </structure:Code>
+                <structure:Code id="M">
+                    <common:Name xml:lang="en">Monthly</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_LAND_USE" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Land Use</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="CULTIVATED">
+                    <common:Name xml:lang="en">Cultivated</common:Name>
+                </structure:Code>
+                <structure:Code id="HARVESTED">
+                    <common:Name xml:lang="en">Harvested</common:Name>
+                </structure:Code>
+                <structure:Code id="FREE_USE_OF_LAND">
+                    <common:Name xml:lang="en">Free Use Of Land</common:Name>
+                </structure:Code>
+                <structure:Code id="OTHER_TENURE">
+                    <common:Name xml:lang="en">Other Tenure</common:Name>
+                </structure:Code>
+                <structure:Code id="OWNED">
+                    <common:Name xml:lang="en">Owned</common:Name>
+                </structure:Code>
+                <structure:Code id="OWNED_RENTED_OUT">
+                    <common:Name xml:lang="en">Owned Rented Out</common:Name>
+                </structure:Code>
+                <structure:Code id="RENTED_IN">
+                    <common:Name xml:lang="en">Rented In</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_LIVESTOCK" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Livestock</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="0946">
+                    <common:Name xml:lang="en">Buffalo</common:Name>
+                </structure:Code>
+                <structure:Code id="0866">
+                    <common:Name xml:lang="en">Cattle</common:Name>
+                </structure:Code>
+                <structure:Code id="1034">
+                    <common:Name xml:lang="en">Pigs</common:Name>
+                </structure:Code>
+                <structure:Code id="1057">
+                    <common:Name xml:lang="en">Poultry</common:Name>
+                </structure:Code>
+                <structure:Code id="0946F">
+                    <common:Name xml:lang="en">Buffalo (Female)</common:Name>
+                </structure:Code>
+                <structure:Code id="0866F">
+                    <common:Name xml:lang="en">Cattle (Female)</common:Name>
+                </structure:Code>
+                <structure:Code id="1034F">
+                    <common:Name xml:lang="en">Pigs (Female)</common:Name>
+                </structure:Code>
+                <structure:Code id="1034M">
+                    <common:Name xml:lang="en">Pigs (Male)</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_NATURAL_CALAMITY" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Natural Calamity</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="_T">
+                    <common:Name xml:lang="en">Total</common:Name>
+                </structure:Code>
+                <structure:Code id="D">
+                    <common:Name xml:lang="en">Drought</common:Name>
+                </structure:Code>
+                <structure:Code id="F">
+                    <common:Name xml:lang="en">Flood</common:Name>
+                </structure:Code>
+                <structure:Code id="I">
+                    <common:Name xml:lang="en">Insect</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_REF_AREA_LIMITED" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Reference area</common:Name>
+                <structure:Code id="1">
+                    <common:Name xml:lang="en">World</common:Name>
+                </structure:Code>
+                <structure:Code id="ASIKHM">
+                    <common:Annotations>
+                        <common:Annotation id="ANN_DEFAULTCODE3">
+                            <common:AnnotationType>DEFAULT</common:AnnotationType>
+                        </common:Annotation>
+                    </common:Annotations>
+                    <common:Name xml:lang="en">Cambodia</common:Name>
+                    <structure:Parent>
+                        <Ref id="1" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM001">
+                    <common:Name xml:lang="en">Banteay Meanchey</common:Name>
+                    <common:Name xml:lang="km">បន្ទាយមានជ័យ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM002">
+                    <common:Name xml:lang="en">Battambang</common:Name>
+                    <common:Name xml:lang="km">បាត់ដំបង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM003">
+                    <common:Name xml:lang="en">Kampong Cham</common:Name>
+                    <common:Name xml:lang="km">កំពង់ចាម</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM004">
+                    <common:Name xml:lang="en">Kampong Chhnang</common:Name>
+                    <common:Name xml:lang="km">កំពង់ឆ្នាំង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM005">
+                    <common:Name xml:lang="en">Kampong Speu</common:Name>
+                    <common:Name xml:lang="km">កំពង់ស្ពឺ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM006">
+                    <common:Name xml:lang="en">Kampong Thom</common:Name>
+                    <common:Name xml:lang="km">កំពង់ធំ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM007">
+                    <common:Name xml:lang="en">Kampot</common:Name>
+                    <common:Name xml:lang="km">កំពត</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM008">
+                    <common:Name xml:lang="en">Kandal</common:Name>
+                    <common:Name xml:lang="km">កណ្តាល</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM009">
+                    <common:Name xml:lang="en">Koh Kong</common:Name>
+                    <common:Name xml:lang="km">កោះកុង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM012">
+                    <common:Name xml:lang="en">Phnom Penh</common:Name>
+                    <common:Name xml:lang="km">ភ្នំពេញ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM014">
+                    <common:Name xml:lang="en">Prey Veng</common:Name>
+                    <common:Name xml:lang="km">ព្រៃវែង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM015">
+                    <common:Name xml:lang="en">Pursat</common:Name>
+                    <common:Name xml:lang="km">ពោធិ៍សាត់</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM020">
+                    <common:Name xml:lang="en">Svay Rieng</common:Name>
+                    <common:Name xml:lang="km">ស្វាយរៀង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM021">
+                    <common:Name xml:lang="en">Takeo</common:Name>
+                    <common:Name xml:lang="km">តាកែវ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM031">
+                    <common:Name xml:lang="en">Battambang and Pailin</common:Name>
+                    <common:Name xml:lang="km">បាត់ដំបងនឹងប៉ៃលិន</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM032">
+                    <common:Name xml:lang="en">Kampot, Preah Sihanouk and Kep</common:Name>
+                    <common:Name xml:lang="km">កំពត ព្រះសីហនុនិងកែប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM033">
+                    <common:Name xml:lang="en">Kratie, Preah Vihear and Stung Treng</common:Name>
+                    <common:Name xml:lang="km">ក្រចេះ ព្រះវិហារនិងស្ទឹងត្រែង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM034">
+                    <common:Name xml:lang="en">Mondul Kiri and Ratanak Kiri</common:Name>
+                    <common:Name xml:lang="km">មណ្ឌលគីរីនិងរតនគីរី</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM035">
+                    <common:Name xml:lang="en">Otdar Meanchey and Siem Reap</common:Name>
+                    <common:Name xml:lang="km">ឧត្តរមានជ័យនិងសៀមរាប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM010">
+                    <common:Name xml:lang="en">Kratie</common:Name>
+                    <common:Name xml:lang="km">ក្រចេះ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM017">
+                    <common:Name xml:lang="en">Siem Reap</common:Name>
+                    <common:Name xml:lang="km">សៀមរាប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM022">
+                    <common:Name xml:lang="en">Otdar Meanchey</common:Name>
+                    <common:Name xml:lang="km">ឧត្តរមានជ័យ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM113">
+                    <common:Name xml:lang="en">Kampot and Kep</common:Name>
+                    <common:Name xml:lang="km">កំពតនិងកែប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM114">
+                    <common:Name xml:lang="en">Koh Kong and Preah Sihanouk</common:Name>
+                    <common:Name xml:lang="km">កោះកុងនិងព្រះសីហនុ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM116">
+                    <common:Name xml:lang="en">Preah Vihear and Stung Treng</common:Name>
+                    <common:Name xml:lang="km">ព្រះវិហារនិងស្ទឹងត្រែង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM013">
+                    <common:Name xml:lang="en">Preah Vihear</common:Name>
+                    <common:Name xml:lang="km">ព្រះវិហារ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM016">
+                    <common:Name xml:lang="en">Ratanak Kiri</common:Name>
+                    <common:Name xml:lang="km">រតនគីរី</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM019">
+                    <common:Name xml:lang="en">Stung Treng</common:Name>
+                    <common:Name xml:lang="km">ស្ទឹងត្រែង</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM011">
+                    <common:Name xml:lang="en">Mondul Kiri</common:Name>
+                    <common:Name xml:lang="km">មណ្ឌលគីរី</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM018">
+                    <common:Name xml:lang="en">Preah Sihanouk</common:Name>
+                    <common:Name xml:lang="km">ព្រះសីហនុ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM023">
+                    <common:Name xml:lang="en">Kep</common:Name>
+                    <common:Name xml:lang="km">កែប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM024">
+                    <common:Name xml:lang="en">Pailin</common:Name>
+                    <common:Name xml:lang="km">ប៉ៃលិន</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM025">
+                    <common:Name xml:lang="en">Tboung Khmum</common:Name>
+                    <common:Name xml:lang="km">ត្បូងឃ្មុំ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM093">
+                    <common:Name xml:lang="en">Coastal Region</common:Name>
+                    <common:Name xml:lang="km">តំបន់មាត់សមុទ្រ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM094">
+                    <common:Name xml:lang="en">Plateau and Mountain Region</common:Name>
+                    <common:Name xml:lang="km">តំបន់ខ្ពង់រាបនិងតំបន់ភ្នំ</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM091">
+                    <common:Name xml:lang="en">Plains Region</common:Name>
+                    <common:Name xml:lang="km">តំបន់ទំនាប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+                <structure:Code id="ASIKHM092">
+                    <common:Name xml:lang="en">Tonle Sap Region</common:Name>
+                    <common:Name xml:lang="km">តំបន់បឹងទន្លេសាប</common:Name>
+                    <structure:Parent>
+                        <Ref id="ASIKHM" />
+                    </structure:Parent>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_RESPONSIBLE_AGENCY" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Responsible Agency</common:Name>
+                <structure:Code id="MOSAVY">
+                    <common:Name xml:lang="en">Ministry of Social Affairs, Veterans and Youth Rehabilitation</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងសង្គមកិច្ខ អតីតយុទ្ធជន និងយុវនិតិសម្បទា</common:Name>
+                </structure:Code>
+                <structure:Code id="MAFF">
+                    <common:Name xml:lang="en">Ministry of Agriculture, Forestry and Fisheries</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ</common:Name>
+                </structure:Code>
+                <structure:Code id="MRD">
+                    <common:Name xml:lang="en">Ministry of Rural Development</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងអភិវឌ្ឍន៍ជនបទ</common:Name>
+                </structure:Code>
+                <structure:Code id="MOT">
+                    <common:Name xml:lang="en">Ministry of Tourism</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងទេសចរណ៌</common:Name>
+                </structure:Code>
+                <structure:Code id="EDC_MOME">
+                    <common:Name xml:lang="en">Ministry of Industry Mines and Energy</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងឧស្សាហកម្ម រ៉ែ និងថាមពល</common:Name>
+                </structure:Code>
+                <structure:Code id="MOP_NIS_MOH">
+                    <common:Name xml:lang="en">Ministry of Planning and Ministry of Health</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ និងក្រសួងសុខាភិបាល</common:Name>
+                </structure:Code>
+                <structure:Code id="SSCA">
+                    <common:Name xml:lang="en">State Secretariat of Civil Aviation</common:Name>
+                    <common:Name xml:lang="km">រដ្ឋលេខាធិការដ្ឋានអាកាសចរណ៌ស៊ីវិល</common:Name>
+                </structure:Code>
+                <structure:Code id="MOP_NIS">
+                    <common:Name xml:lang="en">Ministry of Planning</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ</common:Name>
+                </structure:Code>
+                <structure:Code id="MWRM">
+                    <common:Name xml:lang="en">Ministry of Water Resource Management and Meteorology</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងធនធានទឹក និងឧត្តុនិយម</common:Name>
+                </structure:Code>
+                <structure:Code id="NBC">
+                    <common:Name xml:lang="en">National Bank of Cambodia</common:Name>
+                    <common:Name xml:lang="km">ធនាគារជាតិនៃកម្ពុជា</common:Name>
+                </structure:Code>
+                <structure:Code id="MEF">
+                    <common:Name xml:lang="en">Ministry of Economy and Finance</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងសេដ្ឋកិច្ច និងហិរញ្ញវត្ថុ</common:Name>
+                </structure:Code>
+                <structure:Code id="MPTC">
+                    <common:Name xml:lang="en">Ministry of Post and Telecommunication</common:Name>
+                </structure:Code>
+                <structure:Code id="MOH">
+                    <common:Name xml:lang="en">Ministry of Health</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងសុខាភិបាល</common:Name>
+                </structure:Code>
+                <structure:Code id="CMN_MOH">
+                    <common:Name xml:lang="en">Ministry of Health</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងសុខាភិបាល</common:Name>
+                </structure:Code>
+                <structure:Code id="MOEYS">
+                    <common:Name xml:lang="en">Ministry of Education, Youth and Sport</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងអប់រំ យុវជន និងកីឡា</common:Name>
+                </structure:Code>
+                <structure:Code id="MLMUC">
+                    <common:Name xml:lang="en">Ministry of Land Management, Urbanisation and Construction</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងដែនដីនគរូបនីយកម្ម និងសំណង់</common:Name>
+                </structure:Code>
+                <structure:Code id="MOE">
+                    <common:Name xml:lang="en">Ministry of Environment</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងបរិស្ថាន</common:Name>
+                </structure:Code>
+                <structure:Code id="MOC">
+                    <common:Name xml:lang="en">Ministry of Commerce</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងពាណិជ្ជកម្ម</common:Name>
+                </structure:Code>
+                <structure:Code id="EDC">
+                    <common:Name xml:lang="en">Ministry of Industry Mines and Energy</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងឧស្សាហកម្ម រ៉ែ និងថាមពល</common:Name>
+                </structure:Code>
+                <structure:Code id="NIS">
+                    <common:Name xml:lang="en">Ministry of Planning</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ</common:Name>
+                </structure:Code>
+                <structure:Code id="MCFA">
+                    <common:Name xml:lang="en">Ministry of Culture Fine Arts</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងវប្បធម៌និងវិចិត្រសិល្បៈ</common:Name>
+                </structure:Code>
+                <structure:Code id="NCDD">
+                    <common:Name xml:lang="en">Ministry of Planning</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ</common:Name>
+                </structure:Code>
+                <structure:Code id="MOP">
+                    <common:Name xml:lang="en">Ministry of Planning</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ</common:Name>
+                </structure:Code>
+                <structure:Code id="GLOBAL">
+                    <common:Name xml:lang="en">GLOBAL</common:Name>
+                </structure:Code>
+                <structure:Code id="MOWA">
+                    <common:Name xml:lang="en">Ministry of Women Affairs</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងកិច្ចការនារី</common:Name>
+                </structure:Code>
+                <structure:Code id="CAMBODIA_RED_CROSS_CMAA">
+                    <common:Name xml:lang="en">Cambodian Mine Action and Victim Assistance Authority</common:Name>
+                    <common:Name xml:lang="km">អាជ្ញាធរមីនកម្ពុជា</common:Name>
+                </structure:Code>
+                <structure:Code id="MPWT">
+                    <common:Name xml:lang="en">Ministry of Public Works and Transport</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងសាធារណការ និងដឹកជញ្ជូន</common:Name>
+                </structure:Code>
+                <structure:Code id="CMAA">
+                    <common:Name xml:lang="en">Cambodian Mine Action and Victim Assistance Authority</common:Name>
+                    <common:Name xml:lang="km">អាជ្ញាធរមីនកម្ពុជា</common:Name>
+                </structure:Code>
+                <structure:Code id="MLVT">
+                    <common:Name xml:lang="en">Ministry of Labour and Vocational Training</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងការងារនិងបណ្តុះបណ្តាលវិជ្ជាជីវៈ</common:Name>
+                </structure:Code>
+                <structure:Code id="MOP_WB">
+                    <common:Name xml:lang="en">Ministry of Planning</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងផែនការ</common:Name>
+                </structure:Code>
+                <structure:Code id="MAFF_FORESTRY_ADMINISTRATION">
+                    <common:Name xml:lang="en">Ministry of Agriculture, Forestry and Fisheries</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងកសិកម្ម រុក្ខាប្រមាញ់ និងនេសាទ</common:Name>
+                </structure:Code>
+                <structure:Code id="MOINFO">
+                    <common:Name xml:lang="en">Ministry of Information</common:Name>
+                    <common:Name xml:lang="km">ក្រសួងព័ត៌មាន</common:Name>
+                </structure:Code>
+                <structure:Code id="CDC">
+                    <common:Name xml:lang="en">Council for the Development of Cambodia</common:Name>
+                    <common:Name xml:lang="km">ក្រុមប្រឹក្សាអភិវឌ្ឍន៌កម្ពុជា</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_SEASON" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Season</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="W">
+                    <common:Name xml:lang="en">Wet season</common:Name>
+                </structure:Code>
+                <structure:Code id="D">
+                    <common:Name xml:lang="en">Dry season</common:Name>
+                </structure:Code>
+                <structure:Code id="_T">
+                    <common:Name xml:lang="en">Total</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_SEX" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Sex</common:Name>
+                <structure:Code id="_Z">
+                    <common:Name xml:lang="en">NA</common:Name>
+                    <common:Name xml:lang="km">NA</common:Name>
+                </structure:Code>
+                <structure:Code id="_T">
+                    <common:Name xml:lang="en">Total</common:Name>
+                    <common:Name xml:lang="km">សរុប</common:Name>
+                </structure:Code>
+                <structure:Code id="F">
+                    <common:Name xml:lang="en">Female</common:Name>
+                    <common:Name xml:lang="km">ស្រី</common:Name>
+                </structure:Code>
+                <structure:Code id="M">
+                    <common:Name xml:lang="en">Male</common:Name>
+                    <common:Name xml:lang="km">ប្រុស</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_UNIT" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Unit</common:Name>
+                <structure:Code id="NUMBER">
+                    <common:Name xml:lang="en">Number</common:Name>
+                    <common:Name xml:lang="km">ចំនួន</common:Name>
+                </structure:Code>
+                <structure:Code id="PERCENT">
+                    <common:Name xml:lang="en">Percent</common:Name>
+                    <common:Name xml:lang="km">ភាគរយ</common:Name>
+                </structure:Code>
+                <structure:Code id="ROOMS">
+                    <common:Name xml:lang="en">Rooms</common:Name>
+                    <common:Name xml:lang="km">បន្ទប់</common:Name>
+                </structure:Code>
+                <structure:Code id="KWH">
+                    <common:Name xml:lang="en">Kilowatt hours</common:Name>
+                    <common:Name xml:lang="km">លាន Kwh</common:Name>
+                </structure:Code>
+                <structure:Code id="PER_1_000_POPULATION">
+                    <common:Name xml:lang="en">Per 1,000 population</common:Name>
+                    <common:Name xml:lang="km">ក្នុង១០០០នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="PASSENGERS">
+                    <common:Name xml:lang="en">Passengers</common:Name>
+                    <common:Name xml:lang="km">អ្នកដំណើរ</common:Name>
+                </structure:Code>
+                <structure:Code id="KHR">
+                    <common:Name xml:lang="en">Cambodian Riels</common:Name>
+                    <common:Name xml:lang="km">រៀល</common:Name>
+                </structure:Code>
+                <structure:Code id="LIVE_BIRTHS_PER_1_000_WOMEN">
+                    <common:Name xml:lang="en">Live births per 1,000 women</common:Name>
+                    <common:Name xml:lang="km">កំណើតរស់ក្នុងស្រ្តី ១០០០នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="HA">
+                    <common:Name xml:lang="en">Hectares</common:Name>
+                    <common:Name xml:lang="km">ហិកតា</common:Name>
+                </structure:Code>
+                <structure:Code id="TONS">
+                    <common:Name xml:lang="en">Tons</common:Name>
+                    <common:Name xml:lang="km">តោន</common:Name>
+                </structure:Code>
+                <structure:Code id="HEADS">
+                    <common:Name xml:lang="en">Heads</common:Name>
+                    <common:Name xml:lang="km">លានក្បាល</common:Name>
+                </structure:Code>
+                <structure:Code id="USD">
+                    <common:Name xml:lang="en">US Dollars</common:Name>
+                    <common:Name xml:lang="km">លានដុល្លា</common:Name>
+                </structure:Code>
+                <structure:Code id="T">
+                    <common:Name xml:lang="en">Tons</common:Name>
+                    <common:Name xml:lang="km">តោន</common:Name>
+                </structure:Code>
+                <structure:Code id="PERSON">
+                    <common:Name xml:lang="en">Persons</common:Name>
+                    <common:Name xml:lang="km">នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="PERCENT_PERSONS_PER_100_POP">
+                    <common:Name xml:lang="en">Percentage of Persons Per 100 Population</common:Name>
+                    <common:Name xml:lang="km">ភាគរយ</common:Name>
+                </structure:Code>
+                <structure:Code id="DEATHS_PER_1_000_LIVE_BIRTHS">
+                    <common:Name xml:lang="en">Deaths per 1,000 live births</common:Name>
+                    <common:Name xml:lang="km">ស្លាប់ក្នុង ១​០០០កំណើតរស់</common:Name>
+                </structure:Code>
+                <structure:Code id="PER_100_000_POPULATION">
+                    <common:Name xml:lang="en">Per 100,000 population</common:Name>
+                    <common:Name xml:lang="km">ក្នុង១០០​ ០០០នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="SITES">
+                    <common:Name xml:lang="en">Sites</common:Name>
+                    <common:Name xml:lang="km">កន្លែង</common:Name>
+                </structure:Code>
+                <structure:Code id="LIVE_BIRTHS_PER_1_000_POPULATION">
+                    <common:Name xml:lang="en">Live births per 1,000 population</common:Name>
+                    <common:Name xml:lang="km">កំណើតរស់ក្នុងប្រជាជន១០០០នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="KM">
+                    <common:Name xml:lang="en">Kilometers</common:Name>
+                    <common:Name xml:lang="km">គម</common:Name>
+                </structure:Code>
+                <structure:Code id="KHR_PER_USD">
+                    <common:Name xml:lang="en">Cambodian Riels per US Dollars</common:Name>
+                    <common:Name xml:lang="km">រៀល/ដុល្លា</common:Name>
+                </structure:Code>
+                <structure:Code id="RATIO">
+                    <common:Name xml:lang="en">Ratio</common:Name>
+                    <common:Name xml:lang="km">សមាមាត្រ</common:Name>
+                </structure:Code>
+                <structure:Code id="MONTHS_OF_IMPORTS">
+                    <common:Name xml:lang="en">Months of Imports</common:Name>
+                    <common:Name xml:lang="km">ខែនៃការនាំចូល</common:Name>
+                </structure:Code>
+                <structure:Code id="PERSONS_PER_100000_POP">
+                    <common:Name xml:lang="en">Persons Per 100,000 Population</common:Name>
+                    <common:Name xml:lang="km">ករណី</common:Name>
+                </structure:Code>
+                <structure:Code id="CASES">
+                    <common:Name xml:lang="en">Cases</common:Name>
+                    <common:Name xml:lang="km">ករណី</common:Name>
+                </structure:Code>
+                <structure:Code id="PERCENTAGE_PERSONS_PER_100">
+                    <common:Name xml:lang="en">Percentage of Persons Per 100 Population</common:Name>
+                    <common:Name xml:lang="km">ភាគរយ</common:Name>
+                </structure:Code>
+                <structure:Code id="PERSONS">
+                    <common:Name xml:lang="en">Persons</common:Name>
+                    <common:Name xml:lang="km">ចំនួន</common:Name>
+                </structure:Code>
+                <structure:Code id="YEAR">
+                    <common:Name xml:lang="en">Years</common:Name>
+                    <common:Name xml:lang="km">ឆ្នាំ</common:Name>
+                </structure:Code>
+                <structure:Code id="DEATHS_PER_100_000_LIVE_BIRTHS">
+                    <common:Name xml:lang="en">Deaths per 100,000 live births</common:Name>
+                    <common:Name xml:lang="km">ស្លាប់ក្នុង ១​០០ ០០០កំណើតរស់</common:Name>
+                </structure:Code>
+                <structure:Code id="SQ_KM">
+                    <common:Name xml:lang="en">Square kilometers</common:Name>
+                    <common:Name xml:lang="km">sq. km</common:Name>
+                </structure:Code>
+                <structure:Code id="PERSON_PER_SQ_KM">
+                    <common:Name xml:lang="en">Persons per square kilometers</common:Name>
+                    <common:Name xml:lang="km">នាក់ក្នុង ១គីឡូម៉ែត្រការេ</common:Name>
+                </structure:Code>
+                <structure:Code id="PERCENT_PERSONS_PER_100000_POP">
+                    <common:Name xml:lang="en">Percent Persons Per 100,000 Population</common:Name>
+                    <common:Name xml:lang="km">ភាគរយ</common:Name>
+                </structure:Code>
+                <structure:Code id="PUPIL_PER_TEACHER">
+                    <common:Name xml:lang="en">Pupils per Teacher</common:Name>
+                    <common:Name xml:lang="km">សិស្សសម្រាប់គ្រូម្នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="M_PER_100_F">
+                    <common:Name xml:lang="en">Males per 100 Females</common:Name>
+                    <common:Name xml:lang="km">ប្រុសក្នុងស្រ្តី ១០០នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="LIVE_BIRTHS_PER_WOMAN">
+                    <common:Name xml:lang="en">Live births per woman</common:Name>
+                    <common:Name xml:lang="km">កំណើតរស់ក្នុងស្រ្តី១នាក់</common:Name>
+                </structure:Code>
+                <structure:Code id="KHR_PER_DAY">
+                    <common:Name xml:lang="en">Cambodian Riels per day</common:Name>
+                    <common:Name xml:lang="km">រៀល/ថ្ងៃ</common:Name>
+                </structure:Code>
+            </structure:Codelist>
+            <structure:Codelist id="CL_UNIT_MULTIPLIER" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Unit Multiplier</common:Name>
+                <structure:Code id="0">
+                    <common:Name xml:lang="en">Units</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of zero (10^0)</common:Description>
+                </structure:Code>
+                <structure:Code id="1">
+                    <common:Name xml:lang="en">Tens</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of one (10^1)</common:Description>
+                </structure:Code>
+                <structure:Code id="2">
+                    <common:Name xml:lang="en">Hundreds</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of two (10^2)</common:Description>
+                </structure:Code>
+                <structure:Code id="3">
+                    <common:Name xml:lang="en">Thousands</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of three (10^3)</common:Description>
+                </structure:Code>
+                <structure:Code id="4">
+                    <common:Name xml:lang="en">Tens of thousands</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of four (10^4)</common:Description>
+                </structure:Code>
+                <structure:Code id="5">
+                    <common:Name xml:lang="en">Hundreds of thousands</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of five(10^5)</common:Description>
+                </structure:Code>
+                <structure:Code id="6">
+                    <common:Name xml:lang="en">Millions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of six (10^6)</common:Description>
+                </structure:Code>
+                <structure:Code id="7">
+                    <common:Name xml:lang="en">Tens of millions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of seven (10^7)</common:Description>
+                </structure:Code>
+                <structure:Code id="8">
+                    <common:Name xml:lang="en">Hundreds of millions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of eight (10^8)</common:Description>
+                </structure:Code>
+                <structure:Code id="9">
+                    <common:Name xml:lang="en">Billions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of nine (10^9)</common:Description>
+                </structure:Code>
+                <structure:Code id="10">
+                    <common:Name xml:lang="en">Tens of billions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of ten (10^10)</common:Description>
+                </structure:Code>
+                <structure:Code id="11">
+                    <common:Name xml:lang="en">Hundreds of billions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of eleven (10^11)</common:Description>
+                </structure:Code>
+                <structure:Code id="12">
+                    <common:Name xml:lang="en">Trillions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of twelve (10^12)</common:Description>
+                </structure:Code>
+                <structure:Code id="13">
+                    <common:Name xml:lang="en">Tens of trillions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of thirteen (10^13)</common:Description>
+                </structure:Code>
+                <structure:Code id="14">
+                    <common:Name xml:lang="en">Hundreds of trillions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of fourteen (10^14)</common:Description>
+                </structure:Code>
+                <structure:Code id="15">
+                    <common:Name xml:lang="en">Quadrillions</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of fifteen (10^15)</common:Description>
+                </structure:Code>
+                <structure:Code id="-1">
+                    <common:Name xml:lang="en">Tenths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus one (10^-1)</common:Description>
+                </structure:Code>
+                <structure:Code id="-2">
+                    <common:Name xml:lang="en">Hundredths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus two (10^-2)</common:Description>
+                </structure:Code>
+                <structure:Code id="-3">
+                    <common:Name xml:lang="en">Thousandths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus three (10^-3)</common:Description>
+                </structure:Code>
+                <structure:Code id="-4">
+                    <common:Name xml:lang="en">Ten-thousandths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus four (10^-4)</common:Description>
+                </structure:Code>
+                <structure:Code id="-5">
+                    <common:Name xml:lang="en">Hundred-thousandths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus five (10^-5)</common:Description>
+                </structure:Code>
+                <structure:Code id="-6">
+                    <common:Name xml:lang="en">Millionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus six (10^-6)</common:Description>
+                </structure:Code>
+                <structure:Code id="-7">
+                    <common:Name xml:lang="en">Ten-millionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus seven (10^-7)</common:Description>
+                </structure:Code>
+                <structure:Code id="-8">
+                    <common:Name xml:lang="en">Hundred-millionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus eight (10^-8)</common:Description>
+                </structure:Code>
+                <structure:Code id="-9">
+                    <common:Name xml:lang="en">Billionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus nine (10^-9)</common:Description>
+                </structure:Code>
+                <structure:Code id="-10">
+                    <common:Name xml:lang="en">Ten-billionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus ten (10^-10)</common:Description>
+                </structure:Code>
+                <structure:Code id="-11">
+                    <common:Name xml:lang="en">Hundred-billionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus eleven (10^-11)</common:Description>
+                </structure:Code>
+                <structure:Code id="-12">
+                    <common:Name xml:lang="en">Trillionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus twelve (10^-12)</common:Description>
+                </structure:Code>
+                <structure:Code id="-13">
+                    <common:Name xml:lang="en">Ten-trillionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus thirteen (10^-13)</common:Description>
+                </structure:Code>
+                <structure:Code id="-14">
+                    <common:Name xml:lang="en">Hundred-trillionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus fourteen (10^-14)</common:Description>
+                </structure:Code>
+                <structure:Code id="-15">
+                    <common:Name xml:lang="en">Quadrillionths</common:Name>
+                    <common:Description xml:lang="en">In scientific notation, expressed as ten raised to the power of minus fifteen (10^-15)</common:Description>
+                </structure:Code>
+            </structure:Codelist>
+        </structure:Codelists>
+        <structure:Concepts>
+            <structure:ConceptScheme id="CS_NO_TIME" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">Concept scheme for Agriculture</common:Name>
+                <structure:Concept id="INDICATOR">
+                    <common:Name xml:lang="en">Indicator</common:Name>
+                </structure:Concept>
+                <structure:Concept id="REF_AREA">
+                    <common:Name xml:lang="en">Reference area</common:Name>
+                </structure:Concept>
+                <structure:Concept id="SEX">
+                    <common:Name xml:lang="en">Sex</common:Name>
+                </structure:Concept>
+                <structure:Concept id="LAND_USE">
+                    <common:Name xml:lang="en">Land Use</common:Name>
+                </structure:Concept>
+                <structure:Concept id="LIVESTOCK">
+                    <common:Name xml:lang="en">Livestock</common:Name>
+                </structure:Concept>
+                <structure:Concept id="CROP">
+                    <common:Name xml:lang="en">Crop</common:Name>
+                </structure:Concept>
+                <structure:Concept id="NATURAL_CALAMITY">
+                    <common:Name xml:lang="en">Natural Calamity</common:Name>
+                </structure:Concept>
+                <structure:Concept id="SEASON">
+                    <common:Name xml:lang="en">Season</common:Name>
+                </structure:Concept>
+                <structure:Concept id="UNIT_MEASURE">
+                    <common:Name xml:lang="en">Unit of measure</common:Name>
+                </structure:Concept>
+                <structure:Concept id="UNIT_MULTIPLIER">
+                    <common:Name xml:lang="en">Unit multiplier</common:Name>
+                </structure:Concept>
+                <structure:Concept id="RESPONSIBLE_AGENCY">
+                    <common:Name xml:lang="en">Responsible agency</common:Name>
+                </structure:Concept>
+                <structure:Concept id="DATA_SOURCE">
+                    <common:Name xml:lang="en">Data source</common:Name>
+                </structure:Concept>
+                <structure:Concept id="FREQ">
+                    <common:Name xml:lang="en">Frequency</common:Name>
+                </structure:Concept>
+                <structure:Concept id="OBS_VALUE">
+                    <common:Name xml:lang="en">Observation value</common:Name>
+                </structure:Concept>
+            </structure:ConceptScheme>
+        </structure:Concepts>
+        <structure:DataStructures>
+            <structure:DataStructure id="DSD_NO_TIME" agencyID="KH_NIS" version="2.0" isFinal="true">
+                <common:Name xml:lang="en">DSD for Agriculture</common:Name>
+                <structure:DataStructureComponents>
+                    <structure:DimensionList id="DimensionDescriptor">
+                        <structure:Dimension id="INDICATOR" position="1">
+                            <structure:ConceptIdentity>
+                                <Ref id="INDICATOR" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_AGRI_INDICATOR" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="REF_AREA" position="2">
+                            <structure:ConceptIdentity>
+                                <Ref id="REF_AREA" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_REF_AREA_LIMITED" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="SEX" position="3">
+                            <structure:ConceptIdentity>
+                                <Ref id="SEX" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_SEX" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="LAND_USE" position="4">
+                            <structure:ConceptIdentity>
+                                <Ref id="LAND_USE" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_LAND_USE" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="LIVESTOCK" position="5">
+                            <structure:ConceptIdentity>
+                                <Ref id="LIVESTOCK" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_LIVESTOCK" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="CROP" position="6">
+                            <structure:ConceptIdentity>
+                                <Ref id="CROP" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_CROPS" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="NATURAL_CALAMITY" position="7">
+                            <structure:ConceptIdentity>
+                                <Ref id="NATURAL_CALAMITY" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_NATURAL_CALAMITY" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="SEASON" position="8">
+                            <structure:ConceptIdentity>
+                                <Ref id="SEASON" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_SEASON" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="UNIT_MEASURE" position="9">
+                            <structure:ConceptIdentity>
+                                <Ref id="UNIT_MEASURE" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_UNIT" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension>
+                        <structure:Dimension id="FREQ" position="10">
+                            <structure:ConceptIdentity>
+                                <Ref id="FREQ" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_FREQ" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                        </structure:Dimension> 
+                    </structure:DimensionList>
+                    <structure:AttributeList id="AttributeDescriptor">
+                        <structure:Attribute id="UNIT_MULTIPLIER" assignmentStatus="Mandatory">
+                            <structure:ConceptIdentity>
+                                <Ref id="UNIT_MULTIPLIER" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_UNIT_MULTIPLIER" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                            <structure:AttributeRelationship>
+                                <structure:PrimaryMeasure>
+                                    <Ref id="OBS_VALUE" />
+                                </structure:PrimaryMeasure>
+                            </structure:AttributeRelationship>
+                        </structure:Attribute>
+                        <structure:Attribute id="RESPONSIBLE_AGENCY" assignmentStatus="Conditional">
+                            <structure:ConceptIdentity>
+                                <Ref id="RESPONSIBLE_AGENCY" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_RESPONSIBLE_AGENCY" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                            <structure:AttributeRelationship>
+                                <structure:PrimaryMeasure>
+                                    <Ref id="OBS_VALUE" />
+                                </structure:PrimaryMeasure>
+                            </structure:AttributeRelationship>
+                        </structure:Attribute>
+                        <structure:Attribute id="DATA_SOURCE" assignmentStatus="Conditional">
+                            <structure:ConceptIdentity>
+                                <Ref id="DATA_SOURCE" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                            <structure:LocalRepresentation>
+                                <structure:Enumeration>
+                                    <Ref id="CL_DATASOURCE_AGRI" version="2.0" agencyID="KH_NIS" package="codelist" class="Codelist" />
+                                </structure:Enumeration>
+                            </structure:LocalRepresentation>
+                            <structure:AttributeRelationship>
+                                <structure:PrimaryMeasure>
+                                    <Ref id="OBS_VALUE" />
+                                </structure:PrimaryMeasure>
+                            </structure:AttributeRelationship>
+                        </structure:Attribute>
+                    </structure:AttributeList>
+                    <structure:MeasureList id="MeasureDescriptor">
+                        <structure:PrimaryMeasure id="OBS_VALUE">
+                            <structure:ConceptIdentity>
+                                <Ref id="OBS_VALUE" maintainableParentID="CS_NO_TIME" maintainableParentVersion="2.0" agencyID="KH_NIS" package="conceptscheme" class="Concept" />
+                            </structure:ConceptIdentity>
+                        </structure:PrimaryMeasure>
+                    </structure:MeasureList>
+                </structure:DataStructureComponents>
+            </structure:DataStructure>
+        </structure:DataStructures>
+        <structure:Constraints>
+            <structure:ContentConstraint id="CR_KH_NIS_1" agencyID="KH_NIS" version="2.0" isFinal="true" type="Allowed">
+                <common:Name xml:lang="en">CR_KH_NIS_1</common:Name>
+                <structure:ConstraintAttachment>
+                    <structure:Dataflow>
+                        <Ref id="DF_AGRI_NO_TIME" version="2.0" agencyID="KH_NIS" package="datastructure" class="Dataflow" />
+                    </structure:Dataflow>
+                </structure:ConstraintAttachment>
+                <structure:CubeRegion include="true">
+                    <common:KeyValue id="REF_AREA">
+                        <common:Value>ASIKHM</common:Value>
+                        <common:Value>ASIKHM007</common:Value>
+                    </common:KeyValue>
+                    <common:KeyValue id="SEX">
+                        <common:Value>_T</common:Value>
+                        <common:Value>_Z</common:Value>
+                        <common:Value>F</common:Value>
+                        <common:Value>M</common:Value>
+                    </common:KeyValue>
+                    <common:KeyValue id="FREQ">
+                        <common:Value>A</common:Value>
+                    </common:KeyValue>
+                </structure:CubeRegion>
+            </structure:ContentConstraint>
+        </structure:Constraints>
+    </message:Structures>
+</message:Structure>
