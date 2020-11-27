@@ -1,0 +1,3679 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--NSI Web Service v8.1.0.0-->
+<message:GenericData xmlns:footer="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer" xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/generic" xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+	<message:Header>
+		<message:ID>IREF000002</message:ID>
+		<message:Test>true</message:Test>
+		<message:Prepared>2020-11-24T16:40:04</message:Prepared>
+		<message:Sender id=".Stat V8" />
+		<message:Structure structureID="KH_NIS_DF_AGRI_NO_TIME_2_0" dimensionAtObservation="AllDimensions">
+			<common:StructureUsage>
+				<Ref agencyID="KH_NIS" id="DF_AGRI_NO_TIME" version="2.0" />
+			</common:StructureUsage>
+		</message:Structure>
+		<message:DataSetAction>Information</message:DataSetAction>
+		<message:DataSetID>DSD_NO_TIME</message:DataSetID>
+	</message:Header>
+	<message:DataSet action="Information" structureRef="KH_NIS_DF_AGRI_NO_TIME_2_0">
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="AGRICULTURAL_IRRIGATED_LAND" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MWRM" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_48" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="AGRICULTURAL_IRRIGATED_LAND" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="9" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MWRM" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_49" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="ANIMAL_PRODUCTION_IN_3_INCREMENTS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HEADS" />
+			</generic:ObsKey>
+			<generic:ObsValue value="14" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="6" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_38" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="AQUACULTURE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="19" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_16" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="COMMUNE_BASED_LAND_USE_PLAN" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="43" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MLMUC" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_44" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0217" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="46" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0249" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="55" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0257" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="64" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_27" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0486" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="70" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0490" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="79" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0571" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="88" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0574" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="97" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_CUSTARD_APPLE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="106" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_DURIAN" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="115" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_GUAVA" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="124" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_JACK_FRUIT" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="133" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_LONGAN" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="142" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_MILK_FRUIT" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="151" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_RAMBUTAN" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="160" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0603_SAPODILLA" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="169" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0656" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="178" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0687" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="187" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_24" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_FOR_FRUIT_AND_OTHER_PERMANENT_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0821_PALM_TREE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="196" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_25" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_OF_PADDIES_AFFECTED_BY_NATURAL_CALAMITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_T" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="204" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_OF_PADDIES_AFFECTED_BY_NATURAL_CALAMITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="D" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="222" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_OF_PADDIES_AFFECTED_BY_NATURAL_CALAMITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="F" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="240" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREA_OF_PADDIES_AFFECTED_BY_NATURAL_CALAMITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="I" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="257" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="CULTIVATED_AREAS_FOR_RUBBER" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="275" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="DISTRICT_KHAN_BASED_MASTER_PLAN" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="312" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MLMUC" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_45" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="DRIED_RUBBER_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="314" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="FISH_CATCH" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="351" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_16" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="FISHERY_COMMUNITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="375" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_25" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="FISHING_LOTS_RELEASED_TO_LOCAL_COMMUNITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="389" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_32" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="FOREST_BOUNDARY_DEMARCATION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="KM" />
+			</generic:ObsKey>
+			<generic:ObsValue value="391" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_32" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="FORESTRY_COMMUNITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="393" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_29" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_RAISING_LIVESTOCK_AND_POULTRY" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="404" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_RAISING_LIVESTOCK_AND_POULTRY" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="F" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="411" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_RAISING_LIVESTOCK_AND_POULTRY" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="M" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="419" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FISHING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="427" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FISHING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="F" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="434" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FISHING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="M" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="442" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FORESTRY_AND_HUNTING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="450" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FORESTRY_AND_HUNTING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="F" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="457" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="HOUSEHOLDS_WITH_FORESTRY_AND_HUNTING_ACTIVITIES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="M" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="465" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MOP_NIS" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_56" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="INDIGENOUS_LAND_COMMUNITIES_TITLING" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="473" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MLMUC" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_47" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LAND_UNDER_ALL_CROPS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="474" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_31" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="0866" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="483" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="0866F" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="519" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="0946" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="535" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="0946F" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="571" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="1034" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="588" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="1034F" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="621" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="1034M" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="637" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_34" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="LIVESTOCK_BY_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="1057" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="639" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="MILLED_RICE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="674" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="MILLED_RICE_SURPLUS_OR_DEFICIT" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="693" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_21" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="MUNICIPALITY_BASED_MASTER_PLAN_AND_LAND_USE_PLAN" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="712" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MLMUC" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_46" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="714" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="749" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="786" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="821" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="853" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="886" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="918" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="953" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="990" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1025" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1060" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1097" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1132" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1167" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1204" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1239" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1274" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1311" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1346" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1381" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1418" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1453" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1488" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1525" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1560" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1595" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1632" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1667" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1700" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1735" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1767" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1802" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1839" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1874" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_1" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1908" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1944" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="1978" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2013" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2049" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2084" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2116" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2149" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2181" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2216" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2252" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2287" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2322" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2357" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2392" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2426" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2462" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2497" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2532" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2568" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2603" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2638" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2674" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2709" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2744" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2780" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2815" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2850" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2886" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2921" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2956" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="2990" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3023" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3058" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3094" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3129" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3163" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_AREA_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3197" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3230" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3239" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3276" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3311" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3320" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0056_YELLOW_MAIZE" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3353" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3385" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3394" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0122" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3430" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3465" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_3" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3475" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0125" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3512" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3547" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3556" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0156" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3592" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3627" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3636" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0176_MUNG_BEANS" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3672" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3707" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3716" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0236" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3753" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3788" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3797" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0242" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3834" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3869" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3877" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0289" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3913" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3948" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3957" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0463" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="3992" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4025" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4034" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0780" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4070" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4105" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_30" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4114" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="NON_RICE_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0826" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4149" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="PADDY_CULTIVATED_AREAS_IRRIGATED" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4183" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MWRM" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_53" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="PADDY_YIELD_PER_HECTARE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4185" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="PADDY_YIELD_PER_HECTARE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4221" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="PADDY_YIELD_PER_HECTARE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4257" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="PRODUCTION_OF_CATTLES_AND_BUFFALOES" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HEADS" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4292" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="6" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RATE_OF_LAND_TITLE_CERTIFICATES_ISSUED_TO_FARMERS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4328" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MLMUC" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_43" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="REFORESTATION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4333" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_32" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_T" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4335" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4372" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_BY_LAND_USE_TYPE" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="CULTIVATED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4408" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_HARVESTED_AREA" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4443" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_HARVESTED_AREA" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4480" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_HARVESTED_AREA" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="HARVESTED" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="HA" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4516" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4551" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="D" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4588" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="RICE_PADDY_PRODUCTION" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_Z" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="0028" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="W" />
+				<generic:Value id="UNIT_MEASURE" value="T" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4624" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_10" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="SLAUGHTERHOUSES_WITH_GOOD_STANDARDS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="NUMBER" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4659" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_38" />
+			</generic:Attributes>
+		</generic:Obs>
+		<generic:Obs>
+			<generic:ObsKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="INDICATOR" value="VACCINATED_ANIMALS" />
+				<generic:Value id="REF_AREA" value="ASIKHM" />
+				<generic:Value id="SEX" value="_T" />
+				<generic:Value id="LAND_USE" value="_Z" />
+				<generic:Value id="LIVESTOCK" value="_Z" />
+				<generic:Value id="CROP" value="_Z" />
+				<generic:Value id="NATURAL_CALAMITY" value="_Z" />
+				<generic:Value id="SEASON" value="_Z" />
+				<generic:Value id="UNIT_MEASURE" value="PERCENT" />
+			</generic:ObsKey>
+			<generic:ObsValue value="4664" />
+			<generic:Attributes>
+				<generic:Value id="UNIT_MULTIPLIER" value="0" />
+				<generic:Value id="RESPONSIBLE_AGENCY" value="MAFF" />
+				<generic:Value id="DATA_SOURCE" value="ds_agri_38" />
+			</generic:Attributes>
+		</generic:Obs>
+	</message:DataSet>
+</message:GenericData>

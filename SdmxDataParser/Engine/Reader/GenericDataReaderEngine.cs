@@ -510,9 +510,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
             }
 
-            var timeFormat = DateUtil.GetTimeFormatOfDate(obsTime, SDMXSchemaVersion);
+            var timeFormat = string.IsNullOrEmpty(obsTime) 
+                                ? null
+                                : DateUtil.GetTimeFormatOfDate(obsTime, SDMXSchemaVersion);
+
             this.CurrentKeyValue = this.CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
-            this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
+            
+            this.CurrentObs = new ObservationImpl(
+                this.CurrentKeyValue, 
+                obsTime, 
+                obsValue, 
+                obsAttributes,
+                crossSectionValue:null
+            );
         }
 
         /// <summary>
