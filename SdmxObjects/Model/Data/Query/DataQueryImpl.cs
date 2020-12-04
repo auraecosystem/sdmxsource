@@ -454,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return new List<IDataQuerySelectionGroup>(this._dataQuerySelectionGroups);
+                return this._dataQuerySelectionGroups;
             }
         }
 

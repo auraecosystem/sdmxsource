@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return new HashSet<IDataQuerySelection>(this._selections);
+                return this._selections;
             }
         }
 
