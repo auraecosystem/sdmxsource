@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
@@ -64,6 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     The _last updated.
         /// </summary>
         private readonly ISdmxDate _lastUpdated;
+
+        /// <summary>
+        /// Gets the AllowedContentConstraintObjects.
+        /// </summary>
+        public IEnumerable<IContentConstraintObject> AllowedContentConstraintObjects { get; }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -114,6 +120,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.BuildSelections(dataQuery);
 
             this.ValidateQuery();
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="allowedContentConstraintObjects">The allowed contentConstraintObjects.</param>
+        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, IEnumerable<IContentConstraintObject> allowedContentConstraintObjects) : this(dataQuery, retrievalManager)
+        {
+            AllowedContentConstraintObjects = allowedContentConstraintObjects;
+
+            if (AllowedContentConstraintObjects != null && AllowedContentConstraintObjects.Any() && !_dataQuerySelectionGroups.Any())
+            {
+                _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
+            }
         }
 
         /// <summary>Gets or sets a value indicating whether [include history].</summary>
@@ -454,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._dataQuerySelectionGroups;
+                return new List<IDataQuerySelectionGroup>(this._dataQuerySelectionGroups);
             }
         }
 

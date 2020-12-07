@@ -27,9 +27,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 
     using System.Collections.Generic;
 
-    using Constants;
-
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
     #endregion
 
@@ -75,5 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         bool IncludeHistory { get; set; }
+
+        /// <summary>
+        /// Gets the AllowedContentConstraintObjects.
+        /// </summary>
+        IEnumerable<IContentConstraintObject> AllowedContentConstraintObjects { get; }
     }
 }
