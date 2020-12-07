@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
     using System;
-
+    using System.Linq;
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -61,6 +61,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// The _concept super object builder
         /// </summary>
         private readonly ConceptSuperObjectBuilder _conceptSuperObjectBuilder;
+
+        /// <summary>
+        /// TODO pass this from the constructor
+        /// </summary>
+        private readonly ConceptSchemeSuperObjectBuilder _conceptSchemeSuperObjectBuilder = new ConceptSchemeSuperObjectBuilder();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ComponentSuperObjectBuilder{TK, TV}"/> class.
@@ -137,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// </summary>
         /// <param name="componentBean">The component bean.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        /// <param name="existingBeans">The existing beans.</param>
+        /// <param name="existingBeans">The existing beans, the cache.</param>
         /// <returns>The <see cref="IConceptSuperObject"/></returns>
         /// <exception cref="System.ArgumentNullException">The <paramref name="componentBean"/> or <paramref name="retrievalManager"/> is null.</exception>
         /// <exception cref="CrossReferenceException">Could not find concept bean to build concept super bean from</exception>
@@ -169,8 +174,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var conceptId = conceptRef.ChildReference.Id;
 
-            // Return an existing super bean if you have one
+            // Return an existing super bean if you have one in the cache
             var superBean = superBeanRetrievalManager.GetConceptSchemeSuperObject(conceptRef);
+
+            // in case it was not found in the cache try to get it 
+            if (superBean == null)
+            {
+                _log.Debug("No existing concept super bean found, build new from concept scheme bean");
+                // retrieve the whole concept scheme it e.g. from a DB
+                // It is very common that components of a DSD use concepts from the same concept scheme. So to avoid retrieving each concept from the store
+                // we get all concepts of the concept scheme and store it in cache
+                // Else we might up downloading the same metadata or executing the same SQL query over and over
+                var conceptSchemeBean = retrievalManager.GetMaintainableObject<IConceptSchemeObject>(conceptRef.MaintainableReference);
+                if (conceptSchemeBean != null)
+                {
+                    // if it is not null build the concept scheme super object
+                    superBean = this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeBean, retrievalManager, existingBeans);
+
+                    // and add it to the cache
+                    existingBeans.AddConceptScheme(superBean);
+                }
+            }
+
+            // Check if we have it already
             if (superBean != null)
             {
                 _log.Debug("check existing concept scheme super bean : " + superBean.Urn);
@@ -184,17 +210,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 }
             }
 
-            _log.Debug("No existing concept super bean found, build new from concept scheme bean");
+            _log.Error("Could not find concept bean to build concept super bean from : " + conceptRef);
+            throw new CrossReferenceException(conceptRef);
 
-            // Could not find an existing one.
-            var conceptBean = retrievalManager.GetIdentifiableObject<IConceptObject>(conceptRef);
-            if (conceptBean == null)
-            {
-                _log.Error("Could not find concept bean to build concept super bean from : " + conceptRef);
-                throw new CrossReferenceException(conceptRef);
-            }
-
-            return this._conceptSuperObjectBuilder.Build(conceptBean, retrievalManager, existingBeans);
         }
     }
 }
