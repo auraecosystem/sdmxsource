@@ -48,13 +48,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     public interface IDataQuerySelectionGroup
     {
         /// <summary>
-        ///     Gets the date from in this selection group
+        ///     Gets or sets the date from in this selection group
         /// </summary>
         /// <value> </value>
         ISdmxDate DateFrom { get; set; }
 
         /// <summary>
-        ///     Gets the date to in this selection group
+        ///     Gets or sets the date to in this selection group
         /// </summary>
         /// <value> </value>
         ISdmxDate DateTo { get; set; }
