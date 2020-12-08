@@ -51,13 +51,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ///     Gets the date from in this selection group
         /// </summary>
         /// <value> </value>
-        ISdmxDate DateFrom { get; }
+        ISdmxDate DateFrom { get; set; }
 
         /// <summary>
         ///     Gets the date to in this selection group
         /// </summary>
         /// <value> </value>
-        ISdmxDate DateTo { get; }
+        ISdmxDate DateTo { get; set; }
 
         /// <summary>
         ///     Gets the set of selections for this group - these are implicitly ANDED
