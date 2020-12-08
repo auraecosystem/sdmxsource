@@ -651,11 +651,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Applies the allowed contentConstraints
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
         private void ApplyContentConstraints(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            var allowedContentConstraintObjects = this.GetAllowedContentConstraints(dataQuery, retrievalManager).ToList();
+            var allowedContentConstraintObjects = GetAllowedContentConstraints(dataQuery, retrievalManager);
 
-            if (!allowedContentConstraintObjects.Any())
+            if (allowedContentConstraintObjects == null)
             {
                 return;
             }
@@ -669,6 +674,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {
+                if (allowedContentConstraint.IncludedCubeRegion == null || 
+                    !allowedContentConstraint.IncludedCubeRegion.KeyValues.Any() || 
+                    !allowedContentConstraint.IncludedCubeRegion.AttributeValues.Any())
+                {
+                    continue;
+                }
+
                 foreach (var constraintCubeRegion in allowedContentConstraint.IncludedCubeRegion.KeyValues)
                 {
                     if (constraintCubeRegion.TimeRange != null &&
@@ -737,7 +749,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             
         }
 
-        private IEnumerable<IContentConstraintObject> GetAllowedContentConstraints(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager manager)
+        /// <summary>
+        /// Gets the allowed contentConstraints.
+        /// </summary>
+        /// <param name="dataQuery">The dataQuery.</param>
+        /// <param name="manager">The retrieval manager.</param>
+        /// <returns></returns>
+        private static IEnumerable<IContentConstraintObject> GetAllowedContentConstraints(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager manager)
         {
             try
             {
@@ -761,7 +779,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return null;
             }
         }
-
 
         /// <summary>
         /// Gets the max dateTime.
