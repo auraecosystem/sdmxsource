@@ -35,9 +35,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The data query impl.
@@ -70,6 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </summary>
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="applyContentConstraints">The apply contentConstraints flag.</param>
         /// <exception cref="SdmxNoResultsException">
         ///     Data Flow could not be found for query :  + dataQuery.FlowRef
         ///     or
@@ -82,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
-        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
         {
             if (dataQuery == null)
             {
@@ -112,6 +116,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             RetrieveDataProviders(dataQuery, retrievalManager);
 
             this.BuildSelections(dataQuery);
+
+            if (applyContentConstraints)
+            {
+                this.ApplyContentConstraints(dataQuery, retrievalManager);
+            }
 
             this.ValidateQuery();
         }
@@ -641,5 +650,149 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
         }
+
+        /// <summary>
+        /// Applies the allowed contentConstraints
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        private void ApplyContentConstraints(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        {
+            var allowedContentConstraintObjects = GetAllowedContentConstraints(dataQuery, retrievalManager);
+
+            if (allowedContentConstraintObjects == null)
+            {
+                return;
+            }
+
+            if (!_dataQuerySelectionGroups.Any())
+            {
+                _dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(new HashSet<IDataQuerySelection>(), null, null));
+            }
+
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+
+            foreach (var allowedContentConstraint in allowedContentConstraintObjects)
+            {
+                if (allowedContentConstraint.IncludedCubeRegion == null || 
+                    !allowedContentConstraint.IncludedCubeRegion.KeyValues.Any() || 
+                    !allowedContentConstraint.IncludedCubeRegion.AttributeValues.Any())
+                {
+                    continue;
+                }
+
+                foreach (var constraintCubeRegion in allowedContentConstraint.IncludedCubeRegion.KeyValues)
+                {
+                    if (constraintCubeRegion.TimeRange != null &&
+                        (constraintCubeRegion.TimeRange.StartDate != null || constraintCubeRegion.TimeRange.EndDate != null))
+                    {
+                        var dateFrom = Max(dataQuerySelectionGroup.DateFrom?.Date, constraintCubeRegion.TimeRange?.StartDate?.Date);
+                        if (dateFrom.HasValue)
+                        {
+                            dataQuerySelectionGroup.DateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.DateTime);
+                        }
+
+                        var dateTo = Min(dataQuerySelectionGroup.DateTo?.Date, constraintCubeRegion.TimeRange?.EndDate?.Date);
+                        if (dateTo.HasValue)
+                        {
+                            dataQuerySelectionGroup.DateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.DateTime);
+                        }
+
+                        continue;
+                    }
+
+                    if (constraintCubeRegion.Values == null || !constraintCubeRegion.Values.Any())
+                    {
+                        continue;
+                    }
+
+                    var dataQuerySelection = dataQuerySelectionGroup.SelectionsSet.FirstOrDefault(x => x.ComponentId.Equals(constraintCubeRegion.Id, StringComparison.OrdinalIgnoreCase));
+
+                    // No user filter, add filter from the constraint.
+                    if (dataQuerySelection == null)
+                    {
+                        dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintCubeRegion.Id, new HashSet<string>(constraintCubeRegion.Values)));
+                    }
+                    else
+                    {
+                        if (!dataQuerySelection.Values.Any())
+                        {
+                            dataQuerySelection.Values.AddAll(constraintCubeRegion.Values);
+                        }
+                        else
+                        {
+                            // Get the intersection of the constraint and the user filter.
+                            var filtersIntersect = constraintCubeRegion.Values.Intersect(dataQuerySelection.Values).ToList();
+
+                            if (!filtersIntersect.Any())
+                            {
+                                throw new SdmxNoResultsException();
+                            }
+
+                            dataQuerySelection.Values.Clear();
+                            dataQuerySelection.Values.AddAll(filtersIntersect);
+                        }
+                    }
+                }
+
+                // Add all attribute constraints.
+                foreach (var constraintAttribute in allowedContentConstraint.IncludedCubeRegion.AttributeValues)
+                {
+                    if (constraintAttribute.Values == null || !constraintAttribute.Values.Any())
+                    {
+                        continue;
+                    }
+
+                    dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintAttribute.Id, new HashSet<string>(constraintAttribute.Values)));
+                }
+            }
+            
+        }
+
+        /// <summary>
+        /// Gets the allowed contentConstraints.
+        /// </summary>
+        /// <param name="dataQuery">The dataQuery.</param>
+        /// <param name="manager">The retrieval manager.</param>
+        /// <returns></returns>
+        private static IEnumerable<IContentConstraintObject> GetAllowedContentConstraints(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager manager)
+        {
+            try
+            {
+                var sdmxObjects = manager.GetMaintainables(
+                    new RESTStructureQueryCore(
+                        StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full),
+                        StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Parents),
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint),
+                        dataQuery.FlowRef,
+                        true));
+
+                if (sdmxObjects?.ContentConstraintObjects != null && sdmxObjects.ContentConstraintObjects.Any(x => !x.IsDefiningActualDataPresent))
+                {
+                    return sdmxObjects.ContentConstraintObjects.Where(x => !x.IsDefiningActualDataPresent);
+                }
+
+                return null;
+            }
+            catch (SdmxNoResultsException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the max dateTime.
+        /// </summary>
+        /// <param name="dt1">First dateTime.</param>
+        /// <param name="dt2">Second dateTime.</param>
+        /// <returns></returns>
+        private static DateTime? Max(DateTime? dt1, DateTime? dt2) => dt2 == null || dt1 > dt2 ? dt1 : dt2;
+
+        /// <summary>
+        /// Gets the min dateTime.
+        /// </summary>
+        /// <param name="dt1">First dateTime.</param>
+        /// <param name="dt2">Second dateTime.</param>
+        private static DateTime? Min(DateTime? dt1, DateTime? dt2) => dt2 == null || dt1 < dt2 ? dt1 : dt2;
     }
 }

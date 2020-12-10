@@ -40,12 +40,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _date from.
         /// </summary>
-        private readonly ISdmxDate _dateFrom;
+        private ISdmxDate _dateFrom;
 
         /// <summary>
         ///     The _date to.
         /// </summary>
-        private readonly ISdmxDate _dateTo;
+        private ISdmxDate _dateTo;
 
         /// <summary>
         ///     The _selection for concept.
@@ -110,6 +110,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             {
                 return this._dateFrom;
             }
+            set
+            {
+                this._dateFrom = value;
+            }
         }
 
         /// <summary>
@@ -120,6 +124,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             get
             {
                 return this._dateTo;
+            }
+            set
+            {
+                this._dateTo = value;
             }
         }
 
@@ -132,6 +140,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             {
                 return new HashSet<IDataQuerySelection>(this._selections);
             }
+        }
+
+        /// <summary>
+        ///     Gets the IDataQuerySelection set.
+        /// </summary>
+        public virtual ISet<IDataQuerySelection> SelectionsSet
+        {
+            get
+            {
+                return this._selections;
+            } 
         }
 
         /// <summary>

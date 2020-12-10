@@ -48,22 +48,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     public interface IDataQuerySelectionGroup
     {
         /// <summary>
-        ///     Gets the date from in this selection group
+        ///     Gets or sets the date from in this selection group
         /// </summary>
         /// <value> </value>
-        ISdmxDate DateFrom { get; }
+        ISdmxDate DateFrom { get; set; }
 
         /// <summary>
-        ///     Gets the date to in this selection group
+        ///     Gets or sets the date to in this selection group
         /// </summary>
         /// <value> </value>
-        ISdmxDate DateTo { get; }
+        ISdmxDate DateTo { get; set; }
 
         /// <summary>
         ///     Gets the set of selections for this group - these are implicitly ANDED
         /// </summary>
         /// <value> </value>
         ISet<IDataQuerySelection> Selections { get; }
+
+        /// <summary>
+        ///     Gets the IDataQuerySelection set.
+        /// </summary>
+        ISet<IDataQuerySelection> SelectionsSet { get; }
 
         /// <summary>
         ///     Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
