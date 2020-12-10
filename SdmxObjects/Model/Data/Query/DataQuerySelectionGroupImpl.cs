@@ -138,8 +138,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return this._selections;
+                return new HashSet<IDataQuerySelection>(this._selections);
             }
+        }
+
+        /// <summary>
+        ///     Gets the IDataQuerySelection set.
+        /// </summary>
+        public virtual ISet<IDataQuerySelection> SelectionsSet
+        {
+            get
+            {
+                return this._selections;
+            } 
         }
 
         /// <summary>

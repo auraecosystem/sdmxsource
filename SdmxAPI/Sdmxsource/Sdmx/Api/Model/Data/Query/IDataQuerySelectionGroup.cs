@@ -66,6 +66,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ISet<IDataQuerySelection> Selections { get; }
 
         /// <summary>
+        ///     Gets the IDataQuerySelection set.
+        /// </summary>
+        ISet<IDataQuerySelection> SelectionsSet { get; }
+
+        /// <summary>
         ///     Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
         /// </summary>
         /// <param name="componentId">The component Id. </param>

@@ -706,12 +706,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                         continue;
                     }
 
-                    var dataQuerySelection = dataQuerySelectionGroup.Selections.FirstOrDefault(x => x.ComponentId.Equals(constraintCubeRegion.Id, StringComparison.OrdinalIgnoreCase));
+                    var dataQuerySelection = dataQuerySelectionGroup.SelectionsSet.FirstOrDefault(x => x.ComponentId.Equals(constraintCubeRegion.Id, StringComparison.OrdinalIgnoreCase));
 
                     // No user filter, add filter from the constraint.
                     if (dataQuerySelection == null)
                     {
-                        dataQuerySelectionGroup.Selections.Add(new DataQueryDimensionSelectionImpl(constraintCubeRegion.Id, new HashSet<string>(constraintCubeRegion.Values)));
+                        dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintCubeRegion.Id, new HashSet<string>(constraintCubeRegion.Values)));
                     }
                     else
                     {
@@ -743,7 +743,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                         continue;
                     }
 
-                    dataQuerySelectionGroup.Selections.Add(new DataQueryDimensionSelectionImpl(constraintAttribute.Id, new HashSet<string>(constraintAttribute.Values)));
+                    dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintAttribute.Id, new HashSet<string>(constraintAttribute.Values)));
                 }
             }
             
