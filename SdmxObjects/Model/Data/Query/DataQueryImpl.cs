@@ -726,7 +726,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
                             if (!filtersIntersect.Any())
                             {
-                                throw new SdmxNoResultsException();
+                                throw new SdmxException(SdmxErrorCodeEnumType.NoResultsFound.ToString(), SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                             }
 
                             dataQuerySelection.Values.Clear();
