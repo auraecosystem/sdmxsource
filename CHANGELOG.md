@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.0.3 (2020-12-17)
+
+### Details v8.0.3
+
+1. Improve SDMX JSON and SDMX CSV data requests by avoiding requesting the same concept scheme for every component in a DSD.
+
+### Tickets v8.0.3
+
+The following new features added:
+
+- SDMXRI-1498: Investigate performance regression between 7.10 vs 8.0 (.NET) (PUBLIC_2020,QTM10-2019.0281)
+
 ## sdmxsource.net v8.0.1 (2020-11-18)
 
 ### Details v8.0.1
