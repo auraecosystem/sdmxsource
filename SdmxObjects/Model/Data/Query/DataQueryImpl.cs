@@ -674,9 +674,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             foreach (var allowedContentConstraint in allowedContentConstraintObjects)
             {
-                if (allowedContentConstraint.IncludedCubeRegion == null || 
-                    !allowedContentConstraint.IncludedCubeRegion.KeyValues.Any() || 
-                    !allowedContentConstraint.IncludedCubeRegion.AttributeValues.Any())
+                if (allowedContentConstraint.IncludedCubeRegion == null ||
+                    !allowedContentConstraint.IncludedCubeRegion.KeyValues.Any() && !allowedContentConstraint.IncludedCubeRegion.AttributeValues.Any())
                 {
                     continue;
                 }
