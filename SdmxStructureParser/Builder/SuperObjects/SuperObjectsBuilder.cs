@@ -180,6 +180,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingObjects = new SuperObjects();
             }
 
+            // IMPORTANT to avoid retrieving something twice the order which each artefact type is 
+            // build is very important!
+            // For example we need first to build Codelists, then ConceptSchemes because concepts may reference codelists
+            // then DSD because DSD references both codelists and concepts 
+            // the Dataflow because it references a DSD etc
+            // Else when build a Dataflow before a DSD , the code below will try to retrieve everything twice
             foreach (var categoryScheme in buildFrom.CategorySchemes)
             {
                 _log.Debug("Build SuperBean: " + categoryScheme.Urn);
@@ -198,16 +204,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingObjects.AddConceptScheme(this._conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject, retrievalManager, existingObjects));
             }
 
-            foreach (var dataflowObject in buildFrom.Dataflows)
-            {
-                _log.Debug("Build SuperBean: " + dataflowObject.Urn);
-                existingObjects.AddDataflow(this._dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
-            }
-
             foreach (var dataStructureObject in buildFrom.DataStructures)
             {
                 _log.Debug("Build SuperBean: " + dataStructureObject.Urn);
                 existingObjects.AddDataStructure(this._dataStructureSuperObjectBuilder.Build(dataStructureObject, retrievalManager, existingObjects));
+            }
+
+            foreach (var dataflowObject in buildFrom.Dataflows)
+            {
+                _log.Debug("Build SuperBean: " + dataflowObject.Urn);
+                existingObjects.AddDataflow(this._dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
             }
 
             foreach (var hierarchicalCodelistObject in buildFrom.HierarchicalCodelists)
