@@ -1,5 +1,28 @@
 # Changelog
 
+## sdmxsource.net v8.1.2 (2021-01-08)
+
+### Details v8.1.2
+
+1. Merge changes from v8.0.3
+1. Point in Time fixes
+1. Support DSD without TimeDimension in SDMX-CSV and Generic 2.1 XML formats
+1. Fix getting observation count when start and end period are used
+1. Support filtering data query wuth Allowed Content Constraints.
+
+### Tickets v8.1.2
+
+The following new features added:
+
+- SDMXRI-1522: Allowed Constraints filter data query (OECD,PULL_REQUEST)
+- SDMXRI-1494: CsvDataReaderEngine additional exception handling (OECD)
+
+The following bugs have been corrected:
+
+- SDMXRI-1519: SdmxSource data reader doesn't support dataflow without time dimension when format is "generic xml" or "csv"
+- SDMXRI-1504: AvailableConstraintQuery to use DateFrom, DateTo
+- SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
+
 ## sdmxsource.net v8.1.1 (2020-11-25)
 
 ### Details v8.1.1
