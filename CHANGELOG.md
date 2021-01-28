@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.0.4 (2021-01-28)
+
+### Details v8.0.4
+
+1. Fix ServiceURL not showing in SDMX 2.0 structure messages
+
+### Tickets v8.0.4
+
+The following new features added:
+
+- SDMXRI-1295: SDMX v2.0 serviceUrl vs structureUrl in sdmxsource (.net) (QTM6-2019.0281)
+
 ## sdmxsource.net v8.0.3 (2020-12-17)
 
 ### Details v8.0.3
