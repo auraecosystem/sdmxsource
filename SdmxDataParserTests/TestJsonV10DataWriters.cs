@@ -931,6 +931,10 @@ namespace SdmxDataParserTests
         [TestCase("OBS_TYPE_DSD_TIME", true, "14:13:12Z")]
         [TestCase("OBS_TYPE_DSD_DURATION", true, "-P1Y2M3DT4H5M6.7S")]
         [TestCase("OBS_TYPE_DSD_CODED", true, "3C")]
+        [TestCase("OBS_TYPE_DSD_INTEGER", false, "")]
+        [TestCase("OBS_TYPE_DSD_STRING", true, "")]
+        [TestCase("OBS_TYPE_DSD_INTEGER", false, null)]
+        [TestCase("OBS_TYPE_DSD_STRING", true, null)]
         public void TestJsonV10DataWriterEngineMeasureTypes(string dsdId, bool isStringType, string observationValue)
         {
             var sdmxObjects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-MeasureTypes.xml");
@@ -949,7 +953,8 @@ namespace SdmxDataParserTests
             TestMeasureType(dsdId, isStringType, observationValue, sdmxObjects, dataWriterManager, preferedLanguageTranslator, DatasetStructureReference.AllDimensions);
         }
 
-        private void TestMeasureType(string dsdId, bool isStringType, string observationValue, ISdmxObjects sdmxObjects,  DataWriterManager dataWriterManager, PreferedLanguageTranslator preferedLanguageTranslator,  string dimensionAtObservation)
+        private void TestMeasureType(string dsdId, bool isStringType, string observationValue, ISdmxObjects sdmxObjects, DataWriterManager dataWriterManager, PreferedLanguageTranslator preferedLanguageTranslator,
+            string dimensionAtObservation)
         {
             var isFlat = (dimensionAtObservation == DatasetStructureReference.AllDimensions);
 
@@ -988,13 +993,16 @@ namespace SdmxDataParserTests
                     }
                 }
             }
+
             JObject result = null;
 
-            Assert.DoesNotThrow(() => { result = JObject.Parse(File.ReadAllText(outFileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore }); });
+            Assert.DoesNotThrow(() => { result = JObject.Parse(File.ReadAllText(outFileName), new JsonLoadSettings() {LineInfoHandling = LineInfoHandling.Ignore}); });
 
             VerifyJsonResult(result);
 
-            var expectedResult = isStringType ? $"\"{observationValue}\"" : observationValue;
+            // When string-type, null and empty string is differentiated, when non-string then empty string should be written as "null" in json data message
+            var expectedResult = isStringType ? observationValue == null ? "null" : $"\"{observationValue}\"" : string.IsNullOrEmpty(observationValue) ? "null" : observationValue;
+
             var seriesKey = isFlat ? "observations.0:" : "series.0.observations.";
 
             for (int i = 0; i < noOfObservations; i++)
