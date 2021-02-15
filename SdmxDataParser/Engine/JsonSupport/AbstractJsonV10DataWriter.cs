@@ -430,7 +430,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if (observationValue.Length == 0)
             {
-                return "\"\"";
+                // Return null instead of "" when measure type is not a string
+                return isPrimaryMeasureStringType ? "\"\"" : "null";
             }
 
             if (!isPrimaryMeasureStringType)
