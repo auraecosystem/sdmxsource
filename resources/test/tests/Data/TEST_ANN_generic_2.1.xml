@@ -5,7 +5,7 @@
     <message:ID>IREF279a6edc992c46b384c8a9c1006d2be6</message:ID>
     <message:Test>false</message:Test>
     <message:Prepared>2019-02-11T17:26:51</message:Prepared>
-    <message:Sender id=".Stat v8" />
+    <message:Sender id="DotStat_V8" />
     <message:Structure structureID="OECD_DSD_ANN_TEST_1_0" dimensionAtObservation="TIME_PERIOD">
       <common:Structure>
         <Ref agencyID="OECD" id="DSD_ANN_TEST" version="1.0" />
