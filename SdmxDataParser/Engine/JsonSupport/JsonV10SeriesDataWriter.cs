@@ -433,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[attributes]");
                 this.JsonGenerator.WriteArrayFieldStart("attributes");
 
-                var seriesAttributes = this.CurrentDsdSuperObject.SeriesAttributes;
+                var seriesAttributes = this.CurrentDsdSuperObject.GroupAttributes.Union(this.CurrentDsdSuperObject.SeriesAttributes.AsEnumerable());
 
                 foreach (var sBean in seriesAttributes)
                 {

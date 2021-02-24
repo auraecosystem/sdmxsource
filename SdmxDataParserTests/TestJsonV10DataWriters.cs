@@ -32,7 +32,6 @@ namespace SdmxDataParserTests
     using System.Globalization;
     using System.IO;
     using System.Linq;
-    using System.Text;
 
     using Newtonsoft.Json.Linq;
     using NUnit.Framework;
@@ -190,9 +189,9 @@ namespace SdmxDataParserTests
             get
             {
                 yield return new TestCaseData(
-                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", 
-                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", 
-                    DatasetStructureReference.AllDimensions, 
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml",
+                    DatasetStructureReference.AllDimensions,
                     new Action<JObject>(ValidateFlat)
                 );
 
@@ -209,6 +208,21 @@ namespace SdmxDataParserTests
                     DatasetStructureReference.AllDimensions,
                     new Action<JObject>(ValidateAnnotationsFlat)
                 );
+
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.GroupAttr.xml",
+                    null,
+                    new Action<JObject>(ValidateSeriesWithGroupAttrSeries)
+                );
+
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.GroupAttr.xml",
+                    DatasetStructureReference.AllDimensions,
+                    new Action<JObject>(ValidateSeriesWithGroupAttrFlat)
+                );
+
             }
         }
 
@@ -263,6 +277,54 @@ namespace SdmxDataParserTests
             VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
 
             VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].name");
+        }
+
+        private static void ValidateSeriesWithGroupAttrSeries(JObject result)
+        {
+            VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
+
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name");
+
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"it\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"it\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // -------
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"it\":\"2002\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"it\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"it\":\"2018-Q1\"}}]}",
+                result, "data.structure.dimensions.observation[0]");
+
+            VerifyJObject("{\"id\":\"TEST_ATTR_GROUP_CODED\",\"name\":\"Reference metadata at dataflow level (in English)\",\"names\":{\"en\":\"Reference metadata at dataflow level (in English)\"},\"roles\":[\"METADATA_EN\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"P1D\",\"order\":5,\"name\":\"Daily\",\"names\":{\"en\":\"Daily\"}},{\"id\":\"P7D\",\"order\":4,\"name\":\"Weekly\",\"names\":{\"en\":\"Weekly\"}}]}",
+                result, "data.structure.attributes.series[4]");
+
+            VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+            VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].name");
+        }
+
+        private static void ValidateSeriesWithGroupAttrFlat(JObject result)
+        {
+            VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
+
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name");
+
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"it\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"it\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // -------
+            VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Frequency\",\"names\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annual\",\"names\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":\"quarterly\",\"names\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
+                result, "data.structure.dimensions.observation[0]");
+
+            VerifyJObject("{\"id\":\"TEST_ATTR_GROUP_CODED\",\"name\":\"Reference metadata at dataflow level (in English)\",\"names\":{\"en\":\"Reference metadata at dataflow level (in English)\"},\"roles\":[\"METADATA_EN\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"P1D\",\"order\":5,\"name\":\"Daily\",\"names\":{\"en\":\"Daily\"}},{\"id\":\"P7D\",\"order\":4,\"name\":\"Weekly\",\"names\":{\"en\":\"Weekly\"}}]}",
+                result, "data.structure.attributes.observation[12]");
+
+            VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+            VerifyJObject("\"annual\"", result, "data.structure.dimensions.observation[0].values[0].name");
         }
 
         private static void ValidateAnnotationsFlat(JObject result)
@@ -464,7 +526,6 @@ namespace SdmxDataParserTests
             }
         }
 
-
         [TestCase("tests/v21/264D_264_SALDI2_BEST_LANG_MATCH_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
         [TestCase("tests/v21/264D_264_SALDI2_BEST_LANG_MATCH_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
         public void TestJsonV10DataWriterEngineBestMatchLanguageTranslator2(string dsdFile, string dataFile, string dimensionAtObservation)
@@ -618,8 +679,6 @@ namespace SdmxDataParserTests
                 VerifyJObject("{\"hu\":\"2002\"}", result, "data.structure.dimensions.observation[0].values[0].names");
             }
         }
-
-
 
         /// <summary>
         /// 
@@ -1010,7 +1069,6 @@ namespace SdmxDataParserTests
                 VerifyJObject(expectedResult, result, $"data.dataSets[0].{seriesKey}{i}[0]");
             }
         }
-
 
         /// <summary>
         /// Gets the SDMX objects.
