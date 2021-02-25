@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _obs concept id.
         /// </summary>
-        private string _obsConceptId;
+        protected string _obsConceptId;
 
         /// <summary>
         /// The _obs concept value.

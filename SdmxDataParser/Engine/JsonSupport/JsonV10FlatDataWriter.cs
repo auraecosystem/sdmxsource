@@ -265,7 +265,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         private void WriteJsonObs(string currentKey, IObservation obs)
         {
-            var seriesKey = this.CurrentDsdSuperObject.TimeDimension != null ? currentKey + ":" + this.GetReportedIndex(DimensionObject.TimeDimensionFixedId, obs.ObsTime) : currentKey;
+            var seriesKey = obs.SeriesKey.GetKeyValue(this._obsConceptId) == null
+                ? currentKey + ":" + this.GetReportedIndex(this._obsConceptId, obs.ObsTime)
+                : currentKey;
 
             this.WriteJsonObs(obs, seriesKey);
         }
