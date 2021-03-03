@@ -18,6 +18,25 @@
 			<generic:Value id="TEST_ATTR_DATASET_CODED" value="P1Y" />
 			<generic:Value id="TEST_ATTR_DATASET_CODED2" value="P6M" />
 		</generic:Attributes>
+		<generic:Group type="IdentifiedGroup">
+			<generic:GroupKey>
+				<generic:Value id="FREQ" value="A" />
+				<generic:Value id="ADJUSTMENT" value="C" />
+			</generic:GroupKey>
+			<generic:Attributes>
+				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN for A:C" />
+				<generic:Value id="TEST_ATTR_GROUP_CODED" value="P1D" />	
+			</generic:Attributes>
+		</generic:Group>		
+		<generic:Group type="IdentifiedGroup">
+			<generic:GroupKey>
+				<generic:Value id="FREQ" value="Q" />
+				<generic:Value id="ADJUSTMENT" value="C" />
+			</generic:GroupKey>
+			<generic:Attributes>
+				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN for Q:C" />
+			</generic:Attributes>
+		</generic:Group>		
 		<generic:Series>
 			<generic:SeriesKey>
 				<generic:Value id="FREQ" value="A" />
@@ -33,7 +52,6 @@
 			<generic:Attributes>
 				<generic:Value id="TITLE" value="This is a sample TITLE" />
 				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
 			</generic:Attributes>
 			<generic:Obs>
 				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
@@ -56,7 +74,6 @@
 				<generic:Value id="TITLE" value="This is a sample TITLE" />
 				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
 				<generic:Value id="METADATA_IT" value="This is a sample METADATA_IT" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
 			</generic:Attributes>
 			<generic:Obs>
 				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
@@ -66,133 +83,27 @@
 		<generic:Series>
 			<generic:SeriesKey>
 				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066002" />
+				<generic:Value id="REF_AREA" value="066001" />
 				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
+				<generic:Value id="ADJUSTMENT" value="X" />
 				<generic:Value id="MEASURE" value="1" />
 				<generic:Value id="ETA" value="Y0-14" />
 				<generic:Value id="SESSO" value="1" />
 				<generic:Value id="GRADO_ISTRUZ" value="1" />
 				<generic:Value id="CATEG_PROF" value="1" />
 			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
+			<generic:Attributes>			
+				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN for A:X" />		
 				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
-			</generic:Attributes>
+			</generic:Attributes>			
 			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
+				<generic:ObsDimension id="TIME_PERIOD" value="2018" />
 				<generic:ObsValue value="55553" />
-			</generic:Obs>
-		</generic:Series>
-		<generic:Series>
-			<generic:SeriesKey>
-				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066003" />
-				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
-				<generic:Value id="MEASURE" value="1" />
-				<generic:Value id="ETA" value="Y0-14" />
-				<generic:Value id="SESSO" value="1" />
-				<generic:Value id="GRADO_ISTRUZ" value="1" />
-				<generic:Value id="CATEG_PROF" value="1" />
-			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
-				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
-			</generic:Attributes>
-			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
-				<generic:ObsValue value="55554" />
-			</generic:Obs>
-		</generic:Series>
-		<generic:Series>
-			<generic:SeriesKey>
-				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066004" />
-				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
-				<generic:Value id="MEASURE" value="1" />
-				<generic:Value id="ETA" value="Y0-14" />
-				<generic:Value id="SESSO" value="1" />
-				<generic:Value id="GRADO_ISTRUZ" value="1" />
-				<generic:Value id="CATEG_PROF" value="1" />
-			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
-				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
-			</generic:Attributes>
-			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
-				<generic:ObsValue value="55555" />
-			</generic:Obs>
-		</generic:Series>
-		<generic:Series>
-			<generic:SeriesKey>
-				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066005" />
-				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
-				<generic:Value id="MEASURE" value="1" />
-				<generic:Value id="ETA" value="Y0-14" />
-				<generic:Value id="SESSO" value="1" />
-				<generic:Value id="GRADO_ISTRUZ" value="1" />
-				<generic:Value id="CATEG_PROF" value="1" />
-			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
-				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-			</generic:Attributes>
-			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
-				<generic:ObsValue value="55556" />
-			</generic:Obs>
-		</generic:Series>
-		<generic:Series>
-			<generic:SeriesKey>
-				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066006" />
-				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
-				<generic:Value id="MEASURE" value="1" />
-				<generic:Value id="ETA" value="Y0-14" />
-				<generic:Value id="SESSO" value="1" />
-				<generic:Value id="GRADO_ISTRUZ" value="1" />
-				<generic:Value id="CATEG_PROF" value="1" />
-			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
-				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
-				<generic:Value id="TEST_ATTR_GROUP_CODED" value="P1D" />				
-			</generic:Attributes>
-			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
-				<generic:ObsValue value="55557" />
-			</generic:Obs>
-		</generic:Series>
-		<generic:Series>
-			<generic:SeriesKey>
-				<generic:Value id="FREQ" value="A" />
-				<generic:Value id="REF_AREA" value="066007" />
-				<generic:Value id="IND_TYPE" value="COF" />
-				<generic:Value id="ADJUSTMENT" value="C" />
-				<generic:Value id="MEASURE" value="1" />
-				<generic:Value id="ETA" value="Y0-14" />
-				<generic:Value id="SESSO" value="1" />
-				<generic:Value id="GRADO_ISTRUZ" value="1" />
-				<generic:Value id="CATEG_PROF" value="1" />
-			</generic:SeriesKey>
-			<generic:Attributes>
-				<generic:Value id="TITLE" value="This is a sample TITLE" />
-				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN #22" />
-			</generic:Attributes>
-			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2002" />
-				<generic:ObsValue value="55558" />
+				<generic:Attributes>
+					<generic:Value id="COMMENT" value="This is a sample comment - 10101010" />
+					<generic:Value id="DECIMALS" value="3" />
+					<generic:Value id="BREAK" value="This is a sample BREAK - 10101010" />
+				</generic:Attributes>
 			</generic:Obs>
 		</generic:Series>
 		<generic:Series>
@@ -208,8 +119,8 @@
 				<generic:Value id="CATEG_PROF" value="1" />
 			</generic:SeriesKey>
 			<generic:Obs>
-				<generic:ObsDimension id="TIME_PERIOD" value="2018" />
-				<generic:ObsValue value="55559" />
+				<generic:ObsDimension id="TIME_PERIOD" value="2019" />
+				<generic:ObsValue value="55554" />
 				<generic:Attributes>
 					<generic:Value id="COMMENT" value="This is a sample comment - 10101010" />
 					<generic:Value id="DECIMALS" value="3" />
@@ -230,12 +141,12 @@
 				<generic:Value id="CATEG_PROF" value="1" />
 			</generic:SeriesKey>
 			<generic:Attributes>
-				<generic:Value id="METADATA_EN" value="This is a sample METADATA_EN at Q:C" />
 				<generic:Value id="TEST_ATTR_GROUP_CODED" value="P7D" />
+				<generic:Value id="TEST_ATTR_DIM_CODED" value="P7D" />				
 			</generic:Attributes>
 			<generic:Obs>
 				<generic:ObsDimension id="TIME_PERIOD" value="2018-Q1" />
-				<generic:ObsValue value="55560" />
+				<generic:ObsValue value="55555" />
 				<generic:Attributes>
 					<generic:Value id="COMMENT" value="This is a sample comment - 2018-Q1" />
 					<generic:Value id="CONF_STATUS" value="F" />
@@ -248,5 +159,32 @@
 				</generic:Attributes>
 			</generic:Obs>
 		</generic:Series>
+		<generic:Series>
+			<generic:SeriesKey>
+				<generic:Value id="FREQ" value="Q" />
+				<generic:Value id="REF_AREA" value="066002" />
+				<generic:Value id="IND_TYPE" value="COF" />
+				<generic:Value id="ADJUSTMENT" value="C" />
+				<generic:Value id="MEASURE" value="1" />
+				<generic:Value id="ETA" value="Y0-14" />
+				<generic:Value id="SESSO" value="1" />
+				<generic:Value id="GRADO_ISTRUZ" value="1" />
+				<generic:Value id="CATEG_PROF" value="1" />
+			</generic:SeriesKey>
+			<generic:Obs>
+				<generic:ObsDimension id="TIME_PERIOD" value="2018-Q1" />
+				<generic:ObsValue value="55556" />
+				<generic:Attributes>
+					<generic:Value id="COMMENT" value="This is a sample comment - 2018-Q1" />
+					<generic:Value id="CONF_STATUS" value="F" />
+					<generic:Value id="OBS_PRE_BREAK" value="This is a sample OBS_PRE_BREAK - 2018-Q1" />
+					<generic:Value id="OBS_STATUS" value="p_g" />
+					<generic:Value id="DECIMALS" value="1" />
+					<generic:Value id="NOTA_IT" value="This is a sample NOTA_IT - 2018-Q1" />
+					<generic:Value id="NOTA_EN" value="This is a sample NOTA_EN - 2018-Q1" />
+					<generic:Value id="BREAK" value="This is a sample BREAK - 2018-Q1" />
+				</generic:Attributes>
+			</generic:Obs>
+		</generic:Series>		
 	</message:DataSet>
 </message:GenericData>

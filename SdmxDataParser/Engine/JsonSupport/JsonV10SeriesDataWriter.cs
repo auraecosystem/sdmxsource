@@ -433,7 +433,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[attributes]");
                 this.JsonGenerator.WriteArrayFieldStart("attributes");
 
-                var seriesAttributes = this.CurrentDsdSuperObject.GroupAttributes.Union(this.CurrentDsdSuperObject.SeriesAttributes.AsEnumerable());
+                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                    a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                    a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
                 foreach (var sBean in seriesAttributes)
                 {
@@ -448,6 +450,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         if (obs.SeriesKey.GetAttribute(id) != null)
                         {
                             value = obs.SeriesKey.GetAttribute(id).Code;
+                        }
+                        else if (sBean.AttachmentLevel == AttributeAttachmentLevel.Group)
+                        {
+                            // If group attribute check if there has been value provided in a group-typed keyable
+                            var attributeValue = GetGroupAttributeValue(id, obs.SeriesKey.Key);
+
+                            if (!string.IsNullOrEmpty(attributeValue))
+                            {
+                                value = attributeValue;
+                            }
                         }
                     }
                     else if (obs.GetAttribute(id) != null)
