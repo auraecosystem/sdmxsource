@@ -1,5 +1,12 @@
 # Changelog
 
+## sdmxsource.net v8.0.5 (2021-03-12)
+
+### Details v8.0.5
+
+1. Added tests for component URN while trying to reproduce an issue in Java
+1. Added [Doxygen](https://www.doxygen.nl/index.html) support, see `Doxyfile`, for generating better API documentation
+
 ## sdmxsource.net v8.0.4 (2021-01-28)
 
 ### Details v8.0.4
