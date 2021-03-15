@@ -439,7 +439,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             }
             else if (buildFrom.ServiceUrl != null)
             {
-                builtObj.uri = buildFrom.StructureUrl;
+                builtObj.uri = buildFrom.ServiceUrl;
             }
 
             builtObj.urn = buildFrom.Urn;

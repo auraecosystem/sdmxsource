@@ -61,6 +61,25 @@ The following bugs have been corrected:
 
 - SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
 
+## sdmxsource.net v8.0.5 (2021-03-12)
+
+### Details v8.0.5
+
+1. Added tests for component URN while trying to reproduce an issue in Java
+1. Added [Doxygen](https://www.doxygen.nl/index.html) support, see `Doxyfile`, for generating better API documentation
+
+## sdmxsource.net v8.0.4 (2021-01-28)
+
+### Details v8.0.4
+
+1. Fix ServiceURL not showing in SDMX 2.0 structure messages
+
+### Tickets v8.0.4
+
+The following new features added:
+
+- SDMXRI-1295: SDMX v2.0 serviceUrl vs structureUrl in sdmxsource (.net) (QTM6-2019.0281)
+
 ## sdmxsource.net v8.0.3 (2020-12-17)
 
 ### Details v8.0.3

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestDSD.cs" company="EUROSTAT">
 //   Date Created : 2014-07-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -166,6 +166,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
             dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "FREQ");
             var immutable = BuildDataStructureObject(dimension);
             Assert.NotNull(immutable.FrequencyDimension); 
+        }
+
+        [Test]
+        public void TestDimensionUrn()
+        {
+            IDimensionMutableObject dimension = new DimensionMutableCore();
+            dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TEST_DIM");
+            var immutable = BuildDataStructureObject(dimension);
+            IDimension idim = immutable.GetDimension("TEST_DIM");
+            Assert.That(idim, Is.Not.Null);
+            Assert.That(idim.Urn.ToString(), Does.Not.Contain("Descriptor"));
         }
 
         /// <summary>
