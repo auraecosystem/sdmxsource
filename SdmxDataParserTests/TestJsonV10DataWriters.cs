@@ -32,7 +32,6 @@ namespace SdmxDataParserTests
     using System.Globalization;
     using System.IO;
     using System.Linq;
-    using System.Text;
 
     using Newtonsoft.Json.Linq;
     using NUnit.Framework;
@@ -129,7 +128,6 @@ namespace SdmxDataParserTests
 
                             dataWriter.StartDataset(dataflow, dsd, datasetHeader);
 
-                            //--
                             if (dataReaderEngine.MoveNextDataset())
                             {
                                 foreach (var att in dataReaderEngine.DatasetAttributes)
@@ -137,34 +135,51 @@ namespace SdmxDataParserTests
                                     dataWriter.WriteAttributeValue(att.Concept, att.Code);
                                 }
 
-                                dataWriter.StartSeries();
+                                var hasSeriesStarted = false;
 
                                 while (dataReaderEngine.MoveNextKeyable())
                                 {
                                     IKeyable currentKey = dataReaderEngine.CurrentKey;
-                                    
+
                                     if (currentKey.Series)
                                     {
+                                        if (!hasSeriesStarted)
+                                        {
+                                            // Once series nodes started no more group nodes are allowed according to generic XML data message specification
+                                            dataWriter.StartSeries(currentKey.Annotations.ToArray());
+
+                                            hasSeriesStarted = true;
+                                        }
+
                                         foreach (var kv in currentKey.Key)
                                         {
                                             dataWriter.WriteSeriesKeyValue(kv.Concept, kv.Code);
                                         }
+                                    }
+                                    else
+                                    {
+                                        dataWriter.StartGroup(currentKey.GroupName, currentKey.Annotations.ToArray());
 
-                                        foreach (var att in currentKey.Attributes)
+                                        foreach (var kv in currentKey.Key)
+                                        {
+                                            dataWriter.WriteGroupKeyValue(kv.Concept, kv.Code);
+                                        }
+                                    }
+
+                                    foreach (var att in currentKey.Attributes)
+                                    {
+                                        dataWriter.WriteAttributeValue(att.Concept, att.Code);
+                                    }
+
+                                    while (dataReaderEngine.MoveNextObservation())
+                                    {
+                                        IObservation currentObservation = dataReaderEngine.CurrentObservation;
+                                        
+                                        dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime, currentObservation.ObservationValue);
+
+                                        foreach (var att in currentObservation.Attributes)
                                         {
                                             dataWriter.WriteAttributeValue(att.Concept, att.Code);
-                                        }
-
-                                        while (dataReaderEngine.MoveNextObservation())
-                                        {
-                                            IObservation currentObservation = dataReaderEngine.CurrentObservation;
-                                            
-                                            dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime, currentObservation.ObservationValue);
-
-                                            foreach (var att in currentObservation.Attributes)
-                                            {
-                                                dataWriter.WriteAttributeValue(att.Concept, att.Code);
-                                            }
                                         }
                                     }
                                 }
@@ -190,9 +205,9 @@ namespace SdmxDataParserTests
             get
             {
                 yield return new TestCaseData(
-                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml", 
-                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", 
-                    DatasetStructureReference.AllDimensions, 
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml",
+                    DatasetStructureReference.AllDimensions,
                     new Action<JObject>(ValidateFlat)
                 );
 
@@ -209,6 +224,21 @@ namespace SdmxDataParserTests
                     DatasetStructureReference.AllDimensions,
                     new Action<JObject>(ValidateAnnotationsFlat)
                 );
+
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.GroupAttr.xml",
+                    null,
+                    new Action<JObject>(ValidateSeriesWithGroupAttrSeries)
+                );
+
+                yield return new TestCaseData(
+                    "tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml",
+                    "tests/Data/test_264D_264_SALDI2_2-generic_output.series.GroupAttr.xml",
+                    DatasetStructureReference.AllDimensions,
+                    new Action<JObject>(ValidateSeriesWithGroupAttrFlat)
+                );
+
             }
         }
 
@@ -263,6 +293,80 @@ namespace SdmxDataParserTests
             VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
 
             VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].name");
+        }
+
+        private static void ValidateSeriesWithGroupAttrSeries(JObject result)
+        {
+            VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
+
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name");
+
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"it\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"it\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // -------
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"it\":\"2002\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"it\":\"2018\"}},{\"start\":\"2019-01-01T00:00:00Z\",\"end\":\"2019-12-31T23:59:59Z\",\"id\":\"2019\",\"name\":\"2019\",\"names\":{\"it\":\"2019\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"it\":\"2018-Q1\"}}]}",
+                result, "data.structure.dimensions.observation[0]");
+
+            VerifyJObject("{\"id\":\"TEST_ATTR_GROUP_CODED\",\"name\":\"Reference metadata at dataflow level (in English)\",\"names\":{\"en\":\"Reference metadata at dataflow level (in English)\"},\"roles\":[\"METADATA_EN\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"P1D\",\"order\":5,\"name\":\"Daily\",\"names\":{\"en\":\"Daily\"}},{\"id\":\"P7D\",\"order\":4,\"name\":\"Weekly\",\"names\":{\"en\":\"Weekly\"}}]}",
+                result, "data.structure.attributes.series[4]");
+
+            VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+            VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].name");
+
+            //XML source: FREQ:A, ADJUSTMENT:C, OBS_VAL:55551, TITLE:series, METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:group
+            VerifyJObject("[0,0,null,0,0]", result, "data.dataSets[0].series.0:0:0:0:0:0:0:0:0.attributes");
+            //XML source: FREQ:A, ADJUSTMENT:C, OBS_VAL:55552, TITLE:series , METADATA_EN:group, METADATA_IT:series, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:group
+            VerifyJObject("[0,0,0,0,0]", result, "data.dataSets[0].series.0:1:0:0:0:0:0:0:0.attributes");
+            //XML source: FREQ:A, ADJUSTMENT:X, OBS_VAL:55553, TITLE:null , METADATA_EN:series, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[null,2,null,0,null]", result, "data.dataSets[0].series.0:2:0:1:0:0:0:0:0.attributes");
+            //XML source: FREQ:A, ADJUSTMENT:X, OBS_VAL:55554, TITLE:null , METADATA_EN:null, METADATA_IT:null, TEST_ATTR_DIM_CODED:null, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[null,null,null,null,null]", result, "data.dataSets[0].series.0:3:0:1:0:0:0:0:0.attributes");
+            //XML source: FREQ:Q, ADJUSTMENT:C, OBS_VAL:55555, TITLE:null , METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:series
+            VerifyJObject("[null,1,null,0,1]", result, "data.dataSets[0].series.1:2:0:0:0:0:0:0:0.attributes");
+            //XML source: FREQ:Q, ADJUSTMENT:C, OBS_VAL:55556, TITLE:null , METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:null, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[null,1,null,null,null]", result, "data.dataSets[0].series.1:3:0:0:0:0:0:0:0.attributes");
+        }
+
+        private static void ValidateSeriesWithGroupAttrFlat(JObject result)
+        {
+            VerifyJObject("\"Information\"", result, "data.dataSets[0].action");
+
+            VerifyJObject("\"Monthly seasonally adjusted and not adjusted balances #2\"", result, "data.structure.name");
+
+            VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
+                result, "data.structure.attributes.dataSet[0]");
+
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"it\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"it\":\"This is a sample comment - 2018-Q1\"}}]}",
+                result, "data.structure.attributes.observation[0]");
+
+            // -------
+            VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Frequency\",\"names\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annual\",\"names\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":\"quarterly\",\"names\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
+                result, "data.structure.dimensions.observation[0]");
+
+            VerifyJObject("{\"id\":\"TEST_ATTR_GROUP_CODED\",\"name\":\"Reference metadata at dataflow level (in English)\",\"names\":{\"en\":\"Reference metadata at dataflow level (in English)\"},\"roles\":[\"METADATA_EN\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"P1D\",\"order\":5,\"name\":\"Daily\",\"names\":{\"en\":\"Daily\"}},{\"id\":\"P7D\",\"order\":4,\"name\":\"Weekly\",\"names\":{\"en\":\"Weekly\"}}]}",
+                result, "data.structure.attributes.observation[12]");
+
+            VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
+
+            VerifyJObject("\"annual\"", result, "data.structure.dimensions.observation[0].values[0].name");
+
+            //XML source: FREQ:A, ADJUSTMENT:C, OBS_VAL:55551, TITLE:series, METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:group
+            VerifyJObject("[55551,null,null,null,null,null,null,null,null,0,0,null,0,0]", result, "data.dataSets[0].observations.0:0:0:0:0:0:0:0:0:0");
+            //XML source: FREQ:A, ADJUSTMENT:C, OBS_VAL:55552, TITLE:series , METADATA_EN:group, METADATA_IT:series, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:group
+            VerifyJObject("[55552,null,null,null,null,null,null,null,null,0,0,0,0,0]", result, "data.dataSets[0].observations.0:1:0:0:0:0:0:0:0:0");
+            //XML source: FREQ:A, ADJUSTMENT:X, OBS_VAL:55553, TITLE:null , METADATA_EN:series, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[55553,0,null,null,null,0,null,null,0,null,2,null,0,null]", result, "data.dataSets[0].observations.0:2:0:1:0:0:0:0:0:1");
+            //XML source: FREQ:A, ADJUSTMENT:X, OBS_VAL:55554, TITLE:null , METADATA_EN:null, METADATA_IT:null, TEST_ATTR_DIM_CODED:null, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[55554,0,null,null,null,0,null,null,0,null,null,null,null,null]", result, "data.dataSets[0].observations.0:3:0:1:0:0:0:0:0:2");
+            //XML source: FREQ:Q, ADJUSTMENT:C, OBS_VAL:55555, TITLE:null , METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:series, TEST_ATTR_GROUP_CODED:series
+            VerifyJObject("[55555,1,0,0,0,1,0,0,1,null,1,null,0,1]", result, "data.dataSets[0].observations.1:2:0:0:0:0:0:0:0:3");
+            //XML source: FREQ:Q, ADJUSTMENT:C, OBS_VAL:55556, TITLE:null , METADATA_EN:group, METADATA_IT:null, TEST_ATTR_DIM_CODED:null, TEST_ATTR_GROUP_CODED:null
+            VerifyJObject("[55556,1,0,0,0,1,0,0,1,null,1,null,null,null]", result, "data.dataSets[0].observations.1:3:0:0:0:0:0:0:0:3");
         }
 
         private static void ValidateAnnotationsFlat(JObject result)
@@ -464,7 +568,6 @@ namespace SdmxDataParserTests
             }
         }
 
-
         [TestCase("tests/v21/264D_264_SALDI2_BEST_LANG_MATCH_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", DatasetStructureReference.AllDimensions)]
         [TestCase("tests/v21/264D_264_SALDI2_BEST_LANG_MATCH_TEST.xml", "tests/Data/test_264D_264_SALDI2_2-generic_output.series.xml", null)]
         public void TestJsonV10DataWriterEngineBestMatchLanguageTranslator2(string dsdFile, string dataFile, string dimensionAtObservation)
@@ -618,8 +721,6 @@ namespace SdmxDataParserTests
                 VerifyJObject("{\"hu\":\"2002\"}", result, "data.structure.dimensions.observation[0].values[0].names");
             }
         }
-
-
 
         /// <summary>
         /// 
@@ -1010,7 +1111,6 @@ namespace SdmxDataParserTests
                 VerifyJObject(expectedResult, result, $"data.dataSets[0].{seriesKey}{i}[0]");
             }
         }
-
 
         /// <summary>
         /// Gets the SDMX objects.

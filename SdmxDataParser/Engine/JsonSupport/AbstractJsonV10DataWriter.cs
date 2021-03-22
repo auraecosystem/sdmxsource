@@ -28,7 +28,6 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
@@ -70,6 +69,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private readonly IList<IAnnotation> _annotations;
 
         /// <summary>
+        /// Dictionary used for storing group attribute values provided in non-series keyables
+        /// </summary>
+        private readonly Dictionary<string, Dictionary<string, Tuple<string, IList<IKeyValue>>>> _groupAttributeValues;
+
+        /// <summary>
         /// Flag indicating whether the dataset header was already written to JSON file
         /// </summary>
         protected bool jsonDatasetHeaderWritten;
@@ -78,7 +82,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// Flag indicating whether a dataset object was started in JSON result (and should be closed)
         /// </summary>
         protected bool jsonDatasetStarted;
-
 
         /// <summary>
         /// Flag indicating whether the JSON representation of the measure type (ie. text type) is string
@@ -103,6 +106,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._annotations = new List<IAnnotation>();
             this.JsonGenerator = jsonGenerator;
             this.Translator = translator;
+            _groupAttributeValues = new Dictionary<string, Dictionary<string, Tuple<string, IList<IKeyValue>>>>();
 
             jsonDatasetHeaderWritten = false;
             jsonDatasetStarted = false;
@@ -468,6 +472,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if (!key.Series)
             {
+                foreach (var groupAttr in key.Attributes)
+                {
+                    StoreGroupAttribute(groupAttr, key.Key);
+                }
+
                 return;
             }
 
@@ -489,6 +498,49 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             this.CurrentKey = sb.ToString();
+        }
+
+        /// <summary>
+        /// Stores a (group-attached) attribute value with its coordinate
+        /// </summary>
+        /// <param name="attribute">The IKeyValue instance representing the component id and the value of the attribute</param>
+        /// <param name="key">Key of the attribute</param>
+        protected void StoreGroupAttribute(IKeyValue attribute, IList<IKeyValue> key)
+        {
+            if (!_groupAttributeValues.TryGetValue(attribute.Concept, out var attributeValues))
+            {
+                attributeValues = new Dictionary<string, Tuple<string, IList<IKeyValue>>>();
+                
+                _groupAttributeValues.Add(attribute.Concept, attributeValues);
+            }
+
+            var attributeKeyStr = string.Join(":", key.Select(k => k.Code));
+
+            attributeValues[attributeKeyStr] = new Tuple<string, IList<IKeyValue>>(attribute.Code, key);
+        }
+
+        /// <summary>
+        /// Retrieves a (group-attached) attribute value belonging to a series key
+        /// </summary>
+        /// <param name="attributeConcept">The component id of the attribute</param>
+        /// <param name="seriesKey">The series key</param>
+        /// <returns></returns>
+        protected string GetGroupAttributeValue(string attributeConcept, IList<IKeyValue> seriesKey)
+        {
+            if (!_groupAttributeValues.TryGetValue(attributeConcept, out var attributeValuesDict))
+            {
+                return null;
+            }
+
+            foreach (var (attributeValue, attributeKey) in attributeValuesDict.Values)
+            {
+                if (attributeKey.Count == seriesKey.Count(sk => attributeKey.FirstOrDefault(ak => ak.Concept.Equals(sk.Concept) && ak.Code.Equals(sk.Code)) != null))
+                {
+                    return attributeValue;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>

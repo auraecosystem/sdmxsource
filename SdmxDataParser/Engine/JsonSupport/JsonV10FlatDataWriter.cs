@@ -294,7 +294,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
 
-                var attrValue = (kv != null) ? kv.Code : null;
+                var attrValue = kv != null ? 
+                                        kv.Code : 
+                                        attr.AttachmentLevel == AttributeAttachmentLevel.Group ? 
+                                            GetGroupAttributeValue(attr.Id, obs.SeriesKey.Key) : 
+                                            null;
 
                 if (attrValue == null)
                 {
