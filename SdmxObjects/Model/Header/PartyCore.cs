@@ -51,13 +51,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _id regex
-        /// </summary>
-        private static readonly Regex _idRegex = new Regex(
-            "^[A-Za-z0-9_@$-]+$",
-            RegexOptions.Compiled);
-
-        /// <summary>
         ///     The _name.
         /// </summary>
         private readonly IList<ITextTypeWrapper> _name;
@@ -327,13 +320,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             if (string.IsNullOrWhiteSpace(this._id))
             {
                 throw new SdmxSemmanticException("Party missing mandatory id");
-            }
-
-            if (!_idRegex.IsMatch(this._id))
-            {
-                throw new SdmxSemmanticException(
-                    "Id '" + this._id
-                           + "' is in an invalid format. Please ensure the format matches the pattern (^[A-Za-z0-9_@$-]+$)");
             }
 
             if (this._timeZone != null)
