@@ -5,7 +5,7 @@
 		<message:ID>IREF000002</message:ID>
 		<message:Test>true</message:Test>
 		<message:Prepared>2020-11-24T16:40:04</message:Prepared>
-		<message:Sender id=".Stat V8" />
+		<message:Sender id="DotStat_V8" />
 		<message:Structure structureID="KH_NIS_DF_AGRI_NO_TIME_2_0" dimensionAtObservation="AllDimensions">
 			<common:StructureUsage>
 				<Ref agencyID="KH_NIS" id="DF_AGRI_NO_TIME" version="2.0" />

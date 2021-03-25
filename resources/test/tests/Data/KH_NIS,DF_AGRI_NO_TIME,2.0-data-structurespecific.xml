@@ -5,7 +5,7 @@
         <message:ID>IREF000004</message:ID>
         <message:Test>true</message:Test>
         <message:Prepared>2020-11-24T16:42:48</message:Prepared>
-        <message:Sender id=".Stat V8" />
+        <message:Sender id="DotStat_V8" />
         <message:Structure structureID="KH_NIS_DF_AGRI_NO_TIME_2_0" namespace="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=KH_NIS:DSD_NO_TIME(2.0):ObsLevelDim:AllDimensions" dimensionAtObservation="AllDimensions">
             <common:StructureUsage>
                 <Ref agencyID="KH_NIS" id="DF_AGRI_NO_TIME" version="2.0" />

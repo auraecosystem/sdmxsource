@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 {
                     throw new SdmxSemmanticException(
                         "Time zone '" + this._timeZone
-                        + "' is in an invalid format. please ensure the format matches the patttern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");
+                        + "' is in an invalid format. Please ensure the format matches the pattern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");
                 }
             }
         }

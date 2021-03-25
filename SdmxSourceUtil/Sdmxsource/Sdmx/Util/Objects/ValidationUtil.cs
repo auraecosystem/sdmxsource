@@ -144,5 +144,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 }
             }
         }
+
+        /// <summary>
+        /// Cleans the partyId.
+        /// </summary>
+        /// <param name="partyId">The partyId.</param>
+        /// <returns>The cleaned partyId.</returns>
+        public static string CleanPartyId(string partyId)
+        {
+            return Regex.Replace(partyId, @"[^A-Za-z0-9_@$-]", "_");
+        }
     }
 }
