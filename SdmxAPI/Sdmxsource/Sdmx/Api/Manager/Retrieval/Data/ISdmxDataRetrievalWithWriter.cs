@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISdmxDataRetrievalWithWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-04-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Threading.Tasks;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -41,5 +44,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
         /// <param name="dataQuery">The data query.</param>
         /// <param name="dataWriter">The data writer.</param>
         void GetData(IDataQuery dataQuery, IDataWriterEngine dataWriter);
+
+        /// <summary>
+        ///     Queries for data asynchronous conforming to the parameters defined by the DataQuery,
+        ///     the response is written to the DataWriterEngine
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="dataWriter">The data writer.</param>
+        Task GetDataAsync(IDataQuery dataQuery, IDataWriterEngine dataWriter);
     }
 }

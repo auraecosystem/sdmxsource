@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISdmxDataRetrievalWithCrossWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-04-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Threading.Tasks;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
@@ -41,5 +44,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         ///     The data writer.
         /// </param>
         void GetData(IDataQuery dataQuery, ICrossSectionalWriterEngine dataWriter);
+        
+        /// <summary>
+        ///     Retrieves data requested asynchronous in <paramref name="dataQuery" /> and write it to <paramref name="dataWriter" />
+        /// </summary>
+        /// <param name="dataQuery">
+        ///     The data query.
+        /// </param>
+        /// <param name="dataWriter">
+        ///     The data writer.
+        /// </param>
+        Task GetDataAsync(IDataQuery dataQuery, ICrossSectionalWriterEngine dataWriter);
     }
 }
