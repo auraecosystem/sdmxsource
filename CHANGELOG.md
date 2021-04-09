@@ -1,5 +1,9 @@
 # Changelog
 
+## sdmxsource.net v8.0.6 (2021-04-09)
+
+No changes, version synchronized for the public release.
+
 ## sdmxsource.net v8.0.5 (2021-03-12)
 
 ### Details v8.0.5
