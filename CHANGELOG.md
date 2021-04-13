@@ -61,6 +61,10 @@ The following bugs have been corrected:
 
 - SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
 
+## sdmxsource.net v8.0.6 (2021-04-09)
+
+No changes, version synchronized for the public release.
+
 ## sdmxsource.net v8.0.5 (2021-03-12)
 
 ### Details v8.0.5
