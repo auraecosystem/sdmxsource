@@ -1,5 +1,33 @@
 # Changelog
 
+## sdmxsource.net v8.1.3 (2021-04-28)
+
+### Details v8.1.3
+
+1. 
+
+
+### Tickets v8.1.3
+
+The following new features added:
+
+- SDMXRI-1582: Regex validation of Party/Id (OECD,PULL_REQUEST)
+- SDMXRI-1533: Deployment of MAWS.NET: authDB connection string configuration (.net) (PUBLIC_2020,QTM10-2019.0281)
+- SDMXRI-1522: Allowed Constraints filter data query (OECD,PULL_REQUEST,QTM9-2019.0281)
+- SDMXRI-1494: CsvDataReaderEngine additional exception handling (OECD,PULL_REQUEST)
+- SDMXRI-1336: Point in Time support (OECD,PULL_REQUEST,QTM10-2019.0281)
+
+
+The following bugs have been corrected:
+
+- SDMXRI-1553: Values of attributes at group attachment level not written in series node in sdmx-json
+- SDMXRI-1588: Json writer dataflow without time dimension has a bug in a flat format
+- SDMXRI-1566: Fix writing of NULLs in JSON data message when primary measure is not string-type
+- SDMXRI-1519: SdmxSource data reader doesn't support dataflow without time dimension when format is "generic xml" or "csv"
+- SDMXRI-1504: AvailableConstraintQuery to use DateFrom, DateTo
+- SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
+
+
 ## sdmxsource.net v8.1.2 (2021-01-08)
 
 ### Details v8.1.2
