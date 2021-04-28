@@ -6,15 +6,10 @@
 
 1. Added Regex validation of Party/Id.
 1. Set & modify the AUTHDB connection settings without having to editing any configuration file.
-1. Allow the result of a data query for a specific dataflow to be filtered using the allowed content constraints that are attached either for this dataflow or DSD.
-1. Modify the exception handling for CsvDataReaderEngine.
-1. Implement support for Point in Time.
 1. Fix a bug where values of attributes at group attachment level not written in series node in sdmx-json.
 1. Fix a bug for Json writer dataflow without time dimension has a bug in a flat format.
 1. Fix writing of NULLs in JSON data message when primary measure is not string-type.
-1. Fix no support for dataflow without time dimension when format is "generic xml" or "csv".
-1. Fix a bug where the startPeriod, endPeriod filters of a data query were not used, hence the range http header was showing bad data count.
-1. Fix a bug where SDMX-JSON data writers didn't allow the usage of non-number observation values.
+
 ### Tickets v8.1.3
 
 
@@ -22,9 +17,6 @@ The following new features added:
 
 - SDMXRI-1582: Regex validation of Party/Id (OECD,PULL_REQUEST)
 - SDMXRI-1533: Deployment of MAWS.NET: authDB connection string configuration (.net) (PUBLIC_2020,QTM10-2019.0281)
-- SDMXRI-1522: Allowed Constraints filter data query (OECD,PULL_REQUEST,QTM9-2019.0281)
-- SDMXRI-1494: CsvDataReaderEngine additional exception handling (OECD,PULL_REQUEST)
-- SDMXRI-1336: Point in Time support (OECD,PULL_REQUEST,QTM10-2019.0281)
 
 
 The following bugs have been corrected:
@@ -32,9 +24,7 @@ The following bugs have been corrected:
 - SDMXRI-1553: Values of attributes at group attachment level not written in series node in sdmx-json
 - SDMXRI-1588: Json writer dataflow without time dimension has a bug in a flat format
 - SDMXRI-1566: Fix writing of NULLs in JSON data message when primary measure is not string-type
-- SDMXRI-1519: SdmxSource data reader doesn't support dataflow without time dimension when format is "generic xml" or "csv"
-- SDMXRI-1504: AvailableConstraintQuery to use DateFrom, DateTo
-- SDMXRI-1443: Support of observation values with string data type at SDMX-JSON data writers
+
 
 
 ## sdmxsource.net v8.1.2 (2021-01-08)
