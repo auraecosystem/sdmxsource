@@ -26,6 +26,7 @@ using System;
 using System.Globalization;
 using System.Net;
 using System.Net.Mime;
+using System.Threading;
 
 namespace Org.Sdmxsource.Util
 {
@@ -36,19 +37,15 @@ namespace Org.Sdmxsource.Util
     /// <seealso cref="T:System.IDisposable" />
     public class HeaderScope : IDisposable
     {
-        [ThreadStatic]
-        private static int _numberOfStructureRecords;
+        private static AsyncLocal<int> _numberOfStructureRecords = new AsyncLocal<int>();
 
-        [ThreadStatic]
-        private static Tuple<long?, long?> _range;
+        private static AsyncLocal<Tuple<long?, long?>> _range = new AsyncLocal<Tuple<long?, long?>>();
 
-        [ThreadStatic]
-        private static bool _isPit;
+        private static AsyncLocal<bool> _isPit = new AsyncLocal<bool>();
 
-        [ThreadStatic]
-        private static DateTime _dataLastUpdate;
+        private static AsyncLocal<DateTime> _dataLastUpdate = new AsyncLocal<DateTime>();
 
-        [ThreadStatic] private static bool _writeUrn;
+        private static AsyncLocal<bool> _writeUrn = new AsyncLocal<bool>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderScope" /> class.
@@ -60,13 +57,13 @@ namespace Org.Sdmxsource.Util
             var header = headerCollection[HttpRequestHeader.Range];
             if (header != null)
             {
-                _range = ParseHeaderString(header);
+                _range.Value = ParseHeaderString(header);
             }
 
             var releaseHeader = headerCollection["X-Release"];
-            _isPit = !string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase);
+            _isPit.Value = !string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase);
 
-            _writeUrn = writeUrn;
+            _writeUrn.Value = writeUrn;
         }
 
 
@@ -78,8 +75,8 @@ namespace Org.Sdmxsource.Util
         /// </value>
         public static bool WriteUrn
         {
-            get => _writeUrn;
-            set => _writeUrn = value;
+            get => _writeUrn.Value;
+            set => _writeUrn.Value = value;
         }
 
         /// <summary>
@@ -90,8 +87,8 @@ namespace Org.Sdmxsource.Util
         /// </value>
         public static int NumberOfStructureRecords
         {
-            get => _numberOfStructureRecords;
-            set => _numberOfStructureRecords = value;
+            get => _numberOfStructureRecords.Value;
+            set => _numberOfStructureRecords.Value = value;
         }
 
         /// <summary>
@@ -100,13 +97,13 @@ namespace Org.Sdmxsource.Util
         /// <value>
         /// The range.
         /// </value>
-        public static Tuple<long?, long?> Range => _range;
+        public static Tuple<long?, long?> Range => _range.Value;
 
         /// <summary>Gets or sets a value indicating whether it is a point in time query.</summary>
         /// <value>
         ///   <c>true</c> if [point in time]; otherwise, <c>false</c>.
         /// </value>
-        public static bool IsPit => _isPit;
+        public static bool IsPit => _isPit.Value;
 
         /// <summary>
         /// Gets or sets the data last update.
@@ -116,8 +113,8 @@ namespace Org.Sdmxsource.Util
         /// </value>
         public static DateTime DataLastUpdate
         {
-            get { return _dataLastUpdate; }
-            set { _dataLastUpdate = value; }
+            get { return _dataLastUpdate.Value; }
+            set { _dataLastUpdate.Value = value; }
         }
 
         /// <summary>
@@ -196,7 +193,7 @@ namespace Org.Sdmxsource.Util
         {
             if (disposing)
             {
-                _range = null;
+                _range.Value = null;
             }
         }
     }
