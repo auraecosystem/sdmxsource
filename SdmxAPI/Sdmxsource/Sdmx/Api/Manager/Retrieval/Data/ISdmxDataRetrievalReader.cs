@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISdmxDataRetrievalReader.cs" company="EUROSTAT">
 //   Date Created : 2013-04-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Threading.Tasks;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -37,5 +40,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
         /// <param name="dataQuery">The data query.</param>
         /// <returns>The data reader engine</returns>
         IDataReaderEngine GetData(IDataQuery dataQuery);
+
+        /// <summary>
+        ///     Queries for data and returns a DataReaderEngine to read the data asynchronous
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <returns>The data reader engine</returns>
+        Task<IDataReaderEngine> GetDataAsync(IDataQuery dataQuery);
     }
 }

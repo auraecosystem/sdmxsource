@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IAdvancedSdmxDataRetrievalWithWriter.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Threading.Tasks;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
     #region Using directives
@@ -44,5 +47,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
         /// <param name="dataQuery">The data query</param>
         /// <param name="dataWriter">The data writer</param>
         void GetData(IComplexDataQuery dataQuery, IDataWriterEngine dataWriter);
+        
+        /// <summary>
+        ///     get data asynchronous
+        /// </summary>
+        /// <param name="dataQuery">The data query</param>
+        /// <param name="dataWriter">The data writer</param>
+        Task GetDataAsync(IComplexDataQuery dataQuery, IDataWriterEngine dataWriter);
     }
 }

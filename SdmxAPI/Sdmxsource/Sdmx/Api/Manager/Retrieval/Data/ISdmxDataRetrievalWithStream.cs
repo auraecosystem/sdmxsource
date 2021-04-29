@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ISdmxDataRetrievalWithStream.cs" company="EUROSTAT">
 //   Date Created : 2013-04-03
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Threading.Tasks;
+
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
     using System.IO;
@@ -41,5 +44,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
         /// <param name="responseFormat">The response format.</param>
         /// <param name="outputStream">The output stream.</param>
         void GetData(IDataQuery dataQuery, IDataFormat responseFormat, Stream outputStream);
+
+        /// <summary>
+        ///     Gets the data asynchronous.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="responseFormat">The response format.</param>
+        /// <param name="outputStream">The output stream.</param>
+        Task GetDataAsync(IDataQuery dataQuery, IDataFormat responseFormat, Stream outputStream);
     }
 }
