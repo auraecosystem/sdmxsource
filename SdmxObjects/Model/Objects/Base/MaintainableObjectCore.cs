@@ -447,6 +447,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             set
             {
                 this._agencyId = value;
+
+                this.ValidateAgencyId();
             }
         }
 
@@ -491,6 +493,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             set
             {
                 this._endDate = value;
+
+                this.ValidateStartAndEndDates();
             }
         }
 
@@ -572,6 +576,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             set
             {
                 this._startDate = value;
+
+                this.ValidateStartAndEndDates();
             }
         }
 
@@ -762,6 +768,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///     The validate start and end dates
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        protected internal virtual void ValidateStartAndEndDates()
+        {
+            if (this.EndDate != null && this._startDate != null)
+            {
+                if (this._startDate.IsLater(this.EndDate))
+                {
+                    throw new SdmxSemmanticException(ExceptionCode.EndDateBeforeStartDate);
+                }
+            }
+        }
+
+        /// <summary>
         ///     The validate other attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
@@ -778,13 +799,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(ExceptionCode.StructureInvalidVersion, this._version);
             }
 
-            if (this.EndDate != null && this._startDate != null)
-            {
-                if (this._startDate.IsLater(this.EndDate))
-                {
-                    throw new SdmxSemmanticException(ExceptionCode.EndDateBeforeStartDate);
-                }
-            }
+            this.ValidateStartAndEndDates();
 
             if (this._isExternalReference == null)
             {
