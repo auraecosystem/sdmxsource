@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SampleDataRetrieval.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace GuideTests.SdmxWebService
 {
+    using System.Threading.Tasks;
     using Chapter3WritingData;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -41,5 +42,11 @@ namespace GuideTests.SdmxWebService
 			SampleDataWriter writer = new SampleDataWriter();
 			writer.WriteSampleData(dataQuery.DataStructure, dataQuery.Dataflow, writerEngine);
 		}
-	}
+
+        public async Task GetDataAsync(IDataQuery dataQuery, IDataWriterEngine dataWriter)
+        {
+            // TODO: implement method
+            await Task.Run(() => { });
+        }
+    }
 }
