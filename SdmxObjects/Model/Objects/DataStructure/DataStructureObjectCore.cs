@@ -83,6 +83,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private bool _frequencyDimensionChecked = false;
 
         /// <summary>
+        ///     Value storage for <see cref="TimeDimension"/>
+        /// </summary>
+        private IDimension _timeDimension;
+
+        /// <summary>
+        ///     Check flag for the <see cref="TimeDimension"/>, 
+        ///     so that the check is not executed more than once even when there is no <see cref="_timeDimension"/>.
+        /// </summary>
+        private bool _timeDimensionChecked = false;
+
+        /// <summary>
         ///     The _groups.
         /// </summary>
         private readonly IList<IGroup> _groups;
@@ -649,15 +660,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                foreach (IDimension currentDimension in this.GetDimensions())
+                if (_timeDimension == null && !_timeDimensionChecked)
                 {
-                    if (currentDimension.TimeDimension)
+                    foreach (IDimension currentDimension in this.GetDimensions())
                     {
-                        return currentDimension;
+                        if (currentDimension.TimeDimension)
+                        {
+                            _timeDimension = currentDimension;
+                            break;
+                        }
                     }
+                    _timeDimensionChecked = true;
                 }
-
-                return null;
+                return _timeDimension;
             }
         }
 
