@@ -72,6 +72,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly IDimensionList _dimensionList;
 
         /// <summary>
+        ///     Value storage for <see cref="FrequencyDimension"/>
+        /// </summary>
+        private IDimension _frequencyDimension;
+
+        /// <summary>
         ///     The _groups.
         /// </summary>
         private readonly IList<IGroup> _groups;
@@ -544,15 +549,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                foreach (IDimension currentDimension in this.GetDimensions())
+                if (_frequencyDimension == null)
                 {
-                    if (currentDimension.FrequencyDimension)
+                    foreach (IDimension currentDimension in this.GetDimensions())
                     {
-                        return currentDimension;
+                        if (currentDimension.FrequencyDimension)
+                        {
+                            _frequencyDimension = currentDimension;
+                            break;
+                        }
                     }
                 }
-
-                return null;
+                return _frequencyDimension;
             }
         }
 
