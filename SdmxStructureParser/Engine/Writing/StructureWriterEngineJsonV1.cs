@@ -1227,12 +1227,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
             if (timeRange.StartDate != null)
             {
-                WriteTimePeriodRange(timeRange.Range ? "startPeriod" : "beforePeriod", timeRange.StartDate, timeRange.StartInclusive);
+                WriteTimePeriodRange(timeRange.Range ? "startPeriod" : "afterPeriod", timeRange.StartDate, timeRange.StartInclusive);
             }
 
             if (timeRange.EndDate != null)
             {
-                WriteTimePeriodRange(timeRange.Range ? "endPeriod" : "afterPeriod", timeRange.EndDate, timeRange.EndInclusive);
+                WriteTimePeriodRange(timeRange.Range ? "endPeriod" : "beforePeriod", timeRange.EndDate, timeRange.EndInclusive);
             }
 
             _jsonGenerator.WriteEndObject();

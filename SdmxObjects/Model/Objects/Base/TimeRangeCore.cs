@@ -124,14 +124,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._isRange = false;
 
                 // FUNC 2.1 ObservationalTimePeriodType - does this work?
-                this._endDate = new SdmxDateCore(type.AfterPeriod.TypedValue.ToString());
+                this._startDate = new SdmxDateCore(type.AfterPeriod.TypedValue.ToString());
                 this._isEndInclusive = type.AfterPeriod.isInclusive;
             }
 
             if (type.BeforePeriod != null)
             {
                 this._isRange = false;
-                this._startDate = new SdmxDateCore(type.BeforePeriod.TypedValue.ToString());
+                this._endDate = new SdmxDateCore(type.BeforePeriod.TypedValue.ToString());
                 this._isStartInclusive = type.BeforePeriod.isInclusive;
             }
 
