@@ -72,6 +72,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly IDimensionList _dimensionList;
 
         /// <summary>
+        ///     Value storage for <see cref="FrequencyDimension"/>
+        /// </summary>
+        private IDimension _frequencyDimension;
+
+        /// <summary>
+        ///     Check flag for the <see cref="FrequencyDimension"/>, 
+        ///     so that the check is not executed more than once even when there is no <see cref="_frequencyDimension"/>.
+        /// </summary>
+        private bool _frequencyDimensionChecked = false;
+
+        /// <summary>
+        ///     Value storage for <see cref="TimeDimension"/>
+        /// </summary>
+        private IDimension _timeDimension;
+
+        /// <summary>
+        ///     Check flag for the <see cref="TimeDimension"/>, 
+        ///     so that the check is not executed more than once even when there is no <see cref="_timeDimension"/>.
+        /// </summary>
+        private bool _timeDimensionChecked = false;
+
+        /// <summary>
         ///     The _groups.
         /// </summary>
         private readonly IList<IGroup> _groups;
@@ -544,15 +566,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                foreach (IDimension currentDimension in this.GetDimensions())
+                if (_frequencyDimension == null && !_frequencyDimensionChecked)
                 {
-                    if (currentDimension.FrequencyDimension)
+                    foreach (IDimension currentDimension in this.GetDimensions())
                     {
-                        return currentDimension;
+                        if (currentDimension.FrequencyDimension)
+                        {
+                            _frequencyDimension = currentDimension;
+                            break;
+                        }
                     }
+                    _frequencyDimensionChecked = true;
                 }
-
-                return null;
+                return _frequencyDimension;
             }
         }
 
@@ -634,15 +660,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                foreach (IDimension currentDimension in this.GetDimensions())
+                if (_timeDimension == null && !_timeDimensionChecked)
                 {
-                    if (currentDimension.TimeDimension)
+                    foreach (IDimension currentDimension in this.GetDimensions())
                     {
-                        return currentDimension;
+                        if (currentDimension.TimeDimension)
+                        {
+                            _timeDimension = currentDimension;
+                            break;
+                        }
                     }
+                    _timeDimensionChecked = true;
                 }
-
-                return null;
+                return _timeDimension;
             }
         }
 
@@ -1008,16 +1038,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns> The <see cref="bool" /> . </returns>
         public bool HasFrequencyDimension()
         {
-            foreach (IDimension currentDimension in
-                this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
-            {
-                if (currentDimension.FrequencyDimension)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return FrequencyDimension != null;
         }
 
         /// <summary>
