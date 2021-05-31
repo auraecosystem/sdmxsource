@@ -14,7 +14,6 @@
 The following new features added:
 
 - SDMXRI-1534: Treatments of afterPeriod and beforePeriod are mixed up in TimeRangeCore implementation (OECD,future-QTM)
-
 - SDMXRI-1643: Improve performance when getting the Frequency dimension from a DSD (OECD,future-QTM)
 - SDMXRI-1622: Make rest data retreival asynchronous  (OECD,future-QTM)
 
