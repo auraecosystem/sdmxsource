@@ -1,5 +1,27 @@
 # Changelog
 
+## sdmxsource.net v8.2.0 (2021-05-31)
+
+### Details v8.2.0
+
+1. Add asynchronous variant in data retrieval interfaces
+1. Improve performance by searching a Time Dimension and Frequency only once me DSD immutable object after profiling information shown by OECD
+1. Fix TimeRange after/before period mapping to start/end period
+1. Added validation for StartDate (i.e. valid from) of in maintainable files
+
+### Tickets v8.2.0
+
+The following new features added:
+
+- SDMXRI-1534: Treatments of afterPeriod and beforePeriod are mixed up in TimeRangeCore implementation (OECD,future-QTM)
+
+- SDMXRI-1643: Improve performance when getting the Frequency dimension from a DSD (OECD,future-QTM)
+- SDMXRI-1622: Make rest data retreival asynchronous  (OECD,future-QTM)
+
+The following bugs have been corrected:
+
+- SDMXRI-1644: StartDate of a MaintainableObjectCore instance can be changed to invalid value
+
 ## sdmxsource.net v8.1.3 (2021-04-28)
 
 ### Details v8.1.3
@@ -12,20 +34,16 @@
 
 ### Tickets v8.1.3
 
-
 The following new features added:
 
 - SDMXRI-1582: Regex validation of Party/Id (OECD,PULL_REQUEST)
 - SDMXRI-1533: Deployment of MAWS.NET: authDB connection string configuration (.net) (PUBLIC_2020,QTM10-2019.0281)
-
 
 The following bugs have been corrected:
 
 - SDMXRI-1553: Values of attributes at group attachment level not written in series node in sdmx-json
 - SDMXRI-1588: Json writer dataflow without time dimension has a bug in a flat format
 - SDMXRI-1566: Fix writing of NULLs in JSON data message when primary measure is not string-type
-
-
 
 ## sdmxsource.net v8.1.2 (2021-01-08)
 
