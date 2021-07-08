@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v8.4.0 (2021-07-08)
+
+### Details v8.4.0
+
+#### Changes that affect backward compatibility (V8.4.0)
+
+1. NSIWS uses the 422 HTTP Status code for semantic errors instead of the 403.
+
+### Tickets v8.4.0
+
+The following new features added:
+
+- SDMXRI-1543: Incorrect HTTP status code returned for failing data queries (future-QTM)
+
 ## sdmxsource.net v8.2.0 (2021-05-31)
 
 ### Details v8.2.0
