@@ -61,7 +61,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private IStructureReference _structureReference;
 
-        private readonly ISet<string> _specificItems = new HashSet<string>(StringComparer.Ordinal);
+        /// <summary>
+        /// Property used for storing specific item filter
+        /// </summary>
+        protected readonly ISet<string> specificItemsHolder = new HashSet<string>(StringComparer.Ordinal);
+
+        /// <summary>
+        /// Get the type of structure the query is about (i.e. dataflow, codelist)
+        /// </summary>
+        protected SdmxStructureType structureTypeHolder;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.
@@ -219,8 +227,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <summary>
+        ///     Gets the structure references.
+        /// </summary>
+        public virtual ISet<IStructureReference> StructureReferences
+        {
+            get
+            {
+                return new HashSet<IStructureReference> { this._structureReference };
+            }
+        }
+
         /// <inheritdoc />
-        public ISet<string> SpecificItems => this._specificItems;
+        public ISet<string> SpecificItems => this.specificItemsHolder;
+
+        /// <summary>
+        /// Get the type of structure the query is about (i.e. dataflow, codelist)
+        /// </summary>
+        public SdmxStructureType StructureType
+        {
+            get
+            {
+                return structureTypeHolder ?? StructureReference.MaintainableStructureEnumType;
+            }
+        }
 
         /// <summary>
         ///     The to string.
@@ -241,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="str">The structure.</param>
         /// <returns>the SDMX structure type</returns>
-        private static SdmxStructureType GetStructureType(string str)
+        protected static SdmxStructureType GetStructureType(string str)
         {
             if (str.Equals("structure", StringComparison.OrdinalIgnoreCase))
             {
@@ -287,14 +317,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="queryString">
         ///     The query string.
         /// </param>
-        private void ParserQueryString(string[] queryString)
+        protected virtual void ParserQueryString(string[] queryString)
         {
             if (queryString.Length < 1)
             {
                 throw new SdmxSemmanticException("Structure Query Expecting at least 1 parameter (structure type)");
             }
 
-            SdmxStructureType structureType = GetStructureType(queryString[0]);
+            structureTypeHolder = GetStructureType(queryString[0]);
             string agencyId = null;
             string id = null;
             string version = null;
@@ -317,11 +347,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 foreach (var filterValue in queryString[4].Split('+'))
                 {
-                    _specificItems.Add(filterValue);
+                    specificItemsHolder.Add(filterValue);
                 }
             }
 
-            this._structureReference = new StructureReferenceImpl(agencyId, id, version, structureType);
+            this._structureReference = new StructureReferenceImpl(agencyId, id, version, structureTypeHolder);
         }
     }
 }
