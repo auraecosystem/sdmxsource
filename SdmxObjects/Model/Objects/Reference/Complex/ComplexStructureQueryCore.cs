@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexStructureQueryCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
     #region Using directives
 
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
@@ -47,6 +47,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         ///     The structure ref.
         /// </summary>
         private readonly IComplexStructureReferenceObject _structuRef;
+
+        /// <summary>
+        ///     The structure references.
+        /// </summary>
+        private readonly ISet<IComplexStructureReferenceObject> _structuRefs;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComplexStructureQueryCore" /> class.
@@ -77,6 +82,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ComplexStructureQueryCore" /> class.
+        /// </summary>
+        /// <param name="structureRefs">The structure references.</param>
+        /// <param name="queryMetadata">The query metadata.</param>
+        public ComplexStructureQueryCore(
+            ISet<IComplexStructureReferenceObject> structureRefs,
+            IComplexStructureQueryMetadata queryMetadata)
+        {
+            if (structureRefs == null)
+            {
+                throw new SdmxSemmanticException("StructureRefernces cannot be null");
+            }
+
+            this._structuRefs = structureRefs;
+
+            if (queryMetadata == null)
+            {
+                throw new SdmxSemmanticException("StructureQueryMetadata cannot be null");
+            }
+
+            this._queryMetadata = queryMetadata;
+        }
+
+        /// <summary>
         ///     Gets the complex structure query metadata.
         /// </summary>
         public virtual IComplexStructureQueryMetadata StructureQueryMetadata
@@ -95,6 +124,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             get
             {
                 return this._structuRef;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the complex structure references object.
+        /// </summary>
+        public virtual ISet<IComplexStructureReferenceObject> StructureReferences
+        {
+            get
+            {
+                return this._structuRefs;
             }
         }
     }

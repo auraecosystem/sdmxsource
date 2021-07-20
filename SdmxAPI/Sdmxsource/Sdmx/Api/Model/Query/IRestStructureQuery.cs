@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     #region Using directives
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
@@ -48,7 +49,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// </summary>
         IStructureReference StructureReference { get; }
 
+        /// <summary>
+        ///     Gets a set of structure references, which defines the agency, id, version and structure type for every structure being
+        ///     queried
+        /// </summary>
+        ISet<IStructureReference> StructureReferences { get; }
+
         /// <summary>Property used for storing specific item filter</summary>
         ISet<string> SpecificItems { get; }
+
+        /// <summary>
+        /// Get the type of structure the query is about (i.e. dataflow, codelist)
+        /// </summary>
+        SdmxStructureType StructureType { get; }
     }
 }

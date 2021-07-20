@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexStructureQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,6 +21,8 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
     /// <summary>
@@ -37,5 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         ///     Gets the query parameters used to identify the structure(s) begin queried for - this can not be null
         /// </summary>
         IComplexStructureReferenceObject StructureReference { get; }
+
+        /// <summary>
+        ///     Gets the query parameters used to identify the structure(s) begin queried for - this can not be null
+        /// </summary>
+        ISet<IComplexStructureReferenceObject> StructureReferences { get; }
     }
 }
