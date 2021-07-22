@@ -154,6 +154,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     query[3] = "latest";
                 }
+                else if (query[3].Equals("+"))
+                {
+                    query[3] = "latest+stable";
+                }
             }
         }
 
@@ -205,7 +209,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     foreach (string version in versions)
                     {
-                        var versionVal = version.Equals("latest", StringComparison.OrdinalIgnoreCase) ? null : version;
+                        string versionVal = version;
+                        if (version.Equals("latest", StringComparison.OrdinalIgnoreCase) ||
+                            version.Equals("latest+stable", StringComparison.OrdinalIgnoreCase))
+                        {
+                            versionVal = null;
+                        }
                         this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
                     }
                 }
