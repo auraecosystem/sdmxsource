@@ -249,11 +249,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 string[] versionConstraints = querystring[3].Split('+');
                 foreach (string versionConstraint in versionConstraints)
                 {
-                    if ("latest".Equals(versionConstraint, StringComparison.OrdinalIgnoreCase))
+                    if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType, StringComparison.OrdinalIgnoreCase))
                     {
                         this._isReturnLatest = true;
                     }
-                    else if ("stable".Equals(versionConstraint, StringComparison.OrdinalIgnoreCase))
+                    else if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Stable).VersionType, StringComparison.OrdinalIgnoreCase))
                     {
                         this._isReturnStable = true;
                     }
