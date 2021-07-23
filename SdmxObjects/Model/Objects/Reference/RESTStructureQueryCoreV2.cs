@@ -48,6 +48,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     {
         private ISet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();
 
+        private readonly string _latestLiteral = ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType;
+
+        private readonly string _latestStableLiteral = string.Join("+", 
+            ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType,
+            ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Stable).VersionType);
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.
         /// </summary>
@@ -126,7 +132,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 string line = "ref: " + structureReference + "-detail:" + StructureQueryMetadata.StructureQueryDetail
                    + "-references:" + structureReference + "-specific"
                    + StructureQueryMetadata.SpecificStructureReference + "latest"
-                   + StructureQueryMetadata.IsReturnLatest;
+                   + StructureQueryMetadata.IsReturnLatest + "stable"
+                   + StructureQueryMetadata.IsReturnStable;
                 sb.AppendLine(line);
             }
             return sb.ToString();
@@ -152,7 +159,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 if (query[3].Equals("~"))
                 {
-                    query[3] = "latest";
+                    query[3] = _latestLiteral;
+                }
+                else if (query[3].Equals("+"))
+                {
+                    query[3] = _latestStableLiteral;
                 }
             }
         }
@@ -205,7 +216,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     foreach (string version in versions)
                     {
-                        var versionVal = version.Equals("latest", StringComparison.OrdinalIgnoreCase) ? null : version;
+                        string versionVal = version;
+                        if (version.Equals(_latestLiteral, StringComparison.OrdinalIgnoreCase) ||
+                            version.Equals(_latestStableLiteral, StringComparison.OrdinalIgnoreCase))
+                        {
+                            versionVal = null;
+                        }
                         this._structureReferences.Add(new StructureReferenceImpl(agencyId, id, versionVal, structureTypeHolder));
                     }
                 }

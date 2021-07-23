@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexVersionReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -41,6 +41,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         ///     The return latest.
         /// </summary>
         private readonly TertiaryBool _returnLatest = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+
+        /// <summary>
+        ///     The return latest.
+        /// </summary>
+        private readonly TertiaryBool _returnStable = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
         /// <summary>
         ///     The valid from.
@@ -89,6 +94,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         }
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="ComplexVersionReferenceCore" /> class.
+        /// </summary>
+        /// <param name="returnLatest">
+        ///     The return latest.
+        /// </param>
+        /// <param name="returnStable">
+        ///     The return stable.
+        /// </param>
+        /// <param name="version">
+        ///     The version.
+        /// </param>
+        /// <param name="validFrom">
+        ///     The valid from.
+        /// </param>
+        /// <param name="validTo">
+        ///     The valid to.
+        /// </param>
+        public ComplexVersionReferenceCore(
+            TertiaryBool returnLatest,
+            TertiaryBool returnStable,
+            string version,
+            ITimeRange validFrom,
+            ITimeRange validTo)
+            : this(returnLatest, version, validFrom, validTo)
+        {
+            if (returnStable != null)
+            {
+                this._returnStable = returnStable;
+            }
+        }
+
+        /// <summary>
         ///     Gets the is return latest.
         /// </summary>
         public virtual TertiaryBool IsReturnLatest
@@ -96,6 +133,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             get
             {
                 return this._returnLatest;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the is return stable.
+        /// </summary>
+        public virtual TertiaryBool IsReturnStable
+        {
+            get
+            {
+                return this._returnStable;
             }
         }
 

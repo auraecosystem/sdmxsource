@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexVersionReference.cs" company="EUROSTAT">
 //   Date Created : 2013-03-04
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -38,6 +38,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         ///     to dates before the start date. If the end date is populated then it refers to dates after the end date.
         /// </summary>
         TertiaryBool IsReturnLatest { get; }
+
+        /// <summary>
+        ///     Gets whether is return stable or not
+        /// </summary>
+        TertiaryBool IsReturnStable { get; }
 
         /// <summary>
         ///     Gets the version that is being reference, this can be null

@@ -46,6 +46,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private bool _isReturnLatest;
 
         /// <summary>
+        ///     Flag to return stable version
+        /// </summary>
+        private bool _isReturnStable;
+
+        /// <summary>
         ///     The specific structure reference
         /// </summary>
         private SdmxStructureType _specificStructureReference;
@@ -130,6 +135,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             get
             {
                 return this._isReturnLatest;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether this is a query for all of the stable versions of the given artefacts
+        /// </summary>
+        public bool IsReturnStable
+        {
+            get
+            {
+                return this._isReturnStable;
             }
         }
 
@@ -230,9 +246,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (querystring.Length >= 4)
             {
-                if ("latest".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
+                string[] versionConstraints = querystring[3].Split('+');
+                foreach (string versionConstraint in versionConstraints)
                 {
-                    this._isReturnLatest = true;
+                    if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Latest).VersionType, StringComparison.OrdinalIgnoreCase))
+                    {
+                        this._isReturnLatest = true;
+                    }
+                    else if (versionConstraint.Equals(ArtefactVersionQueryType.GetFromEnum(ArtefactVersionQueryEnumType.Stable).VersionType, StringComparison.OrdinalIgnoreCase))
+                    {
+                        this._isReturnStable = true;
+                    }
                 }
             }
             else

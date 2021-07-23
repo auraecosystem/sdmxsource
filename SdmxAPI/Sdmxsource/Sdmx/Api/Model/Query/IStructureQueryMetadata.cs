@@ -37,6 +37,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         bool IsReturnLatest { get; }
 
         /// <summary>
+        ///     Gets a value indicating whether this is a query for all of the stable versions of the given artefacts
+        /// </summary>
+        bool IsReturnStable { get; }
+
+        /// <summary>
         ///     Gets the specific structure reference if STRUCTURE_REFERENCE_DETAIL == SPECIFIC, otherwise null
         /// </summary>
         SdmxStructureType SpecificStructureReference { get; }
