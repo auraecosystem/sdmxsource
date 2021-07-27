@@ -195,25 +195,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.JsonGenerator.WriteArrayFieldStart("series");
 
-            // All dimension and group attributes (not depending on dimension at observation) are reported at series level
-            foreach (var dimension in this.DataStructureDefinition.Attributes.Where(a =>
-                (a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
-                 a.AttachmentLevel == AttributeAttachmentLevel.Group) &&
-                !a.DimensionReferences.Contains(this.DimensionAtObservation))
-            )
-            {
-                var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
-                    a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
-                    a.AttachmentLevel == AttributeAttachmentLevel.Group);
+            var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                a.AttachmentLevel == AttributeAttachmentLevel.Group).ToList();
 
-                foreach (var attributeSuperObject in seriesAttributes)
+            foreach (var attribute in this.DataStructureDefinition.Attributes.Where(a =>
+                a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup || a.AttachmentLevel == AttributeAttachmentLevel.Group))
+            {
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(this.DimensionAtObservation))
                 {
-                    if (attributeSuperObject.Id.Equals(dimension.Id))
+                    continue;
+                }
+
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
+                {
+                    var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+
+                    if (group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
                     {
-                        this.WriteComponent(attributeSuperObject, -1);
-                        break;
+                        continue;
                     }
                 }
+
+                this.WriteComponent(seriesAttributes.First(x => x.Id.Equals(attribute.Id)), -1);
             }
 
             this.JsonGenerator.WriteEndArray();
@@ -437,24 +441,40 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
                     a.AttachmentLevel == AttributeAttachmentLevel.Group);
 
-                foreach (var sBean in seriesAttributes)
-                {
-                    var id = sBean.Id;
+                var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
 
-                    // If this is Time Series query against the Series Key.
-                    var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+                foreach (var attribute in seriesAttributes)
+                {
+                    if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && attribute.DimensionReferences.Contains(this.DimensionAtObservation))
+                    {
+                        continue;
+                    }
+
+                    if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
+                    {
+                        var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+
+                        if (group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
+                        {
+                            continue;
+                        }
+                    }
+
                     string value = null;
 
+                    // If this is Time Series query against the Series Key.
                     if (timeSeries)
                     {
-                        if (obs.SeriesKey.GetAttribute(id) != null)
+                        var seriesAttribute = obs.SeriesKey.GetAttribute(attribute.Id);
+
+                        if (seriesAttribute != null)
                         {
-                            value = obs.SeriesKey.GetAttribute(id).Code;
+                            value = seriesAttribute.Code;
                         }
-                        else if (sBean.AttachmentLevel == AttributeAttachmentLevel.Group)
+                        else
                         {
                             // If group attribute check if there has been value provided in a group-typed keyable
-                            var attributeValue = GetGroupAttributeValue(id, obs.SeriesKey.Key);
+                            var attributeValue = GetGroupAttributeValue(attribute.Id, obs.SeriesKey.Key, obs.ObsTime, false);
 
                             if (!string.IsNullOrEmpty(attributeValue))
                             {
@@ -462,9 +482,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                             }
                         }
                     }
-                    else if (obs.GetAttribute(id) != null)
+                    else
                     {
-                        value = obs.GetAttribute(id).Code;
+                        var obsAttribute = obs.GetAttribute(attribute.Id);
+
+                        if (obsAttribute != null)
+                        {
+                            value = obs.GetAttribute(attribute.Id).Code;
+                        }
                     }
 
                     if (value == null)
@@ -473,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     }
                     else
                     {
-                        var reportedIndex = this.GetReportedIndex(id, value);
+                        var reportedIndex = this.GetReportedIndex(attribute.Id, value);
                         this.JsonGenerator.WriteNumber(reportedIndex);
                     }
                 }
@@ -511,10 +536,47 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             // Write the attribute values.
             IList<int?> obsAttrs = new List<int?>();
 
+            var seriesAttributes = this.CurrentDsdSuperObject.Attributes.Where(a =>
+                a.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup ||
+                a.AttachmentLevel == AttributeAttachmentLevel.Group);
+
+            var timeSeries = this.DimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
+
+            foreach (var attribute in seriesAttributes)
+            {
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup && !attribute.DimensionReferences.Contains(this.DimensionAtObservation))
+                {
+                    continue;
+                }
+
+                if (attribute.AttachmentLevel == AttributeAttachmentLevel.Group)
+                {
+                    var group = this.CurrentDsdSuperObject.Groups.First(x => x.Id.Equals(attribute.AttachmentGroup));
+
+                    if (!group.Dimensions.Any(x => x.Id.Equals(this.DimensionAtObservation)))
+                    {
+                        continue;
+                    }
+                }
+
+                var kv = obs.GetAttribute(attribute.Id) ?? obs.SeriesKey.GetAttribute(attribute.Id);
+                var attrValue = kv?.Code ?? GetGroupAttributeValue(attribute.Id, obs.SeriesKey.Key, obs.ObsTime, false);
+
+                if (attrValue == null)
+                {
+                    obsAttrs.Add(null);
+                }
+                else
+                {
+                    var index = this.GetReportedIndex(attribute.Id, attrValue);
+                    obsAttrs.Add(index);
+                }
+            }
+
             foreach (var attr in this.CurrentDsdSuperObject.ObservationAttributes)
             {
                 var kv = obs.GetAttribute(attr.Id) ?? obs.SeriesKey.GetAttribute(attr.Id);
-                var attrValue = (kv != null) ? kv.Code : null;
+                var attrValue = kv?.Code;
 
                 if (attrValue == null)
                 {

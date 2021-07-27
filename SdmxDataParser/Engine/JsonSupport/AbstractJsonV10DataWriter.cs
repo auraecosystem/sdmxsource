@@ -524,8 +524,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         /// <param name="attributeConcept">The component id of the attribute</param>
         /// <param name="seriesKey">The series key</param>
+        /// <param name="obsTime">The obs time</param>
         /// <returns></returns>
-        protected string GetGroupAttributeValue(string attributeConcept, IList<IKeyValue> seriesKey)
+        protected string GetGroupAttributeValue(string attributeConcept, IList<IKeyValue> seriesKey, string obsTime, bool isFlat)
         {
             if (!_groupAttributeValues.TryGetValue(attributeConcept, out var attributeValuesDict))
             {
@@ -534,10 +535,53 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var (attributeValue, attributeKey) in attributeValuesDict.Values)
             {
-                if (attributeKey.Count == seriesKey.Count(sk => attributeKey.FirstOrDefault(ak => ak.Concept.Equals(sk.Concept) && ak.Code.Equals(sk.Code)) != null))
+                var seriesKeyCount = 0;
+                foreach (var sk in seriesKey)
+                {
+                    foreach (var ak in attributeKey)
+                    {
+                        if (ak.Concept.Equals(sk.Concept))
+                        {
+                            if (ak.Concept.Equals(DimensionObject.TimeDimensionFixedId))
+                            {
+                                if (ak.Code.Equals(obsTime))
+                                {
+                                    seriesKeyCount++;
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                if (ak.Code.Equals(sk.Code))
+                                {
+                                    seriesKeyCount++;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (attributeKey.Count == seriesKeyCount)
                 {
                     return attributeValue;
                 }
+
+                if (isFlat)
+                {
+                    var timePeriodKeyValue = attributeKey.FirstOrDefault(x => x.Concept.Equals(DimensionObject.TimeDimensionFixedId));
+
+                    if (timePeriodKeyValue == null)
+                    {
+                        continue;
+                    }
+
+                    if (attributeKey.Count - 1 == seriesKeyCount && timePeriodKeyValue.Code.Equals(obsTime, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return attributeValue;
+                    }
+                }
+
             }
 
             return null;
