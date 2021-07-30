@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 var attrValue = kv != null ? 
                                         kv.Code : 
                                         attr.AttachmentLevel == AttributeAttachmentLevel.Group ? 
-                                            GetGroupAttributeValue(attr.Id, obs.SeriesKey.Key) : 
+                                            GetGroupAttributeValue(attr.Id, obs.SeriesKey.Key, obs.ObsTime, true) : 
                                             null;
 
                 if (attrValue == null)

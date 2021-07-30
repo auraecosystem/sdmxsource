@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using log4net;
 
@@ -976,6 +977,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             foreach (IAttributeObject att in this.DimensionGroupAttributes)
             {
                 if (att.DimensionReferences.Contains(crossSectionalConcept))
+                {
+                    returnList.Add(att);
+                }
+            }
+
+            foreach (IAttributeObject att in this.GetAttribute(AttributeAttachmentLevel.Group))
+            {
+                var group = this.Groups.First(x => x.Id.Equals(att.AttachmentGroup));
+
+                if (group.DimensionRefs.Contains(crossSectionalConcept))
                 {
                     returnList.Add(att);
                 }
