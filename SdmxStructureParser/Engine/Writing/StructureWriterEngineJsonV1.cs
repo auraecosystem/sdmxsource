@@ -21,18 +21,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Util;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using System.Reflection;
+    using System.Text;
+
+    using log4net;
+
+    using Api.Model.Base;
+    using Api.Model.Data;
     using Api.Model.Objects.Codelist;
     using Api.Model.Objects.ConceptScheme;
+    using Api.Model.Objects.MetadataStructure;
     using Api.Model.Objects.Reference;
+    using Api.Model.Objects.Registry;
     using Builder.XmlSerialization.V21;
-    using log4net;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -41,21 +50,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text;
-
-    using Api.Model.Base;
-    using Api.Model.Data;
-    using Api.Model.Objects.MetadataStructure;
-    using Api.Model.Objects.Registry;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
@@ -267,6 +266,62 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 _jsonGenerator.WriteEndArray();
             }
 
+            if (sdmxObjects.StructureSets.Count > 0)
+            {
+                _log.Debug("{structureSets}");
+                _jsonGenerator.WriteArrayFieldStart("structureSets");
+
+                foreach (var structureSet in sdmxObjects.StructureSets)
+                {
+                    WriteStructureSet(structureSet);
+                }
+
+                _log.Debug("{/structureSets}");
+                _jsonGenerator.WriteEndArray();
+            }
+
+            if (sdmxObjects.MetadataStructures.Count > 0)
+            {
+                _log.Debug("{metadataStructures}");
+                _jsonGenerator.WriteArrayFieldStart("metadataStructures");
+
+                foreach (var metadataStructure in sdmxObjects.MetadataStructures)
+                {
+                    WriteMetadataStructure(metadataStructure);
+                }
+
+                _log.Debug("{/metadataStructures}");
+                _jsonGenerator.WriteEndArray();
+            }
+
+            if (sdmxObjects.Metadataflows.Count > 0)
+            {
+                _log.Debug("{metadataflows}");
+                _jsonGenerator.WriteArrayFieldStart("metadataflows");
+
+                foreach (var metadataflow in sdmxObjects.Metadataflows)
+                {
+                    WriteMetadataflow(metadataflow);
+                }
+
+                _log.Debug("{/metadataflows}");
+                _jsonGenerator.WriteEndArray();
+            }
+
+            if (sdmxObjects.ProvisionAgreements.Count > 0)
+            {
+                _log.Debug("{provisionAgreements}");
+                _jsonGenerator.WriteArrayFieldStart("provisionAgreements");
+
+                foreach (var provisionAgreement in sdmxObjects.ProvisionAgreements)
+                {
+                    WriteProvisionAgreement(provisionAgreement);
+                }
+
+                _log.Debug("{/provisionAgreements}");
+                _jsonGenerator.WriteEndArray();
+            }
+
             _log.Debug("{/data}");
 
             _jsonGenerator.WriteEndObject();
@@ -276,9 +331,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.Flush();
             _jsonGenerator.Close();
         }
-
-
-
 
         /// <summary>
         /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
@@ -604,6 +656,283 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
 
             _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a StructureSet
+        /// </summary>
+        /// <param name="structureSet"></param>
+        private void WriteStructureSet(IStructureSetObject structureSet)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(structureSet);
+
+            WriteMapList(structureSet.CategorySchemeMapList, "categorySchemeMaps", "categoryMaps");
+            WriteMapList(structureSet.CodelistMapList, "codelistMaps", "codeMaps");
+            WriteMapList(structureSet.ConceptSchemeMapList, "conceptSchemeMaps", "conceptMaps");
+            WriteMapList(structureSet.OrganisationSchemeMapList, "organisationSchemeMaps", "organisationMaps");
+            WriteMapList(structureSet.StructureMapList, "structureMaps", "componentMaps");
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a MetadataStructure
+        /// </summary>
+        /// <param name="metadataStructure"></param>
+        private void WriteMetadataStructure(IMetadataStructureDefinitionObject metadataStructure)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(metadataStructure);
+
+            _jsonGenerator.WriteObjectFieldStart("metadataStructureComponents");
+
+            WriteMetadataTargets(metadataStructure.MetadataTargets);
+            WriteReportStructures(metadataStructure.ReportStructures);
+
+            _jsonGenerator.WriteEndObject();
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a Metadataflow
+        /// </summary>
+        /// <param name="metadataflow"></param>
+        private void WriteMetadataflow(IMetadataFlow metadataflow)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(metadataflow);
+
+            if (metadataflow.MetadataStructureRef != null)
+            {
+                _jsonGenerator.WriteStringField("structure", metadataflow.MetadataStructureRef.TargetUrn.ToString());
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        /// <summary>
+        /// Write a ProvisionAgreement
+        /// </summary>
+        /// <param name="provisionAgreement"></param>
+        private void WriteProvisionAgreement(IProvisionAgreementObject provisionAgreement)
+        {
+            _jsonGenerator.WriteStartObject();
+
+            WriteIMaintainableObject(provisionAgreement);
+
+            if (provisionAgreement.DataproviderRef != null)
+            {
+                _jsonGenerator.WriteStringField("dataProvider", provisionAgreement.DataproviderRef.TargetUrn.ToString());
+            }
+
+            if (provisionAgreement.StructureUseage != null)
+            {
+                _jsonGenerator.WriteStringField("structureUsage", provisionAgreement.StructureUseage.TargetUrn.ToString());
+            }
+
+            _jsonGenerator.WriteEndObject();
+        }
+
+        private void WriteMetadataTargets(IList<IMetadataTarget> metadataTargetList)
+        {
+            if (!ObjectUtil.ValidCollection(metadataTargetList))
+            {
+                return;
+            }
+
+            _jsonGenerator.WriteArrayFieldStart("metadataTargets");
+
+            foreach (var metadataTarget in metadataTargetList)
+            {
+                _jsonGenerator.WriteStartObject();
+
+                WriteIdentifiableObject(metadataTarget);
+
+                if (ObjectUtil.ValidCollection(metadataTarget.IdentifiableTarget))
+                {
+                    _jsonGenerator.WriteArrayFieldStart("identifiableObjectTargets");
+
+                    foreach (var identifiableTarget in metadataTarget.IdentifiableTarget)
+                    {
+                        _jsonGenerator.WriteStartObject();
+
+                        WriteComponent(identifiableTarget);
+                        _jsonGenerator.WriteStringField("objectType", identifiableTarget.ReferencedStructureType.UrnClass);
+
+                        _jsonGenerator.WriteEndObject();
+                    }
+
+                    _jsonGenerator.WriteEndArray();
+                }
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndArray();
+        }
+
+        private void WriteReportStructures(IList<IReportStructure> reportStructureList)
+        {
+            if (!ObjectUtil.ValidCollection(reportStructureList))
+            {
+                return;
+            }
+
+            _jsonGenerator.WriteArrayFieldStart("reportStructures");
+
+            foreach (var reportStructure in reportStructureList)
+            {
+                _jsonGenerator.WriteStartObject();
+
+                WriteIdentifiableObject(reportStructure);
+                WriteMetadataAttributes(reportStructure.MetadataAttributes);
+                WriteTargetMetadatas(reportStructure.TargetMetadatas);
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndArray();
+        }
+
+        private void WriteTargetMetadatas(IList<string> reportStructureTargetMetadatas)
+        {
+            if (!ObjectUtil.ValidCollection(reportStructureTargetMetadatas))
+            {
+                return;
+            }
+
+            _jsonGenerator.WriteArrayFieldStart("metadataTargets");
+
+            foreach (var targetMetadata in reportStructureTargetMetadatas)
+            {
+                _jsonGenerator.WriteString(targetMetadata);
+            }
+
+            _jsonGenerator.WriteEndArray();
+        }
+
+        private void WriteMetadataAttributes(IList<IMetadataAttributeObject> metadataAttributeList)
+        {
+            if (!ObjectUtil.ValidCollection(metadataAttributeList))
+            {
+                return;
+            }
+
+            _jsonGenerator.WriteArrayFieldStart("metadataAttributes");
+
+            foreach (var metadataAttribute in metadataAttributeList)
+            {
+                _jsonGenerator.WriteStartObject();
+
+                WriteComponent(metadataAttribute);
+
+                if (metadataAttribute.MaxOccurs.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("maxOccurs", metadataAttribute.MaxOccurs.Value);
+                }
+
+                if (metadataAttribute.MinOccurs.HasValue)
+                {
+                    _jsonGenerator.WriteNumberField("minOccurs", metadataAttribute.MinOccurs.Value);
+                }
+
+                if (metadataAttribute.Presentational.IsSet())
+                {
+                    _jsonGenerator.WriteBooleanField("isPresentational", metadataAttribute.Presentational.IsTrue);
+                }
+
+                if (ObjectUtil.ValidCollection(metadataAttribute.MetadataAttributes))
+                {
+                    WriteMetadataAttributes(metadataAttribute.MetadataAttributes);
+                }
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndArray();
+        }
+
+        private void WriteMapList<T>(IList<T> mapObjectList, string mapListName, string itemListName) where T : ISchemeMapObject
+        {
+            if (!ObjectUtil.ValidCollection(mapObjectList))
+            {
+                return;
+            }
+
+            _jsonGenerator.WriteArrayFieldStart(mapListName);
+
+            foreach (var mapObject in mapObjectList)
+            {
+                _jsonGenerator.WriteStartObject();
+
+                WriteNameableObject(mapObject);
+                
+                _jsonGenerator.WriteStringField("source", mapObject.SourceRef.TargetUrn.AbsoluteUri);
+                _jsonGenerator.WriteStringField("target", mapObject.TargetRef.TargetUrn.AbsoluteUri);
+
+                if (mapObject is IItemSchemeMapObject itemSchemeMapObject && ObjectUtil.ValidCollection(itemSchemeMapObject.Items))
+                {
+                    _jsonGenerator.WriteArrayFieldStart(itemListName);
+
+                    foreach (var item in itemSchemeMapObject.Items)
+                    {
+                        _jsonGenerator.WriteStartObject();
+
+                        _jsonGenerator.WriteStringField("source", item.SourceId);
+                        _jsonGenerator.WriteStringField("target", item.TargetId);
+
+                        _jsonGenerator.WriteEndObject();
+                    }
+
+                    _jsonGenerator.WriteEndArray();
+                } 
+                else if (mapObject is ICategorySchemeMapObject categorySchemeMapObject && ObjectUtil.ValidCollection(categorySchemeMapObject.CategoryMaps))
+                {
+                    _jsonGenerator.WriteArrayFieldStart(itemListName);
+
+                    foreach (var item in categorySchemeMapObject.CategoryMaps)
+                    {
+                        for (int i = 0; i < item.SourceId.Count; i++)
+                        {
+                            _jsonGenerator.WriteStartObject();
+
+                            _jsonGenerator.WriteStringField("source", item.SourceId[i]);
+                            _jsonGenerator.WriteStringField("target", item.TargetId[i]);
+
+                            _jsonGenerator.WriteEndObject();
+                        }
+                    }
+
+                    _jsonGenerator.WriteEndArray();
+                }
+                else if (mapObject is IStructureMapObject structureMapObject && ObjectUtil.ValidCollection(structureMapObject.Components))
+                {
+                    _jsonGenerator.WriteBooleanField("isExtension", structureMapObject.Extension);
+
+                    _jsonGenerator.WriteArrayFieldStart(itemListName);
+
+                    foreach (var item in structureMapObject.Components)
+                    {
+                        _jsonGenerator.WriteStartObject();
+
+                        _jsonGenerator.WriteStringField("source", item.MapConceptRef);
+                        _jsonGenerator.WriteStringField("target", item.MapTargetConceptRef);
+
+                        _jsonGenerator.WriteEndObject();
+                    }
+
+                    _jsonGenerator.WriteEndArray();
+                }
+
+                _jsonGenerator.WriteEndObject();
+            }
+
+            _jsonGenerator.WriteEndArray();
         }
 
         private void WriteHierarchy(IHierarchy hierarchy)
@@ -975,7 +1304,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                     WriteConceptRoles(attribute.ConceptRoles);
                 }
 
-                _jsonGenerator.WriteStringField("conceptIdentity", component.ConceptRef.TargetUrn.ToString());
+                if (component.ConceptRef != null)
+                {
+                    _jsonGenerator.WriteStringField("conceptIdentity", component.ConceptRef.TargetUrn.ToString());
+                }
 
                 //todo: What about HasCodedRepresentation ??
                 WriteRepresentation("localRepresentation", component.Representation);

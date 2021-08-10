@@ -90,6 +90,9 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/TEST_ANN.xml")]
         [TestCase("tests/v21/264D_264_SALDI2_ATTRIBUTE_TEST.xml")]
         [TestCase("tests/v21/Structure/HierarchicalCodelists.xml")]
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v21/Structure/MetadataflowWithMSDv21-TEST.xml")]
+        [TestCase("tests/v21/Structure/test-pa.xml")]
         public void TestWriteJsonFormatV10(string file)
         {
             //0: Read from xml file source
