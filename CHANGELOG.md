@@ -1,5 +1,21 @@
 # Changelog
 
+## sdmxsource.net v8.5.0 (2021-08-12)
+
+### Details v8.5.0
+
+1. Implemented structure part for SDMX 3.0 REST WS
+    1. Support for multiple values with comma as separator
+    2. Support for wildcards
+
+### Tickets v8.5.0
+
+The following new features added:
+
+- SDMXRI-1739: Add StructureSet, MetadataStructure, Metadataflow, ProvisionAgreement support to JSON structure message (OECD,PULL_REQUEST)
+- SDMXRI-1683: Allow attributes with AttributeRelationship Group which includes the time dimension (OECD,PULL_REQUEST)
+- SDMXRI-1565: SDMX 3.0 REST WS implementation (future-QTM)
+
 ## sdmxsource.net v8.4.0 (2021-07-08)
 
 ### Details v8.4.0
