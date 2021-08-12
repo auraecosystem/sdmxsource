@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._structuRefs;
+                return this._structuRefs ?? new HashSet<IComplexStructureReferenceObject> { StructureReference };
             }
         }
     }
