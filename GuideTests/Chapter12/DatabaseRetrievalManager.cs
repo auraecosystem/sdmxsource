@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DatabaseRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2015-04-08
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -242,6 +242,29 @@ namespace SkeletonApplication
         }
 
         /// <summary>
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        /// Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
+        /// </param>
+        /// <param name="metadata">The metadata</param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) where T : IMaintainableObject
+        {
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                    return (T)this.GetCodelistObjects(maintainableReference, metadata.IsReturnLatest, metadata.IsReturnStub).FirstOrDefault();
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            }
+        }
+
+        /// <summary>
         /// Gets a set of all MaintainableObjects of type T
         ///     <p/>
         ///     An empty Set will be returned if there are no matches to the query
@@ -301,6 +324,29 @@ namespace SkeletonApplication
             {
                 case SdmxStructureEnumType.CodeList:
                     return new HashSet<T>(this.GetCodelistObjects(maintainableReference, returnLatest, returnStub).Cast<T>());
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            }
+        }
+
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        /// An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <param name="metadata">The metadata</param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) where T : IMaintainableObject
+        {
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference, metadata.IsReturnLatest, metadata.IsReturnStub).Cast<T>());
                 default:
                     throw new SdmxNotImplementedException(structureType.StructureType);
             }

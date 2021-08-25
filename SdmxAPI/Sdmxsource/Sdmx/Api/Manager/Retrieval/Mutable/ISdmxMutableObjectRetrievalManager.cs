@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -340,6 +341,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
             IMaintainableRefObject maintainableReference, 
             bool returnLatest, 
             bool returnStub);
+
+        /// <summary>
+        ///     Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="maintainableReference">
+        ///     The maintainable reference.
+        /// </param>
+        /// <param name="metadata">The metadata.</param>
+        /// <returns>
+        ///     list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(
+            IMaintainableRefObject maintainableReference,
+            IObjectQueryMetadata metadata);
 
         /// <summary>
         ///     Gets a single Data Provider Scheme, this expects the ref object either to contain

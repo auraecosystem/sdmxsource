@@ -56,6 +56,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public static readonly string All = "all";
 
         /// <summary>
+        /// Overridable field for <see cref="All"/>.
+        /// </summary>
+        protected virtual string AllKeyword => All;
+
+        /// <summary>
         ///     The query list
         /// </summary>
         private readonly IList<ISet<string>> _queryList;
@@ -111,6 +116,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private ISdmxDate _updatedAfter;
 
         private bool _includeHistory;
+
+        /// <summary>
+        /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
+        /// </summary>
+        protected readonly StructureReferenceIteratorCore StructureReferenceIterator;
+
+        /// <summary>
+        /// Field for <see cref="ComponentFilters"/>
+        /// </summary>
+        protected readonly List<ComponentFilter> ComponentFiltersHolder = new List<ComponentFilter>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
@@ -170,6 +185,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             this.ParserQuerystring(path);
             this.ParserQueryParameters(queryParameters);
+
+            StructureReferenceIterator = new StructureReferenceIteratorCore(StructureReferences);
         }
 
         /// <summary>
@@ -187,6 +204,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this._queryList = new List<ISet<string>>();
             this.ParserQuerystring(querystring);
             this.ParserQueryParameters(queryParameters);
+
+            StructureReferenceIterator = new StructureReferenceIteratorCore(StructureReferences);
         }
 
         /// <summary>
@@ -234,7 +253,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._flowRef;
+                return this.StructureReferenceIterator.Current;
+            }
+        }
+
+        /// <summary>
+        /// The structure references when multiple are requested.
+        /// </summary>
+        protected virtual IList<IStructureReference> StructureReferences
+        {
+            get
+            {
+                return new List<IStructureReference> { this._flowRef };
             }
         }
 
@@ -318,6 +348,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <inheritdoc />
+        public IList<ComponentFilter> ComponentFilters
+        {
+            get
+            {
+                return this.ComponentFiltersHolder;
+            }
+        }
+
         /// <summary>
         ///     Sets the end period.
         /// </summary>
@@ -360,7 +399,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException("flowRef");
             }
 
-            if (!flowRef.Equals(All, StringComparison.OrdinalIgnoreCase))
+            if (!flowRef.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
                 this._flowRef = ParseFlowRef(flowRef);
             }
@@ -531,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unexpected number of reference arguments (, separated) for reference:
         ///     expecting a maximum of three arguments (Agency Id, Id, and Version)
         /// </exception>
-        private static IStructureReference ParseFlowRef(string str)
+        private IStructureReference ParseFlowRef(string str)
         {
             string[] split = str.Split(',');
             if (split.Length > 3)
@@ -541,17 +580,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
 
-            if (split.Length > 2 && split[2].Equals(All, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 2 && split[2].Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
                 split[2] = null;
             }
 
-            if (split.Length > 1 && split[1].Equals(All, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 1 && split[1].Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
                 split[1] = null;
             }
 
-            if (split.Length > 0 && split[0].Equals(All, StringComparison.OrdinalIgnoreCase))
+            if (split.Length > 0 && split[0].Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
                 split[0] = null;
             }
@@ -628,7 +667,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Unknown query parameter allowed parameters [startPeriod, endPeriod,
         ///     updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]
         /// </exception>
-        private void ParserQueryParameters(IEnumerable<KeyValuePair<string, string>> paramsDict)
+        protected virtual void ParserQueryParameters(IEnumerable<KeyValuePair<string, string>> paramsDict)
         {
             if (paramsDict != null)
             {
@@ -658,7 +697,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
-                        this._dimensionAtObservation = value;
+                        this.SetDimensionAtObservation(value);
                     }
                     else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
@@ -682,7 +721,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
-        private void SetIncludeHistory(string value)
+        /// <summary>
+        ///     Sets the include history 
+        /// </summary>
+        /// <param name="value">a boolean string value</param>
+        /// <exception cref="SdmxSemmanticException">Query parameter 'firstNObservations' expects a boolean string, was given:  + value</exception>
+        protected void SetIncludeHistory(string value)
         {
             if (bool.TryParse(value,out bool includeHistory))
             {
@@ -691,9 +735,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             else
             {
                 throw new SdmxSemmanticException(
-                    "Query parameter 'firstNObservations' expects a boolean string, was given: " + value,
+                    "Query parameter 'includeHistory' expects a boolean string, was given: " + value,
                     null);
             }
+        }
+
+        /// <summary>
+        ///     Sets the dimension at observation
+        /// </summary>
+        /// <param name="value">The value</param>
+        protected void SetDimensionAtObservation(string value)
+        {
+            this._dimensionAtObservation = value;
         }
 
         /// <summary>
@@ -705,7 +758,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     or
         ///     Data query expected unexpected 4th argument
         /// </exception>
-        private void ParserQuerystring(IList<string> querystring)
+        protected virtual void ParserQuerystring(IList<string> querystring)
         {
             if (querystring.Count < 2)
             {
@@ -716,7 +769,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (querystring.Count < 3)
             {
-                this.SetKey(All);
+                this.SetKey(AllKeyword);
             }
             else
             {
@@ -738,7 +791,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Sets the detail.
         /// </summary>
         /// <param name="detail">The detail.</param>
-        private void SetDetail(string detail)
+        protected void SetDetail(string detail)
         {
             if (detail != null)
             {
@@ -751,7 +804,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="value">The value.</param>
         /// <exception cref="SdmxSemmanticException">Query parameter 'firstNObservations' expects an Integer, was given:  + value</exception>
-        private void SetFirstXObs(string value)
+        protected void SetFirstXObs(string value)
         {
             try
             {
@@ -769,9 +822,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///     Sets the key.
         /// </summary>
         /// <param name="value">The value.</param>
-        private void SetKey(string value)
+        protected virtual void SetKey(string value)
         {
-            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase))
+            if (!value.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
             {
                 // NOTE in .NET Split does not accept regex like in Java.
                 string[] split = value.Split('.');
@@ -798,7 +851,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="value">The value.</param>
         /// <exception cref="SdmxSemmanticException">Query parameter 'lastNObservations' expects an Integer, was given:  + value</exception>
-        private void SetLastXObs(string value)
+        protected void SetLastXObs(string value)
         {
             try
             {
@@ -818,10 +871,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="value">The value.</param>
         private void SetProvider(string value)
         {
-            if (!value.Equals(All, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
+            if (!value.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
             {
                 this._providerRef = ParseProviderRef(value);
             }
+        }
+
+        /// <inheritdoc />
+        public virtual void StartFlowRefIterator()
+        {
+            StructureReferenceIterator.Reset();
+        }
+
+        /// <inheritdoc />
+        public virtual bool NextFlowRef()
+        {
+            return StructureReferenceIterator.MoveNext();
         }
     }
 }

@@ -99,6 +99,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="KeyValuesCore" /> class.
+        /// </summary>
+        /// <param name="mutable">The mutable</param>
+        /// <param name="parent">The parent</param>
+        /// <param name="operatorType">The comparison operator</param>
+        public KeyValuesCore(IKeyValuesMutable mutable, ISdmxStructure parent, RESTQueryOperator operatorType)
+            : this(mutable, parent)
+        {
+            OperatorType = operatorType;
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -192,6 +204,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return new List<string>(this._values);
             }
         }
+
+        /// <summary>
+        /// Get the comparison operator.
+        /// Defaults to Equal.
+        /// </summary>
+        public virtual RESTQueryOperator OperatorType { get; } = RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Equals);
 
         /// <summary>
         ///     The deep equals.

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MutableWrapperSdmxObjectRetrievalManager.cs" company="EUROSTAT">
 //   Date Created : 2016-08-02
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -314,6 +314,27 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 xref,
                 returnLatest,
                 returnStub);
+            return new HashSet<IDataflowObject>(mutableObjects.Select(o => o.ImmutableInstance));
+        }
+
+        /// <summary>
+        ///     Returns DataflowObjects that match the parameters in the ref object.  If the ref object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        ///     The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="metadata">The metadata</param>
+        /// <returns>
+        ///     Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public override ISet<IDataflowObject> GetDataflowObjects(
+            IMaintainableRefObject xref,
+            IObjectQueryMetadata metadata)
+        {
+            var mutableObjects = this._mutableObjectRetrievalManager.GetMutableDataflowObjects(
+                xref,
+                metadata);
             return new HashSet<IDataflowObject>(mutableObjects.Select(o => o.ImmutableInstance));
         }
 

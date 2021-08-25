@@ -67,6 +67,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.
+        ///     Creation of a Structure Query for structures that match the given reference
+        /// </summary>
+        /// <param name="structureReference">
+        ///     The structure reference.
+        /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
+        public RESTStructureQueryCoreV2(IStructureReference structureReference)
+            : base(structureReference)
+        {
+            this.StructureReferences.Add(structureReference);
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="RESTStructureQueryCore" /> class.
         ///     Constructs a REST query from the rest query string, example:
         ///     /dataflow/ALL/ALL/ALL
         /// </summary>

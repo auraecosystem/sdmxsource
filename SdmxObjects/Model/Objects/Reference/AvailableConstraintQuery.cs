@@ -37,10 +37,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -72,7 +74,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException(nameof(retrievalManger));
             }
 
-            Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(query.FlowRef);
+            IStructureReference queryReferenceBean = query.FlowRef.ChangeStarsToNull();
+            
+            Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(queryReferenceBean, query.QueryMetadata);
             if (Dataflow == null)
             {
                 throw new SdmxNoResultsException("Cannot find dataflow for query " + query.FlowRef);
@@ -89,6 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             DateTo = query.EndPeriod;
             DataProvider = RetrieveDataProviders(query, retrievalManger);
             Selections = ParseKeyValues(query);
+            Selections.AddAll(ParseComponentFilters(query));
             SpecificStructureReference = query.SpecificStructureReference;
             Mode = query.Mode;
             Components = ProcessComponents(query);
@@ -295,6 +300,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         keyValue.KeyValues.AddAll(query.QueryList[i]);
                         selections.Add(new KeyValuesCore(keyValue, null));
                     }
+                }
+            }
+
+            return selections;
+        }
+
+        /// <summary>
+        /// Parses the <see cref="IRestAvailableConstraintQuery.ComponentFilters"/>.
+        /// </summary>
+        /// <param name="query">The query.</param>
+        /// <returns>List&lt;IKeyValues&gt;.</returns>
+        private List<IKeyValues> ParseComponentFilters(IRestAvailableConstraintQuery query)
+        {
+            var selections = new List<IKeyValues>();
+
+            foreach (var componentFilter in query.ComponentFilters)
+            {
+                // special case: time range
+                var timePeriodFilterValues = new List<string>();
+
+                var iterator = componentFilter.StartIterator();
+                while (iterator.MoveNext())
+                {
+                    var filter = iterator.Current;
+                    if (filter.HasMultipleValues)
+                    {
+                        throw new NotImplementedException(
+                            $"Error for component filter: '{filter.ComponentName}'; quering for components with multiple values is not implemented.");
+                    }
+                    
+                    // special case: time range
+                    if (componentFilter.IsTimeRange)
+                    {
+                        timePeriodFilterValues.AddAll(filter.Values);
+                        continue;
+                    }
+
+                    var keyValue = new KeyValuesMutableImpl
+                    {
+                        Id = componentFilter.ComponentName
+                    };
+                    keyValue.KeyValues.AddAll(filter.Values);
+                    selections.Add(new KeyValuesCore(keyValue, null, filter.OperatorType));
+                }
+
+                // special case: time range
+                if (componentFilter.IsTimeRange)
+                {
+                    var timePeriodKeyValue = new KeyValuesMutableImpl
+                    {
+                        Id = componentFilter.ComponentName
+                    };
+                    timePeriodKeyValue.KeyValues.AddAll(timePeriodFilterValues);
+                    selections.Add(new KeyValuesCore(timePeriodKeyValue, null, RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Equals)));
                 }
             }
 
