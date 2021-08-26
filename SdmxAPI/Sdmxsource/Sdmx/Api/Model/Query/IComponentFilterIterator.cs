@@ -30,49 +30,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// An iterator to run through all layers of <see cref="ComponentFilter"/>
     /// with the proper order.
     /// </summary>
-    public class ComponentFilterIterator
+    public interface IComponentFilterIterator
     {
         /// <summary>
         /// The current item
         /// </summary>
-        public ComponentFilter Current { get; private set; }
-
-        private readonly ComponentFilter _startItem;
-
-        /// <summary>
-        /// Initializes a new instance of the class <see cref="ComponentFilterIterator"/>
-        /// </summary>
-        /// <param name="startItem">The item to start the iteration from.</param>
-        public ComponentFilterIterator(ComponentFilter startItem)
-        {
-            if (startItem == null)
-            {
-                throw new ArgumentNullException(nameof(startItem));
-            }
-            _startItem = Current = startItem;
-        }
+        ComponentFilter Current { get; }
 
         /// <summary>
         /// Resets the iterator to start over
         /// </summary>
-        public void Reset()
-        {
-            Current = _startItem;
-        }
+        void Reset();
 
         /// <summary>
         /// Moves to the next item in line.
         /// </summary>
         /// <returns><c>true</c> if next item exists, <c>false</c> if is end of line.</returns>
-        public bool MoveNext()
-        {
-            var next = Current.Next();
-            if (next != null)
-            {
-                Current = next;
-                return true;
-            }
-            return false;
-        }
+        bool MoveNext();
     }
 }

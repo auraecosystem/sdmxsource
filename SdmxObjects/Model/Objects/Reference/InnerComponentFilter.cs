@@ -22,11 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Query
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System;
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// Implements/extends the <see cref="ComponentFilter"/> to represent the class for a filter element of a component.
@@ -89,6 +90,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         public override List<string> GetTimeRangeValues()
         {
             return Parent.GetTimeRangeValues();
+        }
+
+        public override IComponentFilterIterator StartIterator()
+        {
+            throw new NotImplementedException();
         }
 
         /// <inheritdoc />

@@ -22,13 +22,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Query
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System;
     using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// Implements/extends the <see cref="ComponentFilter"/> to represent the root class for the filters of a component.
@@ -51,10 +52,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         private int _index;
 
         /// <inheritdoc />
-        public override ComponentFilterIterator StartIterator()
+        public override IComponentFilterIterator StartIterator()
         {
             _index = 0;
-            return base.StartIterator();
+            return new ComponentFilterIterator(this);
         }
 
         /// <inheritdoc />

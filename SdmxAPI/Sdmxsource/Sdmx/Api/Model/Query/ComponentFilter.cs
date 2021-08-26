@@ -106,9 +106,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// Starts the iterator for the tree of filters.
         /// </summary>
         /// <returns></returns>
-        public virtual ComponentFilterIterator StartIterator()
-        {
-            return new ComponentFilterIterator(this);
-        }
+        public abstract IComponentFilterIterator StartIterator();
     }
 }
