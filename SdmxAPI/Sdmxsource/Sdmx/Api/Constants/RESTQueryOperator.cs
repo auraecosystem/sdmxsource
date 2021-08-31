@@ -86,12 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// Ends with
         /// </summary>
-        EndsWith,
-
-        /// <summary>
-        /// And
-        /// </summary>
-        And
+        EndsWith
     }
 
     /// <summary>
@@ -164,12 +159,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new RESTQueryOperator(
                         RESTQueryOperatorEnumType.EndsWith,
                         "ew")
-                    },
-                    {
-                        RESTQueryOperatorEnumType.And,
-                        new RESTQueryOperator(
-                        RESTQueryOperatorEnumType.And,
-                        "nd")
                     }
                 };
 
