@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.6.0 (2021-09-02)
+
+### Details v8.6.0
+
+1. Return Sql queries generated for data
+
+### Tickets v8.6.0
+
+The following new features added:
+
+- SDMXRI-1564: integrate the Test Client inside the MA WEB (future-QTM)
+
 ## sdmxsource.net v8.5.0 (2021-08-12)
 
 ### Details v8.5.0
