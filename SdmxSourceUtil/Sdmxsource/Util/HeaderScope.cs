@@ -23,9 +23,11 @@
 // -----------------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
 using System.Net.Mime;
+using System.Text;
 using System.Threading;
 
 namespace Org.Sdmxsource.Util
@@ -46,6 +48,10 @@ namespace Org.Sdmxsource.Util
         private static AsyncLocal<DateTime> _dataLastUpdate = new AsyncLocal<DateTime>();
 
         private static AsyncLocal<bool> _writeUrn = new AsyncLocal<bool>();
+
+        private static AsyncLocal<bool> _returnDisseminationDbSql = new AsyncLocal<bool>();
+
+        private static AsyncLocal<List<string>> _disseminationDbSqls = new AsyncLocal<List<string>>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderScope" /> class.
@@ -124,6 +130,14 @@ namespace Org.Sdmxsource.Util
         /// The unit.
         /// </value>
         public static string Unit => "values";
+        /// <summary>
+        /// The sqls generated for the dissemination database
+        /// </summary>
+        public static List<string> DisseminationDbSqls { get => _disseminationDbSqls.Value; set => _disseminationDbSqls.Value = value; }
+        /// <summary>
+        /// Should return the sql generated for the dissemination database
+        /// </summary>
+        public static bool ReturnDisseminationDbSql { get => _returnDisseminationDbSql.Value; set => _returnDisseminationDbSql.Value = value; }
 
         /// <summary>
         /// Parses the header string.
