@@ -34,7 +34,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// </summary>
         /// <param name="componentName">The component name</param>
         /// <param name="queryValue">the component query filter.</param>
+        /// <param name="isTimeRange">Indicates whether it is a time-range component.</param>
         /// <returns></returns>
-        ComponentFilter Parse(string componentName, string queryValue);
+        ComponentFilter Parse(string componentName, string queryValue, bool isTimeRange = false);
     }
 }

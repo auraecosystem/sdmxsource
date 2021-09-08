@@ -40,12 +40,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Initializes a new instance of the <see cref="RootComponentFilter"/> class.
         /// </summary>
         /// <param name="componentName">The name of the component.</param>
-        public RootComponentFilter(string componentName)
+        private RootComponentFilter(string componentName)
         {
-            if (string.IsNullOrEmpty(componentName))
-            {
-                throw new ArgumentNullException(nameof(componentName));
-            }
             ComponentName = componentName;
         }
 
@@ -61,24 +57,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <inheritdoc />
         public override ComponentFilter Next()
         {
-            if (_index < InnerFilters.Count)
-            {
-                return InnerFilters[_index++];
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// Adds a filter element for the component.
-        /// </summary>
-        /// <param name="queryOperator">The comparison operator.</param>
-        /// <param name="logicalOperator">The logical operator.</param>
-        /// <returns></returns>
-        public InnerComponentFilter AddFilter(RESTQueryOperator queryOperator, int? logicalOperator)
-        {
-            var newFilter = new InnerComponentFilter(ComponentName, queryOperator, logicalOperator, this);
-            InnerFilters.Add(newFilter);
-            return newFilter;
+            return _index < InnerFilters.Count ? InnerFilters[_index++] : null;
         }
 
         /// <inheritdoc />
@@ -102,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     results.Add(startPeriodValue);
                 }
             }
-            catch(Exception)
+            catch (Exception)
             {
                 throw new SdmxSemmanticException("Time range can only have one value for start period.");
             }
@@ -124,6 +103,153 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             return results;
+        }
+
+        private class InnerComponentFilter : ComponentFilter
+        {
+            /// <summary>
+            /// Initializes a new instance of the <see cref="InnerComponentFilter"/> class.
+            /// </summary>
+            /// <param name="componentName">The name of the component.</param>
+            /// <param name="queryOperator">The comparison operator</param>
+            /// <param name="logicalOperator">The logical operator</param>
+            /// <param name="parent">The parent item.</param>
+            /// <param name="values">The values that correspond to single value attributes</param>
+            /// <param name="multipleValues">The values that correspond to multiple values attributes</param>
+            public InnerComponentFilter(
+                string componentName, 
+                RESTQueryOperator queryOperator, 
+                int? logicalOperator, 
+                ComponentFilter parent,
+                List<string> values,
+                IEnumerable<List<string>> multipleValues)
+            {
+                ComponentName = componentName;
+                OperatorType = queryOperator;
+                LogicalOperator = logicalOperator;
+                Parent = parent;
+                Values.AddRange(values ?? new List<string>());
+                MultipleValues.AddRange(multipleValues);
+            }
+
+            /// <inheritdoc />
+            public override ComponentFilter Next()
+            {
+                return Parent.Next();
+            }
+
+            /// <inheritdoc />
+            public override List<string> GetTimeRangeValues()
+            {
+                return Parent.GetTimeRangeValues();
+            }
+
+            public override IComponentFilterIterator StartIterator()
+            {
+                throw new NotImplementedException();
+            }
+
+            /// <inheritdoc />
+            public override bool IsTimeRange => Parent.IsTimeRange;
+
+            public void SetParent(ComponentFilter rootFilter)
+            {
+                Parent = rootFilter;
+            }
+        }
+
+        internal class Builder
+        {
+            /// <summary>
+            /// The <see cref="ComponentFilter.ComponentName"/>
+            /// </summary>
+            private readonly string _componentName;
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.IsTimeRange"/>
+            /// </summary>
+            private bool _isTimeRange;
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.InnerFilters"/>
+            /// </summary>
+            private readonly List<InnerComponentFilter> _innerFilters = new List<InnerComponentFilter>();
+
+            internal static Builder NewInstance(string componentName)
+            {
+                return new Builder(componentName);
+            }
+
+            private Builder(string componentName)
+            {
+                _componentName = componentName;
+            }
+
+            internal Builder SetAsTimeRange(bool isTimeRange)
+            {
+                _isTimeRange = isTimeRange;
+                return this;
+            }
+
+            /// <summary>
+            /// Adds a filter element for the component.
+            /// </summary>
+            /// <param name="queryOperator">The comparison operator.</param>
+            /// <param name="logicalOperator">The logical operator (null if none).</param>
+            /// <param name="values">The <see cref="ComponentFilter.Values"/></param>
+            /// <param name="multipleValues">The <see cref="ComponentFilter.MultipleValues"/></param>
+            /// <returns></returns>
+            internal Builder AddFilterValues(
+                RESTQueryOperator queryOperator, int? logicalOperator,
+                List<string> values, List<List<string>> multipleValues)
+            {
+                if (queryOperator == null || queryOperator == RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Null))
+                {
+                    throw new ArgumentNullException(nameof(queryOperator));
+                }
+                if ((values == null || !values.Any()) &&
+                    (multipleValues == null || !multipleValues.Any()))
+                {
+                    throw new InvalidOperationException("Component filter must have at least one value.");
+                }
+
+                var innerFilter = new InnerComponentFilter(_componentName, queryOperator, logicalOperator, null, values, multipleValues);
+                _innerFilters.Add(innerFilter);
+
+                return this;
+            }
+            
+            /// <summary>
+            /// Builds the data into a <see cref="RootComponentFilter"/>.
+            /// </summary>
+            /// <returns>A new instance of <see cref="RootComponentFilter"/>.</returns>
+            /// <exception cref="ArgumentNullException">for <see cref="ComponentFilter.ComponentName"/>.</exception>
+            internal RootComponentFilter Build()
+            {
+                if (string.IsNullOrEmpty(_componentName))
+                {
+                    throw new ArgumentNullException(nameof(_componentName));
+                }
+
+                if (!_innerFilters.Any())
+                {
+                    throw new ArgumentNullException(nameof(RootComponentFilter) + " must have at least one inner filter.");
+                }
+                
+                var rootFilter = new RootComponentFilter(_componentName)
+                {
+                    IsTimeRange = _isTimeRange
+                };
+                
+                foreach (var filter in _innerFilters)
+                {
+                    filter.SetParent(rootFilter);
+                }
+                
+                rootFilter.InnerFilters.AddRange(_innerFilters);
+
+                return rootFilter;
+            }
         }
     }
 }

@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// Indicates whether this is a component for the time range.
         /// </summary>
-        public virtual bool IsTimeRange { get; set; }
+        public virtual bool IsTimeRange { get; protected set; }
 
         /// <summary>
         /// The comparison operator between the filter values and the data.
@@ -76,13 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// Indicates whether the filter has multiple values.
         /// </summary>
-        public bool HasMultipleValues
-        {
-            get
-            {
-                return MultipleValues.Any();
-            }
-        }
+        public bool HasMultipleValues => MultipleValues.Any();
 
         private readonly Lazy<List<ComponentFilter>> _componentFilters = new Lazy<List<ComponentFilter>>();
         /// <summary>
