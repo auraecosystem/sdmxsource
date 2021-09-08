@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <inheritdoc />
-        protected override IRestDataQuery BuildDataQuery(IList<string> path, IDictionary<string, string> queryParameter)
+        protected override IRestDataQuery BuildDataQuery(IList<string> queryPath, IDictionary<string, string> queryParameter)
         {
             List<string> fakeDataPath = new List<string>
             {
@@ -229,9 +229,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             // create the flowRef as expected
             // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
-            for (int i = 1; i < Math.Min(path.Count, 6); i++)
+            for (int i = 1; i < Math.Min(queryPath.Count, 6); i++)
             {
-                fakeDataPath.Add(path[i]);
+                fakeDataPath.Add(queryPath[i]);
             }
 
             var dataQuery = new RESTDataQueryCoreV2(fakeDataPath, queryParameter);
@@ -240,18 +240,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("At least the Dataflow id must be specified");
             }
 
-            ParseQueryString(Path);
+            ParseQueryString(queryPath);
 
             return dataQuery;
         }
 
         /// <inheritdoc />
-        protected override IList<string> GetComponentIds(IList<string> path)
+        protected override IList<string> GetComponentIds(IList<string> queryPath)
         {
             var result = new List<String>();
-            if (Path.Count > 6)
+            if (queryPath.Count > 6)
             {
-                var componentPart = Path[6];
+                var componentPart = queryPath[6];
                 if (!WildCard.Equals(componentPart, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(componentPart))
                 {
                     result.AddRange(componentPart.Split(','));
