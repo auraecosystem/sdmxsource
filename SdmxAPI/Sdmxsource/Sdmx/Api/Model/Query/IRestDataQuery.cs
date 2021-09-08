@@ -97,17 +97,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// </summary>
         ISdmxDate UpdatedAfter { get; }
 
+        // SDMX REST 2.0 additions
         /// <summary>
-        /// Allow multiple <see cref="IStructureReference"/>s (SDMX REST 2.0)
+        /// Allow multiple <see cref="IStructureReference"/>s
         /// </summary>
-        void StartFlowRefIterator();
-
+        IStructureReferenceIterator StartFlowRefIterator();
+        
         /// <summary>
-        /// Move to next <see cref="IStructureReference"/> (SDMX REST 2.0)
+        /// The query metadata
         /// </summary>
-        /// <returns></returns>
-        bool NextFlowRef();
-
+        IObjectQueryMetadata QueryMetadata { get; }
+        
         /// <summary>
         /// A collection of filters for the components
         /// </summary>

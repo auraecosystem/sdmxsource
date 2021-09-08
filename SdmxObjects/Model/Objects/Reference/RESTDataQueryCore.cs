@@ -123,6 +123,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         protected readonly StructureReferenceIteratorCore StructureReferenceIterator;
 
         /// <summary>
+        /// The query metadata
+        /// </summary>
+        protected IObjectQueryMetadata queryMetadataHolder = new DataQueryMetadataCore();
+
+        /// <summary>
         /// Field for <see cref="ComponentFilters"/>
         /// </summary>
         protected readonly List<ComponentFilter> ComponentFiltersHolder = new List<ComponentFilter>();
@@ -345,6 +350,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             get
             {
                 return this._updatedAfter;
+            }
+        }
+
+        /// <inheritdoc />
+        public IObjectQueryMetadata QueryMetadata
+        {
+            get
+            {
+                return this.queryMetadataHolder;
             }
         }
 
@@ -878,15 +892,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <inheritdoc />
-        public virtual void StartFlowRefIterator()
+        public virtual IStructureReferenceIterator StartFlowRefIterator()
         {
             StructureReferenceIterator.Reset();
-        }
-
-        /// <inheritdoc />
-        public virtual bool NextFlowRef()
-        {
-            return StructureReferenceIterator.MoveNext();
+            return StructureReferenceIterator;
         }
     }
 }

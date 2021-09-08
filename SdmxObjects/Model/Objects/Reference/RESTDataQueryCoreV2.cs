@@ -53,6 +53,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
 
         private readonly string[] _versionWildcards = new string[] { "*", "~", "+" };
+        
+        private const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
 
         /// <inheritdoc />
         protected override string AllKeyword => "*";
@@ -70,6 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters) 
             : base(querystring, queryParameters)
         {
+            queryMetadataHolder = new DataQueryMetadataCore(querystring.ToArray());
         }
 
         /// <summary>
@@ -225,13 +228,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     $"Duplicate component found: '{component}'. Parameter 'c' can only be used once per component.");
             }
 
-            ComponentFilter filter = _componentFilterParser.Parse(component, value);
+            bool isTimeRange = component.Equals(TIME_RANGE_ATTRIBUTE, StringComparison.OrdinalIgnoreCase);
+
+            ComponentFilter filter = _componentFilterParser.Parse(component, value, isTimeRange);
             ComponentFiltersHolder.Add(filter);
 
             // do special cases
-            if (component.Equals("TIME_PERIOD", StringComparison.OrdinalIgnoreCase))
+            if (isTimeRange)
             {
-                filter.IsTimeRange = true;
                 var values = filter.GetTimeRangeValues();
                 this.SetStartPeriod(values[0]);
                 if (values.Count > 1)

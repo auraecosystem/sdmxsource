@@ -25,6 +25,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System;
+    using System.Linq;
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
@@ -39,51 +40,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="componentName">The name of the component.</param>
         /// <param name="queryOperator">The comparison operator</param>
-        /// <param name="logicalOperator">The logiacl operator</param>
+        /// <param name="logicalOperator">The logical operator</param>
         /// <param name="parent">The parent item.</param>
-        public InnerComponentFilter(string componentName, RESTQueryOperator queryOperator, int? logicalOperator, ComponentFilter parent)
+        /// <param name="values">The values that correspond to single value attributes</param>
+        /// <param name="multipleValues">The values that correspond to multiple values attributes</param>
+        private InnerComponentFilter(
+            string componentName, 
+            RESTQueryOperator queryOperator, 
+            int? logicalOperator, 
+            ComponentFilter parent,
+            List<string> values,
+            IEnumerable<List<string>> multipleValues)
         {
-            if (string.IsNullOrEmpty(componentName))
-            {
-                throw new ArgumentNullException(nameof(componentName));
-            }
-            if (queryOperator == null || queryOperator == RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Null))
-            {
-                throw new ArgumentNullException(nameof(queryOperator));
-            }
-            if (parent == null)
-            {
-                throw new ArgumentNullException(nameof(parent));
-            }
-
             ComponentName = componentName;
             OperatorType = queryOperator;
             LogicalOperator = logicalOperator;
             Parent = parent;
+            Values.AddRange(values ?? new List<string>());
+            MultipleValues.AddRange(multipleValues);
         }
 
         /// <inheritdoc />
         public override ComponentFilter Next()
         {
             return Parent.Next();
-        }
-
-        /// <summary>
-        /// Add a single value.
-        /// </summary>
-        /// <param name="value"></param>
-        public void AddValue(string value)
-        {
-            Values.Add(value);
-        }
-
-        /// <summary>
-        /// Adds a multiple value.
-        /// </summary>
-        /// <param name="values"></param>
-        public void AddMultipleValues(List<string> values)
-        {
-            MultipleValues.Add(values);
         }
 
         /// <inheritdoc />
@@ -98,11 +78,99 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <inheritdoc />
-        public override bool IsTimeRange
+        public override bool IsTimeRange => Parent.IsTimeRange;
+
+        internal class Builder
         {
-            get
+            /// <summary>
+            /// The <see cref="ComponentFilter.ComponentName"/>
+            /// </summary>
+            private string _componentName;
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.OperatorType"/>
+            /// </summary>
+            private RESTQueryOperator _operatorType;
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.LogicalOperator"/>
+            /// </summary>
+            private int? _logicalOperator;
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.Parent"/>
+            /// </summary>
+            private ComponentFilter _parent;
+            
+            /// <summary>
+            /// The <see cref="ComponentFilter.Values"/>
+            /// </summary>
+            private readonly List<string> _values = new List<string>();
+
+            /// <summary>
+            /// The <see cref="ComponentFilter.MultipleValues"/>
+            /// </summary>
+            private readonly List<List<string>> _multipleValues = new List<List<string>>();
+
+            internal static Builder NewInstance()
             {
-                return Parent.IsTimeRange;
+                return new Builder();
+            }
+            
+            private Builder(){}
+
+            internal Builder SetName(string componentName)
+            {
+                _componentName = componentName;
+                return this;
+            }
+            
+            internal Builder SetOperators(RESTQueryOperator queryOperator, int? logicalOperator)
+            {
+                _operatorType = queryOperator;
+                _logicalOperator = logicalOperator;
+                return this;
+            }
+
+            internal Builder SetParent(ComponentFilter parent)
+            {
+                _parent = parent;
+                return this;
+            }
+
+            internal Builder AddValue(string value)
+            {
+                _values.Add(value);
+                return this;
+            }
+
+            internal Builder AddMultipleValue(List<string> value)
+            {
+                _multipleValues.Add(value);
+                return this;
+            }
+
+            internal InnerComponentFilter Build()
+            {
+                if (string.IsNullOrEmpty(_componentName))
+                {
+                    throw new ArgumentNullException(nameof(_componentName));
+                }
+                if (_operatorType == null || _operatorType == RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Null))
+                {
+                    throw new ArgumentNullException(nameof(_operatorType));
+                }
+                if (_parent == null)
+                {
+                    throw new ArgumentNullException(nameof(_parent));
+                }
+                if ((_values == null || !_values.Any()) &&
+                    (_multipleValues == null || !_multipleValues.Any()))
+                {
+                    throw new ArgumentNullException(nameof(InnerComponentFilter) + " must have at least one value.");
+                }
+                
+                return new InnerComponentFilter(_componentName, _operatorType, _logicalOperator, _parent, _values, _multipleValues);
             }
         }
     }

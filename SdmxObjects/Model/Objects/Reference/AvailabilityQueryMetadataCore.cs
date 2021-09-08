@@ -36,17 +36,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The is return latest
         /// </summary>
-        private bool _isReturnLatest;
+        protected bool IsReturnLatestHolder;
 
         /// <summary>
         ///     Flag to return stable version
         /// </summary>
-        private bool _isReturnStable;
+        protected bool IsReturnStableHolder;
 
         /// <summary>
         ///     Flag to return stubs
         /// </summary>
-        private bool _isReturnStub;
+        protected bool IsReturnStubHolder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AvailabilityQueryMetadataCore"/> class with default values.
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isReturnLatest;
+                return this.IsReturnLatestHolder;
             }
         }
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isReturnStable;
+                return this.IsReturnStableHolder;
             }
         }
 
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._isReturnStub;
+                return this.IsReturnStubHolder;
             }
         }
 
@@ -108,12 +108,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 string version = querystring[4];
                 if (version.Equals("~"))
                 {
-                    this._isReturnLatest = true;
+                    this.IsReturnLatestHolder = true;
                 }
                 else if (version.Equals("+"))
                 {
-                    this._isReturnLatest = true;
-                    this._isReturnStable = true;
+                    this.IsReturnLatestHolder = true;
+                    this.IsReturnStableHolder = true;
                 }
             }
         }
