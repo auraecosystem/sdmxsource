@@ -24,8 +24,7 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-    using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
@@ -34,86 +33,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     public class AvailabilityQueryMetadataCore : IObjectQueryMetadata
     {
         /// <summary>
-        ///     The is return latest
-        /// </summary>
-        protected bool IsReturnLatestHolder;
-
-        /// <summary>
-        ///     Flag to return stable version
-        /// </summary>
-        protected bool IsReturnStableHolder;
-
-        /// <summary>
-        ///     Flag to return stubs
-        /// </summary>
-        protected bool IsReturnStubHolder;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AvailabilityQueryMetadataCore"/> class with default values.
-        /// </summary>
-        public AvailabilityQueryMetadataCore()
-        {
-        }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="AvailabilityQueryMetadataCore"/> class, by parsing the query string
         /// </summary>
-        /// <param name="querystring"></param>
-        public AvailabilityQueryMetadataCore(string[] querystring)
+        /// <param name="queryString">The query string to parse.</param>
+        public AvailabilityQueryMetadataCore(string[] queryString)
         {
-            ParserQuerystring(querystring);
+            ParserQuerystring(queryString);
         }
 
         /// <summary>
         ///     Gets a value indicating whether this is a query for all of the latest versions of the given artefacts
         /// </summary>
-        public bool IsReturnLatest
-        {
-            get
-            {
-                return this.IsReturnLatestHolder;
-            }
-        }
+        public bool IsReturnLatest { get; private set; }
 
         /// <summary>
         ///     Gets a value indicating whether this is a query for all of the stable versions of the given artefacts
         /// </summary>
-        public bool IsReturnStable
-        {
-            get
-            {
-                return this.IsReturnStableHolder;
-            }
-        }
+        public bool IsReturnStable { get; private set; }
 
         /// <summary>
         ///     Gets a value indicating whether this is a query for all of the stable versions of the given artefacts
         /// </summary>
-        public bool IsReturnStub
-        {
-            get
-            {
-                return this.IsReturnStubHolder;
-            }
-        }
+        public bool IsReturnStub { get; private set; }
 
         /// <summary>
-        ///     Parsers the querystring.
+        /// Parses a query string to get query metadata.
         /// </summary>
-        /// <param name="querystring">The querystring.</param>
-        private void ParserQuerystring(string[] querystring)
+        /// <param name="queryString">The query string to parse.</param>
+        private void ParserQuerystring(IReadOnlyList<string> queryString)
         {
-            if (querystring.Length > 4)
+            if (queryString.Count > 4)
             {
-                string version = querystring[4];
+                string version = queryString[4];
                 if (version.Equals("~"))
                 {
-                    this.IsReturnLatestHolder = true;
+                    this.IsReturnLatest = true;
                 }
                 else if (version.Equals("+"))
                 {
-                    this.IsReturnLatestHolder = true;
-                    this.IsReturnStableHolder = true;
+                    this.IsReturnLatest = true;
+                    this.IsReturnStable = true;
                 }
             }
         }

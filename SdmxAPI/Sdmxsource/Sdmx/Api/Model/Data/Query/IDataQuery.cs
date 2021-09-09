@@ -28,7 +28,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -74,11 +73,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         bool IncludeHistory { get; set; }
-
-        // SDMX REST 2.0 additions
-        /// <summary>
-        /// Allows for the <see cref="IDataQuery"/> to build from multiple rest queries.
-        /// </summary>
-        IDataQueryIterator StartIterator();
     }
 }

@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// Stores an availability rest query based on sdmx rest v2.
     /// protocol://ws-entry-point/availability/{context}/{agencyID}/{resourceID}/{version}/{key}/{componentId}?{c}amp{updatedAfter}amp{references}amp{mode}
     /// </summary>
-    public class RestAvailabilityQuery : RestAvailableConstraintQuery
+    public class RestAvailabilityQuery : RestAvailableConstraintQuery, IRestAvailabilityQuery
     {
         #region fields
 
@@ -51,8 +51,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Get the context of the query. Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
         private SdmxStructureType _contextHolder;
-
-        /// <inheritdoc />
+        
+        /// <summary>
+        /// The REST resource name
+        /// </summary>
         public new const string ResourceName = "availability";
 
         /// <inheritdoc />
@@ -61,67 +63,73 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <inheritdoc />
         protected override string WildCard => "*";
 
+        /// <summary>
+        /// The data query
+        /// </summary>
+        private readonly IRestDataQueryV2 _dataQuery;
+
+        /// <summary>
+        /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
+        /// </summary>
+        private readonly IStructureReferenceIterator _structureReferenceIterator;
+
         #endregion fields
 
         /// <summary>
         /// Generates a new instance of the class <see cref="RestAvailabilityQuery"/>.
         /// </summary>
-        /// <param name="reststring">the query string.</param>
+        /// <param name="restString">the query string.</param>
         /// <param name="queryParameter">The query parameters.</param>
-        public RestAvailabilityQuery(string reststring, IDictionary<string, string> queryParameter)
-            : base(reststring, queryParameter)
+        public RestAvailabilityQuery(string restString, IDictionary<string, string> queryParameter)
+            : base(restString, queryParameter)
         {
-            queryMetadataHolder = new AvailabilityQueryMetadataCore(Path.ToArray());
+            this._dataQuery = DataQuery as IRestDataQueryV2;
+            QueryMetadata = new AvailabilityQueryMetadataCore(Path.ToArray());
+            _structureReferenceIterator = new StructureReferenceIteratorCore(_structureReferences);
         }
 
         #region properties
 
         /// <summary>
-        /// Gets the structure references.
-        /// Used to feed the <see cref="StructureReferenceIteratorCore"/>
+        /// Gets the dataflow reference.
+        /// If the <see cref="StartFlowRefIterator"/> is run, this property will change its value in every iteration.
         /// </summary>
-        protected override IList<IStructureReference> StructureReferences
-        {
-            get
-            {
-                return this._structureReferences;
-            }
-        }
+        public override IStructureReference FlowRef => this._structureReferenceIterator.Current;
+
+        /// <inheritdoc />
+        public IObjectQueryMetadata QueryMetadata { get; }
+
+        /// <inheritdoc />
+        public IList<ComponentFilter> ComponentFilters => this._dataQuery.ComponentFilters;
 
         /// <summary>
         /// Get the context of the query. 
         /// Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
-        public override SdmxStructureType Context
-        {
-            get
-            {
-                return _contextHolder ?? StructureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
-            }
-        }
+        public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
 
         #endregion properties
 
         #region methods
 
         /// <summary>
-        /// Parses the query string to create the <see cref="StructureReferences"/>.
+        /// Parses the query string to create the <see cref="_structureReferences"/>.
         /// </summary>
         /// <param name="queryString">The query string.</param>
-        protected void ParseQueryString(IList<string> queryString)
+        private void ParseQueryString(IList<string> queryString)
         {
             if (queryString.Count < 2)
             {
                 throw new SdmxSemmanticException("Availability Query expecting at least the parameter {context}");
             }
 
-            this.FormatQuery(queryString);
+            FormatQuery(queryString);
 
             _contextHolder = GetStructureType(queryString[1]);
 
-            string[] agencyIds = null;
-            string[] resourceIds = null;
-            string[] versions = null;
+            string[] agencyIds = {};
+            string[] resourceIds = {};
+            string[] versions = {};
             if (queryString.Count > 2)
             {
                 agencyIds = queryString[2].Split(',');
@@ -160,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Format the query arguments.
         /// </summary>
         /// <param name="query">The query.</param>
-        private void FormatQuery(IList<string> query)
+        private static void FormatQuery(IList<string> query)
         {
             for (int i = 0; i < query.Count; i++)
             {
@@ -177,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="context">The context.</param>
         /// <returns>the SDMX structure type</returns>
-        protected static SdmxStructureType GetStructureType(string context)
+        private static SdmxStructureType GetStructureType(string context)
         {
             if (string.IsNullOrWhiteSpace(context))
             {
@@ -219,16 +227,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return SdmxStructureType.ParseClass(referenceValue);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Builds the <see cref="IRestDataQueryV2"/> object.
+        /// </summary>
+        /// <param name="queryPath">the query path.</param>
+        /// <param name="queryParameter">the query parameters.</param>
+        /// <returns></returns>
         protected override IRestDataQuery BuildDataQuery(IList<string> queryPath, IDictionary<string, string> queryParameter)
         {
             List<string> fakeDataPath = new List<string>
             {
                 "data"
             };
-
-            // create the flowRef as expected
-            // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
+            
             for (int i = 1; i < Math.Min(queryPath.Count, 6); i++)
             {
                 fakeDataPath.Add(queryPath[i]);
@@ -248,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <inheritdoc />
         protected override IList<string> GetComponentIds(IList<string> queryPath)
         {
-            var result = new List<String>();
+            var result = new List<string>();
             if (queryPath.Count > 6)
             {
                 var componentPart = queryPath[6];
@@ -282,6 +293,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             return pathStr;
+        }
+        
+        /// <inheritdoc />
+        public virtual IStructureReferenceIterator StartFlowRefIterator()
+        {
+            _structureReferenceIterator.Reset();
+            return _structureReferenceIterator;
         }
 
         #endregion methods

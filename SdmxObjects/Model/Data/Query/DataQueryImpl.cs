@@ -481,12 +481,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        /// <inheritdoc />
-        public IDataQueryIterator StartIterator()
-        {
-            return new DataQueryIteratorCore(SetStructureReferences, this._dataQuery);
-        }
-
         /// <summary>
         /// Builds the query info based on a different <see cref="IRestDataQuery.FlowRef"/>.
         /// </summary>
@@ -693,8 +687,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxNoResultsException">Data Flow could not be found for query :  + dataQuery.FlowRef</exception>
         private void RetrieveDataflow(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            IStructureReference queryReferenceBean = dataQuery.FlowRef.ChangeStarsToNull();
-            this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(queryReferenceBean, dataQuery.QueryMetadata);
+            if (dataQuery is IRestDataQueryV2 dataQueryV2)
+            {
+                IStructureReference queryReferenceBean = dataQueryV2.FlowRef.ChangeStarsToNull();
+                this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(queryReferenceBean, dataQueryV2.QueryMetadata);
+            }
+            else
+            {
+                this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+            }
+            
             if (this.Dataflow == null)
             {
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);

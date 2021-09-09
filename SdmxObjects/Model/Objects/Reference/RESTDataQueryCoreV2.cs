@@ -21,25 +21,19 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
 
     using System;
     using System.Collections.Generic;
-    using System.Globalization;
     using System.Linq;
-    using System.Text;
     using System.Text.RegularExpressions;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
@@ -48,21 +42,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// <summary>
     /// The rest data query for SDMX REST 2.0
     /// </summary>
-    public class RESTDataQueryCoreV2 : RESTDataQueryCore
+    public class RESTDataQueryCoreV2 : RESTDataQueryCore, IRestDataQueryV2
     {
         private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
 
-        private readonly string[] _versionWildcards = new string[] { "*", "~", "+" };
+        private readonly string[] _versionWildcards = { "*", "~", "+" };
         
         private const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
 
         /// <inheritdoc />
         protected override string AllKeyword => "*";
 
-        private readonly Regex cParamRegex = new Regex(@"(?<=c\[)\w+(?=\])");
+        /// <summary>
+        /// Regex to take the attribute name in a c-parameter
+        /// </summary>
+        private readonly Regex _cParamRegex = new Regex(@"(?<=c\[)\w+(?=\])");
 
+        /// <summary>
+        /// The parser to create the <see cref="_componentFilters"/> from the c-parameters
+        /// </summary>
         private readonly IRestComponentFilterParser _componentFilterParser = new RESTComponentFilterParserV2();
 
+        /// <summary>
+        /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
+        /// </summary>
+        private readonly StructureReferenceIteratorCore _structureReferenceIterator;
+
+        /// <summary>
+        /// Field for <see cref="ComponentFilter"/>s.
+        /// </summary>
+        private readonly List<ComponentFilter> _componentFilters = new List<ComponentFilter>();
+        
         /// <summary>
         /// Get the context of the query. Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
@@ -72,36 +82,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public RESTDataQueryCoreV2(IList<string> querystring, IDictionary<string, string> queryParameters) 
             : base(querystring, queryParameters)
         {
-            queryMetadataHolder = new DataQueryMetadataCore(querystring.ToArray());
+            QueryMetadata = new DataQueryMetadataCore(querystring.ToArray());
+            _structureReferenceIterator = new StructureReferenceIteratorCore(_structureReferences);
         }
 
         /// <summary>
-        /// Gets the structure references.
+        /// Gets the dataflow reference.
+        /// If the <see cref="StartFlowRefIterator"/> is run, this property will change its value in every iteration.
         /// </summary>
-        protected override IList<IStructureReference> StructureReferences
-        {
-            get
-            {
-                return this._structureReferences;
-            }
-        }
+        public override IStructureReference FlowRef => _structureReferenceIterator.Current;
+
+        /// <inheritdoc />
+        public IObjectQueryMetadata QueryMetadata { get; }
+
+        /// <inheritdoc />
+        public IList<ComponentFilter> ComponentFilters => this._componentFilters;
 
         /// <summary>
         /// Get the context of the query. Possible values: *, datastructure, dataflow, provisionagreement
         /// </summary>
-        public SdmxStructureType Context
+        public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
+
+        /// <inheritdoc />
+        public virtual IStructureReferenceIterator StartFlowRefIterator()
         {
-            get
-            {
-                return _contextHolder ?? StructureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
-            }
+            _structureReferenceIterator.Reset();
+            return _structureReferenceIterator;
         }
 
         /// <summary>
         /// Format the query arguments.
         /// </summary>
         /// <param name="query">The query.</param>
-        private void FormatQuery(IList<string> query)
+        private static void FormatQuery(IList<string> query)
         {
             for (int i = 0; i < query.Count; i++)
             {
@@ -121,13 +134,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("Data query expected to contain Flow as the second argument");
             }
 
-            this.FormatQuery(querystring);
+            FormatQuery(querystring);
 
             _contextHolder = GetStructureType(querystring[1]);
 
-            string[] agencyIds = null;
-            string[] resourceIds = null;
-            string[] versions = null;
+            string[] agencyIds = {};
+            string[] resourceIds = {};
+            string[] versions = {};
             if (querystring.Count > 2)
             {
                 agencyIds = querystring[2].Split(',');
@@ -204,9 +217,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         this.SetIncludeHistory(value);
                     }
 
-                    else if (cParamRegex.IsMatch(key))
+                    else if (_cParamRegex.IsMatch(key))
                     {
-                        string component = cParamRegex.Match(key).Value;
+                        string component = _cParamRegex.Match(key).Value;
                         this.SetComponentValue(component, value);
                     }
 
@@ -222,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         private void SetComponentValue(string component, string value)
         {
-            if (ComponentFiltersHolder.Any(f => f.ComponentName.Equals(component)))
+            if (_componentFilters.Any(f => f.ComponentName.Equals(component)))
             {
                 throw new SdmxSemmanticException(
                     $"Duplicate component found: '{component}'. Parameter 'c' can only be used once per component.");
@@ -231,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             bool isTimeRange = component.Equals(TIME_RANGE_ATTRIBUTE, StringComparison.OrdinalIgnoreCase);
 
             ComponentFilter filter = _componentFilterParser.Parse(component, value, isTimeRange);
-            ComponentFiltersHolder.Add(filter);
+            _componentFilters.Add(filter);
 
             // do special cases
             if (isTimeRange)
@@ -250,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="context">The context.</param>
         /// <returns>the SDMX structure type</returns>
-        protected SdmxStructureType GetStructureType(string context)
+        private SdmxStructureType GetStructureType(string context)
         {
             if (string.IsNullOrWhiteSpace(context))
             {

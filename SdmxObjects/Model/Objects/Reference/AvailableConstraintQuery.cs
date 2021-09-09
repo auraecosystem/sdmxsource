@@ -22,11 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
-
     using System;
     using System.Collections.Generic;
     using System.Globalization;
@@ -35,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -74,9 +72,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentNullException(nameof(retrievalManger));
             }
 
-            IStructureReference queryReferenceBean = query.FlowRef.ChangeStarsToNull();
-            
-            Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(queryReferenceBean, query.QueryMetadata);
+            IRestAvailabilityQuery queryV2 = query as IRestAvailabilityQuery;
+
+            if (queryV2 != null)
+            {
+                IStructureReference queryReferenceBean = queryV2.FlowRef.ChangeStarsToNull();
+                Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(queryReferenceBean, queryV2.QueryMetadata);
+            }
+            else
+            {
+                Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(query.FlowRef);
+            }
             if (Dataflow == null)
             {
                 throw new SdmxNoResultsException("Cannot find dataflow for query " + query.FlowRef);
@@ -93,7 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             DateTo = query.EndPeriod;
             DataProvider = RetrieveDataProviders(query, retrievalManger);
             Selections = ParseKeyValues(query);
-            Selections.AddAll(ParseComponentFilters(query));
+            if (queryV2 != null)
+            {
+                Selections.AddAll(ParseComponentFilters(queryV2));   
+            }
             SpecificStructureReference = query.SpecificStructureReference;
             Mode = query.Mode;
             Components = ProcessComponents(query);
@@ -311,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="query">The query.</param>
         /// <returns>List&lt;IKeyValues&gt;.</returns>
-        private List<IKeyValues> ParseComponentFilters(IRestAvailableConstraintQuery query)
+        private List<IKeyValues> ParseComponentFilters(IRestAvailabilityQuery query)
         {
             var selections = new List<IKeyValues>();
 
@@ -327,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     if (filter.HasMultipleValues)
                     {
                         throw new NotImplementedException(
-                            $"Error for component filter: '{filter.ComponentName}'; quering for components with multiple values is not implemented.");
+                            $"Error for component filter: '{filter.ComponentName}'; querying for components with multiple values is not implemented.");
                     }
                     
                     // special case: time range

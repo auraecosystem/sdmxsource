@@ -72,12 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// The data query
         /// </summary>
-        private readonly IRestDataQuery _dataQuery;
-
-        /// <summary>
-        /// The query metadata
-        /// </summary>
-        protected IObjectQueryMetadata queryMetadataHolder = new AvailabilityQueryMetadataCore();
+        protected readonly IRestDataQuery DataQuery;
 
         /// <summary>
         /// Reference value, can be null which means none, any which means all and either the URN class of <see cref="SdmxStructureEnumType.Dsd"/> <see cref="SdmxStructureEnumType.CodeList"/> <see cref="SdmxStructureEnumType.Dataflow"/> <see cref="SdmxStructureEnumType.ConceptScheme"/> 
@@ -92,17 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// Holds the query components
         /// </summary>
-        protected IList<string> Path;
+        protected readonly IList<string> Path;
 
         /// <summary>
         /// Holds the initial query parameters
         /// </summary>
         protected readonly IDictionary<string, string> QueryParameters;
-
-        /// <summary>
-        /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
-        /// </summary>
-        protected readonly IStructureReferenceIterator StructureReferenceIterator;
 
         #endregion fields
 
@@ -143,9 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             Mode = GetMode(queryParameter);
 
-            _dataQuery = BuildDataQuery(Path, queryParameter);
-
-            StructureReferenceIterator = new StructureReferenceIteratorCore(StructureReferences);
+            DataQuery = BuildDataQuery(Path, queryParameter);
         }
 
 
@@ -156,27 +144,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.EndPeriod;
+                return this.DataQuery.EndPeriod;
             }
         }
 
         /// <inheritdoc />
-        public IStructureReference FlowRef
+        public virtual IStructureReference FlowRef
         {
             get
             {
-                return StructureReferenceIterator.Current;
-            }
-        }
-
-        /// <summary>
-        /// Used to feed the <see cref="StructureReferenceIterator"/>
-        /// </summary>
-        protected virtual IList<IStructureReference> StructureReferences
-        {
-            get
-            {
-                return new List<IStructureReference> { this._dataQuery.FlowRef };
+                return this.DataQuery.FlowRef;
             }
         }
 
@@ -185,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.ProviderRef;
+                return this.DataQuery.ProviderRef;
             }
         }
 
@@ -194,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.QueryList;
+                return this.DataQuery.QueryList;
             }
         }
 
@@ -212,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.StartPeriod;
+                return this.DataQuery.StartPeriod;
             }
         }
 
@@ -221,16 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.UpdatedAfter;
-            }
-        }
-
-        /// <inheritdoc />
-        public IObjectQueryMetadata QueryMetadata
-        {
-            get
-            {
-                return this.queryMetadataHolder;
+                return this.DataQuery.UpdatedAfter;
             }
         }
 
@@ -254,21 +222,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <inheritdoc />
         public AvailableConstraintQueryMode Mode { get; private set; }
-
-        /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters
-        {
-            get
-            {
-                return this._dataQuery.ComponentFilters;
-            }
-        }
-
-        /// <summary>
-        /// The context of the query.
-        /// Can only be dataflow.
-        /// </summary>
-        public virtual SdmxStructureType Context => SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
 
         #endregion properties
 
@@ -308,16 +261,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 path.Add(string.Join(".", dimensionValues));
             }
 
-            if (this._dataQuery.ProviderRef == null)
+            if (this.DataQuery.ProviderRef == null)
             {
                 path.Add(WildCard);
             }
             else
             {
-                IMaintainableRefObject provRefMaint = this._dataQuery.ProviderRef.MaintainableReference;
+                IMaintainableRefObject provRefMaint = this.DataQuery.ProviderRef.MaintainableReference;
 
                 string provAgency = provRefMaint.AgencyId ?? WildCard;
-                string provId = (this._dataQuery.ProviderRef.ChildReference == null) ? WildCard : this._dataQuery.ProviderRef.ChildReference.Id;
+                string provId = (this.DataQuery.ProviderRef.ChildReference == null) ? WildCard : this.DataQuery.ProviderRef.ChildReference.Id;
                 path.Add(provAgency + "," + provId);
             }
 
@@ -425,10 +378,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// Builds the <see cref="IRestDataQuery"/> object.
         /// </summary>
-        /// <param name="path">the query path.</param>
+        /// <param name="queryPath">the query path.</param>
         /// <param name="queryParameter">the query parameters.</param>
         /// <returns></returns>
-        protected virtual IRestDataQuery BuildDataQuery(IList<string> path, IDictionary<string, string> queryParameter)
+        protected virtual IRestDataQuery BuildDataQuery(IList<string> queryPath, IDictionary<string, string> queryParameter)
         {
             List<string> fakeDataPath = new List<string>
             {
@@ -436,9 +389,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             };
 
             // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
-            for (int i = 1; i < Math.Min(path.Count, 4); i++)
+            for (int i = 1; i < Math.Min(queryPath.Count, 4); i++)
             {
-                fakeDataPath.Add(path[i]);
+                fakeDataPath.Add(queryPath[i]);
             }
 
             var dataQuery = new RESTDataQueryCore(fakeDataPath, queryParameter);
@@ -467,13 +420,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
             return result;
-        }
-
-        /// <inheritdoc />
-        public virtual IStructureReferenceIterator StartFlowRefIterator()
-        {
-            StructureReferenceIterator.Reset();
-            return StructureReferenceIterator;
         }
 
         #endregion methods

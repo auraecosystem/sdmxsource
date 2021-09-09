@@ -90,26 +90,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// The mmode (TODO Parameter name might change) of the query
         /// </summary>
         AvailableConstraintQueryMode Mode { get; }
-
-        // SDMX REST 2.0 additions
-        /// <summary>
-        /// Allow multiple <see cref="IStructureReference"/>s.
-        /// </summary>
-        IStructureReferenceIterator StartFlowRefIterator();
-
-        /// <summary>
-        /// The query metadata
-        /// </summary>
-        IObjectQueryMetadata QueryMetadata { get; }
-
-        /// <summary>
-        /// A collection of filters for the components
-        /// </summary>
-        IList<ComponentFilter> ComponentFilters { get; }
-
-        /// <summary>
-        /// The context of the query
-        /// </summary>
-        SdmxStructureType Context { get; }
     }
 }

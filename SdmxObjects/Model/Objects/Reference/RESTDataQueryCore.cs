@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
@@ -28,7 +29,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-    using System.Linq;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -118,21 +118,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private bool _includeHistory;
 
         /// <summary>
-        /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
-        /// </summary>
-        protected readonly StructureReferenceIteratorCore StructureReferenceIterator;
-
-        /// <summary>
-        /// The query metadata
-        /// </summary>
-        protected IObjectQueryMetadata queryMetadataHolder = new DataQueryMetadataCore();
-
-        /// <summary>
-        /// Field for <see cref="ComponentFilters"/>
-        /// </summary>
-        protected readonly List<ComponentFilter> ComponentFiltersHolder = new List<ComponentFilter>();
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="RESTDataQueryCore" /> class.
         ///     Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be
         ///     complete, example input:
@@ -190,8 +175,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             this.ParserQuerystring(path);
             this.ParserQueryParameters(queryParameters);
-
-            StructureReferenceIterator = new StructureReferenceIteratorCore(StructureReferences);
         }
 
         /// <summary>
@@ -209,8 +192,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this._queryList = new List<ISet<string>>();
             this.ParserQuerystring(querystring);
             this.ParserQueryParameters(queryParameters);
-
-            StructureReferenceIterator = new StructureReferenceIteratorCore(StructureReferences);
         }
 
         /// <summary>
@@ -258,18 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this.StructureReferenceIterator.Current;
-            }
-        }
-
-        /// <summary>
-        /// The structure references when multiple are requested.
-        /// </summary>
-        protected virtual IList<IStructureReference> StructureReferences
-        {
-            get
-            {
-                return new List<IStructureReference> { this._flowRef };
+                return this._flowRef;
             }
         }
 
@@ -350,24 +320,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             get
             {
                 return this._updatedAfter;
-            }
-        }
-
-        /// <inheritdoc />
-        public IObjectQueryMetadata QueryMetadata
-        {
-            get
-            {
-                return this.queryMetadataHolder;
-            }
-        }
-
-        /// <inheritdoc />
-        public IList<ComponentFilter> ComponentFilters
-        {
-            get
-            {
-                return this.ComponentFiltersHolder;
             }
         }
 
@@ -889,13 +841,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 this._providerRef = ParseProviderRef(value);
             }
-        }
-
-        /// <inheritdoc />
-        public virtual IStructureReferenceIterator StartFlowRefIterator()
-        {
-            StructureReferenceIterator.Reset();
-            return StructureReferenceIterator;
         }
     }
 }

@@ -96,21 +96,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the updated after date to  the data from, or null if undefined
         /// </summary>
         ISdmxDate UpdatedAfter { get; }
-
-        // SDMX REST 2.0 additions
-        /// <summary>
-        /// Allow multiple <see cref="IStructureReference"/>s
-        /// </summary>
-        IStructureReferenceIterator StartFlowRefIterator();
-        
-        /// <summary>
-        /// The query metadata
-        /// </summary>
-        IObjectQueryMetadata QueryMetadata { get; }
-        
-        /// <summary>
-        /// A collection of filters for the components
-        /// </summary>
-        IList<ComponentFilter> ComponentFilters { get; }
     }
 }

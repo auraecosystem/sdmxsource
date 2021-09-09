@@ -25,24 +25,16 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     /// <summary>
-    /// Holds the query metadata for the availability requests.
+    /// Holds the query metadata for the data requests.
     /// </summary>
     public class DataQueryMetadataCore : AvailabilityQueryMetadataCore
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryMetadataCore"/> class with default values.
-        /// </summary>
-        public DataQueryMetadataCore()
-            : base()
-        {
-        }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DataQueryMetadataCore"/> class, by parsing the query string
         /// </summary>
-        /// <param name="querystring"></param>
-        public DataQueryMetadataCore(string[] querystring)
-            : base(querystring)
+        /// <param name="queryString">The query string to parse.</param>
+        public DataQueryMetadataCore(string[] queryString)
+            : base(queryString)
         {
         }
     }

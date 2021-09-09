@@ -40,11 +40,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         public int Count => _structureReferenceIterator.Count;
 
         /// <summary>
-        /// Initializes a new instanse of the class <see cref="DataQueryIteratorCore"/>
+        /// Initializes a new instance of the class <see cref="DataQueryIteratorCore"/>
         /// </summary>
         /// <param name="buildDataQuery">The function to run in <see cref="MoveNext"/></param>
         /// <param name="restQuery">The rest query to get the info from.</param>
-        public DataQueryIteratorCore(Action buildDataQuery, IRestDataQuery restQuery)
+        public DataQueryIteratorCore(Action buildDataQuery, IRestDataQueryV2 restQuery)
         {
             this._buildDataQuery = buildDataQuery;
             _structureReferenceIterator = restQuery.StartFlowRefIterator();
