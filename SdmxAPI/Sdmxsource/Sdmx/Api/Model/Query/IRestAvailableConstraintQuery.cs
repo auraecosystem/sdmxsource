@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///     Gets the dataflow reference
         /// </summary>
         IStructureReference FlowRef { get; }
-        
+
         /// <summary>
         ///     Gets the data provider reference, or null if ALL. TODO might not be needed 
         /// </summary>

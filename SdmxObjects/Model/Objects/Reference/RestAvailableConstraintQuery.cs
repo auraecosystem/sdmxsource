@@ -42,30 +42,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// </summary>
     public class RestAvailableConstraintQuery : IRestAvailableConstraintQuery
     {
+        #region fields
+
         /// <summary>
         /// THIS WILL MOST PROBABLY CHANGE. 
         /// </summary>
         public const string ResourceName = "availableconstraint";
 
         /// <summary>
+        /// Overridable field for the <see cref="ResourceName"/>
+        /// </summary>
+        protected virtual string QueryResourceName => ResourceName;
+
+        /// <summary>
         /// The reference parameter
         /// </summary>
-        private const string ReferencesQueryParameter = "references";
+        protected const string ReferencesQueryParameter = "references";
 
         /// <summary>
         /// The mode parameter
         /// </summary>
-        private const string ModeQueryParameter = "mode";
+        protected const string ModeQueryParameter = "mode";
 
         /// <summary>
         /// ALL wild card
         /// </summary>
-        private const string WildCard = "ALL";
+        protected virtual string WildCard => "ALL";
 
         /// <summary>
         /// The data query
         /// </summary>
-        private readonly IRestDataQuery _dataQuery;
+        protected readonly IRestDataQuery DataQuery;
 
         /// <summary>
         /// Reference value, can be null which means none, any which means all and either the URN class of <see cref="SdmxStructureEnumType.Dsd"/> <see cref="SdmxStructureEnumType.CodeList"/> <see cref="SdmxStructureEnumType.Dataflow"/> <see cref="SdmxStructureEnumType.ConceptScheme"/> 
@@ -77,6 +84,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private readonly List<string> _componentIds = new List<string>();
 
+        /// <summary>
+        /// Holds the query components
+        /// </summary>
+        protected readonly IList<string> Path;
+
+        /// <summary>
+        /// Holds the initial query parameters
+        /// </summary>
+        protected readonly IDictionary<string, string> QueryParameters;
+
+        #endregion fields
+
         /// <inheritdoc />
         public RestAvailableConstraintQuery(string reststring, IDictionary<string, string> queryParameter)
         {
@@ -85,15 +104,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new System.ArgumentNullException("reststring");
             }
 
-            int dataIndex = reststring.IndexOf(ResourceName + "/", StringComparison.Ordinal);
+            int dataIndex = reststring.IndexOf(QueryResourceName + "/", StringComparison.Ordinal);
             if (dataIndex == -1)
             {
-                throw new SdmxSyntaxException("Query not for resource :" + ResourceName);
+                throw new SdmxSyntaxException("Query not for resource :" + QueryResourceName);
             }
 
             if (dataIndex > 0 && reststring[dataIndex - 1] != '/')
             {
-                throw new SdmxSyntaxException("Query not for resource :" + ResourceName);
+                throw new SdmxSyntaxException("Query not for resource :" + QueryResourceName);
             }
 
             // TODO the following depends if provider ref makes it in the standard (open question at this time)
@@ -102,54 +121,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 queryParameter = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             }
 
-            var path = UrnUtil.ExtractPathAndQueryParameters(reststring.Substring(dataIndex), queryParameter);
-            List<string> fakeDataPath = new List<string>();
-            fakeDataPath.Add("data");
+            QueryParameters = new Dictionary<string, string>(queryParameter);
 
-            // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
-            for (int i = 1; i < Math.Min(path.Count, 4); i++)
-            {
-                fakeDataPath.Add(path[i]);
-            }
+            Path = UrnUtil.ExtractPathAndQueryParameters(reststring.Substring(dataIndex), queryParameter);
 
-            if (path.Count > 4)
-            {
-                var componentPart = path[4];
-                if (!WildCard.Equals(componentPart, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(componentPart))
-                {
-                    this._componentIds.AddRange(componentPart.Split('+'));
-                }
-            }
+            this._componentIds.AddRange(GetComponentIds(Path));
 
             var referenceValue = GetReferenceValue(queryParameter);
-
-            Mode = GetMode(queryParameter);
-
             // all -> Any , none-> null, others expect to be codelist, conceptscheme, datastructure, dataflow
             _specificStructure = ParseReference(referenceValue);
 
-            _dataQuery = new RESTDataQueryCore(fakeDataPath, queryParameter);
-            if (_dataQuery.FlowRef == null)
-            {
-                throw new SdmxSemmanticException("At least the Dataflow id must be specified");
-            }
+            Mode = GetMode(queryParameter);
+
+            DataQuery = BuildDataQuery(Path, queryParameter);
         }
+
+
+        #region properties
 
         /// <inheritdoc />
         public ISdmxDate EndPeriod
         {
             get
             {
-                return this._dataQuery.EndPeriod;
+                return this.DataQuery.EndPeriod;
             }
         }
 
         /// <inheritdoc />
-        public IStructureReference FlowRef
+        public virtual IStructureReference FlowRef
         {
             get
             {
-                return this._dataQuery.FlowRef;
+                return this.DataQuery.FlowRef;
             }
         }
 
@@ -158,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.ProviderRef;
+                return this.DataQuery.ProviderRef;
             }
         }
 
@@ -167,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.QueryList;
+                return this.DataQuery.QueryList;
             }
         }
 
@@ -185,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.StartPeriod;
+                return this.DataQuery.StartPeriod;
             }
         }
 
@@ -194,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return this._dataQuery.UpdatedAfter;
+                return this.DataQuery.UpdatedAfter;
             }
         }
 
@@ -218,6 +222,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <inheritdoc />
         public AvailableConstraintQueryMode Mode { get; private set; }
+
+        #endregion properties
+
+        #region methods
 
         /// <summary>
         ///     Returns a <see cref="System.String" /> that represents this instance.
@@ -253,16 +261,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 path.Add(string.Join(".", dimensionValues));
             }
 
-            if (this._dataQuery.ProviderRef == null)
+            if (this.DataQuery.ProviderRef == null)
             {
                 path.Add(WildCard);
             }
             else
             {
-                IMaintainableRefObject provRefMaint = this._dataQuery.ProviderRef.MaintainableReference;
+                IMaintainableRefObject provRefMaint = this.DataQuery.ProviderRef.MaintainableReference;
 
                 string provAgency = provRefMaint.AgencyId ?? WildCard;
-                string provId = (this._dataQuery.ProviderRef.ChildReference == null) ? WildCard : this._dataQuery.ProviderRef.ChildReference.Id;
+                string provId = (this.DataQuery.ProviderRef.ChildReference == null) ? WildCard : this.DataQuery.ProviderRef.ChildReference.Id;
                 path.Add(provAgency + "," + provId);
             }
 
@@ -347,7 +355,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return referenceValue;
         }
 
-        private SdmxStructureType ParseReference(string referenceValue)
+        /// <summary>
+        /// Parse the reference query parameter value.
+        /// </summary>
+        /// <param name="referenceValue">the value</param>
+        /// <returns></returns>
+        protected virtual SdmxStructureType ParseReference(string referenceValue)
         {
             if (string.IsNullOrWhiteSpace(referenceValue))
             {
@@ -362,5 +375,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             return SdmxStructureType.ParseClass(referenceValue);
         }
 
+        /// <summary>
+        /// Builds the <see cref="IRestDataQuery"/> object.
+        /// </summary>
+        /// <param name="queryPath">the query path.</param>
+        /// <param name="queryParameter">the query parameters.</param>
+        /// <returns></returns>
+        protected virtual IRestDataQuery BuildDataQuery(IList<string> queryPath, IDictionary<string, string> queryParameter)
+        {
+            List<string> fakeDataPath = new List<string>
+            {
+                "data"
+            };
+
+            // for data we want data/flowref/key/providerRef but we might have <resource>/flowref/key/providerRef/componentIds
+            for (int i = 1; i < Math.Min(queryPath.Count, 4); i++)
+            {
+                fakeDataPath.Add(queryPath[i]);
+            }
+
+            var dataQuery = new RESTDataQueryCore(fakeDataPath, queryParameter);
+            if (dataQuery.FlowRef == null)
+            {
+                throw new SdmxSemmanticException("At least the Dataflow id must be specified");
+            }
+
+            return dataQuery;
+        }
+
+        /// <summary>
+        /// Gets from the query the component ids for which the application will return the information.
+        /// </summary>
+        /// <param name="path">The query path</param>
+        /// <returns></returns>
+        protected virtual IList<string> GetComponentIds(IList<string> path)
+        {
+            var result = new List<String>();
+            if (Path.Count > 4)
+            {
+                var componentPart = Path[4];
+                if (!WildCard.Equals(componentPart, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(componentPart))
+                {
+                    result.AddRange(componentPart.Split('+'));
+                }
+            }
+            return result;
+        }
+
+        #endregion methods
     }
 }

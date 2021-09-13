@@ -21,6 +21,10 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+using NUnit.Framework.Constraints;
+
 namespace SdmxQueryBuilderTests
 {
     using System.Collections.Generic;
@@ -352,6 +356,68 @@ namespace SdmxQueryBuilderTests
         {
             var restStructureQueryCore = new RESTStructureQueryCore(restQuery);
             Assert.That(restStructureQueryCore.SpecificItems.Contains("SOME"));
+        }
+
+        [TestCase("ATTR1","A,B+M")]
+        public void TestRestV2ComponentFilterParserMultipleValues(string componentName, string queryValue)
+        {
+            int filterCount = 0;
+            var parser = new RESTComponentFilterParserV2();
+            var componentFilter = parser.Parse(componentName, queryValue);
+            var iterator = componentFilter.StartIterator();
+            while (iterator.MoveNext())
+            {
+                filterCount++;
+                var filter = iterator.Current;
+                
+                Assert.AreEqual(filter.ComponentName, componentName);
+                Assert.AreEqual(filter.OperatorType.EnumType, RESTQueryOperatorEnumType.Equals);
+                
+                Assert.True(filter.Values.Count == 1);
+                Assert.AreEqual(filter.Values.Single() , "A");
+                
+                Assert.True(filter.HasMultipleValues);
+                Assert.True(filter.MultipleValues.Count == 1);
+                var multipleValue = filter.MultipleValues.Single();
+                Assert.True(multipleValue.Count == 2);
+                Assert.AreEqual(multipleValue[0], "B");
+                Assert.AreEqual(multipleValue[1], "M");
+            }
+            Assert.True(filterCount == 1);
+        }
+
+        [TestCase("TIME_PERIOD","ge:2020-01+le:2020-12")]
+        public void TestRestV2ComponentFilterParserMultipleOperators(string componentName, string queryValue)
+        {
+            int filterCount = 0;
+            var parser = new RESTComponentFilterParserV2();
+            var componentFilter = parser.Parse(componentName, queryValue, true);
+            var iterator = componentFilter.StartIterator();
+            while (iterator.MoveNext())
+            {
+                filterCount++;
+                var filter = iterator.Current;
+                
+                Assert.AreEqual(filter.ComponentName, componentName);
+                Assert.True(filter.IsTimeRange);
+                Assert.False(filter.HasMultipleValues);
+
+                if (filterCount == 1)
+                {
+                    Assert.AreEqual(filter.OperatorType.EnumType, RESTQueryOperatorEnumType.GreaterThanOrEqualTo);
+                    Assert.Null(filter.LogicalOperator);
+                    Assert.True(filter.Values.Count == 1);
+                    Assert.AreEqual(filter.Values.Single() , "2020-01");
+                }
+                else if (filterCount == 2)
+                {
+                    Assert.AreEqual(filter.OperatorType.EnumType, RESTQueryOperatorEnumType.LessThanOrEqualTo);
+                    Assert.AreEqual(filter.LogicalOperator, 0);
+                    Assert.True(filter.Values.Count == 1);
+                    Assert.AreEqual(filter.Values.Single() , "2020-12");
+                }
+            }
+            Assert.True(filterCount == 2);
         }
 
         private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )

@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     #region Using directives
 
     using System.Collections.Generic;
-
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -75,5 +75,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     true if the value is set to be cascaded
         /// </returns>
         bool IsCascadeValue(string value);
+
+        /// <summary>
+        /// The comparison operator for the component values.
+        /// </summary>
+        RESTQueryOperator OperatorType { get; }
     }
 }

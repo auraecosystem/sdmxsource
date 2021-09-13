@@ -35,10 +35,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -67,6 +69,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     The _last updated.
         /// </summary>
         private readonly ISdmxDate _lastUpdated;
+
+        /// <summary>
+        /// The rest data query.
+        /// </summary>
+        private readonly IRestDataQuery _dataQuery;
+
+        /// <summary>
+        /// The retrieval manager.
+        /// </summary>
+        private readonly ISdmxObjectRetrievalManager _retrievalManager;
+
+        /// <summary>
+        /// The apply contentConstraints flag.
+        /// </summary>
+        private readonly bool _applyContentConstraints;
+
+        /// <summary>
+        /// A flag to use in <see cref="SetStructureReferences"/>
+        /// </summary>
+        private bool _structureAlreadySet;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -98,6 +120,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 throw new ArgumentNullException("retrievalManager");
             }
 
+            this._dataQuery = dataQuery;
+            this._retrievalManager = retrievalManager;
+            this._applyContentConstraints = applyContentConstraints;
+
             this._lastUpdated = dataQuery.UpdatedAfter;
             this._dataQueryDetail = dataQuery.QueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
@@ -109,20 +135,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
-            this.RetrieveDataflow(dataQuery, retrievalManager);
-
-            this.RetrieveDsd(retrievalManager);
-
-            RetrieveDataProviders(dataQuery, retrievalManager);
-
-            this.BuildSelections(dataQuery);
-
-            if (applyContentConstraints)
-            {
-                this.ApplyContentConstraints(dataQuery, retrievalManager);
-            }
-
-            this.ValidateQuery();
+            SetStructureReferences();
+            this._structureAlreadySet = true;
         }
 
         /// <summary>Gets or sets a value indicating whether [include history].</summary>
@@ -468,6 +482,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
+        /// Builds the query info based on a different <see cref="IRestDataQuery.FlowRef"/>.
+        /// </summary>
+        public void SetStructureReferences()
+        {
+            // a constructor is using this method for the initial dataQuery.FlowRef,
+            // so avoid rebuilding during iterations.
+            if (this._structureAlreadySet)
+            {
+                this._structureAlreadySet = false;
+                return;
+            }
+
+            this.RetrieveDataflow(this._dataQuery, this._retrievalManager);
+
+            this.RetrieveDsd(this._retrievalManager);
+
+            RetrieveDataProviders(this._dataQuery, this._retrievalManager);
+
+            this.BuildSelections(this._dataQuery);
+
+            if (this._applyContentConstraints)
+            {
+                this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
+            }
+
+            this.ValidateQuery();
+        }
+
+        /// <summary>
         ///     Builds the empty query.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
@@ -644,7 +687,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <exception cref="SdmxNoResultsException">Data Flow could not be found for query :  + dataQuery.FlowRef</exception>
         private void RetrieveDataflow(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
-            this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+            if (dataQuery is IRestDataQueryV2 dataQueryV2)
+            {
+                IStructureReference queryReferenceBean = dataQueryV2.FlowRef.ChangeStarsToNull();
+                this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(queryReferenceBean, dataQueryV2.QueryMetadata);
+            }
+            else
+            {
+                this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+            }
+            
             if (this.Dataflow == null)
             {
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);

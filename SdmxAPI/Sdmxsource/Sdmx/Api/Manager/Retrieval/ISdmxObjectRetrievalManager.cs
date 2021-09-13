@@ -119,6 +119,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
             where T : IMaintainableObject;
 
         /// <summary>
+        ///     Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the
+        ///     IMaintainableRefObject.
+        ///     <p />
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
+        /// <param name="maintainableReference">
+        ///     The reference object that must match on the returned structure. If version information is missing, then latest
+        ///     version is assumed
+        /// </param>
+        /// <param name="metadata">The metadata</param>
+        /// <returns>
+        ///     The <see cref="IMaintainableObject" /> .
+        /// </returns>
+        T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference,  IObjectQueryMetadata metadata)
+            where T : IMaintainableObject;
+
+        /// <summary>
         ///     Gets a set of all MaintainableObjects of type T
         ///     <p />
         ///     An empty Set will be returned if there are no matches to the query
@@ -166,6 +184,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
             IMaintainableRefObject maintainableReference, 
             bool returnStub, 
             bool returnLatest) where T : IMaintainableObject;
+
+        /// <summary>
+        ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
+        ///     argument.
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <typeparam name="T">The type of the maintainable.</typeparam>
+        /// <param name="maintainableReference">
+        ///     Contains the identifiers of the structures to returns, can include wildcarded
+        ///     values (null indicates a wildcard).
+        /// </param>
+        /// <param name="metadata">The metadata</param>
+        /// <returns>
+        ///     The set of <see cref="IMaintainableObject" /> .
+        /// </returns>
+        ISet<T> GetMaintainableObjects<T>(
+            IMaintainableRefObject maintainableReference,
+            IObjectQueryMetadata metadata) where T : IMaintainableObject;
 
         /// <summary>
         ///     Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject
