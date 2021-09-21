@@ -244,6 +244,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return MessageEnumType.SdmxCsv;
             }
 
+            if (IsCsvV2(sourceData))
+            {
+                return MessageEnumType.SdmxCsvV20;
+            }
+
             if (IsEdi(sourceData))
             {
                 return MessageEnumType.SdmxEdi;
@@ -481,6 +486,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             if (IsCsv(sourceData))
             {
                 return SdmxSchemaEnumType.Csv;
+            }
+            
+            if (IsCsvV2(sourceData))
+            {
+                return SdmxSchemaEnumType.CsvV20;
             }
 
             if (IsEcv(sourceData))
@@ -741,6 +751,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         private static bool IsCsv(IReadableDataLocation sourceData)
         {
             return ReadFirstPortion(sourceData).StartsWith("DATAFLOW", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// The is csv v2.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> .
+        /// </returns>
+        private static bool IsCsvV2(IReadableDataLocation sourceData)
+        {
+            return ReadFirstPortion(sourceData).StartsWith("STRUCTURE", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>

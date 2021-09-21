@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataReaderManager.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     #endregion
@@ -49,6 +50,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="dataflowObject">
         ///     The data flow object (optional)
         /// </param>
+        /// <param name="msd">
+        ///     The metadata structure definition object (optional)
+        /// </param>
         /// <returns>
         ///     The data reader engine
         /// </returns>
@@ -56,7 +60,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         IDataReaderEngine GetDataReaderEngine(
             IReadableDataLocation sourceData, 
             IDataStructureObject dsd, 
-            IDataflowObject dataflowObject);
+            IDataflowObject dataflowObject,
+            IMetadataStructureDefinitionObject msd = null);
 
         /// <summary>
         ///     Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation

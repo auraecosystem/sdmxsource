@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataReaderManager.cs" company="EUROSTAT">
 //   Date Created : 2014-07-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
@@ -40,26 +41,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <summary>
         ///     The _engines
         /// </summary>
-        private readonly IDataReaderFactory[] _engines;
+        private readonly IDataReaderFactory[] _factories;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataReaderManager" /> class.
         /// </summary>
-        /// <param name="engines">
-        ///     The engines.
+        /// <param name="factories">
+        ///     The factories.
         /// </param>
-        public DataReaderManager(params IDataReaderFactory[] engines)
+        public DataReaderManager(params IDataReaderFactory[] factories)
         {
-            if (engines == null || engines.Length == 0)
+            if (factories == null || factories.Length == 0)
             {
-                this._engines = new IDataReaderFactory[]
+                this._factories = new IDataReaderFactory[]
                                     {
                                        new SdmxDataReaderFactory(new DataInformationManager(), new EdiParseManager()) 
                                     };
             }
             else
             {
-                this._engines = engines;
+                this._factories = factories;
             }
         }
 
@@ -75,6 +76,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <param name="dataflowObject">
         ///     The data flow object (optional)
         /// </param>
+        /// <param name="msd">
+        ///     The metadata structure definition object (optional)
+        /// </param>
         /// <returns>
         ///     The data reader engine
         /// </returns>
@@ -82,11 +86,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         public IDataReaderEngine GetDataReaderEngine(
             IReadableDataLocation sourceData, 
             IDataStructureObject dsd, 
-            IDataflowObject dataflowObject)
+            IDataflowObject dataflowObject,
+            IMetadataStructureDefinitionObject msd = null)
         {
-            foreach (var currentFactory in this._engines)
+            foreach (var currentFactory in this._factories)
             {
-                IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, dsd, dataflowObject);
+                IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, dsd, dataflowObject, msd);
                 if (dre != null)
                 {
                     return dre;
@@ -113,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             IReadableDataLocation sourceData, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
-            foreach (var currentFactory in this._engines)
+            foreach (var currentFactory in this._factories)
             {
                 IDataReaderEngine dre = currentFactory.GetDataReaderEngine(sourceData, retrievalManager);
                 if (dre != null)
