@@ -77,7 +77,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             if (queryV2 != null)
             {
                 IStructureReference queryReferenceBean = queryV2.FlowRef.ChangeStarsToNull();
-                Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(queryReferenceBean, queryV2.QueryMetadata);
+                try
+                {
+                    Dataflow = retrievalManger.GetMaintainableObject<IDataflowObject>(queryReferenceBean, queryV2.QueryMetadata);
+                }
+                catch (SdmxException e)
+                {
+                    if (e.Message.StartsWith("Did not expect more then 1 structure from query"))
+                    {
+                        throw new SdmxNotImplementedException(
+                            "Keyword '*' cannot be used to retrieve multiple dataflows for the same agency or for different versions. " +
+                                    "Feature not yet implemented. Please try to provide the exact values.");
+                    }
+                    
+                    throw;
+                }
+                // the above could be the case for '*' in either agencyId, resourceId or version
+                // TODO (konstantinos): try implement by creating a new version of the interface/class with a new IMaintainableObjectIterator
             }
             else
             {
