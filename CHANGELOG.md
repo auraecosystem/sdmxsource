@@ -1,5 +1,18 @@
 # Changelog
 
+## sdmxsource.net v8.7.0 (2021-09-23)
+
+### Details v8.7.0
+
+1. Introduce the changes under SDMX 3.0 REST API 
+
+### Tickets v8.7.0
+
+The following new features added:
+
+- SDMXRI-1750: Allow retrieving data with constrained but non-provided optional attributes (OECD,PULL_REQUEST)
+- SDMXRI-1565: SDMX 3.0 REST WS implementation (future-QTM)
+
 ## sdmxsource.net v8.6.0 (2021-09-02)
 
 ### Details v8.6.0
