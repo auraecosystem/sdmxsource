@@ -810,7 +810,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                         continue;
                     }
 
-                    dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintAttribute.Id, new HashSet<string>(constraintAttribute.Values)));
+                    var constraintValues = new HashSet<string>(constraintAttribute.Values);
+
+                    if (!this.DataStructure.Attributes.FirstOrDefault(a => a.Id.Equals(constraintAttribute.Id, StringComparison.InvariantCultureIgnoreCase))?.Mandatory ?? false)
+                    {
+                        //Add empty string value to let the allowed constraint include observations with optional attribute value not provided
+                        constraintValues.Add("");
+                    }
+
+                    dataQuerySelectionGroup.SelectionsSet.Add(new DataQueryDimensionSelectionImpl(constraintAttribute.Id, constraintValues));
                 }
             }
             
