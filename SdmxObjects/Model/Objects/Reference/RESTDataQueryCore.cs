@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The query list
         /// </summary>
-        private readonly IList<ISet<string>> _queryList;
+        protected readonly IList<ISet<string>> _queryList;
 
         /// <summary>
         ///     The ReportingTimePeriod object
@@ -799,12 +799,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     ISet<string> selectionsList = new HashSet<string>();
                     this._queryList.Add(selectionsList);
-                    
-                    // treat 'all' keyword as no filter 
-                    if (currentKey.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
 
                     // NOTE in .NET Split does not accept regex like in Java.
                     foreach (string currentSelection in currentKey.Split('+'))
