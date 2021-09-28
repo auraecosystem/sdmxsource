@@ -191,6 +191,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <inheritdoc />
         public bool IsValidPeriod(string sdmxPeriod)
         {
+            // TODO split DateTime and Hourly.
+            // TODO check why we need all those instead 
+            // return DateTimeOffset.TryParse(sdmxPeriod, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal,out result);
             if (sdmxPeriod == null)
             {
                 throw new ArgumentNullException("sdmxPeriod");
@@ -208,6 +211,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 // yyyy-mm-ddThh:mm:sszzz
                 DateTimeOffset result;
                 return DateTimeOffset.TryParseExact(sdmxPeriod, new string[] { "u", "o", SdmxDateTimeFormatOffset, SdmxDateTimeFormatZ }, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
+            }
+
+            // Quick fix for accepting milliseconds TODO move to another TimeFormat
+            if (sdmxPeriod.Length >= 23 && sdmxPeriod.IndexOfAny(new char[] { '/', ' ', 'P' }) == -1)
+            {
+                // yyyy-mm-ddThh:mm:ss.ssszzz
+                DateTimeOffset result;
+                return DateTimeOffset.TryParse(sdmxPeriod,  CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out result);
             }
 
             return false;
