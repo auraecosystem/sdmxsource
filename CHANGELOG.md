@@ -1,5 +1,20 @@
 # Changelog
 
+## sdmxsource.net v8.7.1 (2021-09-29)
+
+### Details v8.7.1
+
+1. Accept ISO 8601 Milliseconds. Note writting them is not supported.
+1. SDMX CSV 2.0.0 (SDMX 3.0.0) parsing support
+
+
+### Tickets v8.7.1
+
+The following new features added:
+
+- SDMXRI-1745: Implement SDMX-CSV 2.0.0 data reader (OECD,PULL_REQUEST)
+- SDMXRI-1659: nuget.org GetTimeFormatOfDate reports invalid ISO date time (nuget)
+
 ## sdmxsource.net v8.7.0 (2021-09-23)
 
 ### Details v8.7.0
