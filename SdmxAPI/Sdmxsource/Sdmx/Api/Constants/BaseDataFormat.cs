@@ -72,9 +72,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         MessageGroup, 
 
         /// <summary>
-        ///     Any type of delimited data
+        ///     Csv format
         /// </summary>
-        Csv, 
+        Csv,
+
+        /// <summary>
+        ///     Csv v2.0 format
+        /// </summary>
+        CsvV20,
 
         /// <summary>
         ///     SDMX JSON Format
@@ -140,7 +145,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new BaseDataFormat(
                         BaseDataFormatEnumType.Csv, 
                         null)
-                    }, 
+                    },
+                    {
+                        BaseDataFormatEnumType.CsvV20,
+                        new BaseDataFormat(
+                            BaseDataFormatEnumType.CsvV20,
+                            null)
+                    },
                     {
                         BaseDataFormatEnumType.Json, 
                         new BaseDataFormat(

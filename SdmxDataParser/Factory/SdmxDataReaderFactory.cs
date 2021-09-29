@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxDataReaderFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-05-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Csv;
@@ -87,6 +88,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         /// <param name="sourceData">The source data, giving access to an InputStream of the data.</param>
         /// <param name="dsd">The Data Structure Definition, describes the data in terms of the dimensionality.</param>
         /// <param name="dataflow">The dataflow (optional). Provides further information about the data.</param>
+        /// <param name="msd">The metadata structure definition object (optional)</param>
         /// <returns>The <see cref="IDataReaderEngine" />; otherwise null if the <paramref name="sourceData" /> cannot be read.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="sourceData" /> is null -or- <paramref name="dsd" /> is null</exception>
         /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
@@ -94,7 +96,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         public IDataReaderEngine GetDataReaderEngine(
             IReadableDataLocation sourceData, 
             IDataStructureObject dsd, 
-            IDataflowObject dataflow)
+            IDataflowObject dataflow,
+            IMetadataStructureDefinitionObject msd = null)
         {
             _log.Debug("Get DataReader Engine");
 
@@ -132,6 +135,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 {
                     case BaseDataFormatEnumType.Csv:
                         return new CsvDataReaderEngine(sourceData, null, dataflow, dsd);
+                    case BaseDataFormatEnumType.CsvV20:
+                        return new CsvDataReaderEngineV2(sourceData, null, dataflow, dsd, msd);
                     case BaseDataFormatEnumType.Compact:
                         return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
@@ -213,6 +218,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 {
                     case BaseDataFormatEnumType.Csv:
                         return new CsvDataReaderEngine(sourceData, retrievalManager, null, null);
+                    case BaseDataFormatEnumType.CsvV20:
+                        return new CsvDataReaderEngineV2(sourceData, retrievalManager, null, null, null);
                     case BaseDataFormatEnumType.Compact:
                         return new CompactDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Generic:

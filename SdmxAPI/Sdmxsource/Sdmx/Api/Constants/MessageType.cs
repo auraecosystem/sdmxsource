@@ -96,6 +96,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         SdmxCsv,
 
         /// <summary>
+        ///     The sdmx csv v2.0.
+        /// </summary>
+        SdmxCsvV20,
+
+        /// <summary>
         ///     The sdmx edi.
         /// </summary>
         SdmxEdi, 

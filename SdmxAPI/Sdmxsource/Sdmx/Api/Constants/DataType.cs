@@ -179,6 +179,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Csv,
 
         /// <summary>
+        /// The CSV v2.0 - this used in C# version of the application
+        /// </summary>
+        CsvV20,
+
+        /// <summary>
         /// Non SDMX or not known SDMX format which SDMX v2.1 behavior
         /// </summary>
         Other21,
@@ -375,6 +380,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                                DataEnumType.Csv, 
                                                                                                SdmxSchemaEnumType.Csv,
                                                                                                BaseDataFormatEnumType.Csv)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.CsvV20,
+                                                                                           new DataType(
+                                                                                               DataEnumType.CsvV20,
+                                                                                               SdmxSchemaEnumType.CsvV20,
+                                                                                               BaseDataFormatEnumType.CsvV20)
                                                                                        },
                                                                                        {
                                                                                            DataEnumType.Other20,

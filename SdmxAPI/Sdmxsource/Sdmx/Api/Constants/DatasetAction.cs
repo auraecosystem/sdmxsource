@@ -75,27 +75,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     {
                         DatasetActionEnumType.Append, 
-                        new DatasetAction(
-                        DatasetActionEnumType.Append, 
-                        "Append")
+                        new DatasetAction(DatasetActionEnumType.Append, "Append","A")
                     }, 
                     {
                         DatasetActionEnumType.Replace, 
-                        new DatasetAction(
-                        DatasetActionEnumType.Replace, 
-                        "Replace")
+                        new DatasetAction(DatasetActionEnumType.Replace, "Replace", "R")
                     }, 
                     {
                         DatasetActionEnumType.Delete, 
-                        new DatasetAction(
-                        DatasetActionEnumType.Delete, 
-                        "Delete")
+                        new DatasetAction(DatasetActionEnumType.Delete, "Delete", "D")
                     }, 
                     {
                         DatasetActionEnumType.Information, 
-                        new DatasetAction(
-                        DatasetActionEnumType.Information, 
-                        "Information")
+                        new DatasetAction(DatasetActionEnumType.Information, "Information", "I")
                     }
                 };
 
@@ -105,14 +97,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private readonly string _action;
 
         /// <summary>
+        ///     The _shortFormat.
+        /// </summary>
+        private readonly string _shortFormat;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="DatasetAction" /> class.
         /// </summary>
         /// <param name="enumType"> The enumeration type. </param>
         /// <param name="action">The action. </param>
-        private DatasetAction(DatasetActionEnumType enumType, string action)
+        /// <param name="shortFormat">The action in short format.</param>
+        private DatasetAction(DatasetActionEnumType enumType, string action, string shortFormat)
             : base(enumType)
         {
             this._action = action;
+            this._shortFormat = shortFormat;
         }
 
         /// <summary>
@@ -134,6 +133,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 return this._action;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the short format.
+        /// </summary>
+        public string ShortFormat
+        {
+            get
+            {
+                return this._shortFormat;
             }
         }
 
@@ -162,7 +172,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             foreach (DatasetAction currentAction in Values)
             {
-                if (currentAction.Action.Equals(action, StringComparison.OrdinalIgnoreCase))
+                if (currentAction.Action.Equals(action, StringComparison.OrdinalIgnoreCase) ||
+                    currentAction.ShortFormat.Equals(action, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentAction;
                 }
@@ -176,6 +187,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 sb.Append(concat);
                 sb.Append(currentArgument.Action);
                 concat = ", ";
+                sb.Append(concat);
+                sb.Append(currentArgument.ShortFormat);
             }
 
             throw new ArgumentException("Unknown Dataset Action, allowed values are  '" + sb + "'");

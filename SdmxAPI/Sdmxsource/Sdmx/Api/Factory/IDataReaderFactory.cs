@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataReaderFactory.cs" company="EUROSTAT">
 //   Date Created : 2014-05-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
@@ -42,12 +43,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         /// <param name="sourceData">The source data, giving access to an InputStream of the data.</param>
         /// <param name="dsd">The Data Structure Definition, describes the data in terms of the dimensionality.</param>
         /// <param name="dataflow">The dataflow (optional). Provides further information about the data.</param>
+        /// <param name="msd">The metadata structure definition object (optional)</param>
         /// <returns>The <see cref="IDataReaderEngine" />; otherwise null if the <paramref name="sourceData" /> cannot be read.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="sourceData" /> is null -or- <paramref name="dsd" /> is null</exception>
         IDataReaderEngine GetDataReaderEngine(
             IReadableDataLocation sourceData, 
             IDataStructureObject dsd, 
-            IDataflowObject dataflow);
+            IDataflowObject dataflow,
+            IMetadataStructureDefinitionObject msd = null);
 
         /// <summary>
         ///     Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation

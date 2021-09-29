@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataInformationManager.cs" company="EUROSTAT">
 //   Date Created : 2014-07-16
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -158,6 +158,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             if (messageEnumType == MessageEnumType.SdmxCsv)
             {
                 return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Csv));
+            }
+
+            if (messageEnumType == MessageEnumType.SdmxCsvV20)
+            {
+                return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CsvV20));
             }
 
             if (messageEnumType == MessageEnumType.Error)

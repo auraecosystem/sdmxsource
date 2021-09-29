@@ -35,11 +35,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Io;
 
@@ -60,6 +62,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private readonly IDataStructureObject _defaultDsd;
 
         /// <summary>
+        ///     The default MSD.
+        /// </summary>
+        private readonly IMetadataStructureDefinitionObject _defaultMsd;
+
+        /// <summary>
         ///     The _object retrieval.
         /// </summary>
         private readonly ISdmxObjectRetrievalManager _objectRetrieval;
@@ -73,6 +80,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The _current DSD.
         /// </summary>
         private IDataStructureObject _currentDsd;
+
+        /// <summary>
+        ///     The _current MSD.
+        /// </summary>
+        private IMetadataStructureDefinitionObject _currentMsd;
 
         /// <summary>
         ///     The current key.
@@ -152,6 +164,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
+        /// <param name="defaultMsd">
+        ///     The default MSD. The default MSD to use if the <paramref name="objectRetrieval" /> is null, or
+        ///     if the bean retrieval does not return the MSD for the given dataset.
+        /// </param>
         /// <exception cref="System.ArgumentException">
         ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
@@ -160,12 +176,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             IReadableDataLocation dataLocation, 
             ISdmxObjectRetrievalManager objectRetrieval, 
             IDataflowObject defaultDataflow, 
-            IDataStructureObject defaultDsd)
+            IDataStructureObject defaultDsd,
+            IMetadataStructureDefinitionObject defaultMsd = null)
         {
             this._dataLocation = dataLocation;
             this._objectRetrieval = objectRetrieval;
             this._defaultDataflow = defaultDataflow;
             this._defaultDsd = defaultDsd;
+            this._defaultMsd = defaultMsd;
+
             if (objectRetrieval == null && defaultDsd == null)
             {
                 throw new ArgumentException(
@@ -313,6 +332,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._currentDsd;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the metadata structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        public IMetadataStructureDefinitionObject MetadataStructure
+        {
+            get
+            {
+                return this._currentMsd;
             }
         }
 
@@ -545,6 +579,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._defaultDsd;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the default MSD.
+        /// </summary>
+        /// <value>
+        ///     The default MSD.
+        /// </value>
+        protected IMetadataStructureDefinitionObject DefaultMsd
+        {
+            get
+            {
+                return this._defaultMsd;
             }
         }
 
@@ -860,6 +908,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
+        ///     Sets the current MSD.
+        /// </summary>
+        /// <param name="currentMsd">
+        ///     The current MSD.
+        /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="currentMsd"/> is <see langword="null" />.</exception>
+        protected virtual void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject currentMsd)
+        {
+            if (currentMsd == null)
+            {
+                throw new ArgumentNullException("currentMsd");
+            }
+
+            this._currentMsd = currentMsd;
+        }
+
+        /// <summary>
         ///     Determines the current data structure.
         /// </summary>
         /// <exception cref="SdmxNoResultsException">
@@ -879,6 +944,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             // 1. Set the current DSD to null before trying to resolve it
             this._currentDsd = null;
+            this._currentMsd = null;
             this._currentDataflow = null;
             this._currentProvisionAgreement = null;
 
@@ -932,6 +998,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         {
                             // Use the "header" values 
                             this.SetCurrentDsd(this._defaultDsd);
+
+                            if (this._defaultMsd != null)
+                            {
+                                this.SetCurrentMsd(this._defaultMsd);
+                            }
+
                             this._currentDataflow = this._defaultDataflow;
                         }
 
@@ -1043,6 +1115,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private void SetCurrentDsd(IMaintainableRefObject dsdRef)
         {
             var dsd = this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(dsdRef);
+
             if (dsd == null)
             {
                 throw new SdmxNoResultsException(
@@ -1050,6 +1123,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             this.SetCurrentDsd(dsd);
+
+            this.SetCurrentMsd(dsd);
+        }
+
+        private void SetCurrentMsd(IDataStructureObject dsd)
+        {
+            if (!dsd.Annotations.Any())
+            {
+                return;
+            }
+
+            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+
+            if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
+            {
+                return;
+            }
+
+            var msd = this.ObjectRetrieval.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
+
+            if (msd == null)
+            {
+                throw new SdmxNoResultsException(
+                    "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
+            }
+
+            this.SetCurrentMsd(msd);
         }
     }
 }

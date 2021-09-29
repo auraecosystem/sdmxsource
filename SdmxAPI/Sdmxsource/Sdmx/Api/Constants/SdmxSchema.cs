@@ -67,7 +67,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The CSV.
         /// </summary>
-        Csv, 
+        Csv,
+
+        /// <summary>
+        ///     The CSV v2.0.
+        /// </summary>
+        CsvV20,
 
         /// <summary>
         ///     the JSON
@@ -116,7 +121,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxSchemaEnumType.Csv, 
                         new SdmxSchema(SdmxSchemaEnumType.Csv, false)
-                    }, 
+                    },
+                    {
+                        SdmxSchemaEnumType.CsvV20,
+                        new SdmxSchema(SdmxSchemaEnumType.CsvV20, false)
+                    },
                     {
                         SdmxSchemaEnumType.Json, 
                         new SdmxSchema(SdmxSchemaEnumType.Json, false)
@@ -228,6 +237,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "ECV";
                 case SdmxSchemaEnumType.Csv:
                     return "CSV";
+                case SdmxSchemaEnumType.CsvV20:
+                    return "CSV-V20";
                 case SdmxSchemaEnumType.Json:
                     return "JSON";
                 case SdmxSchemaEnumType.Xlsx:
