@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private readonly IList<IStructureReference> _structureReferences = new List<IStructureReference>();
 
         private readonly string[] _versionWildcards = { "*", "~", "+" };
-        
+
         private const string TIME_RANGE_ATTRIBUTE = "TIME_PERIOD";
 
         /// <inheritdoc />
@@ -57,6 +57,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Regex to take the attribute name in a c-parameter
         /// </summary>
         private readonly Regex _cParamRegex = new Regex(@"(?<=c\[)\w+(?=\])");
+
+        /// <summary>
+        /// The pattern for key parameter values
+        /// </summary>
+        private readonly Regex _keyParamRegex = new Regex(@"^(\*|\S+)$");
 
         /// <summary>
         /// The parser to create the <see cref="_componentFilters"/> from the c-parameters
@@ -178,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             else
             {
-                this.SetKey(All);
+                this.SetKey(AllKeyword);
             }
         }
 
@@ -229,6 +234,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             "Unknown query parameter  '" + key
                             + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
                     }
+                }
+            }
+        }
+
+        /// <inheritdoc />
+        protected override void SetKey(string value)
+        {
+            if (!value.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
+            {
+                // NOTE in .NET Split does not accept regex like in Java.
+                string[] split = value.Split('.');
+
+                foreach (string currentKey in split)
+                {
+                    ISet<string> selectionsList = new HashSet<string>();
+                    this._queryList.Add(selectionsList);
+                    
+                    // treat 'all' keyword as no filter 
+                    if (currentKey.Equals(AllKeyword, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    // the docs don't refer to any other operator like '+'...
+                    if (_keyParamRegex.IsMatch(currentKey))
+                    {
+                        selectionsList.Add(currentKey);
+                    }
+                    else
+                    {
+                        throw new SdmxSemmanticException($"key parameter value '{currentKey}' doesn't comply with the value pattern '{_keyParamRegex}'");
+                    } 
                 }
             }
         }

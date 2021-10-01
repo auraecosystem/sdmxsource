@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///     The query list
         /// </summary>
-        private readonly IList<ISet<string>> _queryList;
+        protected readonly IList<ISet<string>> _queryList;
 
         /// <summary>
         ///     The ReportingTimePeriod object

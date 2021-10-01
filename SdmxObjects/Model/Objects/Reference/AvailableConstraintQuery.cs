@@ -114,10 +114,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             DateFrom = query.StartPeriod;
             DateTo = query.EndPeriod;
             DataProvider = RetrieveDataProviders(query, retrievalManger);
-            Selections = ParseKeyValues(query);
             if (queryV2 != null)
             {
+                Selections = ParseKeyValues(queryV2);
                 Selections.AddAll(ParseComponentFilters(queryV2));   
+            }
+            else
+            {
+                Selections = ParseKeyValues(query);
             }
             SpecificStructureReference = query.SpecificStructureReference;
             Mode = query.Mode;
@@ -325,6 +329,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         keyValue.KeyValues.AddAll(query.QueryList[i]);
                         selections.Add(new KeyValuesCore(keyValue, null));
                     }
+                }
+            }
+
+            return selections;
+        }
+
+        /// <summary>
+        /// Parses the key values for SDMX REST 2.0
+        /// </summary>
+        /// <param name="query">The query.</param>
+        /// <returns>List&lt;IKeyValues&gt;.</returns>
+        /// <exception cref="SdmxSemmanticException"></exception>
+        private List<IKeyValues> ParseKeyValues(IRestAvailabilityQuery query)
+        {
+            var selections = new List<IKeyValues>();
+
+            if (query.QueryList.Count <= 0)
+            {
+                return selections;
+            }
+
+            var orderedDim = DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension);
+            int maxCount = Math.Min(orderedDim.Count, query.QueryList.Count);
+
+            for (int i = 0; i < maxCount; i++)
+            {
+                if (query.QueryList[i].Count > 0)
+                {
+                    var keyValue = new KeyValuesMutableImpl
+                    {
+                        Id = orderedDim[i].Id
+                    };
+                    keyValue.KeyValues.AddAll(query.QueryList[i]);
+                    selections.Add(new KeyValuesCore(keyValue, null));
                 }
             }
 
