@@ -1,0 +1,1048 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+  <message:Header>
+    <message:ID>IDREF16</message:ID>
+    <message:Test>false</message:Test>
+    <message:Prepared>2020-08-28T00:40:28.2221477+00:00</message:Prepared>
+    <message:Sender id="Unknown" />
+    <message:Receiver id="Unknown" />
+  </message:Header>
+  <message:Structures>
+    <structure:Dataflows>
+      <structure:Dataflow id="DF_POP_COAST_TEST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=SPC:DF_POP_COAST_TEST(2.0)" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationType>NonProductionDataflow</common:AnnotationType>
+            <common:AnnotationText xml:lang="en">true</common:AnnotationText>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>UNIT_MEASURE</common:AnnotationTitle>
+            <common:AnnotationType>UNIT_MEASURE_CONCEPTS</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>GEO_PICT</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_ROW</common:AnnotationType>
+          </common:Annotation>
+          <common:Annotation>
+            <common:AnnotationTitle>INDICATOR,RANGE</common:AnnotationTitle>
+            <common:AnnotationType>LAYOUT_COLUMN</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="en">Coastal Population (1, 5 and 10km from coast)</common:Name>
+        <common:Name xml:lang="fr">Population côtière (1, 5 and 10km des côtes)</common:Name>
+        <common:Description xml:lang="en">Proportion of population living in 1, 5 and 10km buffer zones for Pacific Island Countries and Territories, determined using most recent Population and Housing Census. Number of people living in 1,5 and 10km buffer zones determined by apportioning 2020 population projections.</common:Description>
+        <common:Description xml:lang="fr">Proportion de la population vivant dans des zones tampons de 1, 5 et 10km pour les pays et territoires insulaires du Pacifique, déterminée à l'aide du plus récent recensement de la population et du logement. Nombre de personnes vivant dans des zones tampons de 1,5 et 10 km déterminé par la répartition des projections démographiques pour 2020.</common:Description>
+        <structure:Structure>
+          <Ref id="DSD_POP_COAST_TEST" version="2.0" agencyID="SPC" package="datastructure" class="DataStructure" />
+        </structure:Structure>
+      </structure:Dataflow>
+    </structure:Dataflows>
+    <structure:Codelists>
+      <structure:Codelist id="CL_COM_FREQ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_COM_FREQ(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for data frequencies</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour la fréquence des données</common:Name>
+        <structure:Code id="X" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_FREQ(1.0).X">
+          <common:Name xml:lang="en">Non-periodic</common:Name>
+          <common:Name xml:lang="fr">Non-périodique</common:Name>
+        </structure:Code>
+        <structure:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_FREQ(1.0).A">
+          <common:Name xml:lang="en">Annual</common:Name>
+          <common:Name xml:lang="fr">Annuel</common:Name>
+        </structure:Code>
+        <structure:Code id="Q" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_FREQ(1.0).Q">
+          <common:Name xml:lang="en">Quarterly</common:Name>
+          <common:Name xml:lang="fr">Trimestriel</common:Name>
+        </structure:Code>
+        <structure:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_FREQ(1.0).M">
+          <common:Name xml:lang="en">Monthly</common:Name>
+          <common:Name xml:lang="fr">Mensuel</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_GEO_PICT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_COM_GEO_PICT(2.0)" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Name xml:lang="en">Common hierarchical codelist for PICTs</common:Name>
+        <common:Name xml:lang="fr">Liste hiérarchique de codes commune pour les PICTs</common:Name>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0)._T">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">1000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">1000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pacific region</common:Name>
+          <common:Name xml:lang="fr">Région du Pacifique</common:Name>
+        </structure:Code>
+        <structure:Code id="_TXPNG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0)._TXPNG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">5000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">5000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pacific region (excluding PNG)</common:Name>
+          <common:Name xml:lang="fr">Région du Pacifique (sans PNG)</common:Name>
+        </structure:Code>
+        <structure:Code id="MEL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).MEL">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">2000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">2000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Melanesia</common:Name>
+          <common:Name xml:lang="fr">Mélanésie</common:Name>
+        </structure:Code>
+        <structure:Code id="FJ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).FJ">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">30</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">20</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Fiji</common:Name>
+          <common:Name xml:lang="fr">Fidji</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="MELXPNG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).MELXPNG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">6000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">6000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Melanesia (excluding PNG)</common:Name>
+          <common:Name xml:lang="fr">Mélanésie (sans PNG)</common:Name>
+        </structure:Code>
+        <structure:Code id="MIC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).MIC">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">3000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">3000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Micronesia</common:Name>
+          <common:Name xml:lang="fr">Micronésie</common:Name>
+        </structure:Code>
+        <structure:Code id="FM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).FM">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">80</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">10</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Micronesia (Federated States of)</common:Name>
+          <common:Name xml:lang="fr">États fédérés de Micronésie (pays)</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="GU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).GU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">50</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">30</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Guam</common:Name>
+          <common:Name xml:lang="fr">Guam</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="KI" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).KI">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">60</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">80</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Kiribati</common:Name>
+          <common:Name xml:lang="fr">Kiribati</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="MH" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).MH">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">70</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">60</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Marshall Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Marshall (pays)</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="MP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).MP">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">120</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">50</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Northern Mariana Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Mariannes du Nord</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NC" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).NC">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">100</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">110</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">New Caledonia</common:Name>
+          <common:Name xml:lang="fr">Nouvelle-Calédonie</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).NR">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">90</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">90</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Nauru</common:Name>
+          <common:Name xml:lang="fr">Nauru</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).PG">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">140</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">130</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Papua New Guinea</common:Name>
+          <common:Name xml:lang="fr">Papouasie-Nouvelle-Guinée</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="POL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).POL">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">4000</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">4000</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Polynesia</common:Name>
+          <common:Name xml:lang="fr">Polynésie</common:Name>
+        </structure:Code>
+        <structure:Code id="AS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).AS">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">10</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">170</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">American Samoa</common:Name>
+          <common:Name xml:lang="fr">Samoa américaines</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="CK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).CK">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">20</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">40</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Cook Islands</common:Name>
+          <common:Name xml:lang="fr">Îles Cook</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="NU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).NU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">110</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">100</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Niue</common:Name>
+          <common:Name xml:lang="fr">Niue</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).PF">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">40</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">140</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">French Polynesia</common:Name>
+          <common:Name xml:lang="fr">Polynésie française</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PN" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).PN">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">150</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">70</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Pitcairn</common:Name>
+          <common:Name xml:lang="fr">Îles Pitcairn</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="PW" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).PW">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">130</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">120</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Palau</common:Name>
+          <common:Name xml:lang="fr">Palaos</common:Name>
+          <structure:Parent>
+            <Ref id="MIC" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="SB" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).SB">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">170</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">150</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Solomon Islands</common:Name>
+          <common:Name xml:lang="fr">Salomon</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).TK">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">180</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">180</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tokelau</common:Name>
+          <common:Name xml:lang="fr">Tokelau</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).TO">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">190</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">190</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tonga</common:Name>
+          <common:Name xml:lang="fr">Tonga</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="TV" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).TV">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">200</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">200</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Tuvalu</common:Name>
+          <common:Name xml:lang="fr">Tuvalu</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="VU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).VU">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">210</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">210</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Vanuatu</common:Name>
+          <common:Name xml:lang="fr">Vanuatu</common:Name>
+          <structure:Parent>
+            <Ref id="MEL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="WF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).WF">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">220</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">220</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Wallis and Futuna</common:Name>
+          <common:Name xml:lang="fr">Wallis-et-Futuna</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+        <structure:Code id="WS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_GEO_PICT(2.0).WS">
+          <common:Annotations>
+            <common:Annotation>
+              <common:AnnotationType>ORDER</common:AnnotationType>
+              <common:AnnotationText xml:lang="en">160</common:AnnotationText>
+              <common:AnnotationText xml:lang="fr">160</common:AnnotationText>
+            </common:Annotation>
+          </common:Annotations>
+          <common:Name xml:lang="en">Samoa</common:Name>
+          <common:Name xml:lang="fr">Samoa</common:Name>
+          <structure:Parent>
+            <Ref id="POL" />
+          </structure:Parent>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_COM_OBS_STATUS(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for observation statuses</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour le statut des observations</common:Name>
+        <structure:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).A">
+          <common:Name xml:lang="en">Normal value</common:Name>
+          <common:Name xml:lang="fr">Valeur normale</common:Name>
+        </structure:Code>
+        <structure:Code id="E" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).E">
+          <common:Name xml:lang="en">Estimated value</common:Name>
+          <common:Name xml:lang="fr">Valeur estimée</common:Name>
+        </structure:Code>
+        <structure:Code id="F" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).F">
+          <common:Name xml:lang="en">Forecasted value</common:Name>
+          <common:Name xml:lang="fr">Valeur prévisionnelle</common:Name>
+        </structure:Code>
+        <structure:Code id="O" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).O">
+          <common:Name xml:lang="en">Missing value</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante</common:Name>
+        </structure:Code>
+        <structure:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).M">
+          <common:Name xml:lang="en">Missing value, data cannot exist</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante, les données ne peuvent exister</common:Name>
+        </structure:Code>
+        <structure:Code id="L" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).L">
+          <common:Name xml:lang="en">Missing value, data exist but was not collected</common:Name>
+          <common:Name xml:lang="fr">Valeur manquante, les données existent mais n'ont pas été collectées</common:Name>
+        </structure:Code>
+        <structure:Code id="P" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).P">
+          <common:Name xml:lang="en">Provisional value</common:Name>
+          <common:Name xml:lang="fr">Valeur provisoire</common:Name>
+        </structure:Code>
+        <structure:Code id="B" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).B">
+          <common:Name xml:lang="en">Time series break</common:Name>
+          <common:Name xml:lang="fr">Rupture de série chronologique</common:Name>
+        </structure:Code>
+        <structure:Code id="I" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).I">
+          <common:Name xml:lang="en">Value imputed by a receiving agency</common:Name>
+          <common:Name xml:lang="fr">Valeur imputée par une agence réceptrice</common:Name>
+        </structure:Code>
+        <structure:Code id="U" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_OBS_STATUS(1.0).U">
+          <common:Name xml:lang="en">Low reliability</common:Name>
+          <common:Name xml:lang="fr">Faible fiabilité</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_COM_UNIT_MEASURE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_COM_UNIT_MEASURE(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Common codelist for units of measure</common:Name>
+        <common:Name xml:lang="fr">Liste de codes commune pour les unités de mesure</common:Name>
+        <structure:Code id="N" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).N">
+          <common:Name xml:lang="en">units</common:Name>
+          <common:Name xml:lang="fr">unités</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PERCENT">
+          <common:Name xml:lang="en">percent</common:Name>
+          <common:Name xml:lang="fr">pourcents</common:Name>
+        </structure:Code>
+        <structure:Code id="KM2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).KM2">
+          <common:Name xml:lang="en">square kilometre</common:Name>
+          <common:Name xml:lang="fr">kilomètre carré</common:Name>
+        </structure:Code>
+        <structure:Code id="POP_KM2" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).POP_KM2">
+          <common:Name xml:lang="en">persons per square kilometre</common:Name>
+          <common:Name xml:lang="fr">personnes par kilomètre carré</common:Name>
+        </structure:Code>
+        <structure:Code id="RATIO_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).RATIO_POP">
+          <common:Name xml:lang="en">ratio to total population</common:Name>
+          <common:Name xml:lang="fr">rapport à la population totale</common:Name>
+        </structure:Code>
+        <structure:Code id="INDEX" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).INDEX">
+          <common:Name xml:lang="en">index</common:Name>
+          <common:Name xml:lang="fr">indice</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100000_LIVE_BIRTHS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PER_100000_LIVE_BIRTHS">
+          <common:Name xml:lang="en">per 100,000 live births</common:Name>
+          <common:Name xml:lang="fr">pour 100 000 naissances vivantes</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100000_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PER_100000_POP">
+          <common:Name xml:lang="en">per 100,000 population</common:Name>
+          <common:Name xml:lang="fr">pour 100 000 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PER_1000_POP">
+          <common:Name xml:lang="en">per 1,000 population</common:Name>
+          <common:Name xml:lang="fr">pour 1000 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="LITRES_PURE_ALCOHOL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).LITRES_PURE_ALCOHOL">
+          <common:Name xml:lang="en">litres pure alcohol</common:Name>
+          <common:Name xml:lang="fr">litres d'alcool pur</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_100_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PER_100_POP">
+          <common:Name xml:lang="en">per 100 population</common:Name>
+          <common:Name xml:lang="fr">pour 100 habitants</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_MILLIONS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USD_MILLIONS">
+          <common:Name xml:lang="en">usd in millions</common:Name>
+          <common:Name xml:lang="fr">usd en millions</common:Name>
+        </structure:Code>
+        <structure:Code id="USD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USD">
+          <common:Name xml:lang="en">USD</common:Name>
+          <common:Name xml:lang="fr">USD</common:Name>
+        </structure:Code>
+        <structure:Code id="T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).T">
+          <common:Name xml:lang="en">metric tons</common:Name>
+          <common:Name xml:lang="fr">tonnes métriques</common:Name>
+        </structure:Code>
+        <structure:Code id="CUR_LCU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).CUR_LCU">
+          <common:Name xml:lang="en">local currency</common:Name>
+          <common:Name xml:lang="fr">monnaie locale</common:Name>
+        </structure:Code>
+        <structure:Code id="USDBBL" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDBBL">
+          <common:Name xml:lang="en">$/bbl</common:Name>
+          <common:Name xml:lang="fr">$/bbl</common:Name>
+        </structure:Code>
+        <structure:Code id="USDMT" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDMT">
+          <common:Name xml:lang="en">$/mt</common:Name>
+          <common:Name xml:lang="fr">$/mt</common:Name>
+        </structure:Code>
+        <structure:Code id="USDMMBTU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDMMBTU">
+          <common:Name xml:lang="en">$/mmbtu</common:Name>
+          <common:Name xml:lang="fr">$/mmbtu</common:Name>
+        </structure:Code>
+        <structure:Code id="BASE2010" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).BASE2010">
+          <common:Name xml:lang="en">2010=100</common:Name>
+          <common:Name xml:lang="fr">2010=100</common:Name>
+        </structure:Code>
+        <structure:Code id="USDKG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDKG">
+          <common:Name xml:lang="en">$/kg</common:Name>
+          <common:Name xml:lang="fr">$/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="USDCM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDCM">
+          <common:Name xml:lang="en">$/cubic meter</common:Name>
+          <common:Name xml:lang="fr">$/cubic meter</common:Name>
+        </structure:Code>
+        <structure:Code id="USHSHEET" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USHSHEET">
+          <common:Name xml:lang="en">¢/sheet</common:Name>
+          <common:Name xml:lang="fr">¢/sheet</common:Name>
+        </structure:Code>
+        <structure:Code id="USDDMTU" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDDMTU">
+          <common:Name xml:lang="en">$/dmtu</common:Name>
+          <common:Name xml:lang="fr">$/dmtu</common:Name>
+        </structure:Code>
+        <structure:Code id="USDTROYOZ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USDTROYOZ">
+          <common:Name xml:lang="en">$/troy oz</common:Name>
+          <common:Name xml:lang="fr">$/troy oz</common:Name>
+        </structure:Code>
+        <structure:Code id="BASE2005" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).BASE2005">
+          <common:Name xml:lang="en">2005=100</common:Name>
+          <common:Name xml:lang="fr">2005=100</common:Name>
+        </structure:Code>
+        <structure:Code id="CENTSKG" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).CENTSKG">
+          <common:Name xml:lang="en">cents/kg</common:Name>
+          <common:Name xml:lang="fr">cents/kg</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).NZD">
+          <common:Name xml:lang="en">New Zealand Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar néo-zélandais</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).FJD">
+          <common:Name xml:lang="en">Fiji Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar fidjien</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).AUD">
+          <common:Name xml:lang="en">Australian Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar australien</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).XPF">
+          <common:Name xml:lang="en">CFP Franc</common:Name>
+          <common:Name xml:lang="fr">Franc CFP</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PGK">
+          <common:Name xml:lang="en">Kina</common:Name>
+          <common:Name xml:lang="fr">Kina</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).SBD">
+          <common:Name xml:lang="en">Solomon Islands Dollar</common:Name>
+          <common:Name xml:lang="fr">Dollar des Îles Salomon</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).TOP">
+          <common:Name xml:lang="en">Pa’anga</common:Name>
+          <common:Name xml:lang="fr">Pa’anga</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).VUV">
+          <common:Name xml:lang="en">Vatu</common:Name>
+          <common:Name xml:lang="fr">Vatu</common:Name>
+        </structure:Code>
+        <structure:Code id="WST" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).WST">
+          <common:Name xml:lang="en">Tala</common:Name>
+          <common:Name xml:lang="fr">Tala</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USD_POP">
+          <common:Name xml:lang="en">USD per person</common:Name>
+          <common:Name xml:lang="fr">USD par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="NZD_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).NZD_POP">
+          <common:Name xml:lang="en">New Zealand Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar néo-zélandais par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="FJD_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).FJD_POP">
+          <common:Name xml:lang="en">Fiji Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar fidjien par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="AUD_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).AUD_POP">
+          <common:Name xml:lang="en">Australian Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar australien par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="XPF_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).XPF_POP">
+          <common:Name xml:lang="en">CFP Franc per person</common:Name>
+          <common:Name xml:lang="fr">Franc CFP par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="PGK_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PGK_POP">
+          <common:Name xml:lang="en">Kina per person</common:Name>
+          <common:Name xml:lang="fr">Kina par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="SBD_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).SBD_POP">
+          <common:Name xml:lang="en">Solomon Islands Dollar per person</common:Name>
+          <common:Name xml:lang="fr">Dollar des Îles Salomon par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="TOP_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).TOP_POP">
+          <common:Name xml:lang="en">Pa’anga per person</common:Name>
+          <common:Name xml:lang="fr">Pa’anga par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="VUV_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).VUV_POP">
+          <common:Name xml:lang="en">Vatu per person</common:Name>
+          <common:Name xml:lang="fr">Vatu par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="WST_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).WST_POP">
+          <common:Name xml:lang="en">Tala per person</common:Name>
+          <common:Name xml:lang="fr">Tala par personne</common:Name>
+        </structure:Code>
+        <structure:Code id="GY" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).GY">
+          <common:Name xml:lang="en">Growth Rate, Over 1 Year</common:Name>
+          <common:Name xml:lang="fr">Taux de croissance, sur 1 an</common:Name>
+        </structure:Code>
+        <structure:Code id="USD_R_POP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).USD_R_POP">
+          <common:Name xml:lang="en">Per Capita, US $, Exchange Rates Converted</common:Name>
+          <common:Name xml:lang="fr">Par habitant, US $, taux de change convertis</common:Name>
+        </structure:Code>
+        <structure:Code id="PERCENT_GDP" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PERCENT_GDP">
+          <common:Name xml:lang="en">As a % of GDP</common:Name>
+          <common:Name xml:lang="fr">En% du PIB</common:Name>
+        </structure:Code>
+        <structure:Code id="YR" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).YR">
+          <common:Name xml:lang="en">Years</common:Name>
+          <common:Name xml:lang="fr">Années</common:Name>
+        </structure:Code>
+        <structure:Code id="PER_1000_LIVE_BIRTHS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).PER_1000_LIVE_BIRTHS">
+          <common:Name xml:lang="en">Per 1,000 Live Births</common:Name>
+          <common:Name xml:lang="fr">Pour 1.000 naissances vivantes</common:Name>
+        </structure:Code>
+        <structure:Code id="RF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).RF">
+          <common:Name xml:lang="en">Relative frequency (% of total)</common:Name>
+          <common:Name xml:lang="fr">Fréquence relative (% du total)</common:Name>
+        </structure:Code>
+        <structure:Code id="g" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).g">
+          <common:Name xml:lang="en">g</common:Name>
+          <common:Name xml:lang="fr">g</common:Name>
+        </structure:Code>
+        <structure:Code id="kcal" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).kcal">
+          <common:Name xml:lang="en">kcal</common:Name>
+          <common:Name xml:lang="fr">kcal</common:Name>
+        </structure:Code>
+        <structure:Code id="kj" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).kj">
+          <common:Name xml:lang="en">kj</common:Name>
+          <common:Name xml:lang="fr">kj</common:Name>
+        </structure:Code>
+        <structure:Code id="mg" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_COM_UNIT_MEASURE(1.0).mg">
+          <common:Name xml:lang="en">mg</common:Name>
+          <common:Name xml:lang="fr">mg</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_POP_COAST_INDICATORS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_POP_COAST_INDICATORS(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Codelist for coastal population indicators</common:Name>
+        <common:Name xml:lang="fr">Liste de codes pour les indicateurs de la population côtière</common:Name>
+        <structure:Code id="COASTALPOPAF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_INDICATORS(1.0).COASTALPOPAF">
+          <common:Name xml:lang="en">Coastal population in absolute frequency</common:Name>
+          <common:Name xml:lang="fr">Population côtière en fréquence absolue</common:Name>
+        </structure:Code>
+        <structure:Code id="COASTALPOPRF" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_INDICATORS(1.0).COASTALPOPRF">
+          <common:Name xml:lang="en">Coastal population in relative frequency</common:Name>
+          <common:Name xml:lang="fr">Population côtière en fréquence relative</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+      <structure:Codelist id="CL_POP_COAST_RANGE" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SPC:CL_POP_COAST_RANGE(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Codelist for coastal population ranges</common:Name>
+        <common:Name xml:lang="fr">Liste de codes pour les disctances de la population côtière</common:Name>
+        <structure:Code id="1KM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_RANGE(1.0).1KM">
+          <common:Name xml:lang="en">1km from coasts</common:Name>
+          <common:Name xml:lang="fr">1km de la côte</common:Name>
+        </structure:Code>
+        <structure:Code id="5KM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_RANGE(1.0).5KM">
+          <common:Name xml:lang="en">5km from coasts</common:Name>
+          <common:Name xml:lang="fr">5km de la côte</common:Name>
+        </structure:Code>
+        <structure:Code id="10KM" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_RANGE(1.0).10KM">
+          <common:Name xml:lang="en">10km form coasts</common:Name>
+          <common:Name xml:lang="fr">10km de la côte</common:Name>
+        </structure:Code>
+        <structure:Code id="_T" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SPC:CL_POP_COAST_RANGE(1.0)._T">
+          <common:Name xml:lang="en">Total population</common:Name>
+          <common:Name xml:lang="fr">Population totale</common:Name>
+        </structure:Code>
+      </structure:Codelist>
+    </structure:Codelists>
+    <structure:Concepts>
+      <structure:ConceptScheme id="CS_COMMON" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=SPC:CS_COMMON(2.0)" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Name xml:lang="en">Common concepts for SPC .Stat data</common:Name>
+        <common:Name xml:lang="fr">Concepts communs pour les données .Stat de la CPS</common:Name>
+        <structure:Concept id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).TIME_PERIOD">
+          <common:Name xml:lang="en">Time</common:Name>
+          <common:Name xml:lang="fr">Période</common:Name>
+        </structure:Concept>
+        <structure:Concept id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).FREQ">
+          <common:Name xml:lang="en">Frequency</common:Name>
+          <common:Name xml:lang="fr">Fréquence</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).OBS_VALUE">
+          <common:Name xml:lang="en">Observation value</common:Name>
+          <common:Name xml:lang="fr">Valeur observée</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OBS_SATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).OBS_SATUS">
+          <common:Name xml:lang="en">Observation Status</common:Name>
+          <common:Name xml:lang="fr">Statut de l'observation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CONF_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).CONF_STATUS">
+          <common:Name xml:lang="en">Confidentiality status</common:Name>
+          <common:Name xml:lang="fr">Confidentialité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="UNIT_MEASURE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).UNIT_MEASURE">
+          <common:Name xml:lang="en">Unit of measure</common:Name>
+          <common:Name xml:lang="fr">Unité de mesure</common:Name>
+        </structure:Concept>
+        <structure:Concept id="UNIT_MULT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).UNIT_MULT">
+          <common:Name xml:lang="en">Unit multiplier</common:Name>
+          <common:Name xml:lang="fr">Multiplicateur d'unités</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMMENT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).COMMENT">
+          <common:Name xml:lang="en">Comment</common:Name>
+          <common:Name xml:lang="fr">Commentaire</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DECIMALS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).DECIMALS">
+          <common:Name xml:lang="en">Decimals</common:Name>
+          <common:Name xml:lang="fr">Décimales</common:Name>
+        </structure:Concept>
+        <structure:Concept id="GEO_AREA" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).GEO_AREA">
+          <common:Name xml:lang="en">Geographical area</common:Name>
+          <common:Name xml:lang="fr">Zone géographique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="GEO_PICT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).GEO_PICT">
+          <common:Name xml:lang="en">Pacific Island Countries and territories</common:Name>
+          <common:Name xml:lang="fr">Pays et territoires insulaires du Pacifique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="SEX" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).SEX">
+          <common:Name xml:lang="en">Sex</common:Name>
+          <common:Name xml:lang="fr">Sexe</common:Name>
+        </structure:Concept>
+        <structure:Concept id="AGE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).AGE">
+          <common:Name xml:lang="en">Age</common:Name>
+          <common:Name xml:lang="fr">Âge</common:Name>
+        </structure:Concept>
+        <structure:Concept id="CURRENCY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).CURRENCY">
+          <common:Name xml:lang="en">Currency</common:Name>
+          <common:Name xml:lang="fr">Devise</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DATA_SOURCE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).DATA_SOURCE">
+          <common:Name xml:lang="en">Data source</common:Name>
+          <common:Name xml:lang="fr">Source de données</common:Name>
+        </structure:Concept>
+        <structure:Concept id="INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).INDICATOR">
+          <common:Name xml:lang="en">Indicator</common:Name>
+          <common:Name xml:lang="fr">Indicateur</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMMODITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).COMMODITY">
+          <common:Name xml:lang="en">Commodity</common:Name>
+          <common:Name xml:lang="fr">Marchandise</common:Name>
+        </structure:Concept>
+        <structure:Concept id="URBANIZATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).URBANIZATION">
+          <common:Name xml:lang="en">Urbanization</common:Name>
+          <common:Name xml:lang="fr">Urbanisation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="EDUCATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).EDUCATION">
+          <common:Name xml:lang="en">Education level</common:Name>
+          <common:Name xml:lang="fr">Niveau d'éducation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="OCCUPATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).OCCUPATION">
+          <common:Name xml:lang="en">Occupation</common:Name>
+          <common:Name xml:lang="fr">Profession</common:Name>
+        </structure:Concept>
+        <structure:Concept id="DISABILITY" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).DISABILITY">
+          <common:Name xml:lang="en">Disability</common:Name>
+          <common:Name xml:lang="fr">Invalidité</common:Name>
+        </structure:Concept>
+        <structure:Concept id="INCOME" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).INCOME">
+          <common:Name xml:lang="en">Income</common:Name>
+          <common:Name xml:lang="fr">Revenu</common:Name>
+        </structure:Concept>
+        <structure:Concept id="COMPOSITE_BREAKDOWN" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).COMPOSITE_BREAKDOWN">
+          <common:Name xml:lang="en">Composite breakdown</common:Name>
+          <common:Name xml:lang="fr">Ventilation composite</common:Name>
+        </structure:Concept>
+        <structure:Concept id="ECONOMIC_SECTOR" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).ECONOMIC_SECTOR">
+          <common:Name xml:lang="en">Economic sector</common:Name>
+          <common:Name xml:lang="fr">Secteur économique</common:Name>
+        </structure:Concept>
+        <structure:Concept id="LABOUR_FORCE_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).LABOUR_FORCE_STATUS">
+          <common:Name xml:lang="en">Labour force status</common:Name>
+          <common:Name xml:lang="fr">Statut d'activité professionnelle</common:Name>
+        </structure:Concept>
+        <structure:Concept id="EMPLOYMENT_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).EMPLOYMENT_STATUS">
+          <common:Name xml:lang="en">Employment status</common:Name>
+          <common:Name xml:lang="fr">Statut d'emploi</common:Name>
+        </structure:Concept>
+        <structure:Concept id="BASE_PER" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).BASE_PER">
+          <common:Name xml:lang="en">Base period</common:Name>
+          <common:Name xml:lang="fr">Période de base</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TIME_FORMAT" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).TIME_FORMAT">
+          <common:Name xml:lang="en">Time format</common:Name>
+          <common:Name xml:lang="fr">Format termporel</common:Name>
+        </structure:Concept>
+        <structure:Concept id="LABEMP_STATUS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).LABEMP_STATUS">
+          <common:Name xml:lang="en">Labour and employment status</common:Name>
+          <common:Name xml:lang="fr">Statut d'activité professionnelle et d'emploi</common:Name>
+        </structure:Concept>
+        <structure:Concept id="TRANSFORMATION" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).TRANSFORMATION">
+          <common:Name xml:lang="en">Transformation</common:Name>
+          <common:Name xml:lang="fr">Transformation</common:Name>
+        </structure:Concept>
+        <structure:Concept id="BUDGET" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_COMMON(2.0).BUDGET">
+          <common:Name xml:lang="en">Budget</common:Name>
+          <common:Name xml:lang="fr">Budget</common:Name>
+        </structure:Concept>
+      </structure:ConceptScheme>
+      <structure:ConceptScheme id="CS_POP_COAST" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=SPC:CS_POP_COAST(1.0)" agencyID="SPC" version="1.0" isFinal="false">
+        <common:Name xml:lang="en">Concepts for coastal population statistics</common:Name>
+        <common:Name xml:lang="fr">Concepts pour les statistiques de population côtière</common:Name>
+        <structure:Concept id="RANGE" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=SPC:CS_POP_COAST(1.0).RANGE">
+          <common:Name xml:lang="en">Range</common:Name>
+          <common:Name xml:lang="fr">Distance</common:Name>
+        </structure:Concept>
+      </structure:ConceptScheme>
+    </structure:Concepts>
+    <structure:DataStructures>
+      <structure:DataStructure id="DSD_POP_COAST_TEST" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=SPC:DSD_POP_COAST_TEST(2.0)" agencyID="SPC" version="2.0" isFinal="false">
+        <common:Annotations>
+          <common:Annotation>
+            <common:AnnotationTitle>600</common:AnnotationTitle>
+            <common:AnnotationType>MAXTEXTATTRIBUTELENGTH</common:AnnotationType>
+          </common:Annotation>
+        </common:Annotations>
+        <common:Name xml:lang="fr">Structure des données pour la population côtière</common:Name>
+        <common:Name xml:lang="en">Data structure for coastal population</common:Name>
+        <structure:DataStructureComponents>
+          <structure:DimensionList id="DimensionDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=SPC:DSD_POP_COAST_TEST(2.0).DimensionDescriptor">
+            <structure:Dimension id="FREQ" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=SPC:DSD_POP_COAST_TEST(2.0).FREQ" position="1">
+              <structure:ConceptIdentity>
+                <Ref id="FREQ" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_FREQ" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="GEO_PICT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=SPC:DSD_POP_COAST_TEST(2.0).GEO_PICT" position="2">
+              <structure:ConceptIdentity>
+                <Ref id="GEO_PICT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_GEO_PICT" version="2.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="RANGE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=SPC:DSD_POP_COAST_TEST(2.0).RANGE" position="3">
+              <structure:ConceptIdentity>
+                <Ref id="RANGE" maintainableParentID="CS_POP_COAST" maintainableParentVersion="1.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_POP_COAST_RANGE" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:Dimension id="INDICATOR" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=SPC:DSD_POP_COAST_TEST(2.0).INDICATOR" position="4">
+              <structure:ConceptIdentity>
+                <Ref id="INDICATOR" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_POP_COAST_INDICATORS" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+            </structure:Dimension>
+            <structure:TimeDimension id="TIME_PERIOD" urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=SPC:DSD_POP_COAST_TEST(2.0).TIME_PERIOD" position="5">
+              <structure:ConceptIdentity>
+                <Ref id="TIME_PERIOD" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="ObservationalTimePeriod" />
+              </structure:LocalRepresentation>
+            </structure:TimeDimension>
+          </structure:DimensionList>
+          <structure:Group id="TestGroup" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=SPC:DSD_POP_COAST_TEST(2.0).TestGroup">
+            <structure:GroupDimension>
+              <structure:DimensionReference>
+                <Ref id="GEO_PICT" />
+              </structure:DimensionReference>
+            </structure:GroupDimension>
+            <structure:GroupDimension>
+              <structure:DimensionReference>
+                <Ref id="RANGE" />
+              </structure:DimensionReference>
+            </structure:GroupDimension>
+          </structure:Group>
+          <structure:Group id="TestGroupWithTime" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=SPC:DSD_POP_COAST_TEST(2.0).TestGroupWithTime">
+            <structure:GroupDimension>
+              <structure:DimensionReference>
+                <Ref id="FREQ" />
+              </structure:DimensionReference>
+            </structure:GroupDimension>
+            <structure:GroupDimension>
+              <structure:DimensionReference>
+                <Ref id="TIME_PERIOD" />
+              </structure:DimensionReference>
+            </structure:GroupDimension>
+          </structure:Group>
+          <structure:AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=SPC:DSD_POP_COAST_TEST(2.0).AttributeDescriptor">
+            <structure:Attribute id="UNIT_MEASURE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).UNIT_MEASURE" assignmentStatus="Mandatory">
+              <structure:ConceptIdentity>
+                <Ref id="UNIT_MEASURE" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_UNIT_MEASURE" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="INDICATOR" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).OBS_STATUS" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_SATUS" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:Enumeration>
+                  <Ref id="CL_COM_OBS_STATUS" version="1.0" agencyID="SPC" package="codelist" class="Codelist" />
+                </structure:Enumeration>
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:PrimaryMeasure>
+                  <Ref id="OBS_VALUE" />
+                </structure:PrimaryMeasure>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_COMMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).OBS_COMMENT" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="COMMENT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Dimension>
+                  <Ref id="INDICATOR" />
+                </structure:Dimension>
+                <structure:Dimension>
+                  <Ref id="TIME_PERIOD" />
+                </structure:Dimension>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_COMMENT_GROUP_WITHOUT_TIME" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).OBS_COMMENT_GROUP_WITHOUT_TIME" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="COMMENT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Group>
+                  <Ref id="TestGroup" />
+                </structure:Group>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+            <structure:Attribute id="OBS_COMMENT_GROUP_WITH_TIME" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).OBS_COMMENT_GROUP_WITH_TIME" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="COMMENT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:Group>
+                  <Ref id="TestGroupWithTime" />
+                </structure:Group>
+              </structure:AttributeRelationship>
+            </structure:Attribute>
+          </structure:AttributeList>
+          <structure:MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=SPC:DSD_POP_COAST_TEST(2.0).MeasureDescriptor">
+            <structure:PrimaryMeasure id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=SPC:DSD_POP_COAST_TEST(2.0).OBS_VALUE">
+              <structure:ConceptIdentity>
+                <Ref id="OBS_VALUE" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+            </structure:PrimaryMeasure>
+          </structure:MeasureList>
+        </structure:DataStructureComponents>
+      </structure:DataStructure>
+    </structure:DataStructures>
+  </message:Structures>
+</message:Structure>
