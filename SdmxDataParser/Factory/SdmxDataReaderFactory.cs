@@ -262,6 +262,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 case MessageEnumType.UtilityData:
                 case MessageEnumType.SdmxEdi:
                 case MessageEnumType.SdmxCsv:
+                case MessageEnumType.SdmxCsvV20:
                     try
                     {
                         return this._dataInformationManager.GetDataType(sourceData);

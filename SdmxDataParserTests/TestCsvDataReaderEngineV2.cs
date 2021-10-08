@@ -7,6 +7,7 @@ namespace SdmxDataParserTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
@@ -42,10 +43,13 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Tests the csv v2 data reader.
         /// </summary>
-        [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2.csv", 5,3, 4, 15)]
+        [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_with_obs_value_all_dims.csv", 5,3, 4, 15)]
+        [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_without_obs_value.csv", 5, 3, 4, 15)]
         [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_only_metadata.csv", 0,1, 1, 3)]
         [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_one_dim_only_metadata_without_action.csv", 1, 1, 1, 3)]
         [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_only_metadata_without_subfielddelimeter.csv", 0, 1, 1, 2)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attributes_all_dims.csv", 4, 7, 21, 105)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attribute_no_missing_dim.csv", 1, 2, 2, 2)]
         public void TestCsvV2DataReaderCount(string dsdFile, string dataFile, int expectedDimensions, int expectedSeries, int expectedObservations, int expectedAttributes)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -104,6 +108,24 @@ namespace SdmxDataParserTests
                     {
                         Assert.AreEqual(DatasetActionEnumType.Delete, dataReaderEngine.CurrentDatasetHeader.Action.EnumType);
                     }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the csv v2 data reader with observation values without all dimensions
+        /// </summary>
+        [Test]
+        public void TestCsvV2DataReaderWithObsValueWithoutAllDimensions()
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/CsvV2.xml"));
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_with_obs_value_not_all_dims.csv")))
+            {
+                using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
+                {
+                    Assert.Throws<SdmxSemmanticException>(() => dataReaderEngine.MoveNextDataset());
                 }
             }
         }
@@ -182,6 +204,34 @@ namespace SdmxDataParserTests
                         {"CONTACT.CONTACT_NAME", "Jens;Lolita"},
                         {"CONTACT.CONTACT_EMAIL", "\"jens.dosse@oecd.org;jens.dosse@ocde.org\";\"Lolita.BOUMELIT@oecd.org\""},
                         {"CONTACT.CONTACT_ORGANISATION", "OECD;OECD"}});
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the csv v2 data reader attribute verification.
+        /// </summary>
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attributes_all_dims.csv", false)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attribute_no_missing_dim.csv", false)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attribute_missing_dim.csv", true)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attribute_missing_dim_2.csv", true)]
+        public void TestCsvV2DataReaderAttributes(string dsdFile, string dataFile, bool shouldThrowMissingDimException)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(GetSdmxObjects(dsdFile));
+
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(dataFile)))
+            {
+                using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
+                {
+                    if (shouldThrowMissingDimException)
+                    {
+                        Assert.Throws<SdmxSemmanticException>(() => dataReaderEngine.MoveNextDataset());
+                    }
+                    else
+                    {
+                        Assert.DoesNotThrow(() => dataReaderEngine.MoveNextDataset());
+                    }
                 }
             }
         }

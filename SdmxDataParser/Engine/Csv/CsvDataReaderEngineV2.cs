@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             var attributes = BuildKey(_obsAttributes);
 
-            if (_metadataAttributes.Any())
+            if (_metadataAttributes != null && _metadataAttributes.Any())
             {
                 attributes.AddRange(BuildKey(_metadataAttributes));
             }
@@ -238,6 +238,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             var datasetAttributes = new List<KeyValuePair<string, Item>>();
 
+            if (_valueIndex != -1 && currentDsd.DimensionList.Dimensions.Any(x => !_csvHeaders.ContainsKey(x.Id)))
+            {
+                throw new SdmxSemmanticException(
+                    new SdmxSemmanticException(string.Join(",", currentDsd.DimensionList.Dimensions.Select(x => x.Id))),
+                    ExceptionCode.SdmxCsvMissingDimensions);
+            }
+
             foreach (var dim in currentDsd.DimensionList.Dimensions.Where(x => _csvHeaders.ContainsKey(x.Id)))
             {
                 if (dim.TimeDimension)
@@ -252,6 +259,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             foreach (var attr in currentDsd.Attributes.Where(x => _csvHeaders.ContainsKey(x.Id)))
             {
+                // TODO: The group information is not available, so for now all of the dimensions need to be present for a group attribute
+                if ((attr.AttachmentLevel == AttributeAttachmentLevel.Observation || attr.AttachmentLevel == AttributeAttachmentLevel.Group) && 
+                        currentDsd.DimensionList.Dimensions.Any(x => !_csvHeaders.ContainsKey(x.Id)) ||
+                    attr.DimensionReferences.Any(x => !_csvHeaders.ContainsKey(x)))
+                {
+                    throw new SdmxSemmanticException(
+                        new SdmxSemmanticException(string.Join(",", currentDsd.DimensionList.Dimensions.Select(x => x.Id))),
+                        ExceptionCode.SdmxCsvMissingDimensions);
+                }
+
                 var attrList = attr.AttachmentLevel == AttributeAttachmentLevel.DataSet ? datasetAttributes : _obsAttributes;
 
                 attrList.Add(new KeyValuePair<string, Item>(attr.Id, new Item(_csvHeaders[attr.Id], attr.Representation?.TextFormat == null)));
