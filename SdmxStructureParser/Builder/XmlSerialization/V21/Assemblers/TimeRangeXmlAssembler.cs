@@ -72,14 +72,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 if (assembleFrom.StartDate != null)
                 {
                     SetDate(
-                        assembleInto.StartPeriod = new TimePeriodRangeType(), 
+                        assembleInto.AfterPeriod = new TimePeriodRangeType(), 
                         assembleFrom.StartDate, 
                         assembleFrom.StartInclusive);
                 }
                 else
                 {
                     SetDate(
-                        assembleInto.EndPeriod = new TimePeriodRangeType(), 
+                        assembleInto.BeforePeriod = new TimePeriodRangeType(), 
                         assembleFrom.EndDate, 
                         assembleFrom.EndInclusive);
                 }
