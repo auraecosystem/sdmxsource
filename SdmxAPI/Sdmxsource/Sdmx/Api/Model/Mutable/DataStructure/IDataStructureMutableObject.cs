@@ -79,9 +79,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IMeasureListMutableObject MeasureList { get; set; }
 
         /// <summary>
-        ///     Gets or sets the primary measure.
+        ///     Gets or sets the SDMX primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         IPrimaryMeasureMutableObject PrimaryMeasure { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of SDMX measures.
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasureMutableObject> Measures { get; set; }
 
         /// <summary>
         ///     The add attribute.

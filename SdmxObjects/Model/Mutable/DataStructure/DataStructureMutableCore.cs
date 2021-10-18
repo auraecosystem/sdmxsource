@@ -216,6 +216,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
         /// <summary>
         ///     Gets or sets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public virtual IPrimaryMeasureMutableObject PrimaryMeasure
         {
@@ -238,6 +239,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 }
 
                 this._measureList.PrimaryMeasure = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public virtual IList<IMeasureMutableObject> Measures
+        {
+            get
+            {
+                if (this._measureList == null)
+                {
+                    return null;
+                }
+                return this._measureList.Measures;
+            }
+            set
+            {
+
             }
         }
 

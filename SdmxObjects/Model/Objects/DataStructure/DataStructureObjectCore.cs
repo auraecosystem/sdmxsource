@@ -640,6 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public IPrimaryMeasure PrimaryMeasure
         {
@@ -651,6 +652,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public IList<IMeasure> Measures
+        {
+            get
+            {
+                if (this._measureList == null)
+                {
+                    return new List<IMeasure>();
+                }
+
+                return this._measureList.Measures;
             }
         }
 

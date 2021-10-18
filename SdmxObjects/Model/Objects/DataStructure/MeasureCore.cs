@@ -1,0 +1,100 @@
+// -----------------------------------------------------------------------
+// <copyright file="MeasureCore.cs" company="EUROSTAT">
+//   Date Created : 2021-10-18
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
+{
+    using System;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+    /// <summary>
+    ///     The measure core.
+    ///     Introduced in SDMX v3.0.0 schema
+    /// </summary>
+    [Serializable]
+    public class MeasureCore : ComponentCore, IMeasure
+    {
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT            //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="MeasureCore" /> class.
+        /// </summary>
+        /// <param name="itemMutableObject">
+        ///     The sdmxObject.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        public MeasureCore(IMeasureMutableObject itemMutableObject, IMeasureList parent)
+            : base(itemMutableObject, parent)
+        {
+
+        }
+
+        /// <summary>
+        ///     The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        ///     The sdmxObject.
+        /// </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                return this.DeepEqualsComponent((IMeasure)sdmxObject, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     The get parent ids.
+        /// </summary>
+        /// <param name="includeDifferentTypes">
+        ///     The include different types.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IList{T}" /> .
+        /// </returns>
+        protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
+        {
+            IList<string> returnList = new List<string>();
+            returnList.Add(this.Id);
+            return returnList;
+        }
+    }
+}

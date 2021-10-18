@@ -130,11 +130,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<IAttributeObject> ObservationAttributes { get; }
 
         /// <summary>
-        ///     Gets the primary measure that belongs to this DataStructure.
+        ///     Gets the SDMX (v2.x) primary measure that belongs to this DataStructure.
         ///     A DataStructure must have a primary measure so this method will always return a value.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> </value>
         IPrimaryMeasure PrimaryMeasure { get; }
+
+        /// <summary>
+        /// Gets the SDMX (v3.x) measures
+        /// </summary>
+        IList<IMeasure> Measures { get; }
 
         /// <summary>
         ///     Gets the time dimension that belongs to this DataStructure.

@@ -24,7 +24,8 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
     using System;
-
+    using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -40,6 +41,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         ///     The iprimary measure mutable.
         /// </summary>
         private IPrimaryMeasureMutableObject _primaryMeasureMutableObject;
+
+        private readonly List<IMeasureMutableObject> _measureMutables = new List<IMeasureMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
@@ -62,10 +65,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 this._primaryMeasureMutableObject = new PrimaryMeasureMutableCore(objTarget.PrimaryMeasure);
             }
+            if (objTarget.Measures != null)
+            {
+                List<MeasureMutableCore> mutableMeasures = objTarget.Measures.Select(m => new MeasureMutableCore()).ToList();
+                this._measureMutables.AddRange(mutableMeasures);
+            }
         }
 
         /// <summary>
         ///     Gets or sets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public virtual IPrimaryMeasureMutableObject PrimaryMeasure
         {
@@ -77,6 +86,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             set
             {
                 this._primaryMeasureMutableObject = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public virtual IList<IMeasureMutableObject> Measures
+        {
+            get { return this._measureMutables; }
+            set
+            {
+                this._measureMutables.AddRange(value);
             }
         }
     }

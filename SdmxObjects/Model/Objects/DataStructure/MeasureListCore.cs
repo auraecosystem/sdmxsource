@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Collections.ObjectModel;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -46,6 +46,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The iprimary measure.
         /// </summary>
         private readonly IPrimaryMeasure _primaryMeasure;
+        
+        private List<IMeasure> _measures = null;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListCore" /> class.
@@ -62,6 +64,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (measureList.PrimaryMeasure != null)
             {
                 this._primaryMeasure = new PrimaryMeasureCore(measureList.PrimaryMeasure, this);
+            }
+            if (measureList.Measures != null)
+            {
+                foreach (IMeasureMutableObject mutable in measureList.Measures)
+                {
+                    this._measures.Add(new MeasureCore(mutable, this));
+                }
             }
         }
 
@@ -144,12 +153,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public virtual IPrimaryMeasure PrimaryMeasure
         {
             get
             {
                 return this._primaryMeasure;
+            }
+        }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public virtual IList<IMeasure> Measures
+        {
+            get
+            {
+                if (this._measures == null)
+                {
+                    return new List<IMeasure>();
+                }
+
+                return new ReadOnlyCollection<IMeasure>(this._measures);
             }
         }
 

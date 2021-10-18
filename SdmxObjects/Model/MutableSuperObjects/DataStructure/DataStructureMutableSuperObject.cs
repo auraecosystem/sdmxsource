@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
@@ -34,6 +34,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     /// </summary>
     public class DataStructureMutableSuperObject : MaintainableMutableSuperObject, IDataStructureMutableSuperObject
     {
+        private readonly List<IMeasureMutableSuperObject> _measures = new List<IMeasureMutableSuperObject>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataStructureMutableSuperObject" /> class.
         /// </summary>
@@ -72,6 +74,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
             {
                 this.PrimaryMeasure = new PrimaryMeasureMutableSuperObject(keyFamily.PrimaryMeasure);
             }
+
+            if (keyFamily.Measures != null)
+            {
+                this._measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject()));
+            }
         }
 
         /// <summary>
@@ -100,5 +107,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         ///     Gets or sets the primary measure.
         /// </summary>
         public IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public IList<IMeasureMutableSuperObject> Measures { get { return null; } }
     }
 }

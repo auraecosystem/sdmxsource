@@ -53,7 +53,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 
         /// <summary>
         ///     Gets or sets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasureMutableSuperObject> Measures { get; }
     }
 }
