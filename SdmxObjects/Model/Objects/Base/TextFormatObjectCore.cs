@@ -25,6 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     using log4net;
@@ -138,6 +140,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private long? _minLength;
 
         /// <summary>
+        ///     The sentinel values
+        /// </summary>
+        private readonly List<ISentinelValue> _sentinelValues = new List<ISentinelValue>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="TextFormatObjectCore" /> class.
         /// </summary>
         /// <param name="textFormatMutable">
@@ -171,6 +178,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             // This is correct. See SDMXRI-488
             this._multilingual = textFormatMutable.Multilingual;
+            if (textFormatMutable.SentinelValues != null)
+            {
+                this._sentinelValues.AddRange(textFormatMutable.SentinelValues.Select(v => new SentinelValueCore(v, this)));
+            }
             this.Validate();
         }
 
@@ -471,6 +482,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this._pattern;
             }
         }
+
+        /// <inheritdoc/>
+        public IList<ISentinelValue> SentinelValues => new ReadOnlyCollection<ISentinelValue>(this._sentinelValues);
 
         /// <summary>
         ///     Gets whether the values are intended to be ordered, and it may work in combination with the interval attribute

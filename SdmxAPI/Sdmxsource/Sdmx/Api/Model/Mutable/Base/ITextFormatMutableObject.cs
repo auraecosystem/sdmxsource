@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
     #region Using directives
 
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
@@ -80,6 +81,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the multi lingual.
         /// </summary>
         TertiaryBool Multilingual { get; set; }
+
+        /// <summary>
+        /// Gets a mutable list of <see cref="ISentinelValueMutableObject"/> or an empty list.
+	    /// You can use this list to add/remove/modify <see cref="ISentinelValueMutableObject"/>
+	    /// Introduced in SDMX 3.0.0
+        /// </summary>
+        IList<ISentinelValueMutableObject> SentinelValues { get; }
 
         /// <summary>
         ///     Gets or sets the pattern.

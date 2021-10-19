@@ -583,6 +583,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         AllowedConstraint,
         /// <summary>The actual constraint</summary>
         ActualConstraint,
+
+        /// <summary>
+        ///     The sentinel value
+        ///     Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        SentinelValue,
     }
 
     /// <summary>
@@ -1456,8 +1462,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.OrganisationScheme, 
                         "Organisation Scheme")
+                    },
+                    {
+                        SdmxStructureEnumType.SentinelValue,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.SentinelValue,
+                        "Sentinel value Type")
                     }
-                };
+            };
 
         /// <summary>
         ///     The _maintainable types.
