@@ -22,10 +22,12 @@
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
-{
+{   
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
 
@@ -43,5 +45,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the text format.
         /// </summary>
         ITextFormatMutableObject TextFormat { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the minimum allowed occurrences for an attribute or measure value in a dataset.
+        ///     Introduced in SDMX v3.0.0 schema.
+        /// </summary>
+        /// <returns>
+        ///     the minimum number of a value that must be reported; default is 1
+        ///     (<see cref="IAttributeObject.AssignmentStatus"/>)
+        /// </returns>
+        int MinOccurs { get; set; }
+
+        /// <summary>
+        ///     The maxOccurs attribute indicates the maximum number of values that can be reported for the component.
+        ///     Introduced in SDMX v3.0.0 schema.
+        ///     When it is larger than 1, then it means that the component values are to reported as an array in the dataset
+        /// </summary>
+        /// <returns>
+        ///     the maximum number of a value that must be reported; default is 1.
+        /// </returns>
+        IOccurenceObject MaxOccurs { get; set; }
     }
 }

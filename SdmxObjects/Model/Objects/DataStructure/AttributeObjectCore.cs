@@ -528,6 +528,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
+        /// <inheritdoc/>
+        public int MinOccurs
+        {
+            get
+            {
+                if (Representation == null)
+                {
+                    return 1;
+                }
+
+                return Representation.MinOccurs;
+            }
+        }
+
+        /// <inheritdoc/>
+        public IOccurenceObject MaxOccurs
+        {
+            get
+            {
+                if (Representation == null)
+                {
+                    return new FiniteOccurenceObjectCore(1);
+                }
+
+                return Representation.MaxOccurs;
+            }
+        }
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
