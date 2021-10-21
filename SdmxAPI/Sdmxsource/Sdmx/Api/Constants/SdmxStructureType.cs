@@ -589,6 +589,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     Introduced in SDMX v3.0.0 schema
         /// </summary>
         SentinelValue,
+
+        /// <summary>
+        ///     The metadata attribute usage
+        /// </summary>
+        MetadataAttributeUsage,
     }
 
     /// <summary>
@@ -1468,6 +1473,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.SentinelValue,
                         "Sentinel value Type")
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataAttributeUsage,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataAttributeUsage,
+                        "Metadata Attribute Usage")
                     }
             };
 

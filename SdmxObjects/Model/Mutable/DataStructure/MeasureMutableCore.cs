@@ -35,6 +35,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     [Serializable]
     public class MeasureMutableCore : ComponentMutableCore, IMeasureMutableObject
     {
+        private UsageType? _usage;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
         /// </summary>
@@ -52,6 +54,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public MeasureMutableCore(IMeasure objTarget)
             : base(objTarget)
         {
+        }
+
+        /// <inheritdoc/>
+        public UsageType? Usage
+        {
+            get => this._usage;
+            set => this._usage = value;
         }
     }
 }

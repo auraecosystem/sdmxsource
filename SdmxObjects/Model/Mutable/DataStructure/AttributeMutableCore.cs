@@ -25,7 +25,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
     using System;
     using System.Collections.Generic;
-    using System.Diagnostics.Contracts;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -47,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///     The dimension reference.
         /// </summary>
-        private readonly IList<string> _dimensionReferences;
+        private IList<string> _dimensionReferences;
 
         /// <summary>
         ///     The assignment status.
@@ -68,6 +67,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         ///     The primary measure reference.
         /// </summary>
         private string _primaryMeasureReference;
+
+        /// <summary>
+        ///     The measure relationships
+        /// </summary>
+        private readonly HashSet<string> _measureRelationship = new HashSet<string>();
+
+        /// <summary>
+        ///     The usage type
+        /// </summary>
+        private UsageType? _usage = UsageType.Optional;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeMutableCore" /> class.
@@ -108,6 +117,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     this._conceptRoles.Add(currentConceptRole.CreateMutableInstance());
                 }
             }
+            if (objTarget.MeasureRelationship != null)
+            {
+                foreach (string relationship in objTarget.MeasureRelationship)
+                {
+                    this._measureRelationship.Add(relationship);
+                }
+            }
+            this._usage = objTarget.Usage;
         }
 
         /// <summary>
@@ -178,6 +195,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 return this._dimensionReferences;
             }
+            set
+            {
+                this._dimensionReferences = value;
+            }
         }
 
         /// <summary>
@@ -194,6 +215,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 this._primaryMeasureReference = value;
             }
+        }
+
+        /// <inheritdoc/>
+        public ISet<string> MeasureRelationship => this._measureRelationship;
+
+        /// <inheritdoc/>
+        public UsageType? Usage
+        {
+            get => this._usage;
+            set => this._usage = value;
         }
 
         /// <summary>

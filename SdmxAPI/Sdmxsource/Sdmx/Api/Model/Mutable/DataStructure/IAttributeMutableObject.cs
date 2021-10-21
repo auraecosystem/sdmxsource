@@ -25,9 +25,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -36,26 +35,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     /// <summary>
     ///     The AttributeMutableObject interface.
     /// </summary>
-    public interface IAttributeMutableObject : IComponentMutableObject
+    public interface IAttributeMutableObject : IComponentMutableObject, IAttributeRelationshipMutableObject, IUsageMutableObject
     {
         /// <summary>
         ///     Gets or sets the assignment status.
         ///     The assignmentStatus attribute indicates whether a value must be provided for the attribute when sending
         ///     documentation along with the data.
         /// </summary>
+        [Obsolete("It is replaced by IUsage.Usage which uses an Enum instead of magic strings")]
         string AssignmentStatus { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the attachment group.
-        /// </summary>
-        string AttachmentGroup { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the attachment level.
-        ///     Attributes with an attachment level of Group are only available if the data is organized in groups,
-        ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
-        /// </summary>
-        AttributeAttachmentLevel AttachmentLevel { get; set; }
 
         /// <summary>
         ///     Gets the concept roles.
@@ -63,14 +51,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IList<IStructureReference> ConceptRoles { get; }
 
         /// <summary>
-        ///     Gets the dimension reference.
+        /// MeasureRelationship identifies the measures that the attribute applies to. If this is not used, the attribute
+	    /// is assumed to apply to all measures.
+	    /// Introduced in SDMX 3.0.0
+	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        IList<string> DimensionReferences { get; }
-
-        /// <summary>
-        ///     Gets or sets the primary measure reference.
-        /// </summary>
-        string PrimaryMeasureReference { get; set; }
+        ISet<string> MeasureRelationship { get; }
 
         /// <summary>
         ///     Adds a concept Role to the existing list of concept roles

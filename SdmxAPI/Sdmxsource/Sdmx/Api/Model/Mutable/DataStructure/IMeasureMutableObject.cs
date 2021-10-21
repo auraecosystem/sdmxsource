@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     /// <summary>
     ///     The MeasureListMutableObject interface.
     /// </summary>
-    public interface IMeasureMutableObject : IComponentMutableObject
+    public interface IMeasureMutableObject : IComponentMutableObject, IUsageMutableObject
     {
 
     }

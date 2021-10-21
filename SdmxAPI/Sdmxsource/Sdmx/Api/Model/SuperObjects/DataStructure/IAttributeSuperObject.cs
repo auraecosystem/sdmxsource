@@ -26,8 +26,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
     #region Using directives
 
     using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
@@ -37,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
     ///     An Attribute is a item of information used to add additional metadata to a key or observation or
     ///     group.
     /// </summary>
-    public interface IAttributeSuperObject : IComponentSuperObject
+    public interface IAttributeSuperObject : IComponentSuperObject, IAttributeRelationship
     {
         /// <summary>
         ///     Gets the assignmentStatus attribute indicates whether a
@@ -47,39 +45,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         string AssignmentStatus { get; }
 
         /// <summary>
-        ///     Gets the attachment group.
-        /// </summary>
-        string AttachmentGroup { get; }
-
-        /// <summary>
-        ///     Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
-        ///     time-series formats
-        ///     (generic, compact, utility data formats).
-        ///     Attributes with an attachment level of Group are only available if the data is organized in groups,
-        ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
-        /// </summary>
-        /// <value> </value>
-        AttributeAttachmentLevel AttachmentLevel { get; }
-
-        /// <summary>
         ///     Gets the built from.
         /// </summary>
         new IAttributeObject BuiltFrom { get; }
 
         /// <summary>
-        ///     Gets the dimension reference.
+        /// MeasureRelationship identifies the measures that the attribute applies to. If this is not used, the attribute
+	    /// is assumed to apply to all measures.
+	    /// Introduced in SDMX 3.0.0
+	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        IList<string> DimensionReferences { get; }
+        IList<string> MeasureRelationship { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the attribute is mandatory
         /// </summary>
         /// <value> </value>
         bool Mandatory { get; }
-
-        /// <summary>
-        ///     Gets the primary measure reference.
-        /// </summary>
-        string PrimaryMeasureReference { get; }
     }
 }

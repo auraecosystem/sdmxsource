@@ -27,8 +27,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 
     using System;
     using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -40,13 +38,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     ///     <p />
     ///     This is an immutable Object - this Object can not be modified
     /// </summary>
-    public interface IAttributeObject : IComponent
+    public interface IAttributeObject : IComponent, IAttributeRelationship, IUsage
     {
         /// <summary>
         ///     Gets the assignmentStatus attribute indicates whether a
         ///     value must be provided for the attribute when sending documentation along with the data.
         /// </summary>
         /// <value> </value>
+        [Obsolete("It is replaced by IUsage.Usage which uses an Enum instead of magic strings")]
         string AssignmentStatus { get; }
 
         /// <summary>
@@ -70,25 +69,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IOccurenceObject MaxOccurs { get; }
 
         /// <summary>
-        ///     Gets the AttachmentGroup value;
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is GROUP then returns a reference to the Group id that this attribute is attached to.
-        ///     Returns
-        ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
+        /// MeasureRelationship identifies the measures that the attribute applies to. If this is not used, the attribute
+	    /// is assumed to apply to all measures.
+	    /// Introduced in SDMX 3.0.0
+	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        /// <value> </value>
-        string AttachmentGroup { get; }
-
-        /// <summary>
-        ///     Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
-        ///     time-series formats
-        ///     (generic, compact, utility data formats).
-        ///     Attributes with an attachment level of Group are only available if the data is organized in groups,
-        ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
-        /// </summary>
-        /// <value>
-        ///     The attachment level.
-        /// </value>
-        AttributeAttachmentLevel AttachmentLevel { get; }
+        IList<string> MeasureRelationship { get; }
 
         /// <summary>
         ///     Gets a list of cross references to concepts that are used to define the role(s) of this attribute.
@@ -100,29 +86,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<ICrossReference> ConceptRoles { get; }
 
         /// <summary>
-        ///     Gets the list of dimension ids that this attribute references, this is only relevant if ATTRIBUTE_ATTACHMENT_LEVEL
-        ///     is
-        ///     DIMENSION_GROUP.  The returned list is a copy of the underlying list
-        ///     <p />
-        ///     Gets an empty list if this attribute does not reference any dimensions
-        /// </summary>
-        /// <value> </value>
-        IList<string> DimensionReferences { get; }
-
-        /// <summary>
         ///     Gets a value indicating whether the getAssignmentStatus()==MANDATORY
         /// </summary>
         /// <value> </value>
         bool Mandatory { get; }
-
-        /// <summary>
-        ///     Gets the PrimaryMeasureReference value
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is OBSERVATION then returns a reference to the Primary Measure id that this attribute is
-        ///     attached to.  Returns
-        ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
-        /// </summary>
-        /// <value> </value>
-        string PrimaryMeasureReference { get; }
 
         /// <summary>
         ///     Gets a value indicating whether this Id = TIME_FORMAT

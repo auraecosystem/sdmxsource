@@ -32,10 +32,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     /// <summary>
     ///     Represents an SDMX Measure List
     /// </summary>
-    public interface IMeasure : IComponent
+    public interface IMeasure : IComponent, IUsage
     {
         /// <summary>
         ///     Gets the minimum allowed occurrences for an attribute or measure value in a dataset.
+        ///     This is just a shortcut to <see cref="IRepresentation.MinOccurs"/>
         ///     Introduced in SDMX v3.0.0 schema.
         /// </summary>
         /// <returns>
@@ -46,6 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 
         /// <summary>
         ///     The maxOccurs attribute indicates the maximum number of values that can be reported for the component.
+        ///     This is just a shortcut to <see cref="IRepresentation.MaxOccurs"/>
         ///     Introduced in SDMX v3.0.0 schema.
         ///     When it is larger than 1, then it means that the component values are to reported as an array in the dataset
         /// </summary>

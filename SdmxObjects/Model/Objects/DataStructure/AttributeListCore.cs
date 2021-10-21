@@ -25,7 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Collections.ObjectModel;
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
@@ -53,6 +54,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly IList<IAttributeObject> _attributes;
 
         /// <summary>
+        ///     The metadata attribute usage
+        /// </summary>
+        private readonly List<IMetadataAttributeUsage> _metadataAttributeUsage = new List<IMetadataAttributeUsage>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeListCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
@@ -77,6 +83,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     this._attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
+            }
+            if (itemMutableObject.MetadataAttributes != null)
+            {
+                this._metadataAttributeUsage.AddRange(itemMutableObject.MetadataAttributes
+                    .Select(ma => new MetadataAttributeUsageCore(ma, this)));
             }
         }
 
@@ -239,6 +250,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return AttributeListObject.FixedId;
             }
         }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> MetadataAttributes => 
+            new ReadOnlyCollection<IMetadataAttributeUsage>(this._metadataAttributeUsage);
 
         /// <summary>
         ///     The deep equals.

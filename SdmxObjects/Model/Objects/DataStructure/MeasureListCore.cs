@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System;
     using System.Collections.Generic;
     using System.Collections.ObjectModel;
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -46,8 +47,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The iprimary measure.
         /// </summary>
         private readonly IPrimaryMeasure _primaryMeasure;
-        
-        private List<IMeasure> _measures = null;
+
+        private List<IMeasure> _measures = new List<IMeasure>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListCore" /> class.
@@ -67,9 +68,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             if (measureList.Measures != null)
             {
-                foreach (IMeasureMutableObject mutable in measureList.Measures)
+                foreach (IMeasureMutableObject currentMeasure in measureList.Measures)
                 {
-                    this._measures.Add(new MeasureCore(mutable, this));
+                    this._measures.Add(new MeasureCore(currentMeasure, this));
                 }
             }
         }
@@ -167,18 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// Gets the SDMX measures
         /// Introduced in SDMX v3.0.0 schema
         /// </summary>
-        public virtual IList<IMeasure> Measures
-        {
-            get
-            {
-                if (this._measures == null)
-                {
-                    return new List<IMeasure>();
-                }
-
-                return new ReadOnlyCollection<IMeasure>(this._measures);
-            }
-        }
+        public virtual IList<IMeasure> Measures => new ReadOnlyCollection<IMeasure>(this._measures);
 
         /// <summary>
         ///     The deep equals.

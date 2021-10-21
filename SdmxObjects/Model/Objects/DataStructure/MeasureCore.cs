@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -37,6 +38,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureCore : ComponentCore, IMeasure
     {
+        private readonly UsageType? _usage;
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT            //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -53,7 +56,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureCore(IMeasureMutableObject itemMutableObject, IMeasureList parent)
             : base(itemMutableObject, parent)
         {
-
+            if (itemMutableObject.Usage == null)
+            {
+                this._usage = UsageType.Optional; // the SDMX 3.0.0 default
+            }
+            else
+            {
+                this._usage = itemMutableObject.Usage;
+            }
         }
 
         /// <inheritdoc/>
@@ -83,6 +93,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return Representation.MaxOccurs;
             }
         }
+
+        /// <inheritdoc/>
+        public UsageType? Usage => this._usage;
 
         /// <summary>
         ///     The deep equals.

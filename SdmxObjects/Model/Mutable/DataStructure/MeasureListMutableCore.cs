@@ -101,5 +101,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._measureMutables.AddRange(value);
             }
         }
+
+        /// <inheritdoc/>
+        public void AddMeasure(IMeasureMutableObject measure)
+        {
+            this._measureMutables.Add(measure);
+        }
     }
 }

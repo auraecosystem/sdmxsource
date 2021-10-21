@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -83,6 +84,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private string _primaryMeasureReference;
 
         /// <summary>
+        ///     The measure relationships
+        /// </summary>
+        private readonly List<string> _measureRelationships = new List<string>();
+
+        /// <summary>
+        /// The usage type
+        /// </summary>
+        private readonly UsageType? _usage;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
         /// </summary>
         /// <param name="attribute">
@@ -107,7 +118,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             try
             {
                 this._attachmentLevel = attribute.AttachmentLevel;
+                this._usage = attribute.Usage;
                 this._assignmentStatus = attribute.AssignmentStatus;
+                if (this._usage == null)
+                {
+                    if (ObjectUtil.ValidString(this._assignmentStatus))
+                    {
+                        switch (this._assignmentStatus.ToUpper())
+                        {
+                            case "MANDATORY":
+                                this._usage = UsageType.Mandatory;
+                                break;
+                            case "CONDITIONAL":
+                                this._usage = UsageType.Optional;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        this._usage = UsageType.Optional;
+                    }
+                }
                 this._attachmentGroup = attribute.AttachmentGroup;
                 if (attribute.DimensionReferences != null)
                 {
@@ -123,6 +154,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 this._primaryMeasureReference = attribute.PrimaryMeasureReference;
+                if (attribute.MeasureRelationship != null)
+                {
+                    this._measureRelationships.AddRange(attribute.MeasureRelationship);
+                }
                 this.ValidateAttributeAttributes();
             }
             catch (Exception th)
@@ -556,6 +591,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
+        /// <inheritdoc/>
+        public IList<string> MeasureRelationship => new ReadOnlyCollection<string>(this._measureRelationships);
+
+        /// <inheritdoc/>
+        public UsageType? Usage => this._usage;
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -582,6 +623,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 if (!ObjectUtil.Equivalent(this._assignmentStatus, that.AssignmentStatus))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this._usage, that.Usage))
                 {
                     return false;
                 }
@@ -670,7 +716,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (this._assignmentStatus == null)
+            if (this._assignmentStatus == null && this._usage == null)
             {
                 throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredAttribute, 
