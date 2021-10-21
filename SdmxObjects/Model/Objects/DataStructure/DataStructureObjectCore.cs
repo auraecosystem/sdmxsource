@@ -1099,6 +1099,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("schemaVersion");
             }
 
+            // check for 3.0.0 only features
+            switch (schemaVersion.EnumType)
+            {
+                case SdmxSchemaEnumType.VersionTwoPointOne:
+                case SdmxSchemaEnumType.VersionTwo:
+                case SdmxSchemaEnumType.VersionOne:
+                case SdmxSchemaEnumType.Edi:
+                case SdmxSchemaEnumType.Json:
+                case SdmxSchemaEnumType.Csv:
+                    // NOTE there could be workarounds/conventions for all the following
+                    // multiple measures
+                    if (this.Measures.Count > 1)
+                    {
+                        return false;
+                    }
+                    // no measures
+                    if (!this.Measures.Any() && this.PrimaryMeasure == null)
+                    {
+                        return false;
+                    }
+                    if (this.Attributes != null)
+                    {
+                        // array values
+                        if (this.Attributes.Any(a => !a.MaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
+                        {
+                            return false;
+                        }
+                        // multi lingual
+                        if (this.Attributes
+                                .Where(a => a.Representation != null && a.Representation.TextFormat != null)
+                                .Any(a =>a.Representation.TextFormat.Multilingual.IsTrue))
+                        {
+                            return false;
+                        }
+                    }
+                    break;
+                case SdmxSchemaEnumType.CsvV20:
+                case SdmxSchemaEnumType.VersionThree:
+                case SdmxSchemaEnumType.JsonV20:
+                    // 3.0.0 compatible formats
+                    break;
+            }
+
             switch (schemaVersion.EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:

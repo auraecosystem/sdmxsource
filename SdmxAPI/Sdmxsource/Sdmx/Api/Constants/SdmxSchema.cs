@@ -52,7 +52,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The version two point one.
         /// </summary>
-        VersionTwoPointOne, 
+        VersionTwoPointOne,
+        
+        /// <summary>
+        ///     SDMX Version 3.0.0
+        /// </summary>
+        VersionThree,
 
         /// <summary>
         ///     The EDI.
@@ -78,6 +83,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     the JSON
         /// </summary>
         Json, 
+
+        /// <summary>
+        ///     SDMX JSON 2.0.0, compatible with SDMX version 3.0.0
+        /// </summary>
+        JsonV20,
 
         /// <summary>
         ///     The XLSX
@@ -109,7 +119,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxSchema(
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         true)
-                    }, 
+                    },
+                    {
+                        SdmxSchemaEnumType.VersionThree,
+                        new SdmxSchema(SdmxSchemaEnumType.VersionThree, true)
+                    },
                     {
                         SdmxSchemaEnumType.Edi, 
                         new SdmxSchema(SdmxSchemaEnumType.Edi, false)
@@ -129,7 +143,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxSchemaEnumType.Json, 
                         new SdmxSchema(SdmxSchemaEnumType.Json, false)
-                    }, 
+                    },
+                    {
+                        SdmxSchemaEnumType.JsonV20,
+                        new SdmxSchema(SdmxSchemaEnumType.JsonV20, false)
+                    },
                     {
                         SdmxSchemaEnumType.Xlsx, 
                         new SdmxSchema(SdmxSchemaEnumType.Xlsx, false)
@@ -209,6 +227,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case SdmxSchemaEnumType.VersionOne:
                 case SdmxSchemaEnumType.VersionTwo:
                 case SdmxSchemaEnumType.VersionTwoPointOne:
+                case SdmxSchemaEnumType.VersionThree:
                     return "SDMX " + this;
             }
 
@@ -231,6 +250,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "2.0";
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return "2.1";
+                case SdmxSchemaEnumType.VersionThree:
+                    return "3.0";
                 case SdmxSchemaEnumType.Edi:
                     return "SDMX-EDI";
                 case SdmxSchemaEnumType.Ecv:
@@ -241,6 +262,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "CSV-V20";
                 case SdmxSchemaEnumType.Json:
                     return "JSON";
+                case SdmxSchemaEnumType.JsonV20:
+                    return "JSONV20";
                 case SdmxSchemaEnumType.Xlsx:
                     return "XLSX";
             }
