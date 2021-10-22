@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     #region Using directives
 
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
@@ -80,5 +80,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         ///     attribute
         /// </param>
         new ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
+
+        /// <summary>
+        /// Gets the codelist extensions if any.
+	    /// allows for the extension of codelists by referencing the codelists to be extended and providing
+        /// inclusion/exclusion rules for selecting the codes to extend.
+        /// The order of these is important as it is indicates the order of precedence of the extended codelists for conflict
+        /// resolution of codes.However, the prefix property can be used to ensure uniqueness of inherited codes in the
+        /// extending codelist, in case conflicting codes must be included.
+        /// Introduced in SDMX 3.0.0
+        /// </summary>
+        IList<ICodelistExtension> CodelistExtensions { get; }
     }
 }

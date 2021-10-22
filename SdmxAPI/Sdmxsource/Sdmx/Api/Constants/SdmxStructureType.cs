@@ -97,6 +97,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         CodeListRef, 
 
         /// <summary>
+        ///     The codelist extension
+        /// </summary>
+        CodelistExtension,
+
+        /// <summary>
         ///     The Contact
         /// </summary>
         Contact, 
@@ -660,7 +665,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef, 
                         "CodelistRef")
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.CodelistExtension,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.CodelistExtension,
+                        "CodelistExtension")
+                    },
                     {
                         SdmxStructureEnumType.Contact, 
                         new SdmxStructureType(

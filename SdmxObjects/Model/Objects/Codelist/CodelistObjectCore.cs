@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
@@ -54,6 +55,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private IDictionary<string, ICode> _codeSet;
 
         /// <summary>
+        /// The codelist extensions field.
+        /// Introduced in SDMX 3.0.0 schema
+        /// </summary>
+        private readonly List<ICodelistExtension> _codelistExtensions = new List<ICodelistExtension>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codelist">
@@ -76,6 +83,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         this.AddInternalItem(new CodeCore(this, code));
                     }
+                }
+                if (codelist.CodelistExtensions != null)
+                {
+                    this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                        .Select(e => new CodelistExtensionCore(e, this)));
                 }
             }
             catch (SdmxSemmanticException ex)
@@ -332,6 +344,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
+        /// <inheritdoc/>
+        public IList<ICodelistExtension> CodelistExtensions => new ReadOnlyCollection<ICodelistExtension>(this._codelistExtensions);
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -392,6 +407,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public override ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new CodelistObjectCore(this, actualLocation, isServiceUrl);
+        }
+
+        /// <summary>
+        /// Adds the <see cref="CodelistExtensions"/> to the collection of composites.
+        /// </summary>
+        /// <returns>The entire set of composites.</returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            base.AddToCompositeSet(this._codelistExtensions, composites);
+            return composites;
         }
 
         /// <summary>
