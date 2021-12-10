@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
@@ -60,19 +63,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 dataFormat.SdmxDataFormat.BaseDataFormat != null &&
                 dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.Json)
             {
-                SdmxJsonDataFormat sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
+                var sdmxJsonDataFormat = dataFormat as SdmxJsonDataFormat;
 
-                if(sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json)
+                if (sdmxJsonDataFormat == null)
                 {
-                    return sdmxJsonDataFormat != null
-                    ? new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator)
-                    : null;
+                    return null;
                 }
-                else if (sdmxJsonDataFormat.SdmxDataFormat.EnumType == DataEnumType.Json10)
+
+                switch (sdmxJsonDataFormat.SdmxDataFormat.EnumType)
                 {
-                    return sdmxJsonDataFormat != null
-                    ? new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator)
-                    : null;
+                    case DataEnumType.Json:
+                        return new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator);
+                    case DataEnumType.Json10:
+                        return new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator);
+                    case DataEnumType.Json20:
+                        return new JsonV20DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.SdmxObjectRetrievalManager, sdmxJsonDataFormat.Translator);
                 }
             }
 
