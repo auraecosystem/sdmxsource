@@ -36,11 +36,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     public class SdmxJsonDataFormat : SdmxDataFormatCore
     {
         /// <summary>
-        /// The SDMX super object retrieval manager
-        /// </summary>
-        private readonly ISdmxSuperObjectRetrievalManager _sdmxSuperObjectRetrievalManager;
-
-        /// <summary>
         /// The translator
         /// </summary>
         private readonly ITranslator _translator;
@@ -52,6 +47,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="sdmxSuperObjectRetrievalManager">
         /// The sdmxSuperObjectRetrievalManager.
         /// </param>
+        /// <param name="objectRetrievalManager">
+        /// The sdmxSuperObjectRetrievalManager.
+        /// </param>
         /// <param name="dataType">
         /// The data type.
         /// </param>
@@ -61,34 +59,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="translator">
         /// The translator.
         /// </param>
-        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, DataType dataType,  ITranslator translator)
-            : base(dataType)
+        public SdmxJsonDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager,  DataType dataType,  ITranslator translator, ISdmxObjectRetrievalManager objectRetrievalManager=null) : base(dataType)
         {
-            if (sdmxSuperObjectRetrievalManager == null)
-            {
-                throw new ArgumentNullException("sdmxSuperObjectRetrievalManager");
-            }
-
-            if (translator == null)
-            {
-                throw new ArgumentNullException("translator");
-            }
-
-            this._sdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
-            this._translator = translator;
+            this.SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager  ?? throw new ArgumentNullException(nameof(sdmxSuperObjectRetrievalManager));;
+            this._translator = translator ?? throw new ArgumentNullException(nameof(objectRetrievalManager));
+            this.SdmxObjectRetrievalManager = objectRetrievalManager;
         }
 
+        public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager { get; }
 
         /// <summary>
         /// Gets the SdmxSuperObjectRetrievalManager.
         /// </summary>
-        public ISdmxSuperObjectRetrievalManager SdmxSuperObjectRetrievalManager
-        {
-            get
-            {
-                return this._sdmxSuperObjectRetrievalManager;
-            }
-        }
+        public ISdmxObjectRetrievalManager SdmxObjectRetrievalManager { get; }
 
         /// <summary>
         /// Gets the translator.
