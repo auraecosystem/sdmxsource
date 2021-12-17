@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.9.0 (2021-12-17)
+
+### Details v8.9.0
+
+1. Writer for SDMX-JSON Data 2.0.0 with metadata attributes
+
+### Tickets v8.9.0
+
+The following new features added:
+
+- SDMXRI-1779: SDMX-JSON writer 2.0 with metadata (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.8.0 (2021-11-05)
 
 ### Details v8.8.0
