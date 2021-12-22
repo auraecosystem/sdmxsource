@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _flush key required.
         /// </summary>
-        private bool _flushKeyRequired;
+        protected bool _flushKeyRequired;
 
         /// <summary>
         /// The _flush obs required.

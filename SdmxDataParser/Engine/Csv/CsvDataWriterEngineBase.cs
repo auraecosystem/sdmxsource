@@ -46,8 +46,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         protected string[] seriesBuffer;
         protected string[] currentObsBuffer;
         protected readonly CsvWriter csvWriter;
-        private readonly Dictionary<Dictionary<string, string>, List<KeyValuePair<string, string>>> _groupValues = new Dictionary<Dictionary<string, string>, List<KeyValuePair<string, string>>>();
-        private Dictionary<string, string> _currentGroupKey =
+        protected readonly Dictionary<Dictionary<string, string>, List<KeyValuePair<string, string>>> _groupValues = new Dictionary<Dictionary<string, string>, List<KeyValuePair<string, string>>>();
+        protected Dictionary<string, string> _currentGroupKey =
             new Dictionary<string, string>();
         protected string[] groupBuffer;
 
@@ -230,13 +230,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <param name="annotations">
         /// The annotations.
         /// </param>
-        public void StartGroup(string groupId, params IAnnotation[] annotations)
-        {
-            this.CheckClosed();
-            this.CheckDatasetStarted();
-            _currentGroupKey = new Dictionary<string, string>();
-            this.currentPosition = DataPosition.Group;
-        }
+        public abstract void StartGroup(string groupId, params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes the group key value.
@@ -343,31 +337,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             return component.Id + ": " + this._translator.GetTranslation(superObj.Concept.Names);
         }
-        
-        protected void GenerateGroupBuffer(string timeValue)
-        {
-            if (_currentGroupKey.ContainsKey(DimensionObject.TimeDimensionFixedId))
-            {
-                _currentGroupKey[DimensionObject.TimeDimensionFixedId] = timeValue;
-            }
 
-            var relevantKeys = this._groupValues.Keys.Where(x => x.Similar(_currentGroupKey)).ToList();
-            var attributeValues = new List<KeyValuePair<string, string>>();
-            foreach (var key in relevantKeys)
-            {
-                attributeValues.AddRange(_groupValues[key]);
-            }
-            if (attributeValues != null)
-            {
-                foreach (var value in attributeValues)
-                {
-                    Column column;
-                    if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key), out column))
-                        throw new InvalidOperationException("Invalid Attribute: " + value.Key);
-                    this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
-                }
-            }
-        }
+        protected abstract void GenerateGroupBuffer(string timeValue);
 
         /// <summary>
         /// The check closed.
@@ -389,20 +360,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             }
         }
 
-        protected void FlushRow()
-        {
-            if (!this.flushObsRequired)
-                return;
-
-            this.flushObsRequired = false;
-
-            for (var i = 0; i < this.currentObsBuffer.Length; i++)
-            {
-                this.csvWriter.WriteField(this.currentObsBuffer[i] ?? this.seriesBuffer[i] ?? this.datasetBuffer[i] ?? this.groupBuffer[i]);
-            }
-
-            this.csvWriter.NextRecord();
-        }
+        protected abstract void FlushRow();
 
         protected string NormalizeTimeFormat(Column column, string dateStr)
         {
@@ -415,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         #region Private methods
 
-        private string GetValue(string value, Column column)
+        protected string GetValue(string value, Column column)
         {
             if (!this._csvOptions.UseLabels)
                 return value;
@@ -423,12 +381,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
         }
 
-        private void ResetSeriesKey()
+        protected void ResetSeriesKey()
         {
             this.seriesBuffer = new string[this.seriesBuffer.Length];
         }
 
-        private void ResetGroupBuffer()
+        protected void ResetGroupBuffer()
         {
             this.groupBuffer = new string[this.groupBuffer.Length];
         }

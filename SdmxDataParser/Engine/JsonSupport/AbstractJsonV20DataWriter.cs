@@ -29,6 +29,7 @@
 // -----------------------------------------------------------------------
 
 using System.IO;
+using Newtonsoft.Json.Linq;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
@@ -329,6 +330,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             base.StartGroup(groupId, annotations);
+
+            _flushKeyRequired = true;
 
             if (!this._groupAttributeArrayStarted)
             {
@@ -698,14 +701,47 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.StructureJsonGenerator.WriteStringField("id", metaAttributeId);
 
             this.StructureJsonGenerator.WriteArrayFieldStart("values");
+            
             foreach (var value in this.GetReportedValues(metaAttributeId))
             {
-                this.StructureJsonGenerator.WriteString(value);
+                this.StructureJsonGenerator.WriteStartObject();
+                this.StructureJsonGenerator.WritePropertyName("value");
+
+                var json = ParseMetaAsJson(value);
+
+                if (json != null)
+                {
+                    this.StructureJsonGenerator.WriteRawValue(json.ToString());
+                }
+                else
+                {
+                    this.StructureJsonGenerator.WriteString(value);
+                }
+                
+                this.StructureJsonGenerator.WriteEndObject();
             }
+
             this.StructureJsonGenerator.WriteEndArray();
 
             // close meta attribute
             this.StructureJsonGenerator.WriteEndObject();
+        }
+
+        private JToken ParseMetaAsJson(string content)
+        {
+            if (string.IsNullOrEmpty(content))
+            {
+                return null;
+            }
+
+            try
+            {
+                return JToken.Parse("{" + content + "}");
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         /// <summary>

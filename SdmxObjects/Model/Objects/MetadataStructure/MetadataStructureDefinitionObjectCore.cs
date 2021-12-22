@@ -408,6 +408,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
+        ///     Gets all of the metadata attribute objects.
+        /// </summary>
+        /// <returns>List of metadata attributes </returns>
+        public IList<IMetadataAttributeObject> GetMetadataAttributes()
+        {
+            var result = new List<IMetadataAttributeObject>();
+
+            foreach (var reportStructure in ReportStructures)
+            {
+                foreach (var metadataAttributeObject in reportStructure.MetadataAttributes)
+                {
+                    AddMetadataAttribute(result, metadataAttributeObject);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
         ///     Get composites internal.
         /// </summary>
         /// <returns>
@@ -419,6 +438,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             this.AddToCompositeSet(this._reportStructures, composites);
             this.AddToCompositeSet(this._metadataTarget, composites);
             return composites;
+        }
+
+        /// <summary>
+        /// Adds all of the metadata attributes.
+        /// </summary>
+        /// <param name="result">The result list.</param>
+        /// <param name="metadataAttributeObject">The metadataAttributeObject.</param>
+        private void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
+        {
+            result.Add(metadataAttributeObject);
+
+            if (metadataAttributeObject.MetadataAttributes == null)
+            {
+                return;
+            }
+
+            foreach (var metadataAttribute in metadataAttributeObject.MetadataAttributes)
+            {
+                result.Add(metadataAttribute);
+                AddMetadataAttribute(result, metadataAttribute);
+            }
         }
 
         /// <summary>

@@ -72,5 +72,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
         ///     attribute
         /// </param>
         new IMetadataStructureDefinitionObject GetStub(Uri actualLocation, bool isServiceUrl);
+
+        /// <summary>
+        ///     Gets all of the metadata attribute objects.
+        /// </summary>
+        /// <returns>List of metadata attributes </returns>
+        IList<IMetadataAttributeObject> GetMetadataAttributes();
     }
 }

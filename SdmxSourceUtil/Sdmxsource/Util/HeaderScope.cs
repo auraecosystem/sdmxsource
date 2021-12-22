@@ -45,6 +45,8 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<bool> _isPit = new AsyncLocal<bool>();
 
+        private static AsyncLocal<bool> _isUpperOnlyLevelMetadata = new AsyncLocal<bool>();
+
         private static AsyncLocal<DateTime> _dataLastUpdate = new AsyncLocal<DateTime>();
 
         private static AsyncLocal<bool> _writeUrn = new AsyncLocal<bool>();
@@ -68,6 +70,9 @@ namespace Org.Sdmxsource.Util
 
             var releaseHeader = headerCollection["X-Release"];
             _isPit.Value = !string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase);
+
+            var levelHeader = headerCollection["X-Level"];
+            _isUpperOnlyLevelMetadata.Value = !string.IsNullOrEmpty(levelHeader) && levelHeader.Equals("upperOnly", StringComparison.OrdinalIgnoreCase);
 
             _writeUrn.Value = writeUrn;
         }
@@ -110,6 +115,12 @@ namespace Org.Sdmxsource.Util
         ///   <c>true</c> if [point in time]; otherwise, <c>false</c>.
         /// </value>
         public static bool IsPit => _isPit.Value;
+
+        /// <summary>Gets or sets a value indicating whether it is a query to get upper only level metadata attributes.</summary>
+        /// <value>
+        ///   <c>true</c> if [upper]; otherwise, <c>false</c>.
+        /// </value>
+        public static bool IsUpperOnlyLevelMetadata => _isUpperOnlyLevelMetadata.Value;
 
         /// <summary>
         /// Gets or sets the data last update.

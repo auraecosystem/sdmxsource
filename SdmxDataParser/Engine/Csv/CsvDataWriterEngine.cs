@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using Util.Objects;
     using Org.Sdmxsource.Util;
     using Api.Constants.InterfaceConstant;
+    using System.Linq;
 
     /// <summary>
     /// This class is responsible for writing SDMX-Csv data messages.
@@ -30,6 +31,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         public CsvDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator)
             : base(outStream, superObjectRetrievalManager, options, translator)
         {
+        }
+
+        /// <summary>
+        /// Start a group.
+        /// </summary>
+        /// <param name="groupId">
+        /// The group id.
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
+        /// </param>
+        public override void StartGroup(string groupId, params IAnnotation[] annotations)
+        {
+            this.CheckClosed();
+            this.CheckDatasetStarted();
+            _currentGroupKey = new Dictionary<string, string>();
+            this.currentPosition = DataPosition.Group;
         }
 
         /// <summary>
@@ -109,6 +127,49 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             GenerateGroupBuffer(obsConceptValue);
             this.flushObsRequired = true;
         }
+
+        protected override void GenerateGroupBuffer(string timeValue)
+        {
+            if (_currentGroupKey.ContainsKey(DimensionObject.TimeDimensionFixedId))
+            {
+                _currentGroupKey[DimensionObject.TimeDimensionFixedId] = timeValue;
+            }
+
+            var relevantKeys = this._groupValues.Keys.Where(x => x.Similar(_currentGroupKey)).ToList();
+            var attributeValues = new List<KeyValuePair<string, string>>();
+            foreach (var key in relevantKeys)
+            {
+                attributeValues.AddRange(_groupValues[key]);
+            }
+
+
+            if (attributeValues != null)
+            {
+                foreach (var value in attributeValues)
+                {
+                    Column column;
+                    if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key), out column))
+                        throw new InvalidOperationException("Invalid Attribute: " + value.Key);
+                    this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
+                }
+            }
+        }
+
+        protected override void FlushRow()
+        {
+            if (!this.flushObsRequired)
+                return;
+
+            this.flushObsRequired = false;
+
+            for (var i = 0; i < this.currentObsBuffer.Length; i++)
+            {
+                this.csvWriter.WriteField(this.currentObsBuffer[i] ?? this.seriesBuffer[i] ?? this.datasetBuffer[i] ?? this.groupBuffer[i]);
+            }
+
+            this.csvWriter.NextRecord();
+        }
+
         #region Private methods
 
         /// <summary>
@@ -151,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.csvWriter.NextRecord();
         }
-        
+
         #endregion
     }
 }
