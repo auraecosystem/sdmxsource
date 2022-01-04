@@ -25,12 +25,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
     #region Using directives
 
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
     /// <summary>
-    ///     Represents an SDMX Measure List
+    ///     Represents an SDMX Measure List.
+    ///     Introduced in SDMX 3.0.0
     /// </summary>
     public interface IMeasure : IComponent, IUsage
     {
@@ -55,5 +58,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     the maximum number of a value that must be reported; default is 1.
         /// </returns>
         IOccurenceObject MaxOccurs { get; }
+
+        /// <summary>
+        /// Returns a list of cross references to concepts that are used to define the role(s) of this measure.
+        /// The returned list is a copy of the underlying list
+        /// <p/>
+        /// Returns an empty list if this attribute does not reference any concept roles
+        /// </summary>
+        /// <returns>The immutable list of concept roles.</returns>
+        IList<ICrossReference> ConceptRoles { get; } 
     }
 }

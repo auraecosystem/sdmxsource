@@ -24,9 +24,11 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
     using System;
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
@@ -36,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     public class MeasureMutableCore : ComponentMutableCore, IMeasureMutableObject
     {
         private UsageType? _usage;
+        private readonly IList<IStructureReference> _conceptRoles = new List<IStructureReference>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
@@ -54,6 +57,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public MeasureMutableCore(IMeasure objTarget)
             : base(objTarget)
         {
+            if (objTarget.ConceptRoles != null)
+            {
+                foreach(var conceptRole in objTarget.ConceptRoles)
+                {
+                    this._conceptRoles.Add(conceptRole.CreateMutableInstance());
+                }
+            }
         }
 
         /// <inheritdoc/>
@@ -62,5 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             get => this._usage;
             set => this._usage = value;
         }
+
+        /// <inheritdoc/>
+        public IList<IStructureReference> ConceptRoles => this._conceptRoles;
     }
 }

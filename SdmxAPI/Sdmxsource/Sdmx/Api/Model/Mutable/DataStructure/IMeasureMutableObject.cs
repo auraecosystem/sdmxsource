@@ -25,15 +25,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
     #region Using directives
 
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
     /// <summary>
     ///     The MeasureListMutableObject interface.
+    ///     Introduced in SDMX 3.0.0
     /// </summary>
     public interface IMeasureMutableObject : IComponentMutableObject, IUsageMutableObject
     {
-
+        /// <summary>
+        /// Gets the mutable list of ConceptRoles
+        /// Use the <see cref="IList{T}"/> methods to add/remove/replace ConceptRoles
+        /// ConceptRole references concepts which define roles which this measure serves.
+        /// </summary>
+        /// <returns>The mutable list of concept roles.</returns>
+        IList<IStructureReference> ConceptRoles { get; }
     }
 }

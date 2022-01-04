@@ -25,11 +25,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     ///     The measure core.
@@ -39,6 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     public class MeasureCore : ComponentCore, IMeasure
     {
         private readonly UsageType? _usage;
+        private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT            //////////////////////////////////////////////////
@@ -63,6 +67,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             else
             {
                 this._usage = itemMutableObject.Usage;
+            }
+
+            if (itemMutableObject.ConceptRoles != null)
+            {
+                foreach (var conceptRole in itemMutableObject.ConceptRoles)
+                {
+                    this._conceptRoles.Add(new CrossReferenceImpl(this, conceptRole));
+                }
             }
         }
 
@@ -121,6 +133,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             return false;
         }
+
+        /// <inheritdoc/>
+        public IList<ICrossReference> ConceptRoles => this._conceptRoles;
 
         /// <summary>
         ///     The get parent ids.
