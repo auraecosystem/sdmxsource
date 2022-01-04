@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         ///     Initializes a new instance of the <see cref="MeasureListMutableCore" /> class.
         /// </summary>
         public MeasureMutableCore()
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor))
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure))
         {
         }
 

@@ -389,7 +389,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The primary measure.
         /// </summary>
-        PrimaryMeasure, 
+        PrimaryMeasure,
+        
+        /// <summary>
+        ///     The measure
+        /// </summary>
+        Measure,
 
         /// <summary>
         ///     The time dimension.
@@ -1131,7 +1136,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Primary Measure", 
                         SdmxStructureEnumType.MeasureDescriptor, 
                         PrimaryMeasure.FixedId)
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.Measure,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.Measure,
+                        "datastructure",
+                        "Measure",
+                        "Measure",
+                        SdmxStructureEnumType.MeasureDescriptor)
+                    },
                     {
                         SdmxStructureEnumType.TimeDimension, 
                         new SdmxStructureType(
