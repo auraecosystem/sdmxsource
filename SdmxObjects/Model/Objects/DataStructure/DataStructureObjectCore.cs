@@ -1517,6 +1517,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.ValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
             }
+            // if there is primary measure
             else if (this.Measures.Any())
             {
                 foreach (IMeasure currentBean in this.Measures)

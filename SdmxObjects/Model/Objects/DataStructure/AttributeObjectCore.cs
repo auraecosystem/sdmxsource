@@ -595,7 +595,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public IList<string> MeasureRelationship => new ReadOnlyCollection<string>(this._measureRelationships);
 
         /// <inheritdoc/>
-        public UsageType? Usage => this._usage;
+        public UsageType? Usage
+        {
+            get
+            {
+                if (this._usage == null)
+                {
+                    if (Mandatory)
+                    {
+                        return UsageType.Mandatory;
+                    }
+                    // do nothing optional is the default
+                }
+                return this._usage;
+            }
+        }
 
         /// <summary>
         ///     The deep equals.

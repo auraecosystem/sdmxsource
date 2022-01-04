@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
@@ -76,6 +77,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this._conceptRoles.Add(new CrossReferenceImpl(this, conceptRole));
                 }
             }
+        }
+
+        /// <summary>
+        /// Backwards compatibility hack
+        /// </summary>
+        /// <param name="obj">The primary measure.</param>
+        /// <param name="parent">The parent.</param>
+        public MeasureCore(IPrimaryMeasure obj, IMeasureList parent)
+            : base(new PrimaryMeasureMutableCore(obj), parent)
+        {
+            // For backwards compatibility
+            this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
+            this._usage = UsageType.Mandatory;
         }
 
         /// <inheritdoc/>
