@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Util
     using System;
     using System.Globalization;
     using System.Text.RegularExpressions;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     #endregion
 
@@ -40,6 +41,11 @@ namespace Org.Sdmxsource.Util
         ///     The version regex matching.
         /// </summary>
         private static readonly Regex _versionRegex = new Regex("^([0-9])+(\\.([0-9])+)*$", RegexOptions.Compiled);
+
+        /// <summary>
+        ///     The version regex matching for wildcards.
+        /// </summary>
+        private static readonly Regex _wildcardVersionRegex = new Regex("(^(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+$)", RegexOptions.Compiled);
 
         /// <summary>
         ///     Formats the supplied version1 String.
@@ -59,6 +65,25 @@ namespace Org.Sdmxsource.Util
             }
 
             VerifyVersion(version);
+            return version;
+        }
+
+        /// <summary>
+        /// Formats the supplied version string.
+        /// </summary>
+        /// <param name="version">The version string to format.</param>
+        /// <returns>The formatted version of the input.</returns>
+        public static string FormatWildcardVersion(string version)
+        {
+            if (version == null)
+            {
+                return null;
+            }
+
+            if (!VerifyWildcardVersion(version))
+            {
+                throw new SdmxSyntaxException("Invalid version string provided");
+            }
             return version;
         }
 
@@ -175,11 +200,54 @@ namespace Org.Sdmxsource.Util
                 throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
             }
 
+            // TODO we don't have that limit in SDMXRI and it is not present in any standard
             if (version.Length > 10)
             {
                 throw new ArgumentException(
                     "Supplied version contains more characters than is allowed. The version can only be 10 characters at most.");
             }
+        }
+
+        /// <summary>
+        /// Verifies a <b>reference</b> version is in the correct format.
+	    /// The accepted format is a positive integer followed by zero or more sub-values, where a sub-value is
+	    /// a period (.) followed by a positive integer.
+        /// Examples of legal values: 1, 1.1, 1.2.3.4.5, 123.1224., 1.3+.0, 2.4.0-draft
+        /// </summary>
+        /// <param name="version">The string representation of the version.</param>
+        /// <returns>True if the version is a valid for reference.</returns>
+        private static bool VerifyWildcardVersion(string version)
+        {
+            if (version == null)
+            {
+                return false;
+            }
+
+            if (version.Equals("*"))
+            {
+                return true;
+            }
+
+            // wildcard
+            int wildCardPosition = version.IndexOf('+');
+            if (wildCardPosition > -1)
+            {
+                if (_wildcardVersionRegex.IsMatch(version))
+                {
+                    return true;
+                }
+
+                return false;
+            }
+
+            if (_versionRegex.IsMatch(version))
+            {
+                return true;
+            }
+
+            // legacy
+            Regex p = new Regex("([0-9])+(\\.([0-9])+)*");
+            return p.IsMatch(version);
         }
     }
 }
