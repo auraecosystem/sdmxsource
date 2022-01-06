@@ -1643,11 +1643,27 @@ namespace SdmxDataParserTests
 
 
         [Test]
-        public void TestCsvDataWriterNormalizeTime()
+        [TestCase(DataEnumType.Csv)]
+        [TestCase(DataEnumType.CsvV20, "DATAFLOW,")]
+        public void TestCsvDataWriterNormalizeTime(DataEnumType dataEnumType, string structureColumnValue= "")
         {
-            var csvOptions = new SdmxCsvOptions() { UseLabels = false, UseNormalizedTime = true};
+            var componentsInReport = new List<string>()
+            {
+                "FREQ", "REF_AREA", "IND_TYPE", "ADJUSTMENT", "MEASURE",
+                "OBS_VALUE",
+                "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
+            };
 
-            var lines = WriteCsvFile(csvOptions, true, out var dsd, (dataWriter) =>
+            var csvOptions = new SdmxCsvOptions(',',null, componentsInReport)
+            {
+                UseLabels = false, 
+                UseNormalizedTime = true
+            };
+
+            var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
+
+
+            var lines = WriteCsvFile(filePath, dataEnumType, csvOptions, true, out var dsd, (dataWriter) =>
             {
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "A");
@@ -1675,34 +1691,45 @@ namespace SdmxDataParserTests
                 dataWriter.WriteObservation("TIME_PERIOD", "2017-W01", "113");
                 dataWriter.WriteObservation("TIME_PERIOD", "2019-W01", "114");
                 dataWriter.WriteObservation("TIME_PERIOD", "2015-01-04", "115");
+
+                dataWriter.Close();
             });
 
             // ---------------------------------------
-
             Assert.AreEqual(16, lines.Count);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,101", lines[1]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,102", lines[2]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,103", lines[3]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-03-31,104", lines[4]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,105", lines[5]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-09-30,106", lines[6]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,107", lines[7]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-02-28,108", lines[8]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-10-31,109", lines[9]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-02-29,110", lines[10]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,111", lines[11]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2004-01-04,112", lines[12]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2017-01-08,113", lines[13]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2019-01-06,114", lines[14]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-01-04,115", lines[15]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,101", lines[1]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,102", lines[2]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,103", lines[3]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-03-31,104", lines[4]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-06-30,105", lines[5]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-09-30,106", lines[6]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-12-31,107", lines[7]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-02-28,108", lines[8]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-10-31,109", lines[9]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-02-29,110", lines[10]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2016-12-31,111", lines[11]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2004-01-04,112", lines[12]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2017-01-08,113", lines[13]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2019-01-06,114", lines[14]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015-01-04,115", lines[15]);
         }
 
         [Test]
-        public void TestCsvDataWriterEngineNoAttributes()
+        [TestCase(DataEnumType.Csv)]
+        [TestCase(DataEnumType.CsvV20, "DATAFLOW,")]
+        public void TestCsvDataWriterEngineNoAttributes(DataEnumType dataEnumType, string structureColumnValue = "")
         {
-            var csvOptions = new SdmxCsvOptions() { UseLabels = false };
+            var reportedComponents = new List<string>()
+            {
+                "FREQ", "REF_AREA", "IND_TYPE", "ADJUSTMENT", "MEASURE",
+                "OBS_VALUE",
+                "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
+            };
 
-            var lines = WriteCsvFile(csvOptions, true, out var dsd, (dataWriter) =>
+            var csvOptions = new SdmxCsvOptions(',', null, reportedComponents) { UseLabels = false };
+            var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
+            
+            var lines = WriteCsvFile(filePath, dataEnumType, csvOptions, true, out var dsd, (dataWriter) =>
             {
                 dataWriter.StartSeries();
                 dataWriter.WriteSeriesKeyValue("FREQ", "A");
@@ -1736,38 +1763,45 @@ namespace SdmxDataParserTests
                 dataWriter.WriteObservation("TIME_PERIOD", "2013", "4807.252229");
                 dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
                 dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
-            });
 
+                dataWriter.Close();
+            });
             // ---------------------------------------
 
             var dimensions = dsd.DimensionList.Dimensions;
             var csvHeaders = lines[0].Split(',');
 
             Assert.AreEqual(9, lines.Count);
-            Assert.AreEqual("DATAFLOW", lines[0].Substring(0, 8));
-            Assert.AreEqual(2 + dimensions.Count , csvHeaders.Length);
+
+            var structureIdColumn = dataEnumType == DataEnumType.CsvV20 ? "STRUCTURE" : "DATAFLOW";
+            Assert.AreEqual(structureIdColumn, csvHeaders[0]);
+
+            var structuralColumnsCount = dataEnumType == DataEnumType.CsvV20 ? 2 : 1;
+            var headerColumnCount = dataEnumType == DataEnumType.CsvV20 ? 1 + structuralColumnsCount + dimensions.Count : 1 + structuralColumnsCount + dimensions.Count;
+            Assert.AreEqual(headerColumnCount, csvHeaders.Length);
 
             for (var i = 0; i < dimensions.Count; i++)
-                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 1]);
+                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + structuralColumnsCount]);
 
-            Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 1]);
+            Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + structuralColumnsCount]);
 
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957", lines[1]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229", lines[2]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888", lines[3]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453", lines[4]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2012,3656.221957", lines[5]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2013,4807.252229", lines[6]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2014,5669.606888", lines[7]);
-            Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453", lines[8]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957", lines[1]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2013,4807.252229", lines[2]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2014,5669.606888", lines[3]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,ITF11,COF,C,1,Y0-14,1,1,1,2015,9472.412453", lines[4]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2012,3656.221957", lines[5]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2013,4807.252229", lines[6]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2014,5669.606888", lines[7]);
+            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453", lines[8]);
         }
 
         [Test]
         public void TestCsvDataWriterEngine()
         {
             var csvOptions = new SdmxCsvOptions() {UseLabels = false};
+            var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
 
-            var lines = WriteCsvFile(csvOptions, false, out var dsd, (dataWriter) =>
+            var lines = WriteCsvFile(filePath, DataEnumType.Csv, csvOptions, false, out var dsd, (dataWriter)=>
             {
                 dataWriter.WriteAttributeValue("COLLECTION", "A");
                 dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
@@ -1821,6 +1855,8 @@ namespace SdmxDataParserTests
                 dataWriter.WriteObservation("TIME_PERIOD", "2014", "5669.606888");
                 dataWriter.WriteObservation("TIME_PERIOD", "2015", "9472.412453");
                 dataWriter.WriteAttributeValue("BREAK", "obs level attribute");
+
+                dataWriter.Close();
             });
 
             // ---------------------------------------
@@ -1851,10 +1887,92 @@ namespace SdmxDataParserTests
             Assert.AreEqual("IT1:264D_264_SALDI(1.0),A,066002,COF,C,1,Y0-14,1,1,1,2015,9472.412453,,,,,,,,obs level attribute,A,P1Y,Test csv,dataset level attribute,,,,,", lines[8]);
         }
 
-        private List<string> WriteCsvFile(SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
+        [Test]
+        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ,CATEG_PROF,TIME_PERIOD,OBS_VALUE", "A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957")]
+        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,TIME_PERIOD", "A,ITF11,COF,C,1,2012")]
+        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,TIME_PERIOD,OBS_VALUE", "A,ITF11,COF,C,1,2012,3656.221957")]
+        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ", "A,ITF11,COF,C,1,Y0-14,1,1")]
+        public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite)
         {
-            var dataType = DataType.GetFromEnum(DataEnumType.Csv);
-            var sdmxObjects = GetSdmxObjects("tests/v21/264D_264_SALDI+2.1.xml");
+            var reportedComponents = componentsToReport.Split(",").ToList();
+            var reportedValues = valuesToWrite.Split(",");
+
+            var csvOptions = new SdmxCsvOptions(',', null, reportedComponents) { UseLabels = false };
+            var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
+
+            var sdmxObjects = GetSdmxObjects(filePath);
+            var dsd = sdmxObjects.DataStructures.First();
+
+            var dimensions = dsd.DimensionList.Dimensions.Where(d => reportedComponents.Contains(d.Id)).ToList();
+            var attributes = dsd.AttributeList.Attributes.Where(a => reportedComponents.Contains(a.Id)).ToList();
+            var obsValue = "";
+            if (reportedComponents.Contains("OBS_VALUE"))
+            {
+                obsValue = reportedValues[reportedComponents.IndexOf("OBS_VALUE")];
+            }
+
+            var lines = WriteCsvFile(filePath, DataEnumType.CsvV20, csvOptions, false, out var dataStructure, (dataWriter) =>
+            {
+                foreach (var attribute in attributes)
+                {
+                    var i = reportedComponents.IndexOf(attribute.Id);
+                    dataWriter.WriteAttributeValue(attribute.Id, reportedValues[i]);
+                }
+
+                dataWriter.StartSeries();
+
+                foreach (var dimension in dimensions.Where(d=> !d.TimeDimension))
+                {
+                    var i = reportedComponents.IndexOf(dimension.Id);
+                    dataWriter.WriteSeriesKeyValue(dimension.Id, reportedValues[i]);                    
+                }
+
+                if(dimensions.Any(d=> d.TimeDimension))
+                {
+                    var timeDim = dimensions.FirstOrDefault(d => d.TimeDimension);
+                    var i = reportedComponents.IndexOf(timeDim.Id);
+                    dataWriter.WriteObservation(timeDim.Id, reportedValues[i], obsValue);
+                }
+                else
+                {
+                    dataWriter.WriteObservation(dsd.PrimaryMeasure.Id, obsValue);
+                }
+
+            });
+
+            // ---------------------------------------
+
+            var csvHeaders = lines[0].Split(',');
+            var rowValues = lines[1].Split(',');
+
+            Assert.AreEqual(2, lines.Count);
+            Assert.AreEqual("STRUCTURE", csvHeaders[0]);
+            Assert.AreEqual(2 + reportedComponents.Count, csvHeaders.Length);
+
+            for (var i = 0; i < dimensions.Count; i++)
+            {
+                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 2]);
+                Assert.AreEqual(reportedValues[i], rowValues[i + 2]);
+            }
+
+            if(reportedComponents.Contains("OBS_VALUE"))
+            {
+                Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 2]);
+                Assert.AreEqual(obsValue, rowValues[dimensions.Count + 2]);
+            }
+
+            for (var i = 0; i < attributes.Count; i++)
+            {
+                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + dimensions.Count]);
+                Assert.AreEqual(reportedValues[i], rowValues[i + 2 + dimensions.Count]);
+            }
+            
+        }
+
+        private List<string> WriteCsvFile(string filePath, DataEnumType dataEnumType, SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
+        {
+            var dataType = DataType.GetFromEnum(dataEnumType);
+            var sdmxObjects = GetSdmxObjects(filePath);
             var dataflow = sdmxObjects.Dataflows.First();
             dsd = sdmxObjects.DataStructures.First();
 
