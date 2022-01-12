@@ -82,7 +82,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                             outStream,
                             sdmxCsvDataFormat.SdmxSuperObjectRetrievalManager,
                             sdmxCsvDataFormat.Options,
-                            sdmxCsvDataFormat.Translator
+                            sdmxCsvDataFormat.Translator,
+                            sdmxCsvDataFormat.SdmxObjectRetrievalManager
                         )
                         : null;
                 }
