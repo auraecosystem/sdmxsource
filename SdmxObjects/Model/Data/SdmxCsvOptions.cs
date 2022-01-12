@@ -1,4 +1,6 @@
-﻿namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
+using System.Collections.Generic;
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System.Text;
 
@@ -27,16 +29,28 @@
         /// </summary>
         public Encoding Encoding { get; private set; }
 
+        /// <summary>
+        /// Delimiter within a CSV column for multiple value fields.
+        /// </summary>
+        public char? MultipleValueDelimiter { get; set; }
+
+        /// <summary>
+        /// The SDMX ids of the components (attributes and measures) that should be included as columns in the csv.
+        /// </summary>
+        public List<string> RequestedComponentIds { get; private set; }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="delimiter"></param>
         /// <param name="encoding"></param>
-        public SdmxCsvOptions(char delimiter = ',', Encoding encoding = null)
+        /// <param name="requestedComponentIds"></param>
+        public SdmxCsvOptions(char delimiter = ',', Encoding encoding = null, List<string> requestedComponentIds = null)
         {
             this.Delimiter = delimiter;
             this.Encoding = encoding ?? Encoding.UTF8;
+            this.RequestedComponentIds = requestedComponentIds ?? new List<string>();
         }
+
     }
 }
