@@ -19,7 +19,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using CsvHelper.Configuration;
     using Model;
     using SdmxObjects.Model.Data;
-    using Sdmxsource.Util;
     using Translator;
     using Util.Date;
 
@@ -30,15 +29,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     /// </summary>
     public abstract class CsvDataWriterEngineBase : IDataWriterEngine
     {
-        private readonly ISdmxSuperObjectRetrievalManager _superObjectRetrievalManager;
-        private IDataStructureSuperObject _currentDsdSuperObject;
+        protected readonly ISdmxSuperObjectRetrievalManager superObjectRetrievalManager;
+        protected IDataStructureSuperObject currentDsdSuperObject;
         private SdmxCsvOptions _csvOptions;
         private ITranslator _translator;
         protected DataPosition currentPosition;
         protected Dictionary<string, Column> columnMap;
-        private string _dimensionAtObservation;
+        protected string dimensionAtObservation;
 
-        private bool _datasetStarted = false;
+        protected bool datasetStarted = false;
         protected bool flushObsRequired = false;
         protected int obsevationValueIndex = -1;
         private bool _isClosed;
@@ -51,14 +50,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private Dictionary<string, string> _currentGroupKey =
             new Dictionary<string, string>();
         protected string[] groupBuffer;
-        
+
         /// <summary>
         /// 
         /// </summary>
         public CsvDataWriterEngineBase(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator)
         {
             this.currentPosition = DataPosition.Dataset;
-            this._superObjectRetrievalManager = superObjectRetrievalManager;
+            this.superObjectRetrievalManager = superObjectRetrievalManager;
             this._csvOptions = options;
             this._translator = translator;
 
@@ -120,34 +119,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <param name="annotations">
         /// The annotations.
         /// </param>
-        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
-        {
-            this.CheckClosed();
-
-            if (dataflow == null)
-                throw new ArgumentNullException("dataflow");
-
-            if (dataStructure == null)
-                throw new ArgumentNullException("dataStructure");
-
-            if (this._datasetStarted)
-                throw new InvalidOperationException("Dataset has been already started");
-
-            if (header != null && header.DataStructureReference != null)
-            {
-                this._dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
-            }
-
-            if (!ObjectUtil.ValidString(this._dimensionAtObservation))
-            {
-                this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            }
-
-            this._currentDsdSuperObject = this._superObjectRetrievalManager.GetDataStructureSuperObject(dataStructure.AsReference.MaintainableReference);
-
-            this.WriteCsvHeader(dataflow, dataStructure);
-            this._datasetStarted = true;
-        }
+        public abstract void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations);
+        
 
         /// <summary>
         /// Starts the series.
@@ -295,14 +268,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            if (this._dimensionAtObservation.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
+            if (this.dimensionAtObservation.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
             {
                 throw new ArgumentException(
                     "Cannot write observation, as no observation concept id was given, and this is writing a flat dataset. "
                     + "Please use the method: writeObservation(String obsConceptId, String obsIdValue, String obsValue, AnnotationBean... annotations)");
             }
 
-            this.WriteObservation(this._dimensionAtObservation, obsConceptValue, obsValue, annotations);
+            this.WriteObservation(this.dimensionAtObservation, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -366,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (!this._csvOptions.UseLabels)
                 return component.Id;
 
-            var superObj = this._currentDsdSuperObject.GetComponentById(component.Id);
+            var superObj = this.currentDsdSuperObject.GetComponentById(component.Id);
 
             return component.Id + ": " + this._translator.GetTranslation(superObj.Concept.Names);
         }
@@ -410,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected void CheckDatasetStarted()
         {
-            if (!this._datasetStarted)
+            if (!this.datasetStarted)
             {
                 throw new InvalidOperationException("Dataset should be started first");
             }
@@ -447,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (!this._csvOptions.UseLabels)
                 return value;
 
-            return column.GetCodeLabel(this._currentDsdSuperObject, this._translator, value);
+            return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
         }
 
         private void ResetSeriesKey()

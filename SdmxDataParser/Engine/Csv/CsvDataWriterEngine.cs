@@ -8,9 +8,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using System.IO;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using SdmxObjects.Model.Data;
     using Translator;
     using Util.Objects;
+    using Org.Sdmxsource.Util;
+    using Api.Constants.InterfaceConstant;
 
     /// <summary>
     /// This class is responsible for writing SDMX-Csv data messages.
@@ -27,6 +30,50 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         public CsvDataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator)
             : base(outStream, superObjectRetrievalManager, options, translator)
         {
+        }
+
+        /// <summary>
+        /// Starts the dataset. Writes the header
+        /// </summary>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        /// <param name="dataStructure">
+        /// The data structure.
+        /// </param>
+        /// <param name="header">
+        /// The header.
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
+        /// </param>
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
+        {
+            this.CheckClosed();
+
+            if (dataflow == null)
+                throw new ArgumentNullException("dataflow");
+
+            if (dataStructure == null)
+                throw new ArgumentNullException("dataStructure");
+
+            if (this.datasetStarted)
+                throw new InvalidOperationException("Dataset has been already started");
+
+            if (header != null && header.DataStructureReference != null)
+            {
+                this.dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+            }
+
+            if (!ObjectUtil.ValidString(this.dimensionAtObservation))
+            {
+                this.dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            }
+
+            this.currentDsdSuperObject = this.superObjectRetrievalManager.GetDataStructureSuperObject(dataStructure.AsReference.MaintainableReference);
+
+            this.WriteCsvHeader(dataflow, dataStructure);
+            this.datasetStarted = true;
         }
 
         /// <summary>

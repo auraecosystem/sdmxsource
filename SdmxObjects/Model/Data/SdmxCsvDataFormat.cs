@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxCsvDataFormat.cs" company="EUROSTAT">
 //   Date Created : 2018-01-09
 //     All rights reserved. This program and the accompanying materials are made
@@ -37,10 +37,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxJsonDataFormat"/> class. 
-        /// </summary>
+        /// </summary> 
+        /// <param name="sdmxSuperObjectRetrievalManager">
+        /// The sdmxSuperObjectRetrievalManager.
+        /// </param>
         /// <param name="csvOptions"></param>
-        /// <param name="dataType"></param>
-        public SdmxCsvDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, SdmxCsvOptions csvOptions, ITranslator translator, DataType dataType) : base(dataType)
+        /// <param name="dataType">
+        /// The data type.
+        /// </param>    
+        /// <param name="translator">
+        /// The translator.
+        /// </param> 
+        /// <param name="objectRetrievalManager">
+        /// The sdmxSuperObjectRetrievalManager.
+        /// </param>
+        public SdmxCsvDataFormat(ISdmxSuperObjectRetrievalManager sdmxSuperObjectRetrievalManager, SdmxCsvOptions csvOptions, ITranslator translator, DataType dataType, ISdmxObjectRetrievalManager objectRetrievalManager = null) : base(dataType)
         {
             if (sdmxSuperObjectRetrievalManager == null)
             {
@@ -60,6 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this.SdmxSuperObjectRetrievalManager = sdmxSuperObjectRetrievalManager;
             this.Options = csvOptions;
             this.Translator = translator;
+            this.SdmxObjectRetrievalManager = objectRetrievalManager;
         }
 
         /// <summary>
@@ -76,5 +88,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// Gets the translator.
         /// </summary>
         public ITranslator Translator { get; private set; }
+
+        /// <summary>
+        /// Gets the SdmxObjectRetrievalManager
+        /// </summary>
+        public ISdmxObjectRetrievalManager SdmxObjectRetrievalManager { get; }
     }
 }

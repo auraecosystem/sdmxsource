@@ -9,9 +9,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using System.Linq;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using SdmxObjects.Model.Data;
     using Translator;
     using Util.Objects;
+    using Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     /// This class is responsible for writing SDMX-Csv v2.0 data messages.
@@ -19,6 +26,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     /// </summary>
     public class CsvV20DataWriterEngine : CsvDataWriterEngineBase
     {
+        private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
+        private IMetadataStructureDefinitionObject _currentMsdObject;
         private readonly string _structureColumnId;
         private const string STRUCTURE_ID_COLUMN_ID = "STRUCTURE_ID";
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
@@ -30,11 +39,58 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <summary>
         /// 
         /// </summary>
-        public CsvV20DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator)
+        public CsvV20DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, SdmxCsvOptions options, ITranslator translator, ISdmxObjectRetrievalManager objectRetrievalManager)
         :base(outStream, superObjectRetrievalManager, options, translator)
         {
             this._structureColumnId = $"STRUCTURE{(options.MultipleValueDelimiter != null ? $"[{options.MultipleValueDelimiter}]" : "")}";
             this._requestedComponentIds = options.RequestedComponentIds ?? new List<string>();
+            this._objectRetrievalManager = objectRetrievalManager;
+        }
+
+        /// <summary>
+        /// Starts the dataset. Writes the header
+        /// </summary>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        /// <param name="dataStructure">
+        /// The data structure.
+        /// </param>
+        /// <param name="header">
+        /// The header.
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
+        /// </param>
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
+        {
+            this.CheckClosed();
+
+            if (dataflow == null)
+                throw new ArgumentNullException("dataflow");
+
+            if (dataStructure == null)
+                throw new ArgumentNullException("dataStructure");
+
+            if (this.datasetStarted)
+                throw new InvalidOperationException("Dataset has been already started");
+
+            if (header != null && header.DataStructureReference != null)
+            {
+                this.dimensionAtObservation = header.DataStructureReference.DimensionAtObservation;
+            }
+
+            if (!ObjectUtil.ValidString(this.dimensionAtObservation))
+            {
+                this.dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
+            }
+
+            this.currentDsdSuperObject = this.superObjectRetrievalManager.GetDataStructureSuperObject(dataStructure.AsReference.MaintainableReference);
+
+            this.SetCurrentMsd(dataStructure);
+
+            this.WriteCsvHeader(dataflow, dataStructure);
+            this.datasetStarted = true;
         }
 
         /// <summary>
@@ -137,6 +193,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 }
             }
 
+            // Requested metadata attributes 
+            if (_currentMsdObject != null)
+            {
+                foreach (var reportStructure in _currentMsdObject.ReportStructures)
+                {
+                    foreach (var metadataAttribute in reportStructure.MetadataAttributes)
+                    {
+                        if (this._requestedComponentIds.Any(r => r.Equals(metadataAttribute.Id, StringComparison.CurrentCultureIgnoreCase)))
+                        {
+                            this.columnMap[this.GetAttrId(metadataAttribute.Id)] = new Column(metadataAttribute.Id, index++);
+                            this.csvWriter.WriteField(this.GetColumn(metadataAttribute));
+                        }
+                    }
+                }
+            }
+
             this.datasetBuffer = new string[index];
             this.seriesBuffer = new string[index];
             this.currentObsBuffer = new string[index];
@@ -146,6 +218,38 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             
             this.csvWriter.NextRecord();
         }
+
+
+        private void SetCurrentMsd(IDataStructureObject dsd)
+        {
+            if (this._objectRetrievalManager == null)
+            {
+                return;
+            }
+
+            if (!dsd.Annotations.Any())
+            {
+                return;
+            }
+
+            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+
+            if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
+            {
+                return;
+            }
+
+            var msd = _objectRetrievalManager.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
+
+            if (msd == null)
+            {
+                throw new SdmxNoResultsException(
+                    "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
+            }
+
+            this._currentMsdObject = msd;
+        }
+
         #endregion
     }
 }

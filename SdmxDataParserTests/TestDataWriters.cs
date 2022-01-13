@@ -1888,35 +1888,47 @@ namespace SdmxDataParserTests
         }
 
         [Test]
-        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ,CATEG_PROF,TIME_PERIOD,OBS_VALUE", "A,ITF11,COF,C,1,Y0-14,1,1,1,2012,3656.221957")]
-        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,TIME_PERIOD", "A,ITF11,COF,C,1,2012")]
-        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,TIME_PERIOD,OBS_VALUE", "A,ITF11,COF,C,1,2012,3656.221957")]
-        [TestCase("FREQ,REF_AREA,IND_TYPE,ADJUSTMENT,MEASURE,ETA,SESSO,GRADO_ISTRUZ", "A,ITF11,COF,C,1,Y0-14,1,1")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,1,CON_USD,C,String,Alphanumeric")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,String,Alphanumeric")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,String,Alphanumeric")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,A,0,1,CON_USD,C,String,Alphanumeric")]
         public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite)
         {
             var reportedComponents = componentsToReport.Split(",").ToList();
             var reportedValues = valuesToWrite.Split(",");
 
             var csvOptions = new SdmxCsvOptions(',', null, reportedComponents) { UseLabels = false };
-            var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
+            var filePath = "tests/v21/CsvV2.xml";
 
             var sdmxObjects = GetSdmxObjects(filePath);
             var dsd = sdmxObjects.DataStructures.First();
 
             var dimensions = dsd.DimensionList.Dimensions.Where(d => reportedComponents.Contains(d.Id)).ToList();
             var attributes = dsd.AttributeList.Attributes.Where(a => reportedComponents.Contains(a.Id)).ToList();
+            var metadataAttributes = new List<string> { "STRING_TYPE", "STRING_MULTILANG_TYPE" };
+
             var obsValue = "";
+            var obsValueIndex = 0;
             if (reportedComponents.Contains("OBS_VALUE"))
             {
+                obsValueIndex = 1;
                 obsValue = reportedValues[reportedComponents.IndexOf("OBS_VALUE")];
             }
 
             var lines = WriteCsvFile(filePath, DataEnumType.CsvV20, csvOptions, false, out var dataStructure, (dataWriter) =>
             {
+                //normal attributes
                 foreach (var attribute in attributes)
                 {
                     var i = reportedComponents.IndexOf(attribute.Id);
                     dataWriter.WriteAttributeValue(attribute.Id, reportedValues[i]);
+                }
+
+                //Metadata attributes
+                foreach (var metaAttribute in metadataAttributes)
+                {
+                    var i = reportedComponents.IndexOf(metaAttribute);
+                    dataWriter.WriteAttributeValue(metaAttribute, reportedValues[i]);
                 }
 
                 dataWriter.StartSeries();
@@ -1949,24 +1961,35 @@ namespace SdmxDataParserTests
             Assert.AreEqual("STRUCTURE", csvHeaders[0]);
             Assert.AreEqual(2 + reportedComponents.Count, csvHeaders.Length);
 
+            var j = 0;
             for (var i = 0; i < dimensions.Count; i++)
             {
                 Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 2]);
-                Assert.AreEqual(reportedValues[i], rowValues[i + 2]);
+                Assert.AreEqual(reportedValues[j], rowValues[i + 2]);
+                j++;
             }
 
             if(reportedComponents.Contains("OBS_VALUE"))
             {
                 Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 2]);
                 Assert.AreEqual(obsValue, rowValues[dimensions.Count + 2]);
+                j++;
             }
 
             for (var i = 0; i < attributes.Count; i++)
             {
-                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + dimensions.Count]);
-                Assert.AreEqual(reportedValues[i], rowValues[i + 2 + dimensions.Count]);
+                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + obsValueIndex + dimensions.Count]);
+                Assert.AreEqual(reportedValues[j], rowValues[i + 2 + obsValueIndex + dimensions.Count]);
+                j++;
             }
-            
+
+            for (var i = 0; i < metadataAttributes.Count; i++)
+            {
+                Assert.AreEqual(metadataAttributes[i], csvHeaders[i + 2 + obsValueIndex + dimensions.Count + attributes.Count]);
+                Assert.AreEqual(reportedValues[j], rowValues[i + 2 + obsValueIndex + dimensions.Count + attributes.Count]);
+                j++;
+            }
+
         }
 
         private List<string> WriteCsvFile(string filePath, DataEnumType dataEnumType, SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)
@@ -2009,6 +2032,7 @@ namespace SdmxDataParserTests
                             , csvOptions
                             , preferedLanguageTranslator
                             , dataType
+                            , new InMemoryRetrievalManager(sdmxObjects)
                         ),
                     writer))
                 {
@@ -2226,7 +2250,6 @@ namespace SdmxDataParserTests
 
             return obsCount;
         }
-
         #endregion
     }
 }
