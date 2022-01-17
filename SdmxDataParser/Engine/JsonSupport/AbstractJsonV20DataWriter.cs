@@ -405,8 +405,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected abstract void CloseObservations();
 
-       
-
         private Tuple<ICode, int> FindCodelistItemByValue(ICodelistSuperObject codelist, string code)
         {
             if (codelist == null || string.IsNullOrEmpty(code))
@@ -574,7 +572,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.CurrentKey = sb.ToString();
         }
-
 
         #region data/structures
 
@@ -1137,5 +1134,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.JsonGenerator.Close();
             }
         }
+
+        /// <summary>
+        /// Initializes codesForComponentMap dictionary with new empty instance
+        /// </summary>
+        protected override void InitCodesForComponentMap() => this.codesForComponentMap = new Dictionary<string, IList<string>>();
     }
 }
