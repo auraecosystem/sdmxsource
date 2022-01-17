@@ -74,5 +74,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             return this.IsUnbounded.GetHashCode();
         }
+
+        /// <summary>
+        /// The string representation of the object
+        /// </summary>
+        /// <returns>The literal for unbounded</returns>
+        public override string ToString()
+        {
+            return "unbounded";
+        }
     }
 }

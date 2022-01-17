@@ -95,6 +95,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Float, // NUM
 
         /// <summary>
+        ///     The geospatial information
+        /// </summary>
+        GeospatialInformation,
+
+        /// <summary>
         ///     The double.
         /// </summary>
         Double, // NUM

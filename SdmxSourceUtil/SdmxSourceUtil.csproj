@@ -9,6 +9,10 @@
     <RootNamespace>Org</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="xsd\3_0\**" />
+    <None Remove="xsd\3_0\**" />
+  </ItemGroup>
+  <ItemGroup>
     <Compile Remove="Properties\ExceptionMessages.Designer.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -89,6 +93,36 @@
     <None Remove="xsd\2_1\SDMXStructureReportingTaxonomy.xsd" />
     <None Remove="xsd\2_1\SDMXStructureStructureSet.xsd" />
     <None Remove="xsd\2_1\xml.xsd" />
+    <None Remove="xsd\3_0_0\SDMXCommon.xsd" />
+    <None Remove="xsd\3_0_0\SDMXCommonReferences.xsd" />
+    <None Remove="xsd\3_0_0\SDMXDataStructureSpecific.xsd" />
+    <None Remove="xsd\3_0_0\SDMXMessage.xsd" />
+    <None Remove="xsd\3_0_0\SDMXMessageFooter.xsd" />
+    <None Remove="xsd\3_0_0\SDMXMetadataGeneric.xsd" />
+    <None Remove="xsd\3_0_0\SDMXRegistry.xsd" />
+    <None Remove="xsd\3_0_0\SDMXRegistryBase.xsd" />
+    <None Remove="xsd\3_0_0\SDMXRegistryRegistration.xsd" />
+    <None Remove="xsd\3_0_0\SDMXRegistryStructure.xsd" />
+    <None Remove="xsd\3_0_0\SDMXRegistrySubscription.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructure.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureBase.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureCategorisation.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureCategory.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureCodelist.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureConcept.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureConstraint.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureDataflow.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureDataStructure.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureHierarchicalCodelist.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureMetadataflow.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureMetadataStructure.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureOrganisation.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureProcess.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureProvisionAgreement.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureReportingTaxonomy.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureStructureMappings.xsd" />
+    <None Remove="xsd\3_0_0\SDMXStructureTransformation.xsd" />
+    <None Remove="xsd\3_0_0\xml.xsd" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="ExceptionMessages.resx">
@@ -172,6 +206,36 @@
     <EmbeddedResource Include="xsd\2_1\SDMXStructureReportingTaxonomy.xsd" />
     <EmbeddedResource Include="xsd\2_1\SDMXStructureStructureSet.xsd" />
     <EmbeddedResource Include="xsd\2_1\xml.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXCommon.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXCommonReferences.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXDataStructureSpecific.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXMessage.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXMessageFooter.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXMetadataGeneric.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXRegistry.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXRegistryBase.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXRegistryRegistration.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXRegistryStructure.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXRegistrySubscription.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructure.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureBase.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureCategorisation.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureCategory.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureCodelist.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureConcept.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureConstraint.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureDataflow.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureDataStructure.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureHierarchicalCodelist.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureMetadataflow.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureMetadataStructure.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureOrganisation.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureProcess.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureProvisionAgreement.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureReportingTaxonomy.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureStructureMappings.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\SDMXStructureTransformation.xsd" />
+    <EmbeddedResource Include="xsd\3_0_0\xml.xsd" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />

@@ -75,6 +75,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         SdmxV21QueryResponseDocument, 
 
         /// <summary>
+        ///     The sdmx v 3 structure document
+        /// </summary>
+        SdmxV3StructureDocument,
+
+        /// <summary>
+        ///     The sdmx v 3 registry submit document
+        /// </summary>
+        SdmxV3RegistrySubmitDocument,
+
+        /// <summary>
         ///     The edi.
         /// </summary>
         Edi, 
@@ -180,7 +190,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         true, 
                         false)
-                    }, 
+                    },
+                    {
+                        StructureOutputFormatEnumType
+                        .SdmxV3StructureDocument,
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .SdmxV3StructureDocument,
+                        SdmxSchemaEnumType.VersionThree,
+                        false,
+                        false)
+                    },
+                    {
+                        StructureOutputFormatEnumType
+                        .SdmxV3RegistrySubmitDocument,
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .SdmxV3RegistrySubmitDocument,
+                        SdmxSchemaEnumType.VersionThree,
+                        false,
+                        true)
+                    },
                     {
                         StructureOutputFormatEnumType.Edi, 
                         new StructureOutputFormat(
