@@ -29,15 +29,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    public abstract class MaintainableWriter<T> : NameableWriter, ISdmxArtefactWriterEngine
+    /// <summary>
+    /// Writes a <see cref="IMaintainableObject"/> in sdmx xml v3.0 format.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public abstract class MaintainableWriter<T> : NameableWriter, ISdmxArtefactWriterEngine<T>
         where T : IMaintainableObject
     {
-        protected MaintainableWriter(WriterConfig config)
+        private readonly string _root;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaintainableWriter{T}"/> class.
+        /// </summary>
+        /// <param name="config">the writing configuration.</param>
+        /// <param name="root">The root element</param>
+        protected MaintainableWriter(WriterConfig config, string root)
             : base(config)
         {
+            this._root = root;
         }
 
-        public virtual void Write(IMaintainableObject sdmxObject, XmlWriter writer)
+        /// <summary>
+        /// Writes a <see cref="IMaintainableObject"/>.
+        /// </summary>
+        /// <param name="sdmxObject">The <see cref="IMaintainableObject"/> object to be writen.</param>
+        /// <param name="writer">The xml writer.</param>
+        public virtual void Write(T sdmxObject, XmlWriter writer)
         {
             if (writer == null)
             {
@@ -48,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                 throw new ArgumentNullException(nameof(sdmxObject));
             }
 
-            writer.WriteStartElement(GetRoot(), SdmxConstants.StructureNs300);
+            writer.WriteStartElement(_root, SdmxConstants.StructureNs300);
 
             WriteMaintainableAttributes(sdmxObject, writer);
             WriteAttributes((T)sdmxObject, writer);
@@ -60,8 +77,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement();
         }
 
-        public abstract string GetRoot();
-
         /// <summary>
         /// Override this method for adding more attributes than the maintainable common attributes.
         /// </summary>
@@ -72,7 +87,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         }
 
-        public abstract void WriteElements(T maintainableBean, XmlWriter writer);
+        /// <summary>
+        /// Writes the elements of a <see cref="IMaintainableObject"/>.
+        /// </summary>
+        /// <param name="maintainableObject">The <see cref="IMaintainableObject"/> to write the elements for.</param>
+        /// <param name="writer">The xml writer.</param>
+        public abstract void WriteElements(T maintainableObject, XmlWriter writer);
 
         private static void WriteMaintainableAttributes(IMaintainableObject maintainableObject, XmlWriter writer)
         {

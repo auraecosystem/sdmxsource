@@ -29,14 +29,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// Writes a <see cref="IItemSchemeObject{T}"/> in sdmx xml v3.0 format. 
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public abstract class ItemSchemeWriter<T> : MaintainableWriter<IItemSchemeObject<T>>
         where T : IItemObject
     {
-        protected ItemSchemeWriter(WriterConfig config)
-            : base(config)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemSchemeWriter{T}"/> class.
+        /// </summary>
+        /// <param name="config">The writing configuration</param>
+        /// <param name="root">The root element.</param>
+        protected ItemSchemeWriter(WriterConfig config, string root)
+            : base(config, root)
         {
         }
 
+        /// <summary>
+        /// Writes the attributes of a <see cref="IItemSchemeObject{T}"/>.
+        /// </summary>
+        /// <param name="itemScheme">The <see cref="IItemSchemeObject{T}"/> to write the attributes for.</param>
+        /// <param name="writer">The xml writer.</param>
         protected override void WriteAttributes(IItemSchemeObject<T> itemScheme, XmlWriter writer)
         {
 
@@ -46,6 +60,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             }
         }
 
+        /// <summary>
+        /// Writes a <see cref="IItemObject"/>.
+        /// </summary>
+        /// <param name="item">The <see cref="IItemObject"/> to write.</param>
+        /// <param name="parentItem">The parent item.</param>
+        /// <param name="writer">The xml writer.</param>
         protected void Write(IItemObject item, string parentItem, XmlWriter writer)
         {
             base.Write(item, writer);

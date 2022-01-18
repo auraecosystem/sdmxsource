@@ -30,20 +30,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
     using static Org.Sdmxsource.Sdmx.Api.Constants.SdmxConstants;
 
+    /// <summary>
+    /// Writes a codelist in sdmx xml v3.0 format.
+    /// </summary>
     public class CodelistArtefactWriterEngine : ItemSchemeWriter<ICode>
     {
         private readonly static string ROOT = "Codelist";
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistArtefactWriterEngine"/> class.
+        /// </summary>
+        /// <param name="config">The writing configuration.</param>
         public CodelistArtefactWriterEngine(WriterConfig config)
-            : base(config)
+            : base(config, ROOT)
         {
         }
 
-        public override string GetRoot()
-        {
-            return ROOT;
-        }
-
+        /// <summary>
+        /// Writes the elements of a codelist.
+        /// </summary>
+        /// <param name="codelist">The codelist tot write the elements for.</param>
+        /// <param name="writer">The xml writer.</param>
         public override void WriteElements(IItemSchemeObject<ICode> codelist, XmlWriter writer)
         {
             if (!codelist.IsExternalReference.IsTrue)

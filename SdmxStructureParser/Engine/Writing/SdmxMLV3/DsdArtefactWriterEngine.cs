@@ -32,22 +32,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
 
+    /// <summary>
+    /// Writes a <see cref="IDataStructureObject"/> in Sdmx xml v3.0 format.
+    /// </summary>
     public class DsdArtefactWriterEngine : MaintainableWriter<IDataStructureObject>
     {
         private readonly static string ROOT = "DataStructure";
         private readonly ComponentWriter _componentWriter;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DsdArtefactWriterEngine"/> class.
+        /// </summary>
+        /// <param name="config"></param>
         public DsdArtefactWriterEngine(WriterConfig config)
-            : base(config)
+            : base(config, ROOT)
         {
             this._componentWriter = new ComponentWriter(this);
         }
 
-        public override string GetRoot()
-        {
-            return ROOT;
-        }
-
+        /// <summary>
+        /// Writes the elements of a <see cref="IDataStructureObject"/>.
+        /// </summary>
+        /// <param name="dsd">The DSD to write the elements for.</param>
+        /// <param name="writer">The xml writer.</param>
         public override void WriteElements(IDataStructureObject dsd, XmlWriter writer)
         {
             if (!dsd.IsExternalReference.IsTrue)

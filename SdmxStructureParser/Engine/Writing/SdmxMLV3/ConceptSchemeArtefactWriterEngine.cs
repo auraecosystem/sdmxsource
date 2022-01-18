@@ -30,20 +30,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using static Org.Sdmxsource.Sdmx.Api.Constants.SdmxConstants;
 
+    /// <summary>
+    /// Writes a Concept Scheme in Sdmx xml v3.0 format.
+    /// </summary>
     public class ConceptSchemeArtefactWriterEngine : ItemSchemeWriter<IConceptObject>
     {
         private readonly static string ROOT = "ConceptScheme";
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConceptSchemeArtefactWriterEngine"/> class.
+        /// </summary>
+        /// <param name="config">The writing configuration.</param>
         public ConceptSchemeArtefactWriterEngine(WriterConfig config)
-            : base(config)
+            : base(config, ROOT)
         {
         }
 
-        public override string GetRoot()
-        {
-            return ROOT;
-        }
-
+        /// <summary>
+        /// Writes the elements of an <see cref="IItemSchemeObject{IConceptObject}"/>.
+        /// </summary>
+        /// <param name="itemScheme">The item to write the elements for.</param>
+        /// <param name="writer">The xml writer.</param>
         public override void WriteElements(IItemSchemeObject<IConceptObject> itemScheme, XmlWriter writer)
         {
             if (!itemScheme.IsExternalReference.IsTrue)

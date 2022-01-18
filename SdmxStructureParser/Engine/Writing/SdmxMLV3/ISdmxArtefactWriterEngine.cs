@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using System.Xml;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    public interface ISdmxArtefactWriterEngine
+    public interface ISdmxArtefactWriterEngine<T> where T : IMaintainableObject
     {
         /// <summary>
         /// A common prefix to use, it could be anything
@@ -43,6 +43,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         /// <param name="sdmxObject">The SDMX Artefact to write.</param>
         /// <param name="writer">The output StaX XML writer.</param>
         /// <exception cref="XmlException">If error during writing the XML.</exception>
-        void Write(IMaintainableObject sdmxObject, XmlWriter writer);
+        void Write(T sdmxObject, XmlWriter writer);
     }
 }
