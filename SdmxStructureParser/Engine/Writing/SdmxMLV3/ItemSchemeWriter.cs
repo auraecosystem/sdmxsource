@@ -33,11 +33,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// Writes a <see cref="IItemSchemeObject{T}"/> in sdmx xml v3.0 format. 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public abstract class ItemSchemeWriter<T> : MaintainableWriter<IItemSchemeObject<T>>
+    /// <typeparam name="S"></typeparam>
+    public abstract class ItemSchemeWriter<T, S> : MaintainableWriter<S>
         where T : IItemObject
+        where S : IItemSchemeObject<T>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeWriter{T}"/> class.
+        /// Initializes a new instance of the <see cref="ItemSchemeWriter{T,S}"/> class.
         /// </summary>
         /// <param name="config">The writing configuration</param>
         /// <param name="root">The root element.</param>
@@ -51,9 +53,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         /// </summary>
         /// <param name="itemScheme">The <see cref="IItemSchemeObject{T}"/> to write the attributes for.</param>
         /// <param name="writer">The xml writer.</param>
-        protected override void WriteAttributes(IItemSchemeObject<T> itemScheme, XmlWriter writer)
+        protected override void WriteAttributes(S itemScheme, XmlWriter writer)
         {
-
             if (itemScheme.Partial)
             {
                 writer.WriteAttributeString("isPartial", "true");

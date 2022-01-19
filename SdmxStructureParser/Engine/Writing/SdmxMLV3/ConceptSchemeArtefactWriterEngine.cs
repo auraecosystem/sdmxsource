@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// <summary>
     /// Writes a Concept Scheme in Sdmx xml v3.0 format.
     /// </summary>
-    public class ConceptSchemeArtefactWriterEngine : ItemSchemeWriter<IConceptObject>
+    public class ConceptSchemeArtefactWriterEngine : ItemSchemeWriter<IConceptObject, IConceptSchemeObject>
     {
         private readonly static string ROOT = "ConceptScheme";
 
@@ -51,12 +51,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         /// </summary>
         /// <param name="itemScheme">The item to write the elements for.</param>
         /// <param name="writer">The xml writer.</param>
-        public override void WriteElements(IItemSchemeObject<IConceptObject> itemScheme, XmlWriter writer)
+        public override void WriteElements(IConceptSchemeObject itemScheme, XmlWriter writer)
         {
             if (!itemScheme.IsExternalReference.IsTrue)
             {
                 // write codes
-                WriteItems(writer, (IConceptSchemeObject)itemScheme);
+                WriteItems(writer, itemScheme);
             }
         }
 

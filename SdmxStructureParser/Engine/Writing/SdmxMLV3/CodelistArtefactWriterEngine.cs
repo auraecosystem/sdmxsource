@@ -25,7 +25,6 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
     using System.Xml;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     using static Org.Sdmxsource.Sdmx.Api.Constants.SdmxConstants;
@@ -33,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// <summary>
     /// Writes a codelist in sdmx xml v3.0 format.
     /// </summary>
-    public class CodelistArtefactWriterEngine : ItemSchemeWriter<ICode>
+    public class CodelistArtefactWriterEngine : ItemSchemeWriter<ICode, ICodelistObject>
     {
         private readonly static string ROOT = "Codelist";
 
@@ -51,15 +50,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         /// </summary>
         /// <param name="codelist">The codelist tot write the elements for.</param>
         /// <param name="writer">The xml writer.</param>
-        public override void WriteElements(IItemSchemeObject<ICode> codelist, XmlWriter writer)
+        public override void WriteElements(ICodelistObject codelist, XmlWriter writer)
         {
             if (!codelist.IsExternalReference.IsTrue)
             {
                 // write codes
-                WriteCodes(writer, (ICodelistObject)codelist);
+                WriteCodes(writer, codelist);
 
                 // write codelist extension
-                WriteCodelistExtension(writer, (ICodelistObject)codelist);
+                WriteCodelistExtension(writer, codelist);
             }
         }
 

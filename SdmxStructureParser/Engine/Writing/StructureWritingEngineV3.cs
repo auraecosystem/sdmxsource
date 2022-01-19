@@ -216,12 +216,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             // Codelists
             if (sdmxObjects.HasCodelists)
             {
-                Write("Codelists", (ISet<IItemSchemeObject<ICode>>)sdmxObjects.Codelists, new CodelistArtefactWriterEngine(_config));
+                Write("Codelists", sdmxObjects.Codelists, new CodelistArtefactWriterEngine(_config));
             }
             // ConceptSchemes
             if (sdmxObjects.HasConceptSchemes)
             {
-                Write("ConceptSchemes", (ISet<IItemSchemeObject<IConceptObject>>)sdmxObjects.ConceptSchemes, new ConceptSchemeArtefactWriterEngine(_config));
+                Write("ConceptSchemes", sdmxObjects.ConceptSchemes, new ConceptSchemeArtefactWriterEngine(_config));
             }
             // DataStructures
             if (sdmxObjects.HasDataStructures)
