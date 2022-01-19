@@ -29,15 +29,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System.IO;
     using System.Text;
     using System.Xml;
-    using Estat.Sri.SdmxXmlConstants;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util;
@@ -49,7 +49,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     {
         private readonly XmlWriter _writer;
         private readonly WriterConfig _config;
-        private ISdmxArtefactWriterEngine _currentEngine;
 
         // TODO: remove after adding in ISdmxArtefactWriterEngine
         public const string STR_PREFIX = "str";
@@ -212,27 +211,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             // Dataflows
             if (sdmxObjects.HasDataflows)
             {
-                this.SetCurrentEngine(new DataflowArtefactWriterEngine(_config));
-                Write("Dataflows", sdmxObjects.Dataflows);
+                Write("Dataflows", sdmxObjects.Dataflows, new DataflowArtefactWriterEngine(_config));
             }
             // Codelists
             if (sdmxObjects.HasCodelists)
             {
-                this.SetCurrentEngine(new CodelistArtefactWriterEngine(_config));
-                Write("Codelists", sdmxObjects.Codelists);
+                Write("Codelists", (ISet<IItemSchemeObject<ICode>>)sdmxObjects.Codelists, new CodelistArtefactWriterEngine(_config));
             }
             // ConceptSchemes
             if (sdmxObjects.HasConceptSchemes)
             {
-                this.SetCurrentEngine(new ConceptSchemeArtefactWriterEngine(_config));
-                Write("ConceptSchemes", sdmxObjects.ConceptSchemes);
+                Write("ConceptSchemes", (ISet<IItemSchemeObject<IConceptObject>>)sdmxObjects.ConceptSchemes, new ConceptSchemeArtefactWriterEngine(_config));
             }
-
             // DataStructures
             if (sdmxObjects.HasDataStructures)
             {
-                this.SetCurrentEngine(new DsdArtefactWriterEngine(_config));
-                Write("DataStructures", sdmxObjects.DataStructures);
+                Write("DataStructures", sdmxObjects.DataStructures, new DsdArtefactWriterEngine(_config));
             }
 
             _writer.WriteEndElement(); // END Structures
@@ -241,27 +235,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _writer.Flush();
         }
 
-        private void SetCurrentEngine(ISdmxArtefactWriterEngine arterfactWriterEngine)
+        private void Write<T>(T obj, ISdmxArtefactWriterEngine<T> writerEngine)
+            where T : IMaintainableObject
         {
-            this._currentEngine = arterfactWriterEngine;
-        }
-
-        private void Write(IMaintainableObject obj)
-        {
-            if (_currentEngine == null)
+            if (writerEngine == null)
             {
-                throw new NullReferenceException(nameof(_currentEngine));
+                throw new NullReferenceException(nameof(writerEngine));
             }
-            this._currentEngine.Write(obj, _writer);
+            writerEngine.Write(obj, _writer);
         }
 
-        private void Write<T>(string artefactTypePlural, ISet<T> maintainableObjects)
+        private void Write<T>(string artefactTypePlural, ISet<T> maintainableObjects, ISdmxArtefactWriterEngine<T> writerEngine)
             where T : IMaintainableObject
         {
             _writer.WriteStartElement(artefactTypePlural, SdmxConstants.StructureNs300);
-            foreach (IMaintainableObject obj in maintainableObjects)
+            foreach (T obj in maintainableObjects)
             {
-                this.Write(obj);
+                this.Write(obj, writerEngine);
             }
             _writer.WriteEndElement(); // END DataStructures
         }
