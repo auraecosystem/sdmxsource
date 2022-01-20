@@ -821,7 +821,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     throw new SdmxSemmanticException("ALL is a reserved word and can not be used for an id");
                 }
             }
+
+            if (!VersionableUtil.IsFinalFlagValid(Version,IsFinal.IsTrue))
+            {
+                throw new SdmxSemmanticException("Final flag is not compatible with the version of the artefact");
+            }
         }
+
+        
 
         /*public IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);
         public IMaintainableMutableObject MutableInstance { get; }*/

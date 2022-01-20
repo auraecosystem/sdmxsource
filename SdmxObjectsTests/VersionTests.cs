@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -36,7 +37,10 @@ namespace SdmxObjectsTests
                     
                         var mutable = maintainable.MutableInstance;
                         mutable.Version = version;
-                        Assert.That(mutable.ImmutableInstance.Version, Is.EqualTo(version));
+                        if (!maintainable.IsFinal.IsTrue)
+                        { 
+                            Assert.That(mutable.ImmutableInstance.Version, Is.EqualTo(version)); 
+                        }
                     
                 }
             }
@@ -44,9 +48,38 @@ namespace SdmxObjectsTests
 
         [TestCase("1.0.0-beta+exp.sha.5114f85")]
         [TestCase("2.4.0")]
+        [TestCase("2.0.4-draft")]
+        public void CheckSettingIsFinal(string version)
+        {
+            IMaintainableObject[] maintainables = GetSdmxObjects().Where(x=>x.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList)).ToArray();
+
+            foreach (var maintainable in maintainables)
+            {
+               var mutable = maintainable.MutableInstance;
+               mutable.Version = version;
+               if (version.Contains("-")) {
+                    try
+                    {
+                        var isFinal = mutable.ImmutableInstance.IsFinal.IsTrue;
+                    } 
+                    catch(Exception e)
+                    {
+                        Assert.That(e, Is.TypeOf(typeof(SdmxSemmanticException)));
+                    }
+               }
+                //else
+                //{
+                //    Assert.That(mutable.ImmutableInstance.IsFinal.IsTrue, Is.EqualTo(!version.Contains("-")));
+                //}
+                               
+            }
+        }
+
+        [TestCase("1.0.0-beta+exp.sha.5114f85")]
+        [TestCase("2.4.0")]
         public void CreateObjectWithSemanticVersioning(string version)
         {
-            var mutableDsd = BuildTestDataStructureMutableBean(version);
+            var mutableDsd = BuildTestDataStructureMutableBean(version,version.Contains("-"));
             var dsd = new DataStructureObjectCore(mutableDsd);
 
             Assert.That(dsd.Version, Is.EqualTo(version));
@@ -60,7 +93,7 @@ namespace SdmxObjectsTests
             Assert.That(structureReference.Version, Is.EqualTo(version));
         }
 
-        private IDataStructureMutableObject BuildTestDataStructureMutableBean(string version)
+        private IDataStructureMutableObject BuildTestDataStructureMutableBean(string version,bool isNotFinal)
         {
             IDataStructureMutableObject dsd = new DataStructureMutableCore();
             // Mandatory information
@@ -70,6 +103,7 @@ namespace SdmxObjectsTests
             dsd.Id = "TEST_ID";
             // version
             dsd.Version = version;
+            dsd.FinalStructure = TertiaryBool.ParseBoolean(!isNotFinal);
             // a name
             dsd.AddName("en", "Mandatory name");
             // a dimension

@@ -237,5 +237,18 @@ namespace Org.Sdmxsource.Util
             Regex p = new Regex("([0-9])+(\\.([0-9])+)*");
             return p.IsMatch(version);
         }
+
+        public static bool IsFinalFlagValid(string version,bool isFinal)
+        {
+            //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final. 
+            //For consistency this applies also to legacy SDMX 2.1 versioning systems.
+            // || (!version.Contains("-") && !isFinal) maybe but we run into backwards compatibility issues
+            if ((version.Contains("-") && isFinal))
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }
