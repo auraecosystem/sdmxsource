@@ -135,7 +135,6 @@ namespace SdmxDataParserTests
         /// </summary>
         /// <param name="dsdFile"></param>
         /// <param name="dataFile"></param>
-        [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2.csv")]
         [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_with_labels.csv")]
         public void TestCsvV2DataReader(string dsdFile, string dataFile)
         {
