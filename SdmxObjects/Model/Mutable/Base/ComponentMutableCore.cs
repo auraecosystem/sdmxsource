@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -40,6 +40,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The concept ref.
         /// </summary>
         private IStructureReference _conceptRef;
+
+        /// <summary>
+        ///     The concept roles.
+        /// </summary>
+        private readonly IList<IStructureReference> _conceptRoles;
 
         /// <summary>
         ///     The representation.
@@ -113,6 +118,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 this._representation = value;
             }
+        }
+
+        /// <summary>
+        ///     Adds a concept Role to the existing list of concept roles
+        /// </summary>
+        /// <param name="structureReference">The structure reference.</param>
+        public void AddConceptRole(IStructureReference structureReference)
+        {
+            this._conceptRoles.Add(structureReference);
         }
     }
 }

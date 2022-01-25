@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <p/>
         /// Returns an empty list if this attribute does not reference any dimensions
         /// </summary>
+        // TODO for each entry in SDMX 3.0.,0 we need to store a boolean flag
         IList<string> DimensionReferences { get; }
 
         /// <summary>
