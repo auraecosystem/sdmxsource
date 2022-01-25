@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="NullCheckExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -48,6 +48,21 @@ namespace Org.Sdmxsource.Util.Extensions
             }
 
             return parameterToCheck;
+        }
+
+        /// <summary>
+        /// Invokes <paramref name="action"/> if <paramref name="value"/> is not null.
+        /// Else does nothing.
+        /// </summary>
+        /// <typeparam name="T">The value type could be class, type, or struct.</typeparam>
+        /// <param name="value">The value to check and/or use.</param>
+        /// <param name="action">The action to invoke.</param>
+        public static void IfNotNull<T>([ValidatedNotNull]this T value, Action<T> action)
+        {
+            if (value != null)
+            {
+                action.Invoke(value);
+            }
         }
     }
 }
