@@ -108,6 +108,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         public SdmxStructureType Context => _contextHolder ?? _structureReferences.FirstOrDefault()?.MaintainableStructureEnumType;
 
+        /// <summary>
+        /// Gets the attributes.
+        /// </summary>
+        public Attributes Attributes { get; private set; } = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+
+        /// <summary>
+        /// Gets the measures.
+        /// </summary>
+        public Measures Measures { get; private set; } = Measures.GetFromEnum(MeasuresEnumType.All);
+
         /// <inheritdoc />
         public virtual IStructureReferenceIterator StartFlowRefIterator()
         {
@@ -221,6 +231,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetIncludeHistory(value);
                     }
+                    else if (key.Equals("attributes", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetAttributes(value);
+                    }
+                    else if (key.Equals("measures", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetMeasures(value);
+                    }
 
                     else if (_cParamRegex.IsMatch(key))
                     {
@@ -232,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         throw new SdmxSemmanticException(
                             "Unknown query parameter  '" + key
-                            + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
+                            + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail, attributes]");
                     }
                 }
             }
@@ -323,6 +341,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 default:
                     throw new SdmxSemmanticException(
                         $"Context value '{context}' is not valid. Availability query expects context to be one of: *, datastructure, dataflow, provisionagreement");
+            }
+        }
+
+        /// <summary>
+        /// Sets the attributes.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SetAttributes(string value)
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                Attributes = Attributes.ParseString(value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the measures.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SetMeasures(string value)
+        {
+            if (!string.IsNullOrEmpty(value))
+            {
+                Measures = Measures.ParseString(value);
             }
         }
     }

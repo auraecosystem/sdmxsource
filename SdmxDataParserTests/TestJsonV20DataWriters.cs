@@ -76,8 +76,6 @@ namespace SdmxDataParserTests
             var sdmxObjects = GetSdmxObjects(dsdFile);
             var dsd = sdmxObjects.DataStructures.First();
 
-            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
-
             var fileName = dataFile.Replace(".xml", ".json");
             if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
             {
@@ -85,12 +83,7 @@ namespace SdmxDataParserTests
             }
 
             var preferedLanguageTranslator = new BestMatchLanguageTranslator(
-                new List<CultureInfo>()
-                {
-                    CultureInfo.GetCultureInfo("it-IT"),
-                    CultureInfo.GetCultureInfo("fr"),
-                    CultureInfo.GetCultureInfo("en-US")
-                },
+                new List<CultureInfo>() {CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US")},
                 sdmxObjects,
                 CultureInfo.GetCultureInfo("en"));
 
@@ -102,7 +95,8 @@ namespace SdmxDataParserTests
             );
 
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), new ReportedDateEngine()), null);
-            IReadableDataLocationFactory factory = new ReadableDataLocationFactory();
+            var factory = new ReadableDataLocationFactory();
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
 
             using (Stream writer = File.Create(fileName))
             using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
@@ -170,17 +164,17 @@ namespace SdmxDataParserTests
                                 {
                                     var arr = new List<IAnnotation>()
                                     {
-                                        new AnnotationObjectCore(new AnnotationType()
-                                        {
-                                            AnnotationTitle = "Test",
-                                            AnnotationText = new List<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>()
+                                        new AnnotationObjectCore(
+                                            new AnnotationType()
                                             {
-                                                new Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType() {lang = "en", TypedValue = "some value here"}
+                                                AnnotationTitle = "Test",
+                                                AnnotationText = new List<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType>()
+                                                {
+                                                    new Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType() {lang = "en", TypedValue = "some value here"}
+                                                },
+                                                AnnotationType1 = "Some"
                                             },
-                                            AnnotationType1 = "Some"
-
-                                        },
-                                        currentKey.DataStructure)
+                                            currentKey.DataStructure)
                                     };
 
                                     dataWriter.StartGroup(currentKey.GroupName, arr.ToArray()); //currentKey.Annotations.ToArray()
@@ -201,11 +195,95 @@ namespace SdmxDataParserTests
                 }
             }
 
-            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+            JObject result = JObject.Parse(File.ReadAllText(fileName), new JsonLoadSettings() {LineInfoHandling = LineInfoHandling.Ignore});
 
             VerifyJsonResult(result);
         }
 
+        [TestCase("tests/v21/CsvV2.xml", "tests/CsvV2.json")]
+        public void TestMetaAttributes(string sdmxStructureFile, string outputFile)
+        {
+            var dataType = DataType.GetFromEnum(DataEnumType.Json20);
+            var sdmxObjects = GetSdmxObjects(sdmxStructureFile);
+            var dsd = sdmxObjects.DataStructures.First();
+
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                new List<CultureInfo>() { CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US") },
+                sdmxObjects,
+                CultureInfo.GetCultureInfo("en"));
+
+            var sdmxObjectRetriever = new InMemoryRetrievalManager(sdmxObjects);
+
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                dataType,
+                preferedLanguageTranslator,
+                sdmxObjectRetriever
+            );
+
+            using (Stream writer = File.Create(outputFile))
+            using (IDataWriterEngine dataWriter = new DataWriterManager(new SdmxJsonDataWriterFactory()).GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+                var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, "TIME_PERIOD");
+                var datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+
+                dataWriter.StartDataset(null, dsd, datasetHeader, null);
+
+                // metadata -------------------------------------------
+
+                var jsonValue = "en:\"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">Balazs.Test@oecd.org</a>\",fr: \"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">STAT.Contact@oecd.org</a>\"";
+
+                dataWriter.StartGroup("meta-wildcard");
+                dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
+
+                dataWriter.StartGroup("meta-partial");
+                dataWriter.WriteGroupKeyValue("FREQ", "M");
+                dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
+
+                dataWriter.StartGroup("meta-partial");
+                dataWriter.WriteGroupKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("SERIES", "SI_POV_EMP1");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "234");
+                dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
+
+                dataWriter.StartGroup("meta-full-key");
+                dataWriter.WriteGroupKeyValue("FREQ", "M");
+                dataWriter.WriteGroupKeyValue("REPORTING_TYPE", "N");
+                dataWriter.WriteGroupKeyValue("SERIES", "SI_POV_DAY1");
+                dataWriter.WriteGroupKeyValue("REF_AREA", "233");
+                dataWriter.WriteGroupKeyValue("SEX", "M");
+                dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
+
+                // data ---------------------------------------
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+                dataWriter.WriteSeriesKeyValue("REPORTING_TYPE", "N");
+                dataWriter.WriteSeriesKeyValue("SERIES", "SI_POV_DAY1");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "233");
+                dataWriter.WriteSeriesKeyValue("SEX", "M");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2022", "1");
+                dataWriter.WriteAttributeValue("OBS_STATUS", "Z");
+                dataWriter.WriteAttributeValue("UNIT_MULT", "5");
+                dataWriter.WriteAttributeValue("UNIT_MEASURE", "IX");
+                dataWriter.WriteAttributeValue("NATURE", "E");
+                dataWriter.WriteAttributeValue("COMMENT_OBS", "Some comment here");
+
+                dataWriter.WriteObservation("TIME_PERIOD", "2023", "2");
+                dataWriter.WriteObservation("TIME_PERIOD", "2024", "3");
+                dataWriter.WriteObservation("TIME_PERIOD", "2025", "4");
+
+            }
+        }
+
+        [Test]
+        public void ParseMetaJson()
+        {
+            var json = "{en: \"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">STAT.Contact@oecd.org</a>\", fr: \"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">STAT.Contact@oecd.org</a>\"}";
+
+            Assert.IsNotNull(json);
+        }
 
         /// <summary>
         /// Gets the SDMX objects.

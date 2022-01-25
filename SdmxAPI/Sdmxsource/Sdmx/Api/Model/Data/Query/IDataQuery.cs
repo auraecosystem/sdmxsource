@@ -73,5 +73,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         bool IncludeHistory { get; set; }
+
+        /// <summary>
+        /// Gets or sets, whether the metadata availability information is needed.
+        /// </summary>
+        bool IsMetadataAvailabilityNeeded { get; set; }
     }
 }

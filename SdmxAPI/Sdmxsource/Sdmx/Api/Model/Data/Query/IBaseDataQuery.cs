@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IBaseDataQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -25,12 +25,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
     #region Using directives
 
-    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
     #endregion
 
@@ -56,6 +56,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ///     Defaults to FULL (everything)
         /// </summary>
         DataQueryDetail DataQueryDetail { get; }
+
+        /// <summary>
+        ///     Gets the attributes of the query.
+        ///     <p />
+        ///     Defaults to DSD
+        /// </summary>
+        Attributes Attributes { get; set; }
+        
+        /// <summary>
+        ///     Gets the measures of the query.
+        ///     <p />
+        ///     Defaults to ALL
+        /// </summary>
+        Measures Measures { get; set; }
+
+        /// <summary>
+        ///     Gets the metadata structure.
+        /// </summary>
+        IMetadataStructureDefinitionObject MetadataStructure { get; set; }
 
         /// <summary>
         ///     Gets the Key Family (Data Structure Definition) that this query is returning data for.
