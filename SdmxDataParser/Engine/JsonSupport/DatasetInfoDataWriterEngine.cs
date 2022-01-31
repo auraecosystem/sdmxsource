@@ -30,7 +30,6 @@
 
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util.Attributes;
 
@@ -55,8 +54,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _codes for component map.
         /// </summary>
-        private Dictionary<string, IList<string>> _codesForComponentMap;
+        protected Dictionary<string, IList<string>> codesForComponentMap;
+
         protected Dictionary<string, int> _dimensionOrder;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DatasetInfoDataWriterEngine"/> class. 
         /// Initializes a new instance of <see cref="DatasetInfoDataWriterEngine"/> class.
@@ -85,10 +86,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         protected IMetadataStructureDefinitionObject CurrentMsdObject { get; private set; }
 
+        protected ISdmxObjectRetrievalManager ObjectRetrievalManager { get; }
+
         /// <summary>
         /// Gets the SuperObjectRetrievalManager.
         /// </summary>
-        protected ISdmxObjectRetrievalManager ObjectRetrievalManager { get;}
         protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager { get;}
 
         /// <summary>
@@ -105,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public int GetReportedIndex(string concept, string code)
         {
-            return this._codesForComponentMap[concept].IndexOf(code);
+            return this.codesForComponentMap[concept].IndexOf(code);
         }
 
         /// <summary>
@@ -119,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public IList<string> GetReportedValues(string componentId)
         {
-            return this._codesForComponentMap[componentId];
+            return this.codesForComponentMap[componentId];
         }
 
         /// <summary>
@@ -170,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             base.StartDataset(dataflow, dsd, header, null);
 
-            this._codesForComponentMap = new Dictionary<string, IList<string>>();
+            InitCodesForComponentMap();
             this.Dataflow = dataflow;
             this.CurrentDsdSuperObject  = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
             this._dimensionOrder        = this.DimensionsOrdered()
@@ -181,15 +183,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var currentComponent in this.CurrentDsdSuperObject.Components)
             {
-                if (!this._codesForComponentMap.ContainsKey(currentComponent.Id))
+                if (!this.codesForComponentMap.ContainsKey(currentComponent.Id))
                 {
-                    this._codesForComponentMap.Add(currentComponent.Id, new List<string>());
+                    this.codesForComponentMap.Add(currentComponent.Id, new List<string>());
                 }
             }
 
-            if (!this._codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
+            if (!this.codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
             {
-                this._codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
+                this.codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
             }
         }
 
@@ -272,9 +274,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         protected void StoreComponentValue(string componentId, string componentValue)
         {
-            if (this._codesForComponentMap.ContainsKey(componentId) && !this._codesForComponentMap[componentId].Contains(componentValue))
+            if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
             {
-                this._codesForComponentMap[componentId].Add(componentValue);
+                this.codesForComponentMap[componentId].Add(componentValue);
             }
         }
         
@@ -316,8 +318,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 foreach (var metadataAttribute in reportStructure.MetadataAttributes)
                 {
-                    this._codesForComponentMap.Add(metadataAttribute.Id, new List<string>());
+                    this.codesForComponentMap.Add(metadataAttribute.Id, new List<string>());
                 }
+            }
+        }
+
+        /// <summary>
+        /// Initializes codesForComponentMap dictionary if not yet initialized
+        /// </summary>
+        protected virtual void InitCodesForComponentMap()
+        {
+            if (this.codesForComponentMap == null)
+            {
+                this.codesForComponentMap = new Dictionary<string, IList<string>>();
             }
         }
     }
