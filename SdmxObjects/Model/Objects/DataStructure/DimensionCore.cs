@@ -726,6 +726,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
+            if(this.LocalRepresentation.TextFormat != null && this.LocalRepresentation.TextFormat.TextType != null)
+            {
+                if(this.LocalRepresentation.TextFormat.TextType.ToEnumType() == TextEnumType.Xhtml)
+                {
+                    throw new SdmxSemmanticException(
+                        "Xhtml is not a valid TextType for dimension :" + this.Id);
+                }
+            }
             if (this._measureDimension)
             {
                 this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
