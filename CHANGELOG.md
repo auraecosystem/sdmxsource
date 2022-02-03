@@ -1,5 +1,26 @@
 # Changelog
 
+## sdmxsource.net v8.9.1 (2022-02-03)
+
+### Details v8.9.1
+
+1. Metadata support in Datasets
+1. Initial SDMX-CSV v2.0.0 support for data and metadata
+1. Fix issue preventing writing hierarchical codelist ID in SDMX-JSON
+1. Improve Multi-dataset support in SDMX-JSON
+
+### Tickets v8.9.1
+
+The following new features added:
+
+- SDMXRI-1795: Data retriever metadata support (OECD,PULL_REQUEST)
+- SDMXRI-1806: SDMX-CSV 2.0.0 (meta)data writer
+
+The following bugs have been corrected:
+
+- SDMXRI-1816: SDMX-JSON: Hierarchy in Hierarchical Codelist (HCL) misses the ID (and links)
+- SDMXRI-1812: JSON v1.0 writer improperly writes structure section of multi-dataset data messages
+
 ## sdmxsource.net v8.9.0 (2021-12-17)
 
 ### Details v8.9.0
