@@ -32,6 +32,12 @@ using System.IO;
 using Newtonsoft.Json.Linq;
 using Org.Sdmxsource.Sdmx.Api.Model;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Attributes;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
@@ -104,6 +110,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// 
         /// </summary>
         protected Dictionary<string, int> _groupAttributes;
+        private Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>> _metadataAttributes;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractJsonDataWriter"/> class.
@@ -193,6 +200,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 this.jsonDatasetHeaderWritten = true;
             }
+
+            this._metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
 
             base.StartDataset(dataflow, dsd, header, null);
 
@@ -694,8 +703,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="metaAttributeId"></param>
         protected virtual void WriteMetaAttribute(string metaAttributeId)
         {
+            if (!this._metadataAttributes.TryGetValue(metaAttributeId, out var metaAttribute))
+            {
+                throw new InvalidOperationException($"Unknown metadata attribute `{metaAttributeId}`");
+            }
+
             this.StructureJsonGenerator.WriteStartObject();
             this.StructureJsonGenerator.WriteStringField("id", metaAttributeId);
+
+            WriteLocalizedText("name", "names",  metaAttribute.Value.Names, this.StructureJsonGenerator);
 
             this.StructureJsonGenerator.WriteArrayFieldStart("values");
             
@@ -1175,5 +1191,35 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// Initializes codesForComponentMap dictionary with new empty instance
         /// </summary>
         protected override void InitCodesForComponentMap() => this.codesForComponentMap = new Dictionary<string, IList<string>>();
+
+        /// <summary>
+        /// Sets Msd related to current DSD
+        /// </summary>
+        /// <param name="msd"></param>
+        protected override void SetCurrentMsd(IMetadataStructureDefinitionObject msd)
+        {
+            base.SetCurrentMsd(msd);
+
+            var conceptSchemes = new Dictionary<string, IConceptSchemeObject>();
+
+            foreach (var metadataAttribute in msd.GetMetadataAttributes())
+            {
+                var metaAttributeId = metadataAttribute.GetFullIdPath(false);
+
+                if (!conceptSchemes.TryGetValue(metadataAttribute.ConceptRef.MaintainableUrn.AbsoluteUri, out var conceptScheme))
+                {
+                    conceptScheme = (IConceptSchemeObject) this.ObjectRetrievalManager.GetMaintainableObject(metadataAttribute.ConceptRef);
+                    conceptSchemes.Add(metadataAttribute.ConceptRef.MaintainableUrn.AbsoluteUri, conceptScheme);
+                }
+
+                var meta = new KeyValuePair<IMetadataAttributeObject, IConceptObject>(
+                    metadataAttribute, 
+                    conceptScheme.GetItemById(metadataAttribute.ConceptRef.FullId)
+                );
+
+                this.codesForComponentMap.Add(metaAttributeId, new List<string>());
+                this._metadataAttributes.Add(metaAttributeId, meta);
+            }
+        }
     }
 }
