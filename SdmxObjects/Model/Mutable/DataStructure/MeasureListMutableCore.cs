@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
             if (objTarget.Measures != null)
             {
-                List<MeasureMutableCore> mutableMeasures = objTarget.Measures.Select(m => new MeasureMutableCore()).ToList();
+                List<MeasureMutableCore> mutableMeasures = objTarget.Measures.Select(m => new MeasureMutableCore(m)).ToList();
                 this._measureMutables.AddRange(mutableMeasures);
             }
         }

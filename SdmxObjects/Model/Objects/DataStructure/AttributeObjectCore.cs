@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// The usage type
         /// </summary>
-        private readonly UsageType? _usage;
+        private readonly UsageType? _usage = UsageType.Optional;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
