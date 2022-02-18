@@ -63,6 +63,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private readonly ITextFormat _textFormat;
 
         /// <summary>
+        ///     The minOccurs
+        /// </summary>
+        private readonly int _minOccurs = 1;
+        
+        /// <summary>
+        ///     The maxOccurs
+        /// </summary>
+        private IOccurenceObject _maxOccurs;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="representationMutableObject">
@@ -89,6 +99,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this._representation = new CrossReferenceImpl(this, representationMutableObject.Representation);
             }
+
+            this._minOccurs = representationMutableObject.MinOccurs;
+            this._maxOccurs = representationMutableObject.MaxOccurs;
 
             this.Validate();
         }
@@ -305,6 +318,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <inheritdoc/>
+        public int MinOccurs => this._minOccurs;
+
+        /// <inheritdoc/>
+        public IOccurenceObject MaxOccurs => this._maxOccurs;
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -330,8 +349,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     return false;
                 }
-
                 if (!this.Equivalent(this._textFormat, that.TextFormat, includeFinalProperties))
+                {
+                    return false;
+                }
+                if (this._minOccurs != that.MinOccurs)
+                {
+                    return false;
+                }
+
+                if (this._maxOccurs == null)
+                {
+                    return that.MaxOccurs == null;
+                }
+
+                if (!this._maxOccurs.Equals(that.MaxOccurs))
                 {
                     return false;
                 }
@@ -362,6 +394,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (this._representation == null && this._textFormat == null)
             {
                 throw new SdmxSemmanticException("Representation must have a codelist reference or text format");
+            }
+
+            if (this._maxOccurs == null)
+            {
+                this._maxOccurs = FiniteOccurenceObjectCore.DefaultValue;
+            }
+
+            if (!this._maxOccurs.IsUnbounded && this._minOccurs > this._maxOccurs.Occurrences)
+            {
+                throw new SdmxSemmanticException("minOccurs cannot be larger than maxOccurs");
+            }
+
+            if (this._minOccurs > 1 || this._maxOccurs.IsUnbounded || this._maxOccurs.Occurrences > 1)
+            {
+                if (!(this.Parent is IMeasure) && !(this.Parent is IAttributeObject))
+                {
+                    throw new SdmxSemmanticException("Array values supported only on Measure/Data Attributes");
+                }
             }
         }
     }

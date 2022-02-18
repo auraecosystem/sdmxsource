@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
+    using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -99,6 +101,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         private string _timeInterval;
 
         /// <summary>
+        ///     The sentinel values
+        /// </summary>
+        private readonly List<ISentinelValueMutableObject> _sentinelValues = new List<ISentinelValueMutableObject>();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="TextFormatMutableCore" /> class.
         /// </summary>
         public TextFormatMutableCore()
@@ -134,6 +141,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             this._decimals = textFormat.Decimals;
             this._pattern = textFormat.Pattern;
+            if (textFormat.SentinelValues != null)
+            {
+                this._sentinelValues.AddRange(textFormat.SentinelValues.Select(v => new SentinelValueMutableCore()));
+            }
         }
 
         /// <summary>
@@ -269,6 +280,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._isMultilingual = value;
             }
         }
+
+        /// <inheritdoc/>
+        public IList<ISentinelValueMutableObject> SentinelValues => this._sentinelValues;
 
         /// <summary>
         ///     Gets or sets the pattern.

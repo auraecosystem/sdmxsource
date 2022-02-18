@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     /// <summary>
     ///     The primary measure core.
+    ///     Obsolete in SDMX v3.0.0 schema
     /// </summary>
     [Serializable]
     public class PrimaryMeasureCore : ComponentCore, IPrimaryMeasure

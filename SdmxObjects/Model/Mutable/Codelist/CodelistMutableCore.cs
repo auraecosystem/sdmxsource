@@ -24,6 +24,8 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
     using System;
+    using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -41,6 +43,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     public class CodelistMutableCore : ItemSchemeMutableCore<ICodeMutableObject, ICode, ICodelistObject>, 
                                        ICodelistMutableObject
     {
+        private readonly List<ICodelistExtensionMutableObject> _codelistExtensions 
+            = new List<ICodelistExtensionMutableObject>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
         /// </summary>
@@ -102,6 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                     this.AddItem(new CodeMutableCore(code));
                 }
             }
+
+            if (codelist.CodelistExtensions != null)
+            {
+                this._codelistExtensions.AddRange(codelist.CodelistExtensions
+                    .Select(e => new CodelistExtensionMutableCore(e)));
+            }
         }
 
         /// <summary>
@@ -114,6 +125,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 return new CodelistObjectCore(this);
             }
         }
+
+        /// <inheritdoc/>
+        public IList<ICodelistExtensionMutableObject> CodelistExtensions => 
+            new ReadOnlyCollection<ICodelistExtensionMutableObject>(this._codelistExtensions);
 
         /// <summary>
         ///     Creates an item and adds it to the scheme

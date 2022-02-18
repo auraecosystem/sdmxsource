@@ -79,9 +79,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IMeasureListMutableObject MeasureList { get; set; }
 
         /// <summary>
-        ///     Gets or sets the primary measure.
+        ///     Gets or sets the SDMX primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         IPrimaryMeasureMutableObject PrimaryMeasure { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of SDMX measures.
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasureMutableObject> Measures { get; set; }
+
+        /// <summary>
+        /// A data structure definition may be related to a metadata structure definition in order to use its
+	    /// metadata attributes as part of the data.
+        /// Introduced in SDMX 3.0.0
+        /// Returns the reference to the Metadata Structure; else null
+        /// </summary>
+        IStructureReference MetadataStructure { get; set; }
 
         /// <summary>
         ///     The add attribute.
@@ -100,6 +115,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         ///     The attribute
         /// </returns>
         IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef);
+
+        /// <summary>
+        ///     Adds a measure to the list
+        /// </summary>
+        /// <param name="measure">The measure to add.</param>
+        void AddMeasure(IMeasureMutableObject measure);
 
         /// <summary>
         ///     Adds the dimension.

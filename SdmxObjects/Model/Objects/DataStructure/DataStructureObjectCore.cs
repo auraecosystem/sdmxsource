@@ -41,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -53,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. This is a complex object and we need to be close to Java version")]
     [Serializable]
-    public class DataStructureObjectCore : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
+    public class DataStructureObjectCore : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>,
                                            IDataStructureObject
     {
         /// <summary>
@@ -110,6 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly IAttributeList _attributeList;
 
         /// <summary>
+        ///     The metadata structure reference
+        /// </summary>
+        private readonly ICrossReference _metadataStructure;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
@@ -149,6 +155,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (itemMutableObject.AttributeList != null)
                 {
                     this._attributeList = new AttributeListCore(itemMutableObject.AttributeList, this);
+                }
+
+                if (itemMutableObject.MetadataStructure != null)
+                {
+                    this._metadataStructure = new CrossReferenceImpl(this, itemMutableObject.MetadataStructure);
                 }
 
                 this.PopulateComponentDic();
@@ -640,6 +651,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public IPrimaryMeasure PrimaryMeasure
         {
@@ -651,6 +663,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public IList<IMeasure> Measures
+        {
+            get
+            {
+                if (this._measureList == null)
+                {
+                    return new List<IMeasure>();
+                }
+
+                return this._measureList.Measures;
             }
         }
 
@@ -698,6 +727,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return this.MutableInstance;
             }
         }
+
+        /// <inheritdoc/>
+        public ICrossReference MetadataStructure => this._metadataStructure;
 
         /// <summary>
         ///     The deep equals.
@@ -1067,6 +1099,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ArgumentNullException("schemaVersion");
             }
 
+            // check for 3.0.0 only features
+            switch (schemaVersion.EnumType)
+            {
+                case SdmxSchemaEnumType.VersionTwoPointOne:
+                case SdmxSchemaEnumType.VersionTwo:
+                case SdmxSchemaEnumType.VersionOne:
+                case SdmxSchemaEnumType.Edi:
+                case SdmxSchemaEnumType.Json:
+                case SdmxSchemaEnumType.Csv:
+                    // NOTE there could be workarounds/conventions for all the following
+                    // multiple measures
+                    if (this.Measures.Count > 1)
+                    {
+                        return false;
+                    }
+                    // no measures
+                    if (!this.Measures.Any() && this.PrimaryMeasure == null)
+                    {
+                        return false;
+                    }
+                    if (this.Attributes != null)
+                    {
+                        // array values
+                        if (this.Attributes.Any(a => !a.MaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
+                        {
+                            return false;
+                        }
+                        // multi lingual
+                        if (this.Attributes
+                                .Where(a => a.Representation != null && a.Representation.TextFormat != null)
+                                .Any(a =>a.Representation.TextFormat.Multilingual.IsTrue))
+                        {
+                            return false;
+                        }
+                    }
+                    break;
+                case SdmxSchemaEnumType.CsvV20:
+                case SdmxSchemaEnumType.VersionThree:
+                case SdmxSchemaEnumType.JsonV20:
+                    // 3.0.0 compatible formats
+                    break;
+            }
+
             switch (schemaVersion.EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
@@ -1181,6 +1256,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
+        /// The get metadata attribute
+        /// </summary>
+        /// <param name="type">the type</param>
+        /// <returns>The <see cref="IList{T}" /> .</returns>
+        private List<IMetadataAttributeUsage> GetMetadataAttribute(AttributeAttachmentLevel type)
+        {
+            List<IMetadataAttributeUsage> returnList = new List<IMetadataAttributeUsage>();
+            foreach (IMetadataAttributeUsage currentAttribute in GetMetadataAttributes())
+            {
+                if (currentAttribute.AttachmentLevel == type)
+                {
+                    returnList.Add(currentAttribute);
+                }
+            }
+            return returnList;
+        }
+
+        /// <summary>
         ///     The get attribute.
         /// </summary>
         /// <param name="type">
@@ -1247,7 +1340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.PopulateComponentDic(attribtueList.Attributes);
             }
 
-            if (this._measureList != null)
+            if (this._measureList?.PrimaryMeasure != null)
             {
                 this.PopulateComponentDic(new[] { this._measureList.PrimaryMeasure });
             }
@@ -1424,9 +1517,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.ValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
             }
+            // if there is primary measure
+            else if (this.Measures.Any())
+            {
+                foreach (IMeasure currentBean in this.Measures)
+                {
+                    this.ValidateUniqueComponent(conceptIds, currentBean);
+                }
+            }
             else if (!this.IsExternalReference.IsTrue)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");
+                // SDMX 3.0.0 it is possible to have no measures
+                // throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");
             }
         }
 
@@ -1451,13 +1553,157 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (!groupIds.Contains(current.AttachmentGroup))
                     {
                         throw new SdmxSemmanticException(
-                            ExceptionCode.ReferenceError, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 
+                            ExceptionCode.ReferenceError,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group),
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute),
                             current.ToString());
                     }
                 }
             }
+
+            if (this._attributeList != null && this._attributeList.MetadataAttributes != null)
+            {
+                if (this._metadataStructure == null && this.GetMetadataAttributes().Any())
+                {
+                    // TODO introduce ExceptionCode
+                    throw new SdmxSemmanticException("Metadata Structure not set in DSD but metadata attribute usages defined");
+                }
+                foreach (IMetadataAttributeUsage currentBean in this.AttributeList.MetadataAttributes)
+                {
+                    if (currentBean.AttachmentLevel == AttributeAttachmentLevel.Group)
+                    {
+                        if (currentBean.AttachmentGroup == null)
+                        {
+                            throw new SdmxSemmanticException(ExceptionCode.KeyFamilyGroupAttributeMissingGroupId, currentBean.ToString());
+                        }
+                        if (!groupIds.Contains(currentBean.AttachmentGroup))
+                        {
+                            throw new SdmxSemmanticException(ExceptionCode.ReferenceError, SdmxStructureEnumType.Group, SdmxStructureEnumType.DataAttribute, currentBean.ToString());
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetMetadataAttributes()
+        {
+            if (this._attributeList == null || this._attributeList.MetadataAttributes == null)
+            {
+                return new List<IMetadataAttributeUsage>();
+            }
+            return this._attributeList.MetadataAttributes;
+        }
+
+        /// <inheritdoc/>
+        public IMetadataAttributeUsage GetMetadataAttribute(string id)
+        {
+            if (ObjectUtil.ValidString(id))
+            {
+                foreach (IMetadataAttributeUsage currentAttribute in GetMetadataAttributes())
+                {
+                    if (currentAttribute.MetadataAttributeReference.Equals(id))
+                    {
+                        return currentAttribute;
+                    }
+                }
+            }
+            return null;
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetDatasetMetadataAttributes()
+        {
+            return GetMetadataAttribute(AttributeAttachmentLevel.DataSet);
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetGroupMetadataAttributes()
+        {
+            return GetMetadataAttribute(AttributeAttachmentLevel.Group);
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetGroupMetadataAttributes(string groupId, bool includeDimensionGroup)
+        {
+            IGroup group = GetGroup(groupId);
+            if (group == null)
+            {
+                throw new ArgumentException("Group not found on Data Structure '" + Urn + "' with id: " + groupId);
+            }
+            IList<IMetadataAttributeUsage> allGroupMetadataAttributes = GetGroupMetadataAttributes();
+            List<IMetadataAttributeUsage> returnList = new List<IMetadataAttributeUsage>();
+
+            foreach (IMetadataAttributeUsage currentMetadataAttribute in allGroupMetadataAttributes)
+            {
+                if (currentMetadataAttribute.AttachmentGroup != null)
+                {
+                    if (currentMetadataAttribute.AttachmentGroup.Equals(groupId))
+                    {
+                        returnList.Add(currentMetadataAttribute);
+                    }
+                }
+            }
+
+            foreach (IMetadataAttributeUsage cuMetadataAttributeBean in GetDimensionGroupMetadataAttributes())
+            {
+                IList<String> attrDimRefs = cuMetadataAttributeBean.DimensionReferences;
+                IList<String> grpDimRefs = group.DimensionRefs;
+                if (attrDimRefs.ContainsAll(grpDimRefs) && grpDimRefs.ContainsAll(attrDimRefs))
+                {
+                    returnList.Add(cuMetadataAttributeBean);
+                }
+            }
+            return returnList;
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetDimensionGroupMetadataAttributes()
+        {
+            return GetMetadataAttribute(AttributeAttachmentLevel.DimensionGroup);
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetObservationMetadataAttributes()
+        {
+            return GetMetadataAttribute(AttributeAttachmentLevel.Observation);
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetObservationMetadataAttributes(string crossSectionalConcept)
+        {
+            if (crossSectionalConcept == null)
+            {
+                return GetMetadataAttributes();
+            }
+            List<IMetadataAttributeUsage> returnList = new List<IMetadataAttributeUsage>();
+            foreach (IMetadataAttributeUsage att in GetDimensionGroupMetadataAttributes())
+            {
+                if (att.DimensionReferences.Contains(crossSectionalConcept))
+                {
+                    returnList.Add(att);
+                }
+            }
+            returnList.AddRange(GetObservationMetadataAttributes());
+            return returnList;
+        }
+
+        /// <inheritdoc/>
+        public IList<IMetadataAttributeUsage> GetSeriesMetadataAttributes(string crossSectionalConcept)
+        {
+            if (crossSectionalConcept == null)
+            {
+                return GetDimensionGroupMetadataAttributes();
+            }
+            List<IMetadataAttributeUsage> returnList = new List<IMetadataAttributeUsage>();
+            foreach (IMetadataAttributeUsage att in GetDimensionGroupMetadataAttributes())
+            {
+                if (!att.DimensionReferences.Contains(crossSectionalConcept))
+                {
+                    returnList.Add(att);
+                }
+            }
+            return returnList;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

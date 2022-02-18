@@ -25,7 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Collections.ObjectModel;
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -47,6 +48,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private readonly IPrimaryMeasure _primaryMeasure;
 
+        private readonly IList<IMeasure> _measures = new List<IMeasure>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListCore" /> class.
         /// </summary>
@@ -62,6 +65,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (measureList.PrimaryMeasure != null)
             {
                 this._primaryMeasure = new PrimaryMeasureCore(measureList.PrimaryMeasure, this);
+            }
+            if (measureList.Measures != null)
+            {
+                foreach (IMeasureMutableObject currentMeasure in measureList.Measures)
+                {
+                    this._measures.Add(new MeasureCore(currentMeasure, this));
+                }
             }
         }
 
@@ -88,6 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
                         measureList.Component[0].Content, 
                         this);
+                this._measures.Add(new MeasureCore(this._primaryMeasure, this));
             }
         }
 
@@ -108,6 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
             this._primaryMeasure = new PrimaryMeasureCore(primaryMeasure, this);
+            this._measures.Add(new MeasureCore(this._primaryMeasure, this));
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -144,6 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public virtual IPrimaryMeasure PrimaryMeasure
         {
@@ -152,6 +165,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return this._primaryMeasure;
             }
         }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public virtual IList<IMeasure> Measures => new ReadOnlyCollection<IMeasure>(this._measures);
 
         /// <summary>
         ///     The deep equals.

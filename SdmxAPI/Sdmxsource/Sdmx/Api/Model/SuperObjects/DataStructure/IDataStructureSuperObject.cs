@@ -111,9 +111,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         /// <summary>
         ///     Gets the primary measure for this DataStructure.
         ///     If there is no primary measure then null will be returned.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> list of IPrimaryMeasureSuperObject </value>
         IPrimaryMeasureSuperObject PrimaryMeasure { get; }
+
+        /// <summary>
+        /// Returns the list of DataStructure measures.
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasureSuperObject> Measures { get; }
 
         /// <summary>
         ///     Gets a set of all the codelists referenced within this DataStructure.

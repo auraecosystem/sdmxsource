@@ -61,6 +61,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         private IMeasureListMutableObject _measureList;
 
         /// <summary>
+        ///     The metadata structure reference
+        /// </summary>
+        private IStructureReference _metadataStructure;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="DataStructureMutableCore" /> class.
         /// </summary>
         public DataStructureMutableCore()
@@ -106,6 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             if (objTarget.MeasureList != null)
             {
                 this._measureList = new MeasureListMutableCore(objTarget.MeasureList);
+            }
+
+            if (objTarget.MetadataStructure != null)
+            {
+                this._metadataStructure = objTarget.MetadataStructure.CreateMutableInstance();
             }
         }
 
@@ -216,6 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
         /// <summary>
         ///     Gets or sets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         public virtual IPrimaryMeasureMutableObject PrimaryMeasure
         {
@@ -239,6 +250,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
                 this._measureList.PrimaryMeasure = value;
             }
+        }
+
+        /// <summary>
+        /// Gets or sets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        public virtual IList<IMeasureMutableObject> Measures
+        {
+            get
+            {
+                if (this._measureList == null)
+                {
+                    return null;
+                }
+                return this._measureList.Measures;
+            }
+            set
+            {
+
+            }
+        }
+
+        /// <inheritdoc/>
+        public IStructureReference MetadataStructure
+        {
+            get => this._metadataStructure;
+            set => this._metadataStructure = value;
         }
 
         /// <summary>
@@ -328,6 +366,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public virtual void AddGroup(IGroupMutableObject group)
         {
             this._groups.Add(group);
+        }
+
+        /// <inheritdoc/>
+        public void AddMeasure(IMeasureMutableObject measure)
+        {
+            if (this._measureList == null)
+            {
+                this._measureList = new MeasureListMutableCore();
+            }
+            this._measureList.AddMeasure(measure);
         }
 
         /// <summary>

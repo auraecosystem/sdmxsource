@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using System.Collections.Generic;
 
     #endregion
 
@@ -36,8 +37,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     {
         /// <summary>
         ///     Gets the primary measure, this can not be null
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> </value>
         IPrimaryMeasure PrimaryMeasure { get; }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasure> Measures { get; }
     }
 }

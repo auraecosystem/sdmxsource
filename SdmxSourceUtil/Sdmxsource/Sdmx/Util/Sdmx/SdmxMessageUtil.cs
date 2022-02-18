@@ -524,6 +524,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                             return SdmxSchemaEnumType.VersionTwo;
                                         case SdmxConstants.MessageNs21:
                                             return SdmxSchemaEnumType.VersionTwoPointOne;
+                                        case SdmxConstants.MessageNs300:
+                                            return SdmxSchemaEnumType.VersionThree;
                                     }
 
                                     for (int i = 0; i < reader.AttributeCount; i++)
@@ -542,6 +544,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                         if (SdmxConstants.NamespacesV21.Contains(ns))
                                         {
                                             return SdmxSchemaEnumType.VersionTwoPointOne;
+                                        }
+
+                                        if (SdmxConstants.NamespacesV300.Contains(ns))
+                                        {
+                                            return SdmxSchemaEnumType.VersionThree;
                                         }
                                     }
 

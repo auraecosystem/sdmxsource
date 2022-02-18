@@ -25,9 +25,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -39,35 +38,43 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     ///     <p />
     ///     This is an immutable Object - this Object can not be modified
     /// </summary>
-    public interface IAttributeObject : IComponent
+    public interface IAttributeObject : IComponent, IAttributeRelationship, IUsage
     {
         /// <summary>
         ///     Gets the assignmentStatus attribute indicates whether a
         ///     value must be provided for the attribute when sending documentation along with the data.
         /// </summary>
         /// <value> </value>
+        [Obsolete("It is replaced by IUsage.Usage which uses an Enum instead of magic strings")]
         string AssignmentStatus { get; }
 
         /// <summary>
-        ///     Gets the AttachmentGroup value;
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is GROUP then returns a reference to the Group id that this attribute is attached to.
-        ///     Returns
-        ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
+        ///     Gets the minimum allowed occurrences for an attribute or measure value in a dataset.
+        ///     Introduced in SDMX v3.0.0 schema.
         /// </summary>
-        /// <value> </value>
-        string AttachmentGroup { get; }
+        /// <returns>
+        ///     the minimum number of a value that must be reported; default is 1
+        ///     (<see cref="IAttributeObject.AssignmentStatus"/>)
+        /// </returns>
+        int MinOccurs { get; }
 
         /// <summary>
-        ///     Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
-        ///     time-series formats
-        ///     (generic, compact, utility data formats).
-        ///     Attributes with an attachment level of Group are only available if the data is organized in groups,
-        ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
+        ///     The maxOccurs attribute indicates the maximum number of values that can be reported for the component.
+        ///     Introduced in SDMX v3.0.0 schema.
+        ///     When it is larger than 1, then it means that the component values are to reported as an array in the dataset
         /// </summary>
-        /// <value>
-        ///     The attachment level.
-        /// </value>
-        AttributeAttachmentLevel AttachmentLevel { get; }
+        /// <returns>
+        ///     the maximum number of a value that must be reported; default is 1.
+        /// </returns>
+        IOccurenceObject MaxOccurs { get; }
+
+        /// <summary>
+        /// MeasureRelationship identifies the measures that the attribute applies to. If this is not used, the attribute
+	    /// is assumed to apply to all measures.
+	    /// Introduced in SDMX 3.0.0
+	    /// Returns the list of measure id's ; else an empty set
+        /// </summary>
+        IList<string> MeasureRelationship { get; }
 
         /// <summary>
         ///     Gets a list of cross references to concepts that are used to define the role(s) of this attribute.
@@ -79,29 +86,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<ICrossReference> ConceptRoles { get; }
 
         /// <summary>
-        ///     Gets the list of dimension ids that this attribute references, this is only relevant if ATTRIBUTE_ATTACHMENT_LEVEL
-        ///     is
-        ///     DIMENSION_GROUP.  The returned list is a copy of the underlying list
-        ///     <p />
-        ///     Gets an empty list if this attribute does not reference any dimensions
-        /// </summary>
-        /// <value> </value>
-        IList<string> DimensionReferences { get; }
-
-        /// <summary>
         ///     Gets a value indicating whether the getAssignmentStatus()==MANDATORY
         /// </summary>
         /// <value> </value>
         bool Mandatory { get; }
-
-        /// <summary>
-        ///     Gets the PrimaryMeasureReference value
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is OBSERVATION then returns a reference to the Primary Measure id that this attribute is
-        ///     attached to.  Returns
-        ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
-        /// </summary>
-        /// <value> </value>
-        string PrimaryMeasureReference { get; }
 
         /// <summary>
         ///     Gets a value indicating whether this Id = TIME_FORMAT

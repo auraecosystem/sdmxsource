@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataStructureSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -93,18 +94,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DataStructureSuperObject" /> class.
+        ///     The SDMX measures
+        /// </summary>
+        private readonly IList<IMeasureSuperObject> _measures = new List<IMeasureSuperObject>();
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataStructureSuperObject" /> class. 
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="dimensions">The dimensions.</param>
         /// <param name="attributes">The attributes.</param>
         /// <param name="primaryMeasure">The primary measure.</param>
+        public DataStructureSuperObject(
+            IDataStructureObject dataStructure,
+            IList<IDimensionSuperObject> dimensions,
+            IList<IAttributeSuperObject> attributes,
+            IPrimaryMeasureSuperObject primaryMeasure)
+            : this(dataStructure, dimensions, attributes, (IList<IMeasureSuperObject>)null)
+        {
+            if (primaryMeasure != null)
+            {
+                this._conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
+                if (primaryMeasure.GetCodelist(true) != null)
+                {
+                    this._conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
+                    this._referencedCodelists.Add(primaryMeasure.GetCodelist(true));
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataStructureSuperObject" /> class.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="dimensions">The dimensions.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <param name="measures">The measures.</param>
         /// <exception cref="ArgumentNullException"><paramref name="dimensions"/> is <see langword="null" />.</exception>
         public DataStructureSuperObject(
             IDataStructureObject dataStructure, 
             IList<IDimensionSuperObject> dimensions, 
             IList<IAttributeSuperObject> attributes, 
-            IPrimaryMeasureSuperObject primaryMeasure)
+            IList<IMeasureSuperObject> measures)
             : base(dataStructure)
         {
             if (dimensions == null)
@@ -117,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 throw new ArgumentNullException("attributes");
             }
 
-            if (primaryMeasure == null)
+            if (measures == null)
             {
                 throw new ArgumentNullException("primaryMeasure");
             }
@@ -125,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             this._keyFamily = dataStructure;
             this._dimensions = dimensions;
             this._attributes = attributes;
-            this._primaryMeasure = primaryMeasure;
+            this._measures = measures;
 
             // Create Mapping of Concept Id To Dimension that refers to that concept
             this._conceptDimensionMap = new Dictionary<string, IDimensionSuperObject>();
@@ -154,13 +185,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 }
             }
 
-            if (primaryMeasure != null)
+            if (measures != null)
             {
-                this._conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
-                if (primaryMeasure.GetCodelist(true) != null)
+                foreach (IMeasureSuperObject currentBean in measures)
                 {
-                    this._conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
-                    this._referencedCodelists.Add(primaryMeasure.GetCodelist(true));
+                    this._conceptComponentMap.Add(currentBean.Id, currentBean);
+                    if (currentBean.GetCodelist(true) != null)
+                    {
+                        this._conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
+                        this._referencedCodelists.Add(currentBean.GetCodelist(true));
+                    }
                 }
             }
 
@@ -349,6 +383,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <summary>
         ///     Gets the primary measure for this DataStructure.
         ///     If there is no primary measure then null will be returned.
+        ///     Obsolete in SDMX v3.0.0 schema.
         /// </summary>
         /// <value>
         ///     list of IPrimaryMeasureSuperObject
@@ -358,6 +393,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             get
             {
                 return this._primaryMeasure;
+            }
+        }
+
+        /// <summary>
+        /// Gets the list of measures for this DataStructure.
+        /// Introduced in SDMX v3.0.0 schema.
+        /// </summary>
+        public IList<IMeasureSuperObject> Measures
+        {
+            get
+            {
+                return new ReadOnlyCollection<IMeasureSuperObject>(this._measures);
             }
         }
 

@@ -82,6 +82,10 @@ namespace Org.Sdmxsource.XmlHelper
             schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("Org.xsd._2_1") };
             schemaSet.Add(null, "res:///SDMXMessage.xsd");
             _schemaLocations.Add(SdmxSchemaEnumType.VersionTwoPointOne, schemaSet);
+
+            schemaSet = new XmlSchemaSet { XmlResolver = new XmlEmbededResourceResolver("Org.xsd._3_0_0") };
+            schemaSet.Add(null, "res:///SDMXMessage.xsd");
+            _schemaLocations.Add(SdmxSchemaEnumType.VersionThree, schemaSet);
         }
 
         /// <summary>

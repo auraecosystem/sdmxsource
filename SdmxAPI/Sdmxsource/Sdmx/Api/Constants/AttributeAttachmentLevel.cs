@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Null = 0, 
 
         /// <summary>
-        ///     Attribute is relevant to the entire dataset
+        ///     Attribute is relevant to the entire dataset in SDMX 2.0, none in SDMX 2.1, dataflow in SDMX 3.0.0
         /// </summary>
         DataSet, 
 

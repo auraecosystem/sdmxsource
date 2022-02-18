@@ -47,6 +47,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         private ITextFormatMutableObject _textFormat;
 
         /// <summary>
+        /// The maxOccurs
+        /// </summary>
+        private IOccurenceObject _maxOccurs;
+
+        /// <summary>
+        /// The minOccurs
+        /// </summary>
+        private int _minOccurs;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationMutableCore" /> class.
         /// </summary>
         public RepresentationMutableCore()
@@ -72,6 +82,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 this._representationRef = representation.Representation.CreateMutableInstance();
             }
+
+            this._maxOccurs = representation.MaxOccurs;
+            this._minOccurs = representation.MinOccurs;
         }
 
         /// <summary>
@@ -103,6 +116,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             set
             {
                 this._textFormat = value;
+            }
+        }
+
+        /// <inheritdoc/>
+        public int MinOccurs
+        {
+            get
+            {
+                return this._minOccurs;
+            }
+            set
+            {
+                this._minOccurs = value;
+            }
+        }
+
+        /// <inheritdoc/>
+        public IOccurenceObject MaxOccurs
+        {
+            get
+            {
+                return this._maxOccurs;
+            }
+            set
+            {
+                this._maxOccurs = value;
             }
         }
     }

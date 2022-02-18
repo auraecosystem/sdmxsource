@@ -349,6 +349,45 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         public const string Xmlns = "http://www.w3.org/XML/1998/namespace";
 
+        
+        // SDMX 3.0.0
+
+        /// <summary>
+        ///     The message ns 300
+        /// </summary>
+        public const string MessageNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message";
+	    
+        /// <summary>
+        ///     The message footer ns 300
+        /// </summary>
+        public const string MessageFooterNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message/footer";
+	    
+        /// <summary>
+        ///     The common ns 300
+        /// </summary>
+        public const string CommonNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common";
+	    
+        /// <summary>
+        ///     The structure ns 300
+        /// </summary>
+        public const string StructureNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure";
+	    
+        /// <summary>
+        ///     The registry ns 300
+        /// </summary>
+        public const string RegistryNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/registry";
+	    
+        /// <summary>
+        ///     The structure specific data ns 300
+        /// </summary>
+        public const string StructureSpecificDataNs300 = "http://www.sdmx.orgyyp/resources/sdmxml/schemas/v3_0/data/structurespecific";
+	    
+        /// <summary>
+        ///     The generic metadata ns 300
+        /// </summary>
+        public const string GenericMetadataNs300 = "http://www.sdmx.orgyyp/resources/sdmxml/schemas/v3_0/metadata/generic";
+
+
         /// <summary>
         ///     The version 1 to version 2 map.
         /// </summary>
@@ -428,6 +467,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 allNamespaces.Add(GenericMetadataNs21);
                 allNamespaces.Add(MetadatareportNs21);
                 allNamespaces.Add(FooterNs21);
+                return allNamespaces;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the namespaces v 300.
+        /// </summary>
+        public static IList<string> NamespacesV300
+        {
+            get
+            {
+                IList<string> allNamespaces = new List<string>();
+                allNamespaces.Add(MessageNs300);
+                allNamespaces.Add(StructureSpecificDataNs300);
+                allNamespaces.Add(CommonNs300);
+                allNamespaces.Add(RegistryNs300);
+                allNamespaces.Add(StructureNs300);
+                allNamespaces.Add(GenericMetadataNs300);
                 return allNamespaces;
             }
         }
@@ -553,6 +610,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwoPointOne);
             }
 
+            if (NamespacesV300.Contains(uri))
+            {
+                return SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree);
+            }
+
             throw new ArgumentException("Unknown schema URI: " + uri);
         }
 
@@ -634,15 +696,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(CommonNs10, "SDMXCommon.xsd");
             retVal.Add(CommonNs20, "SDMXCommon.xsd");
             retVal.Add(CommonNs21, "SDMXCommon.xsd");
+            retVal.Add(CommonNs300, "SDMXCommon.xsd");
             retVal.Add(MessageNs10, "SDMXMessage.xsd");
             retVal.Add(MessageNs20, "SDMXMessage.xsd");
             retVal.Add(MessageNs21, "SDMXMessage.xsd");
+            retVal.Add(MessageNs300, "SDMXMessage.xsd");
             retVal.Add(GenericNs10, "SDMXGenericData.xsd");
             retVal.Add(GenericNs20, "SDMXGenericData.xsd");
             retVal.Add(GenericNs21, "SDMXDataGeneric.xsd");
             retVal.Add(CompactNs10, "SDMXCompactData.xsd");
             retVal.Add(CompactNs20, "SDMXCompactData.xsd");
             retVal.Add(CompactNs21, "SDMXDataStructureSpecific.xsd");
+            retVal.Add(StructureSpecificDataNs300, "SDMXDataStructureSpecific.xsd");
             retVal.Add(UtilityNs10, "SDMXUtilityData.xsd");
             retVal.Add(UtilityNs20, "SDMXUtilityData.xsd");
             retVal.Add(CrossNs10, "SDMXCrossSectionalData.xsd");
@@ -653,12 +718,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(RegistryNs10, "SDMXRegistry.xsd");
             retVal.Add(RegistryNs20, "SDMXRegistry.xsd");
             retVal.Add(RegistryNs21, "SDMXRegistry.xsd");
+            retVal.Add(RegistryNs300, "SDMXRegistry.xsd");
             retVal.Add(StructureNs10, "SDMXStructure.xsd");
             retVal.Add(StructureNs20, "SDMXStructure.xsd");
             retVal.Add(StructureNs21, "SDMXStructure.xsd");
+            retVal.Add(StructureNs300, "SDMXStructure.xsd");
             retVal.Add(GenericMetadataNs10, "SDMXStructure.xsd");
             retVal.Add(GenericMetadataNs20, "SDMXGenericMetadata.xsd");
             retVal.Add(GenericMetadataNs21, "SDMXMetadataGeneric.xsd");
+            retVal.Add(GenericMetadataNs300, "SDMXMetadataGeneric.xsd");
             retVal.Add(MetadatareportNs10, "SDMXMetadataReport.xsd");
             retVal.Add(MetadatareportNs20, "SDMXMetadataReport.xsd");
             return retVal;

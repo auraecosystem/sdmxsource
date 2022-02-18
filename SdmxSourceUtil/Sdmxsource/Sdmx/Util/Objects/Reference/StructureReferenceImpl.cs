@@ -623,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             set
             {
-                this._version = !string.IsNullOrWhiteSpace(value) ? VersionableUtil.FormatVersion(value) : null;
+                this._version = !string.IsNullOrWhiteSpace(value) ? VersionableUtil.FormatWildcardVersion(value) : null;
             }
         }
 
@@ -962,7 +962,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             if (!string.IsNullOrWhiteSpace(version))
             {
-                this._version = VersionableUtil.FormatVersion(version);
+                this._version = VersionableUtil.FormatWildcardVersion(version);
             }
 
             if (targetStructureEnum == null)

@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -130,11 +131,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<IAttributeObject> ObservationAttributes { get; }
 
         /// <summary>
-        ///     Gets the primary measure that belongs to this DataStructure.
+        ///     Gets the SDMX (v2.x) primary measure that belongs to this DataStructure.
         ///     A DataStructure must have a primary measure so this method will always return a value.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> </value>
         IPrimaryMeasure PrimaryMeasure { get; }
+
+        /// <summary>
+        /// Gets the SDMX measures
+        /// Introduced in SDMX 3.0.0
+        /// </summary>
+        IList<IMeasure> Measures { get; }
+
+        /// <summary>
+        /// A data structure definition may be related to a metadata structure definition in order to use its
+	    /// metadata attributes as part of the data.Note that the referenced metadata set cannot contain nested
+	    /// metadata attributes, as these are not supported in the data. By default all metadata attributes can be
+        /// associated at any level of the data. However, a metadata attribute usage can be used to provide a
+	    /// specific attribute relationship for a given metadata attribute.
+	    /// Introduced in SDMX 3.0.0
+	    /// Returns the reference to the Metadata Structure; else null
+        /// </summary>
+        ICrossReference MetadataStructure { get; }
 
         /// <summary>
         ///     Gets the time dimension that belongs to this DataStructure.
@@ -271,6 +290,94 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     The <see cref="IList{T}" /> .
         /// </returns>
         IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept);
+
+        /// <summary>
+        ///     Returns the metadata attributes that belong to this DataStructure.
+        ///     If the DataStructure has no attributes then an empty list is returned.
+        ///     Introduced in SDMX 3.0.0
+        /// </summary>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetMetadataAttributes();
+
+        /// <summary>
+        /// Returns the metadata attribute with the given metadata attribute reference id, 
+        /// returns <code>null</code> if no such metadata attribute exists.
+        /// </summary>
+        /// <param name="id">The metadata attribute reference id.</param>
+        /// <returns></returns>
+        IMetadataAttributeUsage GetMetadataAttribute(string id);
+
+        /// <summary>
+        ///     Returns a subset of the DataStructure's metadata attributes.
+        ///     Returns the attributes with Attachment Level of DataSet in SDMX 2.x.
+        ///     In SDMX 3.0.0 it is the dataflow attributes
+        ///     Introduced in SDMX 3.0.0
+        ///     <p/>
+        ///     If there are no attributes that match this criteria then an empty list is returned
+        /// </summary>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetDatasetMetadataAttributes();
+
+        /// <summary>
+        ///     Returns a subset of the DataStructure's metadata attributes.
+        ///     Returns the attributes with Attachment Level of Group.
+        ///     If there are no attributes that match this criteria then an empty list is returned.
+        ///     Introduced in SDMX 3.0.0
+        /// </summary>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetGroupMetadataAttributes();
+
+        /// <summary>
+        ///     Returns a subset of the DataStructure's metadata attributes.
+	    ///     Returns the attributes with Attachment Level of Group, that are attached to the group with the given id.
+        ///     If there are no attributes that match this criteria then an empty list is returned.
+        /// </summary>
+        /// <param name="groupId">
+        ///     the group id of the group to return the attributes for
+        /// </param>
+        /// <param name="includeDimensionGroup">
+        ///     If true, this will include attributes which are attached to a dimension group, 
+        ///     which group the same dimensions as the group with the given id
+        /// </param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException">If the groupId does not match any groups for this Data Structure.</exception>
+        IList<IMetadataAttributeUsage> GetGroupMetadataAttributes(string groupId, bool includeDimensionGroup);
+
+        /// <summary>
+        /// Returns a subset of the DataStructure's metadata attributes.
+	    /// Returns the attributes with Attachment Level of DimensionGroup.
+	    /// If there are no attributes that match this criteria then an empty list is returned.
+        /// </summary>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetDimensionGroupMetadataAttributes();
+
+        /// <summary>
+        /// Returns a subset of the DataStructure's metadata attributes.
+	    /// Returns the attributes with Attachment Level of Observation when time is at the observation level.
+	    /// If there are no attributes that match this criteria then an empty list is returned.
+        /// </summary>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetObservationMetadataAttributes();
+
+        /// <summary>
+        /// Returns a subset of the DataStructure's metadata attributes usage.
+	    /// Returns the attributes with Attachment Level of Observation,
+	    /// or an Attachment level of DimenisonGroup, where one of the dimensions in the group is the one at the cross sectional level.
+        /// If there are no attributes that match this criteria then an empty list is returned.
+        /// </summary>
+        /// <param name="crossSectionalConcept"></param>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetObservationMetadataAttributes(string crossSectionalConcept);
+
+        /// <summary>
+        /// Returns a subset of the DataStructure's metadata attributes.
+	    /// Returns the attributes with Attachment Level of DimensionGroup,
+	    /// where none of the dimensions referenced in the group are the cross sectional attribute.
+        /// If there are no attributes that match this criteria then an empty list is returned
+        /// </summary>
+        /// <param name="crossSectionalConcept"></param>
+        /// <returns></returns>
+        IList<IMetadataAttributeUsage> GetSeriesMetadataAttributes(string crossSectionalConcept);
 
         /// <summary>
         ///     Gets a stub reference of itself.

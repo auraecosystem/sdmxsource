@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
     #region Using directives
 
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
 
@@ -101,6 +102,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     Gets the is multi lingual.
         /// </summary>
         TertiaryBool Multilingual { get; }
+
+        /// <summary>
+        /// Gets the unmodifiable list of <see cref="ISentinelValue"/>
+	    /// Introduced in SDMX 3.0.0
+        /// </summary>
+        IList<ISentinelValue> SentinelValues { get; }
 
         /// <summary>
         ///     Gets the pattern that the reported value must adhere to

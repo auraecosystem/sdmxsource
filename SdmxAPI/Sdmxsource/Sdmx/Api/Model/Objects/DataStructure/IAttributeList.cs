@@ -43,5 +43,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// </summary>
         /// <value> </value>
         IList<IAttributeObject> Attributes { get; }
+
+        /// <summary>
+        ///     Gets the MetadataAttributeUsage that refines the details of how a metadata attribute from the metadata structure
+	    ///     referenced from the data structure is used.By default, metadata attributes can be expressed at any level of the
+	    ///     data.This allows an attribute relationship to be defined in order restrict the reporting of a metadata attribute
+	    ///     to a specific part of the data.
+        ///     Introduced in SDMX 3.0.0
+	    ///     Returns The unmodifiable list of Metadata Attribute Usage; or an empty list
+        /// </summary>
+        IList<IMetadataAttributeUsage> MetadataAttributes { get; }
     }
 }

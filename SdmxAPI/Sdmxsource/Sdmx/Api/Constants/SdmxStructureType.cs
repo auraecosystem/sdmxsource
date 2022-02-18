@@ -97,6 +97,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         CodeListRef, 
 
         /// <summary>
+        ///     The codelist extension
+        /// </summary>
+        CodelistExtension,
+
+        /// <summary>
         ///     The Contact
         /// </summary>
         Contact, 
@@ -384,7 +389,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The primary measure.
         /// </summary>
-        PrimaryMeasure, 
+        PrimaryMeasure,
+        
+        /// <summary>
+        ///     The measure
+        /// </summary>
+        Measure,
 
         /// <summary>
         ///     The time dimension.
@@ -583,6 +593,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         AllowedConstraint,
         /// <summary>The actual constraint</summary>
         ActualConstraint,
+
+        /// <summary>
+        ///     The sentinel value
+        ///     Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        SentinelValue,
+
+        /// <summary>
+        ///     The metadata attribute usage
+        /// </summary>
+        MetadataAttributeUsage,
     }
 
     /// <summary>
@@ -649,7 +670,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef, 
                         "CodelistRef")
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.CodelistExtension,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.CodelistExtension,
+                        "CodelistExtension")
+                    },
                     {
                         SdmxStructureEnumType.Contact, 
                         new SdmxStructureType(
@@ -1109,7 +1136,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "Primary Measure", 
                         SdmxStructureEnumType.MeasureDescriptor, 
                         PrimaryMeasure.FixedId)
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.Measure,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.Measure,
+                        "datastructure",
+                        "Measure",
+                        "Measure",
+                        SdmxStructureEnumType.MeasureDescriptor)
+                    },
                     {
                         SdmxStructureEnumType.TimeDimension, 
                         new SdmxStructureType(
@@ -1456,8 +1492,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.OrganisationScheme, 
                         "Organisation Scheme")
+                    },
+                    {
+                        SdmxStructureEnumType.SentinelValue,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.SentinelValue,
+                        "Sentinel value Type")
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataAttributeUsage,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataAttributeUsage,
+                        "Metadata Attribute Usage")
                     }
-                };
+            };
 
         /// <summary>
         ///     The _maintainable types.

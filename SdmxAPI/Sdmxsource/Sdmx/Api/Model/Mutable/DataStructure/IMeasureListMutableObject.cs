@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using System.Collections.Generic;
 
     #endregion
 
@@ -36,7 +37,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
     {
         /// <summary>
         ///     Gets or sets the primary measure.
+        ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         IPrimaryMeasureMutableObject PrimaryMeasure { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of SDMX measures
+        /// Introduced in SDMX v3.0.0 schema
+        /// </summary>
+        IList<IMeasureMutableObject> Measures { get; set; }
+
+        /// <summary>
+        ///     Adds a measure to the list.
+        /// </summary>
+        /// <param name="measure">The measure to add.</param>
+        void AddMeasure(IMeasureMutableObject measure);
     }
 }

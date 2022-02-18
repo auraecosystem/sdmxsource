@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
 {
     #region Using directives
 
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
@@ -56,5 +57,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         /// <param name="id">The identifier.</param>
         /// <returns>The code mutable object</returns>
         ICodeMutableObject GetCodeById(string id);
+
+        /// <summary>
+        /// Gets the codelist extensions if any.
+        /// <p>
+        /// Use the <see cref="IList{T}"/> methods to add/remove items.
+        /// </p>
+	    /// allows for the extension of codelists by referencing the codelists to be extended and providing
+        /// inclusion/exclusion rules for selecting the codes to extend.
+        /// The order of these is important as it is indicates the order of precedence of the extended codelists for conflict
+        /// resolution of codes.However, the prefix property can be used to ensure uniqueness of inherited codes in the
+        /// extending codelist, in case conflicting codes must be included.
+        /// Introduced in SDMX 3.0.0
+        /// </summary>
+        IList<ICodelistExtensionMutableObject> CodelistExtensions { get; }
     }
 }
