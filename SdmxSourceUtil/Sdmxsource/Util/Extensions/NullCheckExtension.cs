@@ -64,5 +64,31 @@ namespace Org.Sdmxsource.Util.Extensions
                 action.Invoke(value);
             }
         }
+        
+        /// <summary>
+        /// Parses a string to nullable struct type (i.e. int, long etc)
+        /// </summary>
+        /// <typeparam name="T">The struct type</typeparam>
+        /// <param name="value">the string to parse</param>
+        /// <param name="valueConverter">the function to parse with.</param>
+        /// <returns>The struct value or <c>null</c>.</returns>
+        public static T? ParseToNullableStruct<T>(this string value, Func<string, T> valueConverter)
+            where T : struct
+        {
+            if (value == null)
+            {
+                return null;
+            }
+            T? result;
+            try
+            {
+                result = valueConverter(value);
+            }
+            catch (FormatException)
+            {
+                return null;
+            }
+            return result;
+        }
     }
 }

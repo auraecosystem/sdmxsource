@@ -27,14 +27,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using System.Collections.Generic;
     using System.Xml;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     public abstract class NameableParsingEngine : IdentifiableParsingEngine
     {
         public void ParseNameableNext<T>(XmlReader reader, T obj, in Dictionary<string, XmlParsingConsumer<T>> consumerMap)
             where T : INameableMutableObject
         {
-            consumerMap.Add("Name", (b, r) => ParseTextType(r, b.AddName));
-            consumerMap.Add("Description", (b, r) => ParseTextType(r, b.AddDescription));
+            consumerMap.Put("Name", (b, r) => ParseTextType(r, b.AddName));
+            consumerMap.Put("Description", (b, r) => ParseTextType(r, b.AddDescription));
             ParseIdentifiableNext(reader, obj, consumerMap);
         }
     }

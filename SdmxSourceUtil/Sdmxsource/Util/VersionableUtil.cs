@@ -37,6 +37,10 @@ namespace Org.Sdmxsource.Util
     /// </summary>
     public static class VersionableUtil
     {
+        //semantic version taken from https://sdmx.org/wp-content/uploads/SDMX_3-0-0_SECTION_6_FINAL-1_0.pdf "ANNEX Semantic Versioning" section. Also is the same at https://semver.org/
+        //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
+        private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
+
         /// <summary>
         ///     The version regex matching.
         /// </summary>
@@ -166,7 +170,19 @@ namespace Org.Sdmxsource.Util
         /// </returns>
         public static bool ValidVersion(string version)
         {
-            return !string.IsNullOrEmpty(version) && _versionRegex.IsMatch(version);
+            if (version == null || version.Length == 0)
+            {
+                return false;
+            }
+            try
+            {
+                VerifyVersion(version);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+            return true;
         }
 
         /// <summary>
@@ -195,17 +211,17 @@ namespace Org.Sdmxsource.Util
                 return;
             }
 
-            if (!_versionRegex.IsMatch(version))
+            if (_versionRegex.IsMatch(version))
             {
-                throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
+                return;
             }
 
-            // TODO we don't have that limit in SDMXRI and it is not present in any standard
-            if (version.Length > 10)
+            if (_semanticVersionRegex.IsMatch(version))
             {
-                throw new ArgumentException(
-                    "Supplied version contains more characters than is allowed. The version can only be 10 characters at most.");
+                return;
             }
+
+            throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
         }
 
         /// <summary>
@@ -245,9 +261,27 @@ namespace Org.Sdmxsource.Util
                 return true;
             }
 
+            if (_semanticVersionRegex.IsMatch(version))
+            {
+                return true;
+            }
+
             // legacy
             Regex p = new Regex("([0-9])+(\\.([0-9])+)*");
             return p.IsMatch(version);
+        }
+
+        public static bool IsFinalFlagValid(string version, bool isFinal)
+        {
+            //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final.
+            //For consistency this applies also to legacy SDMX 2.1 versioning systems.
+            // || (!version.contains("-") && !isFinal) maybe but we run into backwards compatibility issues
+            if (version.Contains("-") && isFinal)
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }

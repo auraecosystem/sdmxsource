@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
+    using Org.Sdmxsource.Util.Extensions;
     using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
 
     internal class DataflowParserConfig : IMaintainableParserConfig<IDataflowMutableObject>
@@ -49,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>> GetMaintainableTagMap()
         {
             Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IDataflowMutableObject>>();
-            consumerMap.Add("Structure", (b, r) => b.DataStructureRef = this._consumer(r));
+            consumerMap.Put("Structure", (b, r) => b.DataStructureRef = this._consumer(r));
 
             return consumerMap;
         }

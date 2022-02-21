@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected override void ParseXmlAttribute(XmlReader reader, IMaintainableMutableObject current)
         {
-            IItemSchemeMutableObject<IItemMutableObject> itemSchemeMutableObject = (IItemSchemeMutableObject<IItemMutableObject>)current;
+            IItemSchemeMutableObject<Y> itemSchemeMutableObject = (IItemSchemeMutableObject<Y>)current;
             ParseBooleanAttributeValue(reader, "isPartial").IfNotNull(v => itemSchemeMutableObject.IsPartial = v.Value);
             base.ParseXmlAttribute(reader, current);
         }
