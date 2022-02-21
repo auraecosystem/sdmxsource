@@ -399,42 +399,5 @@ namespace Org.Sdmxsource.Util
             }
             return true;
         }
-
-        /// <summary>
-        /// Attempts to get an integer from a string
-        /// </summary>
-        /// <param name="value">The String that could contain an integer</param>
-        /// <returns>The integer or null</returns>
-        public static int? TryGet(string value)
-        {
-            value = value.Trim();
-            if (!ValidInt(value))
-            {
-                return null;
-            }
-
-            return int.Parse(value);
-        }
-
-        /// <summary>
-        /// Checks whether a string contains a valid boolean.
-        /// Valid values include <see cref="bool.TrueString"/> and <see cref="bool.FalseString"/>.
-        /// These are the values that are also used in <see cref="bool.Parse(string)"/>.
-        /// </summary>
-        /// <param name="value">The value to validate.</param>
-        /// <returns><c>true</c> if the string is a boolean.</returns>
-        public static bool ValidBoolean(string value)
-        {
-            if (!ValidString(value))
-            {
-                return false;
-            }
-            value = value.Trim();
-            if (value.Equals(bool.TrueString) || value.Equals(bool.FalseString))
-            {
-                return true;
-            }
-            return false;
-        }
     }
 }

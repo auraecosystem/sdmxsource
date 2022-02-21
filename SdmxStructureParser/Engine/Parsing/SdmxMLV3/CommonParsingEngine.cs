@@ -250,12 +250,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected TertiaryBool ParseTertiaryBooleanAttributeValue(XmlReader reader, string attributeName)
         {
-            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(BooleanConverter.ToBoolean(b)));
+            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(XmlConvert.ToBoolean(b)));
         }
 
         protected bool? ParseBooleanAttributeValue(XmlReader reader, string attributeName)
         {
-            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, BooleanConverter.ToBoolean);
+            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, XmlConvert.ToBoolean);
         }
 
         protected TextType ParseDataTypeAttributeValue(XmlReader reader, string attributeName)
