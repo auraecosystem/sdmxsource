@@ -201,7 +201,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The JSON V1.0
         /// </summary>
-        Json10
+        Json10,
+
+        /// <summary>
+        ///     The JSON V2.0
+        /// </summary>
+        Json20
     }
 
     /// <summary>
@@ -416,6 +421,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            DataEnumType.Json10,
                                                                                            SdmxSchemaEnumType.Json,
                                                                                            BaseDataFormatEnumType.Json)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType.Json20,
+                                                                                           new DataType(
+                                                                                               DataEnumType.Json20,
+                                                                                               SdmxSchemaEnumType.Json,
+                                                                                               BaseDataFormatEnumType.Json)
                                                                                        }
                                                                                    };
 

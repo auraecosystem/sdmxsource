@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
@@ -123,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return this._structuRef;
+                return this._structuRef ?? this._structuRefs.FirstOrDefault();
             }
         }
 

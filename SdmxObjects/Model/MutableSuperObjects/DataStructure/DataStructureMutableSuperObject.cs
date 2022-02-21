@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
 
             if (keyFamily.Measures != null)
             {
-                this._measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject()));
+                this._measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject(m)));
             }
         }
 
@@ -112,6 +112,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         /// Gets the SDMX measures
         /// Introduced in SDMX v3.0.0 schema
         /// </summary>
-        public IList<IMeasureMutableSuperObject> Measures { get { return null; } }
+        public IList<IMeasureMutableSuperObject> Measures { get; set; }
     }
 }

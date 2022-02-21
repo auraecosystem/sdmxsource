@@ -27,6 +27,12 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util.Attributes;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
@@ -48,8 +54,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _codes for component map.
         /// </summary>
-        private readonly Dictionary<string, IList<string>> _codesForComponentMap = new Dictionary<string, IList<string>>();
+        protected Dictionary<string, IList<string>> codesForComponentMap;
+
         protected Dictionary<string, int> _dimensionOrder;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DatasetInfoDataWriterEngine"/> class. 
         /// Initializes a new instance of <see cref="DatasetInfoDataWriterEngine"/> class.
@@ -60,14 +68,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <exception cref="ArgumentException">
         /// <paramref name="superObjectRetrievalManager"/> is null
         /// </exception>
-        public DatasetInfoDataWriterEngine(ISdmxSuperObjectRetrievalManager superObjectRetrievalManager)
-            : base(null)
+        public DatasetInfoDataWriterEngine(ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ISdmxObjectRetrievalManager objectRetrievalManager = null) : base(null)
         {
             if (superObjectRetrievalManager == null)
             {
                 throw new ArgumentException("Cannot construct DatasetInfoDataWriterEngine, missing required argument: ISdmxSuperObjectRetrievalManager");
             }
 
+            this.ObjectRetrievalManager = objectRetrievalManager;
             this.SuperObjectRetrievalManager = superObjectRetrievalManager;
         }
 
@@ -76,10 +84,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected IDataStructureSuperObject CurrentDsdSuperObject { get; private set; }
 
+        protected IMetadataStructureDefinitionObject CurrentMsdObject { get; private set; }
+
+        protected ISdmxObjectRetrievalManager ObjectRetrievalManager { get; }
+
         /// <summary>
         /// Gets the SuperObjectRetrievalManager.
         /// </summary>
-        protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager { get; private set; }
+        protected ISdmxSuperObjectRetrievalManager SuperObjectRetrievalManager { get;}
 
         /// <summary>
         /// Gets the reported index.
@@ -95,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public int GetReportedIndex(string concept, string code)
         {
-            return this._codesForComponentMap[concept].IndexOf(code);
+            return this.codesForComponentMap[concept].IndexOf(code);
         }
 
         /// <summary>
@@ -109,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </returns>
         public IList<string> GetReportedValues(string componentId)
         {
-            return this._codesForComponentMap[componentId];
+            return this.codesForComponentMap[componentId];
         }
 
         /// <summary>
@@ -160,24 +172,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             base.StartDataset(dataflow, dsd, header, null);
 
+            InitCodesForComponentMap();
+            this.Dataflow = dataflow;
             this.CurrentDsdSuperObject  = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
             this._dimensionOrder        = this.DimensionsOrdered()
                                             .Select((dim, index) => new KeyValuePair<string, int>(dim.Id, index))
                                             .ToDictionary(kvp=>kvp.Key, kvp=>kvp.Value);
 
-            this.Dataflow = dataflow;
+            this.SetCurrentMsd(dsd);
 
             foreach (var currentComponent in this.CurrentDsdSuperObject.Components)
             {
-                if (!this._codesForComponentMap.ContainsKey(currentComponent.Id))
+                if (!this.codesForComponentMap.ContainsKey(currentComponent.Id))
                 {
-                    this._codesForComponentMap.Add(currentComponent.Id, new List<string>());
+                    this.codesForComponentMap.Add(currentComponent.Id, new List<string>());
                 }
             }
 
-            if (!this._codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
+            if (!this.codesForComponentMap.ContainsKey(DimensionObject.TimeDimensionFixedId))
             {
-                this._codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
+                this.codesForComponentMap.Add(DimensionObject.TimeDimensionFixedId, new List<string>());
             }
         }
 
@@ -258,11 +272,65 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="componentValue">
         /// The component value.
         /// </param>
-        private void StoreComponentValue(string componentId, string componentValue)
+        protected void StoreComponentValue(string componentId, string componentValue)
         {
-            if (this._codesForComponentMap.ContainsKey(componentId) && !this._codesForComponentMap[componentId].Contains(componentValue))
+            if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
             {
-                this._codesForComponentMap[componentId].Add(componentValue);
+                this.codesForComponentMap[componentId].Add(componentValue);
+            }
+        }
+        
+        private void SetCurrentMsd(IDataStructureObject dsd)
+        {
+            if (this.ObjectRetrievalManager == null)
+            {
+                return;
+            }
+
+            if (!dsd.Annotations.Any())
+            {
+                return;
+            }
+
+            var msdAnnotation = dsd.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+
+            if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
+            {
+                return;
+            }
+
+            var msd = ObjectRetrievalManager.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
+
+            if (msd == null)
+            {
+                throw new SdmxNoResultsException(
+                    "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
+            }
+
+            this.SetCurrentMsd(msd);
+        }
+
+        private void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject msd)
+        {
+            this.CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
+
+            foreach (var reportStructure in msd.ReportStructures)
+            {
+                foreach (var metadataAttribute in reportStructure.MetadataAttributes)
+                {
+                    this.codesForComponentMap.Add(metadataAttribute.Id, new List<string>());
+                }
+            }
+        }
+
+        /// <summary>
+        /// Initializes codesForComponentMap dictionary if not yet initialized
+        /// </summary>
+        protected virtual void InitCodesForComponentMap()
+        {
+            if (this.codesForComponentMap == null)
+            {
+                this.codesForComponentMap = new Dictionary<string, IList<string>>();
             }
         }
     }

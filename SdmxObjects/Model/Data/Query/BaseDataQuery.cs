@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="BaseDataQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-06-04
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
     /// <summary>
     ///     The base data query class
@@ -155,6 +156,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this._lastNObs = value;
             }
         }
+
+        /// <summary>
+        ///     Gets or sets the metadata structure.
+        /// </summary>
+        /// <value>
+        ///     The metadata structure.
+        /// </value>
+        public IMetadataStructureDefinitionObject MetadataStructure { get; set; }
+
+        /// <summary>
+        ///     Gets the attributes of the query.
+        ///     <p />
+        ///     Defaults to DSD
+        /// </summary>
+        public Attributes Attributes { get; set; }
+
+        /// <summary>
+        ///     Gets the measures of the query.
+        ///     <p />
+        ///     Defaults to ALL
+        /// </summary>
+        public Measures Measures { get; set; }
 
         /// <summary>
         ///     Gets a set of strings which represent the component ids that are being queried on

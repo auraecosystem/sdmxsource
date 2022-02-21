@@ -939,6 +939,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             _jsonGenerator.WriteStartObject();
 
+            WriteIdentifiableObject(hierarchy);
+
             WriteNameableObject(hierarchy);
 
             _jsonGenerator.WriteBooleanField("leveled", hierarchy.HasFormalLevels());

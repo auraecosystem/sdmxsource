@@ -1,5 +1,61 @@
 # Changelog
 
+## sdmxsource.net v8.9.1 (2022-02-03)
+
+### Details v8.9.1
+
+1. Metadata support in Datasets
+1. Initial SDMX-CSV v2.0.0 support for data and metadata
+1. Fix issue preventing writing hierarchical codelist ID in SDMX-JSON
+1. Improve Multi-dataset support in SDMX-JSON
+
+### Tickets v8.9.1
+
+The following new features added:
+
+- SDMXRI-1795: Data retriever metadata support (OECD,PULL_REQUEST)
+- SDMXRI-1806: SDMX-CSV 2.0.0 (meta)data writer
+
+The following bugs have been corrected:
+
+- SDMXRI-1816: SDMX-JSON: Hierarchy in Hierarchical Codelist (HCL) misses the ID (and links)
+- SDMXRI-1812: JSON v1.0 writer improperly writes structure section of multi-dataset data messages
+
+## sdmxsource.net v8.9.0 (2021-12-17)
+
+### Details v8.9.0
+
+1. Writer for SDMX-JSON Data 2.0.0 with metadata attributes
+
+### Tickets v8.9.0
+
+The following new features added:
+
+- SDMXRI-1779: SDMX-JSON writer 2.0 with metadata (OECD,PULL_REQUEST)
+
+## sdmxsource.net v8.8.0 (2021-11-05)
+
+### Details v8.8.0
+
+1. Test client functionality in MA WEB; return structure ref when the SDMX 3.0 constructor is used
+1. SDMX-CSV 2.0 data reader attribute verification
+1. SDMX 3.0 REST API, use of keyword in key parameter
+1. Fix structure-specific data messages that cannot be validated with the SDMX Converter
+1. Fix AfterPeriod and BeforePeriod in CCs that are wrongly converted to StartPeriod and EndPeriod
+
+### Tickets v8.8.0
+
+The following new features added:
+
+- SDMXRI-1564: integrate the Test Client inside the MA WEB (future-QTM)
+- SDMXRI-1745: Implement SDMX-CSV 2.0.0 data reader (OECD,PULL_REQUEST)
+- SDMXRI-1565: SDMX 3.0 REST WS implementation (future-QTM)
+
+The following bugs have been corrected:
+
+- SDMXRI-1732: Due to an inconsistent structure ID, structure-specific data messages cannot be validated with the SDMX Converter
+- SDMXRI-1687: AfterPeriod and BeforePeriod in CCs must not be converted to StartPeriod and EndPeriod
+
 ## sdmxsource.net v8.7.1 (2021-09-29)
 
 ### Details v8.7.1

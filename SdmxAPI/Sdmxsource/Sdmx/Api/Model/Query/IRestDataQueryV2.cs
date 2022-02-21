@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IRestDataQueryV2.cs" company="EUROSTAT">
 //   Date Created : 2021-09-07
 //   Copyright (c) 2012, 2021 by the European Union.
@@ -27,12 +27,13 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    
+
     /// <summary>
     /// This interface extends the <see cref="IRestDataQuery"/> for the SDMX REST 2.0 Data Query.
     /// </summary>
@@ -52,5 +53,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// A collection of filters for the components
         /// </summary>
         IList<ComponentFilter> ComponentFilters { get; }
+
+        /// <summary>
+        /// The attributes
+        /// </summary>
+        Attributes Attributes { get; }
+
+        /// <summary>
+        /// The measures
+        /// </summary>
+        Measures Measures { get; }
     }
 }

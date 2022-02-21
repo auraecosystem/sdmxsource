@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// The _flush key required.
         /// </summary>
-        private bool _flushKeyRequired;
+        protected bool _flushKeyRequired;
 
         /// <summary>
         /// The _flush obs required.
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="annotations">
         /// The annotations.
         /// </param>
-        public void StartGroup(string groupId, params IAnnotation[] annotations)
+        public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.CheckClosed();
             this.FlushDatasetAttributes();
@@ -321,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="valueRen">
         /// The value.
         /// </param>
-        public void WriteGroupKeyValue(string id, string valueRen)
+        public virtual void WriteGroupKeyValue(string id, string valueRen)
         {
             this.CheckClosed();
             this.CurrentPosition = DataPosition.GroupKeyAttribute;

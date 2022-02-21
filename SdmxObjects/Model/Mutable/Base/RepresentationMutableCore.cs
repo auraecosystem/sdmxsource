@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         /// The minOccurs
         /// </summary>
-        private int _minOccurs;
+        private int _minOccurs = 1;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationMutableCore" /> class.

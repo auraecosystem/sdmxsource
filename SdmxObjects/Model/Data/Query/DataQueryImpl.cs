@@ -35,12 +35,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Extension;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -57,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///     The _data query detail.
         /// </summary>
-        private readonly DataQueryDetail _dataQueryDetail;
+        private DataQueryDetail _dataQueryDetail;
 
         /// <summary>
         ///     The _data query selection groups.
@@ -125,7 +127,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._applyContentConstraints = applyContentConstraints;
 
             this._lastUpdated = dataQuery.UpdatedAfter;
-            this._dataQueryDetail = dataQuery.QueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            SetDataQueryDetail(dataQuery.QueryDetail);
+
+            if (dataQuery is IRestDataQueryV2 dataQueryV2)
+            {
+                this.Attributes = dataQueryV2.Attributes ?? Attributes.GetFromEnum(AttributesEnumType.Dsd);
+                this.Measures = dataQueryV2.Measures ?? Measures.GetFromEnum(MeasuresEnumType.All);
+            }
 
             this.FirstNObservations = dataQuery.FirstNObservations;
             this.LastNObservations = dataQuery.LastNObsertations;
@@ -143,6 +151,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         public bool IncludeHistory { get; set; }
+
+        /// <summary>
+        /// Gets or sets, whether the metadata availability information is needed.
+        /// </summary>
+        public bool IsMetadataAvailabilityNeeded { get; set; }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -219,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.Dataflow = dataflow;
             this._lastUpdated = lastUpdated;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.SetDataQueryDetail(dataQueryDetail);
             this.DimensionAtObservation = dimensionAtObservation;
             this.FirstNObservations = firstNObs;
             this.LastNObservations = lastNObs;
@@ -255,7 +268,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.SetDataQueryDetail(dataQueryDetail);
+
             if (orderAsc)
             {
                 this.FirstNObservations = maxObs;
@@ -320,7 +334,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.SetDataQueryDetail(dataQueryDetail);
             this.FirstNObservations = firstNObs;
             this.LastNObservations = lastNObs;
             if (dataProviders != null)
@@ -388,7 +402,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.SetDataQueryDetail(dataQueryDetail);
+
             if (orderAsc)
             {
                 this.FirstNObservations = maxObs;
@@ -432,7 +447,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             DataQueryDetail dataQueryDetail)
         {
             this.DataStructure = dataStructure;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.SetDataQueryDetail(dataQueryDetail);
+
             this.Dataflow = dataflow;
             this.ValidateQuery();
         }
@@ -497,6 +513,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.RetrieveDataflow(this._dataQuery, this._retrievalManager);
 
             this.RetrieveDsd(this._retrievalManager);
+
+            this.RetrieveMsd(this._retrievalManager);
 
             RetrieveDataProviders(this._dataQuery, this._retrievalManager);
 
@@ -676,6 +694,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (this.DataStructure == null)
             {
                 throw new SdmxNoResultsException("DSD could not be found for query : " + this.Dataflow.DataStructureRef);
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the MSD.
+        /// </summary>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        private void RetrieveMsd(ISdmxObjectRetrievalManager retrievalManager)
+        {
+            if (this.DataStructure == null || !this.DataStructure.Annotations.Any())
+            {
+                return;
+            }
+
+            var msdAnnotation = this.DataStructure.Annotations.FirstOrDefault(x => x.Type.Equals("Metadata", StringComparison.OrdinalIgnoreCase));
+
+            if (msdAnnotation == null || string.IsNullOrEmpty(msdAnnotation.Title))
+            {
+                return;
+            }
+
+            MetadataStructure = retrievalManager.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
+
+            if (MetadataStructure == null)
+            {
+                throw new SdmxNoResultsException("MSD could not be found for query : " + this.Dataflow.DataStructureRef);
             }
         }
 
@@ -869,5 +913,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dt1">First dateTime.</param>
         /// <param name="dt2">Second dateTime.</param>
         private static DateTime? Min(DateTime? dt1, DateTime? dt2) => dt2 == null || dt1 < dt2 ? dt1 : dt2;
+
+        /// <summary>
+        /// Sets the dataQueryDetail along with the default values for Attributes and Measures
+        /// </summary>
+        private void SetDataQueryDetail(DataQueryDetail dataQueryDetail)
+        {
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+
+            if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.DataOnly))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.SeriesKeysOnly))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.NoData))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+            }
+        }
     }
 }

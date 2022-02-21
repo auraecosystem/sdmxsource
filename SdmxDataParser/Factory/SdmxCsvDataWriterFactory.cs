@@ -59,18 +59,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 
             if (dataFormat.SdmxDataFormat != null &&
                 dataFormat.SdmxDataFormat.BaseDataFormat != null &&
-                dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.Csv)
+                (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.Csv || 
+                 dataFormat.SdmxDataFormat.BaseDataFormat.EnumType == BaseDataFormatEnumType.CsvV20))
             {
-                var sdmxJsonDataFormat = dataFormat as SdmxCsvDataFormat;
-
-                return sdmxJsonDataFormat != null
-                    ? new CsvDataWriterEngine(
+                var sdmxCsvDataFormat = dataFormat as SdmxCsvDataFormat;
+                
+                if (sdmxCsvDataFormat.SdmxDataFormat.EnumType == DataEnumType.Csv)
+                {
+                    return sdmxCsvDataFormat != null
+                        ? new CsvDataWriterEngine(
                             outStream,
-                            sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager,
-                            sdmxJsonDataFormat.Options,
-                            sdmxJsonDataFormat.Translator
+                            sdmxCsvDataFormat.SdmxSuperObjectRetrievalManager,
+                            sdmxCsvDataFormat.Options,
+                            sdmxCsvDataFormat.Translator
                         )
-                    : null;
+                        : null;
+                }
+                else if (sdmxCsvDataFormat.SdmxDataFormat.EnumType == DataEnumType.CsvV20)
+                {
+                    return sdmxCsvDataFormat != null
+                        ? new CsvV20DataWriterEngine(
+                            outStream,
+                            sdmxCsvDataFormat.SdmxSuperObjectRetrievalManager,
+                            sdmxCsvDataFormat.Options,
+                            sdmxCsvDataFormat.Translator,
+                            sdmxCsvDataFormat.SdmxObjectRetrievalManager
+                        )
+                        : null;
+                }
             }
 
             return null;
