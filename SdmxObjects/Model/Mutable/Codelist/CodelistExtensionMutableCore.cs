@@ -25,6 +25,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -40,6 +41,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private IStructureReference _codelist;
         private ICodeSelectionMutableObject _codeSelection;
         private string _prefix;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistExtensionMutableCore"/> class,
+        /// from the corresponding structure type.
+        /// </summary>
+        public CodelistExtensionMutableCore()
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodelistExtension))
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CodelistExtensionMutableCore"/> class,

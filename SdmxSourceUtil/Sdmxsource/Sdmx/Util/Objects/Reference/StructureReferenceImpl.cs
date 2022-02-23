@@ -367,13 +367,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        ///     Gets the child reference.
+        ///     Gets or sets the child reference.
         /// </summary>
         public IIdentifiableRefObject ChildReference
         {
             get
             {
                 return this._childReference;
+            }
+            set
+            {
+                this._childReference = value;
             }
         }
 

@@ -168,6 +168,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
+        /// Parses a string to <see cref="TertiaryBool"/>
+        /// </summary>
+        /// <param name="value">The string to parse.</param>
+        /// <returns>The <see cref="TertiaryBool"/> value, or <c>null</c> if parsing not possible.</returns>
+        public static TertiaryBool ParseString(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return GetFromEnum(TertiaryBoolEnumType.Unset);
+            }
+            
+            if (bool.TryParse(value, out bool output))
+            {
+                return ParseBoolean(output);
+            }
+
+            return null;
+        }
+
+        /// <summary>
         ///     The is set.
         /// </summary>
         /// <returns>

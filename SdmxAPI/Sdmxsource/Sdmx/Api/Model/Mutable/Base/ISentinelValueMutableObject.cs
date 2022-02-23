@@ -53,5 +53,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// be reflected in the IdentifiableBean instance
         /// </summary>
         IList<ITextTypeWrapperMutableObject> Descriptions { get; set; }
+
+        /// <summary>
+        /// Adds a name, edits the current value if the locale already exists
+        /// </summary>
+        /// <param name="locale">The locale identification</param>
+        /// <param name="name">The name</param>
+        void AddName(string locale, string name);
+
+        /// <summary>
+        /// Adds a description, edits the current value if the locale already exists
+        /// </summary>
+        /// <param name="locale">The locale identification</param>
+        /// <param name="name">The description></param>
+        void AddDescription(string locale, string name);
     }
 }

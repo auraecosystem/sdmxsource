@@ -79,5 +79,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         /// <value> </value>
         Uri Uri { get; }
+
+        /// <summary>
+        ///     AnnotationURL is a URI - typically a URL - which points to an external resource which may contain or supplement
+	    ///     the annotation.These can be localised by indicating a language for the resource. If a language is not specified,
+        ///     the resource is assumed to not be localised. If a specific behavior is desired, an annotation type should be
+        ///     defined which specifies the use of this field more exactly.
+        ///     Introduced in SDMX 3.0.0
+        /// </summary>
+        /// <returns>
+        ///     The immutable list of AnnotationURL; else an empty list
+        /// </returns>
+        // TODO uncomment and implement
+        //IList<IAnnotationURL> Url();
+
+        /// <summary>
+        /// AnnotationValue holds a non-localised value for the annotation
+	    /// Introduced in SDMX 3.0.0
+        /// </summary>
+        // TODO uncomment and implement
+        //string Value { get; }
     }
 }

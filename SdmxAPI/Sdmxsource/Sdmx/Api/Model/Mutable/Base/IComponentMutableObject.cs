@@ -43,5 +43,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets or sets the representation.
         /// </summary>
         IRepresentationMutableObject Representation { get; set; }
+
+        /// <summary>
+        ///     Adds a concept role 
+        /// </summary>
+        /// <param name="conceptRef">The structure reference.</param>
+        void AddConceptRole(IStructureReference conceptRef);
     }
 }

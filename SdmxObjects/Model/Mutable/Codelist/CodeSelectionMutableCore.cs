@@ -40,6 +40,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         private bool _isInclusive;
 
         /// <summary>
+        /// Defualt constructor for <see cref="CodeSelectionMutableCore"/> class.
+        /// </summary>
+        public CodeSelectionMutableCore()
+        {
+        }
+
+        /// <summary>
         /// Initalizes a new instance of the <see cref="CodeSelectionMutableCore"/> class,
         /// from an immutable object.
         /// </summary>
