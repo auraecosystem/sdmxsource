@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     public abstract class IdentifiableParsingEngine : AnnotableParsingEngine
     {
@@ -37,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             ParseXmlAttribute(reader, obj);
 
-            consumerMap.Add("Link", (bean1, reader1)=> { }); // TODO parse link, SDMXCommon.xsd line 274
+            consumerMap.Put("Link", (bean1, reader1)=> { }); // TODO parse link, SDMXCommon.xsd line 274
 
             ParseAnnotableNext(reader, obj, consumerMap);
         }
@@ -48,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             {
                 throw new SdmxSemmanticException("Id already set");
             }
-            identifiableMutableObject.Id = reader.GetAttribute(null, "id");
+            identifiableMutableObject.Id = reader.GetAttribute("id");
         }
     }
 }

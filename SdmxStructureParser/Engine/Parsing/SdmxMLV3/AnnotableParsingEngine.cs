@@ -30,17 +30,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using System.Xml;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     public abstract class AnnotableParsingEngine : CommonParsingEngine
     {
         public void ParseAnnotableNext<T>(XmlReader reader, T obj, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
             where T : IAnnotableMutableObject
         {
-            consumerMap.Add("Annotation", (l, r) =>
+            consumerMap.Put("Annotation", (l, r) =>
             {
                 IAnnotationMutableObject current = new AnnotationMutableCore();
                 l.AddAnnotation(current);
-                current.Id = r.GetAttribute(null, "id");
+                current.Id = r.GetAttribute("id");
                 ParseNext(r, current, ParseAnnotation);
             });
 
@@ -52,17 +53,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             switch (reader.LocalName)
             {
                 case "AnnotationTitle":
-                    current.Title = reader.ReadElementContentAsString();
+                    current.Title = ParseValue(reader);
                     break;
                 case "AnnotationType":
-                    current.Type = reader.ReadElementContentAsString();
+                    current.Type = ParseValue(reader);
                     break;
                 case "AnnotationValue":
                     // TODO impl current.SetValue(reader.ElementText);
                     break;
                 case "AnnotationURL":
                     // TODO impl current.AddURL(lang, text);
-                    current.Uri = new Uri(reader.ReadElementContentAsString());
+                    current.Uri = new Uri(ParseValue(reader));
                     break;
                 case "AnnotationText":
                     ParseTextType(reader, current.AddText);

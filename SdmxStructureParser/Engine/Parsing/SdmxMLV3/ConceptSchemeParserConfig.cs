@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
+    using Org.Sdmxsource.Util.Extensions;
     using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
 
     internal class ConceptSchemeParserConfig : IItemSchemeParserConfig<IConceptSchemeMutableObject, IConceptMutableObject>
@@ -73,9 +74,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<IConceptMutableObject>> GetItemExtraTagMap()
         {
             Dictionary<string, XmlParsingConsumer<IConceptMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<IConceptMutableObject>>();
-            consumerMap.Add("Parent", (b, r) => b.ParentConcept = r.ReadElementContentAsString());
-            consumerMap.Add("CoreRepresentation", (b, r) => b.CoreRepresentation = this._representationParser(r, r.LocalName));
-            consumerMap.Add("ISOConceptReference", this._consumer);
+            consumerMap.Put("Parent", (b, r) => b.ParentConcept = ParseValue(r));
+            consumerMap.Put("CoreRepresentation", (b, r) => b.CoreRepresentation = this._representationParser(r, r.LocalName));
+            consumerMap.Put("ISOConceptReference", this._consumer);
             return consumerMap;
         }
     }

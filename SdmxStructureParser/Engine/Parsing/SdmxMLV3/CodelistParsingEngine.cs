@@ -47,9 +47,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             ParseStringAttributeValue(reader, "prefix").IfNotNull(v => codelistExtensionMutableObject.Prefix = v);
             Dictionary<string, XmlParsingConsumer<ICodelistExtensionMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<ICodelistExtensionMutableObject>>();
-            consumerMap.Add("Codelist", (b, r) => b.Codelist = ParseURN(r));
-            consumerMap.Add("InclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, true));
-            consumerMap.Add("ExclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, false));
+            consumerMap.Put("Codelist", (b, r) => b.Codelist = ParseURN(r));
+            consumerMap.Put("InclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, true));
+            consumerMap.Put("ExclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, false));
             ParseNext(reader, codelistExtensionMutableObject, consumerMap);
         }
 
@@ -60,11 +60,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             selection.IsInclusive = isInclusive;
             Dictionary<string, XmlParsingConsumer<ICodeSelectionMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<ICodeSelectionMutableObject>>();
-            consumerMap.Add("MemberValue", (b, r) => {
+            consumerMap.Put("MemberValue", (b, r) => {
                 IMemberValueMutableObject ImutableObject = new MemberValueMutableCore();
                 b.MemberValues.Add(ImutableObject);
                 ParseCascadeSelectionAttributeValue(r, "cascadeValues").IfNotNull(v => ImutableObject.Cascade = v.Value);
-                ImutableObject.Value = r.ReadElementContentAsString();
+                ImutableObject.Value = ParseValue(r);
             });
             ParseNext(reader, selection, consumerMap);
         }

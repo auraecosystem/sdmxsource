@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     public class ConceptSchemeParsingEngine : ItemSchemeParsingEngine<IConceptSchemeMutableObject, IConceptMutableObject>, IMaintainableArtefactParsingEngine
     {
@@ -41,10 +42,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             StructureReferenceImpl s = new StructureReferenceImpl();
             Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>> consumerMap = new Dictionary<string, XmlParsingConsumer<StructureReferenceImpl>>();
-            consumerMap.Add("ConceptAgency", (b, r) => b.AgencyId = r.ReadElementContentAsString());
-            consumerMap.Add("ConceptSchemeID", (b, r) => b.MaintainableId = r.ReadElementContentAsString());
-            consumerMap.Add("ConceptID", (b, r) => {
-                IdentifiableRefObjetcImpl identifiableRefObj = new IdentifiableRefObjetcImpl(b, r.ReadElementContentAsString(),
+            consumerMap.Put("ConceptAgency", (b, r) => b.AgencyId = ParseValue(r));
+            consumerMap.Put("ConceptSchemeID", (b, r) => b.MaintainableId = ParseValue(r));
+            consumerMap.Put("ConceptID", (b, r) => {
+                IdentifiableRefObjetcImpl identifiableRefObj = new IdentifiableRefObjetcImpl(b, ParseValue(r),
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept));
                 b.ChildReference = identifiableRefObj;
             });

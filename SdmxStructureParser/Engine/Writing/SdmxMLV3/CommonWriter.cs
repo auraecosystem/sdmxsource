@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         {
             if (value != null && value != TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset)) 
             {
-                writer.WriteAttributeString(localName, value.IsTrue.ToString());
+                writer.WriteAttributeString(localName, value.IsTrue.ToString().ToLower());
             }
         }
     }

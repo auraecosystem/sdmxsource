@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Util.Extensions;
     using static Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3.CommonParsingEngine;
 
     internal class CodelistParserConfig : IItemSchemeParserConfig<ICodelistMutableObject, ICodeMutableObject>
@@ -61,14 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> GetSchemeExtraTagMap()
         {
             Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ICodelistMutableObject>>();
-            consumerMap.Add("CodelistExtension", this._consumer);
+            consumerMap.Put("CodelistExtension", this._consumer);
             return consumerMap;
         }
 
         public Dictionary<string, XmlParsingConsumer<ICodeMutableObject>> GetItemExtraTagMap()
         {
             Dictionary<string, XmlParsingConsumer<ICodeMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ICodeMutableObject>>();
-            consumerMap.Add("Parent", (b, r) => b.ParentCode = r.ReadElementContentAsString());
+            consumerMap.Put("Parent", (b, r) => b.ParentCode = ParseValue(r));
             return consumerMap;
         }
     }

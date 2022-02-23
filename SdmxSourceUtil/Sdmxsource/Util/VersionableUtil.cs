@@ -37,6 +37,10 @@ namespace Org.Sdmxsource.Util
     /// </summary>
     public static class VersionableUtil
     {
+        //semantic version taken from https://sdmx.org/wp-content/uploads/SDMX_3-0-0_SECTION_6_FINAL-1_0.pdf "ANNEX Semantic Versioning" section. Also is the same at https://semver.org/
+        //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
+        private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
+
         /// <summary>
         ///     The version regex matching.
         /// </summary>
@@ -198,7 +202,7 @@ namespace Org.Sdmxsource.Util
 
             if (!_versionRegex.IsMatch(version) && !_semanticVersionRegex.IsMatch(version))
             {
-                throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
+                return;
             }
         }
 
@@ -229,6 +233,11 @@ namespace Org.Sdmxsource.Util
             }
 
             if (_versionRegex.IsMatch(version) || _semanticVersionRegex.IsMatch(version))
+            {
+                return true;
+            }
+
+            if (_semanticVersionRegex.IsMatch(version))
             {
                 return true;
             }

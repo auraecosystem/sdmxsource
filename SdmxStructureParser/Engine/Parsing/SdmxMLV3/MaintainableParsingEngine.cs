@@ -38,7 +38,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     {
         public IMutableObjects Parse(XmlReader reader)
         {
-
             IMaintainableParserConfig<T> config = GetMaintainableParserConfig();
             return ParseMaintainable(reader, config.GetMaintainableTag(), config.BuildMaintainableArtefact, config.GetMaintainableTagMap());
         }
@@ -72,35 +71,38 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected virtual void ParseXmlAttribute(XmlReader reader, IMaintainableMutableObject current)
         {
-            for (int i = 0; i < reader.AttributeCount; i++)
+            if (reader.HasAttributes)
             {
-                reader.MoveToAttribute(i);
-                string localPart = reader.LocalName;
-                string value = reader.GetAttribute(i);
-                switch (localPart)
+                while (reader.MoveToNextAttribute())
                 {
-                    case "agencyID":
-                        current.AgencyId = value;
-                        break;
-                    case "version":
-                        current.Version = value;
-                        break;
-                    case "isExternalReference":
-                        current.ExternalReference = TertiaryBool.ParseString(value);
-                        break;
-                    case "serviceURL":
-                        current.ServiceURL = new Uri(value);
-                        break;
-                    case "structureURL":
-                        current.StructureURL = new Uri(value);
-                        break;
-                    case "validFrom":
-                        current.StartDate = DateUtil.FormatDate(value);
-                        break;
-                    case "validTo":
-                        current.EndDate = DateUtil.FormatDate(value, false);
-                        break;
+                    string name = reader.LocalName;
+                    string value = reader.Value;
+                    switch (name)
+                    {
+                        case "agencyID":
+                            current.AgencyId = value;
+                            break;
+                        case "version":
+                            current.Version = value;
+                            break;
+                        case "isExternalReference":
+                            current.ExternalReference = TertiaryBool.ParseString(value);
+                            break;
+                        case "serviceURL":
+                            current.ServiceURL = new Uri(value);
+                            break;
+                        case "structureURL":
+                            current.StructureURL = new Uri(value);
+                            break;
+                        case "validFrom":
+                            current.StartDate = DateUtil.FormatDate(value);
+                            break;
+                        case "validTo":
+                            current.EndDate = DateUtil.FormatDate(value, false);
+                            break;
+                    }
                 }
+                reader.MoveToElement();
             }
         }
     }

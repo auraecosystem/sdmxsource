@@ -70,7 +70,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<IMemberValueMutableObject> MemberValues => 
-            new ReadOnlyCollection<IMemberValueMutableObject>(this._memberValues);
+        public IList<IMemberValueMutableObject> MemberValues => this._memberValues;
     }
 }

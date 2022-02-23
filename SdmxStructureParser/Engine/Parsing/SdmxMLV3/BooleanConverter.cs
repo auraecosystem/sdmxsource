@@ -33,30 +33,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     public class BooleanConverter
     {
         /// <summary>
-        /// Convert an Sdmx ML v3.0 boolean value to nullable <see cref="bool"/>
-        /// </summary>
-        /// <param name="xmlBoolean">The xml boolean value to convert.</param>
-        /// <returns><c>true</c> or <c>false</c> if the convertion succeeds, <c>null</c> otherwise.</returns>
-        public static bool? ToBoolean(string xmlBoolean)
-        {
-            if (string.IsNullOrEmpty(xmlBoolean))
-            {
-                throw new ArgumentNullException(nameof(xmlBoolean));
-            }
-            switch (xmlBoolean.Trim())
-            {
-                case "1":
-                case "true":
-                    return true;
-                case "0":
-                case "false":
-                    return false;
-            }
-
-            return null;
-        }
-
-        /// <summary>
         /// Validates an xml value for boolean.
         /// </summary>
         /// <param name="xmlBoolean">The xml value to validate.</param>

@@ -46,14 +46,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         public static IDictionary<string, XmlParsingConsumer<T>> BuildConsumerMap<T>()
         {
-            // TODO kdafno: replace with an implementation that iterates in the order the items are inserted
-            // LinkedHashMap in java
             return new Dictionary<string, XmlParsingConsumer<T>>();
+        }
+
+        /// <summary>
+        /// Get the string value of an element.
+        /// Is meant to be used instead of <see cref="XmlReader.ReadElementContentAsString()"/>
+        /// </summary>
+        /// <param name="reader">The xml reader.</param>
+        /// <returns></returns>
+        internal static string ParseValue(XmlReader reader)
+        {
+            string value = null;
+            while (reader.Read())
+            {
+                if (reader.NodeType == XmlNodeType.Text)
+                {
+                    value = reader.Value;
+                    break;
+                }
+            }
+            return value;
         }
 
         protected IStructureReference ParseURN(XmlReader reader)
         {
-            return new StructureReferenceImpl(reader.ReadElementContentAsString());
+            string value = ParseValue(reader);
+            return new StructureReferenceImpl(value);
         }
 
         protected void ParseTextType(XmlReader reader, Action<string, string> consumer)
@@ -63,9 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             {
                 lang = "en";
             }
-
-            string value = reader.ReadElementContentAsString();
-
+            string value = ParseValue(reader);
             consumer.Invoke(lang, value);
         }
 
@@ -98,6 +115,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         protected void ParseNext<T>(XmlReader reader, T obj, XmlParsingFunction<T> startFunction, XmlParsingFunction<T> endFunction)
             where T : IMutableObject
         {
+            // This is in case of an element without separate end tag (like <str:TextFormat textType="ObservationalTimePeriod" />)
+            if (reader.IsEmptyElement)
+            {
+                return;
+            }
             while (reader.Read())
             {
                 switch (reader.NodeType)
@@ -131,14 +153,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             ParseNext(reader, bean, startFunction, (bean1, reader1) => !reader1.LocalName.Equals(endElement));
         }
 
-        protected int? ParseIntAttributeValue(XmlReader reader, string attributeName)
-        {
-            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, int.Parse);
-        }
-
         protected T ParseAttributeValue<T>(XmlReader reader, string attributeName, Predicate<string> attributeValidator, Func<string, T> valueConverter)
         {
-            string value = reader.GetAttribute(null, attributeName);
+            string value = reader.GetAttribute(attributeName);
             if (value != null && attributeValidator.Invoke(value))
             {
                 return valueConverter.Invoke(value);
@@ -210,9 +227,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return ParseAttributeValue(reader, attributeName,v =>  ObjectUtil.ValidString(v), s => s);
         }
 
+        protected int? ParseIntAttributeValue(XmlReader reader, string attributeName)
+        {
+            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, v => v.ParseToNullableStruct(int.Parse));
+        }
+
         protected long? ParsePositiveIntegerAttributeValue(XmlReader reader, string attributeName)
         {
-            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, long.Parse);
+            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidInt, v => v.ParseToNullableStruct(long.Parse));
+        }
+
+        protected decimal? ParseDecimalAttributeValue(XmlReader reader, string attributeName)
+        {
+            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidDecimal, v => v.ParseToNullableStruct(decimal.Parse));
         }
 
         protected ISdmxDate ParseStandardTimePeriodTypeAttributeValue(XmlReader reader, string attributeName)
@@ -221,19 +248,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), v => new SdmxDateCore(v));
         }
 
-        protected decimal? ParseDecimalAttributeValue(XmlReader reader, string attributeName)
-        {
-            return ParseAttributeValue(reader, attributeName, ObjectUtil.ValidDecimal, decimal.Parse);
-        }
-
         protected TertiaryBool ParseTertiaryBooleanAttributeValue(XmlReader reader, string attributeName)
         {
-            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(BooleanConverter.ToBoolean(b)));
+            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, b => TertiaryBool.ParseBoolean(XmlConvert.ToBoolean(b)));
         }
 
         protected bool? ParseBooleanAttributeValue(XmlReader reader, string attributeName)
         {
-            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, BooleanConverter.ToBoolean);
+            return ParseAttributeValue(reader, attributeName, BooleanConverter.IsBoolean, XmlConvert.ToBoolean);
         }
 
         protected TextType ParseDataTypeAttributeValue(XmlReader reader, string attributeName)
@@ -245,6 +267,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             return ParseAttributeValue(reader, attributeName, v => ObjectUtil.ValidString(v), TextTypeBuilderv3.BuildCascadeSelection);
         }
+
         private bool ParseSentinel(ITextFormatMutableObject mutableObj, XmlReader reader)
         {
             if (reader.LocalName.Equals("SentinelValue"))
@@ -253,8 +276,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                 mutableObj.SentinelValues.Add(sentinel);
                 ParseStringAttributeValue(reader, "value").IfNotNull(v => sentinel.Value = v);
                 Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>> consumerMap = new Dictionary<string, XmlParsingConsumer<ISentinelValueMutableObject>>();
-                consumerMap.Add("Name", (obj, r) => ParseTextType(r, obj.AddName));
-                consumerMap.Add("Description", (obj, r) => ParseTextType(r, obj.AddDescription));
+                consumerMap.Put("Name", (obj, r) => ParseTextType(r, obj.AddName));
+                consumerMap.Put("Description", (obj, r) => ParseTextType(r, obj.AddDescription));
                 ParseNext(reader, sentinel, consumerMap);
             }
 

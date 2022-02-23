@@ -222,5 +222,25 @@ namespace Org.Sdmxsource.Util.Extensions
 
             return list.Any(x => Equals(item, x));
         }
+
+        /// <summary>
+        /// Adds or updates an item in a dictionary.
+        /// </summary>
+        /// <typeparam name="T">The key type</typeparam>
+        /// <typeparam name="V">The value type</typeparam>
+        /// <param name="dict">The dictionary</param>
+        /// <param name="key">the key</param>
+        /// <param name="value">The value</param>
+        public static void Put<T,V>(this Dictionary<T,V> dict, T key, V value)
+        {
+            if (dict.ContainsKey(key))
+            {
+                dict[key] = value;
+            }
+            else
+            {
+                dict.Add(key, value);
+            }
+        }
     }
 }
