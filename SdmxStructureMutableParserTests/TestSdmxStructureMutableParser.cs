@@ -41,7 +41,6 @@ namespace SdmxStructureMutableParserTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -532,6 +531,22 @@ namespace SdmxStructureMutableParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
         }
 
+
+        [TestCase("tests/v30/datastructure-3.0.xml")]
+        public void TestParsingParsingAStructureWithSentinelValues(string fileName)
+        {
+            var sdmxObjects = new FileInfo(fileName).GetSdmxObjects(new StructureParsingManager(SdmxSchemaEnumType.Null));
+                        
+            var dsd = sdmxObjects.DataStructures.First();
+            var component = dsd.GetAttribute("OBS_PRE_BREAK");
+            Assert.IsNotNull(component.Representation.TextFormat.SentinelValues);
+            Assert.IsNotNull(component.Representation.TextFormat.SentinelValues.FirstOrDefault());
+            Assert.AreEqual(component.Representation.TextFormat.SentinelValues.FirstOrDefault().Value, "-1");
+            Assert.IsNotNull(component.Representation.TextFormat.SentinelValues.FirstOrDefault().Names);
+            Assert.IsNotNull(component.Representation.TextFormat.SentinelValues.FirstOrDefault().Names.FirstOrDefault());
+            Assert.AreEqual(component.Representation.TextFormat.SentinelValues.FirstOrDefault().Names.FirstOrDefault().Value, "Non applicable value");
+
+        }
         #endregion
     }
 }

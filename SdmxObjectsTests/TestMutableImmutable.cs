@@ -170,6 +170,34 @@ namespace SdmxObjectsTests
             Assert.AreEqual(immutable.GetAttribute(unit.Id).MaxOccurs, UnboundedOccurenceObjectCore.Instance);
         }
 
+        [Test]
+        public void TestSentinelValues()
+        {
+            IDataStructureMutableObject dsd = BuildTestDataStructureMutableBean();
+
+            dsd.MetadataStructure = new StructureReferenceImpl("EXAMPLE", "TEST_MSD", "1.0.0", SdmxStructureEnumType.Msd);
+            dsd.AttributeList = new AttributeListMutableCore();
+            IAttributeMutableObject unit = new AttributeMutableCore();
+            unit.Id = "UNIT";
+            unit.AttachmentLevel = AttributeAttachmentLevel.DataSet;
+            unit.ConceptRef = new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "UNIT");
+            IRepresentationMutableObject representationMutableBean = new RepresentationMutableCore();
+            representationMutableBean.MaxOccurs = UnboundedOccurenceObjectCore.Instance;
+            ITextFormatMutableObject textFormat = new TextFormatMutableCore();
+            textFormat.TextType = TextType.GetFromEnum(TextEnumType.Xhtml);
+            ISentinelValueMutableObject value = new SentinelValueMutableCore();
+            value.Value = "-100";
+            value.Names = new List<ITextTypeWrapperMutableObject>();
+            value.Names.Add(new TextTypeWrapperMutableCore("en", "Not applicable"));
+            textFormat.SentinelValues.Add(value);
+            representationMutableBean.TextFormat = textFormat;
+            unit.Representation = representationMutableBean;
+            dsd.AddAttribute(unit);
+            
+            IDataStructureObject immutable = dsd.ImmutableInstance;
+            Assert.AreEqual(immutable.GetAttribute(unit.Id).Representation.TextFormat.SentinelValues.First().Value, textFormat.SentinelValues.First().Value);
+        }
+
         private static IList<IMaintainableObject> GetSdmxObjects()
         {
             IStructureParsingManager parsingManager = new StructureParsingManager();
