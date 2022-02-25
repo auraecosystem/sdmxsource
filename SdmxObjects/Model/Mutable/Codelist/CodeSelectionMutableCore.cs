@@ -40,6 +40,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         private bool _isInclusive;
 
         /// <summary>
+        /// Defualt constructor for <see cref="CodeSelectionMutableCore"/> class.
+        /// </summary>
+        public CodeSelectionMutableCore()
+        {
+        }
+
+        /// <summary>
         /// Initalizes a new instance of the <see cref="CodeSelectionMutableCore"/> class,
         /// from an immutable object.
         /// </summary>
@@ -63,7 +70,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<IMemberValueMutableObject> MemberValues => 
-            new ReadOnlyCollection<IMemberValueMutableObject>(this._memberValues);
+        public IList<IMemberValueMutableObject> MemberValues => this._memberValues;
     }
 }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="NullCheckExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-03-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -48,6 +48,47 @@ namespace Org.Sdmxsource.Util.Extensions
             }
 
             return parameterToCheck;
+        }
+
+        /// <summary>
+        /// Invokes <paramref name="action"/> if <paramref name="value"/> is not null.
+        /// Else does nothing.
+        /// </summary>
+        /// <typeparam name="T">The value type could be class, type, or struct.</typeparam>
+        /// <param name="value">The value to check and/or use.</param>
+        /// <param name="action">The action to invoke.</param>
+        public static void IfNotNull<T>([ValidatedNotNull]this T value, Action<T> action)
+        {
+            if (value != null)
+            {
+                action.Invoke(value);
+            }
+        }
+        
+        /// <summary>
+        /// Parses a string to nullable struct type (i.e. int, long etc)
+        /// </summary>
+        /// <typeparam name="T">The struct type</typeparam>
+        /// <param name="value">the string to parse</param>
+        /// <param name="valueConverter">the function to parse with.</param>
+        /// <returns>The struct value or <c>null</c>.</returns>
+        public static T? ParseToNullableStruct<T>(this string value, Func<string, T> valueConverter)
+            where T : struct
+        {
+            if (value == null)
+            {
+                return null;
+            }
+            T? result;
+            try
+            {
+                result = valueConverter(value);
+            }
+            catch (FormatException)
+            {
+                return null;
+            }
+            return result;
         }
     }
 }

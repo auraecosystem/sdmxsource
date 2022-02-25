@@ -58,6 +58,109 @@ namespace SdmxStructureParserTests
             WriteStructures(readBeans, "registry.sdmx.org");
         }
 
+        [Test]
+        public void Read300samplefromgithub()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/ECB_EXR.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void Read300samplecodelistUnion()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Codelist/codelist - discriminated union.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.Codelists, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.Dataflows, Has.Count.EqualTo(2));
+            Assert.That(sdmxObjects.ConceptSchemes, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void Read300samplecodelistExtended()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Codelist/codelist - extended.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.Codelists, Has.Count.EqualTo(2));
+        }
+
+        [Test]
+        public void Read300sampleConcept()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Concept Scheme/conceptscheme.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.ConceptSchemes, Has.Count.EqualTo(1));
+            WriteStructures(sdmxObjects, "concept-write");
+        }
+
+        [Test]
+        public void ReadWrite300samplecodelistUnion()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Codelist/codelist - discriminated union.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.Codelists, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            Assert.That(sdmxObjects.Dataflows, Has.Count.EqualTo(2));
+            Assert.That(sdmxObjects.ConceptSchemes, Has.Count.EqualTo(1));
+            WriteStructures(sdmxObjects, "codelist-disc");
+        }
+
+        [Test]
+        public void ReadWrite300samplecodelistExtended()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Codelist/codelist - extended.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.Codelists, Has.Count.EqualTo(2));
+            WriteStructures(sdmxObjects, "codelist-extended");
+        }
+
+        [Test]
+        public void ReadWrite300sampleConcept()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/samples/Concept Scheme/conceptscheme.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.ConceptSchemes, Has.Count.EqualTo(1));
+            WriteStructures(sdmxObjects, "concept-scheme");
+        }
+
+        [Test]
+        public void Read300samplewithmultiplemeasures()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/datastructure-3.0.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            IDataStructureObject dsd = sdmxObjects.DataStructures.FirstOrDefault();
+            Assert.That(dsd, Is.Not.Null);
+            Assert.That(dsd.Measures, Has.Count.EqualTo(3));
+        }
+
+        /// <summary>
+        /// Tests that for sdmx 2.1 dsd, the primary measure will be put in the measures list
+        /// </summary>
+        [Test]
+        public void Read21samplewithPrimaryMeasure()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v21/DataStructure-IMF.BOP(1.4).xml", SdmxSchemaEnumType.VersionTwoPointOne);
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            IDataStructureObject dsd = sdmxObjects.DataStructures.FirstOrDefault();
+            Assert.That(dsd, Is.Not.Null);
+            Assert.That(dsd.PrimaryMeasure.ConceptRef.IdentifiableIds[0], Is.EqualTo("OBS_VALUE"));
+            Assert.That(dsd.Measures, Has.Count.EqualTo(1));
+            Assert.That(dsd.Measures.First().Id, Is.EqualTo("OBS_VALUE"));
+        }
+
+        [Test]
+        public void Readwrite300samplefromgithub()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/ECB_EXR.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            WriteStructures(sdmxObjects, "ECB_EXR-write");
+        }
+
+        [Test]
+        public void Readwrite300samplewithmultiplemeasures()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/datastructure-3.0.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.That(sdmxObjects.DataStructures, Has.Count.EqualTo(1));
+            IDataStructureObject dsd = sdmxObjects.DataStructures.FirstOrDefault();
+            Assert.That(dsd, Is.Not.Null);
+            Assert.That(dsd.Measures, Has.Count.EqualTo(3));
+            WriteStructures(sdmxObjects, "datastructure-write");
+        }
+
         private void WriteStructures(ISdmxObjects readObjects, string outputName)
         {
             if (!Directory.Exists(TEST_OUTPUT_FOLDER))

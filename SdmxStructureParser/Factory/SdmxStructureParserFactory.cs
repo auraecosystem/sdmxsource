@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
@@ -208,6 +209,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 return this.ProcessRegistryInterfaceDocument(dataLocation, registryMessage, schemaVersion.EnumType);
             }
 
+            if (schemaVersion == SdmxSchemaEnumType.VersionThree)
+            {
+                StructureDocumentParser structureDocumentParser = new StructureDocumentParser(dataLocation);
+                try
+                {
+                    return structureDocumentParser.Build();
+                }
+                catch (XmlException e)
+                {
+                    throw new SdmxException("Error while attempting to process SDMX-ML Structure file", e);
+                }
+            }
             try
             {
                 using (Stream inputStream = dataLocation.InputStream)

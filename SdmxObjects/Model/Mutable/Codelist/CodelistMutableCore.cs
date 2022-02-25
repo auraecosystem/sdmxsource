@@ -127,8 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistExtensionMutableObject> CodelistExtensions => 
-            new ReadOnlyCollection<ICodelistExtensionMutableObject>(this._codelistExtensions);
+        public IList<ICodelistExtensionMutableObject> CodelistExtensions => this._codelistExtensions;
 
         /// <summary>
         ///     Creates an item and adds it to the scheme

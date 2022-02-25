@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns></returns>
         public override string ToString()
         {
-            return string.Format("%d", this._maxOccurs);
+            return string.Format("{0:d}", this._maxOccurs);
         }
 
         /// <summary>

@@ -119,5 +119,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             tt.Value = name;
             this._descriptions.Add(tt);
         }
+
+        /// <inheritdoc/>
+        public void AddName(string locale, string name)
+        {
+            if (this._names == null)
+            {
+                this._names = new List<ITextTypeWrapperMutableObject>();
+            }
+            foreach (ITextTypeWrapperMutableObject currentTT in this._names)
+            {
+                if (currentTT.Locale.Equals(locale))
+                {
+                    currentTT.Value = name;
+                    return;
+                }
+            }
+            ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
+            tt.Locale = locale;
+            tt.Value = name;
+            this._names.Add(tt);
+        }
     }
 }

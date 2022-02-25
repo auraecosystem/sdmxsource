@@ -342,5 +342,62 @@ namespace Org.Sdmxsource.Util
         {
             return uri != null && !string.IsNullOrEmpty(uri.ToString());
         }
+
+        /// <summary>
+        /// A method to check if a string contains a valid BigDecimal
+	    /// Valid values include: "123.456", "+1234.456", "-1234.456", "-.456", or "-456"
+	    /// This was implemented to avoid having an additional dependency for trivial code.
+        /// </summary>
+        /// <param name="value">The string that possibly contains the number</param>
+        /// <returns><c>true</c> if the string has a Decimal value</returns>
+        public static bool ValidDecimal(string value)
+        {
+            if (!ValidString(value))
+            {
+                return false;
+            }
+            value = value.Trim();
+            bool decimalPosition = false;
+            for (int i = 0; i < value.Length; i++)
+            {
+                char c = value[i];
+
+                // allow decimal position only once
+                if (c == '.' && !decimalPosition)
+                {
+                    decimalPosition = true;
+                }
+                else if (((c < '0') || (c > '9')) && ((i > 0) || ((c != '-') && (c != '+'))))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// a method to check if a string contains a valid integer (not limit)
+	    /// valid values include "-2147483648", "0", "-0000000000000000000005", or "2147483647"
+	    /// this was implemented to avoid having an additional dependency for trivial code.
+        /// </summary>
+        /// <param name="value">the string that possibly contains the number</param>
+        /// <returns><c>true</c> if the number is an integer</returns>
+        public static bool ValidInt(string value)
+        {
+            if (!ValidString(value))
+            {
+                return false;
+            }
+            value = value.Trim();
+            for (int i = 0; i < value.Length; i++)
+            {
+                char c = value[i];
+                if (((c < '0') || (c > '9')) && ((i > 0) || ((c != '-') && (c != '+'))))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
 }
