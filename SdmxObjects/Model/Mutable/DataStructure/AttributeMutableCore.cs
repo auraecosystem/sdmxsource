@@ -124,6 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <inheritdoc/>
+        [Obsolete("It is replaced by IUsage.Usage which uses an Enum instead of magic strings")]
         public string AssignmentStatus
         {
             get
