@@ -161,6 +161,13 @@ namespace SdmxStructureParserTests
             WriteStructures(sdmxObjects, "datastructure-write");
         }
 
+        [Test]
+        public void TestXmlWithMultilangual()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/ECB_EXR.xml", SdmxSchemaEnumType.VersionThree);
+            Assert.True(sdmxObjects.DataStructures.First().GetAttribute("TITLE").Representation.TextFormat.Multilingual.IsTrue);
+        }
+
         private void WriteStructures(ISdmxObjects readObjects, string outputName)
         {
             if (!Directory.Exists(TEST_OUTPUT_FOLDER))
