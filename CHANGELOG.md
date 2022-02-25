@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.9.2 (2022-02-25)
+
+### Details v8.9.2
+
+1. SDMX-CSV v2 and SDMX-JSON 2.0.0 (SDMX 3.0.0) metadata in data fixes
+
+### Tickets v8.9.2
+
+The following new features added:
+
+- SDMXRI-1819: Referential metadata fixes (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.9.1 (2022-02-03)
 
 ### Details v8.9.1
