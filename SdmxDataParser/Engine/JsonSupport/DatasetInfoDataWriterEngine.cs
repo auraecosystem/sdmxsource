@@ -310,17 +310,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.SetCurrentMsd(msd);
         }
 
-        private void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject msd)
+        /// <summary>
+        /// Sets Msd related to current DSD
+        /// </summary>
+        /// <param name="msd"></param>
+        protected virtual void SetCurrentMsd([ValidatedNotNull] IMetadataStructureDefinitionObject msd)
         {
             this.CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
-
-            foreach (var reportStructure in msd.ReportStructures)
-            {
-                foreach (var metadataAttribute in reportStructure.MetadataAttributes)
-                {
-                    this.codesForComponentMap.Add(metadataAttribute.Id, new List<string>());
-                }
-            }
         }
 
         /// <summary>
