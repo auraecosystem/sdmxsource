@@ -68,11 +68,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteStartElement(_root, SdmxConstants.StructureNs300);
 
             WriteMaintainableAttributes(sdmxObject, writer);
-            WriteAttributes((T)sdmxObject, writer);
+            WriteAttributes(sdmxObject, writer);
 
             base.Write(sdmxObject, writer);
 
-            WriteElements((T)sdmxObject, writer);
+            WriteElements(sdmxObject, writer);
 
             writer.WriteEndElement();
         }

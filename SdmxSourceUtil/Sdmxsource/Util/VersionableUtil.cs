@@ -244,17 +244,12 @@ namespace Org.Sdmxsource.Util
                 return true;
             }
 
-            // wildcard
-            int wildCardPosition = version.IndexOf('+');
-            if (wildCardPosition > -1)
+            
+            if (_wildcardVersionRegex.IsMatch(version))
             {
-                if (_wildcardVersionRegex.IsMatch(version))
-                {
-                    return true;
-                }
-
-                return false;
+                return true;
             }
+
 
             if (_versionRegex.IsMatch(version))
             {
@@ -266,9 +261,7 @@ namespace Org.Sdmxsource.Util
                 return true;
             }
 
-            // legacy
-            Regex p = new Regex("([0-9])+(\\.([0-9])+)*");
-            return p.IsMatch(version);
+            return false;
         }
 
         public static bool IsFinalFlagValid(string version, bool isFinal)
