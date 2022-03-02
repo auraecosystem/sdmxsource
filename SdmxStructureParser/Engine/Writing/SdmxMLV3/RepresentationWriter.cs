@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                         TextTypeWriter.WriteText("Name", sentinel.Names, writer);
                         if (sentinel.Descriptions != null)
                         {
-                            TextTypeWriter.WriteText("Description", sentinel.Names, writer);
+                            TextTypeWriter.WriteText("Description", sentinel.Descriptions, writer);
                         }
                         writer.WriteEndElement();
                     }
