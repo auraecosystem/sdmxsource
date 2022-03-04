@@ -26,8 +26,10 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
@@ -39,7 +41,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util.Io;
 
 namespace SdmxObjectsTests
@@ -166,6 +171,66 @@ namespace SdmxObjectsTests
                 var structureWorkspace = manager.ParseStructures(readable);
                 return structureWorkspace.GetStructureObjects(true);
             }
+        }
+
+        public static IDataStructureMutableObject BuildTestDataStructureMutableBean(string version, bool isNotFinal)
+        {
+            IDataStructureMutableObject dsd = new DataStructureMutableCore();
+            // Mandatory information
+            // agency
+            dsd.AgencyId = "EXAMPLE";
+            // id
+            dsd.Id = "TEST_ID";
+            // version
+            dsd.Version = version;
+            dsd.FinalStructure = TertiaryBool.ParseBoolean(!isNotFinal);
+            // a name
+            dsd.AddName("en", "Mandatory name");
+            // a dimension
+            dsd.AddDimension(
+                new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "FREQ"),
+                new StructureReferenceImpl("EXAMPLE", "CL_FREQ", "1.0.0", SdmxStructureEnumType.CodeList)
+                );
+
+            return dsd;
+        }
+
+        public static void AddDimensionFor(IDataStructureMutableObject dsd,string id,bool multilingual)
+        {
+            var dimension = new DimensionMutableCore();
+            dimension.Id = id;
+            var representation = new RepresentationMutableCore();
+            representation.TextFormat = new TextFormatMutableCore();
+            representation.TextFormat.Multilingual = TertiaryBool.ParseBoolean(multilingual);
+            dimension.Representation = representation;
+            dimension.ConceptRef = new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "UNIT");
+            dsd.AddDimension(dimension);
+        }
+
+        public static void AddAttributeFor(IDataStructureMutableObject dsd, string id, bool multilingual)
+        {
+            var attribute = new AttributeMutableCore();
+            attribute.Id = id;
+            attribute.AttachmentLevel = AttributeAttachmentLevel.DataSet;
+            var representation = new RepresentationMutableCore();
+            representation.TextFormat = new TextFormatMutableCore();
+            representation.TextFormat.Multilingual = TertiaryBool.ParseBoolean(multilingual);
+            attribute.Representation = representation;
+            attribute.ConceptRef = new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "UNIT");
+            dsd.AddAttribute(attribute);
+        }
+    
+
+        public static void AddMeasureFor(IDataStructureMutableObject dsd, string id, bool multilingual)
+        {
+            var measure = new MeasureMutableCore();
+            measure.Id = id;
+            var representation = new RepresentationMutableCore();
+            representation.TextFormat = new TextFormatMutableCore();
+            representation.TextFormat.Multilingual = TertiaryBool.ParseBoolean(multilingual);
+            measure.Representation = representation;
+            measure.ConceptRef = new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "UNIT");
+            dsd.AddMeasure(measure);
         }
     }
 }

@@ -41,7 +41,11 @@ namespace Org.Sdmxsource.Util
         //note that json schema regex is different however https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L1837
         private static readonly Regex _semanticVersionRegex = new Regex("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$");
 
+        /// <summary>
+        ///     The version regex matching.
+        /// </summary>
         private static readonly Regex _versionRegex = new Regex("^([0-9])+(\\.([0-9])+)*$", RegexOptions.Compiled);
+
         /// <summary>
         ///     The version regex matching for wildcards.
         /// </summary>
@@ -166,7 +170,19 @@ namespace Org.Sdmxsource.Util
         /// </returns>
         public static bool ValidVersion(string version)
         {
-            return !string.IsNullOrEmpty(version) && (_versionRegex.IsMatch(version) || _semanticVersionRegex.IsMatch(version));
+            if (version == null || version.Length == 0)
+            {
+                return false;
+            }
+            try
+            {
+                VerifyVersion(version);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+            return true;
         }
 
         /// <summary>
@@ -195,10 +211,17 @@ namespace Org.Sdmxsource.Util
                 return;
             }
 
-            if (!_versionRegex.IsMatch(version) && !_semanticVersionRegex.IsMatch(version))
+            if (_versionRegex.IsMatch(version))
             {
                 return;
             }
+
+            if (_semanticVersionRegex.IsMatch(version))
+            {
+                return;
+            }
+
+            throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
         }
 
         /// <summary>
@@ -227,7 +250,8 @@ namespace Org.Sdmxsource.Util
                 return true;
             }
 
-            if (_versionRegex.IsMatch(version) || _semanticVersionRegex.IsMatch(version))
+
+            if (_versionRegex.IsMatch(version))
             {
                 return true;
             }
@@ -237,17 +261,15 @@ namespace Org.Sdmxsource.Util
                 return true;
             }
 
-            // legacy
-            Regex p = new Regex("([0-9])+(\\.([0-9])+)*");
-            return p.IsMatch(version);
+            return false;
         }
 
-        public static bool IsFinalFlagValid(string version,bool isFinal)
+        public static bool IsFinalFlagValid(string version, bool isFinal)
         {
-            //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final. 
+            //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final.
             //For consistency this applies also to legacy SDMX 2.1 versioning systems.
-            // || (!version.Contains("-") && !isFinal) maybe but we run into backwards compatibility issues
-            if ((version.Contains("-") && isFinal))
+            // || (!version.contains("-") && !isFinal) maybe but we run into backwards compatibility issues
+            if (version.Contains("-") && isFinal)
             {
                 return false;
             }

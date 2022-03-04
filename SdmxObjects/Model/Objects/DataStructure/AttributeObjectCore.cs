@@ -54,11 +54,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     public class AttributeObjectCore : ComponentCore, IAttributeObject
     {
         /// <summary>
-        ///     The assignment status.
-        /// </summary>
-        private readonly string _assignmentStatus;
-
-        /// <summary>
         ///     The attachment group.
         /// </summary>
         private readonly string _attachmentGroup;
@@ -91,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// The usage type
         /// </summary>
-        private readonly UsageType? _usage = UsageType.Optional;
+        private UsageType? _usage;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
@@ -119,26 +114,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this._attachmentLevel = attribute.AttachmentLevel;
                 this._usage = attribute.Usage;
-                this._assignmentStatus = attribute.AssignmentStatus;
-                if (this._usage == null)
-                {
-                    if (ObjectUtil.ValidString(this._assignmentStatus))
-                    {
-                        switch (this._assignmentStatus.ToUpper())
-                        {
-                            case "MANDATORY":
-                                this._usage = UsageType.Mandatory;
-                                break;
-                            case "CONDITIONAL":
-                                this._usage = UsageType.Optional;
-                                break;
-                        }
-                    }
-                    else
-                    {
-                        this._usage = UsageType.Optional;
-                    }
-                }
                 this._attachmentGroup = attribute.AttachmentGroup;
                 if (attribute.DimensionReferences != null)
                 {
@@ -229,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            this._assignmentStatus = attribute.assignmentStatus;
+            SetUsageTypeFromAssigmentStatus(attribute.assignmentStatus);
             if (attribute.ConceptRole != null)
             {
                 foreach (ConceptReferenceType conceptRef in attribute.ConceptRole)
@@ -364,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             this._attachmentLevel = attachmentLevel0;
-            this._assignmentStatus = attribute.assignmentStatus;
+            SetUsageTypeFromAssigmentStatus(attribute.assignmentStatus);
 
             this.BuildConceptRoles(attribute, conceptRoleBuilder);
 
@@ -459,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             this._attachmentLevel = attachmentLevel0;
-            this._assignmentStatus = attribute.assignmentStatus;
+            SetUsageTypeFromAssigmentStatus(attribute.assignmentStatus);
 
             try
             {
@@ -478,7 +453,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._assignmentStatus;
+                if (this._usage == UsageType.Mandatory)
+                {
+                    return "Mandatory";
+                }
+                else
+                {
+                    return "Conditional";
+                }
+            }
+        }
+
+        private void SetUsageTypeFromAssigmentStatus(string assignmentStatus)
+        {
+            switch (assignmentStatus)
+            {
+                case "Mandatory":
+                    this._usage = UsageType.Mandatory;
+                    break;
+                case "Conditional":
+                    this._usage = UsageType.Optional;
+                    break;
+                default:
+                    throw new SdmxSemmanticException("Illegal assignment status " + assignmentStatus + "'. Valid values are 'Conditional' and 'Mandatory'.");
             }
         }
 
@@ -537,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._assignmentStatus.Equals("Mandatory");
+                return Usage == UsageType.Mandatory;
             }
         }
 
@@ -599,14 +596,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._usage == null)
-                {
-                    if (Mandatory)
-                    {
-                        return UsageType.Mandatory;
-                    }
-                    // do nothing optional is the default
-                }
                 return this._usage;
             }
         }
@@ -632,11 +621,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 var that = (IAttributeObject)sdmxObject;
                 if (!ObjectUtil.Equivalent(this._attachmentLevel, that.AttachmentLevel))
-                {
-                    return false;
-                }
-
-                if (!ObjectUtil.Equivalent(this._assignmentStatus, that.AssignmentStatus))
                 {
                     return false;
                 }
@@ -730,12 +714,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (this._assignmentStatus == null && this._usage == null)
+            if (this._usage == null)
             {
-                throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredAttribute, 
-                    this.StructureType, 
-                    "assignmentStatus");
+                this._usage = UsageType.Optional;
             }
 
             // TODO: Check err messages

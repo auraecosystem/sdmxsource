@@ -27,10 +27,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The attribute mutable core.
@@ -47,11 +49,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         ///     The dimension reference.
         /// </summary>
         private IList<string> _dimensionReferences;
-
-        /// <summary>
-        ///     The assignment status.
-        /// </summary>
-        private string _assignmentStatus;
 
         /// <summary>
         ///     The attachment group.
@@ -106,7 +103,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
             this._attachmentLevel = objTarget.AttachmentLevel;
-            this._assignmentStatus = objTarget.AssignmentStatus;
             this._attachmentGroup = objTarget.AttachmentGroup;
             this._dimensionReferences = objTarget.DimensionReferences;
             this._primaryMeasureReference = objTarget.PrimaryMeasureReference;
@@ -127,19 +123,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._usage = objTarget.Usage;
         }
 
-        /// <summary>
-        ///     Gets or sets the assignment status.
-        /// </summary>
+        /// <inheritdoc/>
+        [Obsolete("It is replaced by IUsage.Usage which uses an Enum instead of magic strings")]
         public string AssignmentStatus
         {
             get
             {
-                return this._assignmentStatus;
+                if (this._usage == null)
+                {
+                    return null;
+                }
+                else if (this._usage == UsageType.Mandatory)
+                {
+                    return "Mandatory";
+                }
+                else
+                {
+                    return "Conditional";
+                }
             }
 
             set
             {
-                this._assignmentStatus = value;
+                if (ObjectUtil.ValidString(value))
+                {
+                    switch (value)
+                    {
+                        case "Mandatory":
+                            this._usage = UsageType.Mandatory;
+                            break;
+                        case "Conditional":
+                            this._usage = UsageType.Optional;
+                            break;
+                        default:
+                            throw new SdmxSemmanticException("Illegal assignment status " + value + "'. Valid values are 'Conditional' and 'Mandatory'.");
+                    }
+                }
+                else
+                {
+                    this._usage = UsageType.Optional;
+                }
             }
         }
 
