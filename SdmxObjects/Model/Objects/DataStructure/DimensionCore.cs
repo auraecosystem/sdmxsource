@@ -726,7 +726,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if(this.LocalRepresentation.TextFormat != null && this.LocalRepresentation.TextFormat.TextType != null)
+            if(this.LocalRepresentation != null && this.LocalRepresentation.TextFormat != null && this.LocalRepresentation.TextFormat.TextType != null)
             {
                 if(this.LocalRepresentation.TextFormat.TextType.ToEnumType() == TextEnumType.Xhtml)
                 {
