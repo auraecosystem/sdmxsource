@@ -1420,6 +1420,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     throw new SdmxSemmanticException("Two dimensions can not share the same dimension position : " + dimension.Position);
                 }
 
+                if(dimension.Representation != null && dimension.Representation.TextFormat != null)
+                {
+                    if (dimension.Representation.TextFormat.Multilingual == TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True))
+                    {
+                        throw new SdmxSemmanticException("Dimensions are not allowed to have Text Format with Multilingual set to true.");
+                    }
+                }
+
                 dimPos.Add(dimension.Position);
                 string conceptId = dimension.Id;
                 this.ValidateUniqueComponent(conceptIds, dimension);

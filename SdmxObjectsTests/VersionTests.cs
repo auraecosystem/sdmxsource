@@ -79,7 +79,7 @@ namespace SdmxObjectsTests
         [TestCase("2.4.0")]
         public void CreateObjectWithSemanticVersioning(string version)
         {
-            var mutableDsd = BuildTestDataStructureMutableBean(version,version.Contains("-"));
+            var mutableDsd = Utils.BuildTestDataStructureMutableBean(version,version.Contains("-"));
             var dsd = new DataStructureObjectCore(mutableDsd);
 
             Assert.That(dsd.Version, Is.EqualTo(version));
@@ -93,27 +93,7 @@ namespace SdmxObjectsTests
             Assert.That(structureReference.Version, Is.EqualTo(version));
         }
 
-        private IDataStructureMutableObject BuildTestDataStructureMutableBean(string version,bool isNotFinal)
-        {
-            IDataStructureMutableObject dsd = new DataStructureMutableCore();
-            // Mandatory information
-            // agency
-            dsd.AgencyId = "EXAMPLE";
-            // id
-            dsd.Id = "TEST_ID";
-            // version
-            dsd.Version = version;
-            dsd.FinalStructure = TertiaryBool.ParseBoolean(!isNotFinal);
-            // a name
-            dsd.AddName("en", "Mandatory name");
-            // a dimension
-            dsd.AddDimension(
-                new StructureReferenceImpl("EXAMPLE", "TEST_CONCEPT_SCHEME", "1.0.0", SdmxStructureEnumType.Concept, "FREQ"),
-                new StructureReferenceImpl("EXAMPLE", "CL_FREQ", "1.0.0", SdmxStructureEnumType.CodeList)
-                );
-
-            return dsd;
-        }
+        
 
 
         private static IList<IMaintainableObject> GetSdmxObjects()
