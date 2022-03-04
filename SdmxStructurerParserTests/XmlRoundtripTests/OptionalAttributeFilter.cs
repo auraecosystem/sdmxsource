@@ -38,26 +38,18 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
     /// </summary>
     public class OptionalAttributeFilter
     {
-        private readonly IEnumerable<OptionalXmlAttribute> _optionalAttributes;
+        /// <summary>
+        /// A delegate to request the <see cref="OptionalXmlAttribute"/>s for an element.
+        /// </summary>
+        private readonly Func<string, IEnumerable<OptionalXmlAttribute>> _getOptionalAttributesForType;
 
         /// <summary>
         /// Initializes a new instance of the class <see cref="OptionalAttributeFilter"/>
         /// </summary>
-        /// <param name="optionalAttributes">The optional attributes.</param>
-        public OptionalAttributeFilter(IEnumerable<OptionalXmlAttribute> optionalAttributes)
+        /// <param name="getOptionalAttributesForType">A delegate to request the <see cref="OptionalXmlAttribute"/>s for an element.</param>
+        public OptionalAttributeFilter(Func<string, IEnumerable<OptionalXmlAttribute>> getOptionalAttributesForType)
         {
-            _optionalAttributes = optionalAttributes;
-        }
-
-
-        /// <summary>
-        /// If no <see cref="OptionalXmlAttribute"/>s provided, no filtering should be applied.
-        /// </summary>
-        /// <param name="attribute"></param>
-        /// <returns></returns>
-        public bool NoFilter(XmlAttribute attribute)
-        {
-            return true;
+            _getOptionalAttributesForType = getOptionalAttributesForType;
         }
 
         /// <summary>
@@ -71,12 +63,19 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             {
                 throw new ArgumentNullException(nameof(attribute));
             }
-            if (_optionalAttributes is null)
+            if (_getOptionalAttributesForType is null)
             {
-                throw new ArgumentNullException("No list of optional attributes is provided.");
+                throw new ArgumentNullException($"No {nameof(XmlOptionalAttributesParser)} is provided.");
             }
 
-            if (_optionalAttributes.Any(p => IsMatch(attribute, p)))
+            // get optional attributes for this type
+            var optionalAttributes = _getOptionalAttributesForType.Invoke(attribute.OwnerElement.LocalName);
+            if (!optionalAttributes.Any())
+            {
+                return true;
+            }
+
+            if (optionalAttributes.Any(p => IsMatch(attribute, p)))
             {
                 return false;
             }

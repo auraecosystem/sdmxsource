@@ -25,31 +25,50 @@
 namespace SdmxStructureParserTests.XmlRoundtripTests
 {
     using System;
-    using System.Collections.Generic;
-    using System.Text;
 
+    /// <summary>
+    /// The class to represent an xml optional attribute
+    /// </summary>
     public class OptionalXmlAttribute
     {
         /// <summary>
         /// The xml attribute name
         /// </summary>
-        public string Name { get; set; }
+        public string Name { get; }
 
         /// <summary>
         /// The attribute default value (if any)
         /// </summary>
-        public string DefaultValue { get; set; }
+        public string DefaultValue { get; }
 
         /// <summary>
-        /// The name of the owner element
+        /// The owner element type
         /// </summary>
-        public string ParentElement { get; set; }
+        public XmlElementType OwnerElementType { get; }
 
         /// <summary>
         /// xml attributes are optional by default.
         /// Set this to <c>true</c> for the default cases
         /// and <c>false</c> when it is explicitly declared as optional.
         /// </summary>
-        public bool Implicit { get; set; }
+        public bool IsImplicit { get; }
+
+        public OptionalXmlAttribute(string name, string defaultValue, XmlElementType ownerElement, bool isImplicit)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                throw new ArgumentException($"'{nameof(name)}' cannot be null or empty.", nameof(name));
+            }
+
+            if (ownerElement is null)
+            {
+                throw new ArgumentNullException(nameof(ownerElement));
+            }
+
+            Name = name;
+            DefaultValue = defaultValue;
+            OwnerElementType = ownerElement;
+            IsImplicit = isImplicit;
+        }
     }
 }

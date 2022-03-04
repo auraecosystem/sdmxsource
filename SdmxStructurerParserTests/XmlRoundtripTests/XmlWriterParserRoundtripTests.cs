@@ -47,53 +47,13 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
     [TestFixture]
     public class XmlWriterParserRoundtripTests
     {
-        readonly string TEST_OUTPUT_FOLDER = "target/tests-output/3/xml";
+        readonly string TEST_OUTPUT_FOLDER = "target/tests-output/{0}/xml";
 
         private readonly IStructureParsingManager _structureParsingManager = new StructureParsingManager();
         private readonly IReadableDataLocationFactory _readableDataLocationFactory = new ReadableDataLocationFactory();
         private readonly IStructureWriterManager _structureWriterManager = new StructureWriterManager();
 
-        /// <summary>
-        /// Cache-like variable to store the optional attributes for each schema version.
-        /// This is to avoid parsing the XSDs multiple times for the same schema version.
-        /// </summary>
-        private readonly IDictionary<SdmxSchemaEnumType, IEnumerable<OptionalXmlAttribute>> _optionalAttributesDictionary
-            = new Dictionary<SdmxSchemaEnumType, IEnumerable<OptionalXmlAttribute>>();
-
-        /// <summary>
-        /// Get the optional attributes cache for a given schema version.
-        /// </summary>
-        /// <param name="sdmxSchema">The schema version.</param>
-        /// <returns>The collection of attributes or <c>null</c> if not set yet.</returns>
-        private IEnumerable<OptionalXmlAttribute> GetOptionalXmlAttributes(SdmxSchemaEnumType sdmxSchema)
-        {
-            if (_optionalAttributesDictionary.ContainsKey(sdmxSchema))
-            {
-                return _optionalAttributesDictionary[sdmxSchema];
-            }
-            else
-            {
-                _optionalAttributesDictionary.Add(sdmxSchema, null);
-                return _optionalAttributesDictionary[sdmxSchema];
-            }
-        }
-
-        /// <summary>
-        /// Set the optional attributes cache for a given schema version.
-        /// </summary>
-        /// <param name="sdmxSchema">The schema version.</param>
-        /// <param name="optionalXmlAttributes">The collection of attributes to set.</param>
-        private void SetOptionalXmlAttributes(SdmxSchemaEnumType sdmxSchema, IEnumerable<OptionalXmlAttribute> optionalXmlAttributes)
-        {
-            if (_optionalAttributesDictionary.ContainsKey(sdmxSchema))
-            {
-                _optionalAttributesDictionary[sdmxSchema] = optionalXmlAttributes;
-            }
-            else
-            {
-                _optionalAttributesDictionary.Add(sdmxSchema, optionalXmlAttributes);
-            }
-        }
+        private readonly SdmxXmlCompareFactory _xmlCompareFactory = new SdmxXmlCompareFactory();
 
         [Test]
         [TestCaseSource(typeof(StructureXmlSamples), nameof(StructureXmlSamples.GetV30samples), 
@@ -102,25 +62,22 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         {
             ISdmxObjects sdmxObjects = ReadStructures(filepath, sdmxSchemaVersion);
             string filename = Path.GetFileNameWithoutExtension(filepath);
-            string targetFilepath = WriteStructures(sdmxObjects, filename);
+            string targetFilepath = WriteStructures(sdmxObjects, filename, sdmxSchemaVersion);
 
-            var xsdSchemas = EmbeddedResourceHelper.GetAllXSDResourceStreams(sdmxSchemaVersion);
-            var testEngine = XmlCompareEngine.Builder.NewEngine()
-                .WithSchemas(xsdSchemas.ToArray())
-                .WithOptionalAttributesCache(()=> GetOptionalXmlAttributes(sdmxSchemaVersion), a => SetOptionalXmlAttributes(sdmxSchemaVersion, a))
-                .Build();
+            var testEngine = _xmlCompareFactory.GetEngine(sdmxSchemaVersion);
 
             Assert.True(testEngine.AreEqual(filepath, targetFilepath));
             Assert.True(testEngine.IsValid(filepath));
         }
 
-        private string WriteStructures(ISdmxObjects readObjects, string outputName)
+        private string WriteStructures(ISdmxObjects readObjects, string outputName, SdmxSchemaEnumType sdmxSchemaVersion)
         {
-            if (!Directory.Exists(TEST_OUTPUT_FOLDER))
+            string targetPath = string.Format(TEST_OUTPUT_FOLDER, sdmxSchemaVersion);
+            if (!Directory.Exists(targetPath))
             {
-                Directory.CreateDirectory(TEST_OUTPUT_FOLDER);
+                Directory.CreateDirectory(targetPath);
             }
-            string outputFile = Path.Combine(TEST_OUTPUT_FOLDER, $"{outputName}.xml");
+            string outputFile = Path.Combine(targetPath, $"{outputName}.xml");
             if (File.Exists(outputFile))
             {
                 File.Delete(outputFile);

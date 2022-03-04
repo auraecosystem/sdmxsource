@@ -77,6 +77,37 @@ namespace Org.Sdmxsource.XmlHelper
         }
 
         /// <summary>
+        /// Get the XSD file names (without the namespace) for a given schema version.
+        /// </summary>
+        /// <param name="sdmxSchema">The schema version.</param>
+        /// <returns>The collection of filenames.</returns>
+        public static IEnumerable<string> GetXSDResourceFilenames(SdmxSchemaEnumType sdmxSchema)
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+            string ns = GetNamespace(sdmxSchema);
+            return assembly.GetManifestResourceNames()
+                .Where(n => n.StartsWith(ns))
+                .Select(n => n.Replace($"{ns}.", string.Empty));
+        }
+
+        /// <summary>
+        /// Get a dictionary of the schema names (key) and streams (value).
+        /// </summary>
+        /// <param name="sdmxSchema">The sdmx schema version.</param>
+        /// <returns></returns>
+        public static Dictionary<string, Stream> GetXSDResourcesDictionary(SdmxSchemaEnumType sdmxSchema)
+        {
+            var results = new Dictionary<string, Stream>();
+
+            foreach (string fileName in GetXSDResourceFilenames(sdmxSchema))
+            {
+                results.Add(fileName, GetXSDResourceStream(fileName, sdmxSchema));
+            }
+
+            return results;
+        }
+
+        /// <summary>
         /// Retrieve the XDC file namespace according to schema version.
         /// </summary>
         /// <param name="sdmxSchema">The schema version to get the namespace for.</param>
@@ -88,6 +119,15 @@ namespace Org.Sdmxsource.XmlHelper
             {
                 case SdmxSchemaEnumType.VersionThree:
                     ns = "Org.xsd._3_0_0";
+                    break;
+                case SdmxSchemaEnumType.VersionTwoPointOne:
+                    ns = "Org.xsd._2_1";
+                    break;
+                case SdmxSchemaEnumType.VersionTwo:
+                    ns = "Org.xsd._2_0";
+                    break;
+                case SdmxSchemaEnumType.VersionOne:
+                    ns = "Org.csd._1_0";
                     break;
                 default:
                     throw new NotImplementedException();

@@ -24,18 +24,30 @@
 
 namespace SdmxStructureParserTests.XmlRoundtripTests
 {
-    using System;
-    using System.Collections;
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
-    /// An enumerator to return all the xml sample files for structures and SDMX v3.0
+    /// Has methods to return all the xml sample files for structures for different SDMX schema versions.
     /// </summary>
     public class StructureXmlSamples
     {
+        private static IEnumerable<object> ReturnFiles(string[] dirs, SdmxSchemaEnumType sdmxSchema, params string[] excludeFiles)
+        {
+            foreach (var dir in dirs)
+            {
+                foreach (var file in Directory.GetFiles(dir))
+                {
+                    if (!excludeFiles.Any(f => file.EndsWith(f)) && Path.GetExtension(file).Equals(".xml"))
+                    {
+                        yield return new object[] { file, sdmxSchema };
+                    }
+                }
+            }
+        }
+
         public static IEnumerable<object> GetV30samples(params string[] excludeFiles)
         {
             string[] dirs = new string[]
@@ -45,16 +57,16 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 "tests/v30/samples/Concept Scheme",
                 "tests/v30/samples/Codelist"
             };
-            foreach (var dir in dirs)
+            return ReturnFiles(dirs, SdmxSchemaEnumType.VersionThree, excludeFiles);
+        }
+
+        public static IEnumerable<object> GetV21samples(params string[] excludeFiles)
+        {
+            string[] dirs = new string[]
             {
-                foreach (var file in Directory.GetFiles(dir))
-                {
-                    if (!excludeFiles.Any(f => file.EndsWith(f)))
-                    {
-                        yield return new object[] { file, SdmxSchemaEnumType.VersionThree };
-                    }
-                }
-            }
+                "tests/v21/Structure/"
+            };
+            return ReturnFiles(dirs, SdmxSchemaEnumType.VersionTwoPointOne, excludeFiles);
         }
     }
 }

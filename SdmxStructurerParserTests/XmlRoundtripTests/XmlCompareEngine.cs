@@ -29,6 +29,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
     using System.IO;
     using System.Linq;
     using System.Xml;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.XmlUnit.Builder;
     using Org.XmlUnit.Diff;
     using Org.XmlUnit.Input;
@@ -36,13 +37,24 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
 
     /// <summary>
     /// Can compare two xml files for equility.
+    /// - Timestamps are compared using the <see cref="DateUtil.FormatDate(object)"/> method.
+    /// - Optional attributes from the schemas that appear in only one of the files are ignored.
+    /// - The order of structure elements is ignored.
+    /// - other minor differences are ignored.
     /// Can validate an xml file against xsd schema(s).
     /// </summary>
     public class XmlCompareEngine
     {
-        private Validator _schemaValidator;
+        private readonly Validator _schemaValidator;
 
         private readonly INodeMatcher _nodeMatcher;
+
+        private readonly IDictionary<string, Stream> _schemas;
+
+        /// <summary>
+        /// Parses the schemas and provides the optional attributes.
+        /// </summary>
+        private readonly XmlOptionalAttributesParser _optionalAttributesParser;
 
         /// <summary>
         /// The method to use for filtering out the attributes for comparison.
@@ -61,9 +73,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         /// </summary>
         public class Builder
         {
-            private Stream[] _xsdFiles;
-            private Func<IEnumerable<OptionalXmlAttribute>> _getOptionalAttributesCache;
-            private Action<IEnumerable<OptionalXmlAttribute>> _setOptionalAttributesCache;
+            IDictionary<string, Stream> _schemas;
 
             /// <summary>
             /// Start the built of a new engine.
@@ -73,31 +83,16 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             {
                 return new Builder();
             }
-            
+
             /// <summary>
             /// Add xsd schemas to use for the comparison and validation.
             /// </summary>
-            /// <param name="xsdFiles">The xsd files</param>
+            /// <param name="getFileStream">A delegate to get the file stream for a filename.</param>
+            /// <param name="fileNames">The xsd file names.</param>
             /// <returns></returns>
-            public Builder WithSchemas(params Stream[] xsdFiles)
+            public Builder WithSchemas(IDictionary<string, Stream> schemas)
             {
-                _xsdFiles = xsdFiles;
-                return this;
-            }
-
-            /// <summary>
-            /// Add a cache for optional attributes.
-            /// This will prevent from parsing again the same xsd(s) for a given sdmx schema version.
-            /// </summary>
-            /// <param name="getOptionalAttributesCache">A method as delegate to retrieve the optional atributes.</param>
-            /// <param name="setOptionalAttributesCache">An action as delegate to set the optional attributes.</param>
-            /// <returns></returns>
-            public Builder WithOptionalAttributesCache(
-                Func<IEnumerable<OptionalXmlAttribute>> getOptionalAttributesCache,
-                Action<IEnumerable<OptionalXmlAttribute>> setOptionalAttributesCache)
-            {
-                _getOptionalAttributesCache = getOptionalAttributesCache;
-                _setOptionalAttributesCache = setOptionalAttributesCache;
+                _schemas = schemas;
                 return this;
             }
 
@@ -107,37 +102,22 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             /// <returns></returns>
             public XmlCompareEngine Build()
             {
-                return new XmlCompareEngine(_xsdFiles,
-                    _getOptionalAttributesCache,
-                    _setOptionalAttributesCache);
+                return new XmlCompareEngine(_schemas);
             }
         }
 
-        private XmlCompareEngine(Stream[] xsdFiles,
-            Func<IEnumerable<OptionalXmlAttribute>> getOptionalAttributesCache,
-            Action<IEnumerable<OptionalXmlAttribute>> setOptionalAttributesCache)
+        private XmlCompareEngine(IDictionary<string, Stream> schemas)
         {
-            bool hasSchemas = xsdFiles != null && xsdFiles.Length > 0;
-            IEnumerable<OptionalXmlAttribute> optionalAttributes = null;
-
-            // get the optional attributes
-            if (getOptionalAttributesCache != null)
+            if (schemas != null && schemas.Any())
             {
-                optionalAttributes = getOptionalAttributesCache.Invoke()?.ToList();
+                _schemas = schemas;
+                _schemaValidator = Validator.ForLanguage(Languages.W3C_XML_SCHEMA_NS_URI);
+                _optionalAttributesParser = new XmlOptionalAttributesParser(_schemas);
+                _attributeFilter = new OptionalAttributeFilter(n => _optionalAttributesParser.GetAllOptionalAttributes()).ExcludeOptionalAttributes;
             }
-            // if not any parse and set them
-            if (optionalAttributes == null && hasSchemas)
+            else
             {
-                optionalAttributes = ParseOptionalXmlAttributes(xsdFiles);
-                if (setOptionalAttributesCache != null)
-                {
-                    setOptionalAttributesCache.Invoke(optionalAttributes);
-                }
-            }
-
-            if (hasSchemas)
-            {
-                BuildSchemaValidator(xsdFiles);
+                _attributeFilter = (a) => true;
             }
 
             // add standard evaluators
@@ -152,125 +132,6 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 .ThenUse(ElementSelectors.ByNameAndAllAttributes)
                 .Build(),
                 ElementSelectors.Default);
-
-            // create the filter to exclude optional attributes
-            var filter = new OptionalAttributeFilter(optionalAttributes);
-            if (optionalAttributes != null)
-            {
-                _attributeFilter = filter.ExcludeOptionalAttributes;
-            }
-            else
-            {
-                _attributeFilter = filter.NoFilter;
-            }
-        }
-
-        /// <summary>
-        /// Builds the validator that validates an xml against xsd(s) schema files.
-        /// </summary>
-        /// <param name="xsdSchemas">The xsd schema(s) the xml files are built on.</param>
-        private void BuildSchemaValidator(params Stream[] xsdSchemas)
-        {
-            if (xsdSchemas == null || xsdSchemas.Length == 0)
-            {
-                throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
-            }
-
-            _schemaValidator = Validator.ForLanguage(Languages.W3C_XML_SCHEMA_NS_URI);
-            _schemaValidator.SchemaSources = new StreamSource [xsdSchemas.Length];
-            for (int i = 0; i < xsdSchemas.Length; i++)
-            {
-                var xsdStream = xsdSchemas.ElementAt(i);
-                xsdStream.Position = 0;
-                var xsdSource = new StreamSource(xsdStream);
-                _schemaValidator.SchemaSources.SetValue(xsdSource, i);
-            }
-        }
-
-        /// <summary>
-        /// Parses xsd file(s) to find optional attributes.
-        /// </summary>
-        /// <param name="xsdSchemas">The xsd file(s) to parse.</param>
-        /// <returns>A collection of the optional attributes found.</returns>
-        private IEnumerable<OptionalXmlAttribute> ParseOptionalXmlAttributes(params Stream[] xsdSchemas)
-        {
-            if (xsdSchemas == null || xsdSchemas.Length == 0)
-            {
-                throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
-            }
-
-            var optionalAttributes = new List<OptionalXmlAttribute>();
-
-            var xmlReaderSettings = new XmlReaderSettings
-            {
-                IgnoreComments = true,
-                IgnoreProcessingInstructions = true,
-                IgnoreWhitespace = true
-            };
-
-            for (int i = 0; i < xsdSchemas.Length; i++)
-            {
-                var xsdStream = xsdSchemas.ElementAt(i);
-                optionalAttributes.AddRange(ParseSingleOptionalXmlAttributes(xsdStream, xmlReaderSettings));
-            }
-
-            return optionalAttributes;
-        }
-
-        /// <summary>
-        /// Parses a single xsd file for optional attributes.
-        /// </summary>
-        /// <param name="xsdFile">the xsd file to parse.</param>
-        /// <param name="xmlReaderSettings">the xml reader settings.</param>
-        /// <returns></returns>
-        private IEnumerable<OptionalXmlAttribute> ParseSingleOptionalXmlAttributes(Stream xsdFile, XmlReaderSettings xmlReaderSettings)
-        {
-            var reader = XmlReader.Create(xsdFile, xmlReaderSettings);
-            string elementName = string.Empty, attributeName = string.Empty, defaultValue = string.Empty;
-            bool isOptional = false, isImplicit = false;
-
-            while (reader.Read())
-            {
-                switch (reader.NodeType)
-                {
-                    case XmlNodeType.Element:
-                        if (reader.LocalName.Equals("complexType", StringComparison.OrdinalIgnoreCase))
-                        {
-                            elementName = reader.GetAttribute("name");
-                        }
-                        else if (reader.LocalName.Equals("attribute", StringComparison.OrdinalIgnoreCase))
-                        {
-                            attributeName = reader.GetAttribute("name");
-                            if (attributeName == null)
-                            {
-                                continue;
-                            }
-                            defaultValue = reader.GetAttribute("default");
-                            string useValue = reader.GetAttribute("use");
-                            if (useValue == null)
-                            {
-                                isImplicit = true;
-                            }
-                            else
-                            {
-                                isOptional = useValue.Equals("optional", StringComparison.OrdinalIgnoreCase);
-                            }
-                        }
-                        if (isOptional || isImplicit)
-                        {
-                            isOptional = false;
-                            isImplicit = false;
-                            yield return new OptionalXmlAttribute()
-                            {
-                                Name = attributeName,
-                                ParentElement = elementName,
-                                DefaultValue = defaultValue,
-                                Implicit = isImplicit
-                            };
-                        }
-                        break;
-                }
-            }
         }
 
         /// <summary>
@@ -299,13 +160,30 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         /// <returns><c>true</c> if valid, <c>false</c> otherwise.</returns>
         public bool IsValid(string xmlFile)
         {
-            if (_schemaValidator.SchemaSources.Length == 0)
-            {
-                throw new InvalidOperationException("Cannot perform xml file validation. No xsd schema(s) provided.");
-            }
-
+            PrepareSchemaValidator(_schemas.Values);
             ValidationResult result = _schemaValidator.ValidateInstance(new StreamSource(xmlFile));
             return result.Valid;
+        }
+
+        /// <summary>
+        /// Re-creates xml readers for the schema files.
+        /// </summary>
+        /// <param name="xsdSchemas">The xsd schema(s) the xml files are built on.</param>
+        private void PrepareSchemaValidator(ICollection<Stream> xsdSchemas)
+        {
+            if (xsdSchemas == null || !xsdSchemas.Any())
+            {
+                throw new ArgumentException($"{nameof(xsdSchemas)} doesn't contain any schemas.");
+            }
+
+            _schemaValidator.SchemaSources = new StreamSource[xsdSchemas.Count];
+            for (int i = 0; i < xsdSchemas.Count; i++)
+            {
+                var xsdStream = xsdSchemas.ElementAt(i);
+                xsdStream.Position = 0;
+                var xsdSource = new StreamSource(xsdStream);
+                _schemaValidator.SchemaSources.SetValue(xsdSource, i);
+            }
         }
     }
 }
