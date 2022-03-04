@@ -41,6 +41,7 @@ namespace SdmxStructureMutableParserTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
@@ -253,6 +254,34 @@ namespace SdmxStructureMutableParserTests
             Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
         }
 
+        [TestCase("tests/v30/ESTAT_CPI_v1.0_with_Attribute_XHTML.xml", "TITLE", TextEnumType.Xhtml)]
+        public void TestParsingAttributeXHTMLTextFormat(string file, string componentId, TextEnumType textType)
+        {
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureMutableParsingManager());
+            var dsd = sdmxObjects.DataStructures.First();
+            var component = dsd.GetAttribute(componentId);
+            Assert.IsNotNull(component.Representation);
+            Assert.IsNotNull(component.Representation.TextFormat);
+            Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
+        }
+
+        [TestCase("tests/v30/ESTAT_CPI_v1.0_with_measure_XHTML.xml", "OBS_VALUE", TextEnumType.Xhtml)]
+        public void TestParsingPrimaryMeasureXHTMLTextFormat(string file, string componentId, TextEnumType textType)
+        {
+            var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureMutableParsingManager());
+            var dsd = sdmxObjects.DataStructures.First();
+            var component = dsd.PrimaryMeasure;
+            Assert.IsNotNull(component.Representation);
+            Assert.IsNotNull(component.Representation.TextFormat);
+            Assert.AreEqual(textType, component.Representation.TextFormat.TextType.EnumType);
+        }
+
+        [TestCase("tests/v30/ESTAT_CPI_v1.0_with_dimension_XHTML.xml", "IND_REF_YEAR", TextEnumType.Xhtml,typeof(SdmxSemmanticException))]
+        public void TestParsingDimensionXHTMLTextFormat(string file, string componentId, TextEnumType textType,Type expectedException)
+        {
+            Assert.Throws(expectedException, () => new FileInfo(file).GetSdmxObjects(new StructureMutableParsingManager()));
+
+        }
         /// <summary>
         /// Test unit for <see cref="StructureReaderV2"/>
         /// </summary>
