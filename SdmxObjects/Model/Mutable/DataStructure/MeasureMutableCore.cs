@@ -64,6 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     this._conceptRoles.Add(conceptRole.CreateMutableInstance());
                 }
             }
+            this._usage = objTarget.Usage;
         }
 
         /// <inheritdoc/>

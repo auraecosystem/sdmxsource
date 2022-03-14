@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The measure core.
@@ -142,7 +143,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsComponent((IMeasure)sdmxObject, includeFinalProperties);
+                IMeasure that = (IMeasure)sdmxObject;
+                if (_usage != that.Usage)
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.EquivalentCollection(_conceptRoles, that.ConceptRoles))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;

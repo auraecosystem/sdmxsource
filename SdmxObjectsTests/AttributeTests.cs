@@ -33,6 +33,7 @@ namespace SdmxObjectsTests
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 
     public class AttributeTests
     {
@@ -88,7 +89,7 @@ namespace SdmxObjectsTests
         }
 
         [Test]
-        [TestCaseSource("deepEqualsArguments")]
+        [TestCaseSource(nameof(deepEqualsArguments))]
         public void TestDeepEquals(UsageType usage1, UsageType usage2, bool expectedResult)
         {
             IDataStructureMutableObject dsd1 = SampleObjectsBuilder.BuildDataStructureMutableObject();

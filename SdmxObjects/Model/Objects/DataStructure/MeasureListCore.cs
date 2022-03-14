@@ -62,15 +62,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureListCore(IMeasureListMutableObject measureList, IMaintainableObject parent)
             : base(measureList, parent)
         {
-            if (measureList.PrimaryMeasure != null)
-            {
-                this._primaryMeasure = new PrimaryMeasureCore(measureList.PrimaryMeasure, this);
-            }
             if (measureList.Measures != null)
             {
                 foreach (IMeasureMutableObject currentMeasure in measureList.Measures)
                 {
                     this._measures.Add(new MeasureCore(currentMeasure, this));
+                }
+            }
+            if (measureList.PrimaryMeasure != null)
+            {
+                this._primaryMeasure = new PrimaryMeasureCore(measureList.PrimaryMeasure, this);
+                if (this._measures == null || !this._measures.Any())
+                {
+                    this._measures.Add(new MeasureCore(this._primaryMeasure, this));
                 }
             }
         }
@@ -193,6 +197,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 var that = (IMeasureList)sdmxObject;
                 if (!this.Equivalent(this._primaryMeasure, that.PrimaryMeasure, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(Measures, that.Measures, includeFinalProperties))
                 {
                     return false;
                 }

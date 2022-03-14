@@ -110,8 +110,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             IList<IDimensionSuperObject> dimensions,
             IList<IAttributeSuperObject> attributes,
             IPrimaryMeasureSuperObject primaryMeasure)
-            : this(dataStructure, dimensions, attributes,primaryMeasure,new List<IMeasureSuperObject>())
+            : this(dataStructure, dimensions, attributes, new List<IMeasureSuperObject>())
         {
+            this._primaryMeasure = primaryMeasure;
             if (primaryMeasure != null)
             {
                 this._conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
@@ -129,14 +130,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="dimensions">The dimensions.</param>
         /// <param name="attributes">The attributes.</param>
-        /// <param name="primaryMeasure"></param>
         /// <param name="measures">The measures.</param>
         /// <exception cref="ArgumentNullException"><paramref name="dimensions"/> is <see langword="null" />.</exception>
         public DataStructureSuperObject(
             IDataStructureObject dataStructure, 
             IList<IDimensionSuperObject> dimensions, 
             IList<IAttributeSuperObject> attributes,
-            IPrimaryMeasureSuperObject primaryMeasure,
             IList<IMeasureSuperObject> measures)
             : base(dataStructure)
         {
@@ -150,11 +149,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 throw new ArgumentNullException("attributes");
             }
 
-            if (primaryMeasure == null)
-            {
-                throw new ArgumentNullException("primaryMeasure");
-            }
-
             if (measures == null)
             {
                 throw new ArgumentNullException("primaryMeasure");
@@ -163,7 +157,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             this._keyFamily = dataStructure;
             this._dimensions = dimensions;
             this._attributes = attributes;
-            this._primaryMeasure = primaryMeasure;
             this._measures = measures;
 
             // Create Mapping of Concept Id To Dimension that refers to that concept
