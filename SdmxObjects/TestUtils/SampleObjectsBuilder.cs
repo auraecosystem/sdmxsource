@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxObjectsTests
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils
 {
     using System;
     using System.Collections.Generic;

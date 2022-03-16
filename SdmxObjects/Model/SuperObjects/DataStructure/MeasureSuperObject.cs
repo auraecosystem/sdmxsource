@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     /// <summary>
     ///     MeasureSuperObject class
     /// </summary>
-    public class MeasureSuperObject : ComponentSuperObject, IPrimaryMeasureSuperObject
+    public class MeasureSuperObject : ComponentSuperObject, IMeasureSuperObject
     {
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureSuperObject" /> class.

@@ -62,19 +62,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         private readonly PrimaryMeasureSuperObjectBuilder _primaryMeasureSuperObjectBuilder;
 
         /// <summary>
+        /// The measures super object builder
+        /// </summary>
+        private readonly MeasureSuperObjectBuilder _measureSuperObjectBuilder;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="DataStructureSuperObjectBuilder" /> class.
         /// </summary>
         /// <param name="attributeSuperObjectBuilder">The attribute super object builder.</param>
         /// <param name="dimensionSuperObjectBuilder">The dimension super object builder.</param>
         /// <param name="primaryMeasureSuperObjectBuilder">The primary measure super object builder.</param>
+        /// <param name="measureSuperObjectBuilder">The measure super object builder.</param>
         public DataStructureSuperObjectBuilder(
             AttributeSuperObjectBuilder attributeSuperObjectBuilder, 
             DimensionSuperObjectBuilder dimensionSuperObjectBuilder, 
-            PrimaryMeasureSuperObjectBuilder primaryMeasureSuperObjectBuilder)
+            PrimaryMeasureSuperObjectBuilder primaryMeasureSuperObjectBuilder,
+            MeasureSuperObjectBuilder measureSuperObjectBuilder)
         {
             this._attributeSuperObjectBuilder = attributeSuperObjectBuilder;
             this._dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
             this._primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
+            this._measureSuperObjectBuilder = measureSuperObjectBuilder;
         }
 
         /// <summary>
@@ -84,7 +92,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             : this(
                 new AttributeSuperObjectBuilder(), 
                 new DimensionSuperObjectBuilder(), 
-                new PrimaryMeasureSuperObjectBuilder())
+                new PrimaryMeasureSuperObjectBuilder(),
+                new MeasureSuperObjectBuilder())
         {
         }
 
@@ -137,12 +146,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             {
                 _log.Debug("Build Measure: " + buildFrom.PrimaryMeasure.Urn);
                 primaryMeasure = this._primaryMeasureSuperObjectBuilder.Build(
-                    buildFrom.PrimaryMeasure, 
-                    retrievalManager, 
+                    buildFrom.PrimaryMeasure,
+                    retrievalManager,
                     existingBeans);
+                return new DataStructureSuperObject(buildFrom, dimensions, attributes, primaryMeasure);
             }
-
-            return new DataStructureSuperObject(buildFrom, dimensions, attributes, primaryMeasure);
+            else
+            {
+                List<IMeasureSuperObject> measures = new List<IMeasureSuperObject>();
+                foreach (IMeasure currentMeasure in buildFrom.Measures)
+                {
+                    _log.Debug("Build Measure: " + currentMeasure.Urn);
+                    measures.Add(_measureSuperObjectBuilder.Build(currentMeasure, retrievalManager, existingBeans));
+                }
+                return new DataStructureSuperObject(buildFrom, dimensions, attributes, measures);
+            }
         }
     }
 }

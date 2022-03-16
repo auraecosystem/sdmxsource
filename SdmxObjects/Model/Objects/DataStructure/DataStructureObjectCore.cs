@@ -1567,6 +1567,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                             current.ToString());
                     }
                 }
+
+                if (current.MeasureRelationship != null && current.MeasureRelationship.Any())
+                {
+
+                    if (current.AttachmentLevel != AttributeAttachmentLevel.Observation)
+                    {
+                        // TODO introduce ExceptionCode ???
+                        throw new SdmxSemmanticException("Attribute with measure relationship should only have OBSERVATION attachment level");
+                    }
+
+                    List<string> allMeasureIds = Measures.Select(m => m.Id).ToList();
+                    if (!allMeasureIds.ContainsAll(current.MeasureRelationship))
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.ReferenceError, SdmxStructureEnumType.Measure, SdmxStructureEnumType.DataAttribute, current.ToString());
+                    }
+                }
             }
 
             if (this._attributeList != null && this._attributeList.MetadataAttributes != null)
