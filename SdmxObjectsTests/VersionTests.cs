@@ -11,8 +11,10 @@ using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Util.Extension;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
@@ -46,33 +48,31 @@ namespace SdmxObjectsTests
             }
         }
 
-        [TestCase("1.0.0-beta+exp.sha.5114f85")]
-        [TestCase("2.4.0")]
-        [TestCase("2.0.4-draft")]
-        public void CheckSettingIsFinal(string version)
+        [Test]
+        [TestCaseSource(nameof(VersionAndFinalFlagArguments))]
+        public void CreateObjectWithFinalFlag(
+            string version, TertiaryBoolEnumType? configuredFinalFlag, TertiaryBoolEnumType expectedFinalFlag)
         {
-            IMaintainableObject[] maintainables = GetSdmxObjects().Where(x=>x.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList)).ToArray();
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            dsd.Version = version;
+            dsd.FinalStructure = configuredFinalFlag == null ? null : TertiaryBool.GetFromEnum(configuredFinalFlag.Value);
 
-            foreach (var maintainable in maintainables)
-            {
-               var mutable = maintainable.MutableInstance;
-               mutable.Version = version;
-               if (version.Contains("-")) {
-                    try
-                    {
-                        var isFinal = mutable.ImmutableInstance.IsFinal.IsTrue;
-                    } 
-                    catch(Exception e)
-                    {
-                        Assert.That(e, Is.TypeOf(typeof(SdmxSemmanticException)));
-                    }
-               }
-                //else
-                //{
-                //    Assert.That(mutable.ImmutableInstance.IsFinal.IsTrue, Is.EqualTo(!version.Contains("-")));
-                //}
-                               
-            }
+            IDataStructureObject immutable = dsd.ImmutableInstance;
+
+            Assert.AreEqual(version, immutable.Version);
+            Assert.AreEqual(expectedFinalFlag, immutable.IsFinal.EnumType);
+        }
+
+        [Test]
+        [TestCase("2.4.0-draft", TertiaryBoolEnumType.True)]
+        [TestCase("1.0.0-beta+exp.sha.5114f85", TertiaryBoolEnumType.True)]
+        public void CreateObjectWithInvalidSetFinalFlag(string version, TertiaryBoolEnumType configuredFinalFlag)
+        {
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            dsd.Version = version;
+            dsd.FinalStructure = TertiaryBool.GetFromEnum(configuredFinalFlag);
+
+            Assert.Throws<SdmxSemmanticException>(() => { var immutable = dsd.ImmutableInstance; });
         }
 
         [TestCase("1.0.0-beta+exp.sha.5114f85")]
@@ -89,12 +89,31 @@ namespace SdmxObjectsTests
         [TestCase("2+.4.0")]
         public void CreateStructureRefereceWithSemanticVersion(string version)
         {
-           var structureReference = new StructureReferenceImpl("test", "id", version, SdmxStructureEnumType.ActualConstraint);
+            var structureReference = new StructureReferenceImpl("test", "id", version, SdmxStructureEnumType.ActualConstraint);
             Assert.That(structureReference.Version, Is.EqualTo(version));
         }
 
-        
 
+        private static object[] VersionAndFinalFlagArguments()
+        {
+            // 1st argument: test version
+            // 2nd argument: set mutable IsFinal value
+            // 3rd argument: expected immutable IsFinal value
+            return new object[] 
+            {
+                // these examples fall under 3.0 schema 
+                new object[] { "2.4.0"      , TertiaryBoolEnumType.True , TertiaryBoolEnumType.True },
+                new object[] { "2.4.0"      , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.True },
+                new object[] { "2.4.0"      , null                      , TertiaryBoolEnumType.True },
+                new object[] { "2.4.0-draft", TertiaryBoolEnumType.False, TertiaryBoolEnumType.False },
+                new object[] { "2.4.0-draft", TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.False },
+                new object[] { "2.4.0-draft", null                      , TertiaryBoolEnumType.False },
+                // these examples fall under 2.x schema
+                new object[] { "2.4.0"      , TertiaryBoolEnumType.False, TertiaryBoolEnumType.False },
+                new object[] { "2.4"        , TertiaryBoolEnumType.Unset, TertiaryBoolEnumType.Unset },
+                new object[] { "2.4"        , null                      , TertiaryBoolEnumType.Unset }
+            };
+        }
 
         private static IList<IMaintainableObject> GetSdmxObjects()
         {

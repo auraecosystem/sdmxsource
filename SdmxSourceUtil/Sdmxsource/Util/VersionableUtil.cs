@@ -47,9 +47,17 @@ namespace Org.Sdmxsource.Util
         private static readonly Regex _versionRegex = new Regex("^([0-9])+(\\.([0-9])+)*$", RegexOptions.Compiled);
 
         /// <summary>
+        ///     The regex matching for version valid only in 2.x schemas
+        /// </summary>
+        private static readonly Regex _valid2xOnly = new Regex("^[0-9]\\.[0-9]$", RegexOptions.Compiled);
+
+        /// <summary>
         ///     The version regex matching for wildcards.
         /// </summary>
         private static readonly Regex _wildcardVersionRegex = new Regex("(^(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+\\.(0|[1-9]\\d*)$)|(^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\+$)", RegexOptions.Compiled);
+
+
+        private static readonly string _draftVersionFormat = "{0}-draft";
 
         /// <summary>
         ///     Formats the supplied version1 String.
@@ -264,17 +272,37 @@ namespace Org.Sdmxsource.Util
             return false;
         }
 
-        public static bool IsFinalFlagValid(string version, bool isFinal)
+        /// <summary>
+        /// Creates a valid format for a draft version.
+        /// Is compatible to SDMX 3.0 schema
+        /// </summary>
+        /// <param name="version">The version to format.</param>
+        /// <returns>The formated version.</returns>
+        public static string FormatDraftVersion(string version)
+        {
+            return string.Format(_draftVersionFormat, version);
+        }
+
+        /// <summary>
+        /// Tests is the given version is valid against sdmx 3.0 schema.
+        /// </summary>
+        /// <param name="version">The version to validate.</param>
+        /// <returns><c>true</c> if valid for sdmx 3.0, <c>false</c> otherwise.</returns>
+        public static bool IsSdmxV30Valid(string version)
+        {
+            return VerifyWildcardVersion(version) && !_valid2xOnly.IsMatch(version);
+        }
+
+        /// <summary>
+        /// Tests if the given version is final according to sdmx 3.0 schema.
+        /// </summary>
+        /// <param name="version">The version to test.</param>
+        /// <returns><c>true</c> if found final, <c>false</c> otherwise.</returns>
+        public static bool IsFinal(string version)
         {
             //Final flag is replaced by the -SOMETHING extension in version. When it is present it means that artefact is not final. When it is not present it means that the artefact is final.
             //For consistency this applies also to legacy SDMX 2.1 versioning systems.
-            // || (!version.contains("-") && !isFinal) maybe but we run into backwards compatibility issues
-            if (version.Contains("-") && isFinal)
-            {
-                return false;
-            }
-
-            return true;
+            return !version.Contains("-");
         }
     }
 }

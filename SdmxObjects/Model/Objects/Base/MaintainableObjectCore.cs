@@ -783,12 +783,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The validate other attributes.
+        ///     Validates the version and final flag values
         /// </summary>
-        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        protected internal void ValidateMaintainableAttributes()
+        protected internal virtual void ValidateVersion()
         {
-            this.ValidateAgencyId();
             if (string.IsNullOrWhiteSpace(this._version))
             {
                 this._version = MaintainableObject.DefaultVersion;
@@ -798,6 +796,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new SdmxSemmanticException(ExceptionCode.StructureInvalidVersion, this._version);
             }
+
+            // check if version is valid for SDMX 3.0 and set/reset the flag.
+            if (_isFinal.IsUnset() && VersionableUtil.IsSdmxV30Valid(_version))
+            {
+                _isFinal = TertiaryBool.ParseBoolean(VersionableUtil.IsFinal(_version));
+            }
+
+            // validate that the final flag is set correctly
+            if (!VersionableUtil.IsFinal(Version) && IsFinal.IsTrue)
+            {
+                throw new SdmxSemmanticException("Final flag is not compatible with the version of the artefact");
+            }
+        }
+
+        /// <summary>
+        ///     The validate other attributes.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
+        protected internal void ValidateMaintainableAttributes()
+        {
+            this.ValidateAgencyId();
+
+            this.ValidateVersion();
 
             this.ValidateStartAndEndDates();
 
@@ -820,11 +841,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     throw new SdmxSemmanticException("ALL is a reserved word and can not be used for an id");
                 }
-            }
-
-            if (!VersionableUtil.IsFinalFlagValid(Version,IsFinal.IsTrue))
-            {
-                throw new SdmxSemmanticException("Final flag is not compatible with the version of the artefact");
             }
         }
 
