@@ -33,12 +33,15 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
 
@@ -56,6 +59,29 @@ namespace SdmxStructureParserTests
         {
             ISdmxObjects readBeans = ReadStructures("tests/v21/Structure/registry.sdmx.org.xml", SdmxSchemaEnumType.VersionTwoPointOne);
             WriteStructures(readBeans, "registry.sdmx.org");
+        }
+
+        [Test]
+        public void Write300VersionNotfinal()
+        {
+            // Create a datastructure sample with version 2.4.0 and final flag = false.
+            // In 3.0 schema this should be final version, but since the final flag is false and the version is valid for 2.x schemas,
+            // the application must treat is as 2.x.
+            IDataStructureMutableObject mutable = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            mutable.Version = "2.4.0";
+            mutable.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False);
+            IDataStructureObject immutable = mutable.ImmutableInstance;
+            Assert.AreEqual(mutable.FinalStructure, immutable.IsFinal);
+
+            // write the object as 3.0 xml
+            ISdmxObjects writeObjects = new SdmxObjectsImpl(immutable);
+            string fileName = "TestwithVersionMajorMinorPatchNotFinal";
+            WriteStructures(writeObjects, fileName);
+            // read it back and check that version was written with the semantic addition "-draft"
+            ISdmxObjects readObjects = ReadStructures(Path.Combine(TEST_OUTPUT_FOLDER, $"{fileName}.xml"), SdmxSchemaEnumType.VersionThree);
+            Assert.That(readObjects.DataStructures, Has.Count.EqualTo(1));
+            var dataStructure = readObjects.DataStructures.Single();
+            Assert.AreEqual($"{mutable.Version}-draft", dataStructure.Version);
         }
 
         [Test]

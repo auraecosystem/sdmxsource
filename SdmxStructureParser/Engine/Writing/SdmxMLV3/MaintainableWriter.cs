@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using System.Xml;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// Writes a <see cref="IMaintainableObject"/> in sdmx xml v3.0 format.
@@ -97,11 +98,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         private static void WriteMaintainableAttributes(IMaintainableObject maintainableObject, XmlWriter writer)
         {
             writer.WriteAttributeString("agencyID", maintainableObject.AgencyId);
-            CommonWriter.WriteAttributeIfNotNull("version", maintainableObject.Version, writer);
+            CommonWriter.WriteAttributeIfNotNull("version", FormatVersion(maintainableObject.Version, maintainableObject.IsFinal), writer);
             CommonWriter.WriteAttributeIfNotNull("validFrom", maintainableObject.StartDate, writer);
             CommonWriter.WriteAttributeIfNotNull("validTo", maintainableObject.StartDate, writer);
             CommonWriter.WriteAttributeAsStringIfNotNull("serviceURL", maintainableObject.ServiceUrl, writer);
             CommonWriter.WriteAttributeAsStringIfNotNull("structureURL", maintainableObject.StructureUrl, writer);
+        }
+
+        private static string FormatVersion(string version, TertiaryBool finalFlag)
+        {
+            bool finalFlagFalse = finalFlag.IsSet() && !finalFlag.IsTrue;
+            if (VersionableUtil.IsFinal(version) && finalFlagFalse)
+            {
+                return VersionableUtil.FormatDraftVersion(version);
+            }
+
+            return version;
         }
     }
 }
