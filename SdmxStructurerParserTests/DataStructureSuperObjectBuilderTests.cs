@@ -22,6 +22,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using System;
+using System.Globalization;
 using System.Linq;
 using FluentAssertions;
 
@@ -37,6 +39,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
@@ -121,6 +124,51 @@ namespace SdmxStructureParserTests
             Assert.True(dataStructureSuperBean.ReferencedCodelists.Any(c => c.Id.Equals(SampleObjectsBuilder.TEST_CODELIST_ID)));
         }
 
+        [Test]
+        public void DsdWithAnnotationsURLs()
+        {
+            ISdmxObjects testISdmxObjects = BuildDataStructureWithAnnotationURLs();
+            ISuperObjects superBeans = _superObjectsBuilder.Build(testISdmxObjects);
+
+            Assert.AreEqual(1, superBeans.DataStructures.Count);
+
+            IDataStructureSuperObject dataStructureSuperBean = superBeans.DataStructures.First();
+            var annotation = dataStructureSuperBean.Annotations.First();
+            var enKey = new CultureInfo("en");
+            var frKey = new CultureInfo("fr");
+            var enUri = new Uri("https://some.example.ie/en");
+
+            //Assertions for annotations
+            Assert.That(annotation.Urls, Has.Count.EqualTo(2));
+            Assert.AreEqual(annotation.Value, "annotationValue");
+            Assert.IsTrue(annotation.Urls.ContainsKey(enKey));
+            Assert.IsTrue(annotation.Urls.ContainsKey(frKey));
+            Assert.AreEqual(annotation.Urls[enKey], enUri);
+            Assert.AreEqual(annotation.Urls[frKey], new Uri("https://www.exemple.fr"));
+            Assert.AreEqual(annotation.Url, enUri);
+        }
+
+        [Test]
+        public void DsdWithAnnotationsUri()
+        {
+            ISdmxObjects testISdmxObjects = BuildDataStructureWithAnnotationUri();
+            ISuperObjects superBeans = _superObjectsBuilder.Build(testISdmxObjects);
+
+            Assert.AreEqual(1, superBeans.DataStructures.Count);
+
+            IDataStructureSuperObject dataStructureSuperBean = superBeans.DataStructures.First();
+            var annotation = dataStructureSuperBean.Annotations.First();
+            var enKey = new CultureInfo("en");
+            var enUri = new Uri("https://some.example.ie/en");
+
+            //Assertions for annotations
+            Assert.AreEqual(annotation.Url, enUri);
+            Assert.AreEqual(annotation.Value, "annotationValue");
+            Assert.That(annotation.Urls, Has.Count.EqualTo(1));
+            Assert.IsTrue(annotation.Urls.ContainsKey(enKey));
+            Assert.AreEqual(annotation.Urls[enKey], enUri);
+        }
+
         private static ISdmxObjects BuildDataStructureMutableBeanWithPrimaryMeasure()
         {
             IMutableObjects mutableBeans = new MutableObjectsImpl();
@@ -172,6 +220,59 @@ namespace SdmxStructureParserTests
             conceptSchemeMutableBean.CreateItem("M", "sample concept for measure");
             conceptSchemeMutableBean.CreateItem("M1", "sample concept for measure1");
 
+            mutableBeans.AddConceptScheme(conceptSchemeMutableBean);
+
+            ICodelistMutableObject codelist = SampleObjectsBuilder.BuildCodelistMutableObject();
+            mutableBeans.AddCodelist(codelist);
+
+            return mutableBeans.ImmutableObjects;
+        }
+
+        private static ISdmxObjects BuildDataStructureWithAnnotationURLs()
+        {
+            IMutableObjects mutableBeans = new MutableObjectsImpl();
+
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            IAnnotationMutableObject annotation = new AnnotationMutableCore()
+            {
+                Id = "annotationId",
+                Title = "annotationTitle",
+                Type = "annotationType",
+                Value = "annotationValue"
+            };
+            annotation.AddUrl("en", new Uri("https://some.example.ie/en"));
+            annotation.AddUrl("fr", new Uri("https://www.exemple.fr"));
+            dsd.AddAnnotation(annotation);
+            mutableBeans.AddDataStructure(dsd);
+
+            IConceptSchemeMutableObject conceptSchemeMutableBean = SampleObjectsBuilder.BuildConceptSchemeMutableObject();
+            conceptSchemeMutableBean.CreateItem("OBS_VALUE", "OBS_VALUE concept");
+            mutableBeans.AddConceptScheme(conceptSchemeMutableBean);
+
+            ICodelistMutableObject codelist = SampleObjectsBuilder.BuildCodelistMutableObject();
+            mutableBeans.AddCodelist(codelist);
+
+            return mutableBeans.ImmutableObjects;
+        }
+
+        private static ISdmxObjects BuildDataStructureWithAnnotationUri()
+        {
+            IMutableObjects mutableBeans = new MutableObjectsImpl();
+
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            IAnnotationMutableObject annotation = new AnnotationMutableCore()
+            {
+                Id = "annotationId",
+                Title = "annotationTitle",
+                Type = "annotationType",
+                Value = "annotationValue",
+                Uri = new Uri("https://some.example.ie/en")
+            };
+            dsd.AddAnnotation(annotation);
+            mutableBeans.AddDataStructure(dsd);
+
+            IConceptSchemeMutableObject conceptSchemeMutableBean = SampleObjectsBuilder.BuildConceptSchemeMutableObject();
+            conceptSchemeMutableBean.CreateItem("OBS_VALUE", "OBS_VALUE concept");
             mutableBeans.AddConceptScheme(conceptSchemeMutableBean);
 
             ICodelistMutableObject codelist = SampleObjectsBuilder.BuildCodelistMutableObject();
