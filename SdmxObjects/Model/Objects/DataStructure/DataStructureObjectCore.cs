@@ -771,6 +771,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
+                if (!this.Equivalent(this._metadataStructure, that.MetadataStructure))
+                {
+                    return false;
+                }
+
                 return this.DeepEqualsMaintainable(that, includeFinalProperties);
             }
 
