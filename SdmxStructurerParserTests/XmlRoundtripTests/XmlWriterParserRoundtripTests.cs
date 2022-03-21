@@ -57,7 +57,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
 
         [Test]
         [TestCaseSource(typeof(StructureXmlSamples), nameof(StructureXmlSamples.GetV30samples), 
-            new object[] { new string[] { "valuelist.xml", "codelist - discriminated union.xml" } })]
+            new object[] { new string[] { "valuelist.xml", "codelist - discriminated union.xml", "XHTML.xml" } })]
         public void WriterParserRoundtripTest(string filepath, SdmxSchemaEnumType sdmxSchemaVersion)
         {
             ISdmxObjects sdmxObjects = ReadStructures(filepath, sdmxSchemaVersion);
