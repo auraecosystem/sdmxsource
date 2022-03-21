@@ -176,6 +176,8 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                         }
                         else if (reader.LocalName.Equals("attribute", StringComparison.OrdinalIgnoreCase))
                         {
+                            isOptional = false;
+                            isImplicit = false;
                             attributeName = reader.GetAttribute("name");
                             if (attributeName == null)
                             {
@@ -194,8 +196,6 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                         }
                         if (isOptional || isImplicit)
                         {
-                            isOptional = false;
-                            isImplicit = false;
                             var ownerElement = GetTypeByNameAndSchema(complexTypeName, schemaName);
                             if (ownerElement == default)
                             {

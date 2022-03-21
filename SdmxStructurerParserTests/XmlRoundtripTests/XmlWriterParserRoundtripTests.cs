@@ -83,14 +83,33 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 File.Delete(outputFile);
             }
 
+            StructureOutputFormatEnumType structureOutputFormat;
+            switch (sdmxSchemaVersion)
+            {
+                case SdmxSchemaEnumType.VersionThree:
+                    structureOutputFormat = StructureOutputFormatEnumType.SdmxV3StructureDocument;
+                    break;
+                case SdmxSchemaEnumType.VersionTwoPointOne:
+                    structureOutputFormat = StructureOutputFormatEnumType.SdmxV21StructureDocument;
+                    break;
+                case SdmxSchemaEnumType.VersionTwo:
+                    structureOutputFormat = StructureOutputFormatEnumType.SdmxV2StructureDocument;
+                    break;
+                case SdmxSchemaEnumType.VersionOne:
+                    structureOutputFormat = StructureOutputFormatEnumType.SdmxV1StructureDocument;
+                    break;
+                default:
+                    throw new ArgumentException($"{sdmxSchemaVersion} is not a valid value for schema version.");
+            }
+
             using (FileStream outputStream = File.Create(outputFile))
             {
                 IStructureFormat outputFormat = new SdmxStructureWithExtraInfoFormat(
-                    StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV3StructureDocument), true, "junit", "5.0.0");
+                    StructureOutputFormat.GetFromEnum(structureOutputFormat), true, "junit", "5.0.0");
                 WriteStructureToFile(readObjects, outputFormat, outputStream);
             }
 
-            ValidateStructures(outputFile, SdmxSchemaEnumType.VersionThree);
+            ValidateStructures(outputFile, sdmxSchemaVersion);
 
             return outputFile;
         }
