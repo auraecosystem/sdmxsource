@@ -55,7 +55,8 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 "tests/v30/",
                 "tests/v30/samples/Dataflow",
                 "tests/v30/samples/Concept Scheme",
-                "tests/v30/samples/Codelist"
+                "tests/v30/samples/Codelist",
+                "tests/v30/samples/Annotations"
             };
             return ReturnFiles(dirs, SdmxSchemaEnumType.VersionThree, excludeFiles);
         }

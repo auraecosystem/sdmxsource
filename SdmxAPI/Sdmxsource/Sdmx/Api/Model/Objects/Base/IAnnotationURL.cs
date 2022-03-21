@@ -28,8 +28,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 
     /// <summary>
     /// IAnnotationURL defines an external resource. These can indicate localisation by specifying a language for the resource.
+    /// Introduced in SDMX 3.0
     /// </summary>
-    public interface IAnnotationURL
+    public interface IAnnotationURL : ISdmxObject
     {
         /// <summary>
         /// Indicates the language of the resources at the URL, if it is localised. If this does not exist, the resource is not localised

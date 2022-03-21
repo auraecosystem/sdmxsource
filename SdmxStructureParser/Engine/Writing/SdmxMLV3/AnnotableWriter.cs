@@ -55,18 +55,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                         writer.WriteString(annotation.Type);
                         writer.WriteEndElement(); // END AnnotationType
                     }
-                    if (annotation.Uri != null)
+                    if (ObjectUtil.ValidCollection(annotation.Urls))
                     {
-                        // TODO must use AnnotationURL
-                        writer.WriteStartElement("AnnotationURL", SdmxConstants.CommonNs300);
-                        writer.WriteString(annotation.Uri.ToString());
-                        writer.WriteEndElement(); // END AnnotationURL
+                        foreach (var annotationURL in annotation.Urls)
+                        {
+                            writer.WriteStartElement("AnnotationURL", SdmxConstants.CommonNs300);
+                            writer.WriteAttributeString("xml", "lang", SdmxConstants.Xmlns, annotationURL.Locale);
+                            writer.WriteString(annotationURL.Uri.ToString());
+                            writer.WriteEndElement(); // END AnnotationURL
+                        } 
                     }
                     if (ObjectUtil.ValidCollection(annotation.Text))
                     {
                         TextTypeWriter.WriteText("AnnotationText", annotation.Text, writer);
                     }
-                    // TODO must write AnnotationValue
+                    if (ObjectUtil.ValidString(annotation.Value))
+                    {
+                        writer.WriteStartElement("AnnotationValue", SdmxConstants.CommonNs300);
+                        writer.WriteString(annotation.Value);
+                        writer.WriteEndElement(); // END AnnotationType
+                    }
                     writer.WriteEndElement(); // END Annotation
                 }
                 writer.WriteEndElement(); // END Annotations

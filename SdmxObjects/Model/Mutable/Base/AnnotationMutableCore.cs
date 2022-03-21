@@ -63,6 +63,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         private Uri _uri;
 
         /// <summary>
+        ///     The annotation urls
+        /// </summary>
+        private readonly IList<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
+
+        /// <summary>
+        ///     The value
+        /// </summary>
+        private string _value;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableCore" /> class.
         /// </summary>
         public AnnotationMutableCore()
@@ -88,6 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._id = annotation.Id;
             this._title = annotation.Title;
             this._type = annotation.Type;
+            this._value = annotation.Value;
             if (annotation.Uri != null)
             {
                 this._uri = annotation.Uri;
@@ -98,6 +109,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 foreach (ITextTypeWrapper currentTextType in annotation.Text)
                 {
                     this._text.Add(new TextTypeWrapperMutableCore(currentTextType));
+                }
+            }
+
+            if (annotation.Urls != null)
+            {
+                foreach (IAnnotationURL currentUrl in annotation.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlMutableCore(currentUrl));
                 }
             }
         }
@@ -201,6 +220,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <inheritdoc/>
+        public virtual string Value
+        {
+            get => this._value;
+            set => this._value = value;
+        }
+
+        /// <summary>
+        ///     Gets the URLs.
+        /// </summary>
+        public virtual IList<IAnnotationUrlMutableObject> Urls => this._urls;
+
+        /// <inheritdoc/>
+        public virtual void AddUrl(IAnnotationUrlMutableObject annotationUrl)
+        {
+            this._urls.Add(annotationUrl);
+        }
+
+        /// <inheritdoc/>
+        public virtual void AddUrl(string locale, Uri uri)
+        {
+            this._urls.Add(new AnnotationUrlMutableCore(locale, uri));
+        }
+
         /// <summary>
         ///     The add textValue.
         /// </summary>
@@ -271,6 +314,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             if (reader.CurrentElement.Equals("AnnotationURL"))
             {
                 this._uri = new Uri(reader.CurrentElementValue);
+                return true;
+            }
+
+            if (reader.CurrentElement.Equals("AnnotationValue"))
+            {
+                this._value = reader.CurrentElementValue;
                 return true;
             }
 

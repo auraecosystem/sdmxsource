@@ -67,6 +67,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Annotation, 
 
         /// <summary>
+        ///     The annotation URL
+        ///     Introduced in SDMX 3.0
+        /// </summary>
+        AnnotationUrl,
+
+        /// <summary>
         ///     The category id.
         /// </summary>
         CategoryId, 
@@ -634,7 +640,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.Annotation, 
                         "Annotation")
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.AnnotationUrl,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.AnnotationUrl,
+                        "AnnotationURL")
+                    },
                     {
                         SdmxStructureEnumType.CategoryId, 
                         new SdmxStructureType(

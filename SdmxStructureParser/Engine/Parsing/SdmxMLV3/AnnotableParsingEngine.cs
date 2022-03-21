@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public void ParseAnnotableNext<T>(XmlReader reader, T obj, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
             where T : IAnnotableMutableObject
         {
+            consumerMap.Put("Annotations", (l, r) => { });
             consumerMap.Put("Annotation", (l, r) =>
             {
                 IAnnotationMutableObject current = new AnnotationMutableCore();
@@ -59,11 +60,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                     current.Type = ParseValue(reader);
                     break;
                 case "AnnotationValue":
-                    // TODO impl current.SetValue(reader.ElementText);
+                    current.Value = ParseValue(reader);
                     break;
                 case "AnnotationURL":
-                    // TODO impl current.AddURL(lang, text);
-                    current.Uri = new Uri(ParseValue(reader));
+                    ParseAnnotationURL(reader, current.AddUrl);
                     break;
                 case "AnnotationText":
                     ParseTextType(reader, current.AddText);

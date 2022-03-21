@@ -77,13 +77,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected void ParseTextType(XmlReader reader, Action<string, string> consumer)
         {
-            string lang = reader.GetAttribute(SdmxConstants.Xmlns, "lang");
+            string lang = reader.GetAttribute("lang", SdmxConstants.Xmlns);
             if (!ObjectUtil.ValidString(lang))
             {
                 lang = "en";
             }
             string value = ParseValue(reader);
             consumer.Invoke(lang, value);
+        }
+
+        /// <summary>
+        /// Parses an annotation URL
+        /// </summary>
+        /// <param name="reader">The xml reader</param>
+        /// <param name="consumer">The action to take the annotation URL.</param>
+        protected void ParseAnnotationURL(XmlReader reader, Action<IAnnotationUrlMutableObject> consumer)
+        {
+            string lang = reader.GetAttribute("lang", SdmxConstants.Xmlns);
+            if (!ObjectUtil.ValidString(lang))
+            {
+                lang = AnnotationUrlCore.DefaultLocale;
+            }
+            Uri uri = new Uri(ParseValue(reader));
+            consumer.Invoke(new AnnotationUrlMutableCore(lang, uri));
         }
 
         protected void ParseNext<T>(XmlReader reader, T obj, Dictionary<string, XmlParsingConsumer<T>> startElementConsumers)
