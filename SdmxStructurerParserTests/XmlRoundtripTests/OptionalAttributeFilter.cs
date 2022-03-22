@@ -96,13 +96,12 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 return false;
             }
 
-            if (xmlAttribute.Value != null && optionalAttribute.DefaultValue != null && 
-                !xmlAttribute.Value.Equals(optionalAttribute.DefaultValue))
+            if (optionalAttribute.DefaultValue == null)
             {
-                return false;
+                return true;
             }
 
-            return true;
+            return optionalAttribute.DefaultValue.Equals(xmlAttribute.Value);
         }
     }
 }

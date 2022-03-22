@@ -43,9 +43,6 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         private readonly IList<OptionalXmlAttribute> _optionalAttributes
             = new List<OptionalXmlAttribute>();
 
-        private readonly IList<XmlElementType> _elementTypes
-            = new List<XmlElementType>(); 
-
         public XmlOptionalAttributesParser(IDictionary<string, Stream> schemas)
         {
             if (schemas is null || !schemas.Any())
@@ -71,70 +68,6 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         }
 
         /// <summary>
-        /// Will add an <see cref="XmlElementType"/> to the collection, 
-        /// provided it is not already there.
-        /// </summary>
-        /// <param name="name">The name of the element</param>
-        /// <param name="schemaName">the name of the schema file</param>
-        /// <returns>The <see cref="XmlElementType"/>found, or the <see cref="XmlElementType"/> created, or <c>default</c>.</returns>
-        private XmlElementType AddElementType(string name, string schemaName)
-        {
-            if (string.IsNullOrEmpty(name))
-            {
-                return null;
-            }
-
-            if (string.IsNullOrEmpty(schemaName))
-            {
-                throw new ArgumentException($"'{nameof(schemaName)}' cannot be null or empty.", nameof(schemaName));
-            }
-
-            XmlElementType elementType = GetTypeByNameAndSchema(name, schemaName);
-            if(elementType == default)
-            {
-                elementType = new XmlElementType(name, schemaName);
-                _elementTypes.Add(elementType);
-            }
-
-            return elementType;
-        }
-
-        /// <summary>
-        /// Searches for an <see cref="XmlElementType"/> with the given properties.
-        /// </summary>
-        /// <param name="name">The element name.</param>
-        /// <param name="schema">The schema file name.</param>
-        /// <returns>The <see cref="XmlElementType"/> if found, or <c>default</c>.</returns>
-        private XmlElementType GetTypeByNameAndSchema(string name, string schema)
-        {
-            if (string.IsNullOrEmpty(name))
-            {
-                return default;
-            }
-
-            if (string.IsNullOrEmpty(schema))
-            {
-                throw new ArgumentException($"'{nameof(schema)}' cannot be null or empty.", nameof(schema));
-            }
-
-            XmlElementType elementType = new XmlElementType(name, schema);
-            try
-            {
-                elementType = _elementTypes.SingleOrDefault(t => t.Equals(elementType));
-            }
-            catch (Exception)
-            {
-                throw;
-            }
-            if (elementType != default)
-            {
-                return elementType;
-            }
-
-            return default;
-        }
-
-        /// <summary>
         /// Parses a single xsd file for optional attributes.
         /// </summary>
         /// <param name="xsdFile">the xsd file to parse.</param>
@@ -143,7 +76,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         private void ParseSingleOptionalXmlAttributes(Stream xsdFile, XmlReaderSettings xmlReaderSettings, string schemaName)
         {
             var reader = XmlReader.Create(xsdFile, xmlReaderSettings);
-            string complexTypeName = string.Empty, attributeName = string.Empty, defaultValue = string.Empty;
+            string attributeName = string.Empty, defaultValue = string.Empty;
             bool isOptional = false, isImplicit = false;
 
             while (reader.Read())
@@ -151,31 +84,10 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 switch (reader.NodeType)
                 {
                     case XmlNodeType.Element:
-                        if (reader.LocalName.Equals("element", StringComparison.OrdinalIgnoreCase))
+                        if (reader.LocalName.Equals("attribute", StringComparison.OrdinalIgnoreCase))
                         {
-                            string name = reader.GetAttribute("name");
-                            string type = reader.GetAttribute("type");
-                            var elementType = AddElementType(name, schemaName);
-                            var typeType = AddElementType(type, schemaName);
-                            if (elementType != null && typeType != null)
-                            {
-                                elementType.AddNextType(typeType);
-                            }
-                        }
-                        else if (reader.LocalName.Equals("complexType", StringComparison.OrdinalIgnoreCase))
-                        {
-                            complexTypeName = reader.GetAttribute("name");
-                            AddElementType(complexTypeName, schemaName);
-                        }
-                        else if (reader.LocalName.Equals("extension", StringComparison.OrdinalIgnoreCase))
-                        {
-                            string baseTypeName = reader.GetAttribute("base");
-                            var baseType = AddElementType(baseTypeName, schemaName);
-                            var extensionType = AddElementType(complexTypeName, schemaName);
-                            extensionType.AddNextType(baseType);
-                        }
-                        else if (reader.LocalName.Equals("attribute", StringComparison.OrdinalIgnoreCase))
-                        {
+                            isOptional = false;
+                            isImplicit = false;
                             attributeName = reader.GetAttribute("name");
                             if (attributeName == null)
                             {
@@ -194,45 +106,14 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                         }
                         if (isOptional || isImplicit)
                         {
-                            isOptional = false;
-                            isImplicit = false;
-                            var ownerElement = GetTypeByNameAndSchema(complexTypeName, schemaName);
-                            if (ownerElement == default)
-                            {
-                                continue;
-                            }
                             _optionalAttributes.Add(new OptionalXmlAttribute(
                                 attributeName,
                                 defaultValue,
-                                ownerElement,
                                 isImplicit));
                         }
                         break;
                 }
             }
-        }
-
-        /// <summary>
-        /// Retrieve the optional attributes for a given element type.
-        /// </summary>
-        /// <param name="typeName">The element type name to get the optional attributes for.</param>
-        /// <returns>The collection of optional attributes, or an empty list if not any.</returns>
-        public IEnumerable<OptionalXmlAttribute> GetOptionalAttributesForType(string typeName)
-        {
-            var results = new List<OptionalXmlAttribute>();
-
-            var elementTypes = _elementTypes.Where(t => t.Name.Equals(typeName));
-            foreach (XmlElementType elementType in elementTypes)
-            {
-                var current = elementType;
-                while (current != null)
-                {
-                    results.AddRange(_optionalAttributes.Where(a => a.OwnerElementType.Name.Equals(current.Name)));
-                    current = current.NextType;
-                }
-            }
-
-            return results;
         }
 
         /// <summary>
