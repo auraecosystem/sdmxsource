@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             {
                 if (this._uri == null)
                 {
-                    this._uri = GetDefaultUri();
+                    return GetDefaultUri();
                 }
                 return this._uri;
             }
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             {
                 if (!_urls.Any() && _uri != null)
                 {
-                    _urls.Add(LocaleUtil.DefaultLocales.First(), _uri);
+                    return new Dictionary<CultureInfo, Uri>() { { LocaleUtil.DefaultLocales.First(), _uri } };
                 }
                 return _urls;
             }

@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
     using System.Linq;
     using System.Text;
 
@@ -400,7 +401,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (!_urls.Any() && _uri != null)
                 {
-                    _urls.Add(new AnnotationUrlCore(_uri, this));
+                    return new List<IAnnotationURL>() { new AnnotationUrlCore(_uri, this) };
                 }
                 return _urls;
             }
@@ -548,7 +549,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!this.Equivalent(_urls, annotation.Urls, true))
+                if (!this.Equivalent(Urls, annotation.Urls, true))
                 {
                     return false;
                 }
