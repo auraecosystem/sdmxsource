@@ -240,7 +240,7 @@ namespace Org.Sdmxsource.Util
         /// </summary>
         /// <param name="version">The string representation of the version.</param>
         /// <returns>True if the version is a valid for reference.</returns>
-        private static bool VerifyWildcardVersion(string version)
+        public static bool VerifyWildcardVersion(string version)
         {
             if (version == null)
             {

@@ -93,6 +93,17 @@ namespace SdmxObjectsTests
             Assert.That(structureReference.Version, Is.EqualTo(version));
         }
 
+        [TestCase("2+.4.0")]
+        [TestCase("2.4+.0")]
+        [TestCase("2.4.0+")]
+        public void TestWildcardVersions(string version)
+        {
+            var structureReference = new StructureReferenceImpl("test", "id", version, SdmxStructureEnumType.ActualConstraint);
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+
+            Assert.That(structureReference.Version, Is.EqualTo(version)); // is valid for structure references
+            Assert.Throws<ArgumentException>(() => { dsd.Version = version; }); // is invalid for actual structures
+        }
 
         private static object[] VersionAndFinalFlagArguments()
         {
