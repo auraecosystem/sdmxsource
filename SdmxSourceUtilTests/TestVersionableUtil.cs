@@ -57,6 +57,9 @@ namespace SdmxSourceUtilTests
         [TestCase("2.0", false, "2.1")]
         [TestCase("2.0.0", false, "2.1")]
         [TestCase("2.0.1", false, "2.1")]
+        // new semantic versions
+        [TestCase("3.0.2-tag", true, "4.0.0-tag")]
+        [TestCase("3.0.2-tag", false, "3.1.0-tag")]
         public void TestIncrementVersion(string version, bool majorInc, string expectedResult)
         {
             Assert.AreEqual(expectedResult, VersionableUtil.IncrementVersion(version, majorInc));
@@ -98,6 +101,14 @@ namespace SdmxSourceUtilTests
         [TestCase("3.1", "2.2.3", true)]
         [TestCase("3.6", "2.9.9", true)]
         [TestCase("3.3.3", "2.9.3", true)]
+        // new semantic versions
+        [TestCase("3.0.2-tag", "2.4.0-tag2", true)]
+        [TestCase("3.0.2-tag", "3.0.3-tag2", false)]
+        [TestCase("3.0.2-tag", "3.0.1", true)]
+        [TestCase("3.0.2-tag", "3.0.2", false)]
+        [TestCase("3.0.2-tag", "3.2.0", false)]
+        [TestCase("3.6", "1.0.0-beta+exp.sha.5114f85", true)]
+        [TestCase("3.6", "3.6.1", false)]
         public void TestIsHigherVersion(string versionA, string versionB, bool expectedResult)
         {
             Assert.IsTrue(expectedResult == VersionableUtil.IsHigherVersion(versionA, versionB));
