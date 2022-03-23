@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// The base implementation of the <see cref="IMetadataAttributeUsage"/> interface.
@@ -93,11 +94,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             IMetadataAttributeUsage that = (IMetadataAttributeUsage)bean;
+
             if (!this._metadataAttributeId.Equals(that.MetadataAttributeReference))
             {
                 return false;
             }
-            return base.DeepEqualsInternal((IMeasure)bean);
+
+            if (!this._attachmentLevel.Equals(that.AttachmentLevel))
+            {
+                return false;
+            }
+
+            if (!this._attachmentGroup.Equals(that.AttachmentGroup))
+            {
+                return false;
+            }
+
+            if (!ObjectUtil.EquivalentCollection(this._dimensionReference, that.DimensionReferences))
+            {
+                return false;
+            }
+
+            return base.DeepEqualsInternal(that);
         }
 
         /// <inheritdoc/>
