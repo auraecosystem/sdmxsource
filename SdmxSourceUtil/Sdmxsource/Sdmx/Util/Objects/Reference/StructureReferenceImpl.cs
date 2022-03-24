@@ -766,7 +766,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 {
                     if (!this.Version.Equals("*"))
                     {
-                        if (!this.Version.Equals(maintainableObject.Version))
+                        if (!VersionableUtil.FormatVersion(this.Version).Equals(VersionableUtil.FormatVersion(maintainableObject.Version)))
                         {
                             return null;
                         }

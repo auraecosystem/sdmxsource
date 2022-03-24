@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                     string localname = parser.LocalName;
                     if (rootElementName.Is(localname))
                     {
-                        return structureReference;
+                        return structureReference?? ProcessStructureReferenceUrn(sdmxStructureEnumType, text);
                     }
 
                     if (ElementNameTable.URN.Is(localname))

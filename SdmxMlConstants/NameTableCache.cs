@@ -24,6 +24,8 @@
 namespace Estat.Sri.SdmxXmlConstants
 {
     using System;
+    using System.Collections.Generic;
+    using System.Linq;
 
     /// <summary>
     ///     The name table cache.
@@ -55,21 +57,21 @@ namespace Estat.Sri.SdmxXmlConstants
         private NameTableCache()
         {
             this._nameTable = new ConcurrentNameTable();
-            string[] elementNames = Enum.GetNames(typeof(ElementNameTable));
-            string[] attributeNames = Enum.GetNames(typeof(AttributeNameTable));
-            this._elementNameCache = new object[elementNames.Length + attributeNames.Length];
-
-            for (int i = 0; i < elementNames.Length; i++)
+            //this._nameTable.Add(elementNames[i])
+            List<Tuple<string, int>> namesAndValues = new List<Tuple<string, int>>();
+            foreach(int val in Enum.GetValues(typeof(ElementNameTable)))
             {
-                this._elementNameCache[i] = this._nameTable.Add(elementNames[i]);
+                namesAndValues.Add(new Tuple<string, int>(Enum.GetName(typeof(ElementNameTable), val), val));
             }
 
-            int count = elementNames.Length;
-
-            for (int i = 0; i < attributeNames.Length; i++)
+            foreach (int val in Enum.GetValues(typeof(AttributeNameTable)))
             {
-                this._elementNameCache[count++] = this._nameTable.Add(attributeNames[i]);
+                namesAndValues.Add(new Tuple<string, int>(Enum.GetName(typeof(AttributeNameTable), val), val));
             }
+
+            namesAndValues.Sort((x, y) => x.Item2.CompareTo(y.Item2));
+            this._elementNameCache = namesAndValues.Select(x => x.Item1).ToArray();
+            
         }
 
         /// <summary>
@@ -136,7 +138,7 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </returns>
         public static bool IsAttribute(object localName, AttributeNameTable attributeName)
         {
-            return ReferenceEquals(localName, _instance._elementNameCache[(int)attributeName]);
+            return localName.Equals(_instance._elementNameCache[(int)attributeName]);
         }
 
         /// <summary>
@@ -154,7 +156,7 @@ namespace Estat.Sri.SdmxXmlConstants
         public static bool IsElement(object localName, ElementNameTable elementName)
         {
             object objB = _instance._elementNameCache[(int)elementName];
-            return ReferenceEquals(localName, objB);
+            return localName.Equals(objB);
         }
     }
 }

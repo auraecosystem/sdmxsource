@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xmlns:xml="http://www.w3.org/XML/1998/namespace" 
+        xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" 
+        xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" 
+        xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" 
+        xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <mes:Header>
+        <mes:ID>IREF262603</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" /></mes:Header>
+    <mes:Structures>
+        <str:MetadataConstraints>
+            <str:MetadataConstraint id="CN_METADATA" agencyID="EXAMPLE" role="Allowed" version="3.4.0-draft">
+                <com:Name xml:lang="en">Test metadata constraint</com:Name>
+                <str:ConstraintAttachment>
+                    <str:Metadataflow>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=EXAMPLE:TEST_MDF(1.0.0)</str:Metadataflow>
+                </str:ConstraintAttachment>
+                <str:MetadataTargetRegion>
+                    <str:Component id="CONTACT.ORGANISATION_UNIT">
+                        <str:Value>UNIT1</str:Value>
+                    </str:Component>
+                </str:MetadataTargetRegion>
+            </str:MetadataConstraint>
+        </str:MetadataConstraints>
+    </mes:Structures>
+</mes:Structure>

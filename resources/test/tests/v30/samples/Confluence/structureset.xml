@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xml="http://www.w3.org/XML/1998/namespace"
+        xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"
+        xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure"
+        xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"
+        xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <mes:Header>
+        <mes:ID>IREF262603</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" /></mes:Header>
+    <mes:Structures>
+        <str:StructureMaps>
+            <str:StructureMap id="STR_MAP" agencyID="EXAMPLE" version="1.0.0-draft">
+                <com:Name xml:lang="en">Test structure map</com:Name>
+                <str:Source>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_SOURCE(1.0.0-draft)</str:Source>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EXAMPLE(2.0.0-draft)</str:Target>
+                <!-- Epoch time, transforming epoch to SDMX -->
+                <str:EpochMap basePeriod="1970" epochPeriod="millisecond">
+                    <!-- Open question do we need both source/target in both ComponentMap and DateMaps-->
+                    <str:Source>MY_TIME</str:Source>
+                    <str:Target>TIME_PERIOD</str:Target>
+                    <!-- using specific frequency value as target and applies to all values -->
+                    <str:TargetFrequencyID>A</str:TargetFrequencyID>
+                </str:EpochMap>
+                <!-- The date in the source uses a specific pattern on a specific locale -->
+                <str:DatePatternMap sourcePattern="dd/MM/YYYY" locale="en-GB" id="TIME_PATTERN_TIME">
+                    <!-- Is this correct what kind of info should have for target/source -->
+                    <str:Source>MY_TIME</str:Source>
+                    <str:Target>TIME_PERIOD</str:Target>
+                    <!-- the output is controlled by the frequency value -->
+                    <str:FrequencyDimension>FREQ</str:FrequencyDimension>
+                    <!-- In case we don't use the defaults, we specify the date/time pattern for each
+                    frequency value of the above Frequency Dimension -->
+                    <str:MappedFrequencies>FREQ_MAPPING_A01</str:MappedFrequencies>
+                    <str:MappedFrequencies>FREQ_MAPPING_A10</str:MappedFrequencies>
+                </str:DatePatternMap>
+                <!-- Custom output frequency code and pattern mapping -->
+                <str:FrequencyFormatMapping id="FREQ_MAPPING_A01">
+                    <str:FrequencyId>A01</str:FrequencyId>
+                    <str:DatePattern>YYYY</str:DatePattern>
+                </str:FrequencyFormatMapping>
+                <str:FrequencyFormatMapping id="FREQ_MAPPING_A10">
+                    <str:FrequencyId>A10</str:FrequencyId>
+                    <str:DatePattern>YYYY</str:DatePattern>
+                </str:FrequencyFormatMapping>
+
+                <!-- One to many -->
+                <str:ComponentMap>
+                    <str:Source>FREQ</str:Source>
+                    <str:Target>FREQ</str:Target>
+                    <str:Target>TIME_FORMAT</str:Target>
+                    <str:RepresentationMap>urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=EXAMPLE:REP_MAP_FREQ(1.0.0)</str:RepresentationMap>
+                </str:ComponentMap>
+                <!--Many to One -->
+                <str:ComponentMap>
+                    <str:Source>NOMISMA</str:Source>
+                    <str:Source>TYPE</str:Source>
+                    <str:Target>CURRENCY</str:Target>
+                    <str:RepresentationMap>urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=EXAMPLE:REP_MAP_CURRENCY(1.0.0)</str:RepresentationMap>
+                </str:ComponentMap>
+                <!-- One to One -->
+                <str:ComponentMap>
+                    <str:Source>MY_TIME</str:Source>
+                    <str:Target>TIME_PERIOD</str:Target>
+                </str:ComponentMap>
+                <str:ComponentMap>
+                    <str:Source>OBS_COM</str:Source>
+                    <str:Target>OBS_COM</str:Target>
+                    <!-- BUG representation shouldn't be mandatory for 1-1 mappings-->
+                    <str:RepresentationMap>urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=EXAMPLE:REP_MAP_OBS_COM(1.0.0)</str:RepresentationMap>
+                </str:ComponentMap>
+                <str:ComponentMap>
+                    <str:Source>CONFIDENTIALITY</str:Source>
+                    <str:Target>OBS_CONF</str:Target>
+                    <str:RepresentationMap>urn:sdmx:org.sdmx.infomodel.structuremapping.RepresentationMap=EXAMPLE:REP_MAP_OBS_CONF(1.0.0)</str:RepresentationMap>
+                </str:ComponentMap>
+                <!-- BUG Fixed value shouldn't be mandatory -->
+                <str:FixedValueMap>
+                    <str:Target>OBS_STATUS</str:Target>
+                    <!-- OBS_STATUS has array representation -->
+                    <str:Value>A</str:Value>
+                    <str:Value>S</str:Value>
+                </str:FixedValueMap>
+            </str:StructureMap>
+        </str:StructureMaps>
+        <str:RepresentationMaps>
+            <str:RepresentationMap id="REP_MAP_FREQ" agencyID="EXAMPLE" version="1.0.0">
+                <com:Name>Frequency mapping</com:Name>
+                <str:SourceCodelist>urn:sdmx:org.sdmx.infomodel.codelist.ValueList=MY_ORG:CL_FREQ(2.3.1)</str:SourceCodelist>
+                <str:TargetCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_FREQ(1.0.0)</str:TargetCodelist>
+                <str:TargetDataType>String</str:TargetDataType>
+                <str:RepresentationMapping validFrom="2020-01-01">
+                    <!-- Source FREQ-->
+                    <str:SourceValue>ANNUAL</str:SourceValue>
+                    <!-- Target FREQ-->
+                    <str:TargetValue>A</str:TargetValue>
+                    <!-- Target TIME_FORMAT -->
+                    <str:TargetValue>P1Y</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <str:SourceValue>MONTHLY</str:SourceValue>
+                    <str:TargetValue>M</str:TargetValue>
+                    <str:TargetValue>P1M</str:TargetValue>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <!-- Substring  -->
+                    <!-- use the result as a match, it applies to all source codes that start with X  -->
+                    <str:SourceValue startIndex="1" endIndex="1">X</str:SourceValue>
+                    <!--  -->
+                    <str:TargetValue>Q</str:TargetValue>
+                    <str:TargetValue>P3M</str:TargetValue>
+                </str:RepresentationMapping>
+            </str:RepresentationMap>
+            <str:RepresentationMap id="REP_MAP_CURRENCY" agencyID="EXAMPLE" version="1.0.0">
+                <com:Name>Currency mapping</com:Name>
+                <str:SourceCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MY_ORG:CL_NOMISMA(5.0+.0)</str:SourceCodelist>
+                <str:SourceCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=MY_ORG:CL_TYPE(3.0+.0)</str:SourceCodelist>
+                <str:TargetCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_CURRENCY(1.0.0)</str:TargetCodelist>
+                <!-- Mappings  N to 1 -->
+                <str:RepresentationMapping>
+                    <!-- Source NOMISMA-->
+                    <str:SourceValue>E234</str:SourceValue>
+                    <!-- Target NOMISMA-->
+                    <str:SourceValue>E234</str:SourceValue>
+                    <!-- Target CURRENCY -->
+                    <str:TargetValue>CAD</str:TargetValue>
+                </str:RepresentationMapping>
+            </str:RepresentationMap>
+            <str:RepresentationMap id="REP_MAP_OBS_CONF" agencyID="EXAMPLE" version="1.0.0">
+                <com:Name>obs conf mapping</com:Name>
+                <str:SourceDataType>String</str:SourceDataType>
+                <str:TargetCodelist>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_OBS_CONF(1.0.0)</str:TargetCodelist>
+                <!-- Mappings  -->
+                <str:RepresentationMapping>
+                    <!-- Source we use substring (regex is also possible)-->
+                    <str:SourceValue startIndex="1" endIndex="1"/>
+                </str:RepresentationMapping>
+                <str:RepresentationMapping>
+                    <!-- Source we use substring (regex is also possible)-->
+                    <str:SourceValue isRegEx="true">^CONF_[A-Z][0-9]$</str:SourceValue>
+                </str:RepresentationMapping>
+            </str:RepresentationMap>
+        </str:RepresentationMaps>
+        <str:ConceptSchemeMaps>
+            <str:ConceptSchemeMap agencyID="EXAMPLE" id="CONS_MAP">
+                <com:Name>Test concept scheme map</com:Name>
+                <str:Source>urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=MY_ORG:CONCEPTS(1+.0.0)</str:Source>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=EXAMPLE:EXAMPLE_CONCEPTS(1.0+.0)</str:Target>
+                <str:ItemMap validFrom="2020-02-01" validTo="2022-12-31">
+                    <!-- 1 to 1 mapping-->
+                    <str:SourceValue>NOMISMA</str:SourceValue>
+                    <str:TargetValue>CURRENCY</str:TargetValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Regular expression for matching items -->
+                    <str:SourceValue isRegEx="true">^[A-Z]{3}$</str:SourceValue>
+                    <str:TargetValue>UNIT</str:TargetValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Regular expression with capture groups -->
+                    <!-- e.g. we consider only what is in the parentheses  -->
+                    <str:SourceValue isRegEx="true">^MY_(.+)</str:SourceValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Substring  -->
+                    <!-- use the result as output  -->
+                    <str:SourceValue startIndex="3" endIndex="7"/>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Substring  -->
+                    <!-- use the result as a match  -->
+                    <str:SourceValue startIndex="3" endIndex="4">AU</str:SourceValue>
+                    <str:TargetValue>TIME_PERIOD</str:TargetValue>
+                </str:ItemMap>
+            </str:ConceptSchemeMap>
+        </str:ConceptSchemeMaps>
+        <str:CategorySchemeMaps>
+            <str:CategorySchemeMap agencyID="EXAMPLE" id="CAT_SCH_TEST_MAP">
+                <com:Name>Test category scheme map</com:Name>
+                <str:Source>urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=EXAMPLE:OLD_CAT_SCH(3.5.0)</str:Source>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=EXAMPLE:NEW_CAT_SCH(1.0.0-draft)</str:Target>
+                <str:ItemMap>
+                    <!-- 1 to 1 mapping-->
+                    <str:SourceValue>14.1400.CENSUSHUB.05</str:SourceValue>
+                    <str:TargetValue>EXAMPLE.CENSUS.HC05</str:TargetValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Regular expression for matching items -->
+                    <!-- Match all items that end with 06 -->
+                    <str:SourceValue isRegEx="true">06$</str:SourceValue>
+                    <str:TargetValue>EXAMPLE.CENSUS.HC06</str:TargetValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Regular expression with capture groups -->
+                    <!-- e.g. we consider only what is in the parentheses  -->
+                    <str:SourceValue isRegEx="true">^(1\d+\.)1440\.STS\.(.+)</str:SourceValue>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Substring  -->
+                    <!-- use the result as output  -->
+                    <str:SourceValue startIndex="3" endIndex="7"/>
+                </str:ItemMap>
+                <str:ItemMap>
+                    <!-- Substring  -->
+                    <!-- use the result as a match  -->
+                    <str:SourceValue startIndex="3" endIndex="5">CPI</str:SourceValue>
+                    <str:TargetValue>EXAMPLE.CPI</str:TargetValue>
+                </str:ItemMap>
+            </str:CategorySchemeMap>
+        </str:CategorySchemeMaps>
+            <!-- Organisation and Reporting Taxonomy are ItemSchemeMaps
+            like ConceptSchemeMap and CategorySchemeMap with same structure-->
+            <!--
+                        <str:OrganisationSchemeMap agencyID="" id="">
+                            <com:Name></com:Name>
+                            <str:Source>
+                            </str:Source>
+                            <str:Target>
+                               
+                            </str:Target>
+                        </str:OrganisationSchemeMap>
+                        <str:ReportingTaxonomyMap agencyID="" id="">
+                            <com:Name></com:Name>
+                            <str:Source>
+                            </str:Source>
+                            <str:Target>
+                            </str:Target>
+                        </str:ReportingTaxonomyMap> -->
+    </mes:Structures>
+</mes:Structure>

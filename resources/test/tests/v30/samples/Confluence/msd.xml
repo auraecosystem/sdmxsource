@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mes:Structure
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xml="http://www.w3.org/XML/1998/namespace"
+        xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"
+        xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure"
+        xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"
+        xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <mes:Header>
+        <mes:ID>IREF262603</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" /></mes:Header>
+    <mes:Structures>
+        <str:Metadataflows>
+            <str:Metadataflow id="TEST_MDF" agencyID="EXAMPLE">
+                <com:Name xml:lang="en">Test metadataflow</com:Name>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=SDMX:MSD(1.0.0-draft)</str:Structure>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=*:*(*)</str:Target>
+            </str:Metadataflow>
+        </str:Metadataflows>
+        <str:MetadataStructures>
+            <str:MetadataStructure agencyID="SDMX" id="MSD" version="1.0.0-draft">
+                <com:Name>MSD 3.0 sample</com:Name>
+                <str:MetadataStructureComponents>
+                    <str:MetadataAttributeList>
+                        <str:MetadataAttribute id="CONTACT" isPresentational="true">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT</str:ConceptIdentity>
+                            <str:MetadataAttribute id="CONTACT_NAME" minOccurs="1" maxOccurs="1">
+                                <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT_NAME</str:ConceptIdentity>
+                                <str:LocalRepresentation>
+                                    <str:TextFormat textType="String"/>
+                                </str:LocalRepresentation>
+                            </str:MetadataAttribute>
+                            <str:MetadataAttribute id="ADDRESS" minOccurs="1" maxOccurs="3"
+                                                   isPresentational="true">
+                                <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).ADDRESS</str:ConceptIdentity>
+                                <str:MetadataAttribute id="HOUSE_NUMBER" minOccurs="1"
+                                                       maxOccurs="1">
+                                    <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).HOUSE_NUMBER</str:ConceptIdentity>
+                                    <str:LocalRepresentation>
+                                        <str:TextFormat textType="Integer"/>
+                                    </str:LocalRepresentation>
+                                </str:MetadataAttribute>
+                            </str:MetadataAttribute>
+                        </str:MetadataAttribute>
+                    </str:MetadataAttributeList>
+                </str:MetadataStructureComponents>
+            </str:MetadataStructure>
+        </str:MetadataStructures>
+    </mes:Structures>
+</mes:Structure>

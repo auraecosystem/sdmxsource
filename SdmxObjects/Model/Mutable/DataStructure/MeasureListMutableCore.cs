@@ -70,6 +70,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 List<MeasureMutableCore> mutableMeasures = objTarget.Measures.Select(m => new MeasureMutableCore(m)).ToList();
                 this._measureMutables.AddRange(mutableMeasures);
             }
+
+            this.UsePrimaryMeasure = objTarget.UsePrimaryMeasure;
         }
 
         /// <summary>
@@ -107,5 +109,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             this._measureMutables.Add(measure);
         }
+
+        /// <summary>
+        /// Use PrimaryMeasure
+        /// </summary>
+        public bool UsePrimaryMeasure { get; set; }
     }
 }
