@@ -1888,16 +1888,15 @@ namespace SdmxDataParserTests
         }
 
         [Test]
-        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,1,CON_USD,C,String,Alphanumeric")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,A,0,1,CON_USD,C")]
         [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,String,Alphanumeric")]
-        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,TIME_PERIOD,OBS_VALUE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,2012,3656.221957,String,Alphanumeric")]
-        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE,STRING_TYPE,STRING_MULTILANG_TYPE", "A,G,SI_POV_DAY1,1,F,A,0,1,CON_USD,C,String,Alphanumeric")]
+        [TestCase("FREQ,REPORTING_TYPE,SERIES,REF_AREA,SEX,OBS_STATUS,UNIT_MULT,UNIT_MEASURE,NATURE", "A,G,SI_POV_DAY1,1,F,2012,A,0,1,CON_USD,C")]
         public void TestCsvV20DataWriterEngine(string componentsToReport, string valuesToWrite)
         {
             var reportedComponents = componentsToReport.Split(",").ToList();
             var reportedValues = valuesToWrite.Split(",");
 
-            var csvOptions = new SdmxCsvOptions(',', null, reportedComponents) { UseLabels = false };
+            var csvOptions = new SdmxCsvOptions(',', null, reportedComponents) { UseLabels = true };
             var filePath = "tests/v21/CsvV2.xml";
 
             var sdmxObjects = GetSdmxObjects(filePath);
@@ -1905,13 +1904,13 @@ namespace SdmxDataParserTests
 
             var dimensions = dsd.DimensionList.Dimensions.Where(d => reportedComponents.Contains(d.Id)).ToList();
             var attributes = dsd.AttributeList.Attributes.Where(a => reportedComponents.Contains(a.Id)).ToList();
-            var metadataAttributes = new List<string> { "STRING_TYPE", "STRING_MULTILANG_TYPE" };
+            var metadataAttributes = new List<string> { "STRING_TYPE", "STRING_MULTILANG_TYPE" }
+                .Where(x => reportedComponents.Contains(x))
+                .ToList();
 
             var obsValue = "";
-            var obsValueIndex = 0;
             if (reportedComponents.Contains("OBS_VALUE"))
             {
-                obsValueIndex = 1;
                 obsValue = reportedValues[reportedComponents.IndexOf("OBS_VALUE")];
             }
 
@@ -1961,35 +1960,11 @@ namespace SdmxDataParserTests
             Assert.AreEqual("STRUCTURE", csvHeaders[0]);
             Assert.AreEqual(2 + reportedComponents.Count, csvHeaders.Length);
 
-            var j = 0;
-            for (var i = 0; i < dimensions.Count; i++)
+            for (var i = 0; i < reportedComponents.Count; i++)
             {
-                Assert.AreEqual(dimensions[i].Id, csvHeaders[i + 2]);
-                Assert.AreEqual(reportedValues[j], rowValues[i + 2]);
-                j++;
+                Assert.IsTrue(csvHeaders[i + 2].StartsWith(reportedComponents[i]));
+                Assert.IsTrue(rowValues[i + 2].StartsWith(reportedValues[i]));
             }
-
-            if(reportedComponents.Contains("OBS_VALUE"))
-            {
-                Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + 2]);
-                Assert.AreEqual(obsValue, rowValues[dimensions.Count + 2]);
-                j++;
-            }
-
-            for (var i = 0; i < attributes.Count; i++)
-            {
-                Assert.AreEqual(attributes[i].Id, csvHeaders[i + 2 + obsValueIndex + dimensions.Count]);
-                Assert.AreEqual(reportedValues[j], rowValues[i + 2 + obsValueIndex + dimensions.Count]);
-                j++;
-            }
-
-            for (var i = 0; i < metadataAttributes.Count; i++)
-            {
-                Assert.AreEqual(metadataAttributes[i], csvHeaders[i + 2 + obsValueIndex + dimensions.Count + attributes.Count]);
-                Assert.AreEqual(reportedValues[j], rowValues[i + 2 + obsValueIndex + dimensions.Count + attributes.Count]);
-                j++;
-            }
-
         }
 
         private List<string> WriteCsvFile(string filePath, DataEnumType dataEnumType, SdmxCsvOptions csvOptions, bool clearAttributes, out IDataStructureObject dsd, Action<IDataWriterEngine> writeCsv)

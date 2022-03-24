@@ -34,6 +34,58 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         }
 
         /// <summary>
+        /// Writes the attribute value.
+        /// </summary>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <param name="valueRen">
+        /// The value.
+        /// </param>
+        public override void WriteAttributeValue(string id, string valueRen)
+        {
+            this.CheckClosed();
+            this.CheckDatasetStarted();
+
+            if (currentPosition == DataPosition.Group)
+            {
+                var attributeKeyValue = new KeyValuePair<string, string>(id, valueRen);
+                if (!this._groupValues.ContainsKey(_currentGroupKey))
+                {
+                    this._groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>(){
+                        attributeKeyValue });
+                }
+                else
+                {
+                    this._groupValues[_currentGroupKey].Add(attributeKeyValue);
+                }
+                return;
+            }
+            if (currentPosition == DataPosition.SeriesKey)
+            {
+                currentPosition = DataPosition.SeriesKeyAttribute;
+            }
+
+            Column column;
+
+            if (!this.columnMap.TryGetValue(this.GetAttrId(id), out column))
+                throw new InvalidOperationException("Invalid Attribute: " + id);
+
+            var arr = this.seriesBuffer;
+
+            if (this.currentPosition == DataPosition.Observation)
+            {
+                arr = this.currentObsBuffer;
+            }
+            else if (this.currentPosition == DataPosition.Dataset)
+            {
+                arr = this.datasetBuffer;
+            }
+
+            arr[column.Index] = this.GetValue(valueRen, column);
+        }
+
+        /// <summary>
         /// Start a group.
         /// </summary>
         /// <param name="groupId">
@@ -213,6 +265,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.csvWriter.NextRecord();
         }
 
+        private string GetColumn(IComponent component)
+        {
+            if (!this._csvOptions.UseLabels)
+                return component.Id;
+
+            var superObj = this.currentDsdSuperObject.GetComponentById(component.Id);
+
+            return component.Id + ": " + this._translator.GetTranslation(superObj.Concept.Names);
+        }
         #endregion
     }
 }

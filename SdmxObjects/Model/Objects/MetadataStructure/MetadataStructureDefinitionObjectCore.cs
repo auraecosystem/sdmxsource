@@ -447,7 +447,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="metadataAttributeObject">The metadataAttributeObject.</param>
         private void AddMetadataAttribute(ICollection<IMetadataAttributeObject> result, IMetadataAttributeObject metadataAttributeObject)
         {
-            result.Add(metadataAttributeObject);
+            if (!metadataAttributeObject.Presentational.IsTrue)
+            {
+                result.Add(metadataAttributeObject);
+            }
 
             if (metadataAttributeObject.MetadataAttributes == null)
             {
@@ -456,7 +459,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             foreach (var metadataAttribute in metadataAttributeObject.MetadataAttributes)
             {
-                result.Add(metadataAttribute);
+                if (!metadataAttributeObject.Presentational.IsTrue)
+                {
+                    result.Add(metadataAttributeObject);
+                }
+
                 AddMetadataAttribute(result, metadataAttribute);
             }
         }

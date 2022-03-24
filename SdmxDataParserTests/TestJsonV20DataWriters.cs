@@ -22,6 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
+using Newtonsoft.Json;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
@@ -253,6 +254,9 @@ namespace SdmxDataParserTests
                 dataWriter.WriteGroupKeyValue("REF_AREA", "233");
                 dataWriter.WriteGroupKeyValue("SEX", "M");
                 dataWriter.WriteAttributeValue("STRING_MULTILANG_TYPE", jsonValue);
+                dataWriter.WriteAttributeValue("CONTACT.CONTACT_NAME", "John Doe");
+                dataWriter.WriteAttributeValue("CONTACT.CONTACT_EMAIL", "john.doe@hotmail.com");
+                dataWriter.WriteAttributeValue("CONTACT.CONTACT_PHONE", "(1)2334-114-444");
 
                 // data ---------------------------------------
 
@@ -281,8 +285,9 @@ namespace SdmxDataParserTests
         public void ParseMetaJson()
         {
             var json = "{en: \"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">STAT.Contact@oecd.org</a>\", fr: \"<a href=\\\"mailto:STAT.Contact@oecd.org\\\">STAT.Contact@oecd.org</a>\"}";
+            var token = JToken.Parse(json);
 
-            Assert.IsNotNull(json);
+            Assert.IsNotNull(token);
         }
 
         /// <summary>

@@ -4,9 +4,7 @@ using System.Collections.Generic;
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System.IO;
-    using System.Linq;
     using Api.Constants;
-    using Api.Constants.InterfaceConstant;
     using Api.Engine;
     using Api.Manager.Retrieval;
     using Api.Model;
@@ -31,8 +29,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     {
         protected readonly ISdmxSuperObjectRetrievalManager superObjectRetrievalManager;
         protected IDataStructureSuperObject currentDsdSuperObject;
-        private SdmxCsvOptions _csvOptions;
-        private ITranslator _translator;
+        protected SdmxCsvOptions _csvOptions;
+        protected ITranslator _translator;
         protected DataPosition currentPosition;
         protected Dictionary<string, Column> columnMap;
         protected string dimensionAtObservation;
@@ -51,6 +49,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             new Dictionary<string, string>();
         protected string[] groupBuffer;
 
+        protected List<KeyValuePair<string, string>> _currentMsdAttributes =
+            new List<KeyValuePair<string, string>>();
         /// <summary>
         /// 
         /// </summary>
@@ -136,6 +136,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.ResetSeriesKey();
             this.ResetGroupBuffer();
             _currentGroupKey = new Dictionary<string, string>();
+            _currentMsdAttributes = new List<KeyValuePair<string, string>>();
 
             this.currentPosition = DataPosition.SeriesKey;
         }
@@ -178,48 +179,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         /// <param name="valueRen">
         /// The value.
         /// </param>
-        public void WriteAttributeValue(string id, string valueRen)
-        {
-            this.CheckClosed();
-            this.CheckDatasetStarted();
-
-            if(currentPosition == DataPosition.Group)
-            {
-                var attributeKeyValue = new KeyValuePair<string, string>(id, valueRen);
-                if (!this._groupValues.ContainsKey(_currentGroupKey))
-                {
-                    this._groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>(){
-                        attributeKeyValue });
-                }
-                else
-                {
-                    this._groupValues[_currentGroupKey].Add(attributeKeyValue);
-                }
-                return;
-            }
-            if(currentPosition == DataPosition.SeriesKey)
-            {
-                currentPosition = DataPosition.SeriesKeyAttribute;
-            }
-
-            Column column;
-
-            if (!this.columnMap.TryGetValue(this.GetAttrId(id), out column))
-                throw new InvalidOperationException("Invalid Attribute: " + id);
-
-            var arr = this.seriesBuffer;
-
-            if (this.currentPosition == DataPosition.Observation)
-            {
-                arr = this.currentObsBuffer;
-            }
-            else if (this.currentPosition == DataPosition.Dataset)
-            {
-                arr = this.datasetBuffer;
-            }
-
-            arr[column.Index] = this.GetValue(valueRen, column);
-        }
+        public abstract void WriteAttributeValue(string id, string valueRen);
 
         /// <summary>
         /// Start a group.
@@ -328,16 +288,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             return "DIM::" + id;
         }
 
-        protected string GetColumn(IComponent component)
-        {
-            if (!this._csvOptions.UseLabels)
-                return component.Id;
-
-            var superObj = this.currentDsdSuperObject.GetComponentById(component.Id);
-
-            return component.Id + ": " + this._translator.GetTranslation(superObj.Concept.Names);
-        }
-
         protected abstract void GenerateGroupBuffer(string timeValue);
 
         /// <summary>
@@ -375,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected string GetValue(string value, Column column)
         {
-            if (!this._csvOptions.UseLabels)
+            if (!this._csvOptions.UseLabels || column.IsMeta)
                 return value;
 
             return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
@@ -400,6 +350,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             private string _id;
             public int Index { get; }
             public bool IsTime { get; }
+            public bool IsMeta { get; set; }
 
             public Column(string id, int index, bool isTime = false)
             {
