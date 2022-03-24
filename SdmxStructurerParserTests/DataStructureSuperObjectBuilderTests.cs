@@ -134,17 +134,15 @@ namespace SdmxStructureParserTests
 
             IDataStructureSuperObject dataStructureSuperBean = superBeans.DataStructures.First();
             var annotation = dataStructureSuperBean.Annotations.First();
-            var enKey = new CultureInfo("en");
-            var frKey = new CultureInfo("fr");
+            var url = annotation.Urls.First();
+            var enKey = "en";
             var enUri = new Uri("https://some.example.ie/en");
 
             //Assertions for annotations
-            Assert.That(annotation.Urls, Has.Count.EqualTo(2));
+            Assert.That(annotation.Urls, Has.Count.EqualTo(1));
             Assert.AreEqual(annotation.Value, "annotationValue");
-            Assert.IsTrue(annotation.Urls.ContainsKey(enKey));
-            Assert.IsTrue(annotation.Urls.ContainsKey(frKey));
-            Assert.AreEqual(annotation.Urls[enKey], enUri);
-            Assert.AreEqual(annotation.Urls[frKey], new Uri("https://www.exemple.fr"));
+            Assert.AreEqual(enKey, url.Locale);
+            Assert.AreEqual(enUri, url.Uri);
             Assert.AreEqual(annotation.Url, enUri);
         }
 
@@ -158,15 +156,14 @@ namespace SdmxStructureParserTests
 
             IDataStructureSuperObject dataStructureSuperBean = superBeans.DataStructures.First();
             var annotation = dataStructureSuperBean.Annotations.First();
-            var enKey = new CultureInfo("en");
             var enUri = new Uri("https://some.example.ie/en");
 
             //Assertions for annotations
             Assert.AreEqual(annotation.Url, enUri);
             Assert.AreEqual(annotation.Value, "annotationValue");
             Assert.That(annotation.Urls, Has.Count.EqualTo(1));
-            Assert.IsTrue(annotation.Urls.ContainsKey(enKey));
-            Assert.AreEqual(annotation.Urls[enKey], enUri);
+            Assert.AreEqual(null, annotation.Urls.First().Locale);
+            Assert.AreEqual(enUri, annotation.Urls.First().Uri);
         }
 
         private static ISdmxObjects BuildDataStructureMutableBeanWithPrimaryMeasure()
@@ -241,7 +238,6 @@ namespace SdmxStructureParserTests
                 Value = "annotationValue"
             };
             annotation.AddUrl("en", new Uri("https://some.example.ie/en"));
-            annotation.AddUrl("fr", new Uri("https://www.exemple.fr"));
             dsd.AddAnnotation(annotation);
             mutableBeans.AddDataStructure(dsd);
 

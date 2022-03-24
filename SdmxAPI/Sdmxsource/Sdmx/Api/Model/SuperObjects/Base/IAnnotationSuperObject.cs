@@ -88,9 +88,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
         ///     Introduced in SDMX 3.0.0
         /// </summary>
         /// <returns>
-        ///     A dictionary of AnnotationURLs
+        ///     A list of AnnotationURLs
         /// </returns>
-        IDictionary<CultureInfo, Uri> Urls { get; }
+        IList<IAnnotationUrlSuperObject> Urls { get; }
 
         /// <summary>
         /// AnnotationValue holds a non-localised value for the annotation

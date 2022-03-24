@@ -18,6 +18,7 @@
                 <com:Annotations>
                     <com:Annotation>
                         <com:AnnotationURL xml:lang="en">https://some.example.ie/en</com:AnnotationURL>
+						<com:AnnotationURL>https://www.testnolang.com/</com:AnnotationURL>
                         <com:AnnotationURL xml:lang="fr">https://www.exemple.fr/</com:AnnotationURL>
                         <com:AnnotationValue>NonLocalised value</com:AnnotationValue>
                     </com:Annotation>

@@ -80,12 +80,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (!ObjectUtil.ValidString(this._locale))
                 {
-                    this._locale = DefaultLocale;
+                    this._locale = null;
                 }
-
-                // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
-                this._locale = this._locale.Replace("_", "-");
-                this._locale = value;
+                else
+                {
+                    // Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
+                    this._locale = this._locale.Replace("_", "-");
+                    this._locale = value;
+                }
             }
         }
 
@@ -125,11 +127,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="uri">The uri</param>
         /// <param name="parent">The parent</param>
         public AnnotationUrlCore(Uri uri, ISdmxObject parent)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AnnotationUrl), parent)
+            : this(null, uri, parent)
         {
-            this._locale = DefaultLocale;
-            this._uri = uri;
-            this.Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -145,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(mutable, parent)
         {
             this._locale = mutable.Locale;
-            this._uri = mutable.Uri;
+            this._uri = new Uri(mutable.Uri);
             this.Validate();
         }
 
@@ -195,13 +194,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this._locale))
+            if (!ObjectUtil.ValidString(this._locale))
             {
-                // Default
-                this._locale = DefaultLocale;
+                // Default to no locale
+                this._locale = null;
             }
-
-            if (!this.ParseLocale(this._locale))
+            // if locale was provided, check if it is valid
+            else if (!this.ParseLocale(this._locale))
             {
                 throw new SdmxSemmanticException("Illegal Locale: " + this._locale);
             }

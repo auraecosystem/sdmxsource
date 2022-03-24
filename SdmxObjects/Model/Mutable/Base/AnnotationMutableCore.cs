@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <inheritdoc/>
         public virtual void AddUrl(string locale, Uri uri)
         {
-            this._urls.Add(new AnnotationUrlMutableCore(locale, uri));
+            this._urls.Add(new AnnotationUrlMutableCore(locale, uri.ToString()));
         }
 
         /// <summary>

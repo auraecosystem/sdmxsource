@@ -82,32 +82,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The build local map for annotation URLs
-        /// </summary>
-        /// <param name="urls">The URLs</param>
-        /// <returns>The local map</returns>
-        public static IDictionary<CultureInfo, Uri> BuildLocaleMap(IList<IAnnotationURL> urls)
-        {
-            if (urls == null)
-            {
-                return null;
-            }
-
-            IDictionary<CultureInfo, Uri> buildLocalMap = new Dictionary<CultureInfo, Uri>();
-
-            /* foreach */
-            foreach (IAnnotationURL currentUrl in urls)
-            {
-                string lang = currentUrl.Locale;
-                Uri valueRen = currentUrl.Uri;
-                var loc = new CultureInfo(lang);
-                buildLocalMap.Add(loc, valueRen);
-            }
-
-            return buildLocalMap;
-        }
-
-        /// <summary>
         ///     The get string by default locale.
         /// </summary>
         /// <param name="localToStringMap">

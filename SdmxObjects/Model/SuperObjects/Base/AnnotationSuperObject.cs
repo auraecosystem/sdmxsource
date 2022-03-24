@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     The annotation urls
         /// </summary>
-        private readonly IDictionary<CultureInfo, Uri> _urls;
+        private readonly IList<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationSuperObject" /> class.
@@ -63,7 +63,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             this.Type = annotation.Type;
             this.Texts = LocaleUtil.BuildLocalMap(annotation.Text);
             this.Value = annotation.Value;
-            this._urls = LocaleUtil.BuildLocaleMap(annotation.Urls);
+
+            if (annotation.Urls != null)
+            {
+                foreach(var url in annotation.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlSuperObject(url));
+                }
+            }
         }
 
         /// <summary>
@@ -120,13 +127,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <inheritdoc/>
-        public IDictionary<CultureInfo, Uri> Urls 
+        public IList<IAnnotationUrlSuperObject> Urls 
         { 
             get
             {
                 if (!_urls.Any() && _uri != null)
                 {
-                    return new Dictionary<CultureInfo, Uri>() { { LocaleUtil.DefaultLocales.First(), _uri } };
+                    return new List<IAnnotationUrlSuperObject>() { new AnnotationUrlSuperObject(_uri, null) }.AsReadOnly();
                 }
                 return _urls;
             }
@@ -141,8 +148,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <returns></returns>
         private Uri GetDefaultUri()
         {
-            return  this._urls.FirstOrDefault(x => LocaleUtil.DefaultLocales.Contains(x.Key)).Value
-                ?? this.Urls.FirstOrDefault().Value;
+            IEnumerable<string> defaultLocales = LocaleUtil.DefaultLocales.Select(l => l.ThreeLetterISOLanguageName);
+            return  this._urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
+                ?? this.Urls.FirstOrDefault()?.Uri;
         }
     }
 }

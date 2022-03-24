@@ -41,6 +41,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// The URL to the external resource
         /// </summary>
-        Uri Uri { get; set; }
+        string Uri { get; set; }
     }
 }

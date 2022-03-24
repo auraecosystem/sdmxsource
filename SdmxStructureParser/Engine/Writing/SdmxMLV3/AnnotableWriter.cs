@@ -60,7 +60,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                         foreach (var annotationURL in annotation.Urls)
                         {
                             writer.WriteStartElement("AnnotationURL", SdmxConstants.CommonNs300);
-                            writer.WriteAttributeString("xml", "lang", SdmxConstants.Xmlns, annotationURL.Locale);
+                            if (ObjectUtil.ValidString(annotationURL.Locale))
+                            {
+                                writer.WriteAttributeString("xml", "lang", SdmxConstants.Xmlns, annotationURL.Locale);
+                            }
                             writer.WriteString(annotationURL.Uri.ToString());
                             writer.WriteEndElement(); // END AnnotationURL
                         } 

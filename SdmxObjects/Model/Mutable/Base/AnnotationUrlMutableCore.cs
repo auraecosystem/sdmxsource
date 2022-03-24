@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The valueren.
         /// </summary>
-        private Uri _uri;
+        private string _uri;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableMutableCore"/> class.
@@ -56,11 +56,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="AnnotableMutableCore"/> class
+        ///     with no localisation.
+        /// </summary>
+        /// <param name="uri"></param>
+        public AnnotationUrlMutableCore(string uri)
+            : this(null, uri)
+        {
+        }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableMutableCore"/> class.
         /// </summary>
         /// <param name="locale">The locale</param>
         /// <param name="uri">The uri</param>
-        public AnnotationUrlMutableCore(string locale, Uri uri)
+        public AnnotationUrlMutableCore(string locale, string uri)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AnnotationUrl))
         {
             this._locale = locale;
@@ -75,7 +85,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             : base(annotationURL)
         {
             this._locale = annotationURL.Locale;
-            this._uri = annotationURL.Uri;
+            if (annotationURL.Uri != null)
+            {
+                this._uri = annotationURL.Uri.ToString();
+            }
         }
 
         /// <summary>
@@ -97,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the uri.
         /// </summary>
-        public virtual Uri Uri
+        public virtual string Uri
         {
             get
             {
