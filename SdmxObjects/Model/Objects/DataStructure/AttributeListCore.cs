@@ -275,7 +275,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeList)sdmxObject;
+
                 if (!this.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(this._metadataAttributeUsage, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
