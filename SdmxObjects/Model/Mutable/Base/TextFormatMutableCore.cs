@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._pattern = textFormat.Pattern;
             if (textFormat.SentinelValues != null)
             {
-                this._sentinelValues.AddRange(textFormat.SentinelValues.Select(v => new SentinelValueMutableCore()));
+                this._sentinelValues.AddRange(textFormat.SentinelValues.Select(v => new SentinelValueMutableCore(v)));
             }
         }
 

@@ -194,6 +194,19 @@ namespace SdmxStructureParserTests
             Assert.True(sdmxObjects.DataStructures.First().GetAttribute("TITLE").Representation.TextFormat.Multilingual.IsTrue);
         }
 
+        [Test]
+        public void Read300samplewithSentinelValues()
+        {
+            ISdmxObjects sdmxObjects = ReadStructures("tests/v30/datastructure-3.0.xml", SdmxSchemaEnumType.VersionThree);
+            IDataStructureObject dsd = sdmxObjects.DataStructures.First();
+            IAttributeObject attribute = dsd.GetAttribute("OBS_PRE_BREAK");
+            Assert.NotNull(attribute.Representation);
+            Assert.NotNull(attribute.Representation.TextFormat);
+            Assert.AreEqual("-1", attribute.Representation.TextFormat.SentinelValues[0].Value);
+            Assert.AreEqual("en", attribute.Representation.TextFormat.SentinelValues[0].Names[0].Locale);
+            Assert.AreEqual("Non applicable value", attribute.Representation.TextFormat.SentinelValues[0].Names[0].Value);
+        }
+
         private void WriteStructures(ISdmxObjects readObjects, string outputName)
         {
             if (!Directory.Exists(TEST_OUTPUT_FOLDER))
