@@ -1,5 +1,41 @@
 # Changelog
 
+## sdmxsource.net v8.10.0 (2022-03-24)
+
+### Details v8.10.0
+
+SdmxSource support for the following schema version 3.0 features:
+
+1. Parse and write xml files in the SDMX v3.0 schema with DSDs, Dataflows, Codelists, Concept schemes
+1. Xml roundtrip unit test that compares the xml file parsed and the xml file writen
+1. Parse structure specific data from xml files
+1. Artefact and referenced versions support semantic versioning
+1. Referenced artefacts versions support wildcards
+1. Annotations with multiple localized URLs
+1. Structures with multiple measures
+1. Structures that uses reference metadata
+1. Structured Text (XHTML) values for Data Attributes and Measures
+1. Sentinel values in the representation of components
+1. Multi-lingual text values for Data Attributes and Measures.
+1. Array values in Data Attributes and Measures
+
+### Tickets v8.10.0
+
+The following new features added:
+
+- SDMXRI-1804: SdmxSource SDMX 3.0.0 StructureSpecificData XML parser (SDMX3.0)
+- SDMXRI-1719: SdmxSource SDMX 3.0 Support for Wildcards in versioning (SDMX3.0)
+- SDMXRI-1777: SdmxSource support for SDMXv3.0 Annotations (SDMX3.0)
+- SDMXRI-1725: SdmxSource SDMX 3.0 Support for DSD 3.0 Sentinel Values (SDMX3.0)
+- SDMXRI-1728: SdmxSource SDMX 3.0 Support for DSD 3.0 Metadata attributes (SDMX3.0)
+- SDMXRI-1718: SdmxSource SDMX 3.0 Support for semantic versioning (SDMX3.0)
+- SDMXRI-1727: SdmxSource SDMX 3.0 Support for DSD 3.0 MSD linkage (SDMX3.0)
+- SDMXRI-1801: SdmxSource SDMX 3.0.0 Structure XML parser (SDMX3.0)
+- SDMXRI-1802: SdmxSource SDMX 3.0.0 Structure XML writer (SDMX3.0)
+- SDMXRI-1724: SdmxSource SDMX 3.0 Support for DSD 3.0 Measures (SDMX3.0)
+- SDMXRI-1776: SdmxSource SDMX 3.0 Support for DSD 3.0 XHTML (SDMX3.0)
+- SDMXRI-1704: SdmxSource support for SDMX v3.0 DSD, Codelist, Concept scheme (SDMX3.0)
+
 ## sdmxsource.net v8.9.2 (2022-02-25)
 
 ### Details v8.9.2
