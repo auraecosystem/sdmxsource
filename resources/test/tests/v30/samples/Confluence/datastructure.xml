@@ -16,7 +16,7 @@
         <str:Dataflows>
             <str:Dataflow id="DF_EXAMPLE" agencyID="EXAMPLE" version="2.0.0-draft">
                 <com:Name xml:lang="en">Example Dataflow</com:Name>
-                <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=EXAMPLE:DSD_NEW_FEATURE(1.0.0+)</str:Structure>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=EXAMPLE:DSD_NEW_FEATURE(1.0.3-draft)</str:Structure>
             </str:Dataflow>
         </str:Dataflows>
         <str:DataStructures>
