@@ -206,7 +206,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The JSON V2.0
         /// </summary>
-        Json20
+        Json20,
+        Compact30,
+        Generic30
     }
 
     /// <summary>
@@ -428,6 +430,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                                DataEnumType.Json20,
                                                                                                SdmxSchemaEnumType.Json,
                                                                                                BaseDataFormatEnumType.Json)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType
+                                                                                           .Generic30,
+                                                                                           new DataType(
+                                                                                           DataEnumType.Generic30,
+                                                                                           SdmxSchemaEnumType.VersionThree,
+                                                                                           BaseDataFormatEnumType.Generic)
+                                                                                       },
+                                                                                       {
+                                                                                           DataEnumType
+                                                                                           .Compact30,
+                                                                                           new DataType(
+                                                                                           DataEnumType.Compact30,
+                                                                                           SdmxSchemaEnumType.VersionThree,
+                                                                                           BaseDataFormatEnumType.Compact)
                                                                                        }
                                                                                    };
 

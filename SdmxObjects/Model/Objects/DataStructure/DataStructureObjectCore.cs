@@ -99,6 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The _groups.
         /// </summary>
         private readonly IList<IGroup> _groups;
+        private bool _usePrimaryMeasure;
 
         /// <summary>
         ///     The _measure list.
@@ -242,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (components.MeasureList != null)
                     {
-                        this._measureList = new MeasureListCore(components.MeasureList.Content, this);
+                        this._measureList = new MeasureListCore(components.MeasureList.Content, this) { UsePrimaryMeasure = true};
                     }
 
                     this.PopulateComponentDic();
@@ -353,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (components.PrimaryMeasure != null)
                     {
-                        this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
+                        this._measureList = new MeasureListCore(components.PrimaryMeasure, this) { UsePrimaryMeasure = true };
                     }
 
                     if (ObjectUtil.ValidCollection(components.Attribute))
@@ -435,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (components.PrimaryMeasure != null)
                 {
-                    this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
+                    this._measureList = new MeasureListCore(components.PrimaryMeasure, this) { UsePrimaryMeasure = true }; ;
                 }
 
                 if (components.Attribute != null)
@@ -517,7 +518,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 IList<IComponent> returnList = new List<IComponent>();
                 returnList.AddAll(this._dimensionList.Dimensions);
                 returnList.AddAll(this.Attributes);
-                returnList.Add(this.PrimaryMeasure);
+                //this is done to keep backward compatibility
+                if (!this._measureList.UsePrimaryMeasure)
+                {
+                    returnList.AddAll(this.Measures); 
+                }
+                else
+                {
+                    returnList.Add(this.PrimaryMeasure);
+                }
 
                 return returnList;
             }

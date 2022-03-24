@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<message:GenericMetadata xmlns:generic="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/metadata/generic"
+                         xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"
+                         xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                         xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd">
+    <message:Header>
+        <message:ID>IREF411123</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-03-08T22:05:13Z</message:Prepared>
+        <message:Sender id="Unknown" />
+        <message:Receiver id="ANONYMOUS" />
+        <message:Structure structureID="TEST_MDF_1_0_0_draft">
+            <common:StructureUsage>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=EXAMPLE:TEST_MDF(1.0.0-draft)</common:StructureUsage>
+        </message:Structure>
+        <message:DataSetAction>Information</message:DataSetAction>
+        <message:Extracted>2021-03-08T22:05:13</message:Extracted>
+    </message:Header>
+    <!-- Agency here is actually the metadata provider-->
+    <message:MetadataSet id="ESMS_METADATA" agencyID="EXAMPLE.TEST1" version="2.5.2-draft">
+        <common:Name>Test reference metadataset</common:Name>
+        <generic:Metadataflow>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=EXAMPLE:TEST_MDF(1.0.0-draft)</generic:Metadataflow>
+        <!-- Not clear if all Targets must be specified -->
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=EXAMPLE:DF_EXAMPLE(2.0.0-draft)</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0.0).DP1</generic:Target>
+        <generic:Target>urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=EXAMPLE:DSD_NEW_FEATURE(1.0.3-draft).TIME_PERIOD</generic:Target>
+        <generic:Attribute id="CONTACT">
+            <generic:Attribute id="CONTACT_ORGANISATION">
+                <generic:Value>BIG_ORG</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="ORGANISATION_UNIT">
+                <generic:Value>UNIT1</generic:Value>
+            </generic:Attribute>
+            <generic:Attribute id="ORGANISATION_UNIT">
+                <generic:Value>UNIT2</generic:Value>
+            </generic:Attribute>
+        </generic:Attribute>
+    </message:MetadataSet>
+</message:GenericMetadata>

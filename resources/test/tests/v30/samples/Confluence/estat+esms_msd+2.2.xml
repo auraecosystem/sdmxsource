@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mes:Structure
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xml="http://www.w3.org/XML/1998/namespace"
+        xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message"
+        xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure"
+        xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common"
+        xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <mes:Header>
+        <mes:ID>IREF262603</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" /></mes:Header>
+    <mes:Structures>
+        <str:MetadataProviderSchemes>
+            <str:MetadataProviderScheme agencyID="EXAMPLE" id="METADATA_PROVIDERS">
+                <com:Name>Test metadata providers</com:Name>
+                <str:MetadataProvider id="TEST1">
+                    <com:Name>Test provider</com:Name>
+                </str:MetadataProvider>
+            </str:MetadataProviderScheme>
+        </str:MetadataProviderSchemes>
+        <str:Metadataflows>
+            <str:Metadataflow id="TEST_MDF" agencyID="EXAMPLE">
+                <com:Name xml:lang="en">Test metadataflow</com:Name>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=SDMX:MSD(1.0.0-draft)</str:Structure>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=*:*(*)</str:Target>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0).*</str:Target>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=*:*(*).TIME_PERIOD</str:Target>
+            </str:Metadataflow>
+        </str:Metadataflows>
+        <str:MetadataStructures>
+            <str:MetadataStructure id="ESMS_MSD" agencyID="ESTAT" version="2.2.0" >
+                <com:Name xml:lang="en">Euro-SDMX Metadata Structure Definition</com:Name>
+                <str:MetadataStructureComponents>
+                <str:MetadataAttributeList>
+                        <str:MetadataAttribute id="CONTACT" minOccurs="0" maxOccurs="unbounded">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="String"/>
+                            </str:LocalRepresentation>
+                            <str:MetadataAttribute id="CONTACT_ORGANISATION" minOccurs="1" maxOccurs="unbounded">
+                                <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).CONTACT_ORGANISATION</str:ConceptIdentity>
+                                <str:LocalRepresentation>
+                                    <str:TextFormat textType="String"/>
+                                </str:LocalRepresentation>
+                            </str:MetadataAttribute>
+                            <str:MetadataAttribute id="ORGANISATION_UNIT" minOccurs="1" maxOccurs="unbounded">
+                                <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ESTAT:SDMX_CDC(2.2).ORGANISATION_UNIT</str:ConceptIdentity>
+                                <str:LocalRepresentation>
+                                    <str:TextFormat textType="String"/>
+                                </str:LocalRepresentation>
+                            </str:MetadataAttribute>
+                       </str:MetadataAttribute>
+                </str:MetadataAttributeList>
+                </str:MetadataStructureComponents>
+            </str:MetadataStructure>
+        </str:MetadataStructures>
+        <str:MetadataProvisionAgreements>
+            <str:MetadataProvisionAgreement id="TEST_MPA" agencyID="EXAMPLE">
+                <com:Name xml:lang="en">Test 123</com:Name>
+                <str:Metadataflow>urn:sdmx:org.sdmx.infomodel.metadatastructure.Metadataflow=EXAMPLE:TEST_MDF(1.0.0)</str:Metadataflow>
+                <str:MetadataProvider>urn:sdmx:org.sdmx.infomodel.base.MetadataProvider=EXAMPLE:METADATA_PROVIDERS(1.0).TEST1</str:MetadataProvider>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=*:*(*)</str:Target>
+            </str:MetadataProvisionAgreement>
+        </str:MetadataProvisionAgreements>
+   </mes:Structures>
+</mes:Structure>

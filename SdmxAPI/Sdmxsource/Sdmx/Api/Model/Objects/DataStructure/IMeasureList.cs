@@ -47,5 +47,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// Introduced in SDMX v3.0.0 schema
         /// </summary>
         IList<IMeasure> Measures { get; }
+        
+        /// <summary>
+        /// Use PrimaryMeasure
+        /// </summary>
+        bool UsePrimaryMeasure { get; set; }
     }
 }

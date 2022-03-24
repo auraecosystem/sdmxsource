@@ -2710,6 +2710,10 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </summary>
         [System.CLSCompliantAttribute(false)]
         id = 534,
+        /// <summary>
+        /// Name of the complex node
+        /// </summary>
+        Comp = 703,
     }
     
     /// <summary>

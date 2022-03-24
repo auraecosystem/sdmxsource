@@ -77,6 +77,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this._measures.Add(new MeasureCore(this._primaryMeasure, this));
                 }
             }
+
+            UsePrimaryMeasure = measureList.UsePrimaryMeasure;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -100,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this._primaryMeasure =
                     new PrimaryMeasureCore(
                         (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
-                        measureList.Component[0].Content, 
+                        measureList.Component[0].Content,
                         this);
                 this._measures.Add(new MeasureCore(this._primaryMeasure, this));
             }
@@ -140,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The parent.
         /// </param>
         public MeasureListCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType primaryMeasure, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType primaryMeasure,
             IMaintainableObject parent)
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
@@ -221,8 +223,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this._primaryMeasure, composites);
+            if (UsePrimaryMeasure)
+            {
+                this.AddToCompositeSet(this._primaryMeasure, composites);
+            }
+            else
+            {
+                this.AddToCompositeSet(this._measures, composites);
+            }
             return composites;
         }
+
+        /// <summary>
+        /// Use PrimaryMeasure
+        /// </summary>
+        public bool UsePrimaryMeasure{ get; set; }
     }
 }

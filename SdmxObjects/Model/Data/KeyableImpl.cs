@@ -591,5 +591,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
             this._uniqueId = sb.ToString();
         }
+
+        public List<Tuple<string, List<IComplexNodeValue>>> ComplexAttributes { get; set; } = new List<Tuple<string, List<IComplexNodeValue>>>();
+
     }
 }

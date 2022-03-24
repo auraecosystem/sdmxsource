@@ -89,6 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private TimeFormat _timeFormat;
 
+        
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
         /// </summary>
@@ -434,5 +436,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
             return "Obs " + this._obsTime + " = " + this._obsValue + " - Attributes : " + sb;
         }
+        /// <summary>
+        /// Complex Values
+        /// </summary>
+        public Tuple<string, List<IComplexNodeValue>> ComplexObsValue
+        {
+            get;set;
+        }
+        /// <summary>
+        /// Multiple Measures Values
+        /// </summary>
+        public List<Tuple<string,string>> MultipleMeasuresValues { get; set; }
     }
 }

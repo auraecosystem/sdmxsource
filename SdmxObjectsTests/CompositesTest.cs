@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="CompositesTest.cs" company="EUROSTAT">
 //   Date Created : 2017-11-22
 //   Copyright (c) 2017 by the European Union. 
@@ -41,6 +41,7 @@ namespace SdmxObjectsTests
     {
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v30/datastructure-3.0.xml")]
         public void TestDsd(string file)
         {
             var sdmxObjects = new FileInfo(file).GetSdmxObjects(new StructureParsingManager());

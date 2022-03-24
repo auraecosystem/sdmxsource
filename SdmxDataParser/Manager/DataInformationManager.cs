@@ -200,12 +200,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                     }
 
                     break;
+                case SdmxSchemaEnumType.VersionThree:
+                    var dataFormat30 = ProcessV30(messageEnumType);
+                    if (dataFormat30 != null)
+                    {
+                        return dataFormat30;
+                    }
+
+                    break;
                 default:
                     throw new SdmxSyntaxException(ExceptionCode.XmlParseException, "Can not determine data type unknown namespaces defined");
             }
 
             string rootNode = XmlUtil.GetRootNode(sourceData);
             throw new SdmxSyntaxException("Unexpected root node '" + rootNode + "'");
+        }
+
+        private IDataFormat ProcessV30(MessageEnumType messageEnumType)
+        {
+            switch (messageEnumType)
+            {
+                case MessageEnumType.GenericData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic30));
+                case MessageEnumType.CompactData:
+                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact30));
+            }
+
+            return null;
         }
 
         /// <summary>

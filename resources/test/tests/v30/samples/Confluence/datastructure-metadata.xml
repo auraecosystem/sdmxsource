@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mes:Structure 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xmlns:xml="http://www.w3.org/XML/1998/namespace" 
+        xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" 
+        xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" 
+        xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" 
+        xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXMessage.xsd http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure https://raw.githubusercontent.com/sdmx-twg/sdmx-ml/develop/schemas/SDMXStructure.xsd">
+    <mes:Header>
+        <mes:ID>IREF262603</mes:ID>
+        <mes:Test>false</mes:Test>
+        <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
+        <mes:Sender id="Unknown" />
+        <mes:Receiver id="not_supplied" /></mes:Header>
+    <mes:Structures>
+        <str:Dataflows>
+            <str:Dataflow id="DF_MSD" agencyID="EXAMPLE" version="2.0.0-draft">
+                <com:Name xml:lang="en">Example Dataflow</com:Name>
+                <str:Structure>urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=EXAMPLE:DSD_MSD_REF(1.0.0+)</str:Structure>
+            </str:Dataflow>
+        </str:Dataflows>
+        <str:DataStructures>
+            <str:DataStructure isExternalReference="false" agencyID="EXAMPLE" id="DSD_MSD_REF" version="1.0.3-draft">
+                <com:Name xml:lang="en">Example</com:Name>
+                <str:DataStructureComponents>
+                    <str:DimensionList id="DimensionDescriptor">
+                        <str:Dimension id="FREQ" position="1">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).FREQ</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_FREQ(1.0.0)</str:Enumeration>
+                            </str:LocalRepresentation></str:Dimension>
+                        <str:Dimension id="CURRENCY" position="2">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).CURRENCY</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:Enumeration>urn:sdmx:org.sdmx.infomodel.codelist.Codelist=EXAMPLE:CL_CURRENCY(1.0.0)</str:Enumeration>
+                            </str:LocalRepresentation></str:Dimension>
+                        <str:TimeDimension id="TIME_PERIOD">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).TIME_PERIOD</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat textType="ObservationalTimePeriod" /></str:LocalRepresentation>
+                        </str:TimeDimension></str:DimensionList>
+                    <str:AttributeList id="AttributeDescriptor">
+                        <str:Attribute id="TIME_FORMAT">
+                            <str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).TIME_FORMAT</str:ConceptIdentity>
+                            <str:LocalRepresentation>
+                                <str:TextFormat minLength="3" textType="String" maxLength="3" /></str:LocalRepresentation>
+                            <str:AttributeRelationship>
+                                <str:Dimension>FREQ</str:Dimension>
+                                <str:Dimension>CURRENCY</str:Dimension>
+                            </str:AttributeRelationship>
+                        </str:Attribute>
+                        <!-- Metadata attributes we can just reference and -->
+                        <str:MetadataAttributeUsage>
+                            <!-- we assume this metadata attribute has a multi-lingual multi-value data type -->
+                            <str:MetadataAttributeReference>CONTACT_ORGANISATION</str:MetadataAttributeReference>
+                            <str:AttributeRelationship>
+                                <str:Dimension>CURRENCY</str:Dimension>
+                            </str:AttributeRelationship>
+                       </str:MetadataAttributeUsage>
+                        <!-- we assume this metadata attribute has a single simple data type -->
+                        <str:MetadataAttributeUsage>
+                            <str:MetadataAttributeReference>ORGANISATION_UNIT</str:MetadataAttributeReference>
+                            <str:AttributeRelationship>
+                                <str:Observation/>
+                            </str:AttributeRelationship>
+                        </str:MetadataAttributeUsage>
+                    </str:AttributeList>
+                    <str:MeasureList id="MeasureDescriptor">
+                        <str:Measure id="MEASURE1">
+							<str:ConceptIdentity>urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=EXAMPLE:EXAMPLE_CONCEPTS(1.0.0).MEASURE1</str:ConceptIdentity>
+                            <str:LocalRepresentation minOccurs="1" maxOccurs="1">
+                                <str:TextFormat textType="Double"/>
+                            </str:LocalRepresentation>
+                        </str:Measure>
+                    </str:MeasureList>
+                </str:DataStructureComponents>
+                <str:Metadata>urn:sdmx:org.sdmx.infomodel.metadatastructure.MetadataStructure=ESTAT:ESMS_MSD(2.0.0)</str:Metadata>
+            </str:DataStructure>
+        </str:DataStructures>
+    </mes:Structures>
+</mes:Structure>
