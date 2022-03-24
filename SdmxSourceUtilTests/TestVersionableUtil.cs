@@ -24,7 +24,7 @@
 namespace SdmxSourceUtilTests
 {
     using NUnit.Framework;
-
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -159,6 +159,19 @@ namespace SdmxSourceUtilTests
         public void TestValidVersion(string version, bool expectedResult)
         {
             Assert.IsTrue(expectedResult == VersionableUtil.ValidVersion(version));
+            // "VerifyWildcardVersion" should continue validate the same way all previous cases
+            Assert.IsTrue(expectedResult == VersionableUtil.VerifyWildcardVersion(version));
+        }
+
+        [TestCase("2+.4.0", true)]
+        [TestCase("2.4+.0", true)]
+        [TestCase("2.4.0+", true)]
+        [TestCase("2.+4.0", false)]
+        [TestCase("2.4+.0+", false)]
+        [TestCase("2.+", false)]
+        public void TestWildcardVersion(string version, bool expectedResult)
+        {
+            Assert.IsTrue(expectedResult == VersionableUtil.VerifyWildcardVersion(version));
         }
     }
 }
