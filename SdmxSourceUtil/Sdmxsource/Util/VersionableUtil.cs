@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Util
 
     using System;
     using System.Globalization;
+    using System.Text;
     using System.Text.RegularExpressions;
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
@@ -119,21 +120,35 @@ namespace Org.Sdmxsource.Util
                 throw new ArgumentNullException("version");
             }
 
-            string[] itemsV1 = version.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+            StringBuilder sb = new StringBuilder();
+
+            string[] parts1 = version.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] itemsV1 = parts1[0].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
             int majorVersion = int.Parse(itemsV1[0], CultureInfo.InvariantCulture);
             if (majorIncrement)
             {
-                return ++majorVersion + ".0";
+                sb.Append(++majorVersion + ".0");
             }
-
-            int minorVersion = 0;
-            if (itemsV1.Length > 1)
+            else
             {
-                minorVersion = int.Parse(itemsV1[1], CultureInfo.InvariantCulture);
+                int minorVersion = 0;
+                if (itemsV1.Length > 1)
+                {
+                    minorVersion = int.Parse(itemsV1[1], CultureInfo.InvariantCulture);
+                }
+
+                minorVersion = minorVersion + 1;
+                sb.Append(majorVersion + "." + minorVersion);
             }
 
-            minorVersion = minorVersion + 1;
-            return majorVersion + "." + minorVersion;
+            // if has tag, add patch version and tag
+            if (parts1.Length > 1)
+            {
+                sb.Append(".0");
+                sb.Append("-" + parts1[1]);
+            }
+
+            return sb.ToString();
         }
 
         /// <summary>
@@ -149,8 +164,11 @@ namespace Org.Sdmxsource.Util
             VerifyVersion(version1);
             VerifyVersion(version2);
 
-            string[] itemsV1 = version1.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
-            string[] itemsV2 = version2.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] parts1 = version1.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] parts2 = version2.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+
+            string[] itemsV1 = parts1[0].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] itemsV2 = parts2[0].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
             int limit = (itemsV1.Length > itemsV2.Length) ? itemsV2.Length : itemsV1.Length;
 
             for (int i = 0; i < limit; i++)
@@ -162,6 +180,11 @@ namespace Org.Sdmxsource.Util
                 {
                     return compare > 0;
                 }
+            }
+            
+            if (itemsV1.Length == itemsV2.Length)
+            {
+                return parts1.Length < parts2.Length;
             }
 
             return itemsV1.Length > itemsV2.Length;
