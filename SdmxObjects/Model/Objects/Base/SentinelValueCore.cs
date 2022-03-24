@@ -105,32 +105,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Compares this object to another for equality.
         /// </summary>
-        /// <param name="bean">the object to compare to.</param>
+        /// <param name="obj">the object to compare to.</param>
         /// <param name="includeFinalProperties">indicates whether to compare final properties.</param>
         /// <returns><c>true</c> if found equal, <c>false</c> otherwise.</returns>
-        protected bool DeepEqualsInternal(INameableObject bean, bool includeFinalProperties)
+        public override bool DeepEquals(ISdmxObject obj, bool includeFinalProperties)
         {
-            if (bean == null)
+            if (obj == null)
             {
                 return false;
             }
-            //If the user has choosen not to include final properties, then ignore the name and description
-            if (includeFinalProperties)
+            if (obj.StructureType == this.StructureType)
             {
-                List<ITextTypeWrapper> beanNameOrdered = bean.Names.OrderBy(t => t.Locale).ToList();
-                List<ITextTypeWrapper> thisNameOrdered = this._name.OrderBy(t => t.Locale).ToList();
-                if (!this.Equivalent(thisNameOrdered, beanNameOrdered, includeFinalProperties))
+                ISentinelValue that = (ISentinelValue)obj;
+                if (!ObjectUtil.Equivalent(_value, that.Value))
                 {
                     return false;
                 }
-                List<ITextTypeWrapper> beanDescOrdered = bean.Descriptions.OrderBy(t => t.Locale).ToList();
-                List<ITextTypeWrapper> thisDescOrdered = this._description.OrderBy(t => t.Locale).ToList();
-                if (!this.Equivalent(thisDescOrdered, beanDescOrdered, includeFinalProperties))
+
+                //If the user has choosen not to include final properties, then ignore the name and description
+                if (includeFinalProperties)
                 {
-                    return false;
+                    List<ITextTypeWrapper> beanNameOrdered = that.Names.OrderBy(t => t.Locale).ToList();
+                    List<ITextTypeWrapper> thisNameOrdered = this._name.OrderBy(t => t.Locale).ToList();
+                    if (!this.Equivalent(thisNameOrdered, beanNameOrdered, includeFinalProperties))
+                    {
+                        return false;
+                    }
+                    List<ITextTypeWrapper> beanDescOrdered = that.Descriptions.OrderBy(t => t.Locale).ToList();
+                    List<ITextTypeWrapper> thisDescOrdered = this._description.OrderBy(t => t.Locale).ToList();
+                    if (!this.Equivalent(thisDescOrdered, beanDescOrdered, includeFinalProperties))
+                    {
+                        return false;
+                    }
                 }
+                return this.DeepEqualsInternal(that);
             }
-            return this.DeepEqualsInternal(bean, includeFinalProperties);
+
+            return true;
         }
 
 

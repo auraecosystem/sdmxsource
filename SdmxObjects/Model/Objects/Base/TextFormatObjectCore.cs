@@ -640,6 +640,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
+                if (!Equivalent(this._sentinelValues, that.SentinelValues, includeFinalProperties))
+                {
+                    return false;
+                }
+
                 return true;
             }
 
