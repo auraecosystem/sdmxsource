@@ -28,8 +28,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
     using System.Collections.Generic;
     using System.Text;
     using System.Xml;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
     public abstract class AnnotableParsingEngine : CommonParsingEngine
@@ -37,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         public void ParseAnnotableNext<T>(XmlReader reader, T obj, Dictionary<string, XmlParsingConsumer<T>> consumerMap)
             where T : IAnnotableMutableObject
         {
+            consumerMap.Put("Annotations", (l, r) => { });
             consumerMap.Put("Annotation", (l, r) =>
             {
                 IAnnotationMutableObject current = new AnnotationMutableCore();
@@ -46,6 +49,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
             });
 
             base.ParseNext(reader, obj, consumerMap);
+        }
+
+        /// <summary>
+        /// Parses an annotation URL
+        /// </summary>
+        /// <param name="reader">The xml reader</param>
+        /// <param name="consumer">The action to take the annotation URL.</param>
+        protected void ParseAnnotationURL(XmlReader reader, Action<IAnnotationUrlMutableObject> consumer)
+        {
+            string lang = reader.GetAttribute("lang", SdmxConstants.Xmlns);
+            if (!ObjectUtil.ValidString(lang))
+            {
+                lang = null;
+            }
+            string uri = ParseValue(reader);
+            consumer.Invoke(new AnnotationUrlMutableCore(lang, uri));
         }
 
         private bool ParseAnnotation(IAnnotationMutableObject current, XmlReader reader)
@@ -59,11 +78,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                     current.Type = ParseValue(reader);
                     break;
                 case "AnnotationValue":
-                    // TODO impl current.SetValue(reader.ElementText);
+                    current.Value = ParseValue(reader);
                     break;
                 case "AnnotationURL":
-                    // TODO impl current.AddURL(lang, text);
-                    current.Uri = new Uri(ParseValue(reader));
+                    ParseAnnotationURL(reader, current.AddUrl);
                     break;
                 case "AnnotationText":
                     ParseTextType(reader, current.AddText);

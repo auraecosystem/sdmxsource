@@ -62,5 +62,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
         /// </summary>
         /// <value> </value>
         Uri Url { get; }
+
+        /// <summary>
+        ///  Introduced in SDMX 3.0 to support multiple Urls 
+        /// </summary>
+        IList<IAnnotationUrlMutableObject> Urls { get; }
+
+        /// <summary>
+        ///     The value.
+        ///     Introduced in sdmx 3.0
+        /// </summary>
+        string Value { get; }
     }
 }

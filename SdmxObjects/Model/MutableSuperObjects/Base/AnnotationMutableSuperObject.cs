@@ -37,6 +37,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     /// </summary>
     public class AnnotationMutableSuperObject : IAnnotationMutableSuperObject
     {
+        private readonly IList<IAnnotationUrlMutableObject> _urls = new List<IAnnotationUrlMutableObject>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableSuperObject" /> class.
         /// </summary>
@@ -56,6 +58,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             }
 
             this.Type = annotation.Type;
+
+            if (annotation.Urls != null)
+            {
+                foreach (var url in annotation.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlMutableCore(url.Locale, url.Uri.ToString()));
+                }
+            }
+            this.Value = annotation.Value;
         }
 
         /// <summary>
@@ -84,6 +95,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
                     this.Texts.Add(new TextTypeWrapperMutableCore(text));
                 }
             }
+
+            if (annotation.Urls != null)
+            {
+                foreach (var url in annotation.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlMutableCore(url));
+                }
+            }
+            this.Value = annotation.Value;
         }
 
         /// <summary>
@@ -113,5 +133,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Gets the Uri of the annotation
         /// </summary>
         public Uri Url { get; private set; }
+
+        /// <inheritdoc/>
+        public string Value { get; private set; }
+
+        /// <inheritdoc/>
+        public IList<IAnnotationUrlMutableObject> Urls => _urls;
     }
 }

@@ -90,14 +90,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <returns>
         ///     The immutable list of AnnotationURL; else an empty list
         /// </returns>
-        // TODO uncomment and implement
-        //IList<IAnnotationURL> Url();
+        IList<IAnnotationURL> Urls { get; }
 
         /// <summary>
         /// AnnotationValue holds a non-localised value for the annotation
 	    /// Introduced in SDMX 3.0.0
         /// </summary>
-        // TODO uncomment and implement
-        //string Value { get; }
+        string Value { get; }
     }
 }

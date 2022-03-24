@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         protected void ParseTextType(XmlReader reader, Action<string, string> consumer)
         {
-            string lang = reader.GetAttribute(SdmxConstants.Xmlns, "lang");
+            string lang = reader.GetAttribute("lang", SdmxConstants.Xmlns);
             if (!ObjectUtil.ValidString(lang))
             {
                 lang = "en";

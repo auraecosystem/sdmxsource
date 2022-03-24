@@ -25,6 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Collections.ObjectModel;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -73,6 +75,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private Uri _uri;
 
         /// <summary>
+        ///     The annotation urls
+        /// </summary>
+        private readonly IList<IAnnotationURL> _urls = new List<IAnnotationURL>();
+
+        /// <summary>
+        ///     The value
+        /// </summary>
+        private readonly string _value;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
         /// </summary>
         /// <param name="annotationMutable">
@@ -91,6 +103,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._id = annotationMutable.Id;
             this._title = annotationMutable.Title;
             this._type = annotationMutable.Type;
+            this._value = annotationMutable.Value;
+
             if (annotationMutable.Text != null)
             {
                 foreach (ITextTypeWrapperMutableObject mutable in annotationMutable.Text)
@@ -99,6 +113,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     {
                         this._text.Add(new TextTypeWrapperImpl(mutable, this));
                     }
+                }
+            }
+
+            if(annotationMutable.Urls != null)
+            {
+                foreach (IAnnotationUrlMutableObject annotationUrl in annotationMutable.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlCore(annotationUrl, this));
                 }
             }
 
@@ -336,13 +358,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         /// <summary>
         ///     Gets the url.
+        ///     If not set, will return the default Uri from <see cref="Urls"/>.
         /// </summary>
         /// <exception cref="SdmxException">Throws Validate exception.</exception>
         public Uri Uri
         {
             get
             {
-                return this._uri;
+                return this._uri ?? GetDefaultUri();
             }
 
             private set
@@ -367,6 +390,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
         }
+
+        /// <summary>
+        /// Gets the list of Annotation URLs.
+        /// If empty, will return the <see cref="Uri"/> with <see cref="AnnotationUrlCore.DefaultLocale"/>.
+        /// </summary>
+        public IList<IAnnotationURL> Urls
+        {
+            get
+            {
+                if (!_urls.Any() && _uri != null)
+                {
+                    return new List<IAnnotationURL>() { new AnnotationUrlCore(_uri, this) };
+                }
+                return _urls;
+            }
+        }
+
+        /// <inheritdoc/>
+        public string Value => _value;
 
         /// <summary>
         ///     The deep equals.
@@ -437,10 +479,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     hashCode = (hashCode * 397) ^ (tt.Locale != null ? tt.Locale.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (tt.Value != null ? tt.Value.GetHashCode() : 0);
                 }
+                foreach (var url in this._urls)
+                {
+                    hashCode = (hashCode * 397) ^ (url.Locale != null ? url.Locale.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (url.Uri != null ? url.Uri.GetHashCode() : 0);
+                }
 
                 hashCode = (hashCode * 397) ^ (this._title != null ? this._title.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (this._type != null ? this._type.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (this._uri != null ? this._uri.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this._value != null ? this._value.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -486,12 +534,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!Equals(this._uri, annotation.Uri))
+                if (!Equals(this.Uri, annotation.Uri))
                 {
                     return false;
                 }
 
                 if (!this.Equivalent(this._text, annotation.Text, true))
+                {
+                    return false;
+                }
+
+                if (!string.Equals(_value, annotation.Value))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(Urls, annotation.Urls, true))
                 {
                     return false;
                 }
@@ -519,6 +577,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private void Validate()
         {
             ValidationUtil.ValidateTextType(this._text, null);
+        }
+
+        /// <summary>
+        /// Gets the default <see cref="Uri"/> from the list of <see cref="_urls"/>.
+        /// </summary>
+        /// <returns></returns>
+        private Uri GetDefaultUri()
+        {
+            IEnumerable<string> defaultLocales = LocaleUtil.DefaultLocales.Select(l => l.ThreeLetterISOLanguageName);
+            return this._urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
+                ?? this.Urls.FirstOrDefault()?.Uri;
         }
     }
 }

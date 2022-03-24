@@ -79,5 +79,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
         ///     The <see cref="string" /> .
         /// </returns>
         string GetText(CultureInfo locale);
+
+        /// <summary>
+        ///     AnnotationURL is a URI - typically a URL - which points to an external resource which may contain or supplement
+        ///     the annotation.These can be localised by indicating a language for the resource. If a language is not specified,
+        ///     the resource is assumed to not be localised. If a specific behavior is desired, an annotation type should be
+        ///     defined which specifies the use of this field more exactly.
+        ///     Introduced in SDMX 3.0.0
+        /// </summary>
+        /// <returns>
+        ///     A list of AnnotationURLs
+        /// </returns>
+        IList<IAnnotationUrlSuperObject> Urls { get; }
+
+        /// <summary>
+        /// AnnotationValue holds a non-localised value for the annotation
+	    /// Introduced in SDMX 3.0.0
+        /// </summary>
+        string Value { get; }
     }
 }

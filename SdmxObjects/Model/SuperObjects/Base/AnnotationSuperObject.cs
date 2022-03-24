@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -36,6 +36,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// </summary>
     public class AnnotationSuperObject : IAnnotationSuperObject
     {
+        /// <summary>
+        ///     The url.
+        /// </summary>
+        private Uri _uri;
+
+        /// <summary>
+        ///     The annotation urls
+        /// </summary>
+        private readonly IList<IAnnotationUrlSuperObject> _urls = new List<IAnnotationUrlSuperObject>();
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationSuperObject" /> class.
         /// </summary>
@@ -49,9 +59,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
 
             this.Title = annotation.Title;
-            this.Url = annotation.Uri;
+            this._uri = annotation.Uri;
             this.Type = annotation.Type;
             this.Texts = LocaleUtil.BuildLocalMap(annotation.Text);
+            this.Value = annotation.Value;
+
+            if (annotation.Urls != null)
+            {
+                foreach(var url in annotation.Urls)
+                {
+                    this._urls.Add(new AnnotationUrlSuperObject(url));
+                }
+            }
         }
 
         /// <summary>
@@ -83,7 +102,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     Gets the Uri of the annotation
         /// </summary>
-        public Uri Url { get; private set; }
+        public Uri Url 
+        {
+            get
+            {
+                if (this._uri == null)
+                {
+                    return GetDefaultUri();
+                }
+                return this._uri;
+            }
+        }
 
         /// <summary>
         ///     Gets the text of the annotation in the given locale
@@ -95,6 +124,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         public string GetText(CultureInfo locale)
         {
             return this.Title;
+        }
+
+        /// <inheritdoc/>
+        public IList<IAnnotationUrlSuperObject> Urls 
+        { 
+            get
+            {
+                if (!_urls.Any() && _uri != null)
+                {
+                    return new List<IAnnotationUrlSuperObject>() { new AnnotationUrlSuperObject(_uri, null) }.AsReadOnly();
+                }
+                return _urls;
+            }
+        }
+
+        /// <inheritdoc/>
+        public string Value { get; private set; }
+
+        /// <summary>
+        /// Gets the default <see cref="Uri"/> from the list of <see cref="_urls"/>.
+        /// </summary>
+        /// <returns></returns>
+        private Uri GetDefaultUri()
+        {
+            IEnumerable<string> defaultLocales = LocaleUtil.DefaultLocales.Select(l => l.ThreeLetterISOLanguageName);
+            return  this._urls.FirstOrDefault(x => defaultLocales.Contains(x.Locale))?.Uri
+                ?? this.Urls.FirstOrDefault()?.Uri;
         }
     }
 }

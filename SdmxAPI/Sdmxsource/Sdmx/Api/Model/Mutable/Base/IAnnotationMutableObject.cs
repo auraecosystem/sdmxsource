@@ -61,6 +61,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         Uri Uri { get; set; }
 
         /// <summary>
+        ///     Gets or sets the value.
+        ///     Introduced in SDMX 3.0
+        /// </summary>
+        string Value { get; set; }
+
+        /// <summary>
+        ///     Get the annotation urls
+        ///     Introduced in SDMX 3.0
+        /// </summary>
+        IList<IAnnotationUrlMutableObject> Urls { get; }
+
+        /// <summary>
+        ///     The add annotation url
+        /// </summary>
+        /// <param name="url">The url</param>
+        void AddUrl(IAnnotationUrlMutableObject url);
+
+        /// <summary>
+        ///     The add url.
+        /// </summary>
+        /// <param name="locale">The <see cref="IAnnotationUrlMutableObject.Locale"/>.</param>
+        /// <param name="url">The <see cref="IAnnotationUrlMutableObject.Uri"/>.</param>
+        void AddUrl(string locale, Uri url);
+
+        /// <summary>
         ///     The add text.
         /// </summary>
         /// <param name="text">
