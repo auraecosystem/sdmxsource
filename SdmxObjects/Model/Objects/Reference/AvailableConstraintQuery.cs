@@ -157,6 +157,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxNoResultsException("Cannot find datasetructure for query " + Dataflow.DataStructureRef);
             }
 
+            FirstNObservations = query.FirstNObservations;
+            LastNObservations = query.LastNObservations;
+
+            DimensionAtObservation = query.DimensionAtObservation;
+
             LastUpdatedDate = query.LastUpdatedDate;
             DataProvider = query.DataProvider;
             SetQueryFilters(query);
@@ -252,6 +257,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <inheritdoc />
         public AvailableConstraintQueryMode Mode { get; private set; }
+
+        /// <summary>
+        ///     Gets or sets the value of firstNObservations data query parameter.
+        /// </summary>
+        /// <value>
+        ///     The first n observations.
+        /// </value>
+        public int? FirstNObservations { get; private set; }
+
+        /// <summary>
+        ///     Gets or sets the value of lastNObservations data query parameter.
+        /// </summary>
+        /// <value>
+        ///     The last n observations.
+        /// </value>
+        public int? LastNObservations { get; private set; }
+
+        /// <summary>
+        ///     Gets or sets the value of dimensionAtObservation data query parameter.
+        /// </summary>
+        /// <value>
+        ///     The dimension at observation.
+        /// </value>
+        public string DimensionAtObservation { get; private set; }
 
         /// <summary>
         /// Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id

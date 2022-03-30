@@ -99,6 +99,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         AvailableConstraintQueryMode Mode { get; }
 
         /// <summary>
+        ///     Gets the value of firstNObservations parameter.
+        /// </summary>
+        int? FirstNObservations { get; }
+
+        /// <summary>
+        ///     Gets the value of lastNObservations parameter.
+        /// </summary>
+        int? LastNObservations { get; }
+
+        /// <summary>
+        ///     Gets or sets the value of dimensionAtObservation data query parameter.
+        /// </summary>
+        string DimensionAtObservation { get; }
+
+        /// <summary>
         ///     Gets the set of selections for this group - these are implicitly ANDED
         /// </summary>
         /// <value> </value>
