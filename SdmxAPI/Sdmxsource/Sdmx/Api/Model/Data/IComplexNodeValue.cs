@@ -29,10 +29,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
 {
     public interface IComplexNodeValue
     {
-        Type Type { get; set; }
+        Type Type { get;}
 
-        string Code { get; set; }
+        string Code { get; }
 
-        List<ITextTypeWrapper> TextValues { get; set; }
+        List<ITextTypeWrapper> TextValues { get; }
     }
 }
