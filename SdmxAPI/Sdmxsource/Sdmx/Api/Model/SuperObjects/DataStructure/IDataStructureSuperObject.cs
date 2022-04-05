@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> list of IPrimaryMeasureSuperObject </value>
-        IPrimaryMeasureSuperObject PrimaryMeasure { get; }
+        IMeasureSuperObject PrimaryMeasure { get; }
 
         /// <summary>
         /// Returns the list of DataStructure measures.

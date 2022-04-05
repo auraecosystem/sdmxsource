@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     ///     Represents an SDMX Measure List.
     ///     Introduced in SDMX 3.0.0
     /// </summary>
-    public interface IMeasure : IComponent, IUsage
+    public interface IMeasure : IComponent, IUsage, IPrimaryMeasure
     {
         /// <summary>
         ///     Gets the minimum allowed occurrences for an attribute or measure value in a dataset.

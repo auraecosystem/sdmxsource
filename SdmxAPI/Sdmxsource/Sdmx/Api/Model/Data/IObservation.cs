@@ -92,15 +92,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         ///     Gets the parent series key for this observation.  The returned object can not be null.
         /// </summary>
         IKeyable SeriesKey { get; }
+        
         /// <summary>
-        /// ComplexObsValue
+        /// get measures
         /// </summary>
-        Tuple<string, List<IComplexNodeValue>> ComplexObsValue { get; set; }
-        /// <summary>
-        /// Multiple Measures Values
-        /// </summary>
-        List<Tuple<string, string>> MultipleMeasuresValues { get; set; }
+        /// <returns></returns>
+        List<IKeyValue> GetMeasures();
 
+        /// <summary>
+        /// Get measure by concept
+        /// </summary>
+        /// <param name="concept"></param>
+        /// <returns></returns>
+        IKeyValue GetMeasure(string concept);
+
+        /// <summary>
+        /// Set measure values
+        /// </summary>
+        /// <param name="measures"></param>
+        void SetMeasures(List<IKeyValue> measures);
         
     }
 }

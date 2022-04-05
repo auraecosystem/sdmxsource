@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     #region Using directives
 
     using System;
+    using System.Collections.Generic;
 
     #endregion
 
@@ -46,5 +47,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         /// </summary>
         /// <value> </value>
         string Concept { get; }
+        /// <summary>
+        /// Get the complex node values 
+        /// </summary>
+        List<IComplexNodeValue> ComplexNodeValues { get; }
     }
 }

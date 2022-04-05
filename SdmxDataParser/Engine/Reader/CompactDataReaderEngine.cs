@@ -141,9 +141,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The _time concept.
         /// </summary>
         private string _timeConcept;
-        private Tuple<string, List<IComplexNodeValue>> _complexObsValue;
         private string _primaryMeasureConcept;
-        private List<Tuple<string, string>> _multipleMeasuresValues = new List<Tuple<string, string>>();
+
+        private readonly List<IKeyValue> _complexAttributeValues = new List<IKeyValue>();
+        private readonly List<IKeyValue> _complexObsAttributeValues = new List<IKeyValue>();
+        private readonly List<IKeyValue> _measuresValues = new List<IKeyValue>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CompactDataReaderEngine" /> class.
@@ -425,13 +427,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             try
             {
-                TryReadingComplexObservationInformation(); 
+                TryReadingComplexObservationInformation();
+                if (this._complexObsAttributeValues.Any())
+                {
+                    _attributes.AddAll(_complexObsAttributeValues);
+                }
+                ObservationImpl obs = null;
                 if (this.IsTimeSeries)
                 {
-                    return new ObservationImpl(this.CurrentKeyValue, this._obsTime, this._obsValue, this._attributes) { ComplexObsValue = _complexObsValue,MultipleMeasuresValues = _multipleMeasuresValues};
+                    obs = new ObservationImpl(this.CurrentKeyValue, this._obsTime, this._obsValue, this._attributes);
                 }
-
-                return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, this._obsValue, this._attributes, this._crossSection) { ComplexObsValue = _complexObsValue, MultipleMeasuresValues = _multipleMeasuresValues };
+                else
+                {
+                    obs = new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, this._obsValue, this._attributes, this._crossSection);
+                }
+                
+                obs.SetMeasures(_measuresValues);
+                return obs;
             }
             catch (ArgumentException e)
             {
@@ -522,26 +534,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             return this.CurrentKeyValue;
         }
 
-        private void ReadComplexAttributes()
-        {
-            while (this.Parser.Read())
-            {
-                switch (this.Parser.NodeType)
-                {
-                    case XmlNodeType.Element:
-                        {
-                            var nodeName = this.Parser.LocalName;
-                            if (ElementNameTable.Comp.Is(nodeName))
-                            {
-                                this.CurrentKey.ComplexAttributes.Add(ProcessComplexComponent());
-                                StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
-                            }
-                        }
-                        break;
-                }
-            }
-        }
-
         private Tuple<string,List<IComplexNodeValue>> ProcessComplexComponent()
         {
             this.Parser.Read();
@@ -572,8 +564,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             return null;
                             
-            //this._complexAttributeValues.Clear();
-            //texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
 
         private ComplexNodeValue ProcessComplexNodeValue()
@@ -592,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                          }
                          break;
                      case XmlNodeType.Text:
-                         return new ComplexNodeValue { Type = typeof(string), StringValue = Parser.Value };
+                         return new ComplexNodeValue { Type = typeof(string), Code = Parser.Value };
                      case XmlNodeType.EndElement:
                          if (ElementNameTable.Value.Is(this.Parser.LocalName))
                          {
@@ -776,7 +766,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             //check if this is the best place to process the comp node
                             if (ElementNameTable.Comp.Is(localName))
                             {
-                                complexAttributes.Add(ProcessComplexComponent());
+                                var complexNodeValues = ProcessComplexComponent();
+                                _complexAttributeValues.Add(new KeyValueImpl(complexNodeValues.Item1,complexNodeValues.Item2));
                                 StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
                             }
                         }
@@ -789,9 +780,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                     }
                 }
-
+                attributes.AddAll(_complexAttributeValues);
                 this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
-                this.CurrentKey.ComplexAttributes = complexAttributes;
             }
             else
             {
@@ -849,12 +839,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             // Clear values
             this._attributeValues.Clear();
-
+            this._measuresValues.Clear();
+            this._complexObsAttributeValues.Clear();
             // Clear the current Obs information
             this._obsTime = null;
             this._obsValue = null;
             this._attributes = new List<IKeyValue>();
             this._crossSection = null;
+            
         }
 
         /// <summary>
@@ -950,7 +942,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private void ProcessObservation(XmlReader parser)
         {
             this.ClearObsInformation();
-            _multipleMeasuresValues = new List<Tuple<string, string>>();
             for (int i = 0; i < parser.AttributeCount; i++)
             {
                 parser.MoveToAttribute(i);
@@ -972,7 +963,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 else if (attributeId.Equals(this._primaryMeasureConcept))
                 {
                     this._obsValue = attributeValue;
-                    this._multipleMeasuresValues.Add(new Tuple<string,string>(attributeId, attributeValue));
                 }
                 else if (attributeId.Equals(this._timeConcept))
                 {
@@ -980,11 +970,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else if (_measures.Contains(attributeId))
                 {
-                    this._obsValue = attributeValue;
-                    this._multipleMeasuresValues.Add(new Tuple<string, string>(attributeId, attributeValue));
+                    this._measuresValues.Add(new KeyValueImpl(attributeValue, attributeId));
                 }
-
-
             }
 
             try
@@ -1025,7 +1012,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
         private void TryReadingComplexObservationInformation()
         {
-            List<Tuple<string, List<IComplexNodeValue>>> complexAttributes = new List<Tuple<string, List<IComplexNodeValue>>>();
             while (this.RunAheadParser.Read())
             {
                 var nodeType = this.RunAheadParser.NodeType;
@@ -1037,11 +1023,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         var complexValue = ProcessComplexComponent();
                         if (this._measures.Contains(complexValue.Item1))
                         {
-                            _complexObsValue = complexValue;
+                            _measuresValues.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
                         }
                         else
                         {
-                            complexAttributes.Add(complexValue);
+                            _complexObsAttributeValues.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
                         }
                         StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
                     }
@@ -1054,8 +1040,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     }
                 }
             }
-
-            this.CurrentKey.ComplexAttributes = complexAttributes;
         }
 
                 

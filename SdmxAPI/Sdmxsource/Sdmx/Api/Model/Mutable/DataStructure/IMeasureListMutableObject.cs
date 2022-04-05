@@ -46,10 +46,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// Introduced in SDMX v3.0.0 schema
         /// </summary>
         IList<IMeasureMutableObject> Measures { get; set; }
-        /// <summary>
-        /// Use PrimaryMeasure
-        /// </summary>
-        bool UsePrimaryMeasure { get; set; }
 
         /// <summary>
         ///     Adds a measure to the list.

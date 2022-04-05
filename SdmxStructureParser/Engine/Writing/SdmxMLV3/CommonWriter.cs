@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     public class CommonWriter
     {
@@ -36,6 +37,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             if (config == null || !config.IsWriteUrn()) 
             {
                 return;
+            }
+            if (identifiableObject.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure))
+            {
+                identifiableObject.ChangeType(SdmxStructureEnumType.Measure);
             }
             WriteAttributeIfNotNull("urn", identifiableObject.Urn.ToString(), writer);
         }

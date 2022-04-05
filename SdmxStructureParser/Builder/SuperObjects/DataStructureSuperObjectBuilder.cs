@@ -142,25 +142,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             }
 
             IPrimaryMeasureSuperObject primaryMeasure = null;
-            if (buildFrom.PrimaryMeasure != null)
+            List<IMeasureSuperObject> measures = new List<IMeasureSuperObject>();
+            foreach (IMeasure currentMeasure in buildFrom.Measures)
             {
-                _log.Debug("Build Measure: " + buildFrom.PrimaryMeasure.Urn);
-                primaryMeasure = this._primaryMeasureSuperObjectBuilder.Build(
-                    buildFrom.PrimaryMeasure,
-                    retrievalManager,
-                    existingBeans);
-                return new DataStructureSuperObject(buildFrom, dimensions, attributes, primaryMeasure);
+                _log.Debug("Build Measure: " + currentMeasure.Urn);
+                measures.Add(_measureSuperObjectBuilder.Build(currentMeasure, retrievalManager, existingBeans));
             }
-            else
-            {
-                List<IMeasureSuperObject> measures = new List<IMeasureSuperObject>();
-                foreach (IMeasure currentMeasure in buildFrom.Measures)
-                {
-                    _log.Debug("Build Measure: " + currentMeasure.Urn);
-                    measures.Add(_measureSuperObjectBuilder.Build(currentMeasure, retrievalManager, existingBeans));
-                }
-                return new DataStructureSuperObject(buildFrom, dimensions, attributes, measures);
-            }
+            return new DataStructureSuperObject(buildFrom, dimensions, attributes, measures);
         }
     }
 }

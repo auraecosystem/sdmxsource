@@ -145,9 +145,9 @@ namespace SdmxDataParserTests
                             Assert.AreEqual(currentKey.GetAttribute("UNIT").Code, "CAD");
                             Assert.AreEqual(currentKey.GetAttribute("UNIT_MULT").Code, "0");
 
-                            Assert.AreEqual(currentKey.ComplexAttributes.Find(x => x.Item1 == "TITLE").Item2.Count(), 2);
-                            Assert.AreEqual(currentKey.ComplexAttributes.Find(x => x.Item1 == "TITLE").Item2.ElementAt(1).TextValues.ElementAt(0).Locale, "en");
-                            Assert.AreEqual(currentKey.ComplexAttributes.Find(x => x.Item1 == "SOURCE_AGENCY").Item2.ElementAt(0).StringValue, "4F0");
+                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.Count(), 2);
+                            Assert.AreEqual(currentKey.GetAttribute("TITLE").ComplexNodeValues.ElementAt(1).TextValues.ElementAt(0).Locale, "en");
+                            Assert.AreEqual(currentKey.GetAttribute("SOURCE_AGENCY").ComplexNodeValues.ElementAt(0).Code, "4F0");
 
 
                             if (currentKey.Series)
@@ -156,8 +156,8 @@ namespace SdmxDataParserTests
                                 var currentObservation = dataReaderEngine.CurrentObservation;
                                 Assert.AreEqual(currentObservation.ObsTime, "2017");
                                 Assert.AreEqual(currentObservation.ObservationValue, "1.46472274509804");
-                                Assert.AreEqual(currentKey.ComplexAttributes.Find(x => x.Item1 == "OBS_STATUS").Item1, "OBS_STATUS");
-                                Assert.AreEqual(currentKey.ComplexAttributes.Find(x => x.Item1 == "OBS_STATUS").Item2.ElementAt(0).StringValue, "A");
+                                Assert.IsNotNull(currentObservation.GetAttribute("OBS_STATUS"));
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.ElementAt(0).Code, "A");
 
                                 while (dataReaderEngine.MoveNextObservation())
                                 {
@@ -270,31 +270,24 @@ namespace SdmxDataParserTests
                             {
                                 dataReaderEngine.MoveNextObservation();
                                 var currentObservation = dataReaderEngine.CurrentObservation;
-                                Assert.AreEqual(currentKey.ComplexAttributes.Count, 2);
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item1, "OBS_STATUS");
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item2[0].StringValue, "A");
-                                Assert.AreEqual(currentKey.ComplexAttributes[1].Item1, "OBS_COM");
-                                Assert.AreEqual(currentKey.ComplexAttributes[1].Item2[0].TextValues[0].Value, "This is a comment in English");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item1, "MEASURE2");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item2[0].StringValue, "2.3");
-                                Assert.AreEqual(currentObservation.MultipleMeasuresValues[1].Item1, "MEASURE1");
-                                Assert.AreEqual(currentObservation.MultipleMeasuresValues[1].Item2, "123.456");
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "A");
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_COM").ComplexNodeValues[0].TextValues[0].Value, "This is a comment in English");
+                                Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "2.3");
+                                Assert.IsNotNull(currentObservation.GetMeasure("MEASURE1"));
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE1").Code, "123.456");
                                 dataReaderEngine.MoveNextObservation();
                                 currentObservation = dataReaderEngine.CurrentObservation;
-                                Assert.AreEqual(currentKey.ComplexAttributes.Count, 1);
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item1, "OBS_STATUS");
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item2[0].StringValue, "N");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item1, "MEASURE2");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item2[0].StringValue, "30000");
-                                Assert.AreEqual(currentObservation.MultipleMeasuresValues[0].Item1, "OBS_VALUE");
-                                Assert.AreEqual(currentObservation.MultipleMeasuresValues[0].Item2, "1.37058431372549");
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues.Count(), 3);
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "N");
+                                Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");
+                                Assert.AreEqual(currentObservation.ObservationValue, "1.37058431372549");
                                 dataReaderEngine.MoveNextObservation();
                                 currentObservation = dataReaderEngine.CurrentObservation;
-                                Assert.AreEqual(currentKey.ComplexAttributes.Count, 1);
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item1, "OBS_STATUS");
-                                Assert.AreEqual(currentKey.ComplexAttributes[0].Item2[0].StringValue, "M");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item1, "MEASURE2");
-                                Assert.AreEqual(currentObservation.ComplexObsValue.Item2[0].StringValue, "30000");
+                                Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "M");
+                                Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");
 
                             }
                         }
