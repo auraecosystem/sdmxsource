@@ -568,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
         private ComplexNodeValue ProcessComplexNodeValue()
         {
-             var complexNodeValue = new ComplexNodeValue { Type = typeof(TextTypeWrapperImpl) };
+             var complexNodeValue = new ComplexNodeValue (typeof(TextTypeWrapperImpl));
              while (this.Parser.Read())
              {
                  switch (this.Parser.NodeType)
@@ -582,7 +582,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                          }
                          break;
                      case XmlNodeType.Text:
-                         return new ComplexNodeValue { Type = typeof(string), Code = Parser.Value };
+                         return new ComplexNodeValue(typeof(string),Parser.Value);
                      case XmlNodeType.EndElement:
                          if (ElementNameTable.Value.Is(this.Parser.LocalName))
                          {

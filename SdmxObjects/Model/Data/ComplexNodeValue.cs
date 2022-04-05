@@ -31,10 +31,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     public class ComplexNodeValue: IComplexNodeValue
     {
+        public ComplexNodeValue(Type type,string code = null, List<ITextTypeWrapper> textTypeWrappers = null)
+        {
+            Type = type;
+            Code = code;
+            TextValues = textTypeWrappers ?? new List<ITextTypeWrapper>();
+        }
         public Type Type { get; set; }
 
         public string Code { get; set; }
 
-        public List<ITextTypeWrapper> TextValues { get; set; } = new List<ITextTypeWrapper>();
+        public List<ITextTypeWrapper> TextValues { get; set; }
     }
 }
