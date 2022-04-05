@@ -136,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
         /// <value> </value>
-        IPrimaryMeasure PrimaryMeasure { get; }
+        IMeasure PrimaryMeasure { get; }
 
         /// <summary>
         /// Gets the SDMX measures

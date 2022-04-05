@@ -617,6 +617,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 ids);
         }
 
+        public void ChangeType(SdmxStructureEnumType sdmxStructureType)
+        {
+            StructureType = SdmxStructureType.GetFromEnum(sdmxStructureType);
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
         ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 

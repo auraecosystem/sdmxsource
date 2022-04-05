@@ -137,9 +137,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         ///     The <see cref="string" /> .
         /// </returns>
         string GetKeyValue(string dimensionId);
-        /// <summary>
-        /// Complex Attributes
-        /// </summary>
-        List<Tuple<string, List<IComplexNodeValue>>> ComplexAttributes { get; set; }
     }
 }

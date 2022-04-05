@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -35,6 +36,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
+    using PrimaryMeasure = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.PrimaryMeasure;
 
     /// <summary>
     ///     The measure core.
@@ -43,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureCore : ComponentCore, IMeasure
     {
-        private readonly UsageType? _usage;
+        private readonly UsageType? _usage = UsageType.Optional; // the SDMX 3.0.0 default;
         private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -80,12 +83,91 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="PrimaryMeasureCore" /> class.
+        /// </summary>
+        /// <param name="primaryMeasure">
+        ///     The primary measure.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        public MeasureCore(PrimaryMeasureType primaryMeasure, IMeasureList parent)
+            : base(primaryMeasure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure), parent)
+        {
+            this.Validate();
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="PrimaryMeasureCore" /> class.
+        /// </summary>
+        /// <param name="primaryMeasure">
+        ///     The primary measure.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        public MeasureCore(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.PrimaryMeasureType primaryMeasure,
+            IMeasureList parent)
+            : base(
+                primaryMeasure,
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure),
+                primaryMeasure.PassNoNull("primaryMeasure").Annotations,
+                primaryMeasure.PassNoNull("primaryMeasure").TextFormat,
+                primaryMeasure.PassNoNull("primaryMeasure").codelistAgency,
+                primaryMeasure.PassNoNull("primaryMeasure").codelist,
+                primaryMeasure.PassNoNull("primaryMeasure").codelistVersion,
+                primaryMeasure.PassNoNull("primaryMeasure").conceptSchemeAgency,
+                primaryMeasure.PassNoNull("primaryMeasure").conceptSchemeRef,
+                GetConceptSchemeVersion(primaryMeasure),
+                primaryMeasure.PassNoNull("primaryMeasure").codelistAgency,
+                primaryMeasure.PassNoNull("primaryMeasure").conceptRef,
+                parent)
+        {
+            this.Validate();
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="PrimaryMeasureCore" /> class.
+        /// </summary>
+        /// <param name="primaryMeasure">
+        ///     The primary measure.
+        /// </param>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        public MeasureCore(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType primaryMeasure,
+            IMeasureList parent)
+            : base(primaryMeasure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure), primaryMeasure.PassNoNull("primaryMeasure").Annotations, null, primaryMeasure.PassNoNull("primaryMeasure").concept, parent)
+        {
+            this.Validate();
+        }
+
+        public MeasureCore(IPrimaryMeasureMutableObject itemMutableObject, IMeasureList parent)
+            : base(itemMutableObject, parent)
+        {
+            this.Validate();
+        }
         /// <summary>
         /// Backwards compatibility hack
         /// </summary>
         /// <param name="obj">The primary measure.</param>
         /// <param name="parent">The parent.</param>
-        public MeasureCore(IPrimaryMeasure obj, IMeasureList parent)
+        public MeasureCore(IMeasure obj, IMeasureList parent)
             : base(new PrimaryMeasureMutableCore(obj), parent)
         {
             // For backwards compatibility
@@ -177,6 +259,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IList<string> returnList = new List<string>();
             returnList.Add(this.Id);
             return returnList;
+        }
+
+        /// <summary>
+        ///     Returns concept scheme version. It tries to detect various conventions
+        /// </summary>
+        /// <param name="primaryMeasure">
+        ///     The primaryMeasure.
+        /// </param>
+        /// <returns>
+        ///     The concept scheme version; otherwise null
+        /// </returns>
+        private static string GetConceptSchemeVersion(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.PrimaryMeasureType primaryMeasure)
+        {
+            if (!string.IsNullOrWhiteSpace(primaryMeasure.conceptVersion))
+            {
+                return primaryMeasure.conceptVersion;
+            }
+
+            if (!string.IsNullOrWhiteSpace(primaryMeasure.ConceptSchemeVersionEstat))
+            {
+                return primaryMeasure.ConceptSchemeVersionEstat;
+            }
+
+            var extDimension =
+                primaryMeasure as Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.structure.PrimaryMeasureType;
+            if (extDimension != null && !string.IsNullOrWhiteSpace(extDimension.conceptSchemeVersion))
+            {
+                return extDimension.conceptSchemeVersion;
+            }
+
+            return null;
+        }
+
+        private void Validate()
+        {
+            this.OriginalId = PrimaryMeasure.FixedId;
         }
     }
 }

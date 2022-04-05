@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
 
     /// <summary>
@@ -42,6 +42,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         ///     The _concept.
         /// </summary>
         private readonly string _concept;
+
+        private readonly List<IComplexNodeValue> _complexNodeValues; 
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyValueImpl" /> class.
@@ -65,6 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._concept = concept1;
         }
 
+        public KeyValueImpl(string concept, List<IComplexNodeValue> complexNodeValues)
+        {
+            this._complexNodeValues = complexNodeValues;
+            this._concept = concept;
+        }
+
         /// <summary>
         ///     Gets the code.
         /// </summary>
@@ -85,6 +93,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 return this._concept;
             }
+        }
+
+        /// <summary>
+        /// Get complex node values
+        /// </summary>
+        public List<IComplexNodeValue> ComplexNodeValues 
+        { 
+            get 
+            {
+                return _complexNodeValues;
+            } 
         }
 
         /// <summary>

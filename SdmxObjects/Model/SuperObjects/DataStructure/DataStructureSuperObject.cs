@@ -389,11 +389,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <value>
         ///     list of IPrimaryMeasureSuperObject
         /// </value>
-        public IPrimaryMeasureSuperObject PrimaryMeasure
+        public IMeasureSuperObject PrimaryMeasure
         {
             get
             {
-                return this._primaryMeasure;
+                return this._measures.First();
             }
         }
 

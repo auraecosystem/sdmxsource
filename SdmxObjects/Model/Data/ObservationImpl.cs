@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -89,7 +90,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private TimeFormat _timeFormat;
 
-        
+        /// <summary>
+        ///     The measures map.
+        /// </summary>
+        private readonly IDictionary<string, IKeyValue> _measureMap =
+            new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
+
+
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
@@ -437,15 +444,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return "Obs " + this._obsTime + " = " + this._obsValue + " - Attributes : " + sb;
         }
         /// <summary>
-        /// Complex Values
+        /// get measures
         /// </summary>
-        public Tuple<string, List<IComplexNodeValue>> ComplexObsValue
+        public List<IKeyValue> GetMeasures()
         {
-            get;set;
+            return _measureMap.Values.ToList();
+        }
+
+        /// <summary>
+        /// Get measure by concept
+        /// </summary>
+        /// <param name="concept"></param>
+        public IKeyValue GetMeasure(string concept) 
+        {
+            _measureMap.TryGetValue(concept, out var measure);
+            return measure;
         }
         /// <summary>
-        /// Multiple Measures Values
+        /// Set measures
         /// </summary>
-        public List<Tuple<string,string>> MultipleMeasuresValues { get; set; }
+        /// <param name="measures"></param>
+        public void SetMeasures(List<IKeyValue> measures)
+        {
+            foreach(var measure in measures)
+            {
+                _measureMap.Add(measure.Concept, measure);
+            }
+        }
     }
 }

@@ -18,6 +18,7 @@ using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Util.Extension;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+using Org.Sdmxsource.Util;
 
 namespace SdmxObjectsTests
 {
@@ -105,6 +106,55 @@ namespace SdmxObjectsTests
             Assert.Throws<ArgumentException>(() => { dsd.Version = version; }); // is invalid for actual structures
         }
 
+        //old implementation
+        [TestCase("1.0.0","1.0.0",true)]
+        [TestCase("1.0.0", "1.1.0", false)]
+        //>=2.4.0 and <3.0.0 or >=2.4.0-draft and <3.0.0-draft
+        [TestCase("2.4+.0", "2.6.0-draft",true)]
+        [TestCase("2.4+.0", "3.1.0-draft", false)]
+        //>=2.4.0 and <3.0.0
+        [TestCase("2.4+.0","2.7.3",true)]
+        [TestCase("2.4+.0", "3.7.3", false)]
+        //>=2.4.0 and <2.5.0
+        [TestCase("2.4.0+","2.4.1",true)]
+        [TestCase("2.4.0+", "2.5.1", false)]
+        //>=2.4.0
+        [TestCase("2+.4.0","3.1.1",true)]
+        [TestCase("2+.4.0", "1.1.1", false)]
+        
+        //test more complex semantic version
+        [TestCase("1.0.0+","1.0.0-beta+exp.sha.5114f85",true)]
+        public void TestMatchVersions(string wildcardVersion,string matchingVersion,bool isMatch)
+        {
+            Assert.AreEqual(VersionableUtil.IsMatch(wildcardVersion, matchingVersion), isMatch);
+        }
+
+        //old implementation
+        [TestCase("1.0.0", "1.0.0", true)]
+        [TestCase("1.0.0", "1.1.0", false)]
+        //>=2.4.0 and <3.0.0 or >=2.4.0-draft and <3.0.0-draft
+        [TestCase("2.4+.0", "2.6.0-draft", true)]
+        [TestCase("2.4+.0", "3.1.0-draft", false)]
+        //>=2.4.0 and <3.0.0
+        [TestCase("2.4+.0", "2.7.3", true)]
+        [TestCase("2.4+.0", "3.7.3", false)]
+        //>=2.4.0 and <2.5.0
+        [TestCase("2.4.0+", "2.4.1", true)]
+        [TestCase("2.4.0+", "2.5.1", false)]
+        //>=2.4.0
+        [TestCase("2+.4.0", "3.1.1", true)]
+        [TestCase("2+.4.0", "1.1.1", false)]
+
+        //test more complex semantic version
+        [TestCase("1.0.0+", "1.0.0-beta+exp.sha.5114f85", true)]
+        public void TestStructureReferenceUsesMatchVersions(string wildcardVersion, string matchingVersion, bool isMatch)
+        {
+            IDataStructureMutableObject dsd = SampleObjectsBuilder.BuildDataStructureMutableObject();
+            dsd.Version = matchingVersion;
+            var dataflowReference = new StructureReferenceImpl("EXAMPLE", "TEST_ID", wildcardVersion, SdmxStructureEnumType.Dsd);
+
+            Assert.AreEqual(dataflowReference.GetMatch(dsd.ImmutableInstance)!=null,isMatch);
+        }
         private static object[] VersionAndFinalFlagArguments()
         {
             // 1st argument: test version

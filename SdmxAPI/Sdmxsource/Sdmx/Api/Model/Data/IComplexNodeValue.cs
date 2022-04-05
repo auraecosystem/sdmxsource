@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     {
         Type Type { get; set; }
 
-        string StringValue { get; set; }
+        string Code { get; set; }
 
         List<ITextTypeWrapper> TextValues { get; set; }
     }

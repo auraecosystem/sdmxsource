@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (components.MeasureList != null)
                     {
-                        this._measureList = new MeasureListCore(components.MeasureList.Content, this) { UsePrimaryMeasure = true};
+                        this._measureList = new MeasureListCore(components.MeasureList.Content, this);
                     }
 
                     this.PopulateComponentDic();
@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     if (components.PrimaryMeasure != null)
                     {
-                        this._measureList = new MeasureListCore(components.PrimaryMeasure, this) { UsePrimaryMeasure = true };
+                        this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
                     }
 
                     if (ObjectUtil.ValidCollection(components.Attribute))
@@ -436,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (components.PrimaryMeasure != null)
                 {
-                    this._measureList = new MeasureListCore(components.PrimaryMeasure, this) { UsePrimaryMeasure = true }; ;
+                    this._measureList = new MeasureListCore(components.PrimaryMeasure, this);
                 }
 
                 if (components.Attribute != null)
@@ -518,16 +518,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 IList<IComponent> returnList = new List<IComponent>();
                 returnList.AddAll(this._dimensionList.Dimensions);
                 returnList.AddAll(this.Attributes);
-                //this is done to keep backward compatibility
-                if (!this._measureList.UsePrimaryMeasure)
-                {
-                    returnList.AddAll(this.Measures); 
-                }
-                else
-                {
-                    returnList.Add(this.PrimaryMeasure);
-                }
-
+                returnList.AddAll(this.Measures); 
                 return returnList;
             }
         }
@@ -662,7 +653,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Gets the primary measure.
         ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
-        public IPrimaryMeasure PrimaryMeasure
+        public IMeasure PrimaryMeasure
         {
             get
             {

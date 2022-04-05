@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Util
     #region Using directives
 
     using System;
+    using System.Collections.Generic;
     using System.Globalization;
     using System.Text;
     using System.Text.RegularExpressions;
@@ -149,6 +150,71 @@ namespace Org.Sdmxsource.Util
             }
 
             return sb.ToString();
+        }
+
+        public static bool IsMatch(string firstVersion, string secondVersion)
+        {
+            if(_wildcardVersionRegex.IsMatch(firstVersion))
+            {
+                return HandleWildcardVersion(firstVersion,secondVersion);
+            }
+            else if (_wildcardVersionRegex.IsMatch(secondVersion))
+            {
+                return HandleWildcardVersion(secondVersion, firstVersion);
+            }
+            else
+            {
+                return firstVersion.Equals(secondVersion);
+            }
+        }
+
+        private static bool HandleWildcardVersion(string wildcardVersion, string versionToMatchString)
+        {
+            var lowerVersion = new Version(wildcardVersion.Replace("+",string.Empty));
+            var upperVersion = new Version(9,9,9);
+            var versionElements = wildcardVersion.Split('.');
+            var majorVersion = versionElements[0];
+            var minorVersion = versionElements[1];
+            var patchVersion = string.Empty;
+            if (versionElements.Length > 2)
+            {
+                patchVersion = versionElements[2];
+            }
+            if (patchVersion.Contains("+"))
+            {
+                patchVersion = "0";
+                minorVersion = (int.Parse(minorVersion) + 1).ToString();
+            }
+            if (minorVersion.Contains("+"))
+            {
+                minorVersion = "0";
+                majorVersion = (int.Parse(majorVersion) + 1).ToString();
+            }
+            if (!majorVersion.Contains("+"))
+            {
+                upperVersion = new Version(int.Parse(majorVersion), int.Parse(minorVersion), int.Parse(patchVersion));
+            }
+            else
+            {
+                upperVersion = new Version(9, 9, 9);
+            }
+            var versionToMatch = new Version(0, 0, 0);
+            if (string.IsNullOrEmpty(versionToMatchString)) 
+            {
+                 versionToMatch = new Version(0, 0, 0);
+            }
+            else if (_semanticVersionRegex.IsMatch(versionToMatchString))
+            {
+                var matches = _semanticVersionRegex.Match(versionToMatchString);
+                versionToMatch = new Version(int.Parse(matches.Groups[1].Value), int.Parse(matches.Groups[2].Value), int.Parse(matches.Groups[3].Value));
+            }
+            else
+            {
+                versionToMatch = new Version(versionToMatchString);
+            }
+            
+            return lowerVersion.CompareTo(versionToMatch) != 1 &&
+                        versionToMatch.CompareTo(upperVersion) != 1;
         }
 
         /// <summary>

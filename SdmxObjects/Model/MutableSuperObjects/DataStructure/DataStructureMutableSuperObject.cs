@@ -70,11 +70,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
                 }
             }
 
-            if (keyFamily.PrimaryMeasure != null)
-            {
-                this.PrimaryMeasure = new PrimaryMeasureMutableSuperObject(keyFamily.PrimaryMeasure);
-            }
-
             if (keyFamily.Measures != null)
             {
                 this._measures.AddRange(keyFamily.Measures.Select(m => new MeasureMutableSuperObject(m)));
@@ -106,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         /// <summary>
         ///     Gets or sets the primary measure.
         /// </summary>
-        public IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
+        public IMeasureMutableSuperObject PrimaryMeasure { get; set; }
 
         /// <summary>
         /// Gets the SDMX measures

@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     {
         public Type Type { get; set; }
 
-        public string StringValue { get; set; }
+        public string Code { get; set; }
 
         public List<ITextTypeWrapper> TextValues { get; set; } = new List<ITextTypeWrapper>();
     }

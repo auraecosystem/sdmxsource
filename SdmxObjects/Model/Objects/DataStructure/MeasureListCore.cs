@@ -43,11 +43,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureListCore : IdentifiableCore, IMeasureList
     {
-        /// <summary>
-        ///     The iprimary measure.
-        /// </summary>
-        private readonly IPrimaryMeasure _primaryMeasure;
-
         private readonly IList<IMeasure> _measures = new List<IMeasure>();
 
         /// <summary>
@@ -71,14 +66,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             if (measureList.PrimaryMeasure != null)
             {
-                this._primaryMeasure = new PrimaryMeasureCore(measureList.PrimaryMeasure, this);
                 if (this._measures == null || !this._measures.Any())
                 {
-                    this._measures.Add(new MeasureCore(this._primaryMeasure, this));
+                    this._measures.Add(new MeasureCore(measureList.PrimaryMeasure, this));
                 }
             }
-
-            UsePrimaryMeasure = measureList.UsePrimaryMeasure;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -99,12 +91,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (measureList.Component != null)
             {
-                this._primaryMeasure =
-                    new PrimaryMeasureCore(
-                        (Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
-                        measureList.Component[0].Content,
-                        this);
-                this._measures.Add(new MeasureCore(this._primaryMeasure, this));
+                this._measures.Add(new MeasureCore((Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
+                        measureList.Component[0].Content, this));
             }
         }
 
@@ -124,8 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureListCore(PrimaryMeasureType primaryMeasure, IMaintainableObject parent)
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
-            this._primaryMeasure = new PrimaryMeasureCore(primaryMeasure, this);
-            this._measures.Add(new MeasureCore(this._primaryMeasure, this));
+            this._measures.Add(new MeasureCore(primaryMeasure, this));
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -146,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IMaintainableObject parent)
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
-            this._primaryMeasure = new PrimaryMeasureCore(primaryMeasure, this);
+            this._measures.Add(new MeasureCore(primaryMeasure, this));
         }
 
         /// <summary>
@@ -164,11 +151,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Gets the primary measure.
         ///     Obsolete in SDMX v3.0.0 schema
         /// </summary>
-        public virtual IPrimaryMeasure PrimaryMeasure
+        public virtual IMeasure PrimaryMeasure
         {
             get
             {
-                return this._primaryMeasure;
+                return this._measures.FirstOrDefault();
             }
         }
 
@@ -198,11 +185,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMeasureList)sdmxObject;
-                if (!this.Equivalent(this._primaryMeasure, that.PrimaryMeasure, includeFinalProperties))
-                {
-                    return false;
-                }
-
                 if (!this.Equivalent(Measures, that.Measures, includeFinalProperties))
                 {
                     return false;
@@ -223,20 +205,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            if (UsePrimaryMeasure)
-            {
-                this.AddToCompositeSet(this._primaryMeasure, composites);
-            }
-            else
-            {
-                this.AddToCompositeSet(this._measures, composites);
-            }
+            this.AddToCompositeSet(this._measures, composites);
             return composites;
         }
-
-        /// <summary>
-        /// Use PrimaryMeasure
-        /// </summary>
-        public bool UsePrimaryMeasure{ get; set; }
     }
 }
