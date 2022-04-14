@@ -1,5 +1,22 @@
 # Changelog
 
+## sdmxsource.net v8.11.0 (2022-04-14)
+
+### Details v8.11.0
+
+1. Synchronize interfaces between Java and .NET on StructureSpecificData XML parser for 3.0.0
+1. first/last observations were ignored when using Range in NSIWS
+
+### Tickets v8.11.0
+
+The following new features added:
+
+- SDMXRI-1804: SdmxSource SDMX 3.0.0 StructureSpecificData XML parser (SDMX3.0)
+
+The following bugs have been corrected:
+
+- SDMXRI-1836: Incorrect total number of observations when firstNObservations/lastNObservations parameter is provided
+
 ## sdmxsource.net v8.10.0 (2022-03-24)
 
 ### Details v8.10.0
