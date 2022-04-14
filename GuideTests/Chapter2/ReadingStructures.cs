@@ -81,7 +81,7 @@ namespace GuideTests.Chapter2
         /// Defines the entry point of the application.
         /// </summary>
         /// <param name="args">The arguments.</param>
-        public static void Main(string[] args)
+        public static void Main1(string[] args)
         {
             ReadingStructures rs = new ReadingStructures();
 

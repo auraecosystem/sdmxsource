@@ -52,7 +52,7 @@ namespace SkeletonApplication
         /// <param name="args">
         /// The parameter is not used.
         /// </param>
-        public static void Main(string[] args)
+        public static void Main1(string[] args)
         {
             // Steps 1 - 4 are performed in the new class DatabaseRetrievalManager, an implementation of the ISdmxObjectRetrievalManager interface.
             // DatabaseRetrievalManager: Step 1. Creating an implementation of  the ISdmxObjectRetrievalManager interface

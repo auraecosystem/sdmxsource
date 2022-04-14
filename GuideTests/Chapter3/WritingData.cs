@@ -181,7 +181,7 @@ namespace Chapter3WritingData
             return new FileStream("output/compact_data.xml", FileMode.Create);
         }
 
-        public static void Main(string[] args)
+        public static void Main1(string[] args)
 		{
             if (!Directory.Exists("output"))
             {

@@ -106,13 +106,13 @@ namespace GuideTests
         public void Chapter3Test()
         {
             WritingData.HasConsole = false;
-            WritingData.Main(null);
+            WritingData.Main1(null);
         }
 
         [Test]
         public void Chapter4Test()
         {
-            Chapter4ReadingData.Main(null);
+            Chapter4ReadingData.Main1(null);
         }
     }
 }

@@ -102,7 +102,7 @@ namespace GuideTests.Chapter4
         /// The main method.
         /// </summary>
         /// <param name="args">The arguments.</param>
-        public static void Main(string[] args)
+        public static void Main1(string[] args)
         {
             // Step 1 - Create a new instance of the main class
             var main = new Chapter4ReadingData(new DataReaderManager(), new ReadableDataLocationFactory(), new StructureParsingManager());
