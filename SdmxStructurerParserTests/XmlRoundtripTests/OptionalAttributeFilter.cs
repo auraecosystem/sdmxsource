@@ -26,6 +26,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.Linq;
     using System.Text;
     using System.Xml;
@@ -53,7 +54,8 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         }
 
         /// <summary>
-        /// Desides if an <see cref="XmlAttribute"/> will be evaluated during comparison or not. 
+        /// Desides if an <see cref="XmlAttribute"/> will be evaluated during comparison or not.
+        /// It is invoked on both control and test files.
         /// </summary>
         /// <param name="attribute">The attribute to filter.</param>
         /// <returns><c>true</c> if attribute will be evaluated, <c>false</c> if attribute will not.</returns>
@@ -96,12 +98,25 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 return false;
             }
 
-            if (optionalAttribute.DefaultValue == null)
+            // In general, matching an optional attribute means having its default value.
+            // If the default value is null, the attribute should not be excluded.
+            // The values of control and test elements should be compared.
+            // Exceptions are those optional attributes that are declared as such.
+            // A problem with how the exceptional attributes are treated would be in the case where
+            // both control and test attribute have a non-null value, but different to each other. 
+            // They would both be excluded from comparison whatsoever.
+            // The solution for all would be to move the whole process in the SDMXDifferenceEvaluator class.
+            bool isMatched = optionalAttribute.IsExceptional ||
+                (optionalAttribute.DefaultValue?.Equals(xmlAttribute.Value) ?? false);
+
+            if (isMatched)
             {
-                return true;
+                Debug.WriteLine("*SKIPPING EVALUATOIN OF ATTR WITH NAME " 
+                    + xmlAttribute.Name + " AND VALUE " + xmlAttribute.Value 
+                    + " . IT IS OPTIONAL WITH DEFAULT VALUE " + optionalAttribute.DefaultValue);
             }
 
-            return optionalAttribute.DefaultValue.Equals(xmlAttribute.Value);
+            return isMatched;
         }
     }
 }

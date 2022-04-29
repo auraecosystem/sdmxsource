@@ -139,8 +139,8 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         /// </summary>
         /// <param name="controlXMLfilepath">The file to test against.</param>
         /// <param name="testXMLfilepath">The file to test.</param>
-        /// <returns><c>true</c> if files found equal, <c>false</c> otherwise.</returns>
-        public bool AreEqual(string controlXMLfilepath, string testXMLfilepath)
+        /// <returns>A <see cref="RoundtripComparisonResult"/></returns>
+        public RoundtripComparisonResult AreEqual(string controlXMLfilepath, string testXMLfilepath)
         {
             var xmlDiff = DiffBuilder.Compare(Input.FromFile(controlXMLfilepath)).WithTest(Input.FromFile(testXMLfilepath))
                 .WithDifferenceEvaluator(DifferenceEvaluators.Chain(_evaluators.ToArray()))
@@ -150,7 +150,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 .CheckForSimilar()
                 .Build();
 
-            return !xmlDiff.HasDifferences();
+            return new RoundtripComparisonResult(!xmlDiff.HasDifferences(), xmlDiff.FullDescription());
         }
 
         /// <summary>
@@ -184,6 +184,28 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                 var xsdSource = new StreamSource(xsdStream);
                 _schemaValidator.SchemaSources.SetValue(xsdSource, i);
             }
+        }
+    }
+
+    /// <summary>
+    /// Contains the results information of a roundtrip comparison.
+    /// </summary>
+    public class RoundtripComparisonResult
+    {
+        private readonly bool _isEqual;
+        private readonly string _resultstring;
+
+        public RoundtripComparisonResult(bool isEqual, string resultstring)
+        {
+            this._isEqual = isEqual;
+            this._resultstring = resultstring;
+        }
+
+        public bool IsEqual => _isEqual;
+
+        public string GetResultString()
+        {
+            return _resultstring;
         }
     }
 }
