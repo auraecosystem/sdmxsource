@@ -353,6 +353,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
+        public static string FormatDateUTC(DateTime dt)
+        {
+            return dt.ToUniversalTime().ToString(DateTimeFormat, CultureInfo.InvariantCulture) + 'Z';
+        }
+
+        /// <summary>
+        ///     The format date.
+        /// </summary>
+        /// <param name="dt">
+        ///     The dt.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="string" />.
+        /// </returns>
         public static string FormatDate(DateTimeOffset dt)
         {
             return dt.ToString(Hourly.SdmxDateTimeFormatOffset, CultureInfo.InvariantCulture);

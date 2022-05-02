@@ -115,6 +115,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 this.BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
             }
 
+            if (buildFrom.IsDefiningActualDataPresent)
+            {
+                if (returnType.validFrom.HasValue)
+                {
+                    returnType.validFrom = returnType.validFrom.Value.ToUniversalTime();
+                }
+
+                if (returnType.validTo.HasValue)
+                {
+                    returnType.validTo = returnType.validTo.Value.ToUniversalTime();
+                }
+            }
+
             return returnType;
         }
 

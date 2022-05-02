@@ -55,6 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 
     /// <summary>
     ///     The Json V1.0 structure writing engine for SDMX.
@@ -1331,7 +1332,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteStartObject();
 
             //Write top level information
-            WriteIMaintainableObject(contentConstraint);
+            WriteIMaintainableObject(contentConstraint, contentConstraint.IsDefiningActualDataPresent);
 
             _jsonGenerator.WriteStringField("type", contentConstraint.IsDefiningActualDataPresent == true ? "Actual" : "Allowed");
 
@@ -1942,7 +1943,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="maintainableObject">
         /// The MaintainableObject to write.
         /// </param>
-        private void WriteIMaintainableObject(IMaintainableObject maintainableObject)
+        /// <param name="writeValidityAsUTC"></param>
+        private void WriteIMaintainableObject(IMaintainableObject maintainableObject, bool writeValidityAsUTC = false)
         {
             if (maintainableObject != null)
             {
@@ -1972,6 +1974,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 {
                     _jsonGenerator.WriteStringField(
                         "validFrom",
+                        writeValidityAsUTC ?
+                        DateUtil.FormatDateUTC(maintainableObject.StartDate.Date) :
                         DateUtil.FormatDate(maintainableObject.StartDate.Date, TimeFormatEnumType.DateTime));
                 }
 
@@ -1979,6 +1983,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                 {
                     _jsonGenerator.WriteStringField(
                         "validTo",
+                        writeValidityAsUTC ?
+                        DateUtil.FormatDateUTC(maintainableObject.EndDate.Date) :
                         DateUtil.FormatDate(maintainableObject.EndDate.Date, TimeFormatEnumType.DateTime));
                 }
 
