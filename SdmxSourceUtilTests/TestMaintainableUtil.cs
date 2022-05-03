@@ -27,6 +27,7 @@ using NSubstitute;
 namespace SdmxSourceUtilTests
 {
     using System;
+    using System.Linq;
     using System.Collections.Generic;
     using System.Globalization;
 
@@ -77,6 +78,68 @@ namespace SdmxSourceUtilTests
             CollectionAssert.IsEmpty(dataflowUtil.FilterCollection(dataflows, new MaintainableRefObjectImpl("NOTHING", null, null)));
             CollectionAssert.IsEmpty(dataflowUtil.FilterCollection(dataflows, new MaintainableRefObjectImpl(null, "NO", null)));
             CollectionAssert.IsEmpty(dataflowUtil.FilterCollection(dataflows, new MaintainableRefObjectImpl(null, null, "5.0")));
+        }
+
+        /// <summary>
+        /// Test method for <see cref="MaintainableUtil{T}.FilterCollectionGetLatest(ICollection{IMaintainableObject})"/>
+        /// </summary>
+        /// <param name="maintainables">The source of maintainables to filter.</param>
+        /// <param name="expectedLatest">The set of expected filtered maintainables.</param>
+        [TestCaseSource(nameof(FeedTestFilterCollectionGetLatest))]
+        public void TestFilterCollectionGetLatest2(ICollection<IMaintainableObject> maintainables, ISet<IMaintainableObject> expectedLatest)
+        {
+            var latest = MaintainableUtil<IMaintainableObject>.FilterCollectionGetLatest(maintainables);
+            CollectionAssert.AreEquivalent(expectedLatest, latest);
+        }
+
+        [TestCaseSource(nameof(FeedTestFilterCollectionGetLatest))]
+        public void TestFilterCollectionGetLatestOfType(ICollection<IMaintainableObject> maintainables, ISet<IMaintainableObject> expectedLatest)
+        {
+            var util = new MaintainableUtil<IMaintainableObject>();
+            var latest = util.FilterCollectionGetLatestOfType(maintainables);
+            CollectionAssert.AreEquivalent(expectedLatest, latest);
+        }
+
+        /// <summary>
+        /// Method to feed the test cases with arguments
+        /// </summary>
+        /// <returns></returns>
+        private static IEnumerable<object> FeedTestFilterCollectionGetLatest()
+        {
+            var args = new List<object>();
+
+            var maintainables = new List<IMaintainableObject>();
+            var expectedLatest = new HashSet<IMaintainableObject>();
+
+            for (int i = 0; i < 5; i++)
+            {
+                var o = Substitute.For<IMaintainableObject>();
+                o.AgencyId.Returns((i % 2) == 0 ? "ESTAT" : "TEST");
+                o.Id.Returns("ID");
+                o.Version.Returns("1." + i.ToString(CultureInfo.InvariantCulture));
+                o.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                maintainables.Add(o);
+            }
+
+            var estatLatest = Substitute.For<IMaintainableObject>();
+            estatLatest.AgencyId.Returns("ESTAT");
+            estatLatest.Id.Returns("ID");
+            estatLatest.Version.Returns("2.1");
+            estatLatest.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+            maintainables.Add(estatLatest);
+            expectedLatest.Add(estatLatest);
+
+            var testLatest = Substitute.For<IMaintainableObject>();
+            testLatest.AgencyId.Returns("TEST");
+            testLatest.Id.Returns("ID");
+            testLatest.Version.Returns("2.2");
+            testLatest.StructureType.Returns(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+            maintainables.Add(testLatest);
+            expectedLatest.Add(testLatest);
+
+            args.Add(new object[] { maintainables, expectedLatest });
+
+            return args;
         }
 
         /// <summary>

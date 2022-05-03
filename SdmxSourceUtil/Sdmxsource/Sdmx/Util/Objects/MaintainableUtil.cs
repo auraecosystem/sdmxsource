@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     filteredResponse = true;
                     if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
                     {
-                        resultMap.Add(key, currentMaint);
+                        resultMap[key] = currentMaint;
                     }
                 }
                 else
@@ -395,7 +395,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
                     if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
                     {
-                        resultMap.Add(key, currentMaint);
+                        resultMap[key] = currentMaint;
                     }
                 }
                 else
