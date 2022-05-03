@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("{}");
             this.StructureJsonGenerator.WriteStartObject();
             this.StructureJsonGenerator.WriteStringField("id", component.Id);
-            base.WriteLocalizedText("name","names", superObject.Concept.Names, this.StructureJsonGenerator);
+            base.WriteLocalizedText("name","names", superObject.Concept.Names, this.StructureJsonGenerator, true);
 
             if (position >= 0)
             {
@@ -321,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         {
                             id = code.Id;
                             this.StructureJsonGenerator.WriteStringField("id", id);
-                            WriteLocalizedText("name", "names", code.Names, this.StructureJsonGenerator);
+                            WriteLocalizedText("name", "names", code.Names, this.StructureJsonGenerator, true);
                         }
                         else
                         {

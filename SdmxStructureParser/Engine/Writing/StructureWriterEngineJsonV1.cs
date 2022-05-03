@@ -2079,18 +2079,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             if (textTypeWrapper != null && !string.IsNullOrWhiteSpace(propertyName) && !string.IsNullOrWhiteSpace(arrayPropertyName) && textTypeWrapper.Count > 0)
             {
-                ITextTypeWrapper textBestLanguageMatch = _sdmxStructureJsonFormat.Translator.GetSelectedText(textTypeWrapper);
+                IList<ITextTypeWrapper> preferredTranslations = _sdmxStructureJsonFormat.Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
 
-                var bestLanguageTranslation = textBestLanguageMatch == null ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
-
-                if (string.IsNullOrEmpty(bestLanguageTranslation))
+                if (preferredTranslations == null || !preferredTranslations.Any())
                 {
                     return;
                 }
 
-                _jsonGenerator.WriteStringField(propertyName, bestLanguageTranslation);
-
-                IList<ITextTypeWrapper> preferredTranslations = _sdmxStructureJsonFormat.Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
+                _jsonGenerator.WriteStringField(propertyName, preferredTranslations.First().Value);
 
                 _jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
