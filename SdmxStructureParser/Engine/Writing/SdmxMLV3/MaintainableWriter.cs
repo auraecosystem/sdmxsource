@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteAttributeString("agencyID", maintainableObject.AgencyId);
             CommonWriter.WriteAttributeIfNotNull("version", FormatVersion(maintainableObject.Version, maintainableObject.IsFinal), writer);
             CommonWriter.WriteAttributeIfNotNull("validFrom", maintainableObject.StartDate, writer);
-            CommonWriter.WriteAttributeIfNotNull("validTo", maintainableObject.StartDate, writer);
+            CommonWriter.WriteAttributeIfNotNull("validTo", maintainableObject.EndDate, writer);
             CommonWriter.WriteAttributeAsStringIfNotNull("serviceURL", maintainableObject.ServiceUrl, writer);
             CommonWriter.WriteAttributeAsStringIfNotNull("structureURL", maintainableObject.StructureUrl, writer);
         }

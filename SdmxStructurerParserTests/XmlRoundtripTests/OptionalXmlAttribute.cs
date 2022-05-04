@@ -48,7 +48,12 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         /// </summary>
         public bool IsImplicit { get; }
 
-        public OptionalXmlAttribute(string name, string defaultValue, bool isImplicit)
+        /// <summary>
+        /// Marks the attribute to be excepted from default comparison logic.
+        /// </summary>
+        public bool IsExceptional { get; }
+
+        public OptionalXmlAttribute(string name, string defaultValue, bool isImplicit, bool isExceptional)
         {
             if (string.IsNullOrEmpty(name))
             {
@@ -58,6 +63,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             Name = name;
             DefaultValue = defaultValue;
             IsImplicit = isImplicit;
+            IsExceptional = isExceptional;
         }
     }
 }

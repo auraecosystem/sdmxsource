@@ -106,10 +106,12 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
                         }
                         if (isOptional || isImplicit)
                         {
+                            bool isExceptional = attributeName.Equals("id") || attributeName.Equals("urn");
                             _optionalAttributes.Add(new OptionalXmlAttribute(
                                 attributeName,
                                 defaultValue,
-                                isImplicit));
+                                isImplicit,
+                                isExceptional));
                         }
                         break;
                 }

@@ -65,8 +65,8 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             string targetFilepath = WriteStructures(sdmxObjects, filename, sdmxSchemaVersion);
 
             var testEngine = _xmlCompareFactory.GetEngine(sdmxSchemaVersion);
-
-            Assert.True(testEngine.AreEqual(filepath, targetFilepath));
+            RoundtripComparisonResult result = testEngine.AreEqual(filepath, targetFilepath);
+            Assert.True(result.IsEqual, result.GetResultString());
             Assert.True(testEngine.IsValid(filepath));
         }
 
