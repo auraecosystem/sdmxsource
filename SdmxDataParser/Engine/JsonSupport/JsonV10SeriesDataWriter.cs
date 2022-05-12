@@ -375,7 +375,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         {
                             id = code.Id;
                             this.JsonGenerator.WriteStringField("id", id);
-                            WriteLocalizedText("name", "names", code.Names);
+                            WriteLocalizedText("name", "names", code.Names, true);
                         }
                         else
                         {

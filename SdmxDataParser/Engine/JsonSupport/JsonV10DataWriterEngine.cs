@@ -386,7 +386,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if(textTypeWrapper != null)
             {
-                this._internalWriter.WriteLocalizedText("name", "names", textTypeWrapper);
+                this._internalWriter.WriteLocalizedText("name", "names", textTypeWrapper, true);
             }
             else
             {

@@ -620,7 +620,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             var df = this.Dataflow ?? (IMaintainableObject) this.CurrentDsdSuperObject.BuiltFrom;
 
-            WriteLocalizedText("name", "names", df.Names, this.StructureJsonGenerator);
+            WriteLocalizedText("name", "names", df.Names, this.StructureJsonGenerator, true);
             WriteLocalizedText("description", "descriptions", df.Descriptions, this.StructureJsonGenerator);
 
             this.WriteStructureDimensions();
@@ -711,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.StructureJsonGenerator.WriteStartObject();
             this.StructureJsonGenerator.WriteStringField("id", metaAttributeId);
 
-            WriteLocalizedText("name", "names",  metaAttribute.Value.Names, this.StructureJsonGenerator);
+            WriteLocalizedText("name", "names",  metaAttribute.Value.Names, this.StructureJsonGenerator, true);
 
             this.StructureJsonGenerator.WriteArrayFieldStart("values");
             
@@ -777,7 +777,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.StructureJsonGenerator.WriteStartObject();
             this.StructureJsonGenerator.WriteStringField("id", component.Id);
 
-            WriteLocalizedText("name", "names", component.Concept.Names, this.StructureJsonGenerator);
+            WriteLocalizedText("name", "names", component.Concept.Names, this.StructureJsonGenerator, true);
 
             if (position >= 0)
             {
@@ -874,7 +874,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     {
                         this.StructureJsonGenerator.WriteStringField("id", code.Item1.Id);
                         this.StructureJsonGenerator.WriteNumberField("order", code.Item2);
-                        WriteLocalizedText("name", "names", code.Item1.Names, this.StructureJsonGenerator);
+                        WriteLocalizedText("name", "names", code.Item1.Names, this.StructureJsonGenerator, true);
 
                         if (!string.IsNullOrEmpty(code.Item1.ParentCode))
                         {
@@ -1041,18 +1041,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            ITextTypeWrapper textBestLanguageMatch = Translator.GetSelectedText(textTypeWrapper);
+            var translations = Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
 
-            var translatedText = textBestLanguageMatch == null ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
-
-            if (string.IsNullOrEmpty(translatedText))
+            if (translations == null || !translations.Any())
             {
                 return;
             }
 
-            jsonGenerator.WriteStringField(propertyName, translatedText);
+            jsonGenerator.WriteStringField(propertyName, translations.First().Value);
 
-            var translations = Translator.GetSelectedTextInPreferredLanguages(textTypeWrapper, provideAtLeastOneItem);
 
             jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -1082,18 +1079,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return;
             }
 
-            KeyValuePair<string, string> textBestLanguageMatch = Translator.GetSelectedText(texts);
+            var translations = Translator.GetSelectedTextInPreferredLanguages(texts, provideAtLeastOneItem);
 
-            var translatedText = textBestLanguageMatch.Equals(default(KeyValuePair<string, string>)) ? (provideAtLeastOneItem ? $"[{propertyName}]" : null) : textBestLanguageMatch.Value;
-
-            if (string.IsNullOrEmpty(translatedText))
+            if (translations == null || !translations.Any())
             {
                 return;
             }
 
-            jsonGenerator.WriteStringField(propertyName, translatedText);
-
-            var translations = Translator.GetSelectedTextInPreferredLanguages(texts, provideAtLeastOneItem);
+            jsonGenerator.WriteStringField(propertyName, translations.First().Value);
 
             jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
@@ -1117,17 +1110,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="jsonGenerator"></param>
         public void WriteLocalizedText(string propertyName, string arrayPropertyName, string text, JsonGenerator jsonGenerator)
         {
-            if (string.IsNullOrWhiteSpace(propertyName) || string.IsNullOrWhiteSpace(arrayPropertyName))
+            if (string.IsNullOrWhiteSpace(propertyName) || string.IsNullOrWhiteSpace(arrayPropertyName) || string.IsNullOrWhiteSpace(text))
             {
                 return;
             }
 
-            jsonGenerator.WriteStringField(propertyName, string.IsNullOrEmpty(text) ? $"[{propertyName}]" : text);
+            jsonGenerator.WriteStringField(propertyName, text);
             jsonGenerator.WriteObjectFieldStart(arrayPropertyName);
 
             if (!string.IsNullOrEmpty(text))
             {
-                jsonGenerator.WriteStringField(Translator.PreferredLanguages.FirstOrDefault()?.Name ?? Translator.DefaultLanguage.Name, text);
+                jsonGenerator.WriteStringField(Translator.DefaultLanguage.Name, text);
             }
 
             jsonGenerator.WriteEndObject();
