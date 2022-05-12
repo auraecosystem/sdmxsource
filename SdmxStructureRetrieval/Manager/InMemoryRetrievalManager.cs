@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
     using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -1097,6 +1098,19 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             bool returnStub)
         {
             return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), returnLatest, returnStub);
+        }
+
+        /// <summary>
+        /// Returns DataflowObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">The reference object defining the search parameters, can be empty or null</param>
+        /// <param name="metadata">The query metadata</param>
+        /// <returns>Set of sdmxObjects that match the search criteria</returns>
+        public override ISet<IDataflowObject> GetDataflowObjects(
+           IMaintainableRefObject xref, IObjectQueryMetadata metadata)
+        {
+            return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), metadata.IsReturnLatest, metadata.IsReturnStub);
         }
 
         /// <summary>
