@@ -38,11 +38,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             {
                 return;
             }
+            string urn;
             if (identifiableObject.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure))
             {
-                identifiableObject.ChangeType(SdmxStructureEnumType.Measure);
+                //for measure objects generated from primary measure objects we need to change the urn in 
+                //order to be able to write the 3.0 xml
+                var asReference = identifiableObject.AsReference;
+                urn = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure).
+                        GenerateUrn(asReference.AgencyId, asReference.MaintainableId, asReference.Version,new[] { asReference.FullId}).ToString();
             }
-            WriteAttributeIfNotNull("urn", identifiableObject.Urn.ToString(), writer);
+            else
+            {
+                urn = identifiableObject.Urn.ToString(); 
+            }
+            WriteAttributeIfNotNull("urn", urn, writer);
         }
 
         public static void WriteAttributeIfNotNull(string localName, string value, XmlWriter writer)
