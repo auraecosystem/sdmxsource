@@ -55,12 +55,15 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<List<string>> _disseminationDbSqls = new AsyncLocal<List<string>>();
 
+        private static AsyncLocal<CancellationToken> _requestAborted = new AsyncLocal<CancellationToken>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderScope" /> class.
         /// </summary>
         /// <param name="headerCollection">The header collection.</param>
-        /// <param name="writeUrn">if set to <c>true</c> [write urn].</param>
-        public HeaderScope(WebHeaderCollection headerCollection, bool writeUrn)
+        /// <param name="writeUrn">if set to <c>true</c> [write urn].</param>S
+        /// <param name="requestAborted">Cancellation token</param>
+        public HeaderScope(WebHeaderCollection headerCollection, bool writeUrn, CancellationToken requestAborted)
         {
             var header = headerCollection[HttpRequestHeader.Range];
             if (header != null)
@@ -75,8 +78,13 @@ namespace Org.Sdmxsource.Util
             _isUpperOnlyLevelMetadata.Value = !string.IsNullOrEmpty(levelHeader) && levelHeader.Equals("upperOnly", StringComparison.OrdinalIgnoreCase);
 
             _writeUrn.Value = writeUrn;
+            _requestAborted.Value = requestAborted;
         }
 
+        /// <summary>
+        /// Notifies when the connection
+        /// </summary>
+        public static CancellationToken RequestAborted => _requestAborted.Value;
 
         /// <summary>
         /// Gets or sets a value indicating whether [write urn].
