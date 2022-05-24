@@ -1997,6 +1997,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                         break;
                     }
 
+                case SdmxStructureEnumType.HierarchyV30:
+                case SdmxStructureEnumType.HierarchyAssociation:
+                case SdmxStructureEnumType.ValueList:
+                case SdmxStructureEnumType.MetadataProviderScheme:
+                case SdmxStructureEnumType.MetadataProvisionAgreement:
+                case SdmxStructureEnumType.StructureMapV30:
+                case SdmxStructureEnumType.RepresentationMapV30:
+                case SdmxStructureEnumType.ConceptSchemeMapV30:
+                case SdmxStructureEnumType.CategorySchemeMapV30:
+                case SdmxStructureEnumType.OrganisationSchemeMapV30:
+                case SdmxStructureEnumType.ReportingTaxonomyMapV30:
+                case SdmxStructureEnumType.DataConstraint:
+                case SdmxStructureEnumType.MetadataConstraint:
+                    {
+                        //TODO: Add to returnSet when interfaces are created
+                        break;
+                    }
+
                 default:
                     throw new SdmxNotImplementedException(
                         ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, 

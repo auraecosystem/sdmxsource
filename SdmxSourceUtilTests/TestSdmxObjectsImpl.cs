@@ -723,7 +723,8 @@ namespace SdmxSourceUtilTests
             Assert.IsTrue(s2.HasStructures());
             foreach (SdmxStructureType structureType in SdmxStructureType.Values)
             {
-                if (structureType.IsMaintainable)
+                // make sure the maintainable structure type is implemented
+                if (structureType.IsMaintainable && structureType.MaintainableInterface != null)
                 {
                     CollectionAssert.IsNotEmpty(s2.GetMaintainables(structureType.EnumType));
                     CollectionAssert.IsEmpty(s3.GetMaintainables(structureType.EnumType));

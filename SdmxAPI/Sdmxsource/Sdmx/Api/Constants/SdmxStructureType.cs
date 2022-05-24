@@ -52,19 +52,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The null.
         /// </summary>
-        Null, 
+        Null,
 
         // NON-IDENTIFIABLES
 
         /// <summary>
         ///     The any.
         /// </summary>
-        Any, 
+        Any,
 
         /// <summary>
         ///     The annotation.
         /// </summary>
-        Annotation, 
+        Annotation,
 
         /// <summary>
         ///     The annotation URL
@@ -75,32 +75,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The category id.
         /// </summary>
-        CategoryId, 
+        CategoryId,
 
         /// <summary>
         ///     The data source.
         /// </summary>
-        Datasource, 
+        Datasource,
 
         /// <summary>
         ///     The text format.
         /// </summary>
-        TextFormat, 
+        TextFormat,
 
         /// <summary>
         ///     The text type.
         /// </summary>
-        TextType, 
+        TextType,
 
         /// <summary>
         ///     The related structures.
         /// </summary>
-        RelatedStructures, 
+        RelatedStructures,
 
         /// <summary>
         ///     The code list ref.
         /// </summary>
-        CodeListRef, 
+        CodeListRef,
 
         /// <summary>
         ///     The codelist extension
@@ -110,293 +110,313 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The Contact
         /// </summary>
-        Contact, 
+        Contact,
 
         /// <summary>
         ///     The component.
         /// </summary>
-        Component, 
+        Component,
 
         /// <summary>
         ///     The dataset.
         /// </summary>
-        Dataset, 
+        Dataset,
 
         /// <summary>
         ///     Data reference
         /// </summary>
-        DatasetReference, 
+        DatasetReference,
 
         /// <summary>
         ///     The item map.
         /// </summary>
-        ItemMap, 
+        ItemMap,
 
         /// <summary>
         ///     The local representation.
         /// </summary>
-        LocalRepresentation, 
+        LocalRepresentation,
 
         /// <summary>
         ///     The computation.
         /// </summary>
-        Computation, 
+        Computation,
 
         /// <summary>
         ///     The input output.
         /// </summary>
-        InputOutput, 
+        InputOutput,
 
         /// <summary>
         ///     The constrained data key.
         /// </summary>
-        ConstrainedDataKey, 
+        ConstrainedDataKey,
 
         /// <summary>
         ///     The constrained data key set.
         /// </summary>
-        ConstrainedDataKeyset, 
+        ConstrainedDataKeyset,
 
         /// <summary>
         ///     The attachment constraint attachment.
         /// </summary>
-        AttachmentConstraintAttachment, 
+        AttachmentConstraintAttachment,
 
         /// <summary>
         ///     The content constraint attachment.
         /// </summary>
-        ContentConstraintAttachment, 
+        ContentConstraintAttachment,
 
         /// <summary>
         ///     The reference period.
         /// </summary>
-        ReferencePeriod, 
+        ReferencePeriod,
 
         /// <summary>
         ///     The release calendar.
         /// </summary>
-        ReleaseCalendar, 
+        ReleaseCalendar,
 
         /// <summary>
         ///     The time range.
         /// </summary>
-        TimeRange, 
+        TimeRange,
 
         /// <summary>
         ///     The key values.
         /// </summary>
-        KeyValues, 
+        KeyValues,
 
         /// <summary>
         ///     The cube region.
         /// </summary>
-        CubeRegion, 
+        CubeRegion,
 
         /// <summary>
         ///     The constraint.
         /// </summary>
-        Constraint, 
+        Constraint,
 
         /// <summary>
         ///     The metadata document.
         /// </summary>
-        MetadataDocument, 
+        MetadataDocument,
 
         /// <summary>
         ///     The metadata set.
         /// </summary>
-        MetadataSet, 
+        MetadataSet,
 
         /// <summary>
         ///     The metadata report.
         /// </summary>
-        MetadataReport, 
+        MetadataReport,
 
         /// <summary>
         ///     The metadata report target.
         /// </summary>
-        MetadataReportTarget, 
+        MetadataReportTarget,
 
         /// <summary>
         ///     The metadata reference value.
         /// </summary>
-        MetadataReferenceValue, 
+        MetadataReferenceValue,
 
         /// <summary>
         ///     The metadata report attribute.
         /// </summary>
-        MetadataReportAttribute, 
+        MetadataReportAttribute,
 
         // BASE
 
         /// <summary>
         ///     The agency scheme.
         /// </summary>
-        AgencyScheme, 
+        AgencyScheme,
 
         /// <summary>
         ///     The agency.
         /// </summary>
-        Agency, 
+        Agency,
 
         /// <summary>
         ///     The data provider scheme.
         /// </summary>
-        DataProviderScheme, 
+        DataProviderScheme,
 
         /// <summary>
         ///     The data provider.
         /// </summary>
-        DataProvider, 
+        DataProvider,
 
         /// <summary>
         ///     The data consumer scheme.
         /// </summary>
-        DataConsumerScheme, 
+        DataConsumerScheme,
 
         /// <summary>
         ///     The data consumer.
         /// </summary>
-        DataConsumer, 
+        DataConsumer,
 
         /// <summary>
         ///     The organisation unit scheme.
         /// </summary>
-        OrganisationUnitScheme, 
+        OrganisationUnitScheme,
 
         /// <summary>
         ///     The organisation unit.
         /// </summary>
-        OrganisationUnit, 
+        OrganisationUnit,
+
+        /// <summary>
+        ///     The metadata provider scheme
+        /// </summary>
+        MetadataProviderScheme,
 
         // CODELIST
 
         /// <summary>
         ///     The code list.
         /// </summary>
-        CodeList, 
+        CodeList,
 
         /// <summary>
         ///     The code.
         /// </summary>
-        Code, 
+        Code,
 
         /// <summary>
         ///     The hierarchical codelist.
         /// </summary>
-        HierarchicalCodelist, 
+        HierarchicalCodelist,
 
         /// <summary>
         ///     The hierarchy.
         /// </summary>
-        Hierarchy, 
+        Hierarchy,
+
+        /// <summary>
+        ///     The hierarchy for SDMX v3.0
+        /// </summary>
+        HierarchyV30,
+
+        /// <summary>
+        ///     The hierarchy association
+        /// </summary>
+        HierarchyAssociation,
 
         /// <summary>
         ///     The hierarchical code.
         /// </summary>
-        HierarchicalCode, 
+        HierarchicalCode,
 
         /// <summary>
         ///     The level.
         /// </summary>
-        Level, 
+        Level,
+
+        /// <summary>
+        ///     The value list.
+        /// </summary>
+        ValueList,
 
         // CATEGORY SCHEME
 
         /// <summary>
         ///     The categorisation.
         /// </summary>
-        Categorisation, 
+        Categorisation,
 
         /// <summary>
         ///     The category scheme.
         /// </summary>
-        CategoryScheme, 
+        CategoryScheme,
 
         /// <summary>
         ///     The category.
         /// </summary>
-        Category, 
+        Category,
 
         /// <summary>
         ///     The reporting taxonomy.
         /// </summary>
-        ReportingTaxonomy, 
+        ReportingTaxonomy,
 
         /// <summary>
         ///     The reporting category.
         /// </summary>
-        ReportingCategory, 
+        ReportingCategory,
 
         // CONCEPT SCHEME
 
         /// <summary>
         ///     The concept scheme.
         /// </summary>
-        ConceptScheme, 
+        ConceptScheme,
 
         /// <summary>
         ///     The concept.
         /// </summary>
-        Concept, 
+        Concept,
 
         // DATA STRUCTURE
 
         /// <summary>
         ///     The DSD.
         /// </summary>
-        Dsd, 
+        Dsd,
 
         /// <summary>
         ///     The data attribute.
         /// </summary>
-        DataAttribute, 
+        DataAttribute,
 
         /// <summary>
         ///     The attribute descriptor.
         /// </summary>
-        AttributeDescriptor, 
+        AttributeDescriptor,
 
         /// <summary>
         ///     The dataflow.
         /// </summary>
-        Dataflow, 
+        Dataflow,
 
         /// <summary>
         ///     The dimension.
         /// </summary>
-        Dimension, 
+        Dimension,
 
         /// <summary>
         ///     The group.
         /// </summary>
-        Group, 
+        Group,
 
         /// <summary>
         ///     The cross sectional measure.
         /// </summary>
-        CrossSectionalMeasure, 
+        CrossSectionalMeasure,
 
         /// <summary>
         ///     The dimension descriptor.
         /// </summary>
-        DimensionDescriptor, 
+        DimensionDescriptor,
 
         /// <summary>
         ///     The measure dimension.
         /// </summary>
-        MeasureDimension, 
+        MeasureDimension,
 
         /// <summary>
         ///     The measure descriptor.
         /// </summary>
-        MeasureDescriptor, 
+        MeasureDescriptor,
 
         /// <summary>
         ///     The primary measure.
         /// </summary>
         PrimaryMeasure,
-        
+
         /// <summary>
         ///     The measure
         /// </summary>
@@ -405,120 +425,135 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The time dimension.
         /// </summary>
-        TimeDimension, 
+        TimeDimension,
 
         // METADATA STRUCTURE
 
         /// <summary>
         ///     The MSD.
         /// </summary>
-        Msd, 
+        Msd,
 
         /// <summary>
         ///     The report structure.
         /// </summary>
-        ReportStructure, 
+        ReportStructure,
 
         /// <summary>
         ///     The metadata attribute.
         /// </summary>
-        MetadataAttribute, 
+        MetadataAttribute,
 
         /// <summary>
         ///     The metadata target.
         /// </summary>
-        MetadataTarget, 
+        MetadataTarget,
 
         /// <summary>
         ///     The metadata flow.
         /// </summary>
-        MetadataFlow, 
+        MetadataFlow,
 
         /// <summary>
         ///     The identifiable maintainableObject target.
         /// </summary>
-        IdentifiableObjectTarget, 
+        IdentifiableObjectTarget,
 
         /// <summary>
         ///     The dataset target.
         /// </summary>
-        DatasetTarget, 
+        DatasetTarget,
 
         /// <summary>
         ///     The constraint content target.
         /// </summary>
-        ConstraintContentTarget, 
+        ConstraintContentTarget,
 
         /// <summary>
         ///     The dimension descriptor values target.
         /// </summary>
-        DimensionDescriptorValuesTarget, 
+        DimensionDescriptorValuesTarget,
 
         /// <summary>
         ///     The report period target.
         /// </summary>
-        ReportPeriodTarget, 
+        ReportPeriodTarget,
 
         // PROCESS
 
         /// <summary>
         ///     The process.
         /// </summary>
-        Process, 
+        Process,
 
         /// <summary>
         ///     The process step.
         /// </summary>
-        ProcessStep, 
+        ProcessStep,
 
         /// <summary>
         ///     The transition.
         /// </summary>
-        Transition, 
+        Transition,
 
         // REGISTRY
 
         /// <summary>
         ///     The provision agreement.
         /// </summary>
-        ProvisionAgreement, 
+        ProvisionAgreement,
 
         /// <summary>
         ///     The registration.
         /// </summary>
-        Registration, 
+        Registration,
 
         /// <summary>
         ///     The subscription.
         /// </summary>
-        Subscription, 
+        Subscription,
 
         /// <summary>
         ///     The attachment constraint.
         /// </summary>
-        AttachmentConstraint, 
+        AttachmentConstraint,
 
         /// <summary>
         ///     The content constraint.
         /// </summary>
-        ContentConstraint, 
+        ContentConstraint,
+
+        /// <summary>
+        ///     The metadata provision agreement.
+        /// </summary>
+        MetadataProvisionAgreement,
+
+        /// <summary>
+        ///     The data constraint.
+        /// </summary>
+        DataConstraint,
+
+        /// <summary>
+        ///     The metadata constraint.
+        /// </summary>
+        MetadataConstraint,
 
         // MAPPING
 
         /// <summary>
         ///     The structure set.
         /// </summary>
-        StructureSet, 
+        StructureSet,
 
         /// <summary>
         ///     The structure map.
         /// </summary>
-        StructureMap, 
+        StructureMap,
 
         /// <summary>
-        ///     The reporting taxonomy map.
+        ///     The reporting taxonomy map for SDMX v3.0.
         /// </summary>
-        ReportingTaxonomyMap, 
+        ReportingTaxonomyMap,
 
         /// <summary>
         ///     The representation map.
@@ -528,67 +563,67 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The category map.
         /// </summary>
-        CategoryMap, 
+        CategoryMap,
 
         /// <summary>
         ///     The category scheme map.
         /// </summary>
-        CategorySchemeMap, 
+        CategorySchemeMap,
 
         /// <summary>
         ///     The concept scheme map.
         /// </summary>
-        ConceptSchemeMap, 
+        ConceptSchemeMap,
 
         /// <summary>
         ///     The code map.
         /// </summary>
-        CodeMap, 
+        CodeMap,
 
         /// <summary>
         ///     The code list map.
         /// </summary>
-        CodeListMap, 
+        CodeListMap,
 
         /// <summary>
         ///     The component map.
         /// </summary>
-        ComponentMap, 
+        ComponentMap,
 
         /// <summary>
         ///     The concept map.
         /// </summary>
-        ConceptMap, 
+        ConceptMap,
 
         /// <summary>
         ///     The organisation map.
         /// </summary>
-        OrganisationMap, 
+        OrganisationMap,
 
         /// <summary>
         ///     The organisation scheme map.
         /// </summary>
-        OrganisationSchemeMap, 
+        OrganisationSchemeMap,
 
         /// <summary>
         ///     The hybrid codelist map.
         /// </summary>
-        HybridCodelistMap, 
+        HybridCodelistMap,
 
         /// <summary>
         ///     The hybrid code.
         /// </summary>
-        HybridCode, 
+        HybridCode,
 
         /// <summary>
         ///     Target region
         /// </summary>
-        MetadataTargetRegion, 
+        MetadataTargetRegion,
 
         /// <summary>
         ///     The organisation.
         /// </summary>
-        Organisation, 
+        Organisation,
 
         /// <summary>
         ///     The organisation scheme.
@@ -610,6 +645,37 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The metadata attribute usage
         /// </summary>
         MetadataAttributeUsage,
+
+        // structuremapping
+        /// <summary>
+        ///     The structure map for SDMX v3.0.
+        /// </summary>
+        StructureMapV30,
+
+        /// <summary>
+        ///     The representation map for SDMX v3.0.
+        /// </summary>
+        RepresentationMapV30,
+
+        /// <summary>
+        ///     The conceptscheme map for SDMX v3.0.
+        /// </summary>
+        ConceptSchemeMapV30,
+
+        /// <summary>
+        ///     The category scheme map for SDMX v3.0.
+        /// </summary>
+        CategorySchemeMapV30,
+
+        /// <summary>
+        ///     The organisation scheme map for SDMX v3.0.
+        /// </summary>
+        OrganisationSchemeMapV30,
+
+        /// <summary>
+        ///     The reporting taxonomy map for SDMX v3.0.
+        /// </summary>
+        ReportingTaxonomyMapV30,
     }
 
     /// <summary>
@@ -630,15 +696,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     {
                         // NON-IDENTIFIABLES
-                        SdmxStructureEnumType.Any, 
+                        SdmxStructureEnumType.Any,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Any, 
+                        SdmxStructureEnumType.Any,
                         "Any")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Annotation, 
+                        SdmxStructureEnumType.Annotation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Annotation, 
+                        SdmxStructureEnumType.Annotation,
                         "Annotation")
                     },
                     {
@@ -648,39 +714,39 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "AnnotationURL")
                     },
                     {
-                        SdmxStructureEnumType.CategoryId, 
+                        SdmxStructureEnumType.CategoryId,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CategoryId, 
+                        SdmxStructureEnumType.CategoryId,
                         "Category ID")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Datasource, 
+                        SdmxStructureEnumType.Datasource,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Datasource, 
+                        SdmxStructureEnumType.Datasource,
                         "DataSource")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.TextFormat, 
+                        SdmxStructureEnumType.TextFormat,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TextFormat, 
+                        SdmxStructureEnumType.TextFormat,
                         "Text Format")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.TextType, 
+                        SdmxStructureEnumType.TextType,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TextType, 
+                        SdmxStructureEnumType.TextType,
                         "Text Type")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.RelatedStructures, 
+                        SdmxStructureEnumType.RelatedStructures,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.RelatedStructures, 
+                        SdmxStructureEnumType.RelatedStructures,
                         "Related Structures")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CodeListRef, 
+                        SdmxStructureEnumType.CodeListRef,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CodeListRef, 
+                        SdmxStructureEnumType.CodeListRef,
                         "CodelistRef")
                     },
                     {
@@ -690,463 +756,499 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "CodelistExtension")
                     },
                     {
-                        SdmxStructureEnumType.Contact, 
+                        SdmxStructureEnumType.Contact,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Contact, 
+                        SdmxStructureEnumType.Contact,
                         "Contact")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Component, 
+                        SdmxStructureEnumType.Component,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Component, 
+                        SdmxStructureEnumType.Component,
                         "Component")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Dataset, 
+                        SdmxStructureEnumType.Dataset,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dataset, 
+                        SdmxStructureEnumType.Dataset,
                         "DataSet")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DatasetReference, 
+                        SdmxStructureEnumType.DatasetReference,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DatasetReference, 
+                        SdmxStructureEnumType.DatasetReference,
                         "Dataset Reference")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ItemMap, 
+                        SdmxStructureEnumType.ItemMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ItemMap, 
+                        SdmxStructureEnumType.ItemMap,
                         "Item Map")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.LocalRepresentation, 
+                        SdmxStructureEnumType.LocalRepresentation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.LocalRepresentation, 
+                        SdmxStructureEnumType.LocalRepresentation,
                         "Local Representation")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Computation, 
+                        SdmxStructureEnumType.Computation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Computation, 
+                        SdmxStructureEnumType.Computation,
                         "Computation")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.InputOutput, 
+                        SdmxStructureEnumType.InputOutput,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.InputOutput, 
+                        SdmxStructureEnumType.InputOutput,
                         "Input/Output")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ConstrainedDataKey, 
+                        SdmxStructureEnumType.ConstrainedDataKey,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConstrainedDataKey, 
+                        SdmxStructureEnumType.ConstrainedDataKey,
                         "Constrained Data Key")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ConstrainedDataKeyset, 
+                        SdmxStructureEnumType.ConstrainedDataKeyset,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConstrainedDataKeyset, 
+                        SdmxStructureEnumType.ConstrainedDataKeyset,
                         "Data Key Set")
-                    }, 
+                    },
                     {
                         SdmxStructureEnumType
-                        .AttachmentConstraintAttachment, 
+                        .AttachmentConstraintAttachment,
                         new SdmxStructureType(
                         SdmxStructureEnumType
-                        .AttachmentConstraintAttachment, 
+                        .AttachmentConstraintAttachment,
                         "Attachment Constraint Attachment")
-                    }, 
+                    },
                     {
                         // BASE
                         SdmxStructureEnumType
-                        .ContentConstraintAttachment, 
+                        .ContentConstraintAttachment,
                         new SdmxStructureType(
                         SdmxStructureEnumType
-                        .ContentConstraintAttachment, 
+                        .ContentConstraintAttachment,
                         "Content Constraint Attachment")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReferencePeriod, 
+                        SdmxStructureEnumType.ReferencePeriod,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReferencePeriod, 
+                        SdmxStructureEnumType.ReferencePeriod,
                         "Reference Period")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReleaseCalendar, 
+                        SdmxStructureEnumType.ReleaseCalendar,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReleaseCalendar, 
+                        SdmxStructureEnumType.ReleaseCalendar,
                         "Release Calendar")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.TimeRange, 
+                        SdmxStructureEnumType.TimeRange,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TimeRange, 
+                        SdmxStructureEnumType.TimeRange,
                         "Time Range")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.KeyValues, 
+                        SdmxStructureEnumType.KeyValues,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.KeyValues, 
+                        SdmxStructureEnumType.KeyValues,
                         "Key Values")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CubeRegion, 
+                        SdmxStructureEnumType.CubeRegion,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CubeRegion, 
+                        SdmxStructureEnumType.CubeRegion,
                         "Cube Region")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Constraint, 
+                        SdmxStructureEnumType.Constraint,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Constraint, 
+                        SdmxStructureEnumType.Constraint,
                         "Constraint")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataDocument, 
+                        SdmxStructureEnumType.MetadataDocument,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataDocument, 
+                        SdmxStructureEnumType.MetadataDocument,
                         "Metadata Document")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataSet, 
+                        SdmxStructureEnumType.MetadataSet,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataSet, 
+                        SdmxStructureEnumType.MetadataSet,
                         "Metadata Set")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataReport, 
+                        SdmxStructureEnumType.MetadataReport,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataReport, 
+                        SdmxStructureEnumType.MetadataReport,
                         "Metadata Report")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataReportTarget, 
+                        SdmxStructureEnumType.MetadataReportTarget,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataReportTarget, 
+                        SdmxStructureEnumType.MetadataReportTarget,
                         "Metadata Report Target")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataReferenceValue, 
+                        SdmxStructureEnumType.MetadataReferenceValue,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataReferenceValue, 
+                        SdmxStructureEnumType.MetadataReferenceValue,
                         "Metadata Reference Value")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataReportAttribute, 
+                        SdmxStructureEnumType.MetadataReportAttribute,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataReportAttribute, 
+                        SdmxStructureEnumType.MetadataReportAttribute,
                         "Metadata Reported Attribute")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataTargetRegion, 
+                        SdmxStructureEnumType.MetadataTargetRegion,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataTargetRegion, 
+                        SdmxStructureEnumType.MetadataTargetRegion,
                         "Metadata Target Region")
-                    }, 
+                    },
                     {
                         // BASE        
-                        SdmxStructureEnumType.AgencyScheme, 
+                        SdmxStructureEnumType.AgencyScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.AgencyScheme, 
-                        typeof(IAgencyScheme), 
-                        "base", 
-                        "AgencyScheme", 
+                        SdmxStructureEnumType.AgencyScheme,
+                        typeof(IAgencyScheme),
+                        "base",
+                        "AgencyScheme",
                         "Agency Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Agency, 
+                        SdmxStructureEnumType.Agency,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Agency, 
-                        "base", 
-                        "Agency", 
-                        "Agency", 
+                        SdmxStructureEnumType.Agency,
+                        "base",
+                        "Agency",
+                        "Agency",
                         SdmxStructureEnumType.AgencyScheme)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DataProviderScheme, 
+                        SdmxStructureEnumType.DataProviderScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataProviderScheme, 
-                        typeof(IDataProviderScheme), 
-                        "base", 
-                        "DataProviderScheme", 
+                        SdmxStructureEnumType.DataProviderScheme,
+                        typeof(IDataProviderScheme),
+                        "base",
+                        "DataProviderScheme",
                         "Data Provider Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DataProvider, 
+                        SdmxStructureEnumType.DataProvider,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataProvider, 
-                        "base", 
-                        "DataProvider", 
-                        "Data Provider", 
+                        SdmxStructureEnumType.DataProvider,
+                        "base",
+                        "DataProvider",
+                        "Data Provider",
                         SdmxStructureEnumType.DataProviderScheme)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DataConsumerScheme, 
+                        SdmxStructureEnumType.DataConsumerScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataConsumerScheme, 
-                        typeof(IDataConsumerScheme), 
-                        "base", 
-                        "DataConsumerScheme", 
+                        SdmxStructureEnumType.DataConsumerScheme,
+                        typeof(IDataConsumerScheme),
+                        "base",
+                        "DataConsumerScheme",
                         "Data Consumer Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DataConsumer, 
+                        SdmxStructureEnumType.DataConsumer,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataConsumer, 
-                        "base", 
-                        "DataConsumer", 
-                        "Data Consumer", 
+                        SdmxStructureEnumType.DataConsumer,
+                        "base",
+                        "DataConsumer",
+                        "Data Consumer",
                         SdmxStructureEnumType.DataConsumerScheme)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.OrganisationUnitScheme, 
+                        SdmxStructureEnumType.OrganisationUnitScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationUnitScheme, 
-                        typeof(IOrganisationUnitSchemeObject), 
-                        "base", 
-                        "OrganisationUnitScheme", 
+                        SdmxStructureEnumType.OrganisationUnitScheme,
+                        typeof(IOrganisationUnitSchemeObject),
+                        "base",
+                        "OrganisationUnitScheme",
                         "Organisation Unit Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.OrganisationUnit, 
+                        SdmxStructureEnumType.OrganisationUnit,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationUnit, 
-                        "base", 
-                        "OrganisationUnit", 
-                        "Organisation Unit", 
+                        SdmxStructureEnumType.OrganisationUnit,
+                        "base",
+                        "OrganisationUnit",
+                        "Organisation Unit",
                         SdmxStructureEnumType.OrganisationUnitScheme)
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataProviderScheme,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataProviderScheme,
+                        null,//TODO: add interface
+                        "base",
+                        "MetadataProviderscheme",
+                        "Metadata Provider Scheme")
+                    },
                     {
                         // CODELIST        
-                        SdmxStructureEnumType.CodeList, 
+                        SdmxStructureEnumType.CodeList,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CodeList, 
-                        typeof(ICodelistObject), 
-                        "codelist", 
-                        "CodeList", 
-                        "codelist", 
-                        "Codelist", 
+                        SdmxStructureEnumType.CodeList,
+                        typeof(ICodelistObject),
+                        "codelist",
+                        "CodeList",
+                        "codelist",
+                        "Codelist",
                         "Codelist")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Code, 
+                        SdmxStructureEnumType.Code,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Code, 
-                        "codelist", 
-                        "Code", 
-                        "Code", 
+                        SdmxStructureEnumType.Code,
+                        "codelist",
+                        "Code",
+                        "Code",
                         SdmxStructureEnumType.CodeList)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.HierarchicalCodelist, 
+                        SdmxStructureEnumType.HierarchicalCodelist,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.HierarchicalCodelist, 
-                        typeof(IHierarchicalCodelistObject), 
-                        "codelist", 
-                        "HierarchicCodeList", 
-                        "codelist", 
-                        "HierarchicalCodelist", 
+                        SdmxStructureEnumType.HierarchicalCodelist,
+                        typeof(IHierarchicalCodelistObject),
+                        "codelist",
+                        "HierarchicCodeList",
+                        "codelist",
+                        "HierarchicalCodelist",
                         "Hierarchical Code List")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Hierarchy, 
+                        SdmxStructureEnumType.Hierarchy,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Hierarchy, 
-                        "codelist", 
-                        "Hierarchy", 
-                        "Hierarchy", 
+                        SdmxStructureEnumType.Hierarchy,
+                        "codelist",
+                        "Hierarchy",
+                        "Hierarchy",
                         SdmxStructureEnumType.HierarchicalCodelist)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.HierarchicalCode, 
+                        SdmxStructureEnumType.HierarchyV30,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.HierarchicalCode, 
-                        "codelist", 
-                        "HierarchicalCode", 
-                        "Hierarchical Code", 
-                        SdmxStructureEnumType.Hierarchy)
-                    }, 
+                        SdmxStructureEnumType.HierarchyV30,
+                        null,//TODO: add interface
+                        "codelist",
+                        "Hierarchy",
+                        "Hierarchy")
+                    },
                     {
-                        SdmxStructureEnumType.Level, 
+                        SdmxStructureEnumType.HierarchyAssociation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Level, 
-                        "codelist", 
-                        "Level", 
-                        "Level", 
+                        SdmxStructureEnumType.HierarchyAssociation,
+                        null,//TODO: add interface
+                        "codelist",
+                        "HierarchyAssociation",
+                        "Hierarchy Association")
+                    },
+                    {
+                        SdmxStructureEnumType.HierarchicalCode,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.HierarchicalCode,
+                        "codelist",
+                        "HierarchicalCode",
+                        "Hierarchical Code",
                         SdmxStructureEnumType.Hierarchy)
-                    }, 
+                    },
+                    {
+                        SdmxStructureEnumType.Level,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.Level,
+                        "codelist",
+                        "Level",
+                        "Level",
+                        SdmxStructureEnumType.Hierarchy)
+                    },
+                    {
+                        SdmxStructureEnumType.ValueList,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.ValueList,
+                        null,//TODO: add interface
+                        "codelist",
+                        "ValueList",
+                        "Value List")
+                    },
                     {
                         // CATEGORY SCHEME        
-                        SdmxStructureEnumType.Categorisation, 
+                        SdmxStructureEnumType.Categorisation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Categorisation, 
-                        typeof(ICategorisationObject), 
-                        "categoryscheme", 
-                        "Categorisation", 
+                        SdmxStructureEnumType.Categorisation,
+                        typeof(ICategorisationObject),
+                        "categoryscheme",
+                        "Categorisation",
                         "Categorisation")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CategoryScheme, 
+                        SdmxStructureEnumType.CategoryScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CategoryScheme, 
-                        typeof(ICategorySchemeObject), 
-                        "categoryscheme", 
-                        "CategoryScheme", 
+                        SdmxStructureEnumType.CategoryScheme,
+                        typeof(ICategorySchemeObject),
+                        "categoryscheme",
+                        "CategoryScheme",
                         "Category Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Category, 
+                        SdmxStructureEnumType.Category,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Category, 
-                        "categoryscheme", 
-                        "Category", 
-                        "Category", 
+                        SdmxStructureEnumType.Category,
+                        "categoryscheme",
+                        "Category",
+                        "Category",
                         SdmxStructureEnumType.CategoryScheme)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReportingTaxonomy, 
+                        SdmxStructureEnumType.ReportingTaxonomy,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportingTaxonomy, 
-                        typeof(IReportingTaxonomyObject), 
-                        "categoryscheme", 
-                        "ReportingTaxonomy", 
+                        SdmxStructureEnumType.ReportingTaxonomy,
+                        typeof(IReportingTaxonomyObject),
+                        "categoryscheme",
+                        "ReportingTaxonomy",
                         "Reporting Taxonomy")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReportingCategory, 
+                        SdmxStructureEnumType.ReportingCategory,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportingCategory, 
-                        "categoryscheme", 
-                        "ReportingCategory", 
-                        "Reporting Category", 
+                        SdmxStructureEnumType.ReportingCategory,
+                        "categoryscheme",
+                        "ReportingCategory",
+                        "Reporting Category",
                         SdmxStructureEnumType.ReportingTaxonomy)
-                    }, 
+                    },
                     {
                         // CONCEPT SCHEME        
-                        SdmxStructureEnumType.ConceptScheme, 
+                        SdmxStructureEnumType.ConceptScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConceptScheme, 
-                        typeof(IConceptSchemeObject), 
-                        "conceptscheme", 
-                        "ConceptScheme", 
+                        SdmxStructureEnumType.ConceptScheme,
+                        typeof(IConceptSchemeObject),
+                        "conceptscheme",
+                        "ConceptScheme",
                         "Concept Scheme")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Concept, 
+                        SdmxStructureEnumType.Concept,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Concept, 
-                        "conceptscheme", 
-                        "Concept", 
-                        "Concept", 
+                        SdmxStructureEnumType.Concept,
+                        "conceptscheme",
+                        "Concept",
+                        "Concept",
                         SdmxStructureEnumType.ConceptScheme)
-                    }, 
+                    },
                     {
                         // DATA STRUCTURE        
-                        SdmxStructureEnumType.Dsd, 
+                        SdmxStructureEnumType.Dsd,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dsd, 
-                        typeof(IDataStructureObject), 
-                        "keyfamily", 
-                        "KeyFamily", 
-                        "datastructure", 
-                        "DataStructure", 
+                        SdmxStructureEnumType.Dsd,
+                        typeof(IDataStructureObject),
+                        "keyfamily",
+                        "KeyFamily",
+                        "datastructure",
+                        "DataStructure",
                         "Data Structure Definition")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DataAttribute, 
+                        SdmxStructureEnumType.DataAttribute,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DataAttribute, 
-                        "datastructure", 
-                        "DataAttribute", 
-                        "Data Attribute", 
+                        SdmxStructureEnumType.DataAttribute,
+                        "datastructure",
+                        "DataAttribute",
+                        "Data Attribute",
                         SdmxStructureEnumType.AttributeDescriptor)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.AttributeDescriptor, 
+                        SdmxStructureEnumType.AttributeDescriptor,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.AttributeDescriptor, 
-                        "datastructure", 
-                        "AttributeDescriptor", 
-                        "Attribute Descriptor", 
-                        SdmxStructureEnumType.Dsd, 
+                        SdmxStructureEnumType.AttributeDescriptor,
+                        "datastructure",
+                        "AttributeDescriptor",
+                        "Attribute Descriptor",
+                        SdmxStructureEnumType.Dsd,
                         AttributeListObject.FixedId)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Dataflow, 
+                        SdmxStructureEnumType.Dataflow,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dataflow, 
-                        typeof(IDataflowObject), 
-                        "keyfamily", 
-                        "Dataflow", 
-                        "datastructure", 
-                        "Dataflow", 
+                        SdmxStructureEnumType.Dataflow,
+                        typeof(IDataflowObject),
+                        "keyfamily",
+                        "Dataflow",
+                        "datastructure",
+                        "Dataflow",
                         "Dataflow")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Dimension, 
+                        SdmxStructureEnumType.Dimension,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Dimension, 
-                        "datastructure", 
-                        "Dimension", 
-                        "Dimension", 
+                        SdmxStructureEnumType.Dimension,
+                        "datastructure",
+                        "Dimension",
+                        "Dimension",
                         SdmxStructureEnumType.DimensionDescriptor)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Group, 
+                        SdmxStructureEnumType.Group,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Group, 
-                        "datastructure", 
-                        "GroupDimensionDescriptor", 
-                        "Group Dimension Descriptor", 
+                        SdmxStructureEnumType.Group,
+                        "datastructure",
+                        "GroupDimensionDescriptor",
+                        "Group Dimension Descriptor",
                         SdmxStructureEnumType.Dsd)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CrossSectionalMeasure, 
+                        SdmxStructureEnumType.CrossSectionalMeasure,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CrossSectionalMeasure, 
-                        "datastructure", 
-                        "CrossSectionalMeasure", 
-                        "Cross Sectional Measure", 
+                        SdmxStructureEnumType.CrossSectionalMeasure,
+                        "datastructure",
+                        "CrossSectionalMeasure",
+                        "Cross Sectional Measure",
                         SdmxStructureEnumType.Dsd)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DimensionDescriptor, 
+                        SdmxStructureEnumType.DimensionDescriptor,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DimensionDescriptor, 
-                        "datastructure", 
-                        "DimensionDescriptor", 
-                        "Dimension Descriptor", 
-                        SdmxStructureEnumType.Dsd, 
+                        SdmxStructureEnumType.DimensionDescriptor,
+                        "datastructure",
+                        "DimensionDescriptor",
+                        "Dimension Descriptor",
+                        SdmxStructureEnumType.Dsd,
                         DimensionList.FixedId)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MeasureDimension, 
+                        SdmxStructureEnumType.MeasureDimension,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MeasureDimension, 
-                        "datastructure", 
-                        "MeasureDimension", 
-                        "Measure Dimension", 
+                        SdmxStructureEnumType.MeasureDimension,
+                        "datastructure",
+                        "MeasureDimension",
+                        "Measure Dimension",
                         SdmxStructureEnumType.Dsd)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MeasureDescriptor, 
+                        SdmxStructureEnumType.MeasureDescriptor,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MeasureDescriptor, 
-                        "datastructure", 
-                        "MeasureDescriptor", 
-                        "Measure Descriptor", 
-                        SdmxStructureEnumType.Dsd, 
+                        SdmxStructureEnumType.MeasureDescriptor,
+                        "datastructure",
+                        "MeasureDescriptor",
+                        "Measure Descriptor",
+                        SdmxStructureEnumType.Dsd,
                         MeasureList.FixedId)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.PrimaryMeasure, 
+                        SdmxStructureEnumType.PrimaryMeasure,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.PrimaryMeasure, 
-                        "datastructure", 
-                        "PrimaryMeasure", 
-                        "Primary Measure", 
-                        SdmxStructureEnumType.MeasureDescriptor, 
+                        SdmxStructureEnumType.PrimaryMeasure,
+                        "datastructure",
+                        "PrimaryMeasure",
+                        "Primary Measure",
+                        SdmxStructureEnumType.MeasureDescriptor,
                         PrimaryMeasure.FixedId)
                     },
                     {
@@ -1159,181 +1261,190 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MeasureDescriptor)
                     },
                     {
-                        SdmxStructureEnumType.TimeDimension, 
+                        SdmxStructureEnumType.TimeDimension,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.TimeDimension, 
-                        "datastructure", 
-                        "TimeDimension", 
-                        "Time Dimension", 
+                        SdmxStructureEnumType.TimeDimension,
+                        "datastructure",
+                        "TimeDimension",
+                        "Time Dimension",
                         SdmxStructureEnumType.Dsd)
-                    }, 
+                    },
                     {
                         // METADATA STRUCTURE        
-                        SdmxStructureEnumType.Msd, 
+                        SdmxStructureEnumType.Msd,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Msd, 
-                        typeof(IMetadataStructureDefinitionObject), 
-                        "metadatastructure", 
-                        "MetadataStructure", 
+                        SdmxStructureEnumType.Msd,
+                        typeof(IMetadataStructureDefinitionObject),
+                        "metadatastructure",
+                        "MetadataStructure",
                         "Metadata Structure")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReportStructure, 
+                        SdmxStructureEnumType.ReportStructure,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportStructure, 
-                        "metadatastructure", 
-                        "ReportStructure", 
-                        "Report Structure", 
+                        SdmxStructureEnumType.ReportStructure,
+                        "metadatastructure",
+                        "ReportStructure",
+                        "Report Structure",
                         SdmxStructureEnumType.Msd)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataAttribute, 
+                        SdmxStructureEnumType.MetadataAttribute,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataAttribute, 
-                        "metadatastructure", 
-                        "MetadataAttribute", 
-                        "Metadata Attribute", 
+                        SdmxStructureEnumType.MetadataAttribute,
+                        "metadatastructure",
+                        "MetadataAttribute",
+                        "Metadata Attribute",
                         SdmxStructureEnumType.ReportStructure)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataTarget, 
+                        SdmxStructureEnumType.MetadataTarget,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataTarget, 
-                        "metadatastructure", 
-                        "MetadataTarget", 
-                        "Metadata Target", 
+                        SdmxStructureEnumType.MetadataTarget,
+                        "metadatastructure",
+                        "MetadataTarget",
+                        "Metadata Target",
                         SdmxStructureEnumType.Msd)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.MetadataFlow, 
+                        SdmxStructureEnumType.MetadataFlow,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.MetadataFlow, 
-                        typeof(IMetadataFlow), 
-                        "metadatastructure", 
-                        "Metadataflow", 
+                        SdmxStructureEnumType.MetadataFlow,
+                        typeof(IMetadataFlow),
+                        "metadatastructure",
+                        "Metadataflow",
                         "Metadataflow")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.IdentifiableObjectTarget, 
+                        SdmxStructureEnumType.IdentifiableObjectTarget,
                         new SdmxStructureType(
                         SdmxStructureEnumType
-                        .IdentifiableObjectTarget, 
-                        "metadatastructure", 
-                        "IdentifiableObjectTarget", 
-                        "Identifiable Object Target", 
+                        .IdentifiableObjectTarget,
+                        "metadatastructure",
+                        "IdentifiableObjectTarget",
+                        "Identifiable Object Target",
                         SdmxStructureEnumType.MetadataTarget)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.DatasetTarget, 
+                        SdmxStructureEnumType.DatasetTarget,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.DatasetTarget, 
-                        "metadatastructure", 
-                        "DataSetTarget", 
-                        "Data Set Target", 
+                        SdmxStructureEnumType.DatasetTarget,
+                        "metadatastructure",
+                        "DataSetTarget",
+                        "Data Set Target",
                         SdmxStructureEnumType.MetadataTarget)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ConstraintContentTarget, 
+                        SdmxStructureEnumType.ConstraintContentTarget,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConstraintContentTarget, 
-                        "metadatastructure", 
-                        "ConstraintContentTarget", 
-                        "Constraint Content Set Target", 
+                        SdmxStructureEnumType.ConstraintContentTarget,
+                        "metadatastructure",
+                        "ConstraintContentTarget",
+                        "Constraint Content Set Target",
                         SdmxStructureEnumType.MetadataTarget)
-                    }, 
+                    },
                     {
                         SdmxStructureEnumType
-                        .DimensionDescriptorValuesTarget, 
+                        .DimensionDescriptorValuesTarget,
                         new SdmxStructureType(
                         SdmxStructureEnumType
-                        .DimensionDescriptorValuesTarget, 
-                        "metadatastructure", 
-                        "DimensionDescriptorValuesTarget", 
-                        "Dimension Descriptor Values Target", 
+                        .DimensionDescriptorValuesTarget,
+                        "metadatastructure",
+                        "DimensionDescriptorValuesTarget",
+                        "Dimension Descriptor Values Target",
                         SdmxStructureEnumType.MetadataTarget)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReportPeriodTarget, 
+                        SdmxStructureEnumType.ReportPeriodTarget,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportPeriodTarget, 
-                        "metadatastructure", 
-                        "ReportPeriodTarget", 
-                        "Report Period Target", 
+                        SdmxStructureEnumType.ReportPeriodTarget,
+                        "metadatastructure",
+                        "ReportPeriodTarget",
+                        "Report Period Target",
                         SdmxStructureEnumType.MetadataTarget)
-                    }, 
+                    },
                     {
                         // PROCESS        
-                        SdmxStructureEnumType.Process, 
+                        SdmxStructureEnumType.Process,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Process, 
-                        typeof(IProcessObject), 
-                        "process", 
-                        "Process", 
+                        SdmxStructureEnumType.Process,
+                        typeof(IProcessObject),
+                        "process",
+                        "Process",
                         "Process")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ProcessStep, 
+                        SdmxStructureEnumType.ProcessStep,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ProcessStep, 
-                        "process", 
-                        "ProcessStep", 
-                        "Process Step", 
+                        SdmxStructureEnumType.ProcessStep,
+                        "process",
+                        "ProcessStep",
+                        "Process Step",
                         SdmxStructureEnumType.Process)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Transition, 
+                        SdmxStructureEnumType.Transition,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Transition, 
-                        "process", 
-                        "Transition", 
-                        "Transition", 
+                        SdmxStructureEnumType.Transition,
+                        "process",
+                        "Transition",
+                        "Transition",
                         SdmxStructureEnumType.ProcessStep)
-                    }, 
+                    },
                     {
                         // REGISTRY        
-                        SdmxStructureEnumType.ProvisionAgreement, 
+                        SdmxStructureEnumType.ProvisionAgreement,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ProvisionAgreement, 
-                        typeof(IProvisionAgreementObject), 
-                        "registry", 
-                        "ProvisionAgreement", 
+                        SdmxStructureEnumType.ProvisionAgreement,
+                        typeof(IProvisionAgreementObject),
+                        "registry",
+                        "ProvisionAgreement",
                         "Provision Agreement")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Registration, 
+                        SdmxStructureEnumType.Registration,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Registration, 
-                        typeof(IRegistrationObject), 
-                        "registry", 
-                        "Registration", 
+                        SdmxStructureEnumType.Registration,
+                        typeof(IRegistrationObject),
+                        "registry",
+                        "Registration",
                         "Registration")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Subscription, 
+                        SdmxStructureEnumType.Subscription,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Subscription, 
-                        typeof(ISubscriptionObject), 
-                        "registry", 
-                        "Subscription", 
+                        SdmxStructureEnumType.Subscription,
+                        typeof(ISubscriptionObject),
+                        "registry",
+                        "Subscription",
                         "Subscription")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.AttachmentConstraint, 
+                        SdmxStructureEnumType.AttachmentConstraint,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.AttachmentConstraint, 
-                        typeof(IAttachmentConstraintObject), 
-                        "registry", 
-                        "AttachmentConstraint", 
+                        SdmxStructureEnumType.AttachmentConstraint,
+                        typeof(IAttachmentConstraintObject),
+                        "registry",
+                        "AttachmentConstraint",
                         "Attachment Constraint")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ContentConstraint, 
+                        SdmxStructureEnumType.ContentConstraint,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ContentConstraint, 
-                        typeof(IContentConstraintObject), 
-                        "registry", 
-                        "ContentConstraint", 
+                        SdmxStructureEnumType.ContentConstraint,
+                        typeof(IContentConstraintObject),
+                        "registry",
+                        "ContentConstraint",
                         "Content Constraint")
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataProvisionAgreement,
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataProvisionAgreement,
+                        null,//TODO: add interface
+                        "registry",
+                        "MetadataProvisionAgreement",
+                        "Metadata Provision Agreement")
                     },
                     {
                         SdmxStructureEnumType.AllowedConstraint,
@@ -1354,155 +1465,173 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                             "Content Constraint")
                     },
                     {
+                        SdmxStructureEnumType.DataConstraint,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.DataConstraint,
+                            null,//TODO: add interface
+                            "registry",
+                            "DataConstraint",
+                            "Data Constraint")
+                    },
+                    {
+                        SdmxStructureEnumType.MetadataConstraint,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.MetadataConstraint,
+                            null,//TODO: add interface
+                            "registry",
+                            "MetadataConstraint",
+                            "Metadata Constraint")
+                    },
+                    {
                         // MAPPING        
-                        SdmxStructureEnumType.StructureSet, 
+                        SdmxStructureEnumType.StructureSet,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.StructureSet, 
-                        typeof(IStructureSetObject), 
-                        "mapping", 
-                        "StructureSet", 
+                        SdmxStructureEnumType.StructureSet,
+                        typeof(IStructureSetObject),
+                        "mapping",
+                        "StructureSet",
                         "Structure Set")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.StructureMap, 
+                        SdmxStructureEnumType.StructureMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.StructureMap, 
-                        "mapping", 
-                        "StructureMap", 
-                        "Structure Map", 
+                        SdmxStructureEnumType.StructureMap,
+                        "mapping",
+                        "StructureMap",
+                        "Structure Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ReportingTaxonomyMap, 
+                        SdmxStructureEnumType.ReportingTaxonomyMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ReportingTaxonomyMap, 
-                        "mapping", 
-                        "ReportingTaxonomyMap", 
-                        "Reporting Taxonomy Map", 
+                        SdmxStructureEnumType.ReportingTaxonomyMap,
+                        "mapping",
+                        "ReportingTaxonomyMap",
+                        "Reporting Taxonomy Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.RepresentationMap, 
+                        SdmxStructureEnumType.RepresentationMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.RepresentationMap, 
-                        "mapping", 
-                        "RepresentationMap", 
-                        "Representation Map", 
-                        SdmxStructureEnumType.StructureSet, 
+                        SdmxStructureEnumType.RepresentationMap,
+                        "mapping",
+                        "RepresentationMap",
+                        "Representation Map",
+                        SdmxStructureEnumType.StructureSet,
                         false)
-                    }, 
+                    },
                     {
                         // IMPORTANT WHAT IS THE OBJECT CLASS HERE        
-                        SdmxStructureEnumType.CategoryMap, 
+                        SdmxStructureEnumType.CategoryMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CategoryMap, 
-                        "mapping", 
-                        "CategoryMap", 
-                        "Category Map", 
-                        SdmxStructureEnumType.StructureSet, 
+                        SdmxStructureEnumType.CategoryMap,
+                        "mapping",
+                        "CategoryMap",
+                        "Category Map",
+                        SdmxStructureEnumType.StructureSet,
                         false)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CategorySchemeMap, 
+                        SdmxStructureEnumType.CategorySchemeMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CategorySchemeMap, 
-                        "mapping", 
-                        "CategorySchemeMap", 
-                        "Category Scheme Map", 
+                        SdmxStructureEnumType.CategorySchemeMap,
+                        "mapping",
+                        "CategorySchemeMap",
+                        "Category Scheme Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ConceptSchemeMap, 
+                        SdmxStructureEnumType.ConceptSchemeMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConceptSchemeMap, 
-                        "mapping", 
-                        "ConceptSchemeMap", 
-                        "Concept Scheme Map", 
+                        SdmxStructureEnumType.ConceptSchemeMap,
+                        "mapping",
+                        "ConceptSchemeMap",
+                        "Concept Scheme Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CodeMap, 
+                        SdmxStructureEnumType.CodeMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CodeMap, 
-                        "mapping", 
-                        "CodeMap", 
-                        "Code Map", 
+                        SdmxStructureEnumType.CodeMap,
+                        "mapping",
+                        "CodeMap",
+                        "Code Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.CodeListMap, 
+                        SdmxStructureEnumType.CodeListMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.CodeListMap, 
-                        "mapping", 
-                        "CodelistMap", 
-                        "CodelistMap", 
+                        SdmxStructureEnumType.CodeListMap,
+                        "mapping",
+                        "CodelistMap",
+                        "CodelistMap",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ComponentMap, 
+                        SdmxStructureEnumType.ComponentMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ComponentMap, 
-                        "mapping", 
-                        "ComponentMap", 
-                        "Component Map", 
-                        SdmxStructureEnumType.StructureSet, 
+                        SdmxStructureEnumType.ComponentMap,
+                        "mapping",
+                        "ComponentMap",
+                        "Component Map",
+                        SdmxStructureEnumType.StructureSet,
                         false)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.ConceptMap, 
+                        SdmxStructureEnumType.ConceptMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.ConceptMap, 
-                        "mapping", 
-                        "ConceptMap", 
-                        "Concept Map", 
+                        SdmxStructureEnumType.ConceptMap,
+                        "mapping",
+                        "ConceptMap",
+                        "Concept Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.OrganisationMap, 
+                        SdmxStructureEnumType.OrganisationMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationMap, 
-                        "mapping", 
-                        "OrganisationMap", 
-                        "Organisation Map", 
+                        SdmxStructureEnumType.OrganisationMap,
+                        "mapping",
+                        "OrganisationMap",
+                        "Organisation Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.OrganisationSchemeMap, 
+                        SdmxStructureEnumType.OrganisationSchemeMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationSchemeMap, 
-                        "mapping", 
-                        "OrganisationSchemeMap", 
-                        "Organisation Scheme Map", 
+                        SdmxStructureEnumType.OrganisationSchemeMap,
+                        "mapping",
+                        "OrganisationSchemeMap",
+                        "Organisation Scheme Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.HybridCodelistMap, 
+                        SdmxStructureEnumType.HybridCodelistMap,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.HybridCodelistMap, 
-                        "mapping", 
-                        "HybridCodeListMap", 
-                        "Hybrid Code List Map", 
+                        SdmxStructureEnumType.HybridCodelistMap,
+                        "mapping",
+                        "HybridCodeListMap",
+                        "Hybrid Code List Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.HybridCode, 
+                        SdmxStructureEnumType.HybridCode,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.HybridCode, 
-                        "mapping", 
-                        "HybridCodeMap", 
-                        "Hybrid Code Map", 
+                        SdmxStructureEnumType.HybridCode,
+                        "mapping",
+                        "HybridCodeMap",
+                        "Hybrid Code Map",
                         SdmxStructureEnumType.StructureSet)
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.Organisation, 
+                        SdmxStructureEnumType.Organisation,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.Organisation, 
+                        SdmxStructureEnumType.Organisation,
                         "Organisation")
-                    }, 
+                    },
                     {
-                        SdmxStructureEnumType.OrganisationScheme, 
+                        SdmxStructureEnumType.OrganisationScheme,
                         new SdmxStructureType(
-                        SdmxStructureEnumType.OrganisationScheme, 
+                        SdmxStructureEnumType.OrganisationScheme,
                         "Organisation Scheme")
                     },
                     {
@@ -1516,6 +1645,60 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataAttributeUsage,
                         "Metadata Attribute Usage")
+                    },
+                    { // structuremapping
+                        SdmxStructureEnumType.StructureMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.StructureMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "StructureMap",
+                            "Structure Map")
+                    },
+                    {
+                        SdmxStructureEnumType.RepresentationMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.RepresentationMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "RepresentationMap",
+                            "Representation Map")
+                    },
+                    {
+                        SdmxStructureEnumType.ConceptSchemeMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.ConceptSchemeMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "ConceptSchemeMap",
+                            "ConceptScheme Map")
+                    },
+                    {
+                        SdmxStructureEnumType.CategorySchemeMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.CategorySchemeMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "CategorySchemeMap",
+                            "CategoryScheme Map")
+                    },
+                    {
+                        SdmxStructureEnumType.OrganisationSchemeMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.OrganisationSchemeMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "OrganisationSchemeMap",
+                            "OrganisationScheme Map")
+                    },
+                    {
+                        SdmxStructureEnumType.ReportingTaxonomyMapV30,
+                        new SdmxStructureType(
+                            SdmxStructureEnumType.ReportingTaxonomyMapV30,
+                            null,//TODO: add interface
+                            "structuremapping",
+                            "ReportingTaxonomyMap",
+                            "ReportingTaxonomy Map")
                     }
             };
 
@@ -1622,10 +1805,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The type.
         /// </param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType, 
-            Type maintainableType, 
-            string urnPackage, 
-            string urnClass, 
+            SdmxStructureEnumType enumType,
+            Type maintainableType,
+            string urnPackage,
+            string urnClass,
             string type)
             : this(enumType, maintainableType, null, null, urnPackage, urnClass, type)
         {
@@ -1643,12 +1826,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="urnClass">The urn class.</param>
         /// <param name="type">The type.</param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType, 
-            Type maintainableType, 
-            string version2Package, 
-            string version2Class, 
-            string urnPackage, 
-            string urnClass, 
+            SdmxStructureEnumType enumType,
+            Type maintainableType,
+            string version2Package,
+            string version2Class,
+            string urnPackage,
+            string urnClass,
             string type)
             : this(enumType, urnPackage, urnClass, type, SdmxStructureEnumType.Null)
         {
@@ -1677,10 +1860,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The parent structure type.
         /// </param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType, 
-            string urnPackage, 
-            string urnClass, 
-            string structureType, 
+            SdmxStructureEnumType enumType,
+            string urnPackage,
+            string urnClass,
+            string structureType,
             SdmxStructureEnumType parentStructureType)
             : this(enumType, urnPackage, urnClass, structureType, parentStructureType, null)
         {
@@ -1708,11 +1891,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The fixed id.
         /// </param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType, 
-            string urnPackage, 
-            string urnClass, 
-            string structureType, 
-            SdmxStructureEnumType parentStructureType, 
+            SdmxStructureEnumType enumType,
+            string urnPackage,
+            string urnClass,
+            string structureType,
+            SdmxStructureEnumType parentStructureType,
             string fixedId)
             : base(enumType)
         {
@@ -1748,11 +1931,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The is identifiable.
         /// </param>
         private SdmxStructureType(
-            SdmxStructureEnumType enumType, 
-            string urnPackage, 
-            string urnClass, 
-            string structureType, 
-            SdmxStructureEnumType parentStructureType, 
+            SdmxStructureEnumType enumType,
+            string urnPackage,
+            string urnClass,
+            string structureType,
+            SdmxStructureEnumType parentStructureType,
             bool isIdentifiable)
             : this(enumType, urnPackage, urnClass, structureType, parentStructureType)
         {
@@ -2214,7 +2397,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
 
                 string id = identifiableIds.Aggregate(
-                    string.Empty, 
+                    string.Empty,
                     (current, currentIdentId) => current + ("." + currentIdentId));
                 return new Uri(this._urnPrefix + agencyId + id);
             }
@@ -2237,16 +2420,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             string returnString = string.Format(
-                CultureInfo.InvariantCulture, 
-                "{0}{1}:{2}({3})", 
-                this._urnPrefix, 
-                agencyId, 
-                maintainableId, 
+                CultureInfo.InvariantCulture,
+                "{0}{1}:{2}({3})",
+                this._urnPrefix,
+                agencyId,
+                maintainableId,
                 version);
             if (identifiableIds != null)
             {
                 returnString = identifiableIds.Aggregate(
-                    returnString, 
+                    returnString,
                     (current, currentIdentId) =>
                     string.Format(CultureInfo.InvariantCulture, "{0}.{1}", current, currentIdentId));
             }
