@@ -95,11 +95,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     The <see cref="string" /> .
         /// </returns>
         string GetFullIdPath(bool includeDifferentTypes);
-        /// <summary>
-        /// change type
-        /// only for backwards compatibility
-        /// </summary>
-        /// <param name="sdmxStructureType"></param>
-        void ChangeType(SdmxStructureEnumType sdmxStructureType);
     }
 }
