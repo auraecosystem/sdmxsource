@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="SdmxException.cs" company="EUROSTAT">
 //   Date Created : 2013-03-25
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -47,11 +47,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         ///     The default locale.
         /// </summary>
         private static readonly CultureInfo _defaultLocale = CultureInfo.CreateSpecificCulture("en");
-
-        /// <summary>
-        ///     The log.
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxException));
 
         /// <summary>
         ///     The _message resolver
@@ -172,8 +167,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             {
                 Console.Error.WriteLine(this);
             }
-
-            _log.Error(message, this);
         }
 
         /// <summary>
@@ -262,8 +255,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 this._code = code;
                 this._codeStr = code.Code;
             }
-
-            _log.Error("Error ", this);
         }
 
         /// <summary>
