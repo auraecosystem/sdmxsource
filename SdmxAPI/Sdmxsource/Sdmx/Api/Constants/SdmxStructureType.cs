@@ -2007,7 +2007,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return this._isMaintainable;
+                // make sure the interface is implemented
+                return this._isMaintainable && this._maintainableType != null;
             }
         }
 

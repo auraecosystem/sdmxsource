@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestEnumerations.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,12 +23,15 @@
 // -----------------------------------------------------------------------
 namespace SdmxApiTests
 {
+    using System;
     using System.Collections.Generic;
     using System.Diagnostics;
 
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
     ///     Tests for Enumerations
@@ -90,6 +93,33 @@ namespace SdmxApiTests
                     string v2Class = sdmxStructureType.V2Class;
                 }
             }
+        }
+
+        [TestCaseSource(nameof(MaintainableTestCases))]
+        public void TestSdmxStructureTypeMaintainables(SdmxStructureEnumType enumType, 
+            bool isMaintainable, Type maintainableInterface, SdmxStructureType maintainableStructureType, int nestedDepth)
+        {
+            var controlType = SdmxStructureType.GetFromEnum(enumType);
+
+            Assert.AreEqual(isMaintainable, controlType.IsMaintainable);
+            Assert.AreEqual(nestedDepth, controlType.NestedDepth);
+            Assert.AreEqual(maintainableInterface, controlType.MaintainableInterface);
+            Assert.AreEqual(maintainableStructureType?.EnumType, controlType.MaintainableStructureType?.EnumType);
+        }
+
+        private static object[] MaintainableTestCases()
+        {
+            return new object[]
+            {
+                new object[] { SdmxStructureEnumType.HierarchyV30, false, null, null, 0 }, // V3 not implemented interface
+                new object[] { SdmxStructureEnumType.Annotation, false, null, null, 0 }, // plain type
+                new object[] { SdmxStructureEnumType.AgencyScheme, true, typeof(IAgencyScheme), 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 0 }, // maintainable type
+                new object[] { SdmxStructureEnumType.Agency, false, typeof(IAgencyScheme), 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 0 }, // child of maintainable type
+                new object[] { SdmxStructureEnumType.DataAttribute, false, typeof(IDataStructureObject),
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 1 }, // child of child type
+            };
         }
 
         #endregion
