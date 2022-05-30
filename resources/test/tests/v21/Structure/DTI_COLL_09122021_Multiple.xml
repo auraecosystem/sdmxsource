@@ -1,0 +1,4118 @@
+﻿<?xml version="1.0"?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+	xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+	xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+	xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message https://registry.sdmx.org/schemas/v2_1/SDMXMessage.xsd">
+	<mes:Header>
+		<mes:ID>IDREF3961</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2021-12-09T18:02:47</mes:Prepared>
+		<mes:Sender id="Undefined"/>
+		<mes:Receiver id="Undefined"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:Dataflows>
+			<str:Dataflow xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="DSD_DEBT_TRANS_DDOWN@DF_DDOWN"
+				urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.DAF:DSD_DEBT_TRANS_DDOWN@DF_DDOWN(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Annotations>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>CURRENCY</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD,FREQ</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_COLUMN</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>REF_AREA</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW_SECTION</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>DD_DIM</com:AnnotationTitle>
+						<com:AnnotationType>DRILLDOWN</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD,FIN_TYPE,CURRENCY,INTEREST_RATE,INTEREST_RATE_TYPE,FREQ,TRANS_REPAY,GRACE_PERIOD,REPAY_PROFILE_TIME,RECIPIENT,GUARANTOR_NAME,GUARANTOR_BENEF,TRANS_INSUR,CREDIT_PROV,LEAD_PROV,AMORT_FREQ</com:AnnotationTitle>
+						<com:AnnotationType>DRILLDOWN_CONCEPTS</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>DD_ID</com:AnnotationTitle>
+						<com:AnnotationType>NOT_DISPLAYED</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD_START=2000,FREQ=M,DD_DIM=_T</com:AnnotationTitle>
+						<com:AnnotationType>DEFAULT</com:AnnotationType>
+					</com:Annotation>
+				</com:Annotations>
+				<com:Name xml:lang="en">Debt Transparency Drilldown</com:Name>
+				<str:Structure>
+					<Ref id="DSD_DEBT_TRANS_DDOWN" package="datastructure" class="DataStructure"
+						agencyID="OECD.DAF" version="1.0"/>
+				</str:Structure>
+			</str:Dataflow>
+			<str:Dataflow xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="DSD_DEBT_TRANS_COLL@DF_COLL"
+				urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.DAF:DSD_DEBT_TRANS_COLL@DF_COLL(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Annotations>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>CURRENCY</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_COLUMN</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>REF_AREA</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW_SECTION</com:AnnotationType>
+					</com:Annotation>
+				</com:Annotations>
+				<com:Name xml:lang="en">Debt Transparency Collection</com:Name>
+				<str:Structure>
+					<Ref id="DSD_DEBT_TRANS_COLL" package="datastructure" class="DataStructure"
+						agencyID="OECD.DAF" version="1.0"/>
+				</str:Structure>
+			</str:Dataflow>
+			<str:Dataflow xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="DSD_DEBT_TRANS_DDOWN@DF_AGG"
+				urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=OECD.DAF:DSD_DEBT_TRANS_DDOWN@DF_AGG(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Annotations>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>CURRENCY</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_COLUMN</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>REF_AREA</com:AnnotationTitle>
+						<com:AnnotationType>LAYOUT_ROW_SECTION</com:AnnotationType>
+					</com:Annotation>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+						id="@SDMX">
+						<com:AnnotationTitle>TIME_PERIOD_START=2000</com:AnnotationTitle>
+						<com:AnnotationType>DEFAULT</com:AnnotationType>
+					</com:Annotation>
+				</com:Annotations>
+				<com:Name xml:lang="en">Debt Transparency Aggregation</com:Name>
+				<str:Structure>
+					<Ref id="DSD_DEBT_TRANS_DDOWN" package="datastructure" class="DataStructure"
+						agencyID="OECD.DAF" version="1.0"/>
+				</str:Structure>
+			</str:Dataflow>
+		</str:Dataflows>
+		<str:Codelists>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" id="CL_AREA"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_AREA(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for reference areas and geocoding</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="AFG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AFG">
+					<com:Name xml:lang="en">Afghanistan</com:Name>
+					<com:Name xml:lang="fr">Afghanistan</com:Name>
+				</str:Code>
+				<str:Code id="ALA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ALA">
+					<com:Name xml:lang="en">Åland</com:Name>
+					<com:Name xml:lang="fr">Åland</com:Name>
+				</str:Code>
+				<str:Code id="ALB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ALB">
+					<com:Name xml:lang="en">Albania</com:Name>
+					<com:Name xml:lang="fr">Albanie</com:Name>
+				</str:Code>
+				<str:Code id="DZA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DZA">
+					<com:Name xml:lang="en">Algeria</com:Name>
+					<com:Name xml:lang="fr">Algérie</com:Name>
+				</str:Code>
+				<str:Code id="ASM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ASM">
+					<com:Name xml:lang="en">American Samoa</com:Name>
+					<com:Name xml:lang="fr">Samoa américaines</com:Name>
+				</str:Code>
+				<str:Code id="AND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AND">
+					<com:Name xml:lang="en">Andorra</com:Name>
+					<com:Name xml:lang="fr">Andorre</com:Name>
+				</str:Code>
+				<str:Code id="AGO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AGO">
+					<com:Name xml:lang="en">Angola</com:Name>
+					<com:Name xml:lang="fr">Angola</com:Name>
+				</str:Code>
+				<str:Code id="AIA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AIA">
+					<com:Name xml:lang="en">Anguilla</com:Name>
+					<com:Name xml:lang="fr">Anguilla</com:Name>
+				</str:Code>
+				<str:Code id="ATA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ATA">
+					<com:Name xml:lang="en">Antarctica</com:Name>
+					<com:Name xml:lang="fr">Antarctique</com:Name>
+				</str:Code>
+				<str:Code id="ATG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ATG">
+					<com:Name xml:lang="en">Antigua and Barbuda</com:Name>
+					<com:Name xml:lang="fr">Antigua-et-Barbuda</com:Name>
+				</str:Code>
+				<str:Code id="ARG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ARG">
+					<com:Name xml:lang="en">Argentina</com:Name>
+					<com:Name xml:lang="fr">Argentine</com:Name>
+				</str:Code>
+				<str:Code id="ARM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ARM">
+					<com:Name xml:lang="en">Armenia</com:Name>
+					<com:Name xml:lang="fr">Arménie</com:Name>
+				</str:Code>
+				<str:Code id="ABW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ABW">
+					<com:Name xml:lang="en">Aruba</com:Name>
+					<com:Name xml:lang="fr">Aruba</com:Name>
+				</str:Code>
+				<str:Code id="AUS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AUS">
+					<com:Name xml:lang="en">Australia</com:Name>
+					<com:Name xml:lang="fr">Australie</com:Name>
+				</str:Code>
+				<str:Code id="AUT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AUT">
+					<com:Name xml:lang="en">Austria</com:Name>
+					<com:Name xml:lang="fr">Autriche</com:Name>
+				</str:Code>
+				<str:Code id="AZE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).AZE">
+					<com:Name xml:lang="en">Azerbaijan</com:Name>
+					<com:Name xml:lang="fr">Azerbaïdjan</com:Name>
+				</str:Code>
+				<str:Code id="BHS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BHS">
+					<com:Name xml:lang="en">Bahamas</com:Name>
+					<com:Name xml:lang="fr">Bahamas</com:Name>
+				</str:Code>
+				<str:Code id="BHR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BHR">
+					<com:Name xml:lang="en">Bahrain</com:Name>
+					<com:Name xml:lang="fr">Bahreïn</com:Name>
+				</str:Code>
+				<str:Code id="GGY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GGY">
+					<com:Name xml:lang="en">Bailiwick of Guernsey</com:Name>
+					<com:Name xml:lang="fr">Bailliage de Guernesey</com:Name>
+				</str:Code>
+				<str:Code id="BGD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BGD">
+					<com:Name xml:lang="en">Bangladesh</com:Name>
+					<com:Name xml:lang="fr">Bangladesh</com:Name>
+				</str:Code>
+				<str:Code id="BRB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BRB">
+					<com:Name xml:lang="en">Barbados</com:Name>
+					<com:Name xml:lang="fr">Barbade</com:Name>
+				</str:Code>
+				<str:Code id="BLR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BLR">
+					<com:Name xml:lang="en">Belarus</com:Name>
+					<com:Name xml:lang="fr">Bélarus</com:Name>
+				</str:Code>
+				<str:Code id="BEL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BEL">
+					<com:Name xml:lang="en">Belgium</com:Name>
+					<com:Name xml:lang="fr">Belgique</com:Name>
+				</str:Code>
+				<str:Code id="BLZ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BLZ">
+					<com:Name xml:lang="en">Belize</com:Name>
+					<com:Name xml:lang="fr">Belize</com:Name>
+				</str:Code>
+				<str:Code id="BEN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BEN">
+					<com:Name xml:lang="en">Benin</com:Name>
+					<com:Name xml:lang="fr">Bénin</com:Name>
+				</str:Code>
+				<str:Code id="BMU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BMU">
+					<com:Name xml:lang="en">Bermuda</com:Name>
+					<com:Name xml:lang="fr">Bermudes</com:Name>
+				</str:Code>
+				<str:Code id="BTN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BTN">
+					<com:Name xml:lang="en">Bhutan</com:Name>
+					<com:Name xml:lang="fr">Bhoutan</com:Name>
+				</str:Code>
+				<str:Code id="BOL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BOL">
+					<com:Name xml:lang="en">Bolivia</com:Name>
+					<com:Name xml:lang="fr">Bolivie</com:Name>
+				</str:Code>
+				<str:Code id="BES"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BES">
+					<com:Name xml:lang="en">Bonaire, Saba, Saint Eustatius,</com:Name>
+					<com:Name xml:lang="fr">Bonaire, Saba, Saint-Eustache</com:Name>
+				</str:Code>
+				<str:Code id="BIH"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BIH">
+					<com:Name xml:lang="en">Bosnia and Herzegovina</com:Name>
+					<com:Name xml:lang="fr">Bosnie-Herzégovine</com:Name>
+				</str:Code>
+				<str:Code id="BWA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BWA">
+					<com:Name xml:lang="en">Botswana</com:Name>
+					<com:Name xml:lang="fr">Botswana</com:Name>
+				</str:Code>
+				<str:Code id="BVT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BVT">
+					<com:Name xml:lang="en">Bouvet Island</com:Name>
+					<com:Name xml:lang="fr">Île Bouvet</com:Name>
+				</str:Code>
+				<str:Code id="BRA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BRA">
+					<com:Name xml:lang="en">Brazil</com:Name>
+					<com:Name xml:lang="fr">Brésil</com:Name>
+				</str:Code>
+				<str:Code id="IOT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IOT">
+					<com:Name xml:lang="en">British Indian Ocean Territory</com:Name>
+					<com:Name xml:lang="fr">Territoire britannique de l’océan Indien</com:Name>
+				</str:Code>
+				<str:Code id="VGB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VGB">
+					<com:Name xml:lang="en">British Virgin Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Vierges britanniques</com:Name>
+				</str:Code>
+				<str:Code id="BRN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BRN">
+					<com:Name xml:lang="en">Brunei Darussalam</com:Name>
+					<com:Name xml:lang="fr">Brunei Darussalam</com:Name>
+				</str:Code>
+				<str:Code id="BGR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BGR">
+					<com:Name xml:lang="en">Bulgaria</com:Name>
+					<com:Name xml:lang="fr">Bulgarie</com:Name>
+				</str:Code>
+				<str:Code id="BFA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BFA">
+					<com:Name xml:lang="en">Burkina Faso</com:Name>
+					<com:Name xml:lang="fr">Burkina Faso</com:Name>
+				</str:Code>
+				<str:Code id="BDI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BDI">
+					<com:Name xml:lang="en">Burundi</com:Name>
+					<com:Name xml:lang="fr">Burundi</com:Name>
+				</str:Code>
+				<str:Code id="CPV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CPV">
+					<com:Name xml:lang="en">Cabo Verde</com:Name>
+					<com:Name xml:lang="fr">Cabo Verde</com:Name>
+				</str:Code>
+				<str:Code id="KHM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KHM">
+					<com:Name xml:lang="en">Cambodia</com:Name>
+					<com:Name xml:lang="fr">Cambodge</com:Name>
+				</str:Code>
+				<str:Code id="CMR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CMR">
+					<com:Name xml:lang="en">Cameroon</com:Name>
+					<com:Name xml:lang="fr">Cameroun</com:Name>
+				</str:Code>
+				<str:Code id="CAN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CAN">
+					<com:Name xml:lang="en">Canada</com:Name>
+					<com:Name xml:lang="fr">Canada</com:Name>
+				</str:Code>
+				<str:Code id="CYM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CYM">
+					<com:Name xml:lang="en">Cayman Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Caïmanes</com:Name>
+				</str:Code>
+				<str:Code id="CAF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CAF">
+					<com:Name xml:lang="en">Central African Republic</com:Name>
+					<com:Name xml:lang="fr">République centrafricaine</com:Name>
+				</str:Code>
+				<str:Code id="TCD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TCD">
+					<com:Name xml:lang="en">Chad</com:Name>
+					<com:Name xml:lang="fr">Tchad</com:Name>
+				</str:Code>
+				<str:Code id="CHL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CHL">
+					<com:Name xml:lang="en">Chile</com:Name>
+					<com:Name xml:lang="fr">Chili</com:Name>
+				</str:Code>
+				<str:Code id="CHN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CHN">
+					<com:Name xml:lang="en">China (People’s Republic of)</com:Name>
+					<com:Name xml:lang="fr">Chine (République populaire de)</com:Name>
+				</str:Code>
+				<str:Code id="TWN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TWN">
+					<com:Name xml:lang="en">Chinese Taipei</com:Name>
+					<com:Name xml:lang="fr">Taipei chinois</com:Name>
+				</str:Code>
+				<str:Code id="CXR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CXR">
+					<com:Name xml:lang="en">Christmas Island</com:Name>
+					<com:Name xml:lang="fr">Île Christmas</com:Name>
+				</str:Code>
+				<str:Code id="CCK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CCK">
+					<com:Name xml:lang="en">Cocos (Keeling) Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Cocos</com:Name>
+				</str:Code>
+				<str:Code id="COL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).COL">
+					<com:Name xml:lang="en">Colombia</com:Name>
+					<com:Name xml:lang="fr">Colombie</com:Name>
+				</str:Code>
+				<str:Code id="COM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).COM">
+					<com:Name xml:lang="en">Comoros</com:Name>
+					<com:Name xml:lang="fr">Comores</com:Name>
+				</str:Code>
+				<str:Code id="COG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).COG">
+					<com:Name xml:lang="en">Congo</com:Name>
+					<com:Name xml:lang="fr">Congo</com:Name>
+				</str:Code>
+				<str:Code id="COK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).COK">
+					<com:Name xml:lang="en">Cook Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Cook</com:Name>
+				</str:Code>
+				<str:Code id="CRI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CRI">
+					<com:Name xml:lang="en">Costa Rica</com:Name>
+					<com:Name xml:lang="fr">Costa Rica</com:Name>
+				</str:Code>
+				<str:Code id="CIV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CIV">
+					<com:Name xml:lang="en">Côte d’Ivoire</com:Name>
+					<com:Name xml:lang="fr">Côte d’Ivoire</com:Name>
+				</str:Code>
+				<str:Code id="HRV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HRV">
+					<com:Name xml:lang="en">Croatia</com:Name>
+					<com:Name xml:lang="fr">Croatie</com:Name>
+				</str:Code>
+				<str:Code id="CUB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CUB">
+					<com:Name xml:lang="en">Cuba</com:Name>
+					<com:Name xml:lang="fr">Cuba</com:Name>
+				</str:Code>
+				<str:Code id="CUW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CUW">
+					<com:Name xml:lang="en">Curaçao</com:Name>
+					<com:Name xml:lang="fr">Curaçao</com:Name>
+				</str:Code>
+				<str:Code id="CYP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CYP">
+					<com:Name xml:lang="en">Cyprus</com:Name>
+					<com:Name xml:lang="fr">Chypre</com:Name>
+				</str:Code>
+				<str:Code id="CZE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CZE">
+					<com:Name xml:lang="en">Czech Republic</com:Name>
+					<com:Name xml:lang="fr">République tchèque</com:Name>
+				</str:Code>
+				<str:Code id="PRK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PRK">
+					<com:Name xml:lang="en">Democratic People’s Republic of Korea</com:Name>
+					<com:Name xml:lang="fr">République populaire démocratique de Corée</com:Name>
+				</str:Code>
+				<str:Code id="COD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).COD">
+					<com:Name xml:lang="en">Democratic Republic of the Congo</com:Name>
+					<com:Name xml:lang="fr">République démocratique du Congo</com:Name>
+				</str:Code>
+				<str:Code id="DNK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DNK">
+					<com:Name xml:lang="en">Denmark</com:Name>
+					<com:Name xml:lang="fr">Danemark</com:Name>
+				</str:Code>
+				<str:Code id="DJI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DJI">
+					<com:Name xml:lang="en">Djibouti</com:Name>
+					<com:Name xml:lang="fr">Djibouti</com:Name>
+				</str:Code>
+				<str:Code id="DMA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DMA">
+					<com:Name xml:lang="en">Dominica</com:Name>
+					<com:Name xml:lang="fr">Dominique</com:Name>
+				</str:Code>
+				<str:Code id="DOM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DOM">
+					<com:Name xml:lang="en">Dominican Republic</com:Name>
+					<com:Name xml:lang="fr">République dominicaine</com:Name>
+				</str:Code>
+				<str:Code id="ECU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ECU">
+					<com:Name xml:lang="en">Ecuador</com:Name>
+					<com:Name xml:lang="fr">Équateur</com:Name>
+				</str:Code>
+				<str:Code id="EGY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).EGY">
+					<com:Name xml:lang="en">Egypt</com:Name>
+					<com:Name xml:lang="fr">Égypte</com:Name>
+				</str:Code>
+				<str:Code id="SLV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SLV">
+					<com:Name xml:lang="en">El Salvador</com:Name>
+					<com:Name xml:lang="fr">El Salvador</com:Name>
+				</str:Code>
+				<str:Code id="GNQ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GNQ">
+					<com:Name xml:lang="en">Equatorial Guinea</com:Name>
+					<com:Name xml:lang="fr">Guinée équatoriale</com:Name>
+				</str:Code>
+				<str:Code id="ERI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ERI">
+					<com:Name xml:lang="en">Eritrea</com:Name>
+					<com:Name xml:lang="fr">Érythrée</com:Name>
+				</str:Code>
+				<str:Code id="EST"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).EST">
+					<com:Name xml:lang="en">Estonia</com:Name>
+					<com:Name xml:lang="fr">Estonie</com:Name>
+				</str:Code>
+				<str:Code id="SWZ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SWZ">
+					<com:Name xml:lang="en">Eswatini</com:Name>
+					<com:Name xml:lang="fr">Eswatini</com:Name>
+				</str:Code>
+				<str:Code id="ETH"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ETH">
+					<com:Name xml:lang="en">Ethiopia</com:Name>
+					<com:Name xml:lang="fr">Éthiopie</com:Name>
+				</str:Code>
+				<str:Code id="FLK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FLK">
+					<com:Name xml:lang="en">Falkland Islands (Malvinas)</com:Name>
+					<com:Name xml:lang="fr">Îles Falkland (Malouines)</com:Name>
+				</str:Code>
+				<str:Code id="FRO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FRO">
+					<com:Name xml:lang="en">Faroe Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Féroé</com:Name>
+				</str:Code>
+				<str:Code id="FJI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FJI">
+					<com:Name xml:lang="en">Fiji</com:Name>
+					<com:Name xml:lang="fr">Fidji</com:Name>
+				</str:Code>
+				<str:Code id="FIN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FIN">
+					<com:Name xml:lang="en">Finland</com:Name>
+					<com:Name xml:lang="fr">Finlande</com:Name>
+				</str:Code>
+				<str:Code id="FRA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FRA">
+					<com:Name xml:lang="en">France</com:Name>
+					<com:Name xml:lang="fr">France</com:Name>
+				</str:Code>
+				<str:Code id="GUF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GUF">
+					<com:Name xml:lang="en">French Guiana</com:Name>
+					<com:Name xml:lang="fr">Guyane française</com:Name>
+				</str:Code>
+				<str:Code id="PYF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PYF">
+					<com:Name xml:lang="en">French Polynesia</com:Name>
+					<com:Name xml:lang="fr">Polynésie française</com:Name>
+				</str:Code>
+				<str:Code id="ATF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ATF">
+					<com:Name xml:lang="en">French Southern and Antarctic Lands</com:Name>
+					<com:Name xml:lang="fr">Terres australes et antarctiques françaises</com:Name>
+				</str:Code>
+				<str:Code id="GAB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GAB">
+					<com:Name xml:lang="en">Gabon</com:Name>
+					<com:Name xml:lang="fr">Gabon</com:Name>
+				</str:Code>
+				<str:Code id="GMB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GMB">
+					<com:Name xml:lang="en">Gambia</com:Name>
+					<com:Name xml:lang="fr">Gambie</com:Name>
+				</str:Code>
+				<str:Code id="GEO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GEO">
+					<com:Name xml:lang="en">Georgia</com:Name>
+					<com:Name xml:lang="fr">Géorgie</com:Name>
+				</str:Code>
+				<str:Code id="DEU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).DEU">
+					<com:Name xml:lang="en">Germany</com:Name>
+					<com:Name xml:lang="fr">Allemagne</com:Name>
+				</str:Code>
+				<str:Code id="GHA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GHA">
+					<com:Name xml:lang="en">Ghana</com:Name>
+					<com:Name xml:lang="fr">Ghana</com:Name>
+				</str:Code>
+				<str:Code id="GIB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GIB">
+					<com:Name xml:lang="en">Gibraltar</com:Name>
+					<com:Name xml:lang="fr">Gibraltar</com:Name>
+				</str:Code>
+				<str:Code id="GRC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GRC">
+					<com:Name xml:lang="en">Greece</com:Name>
+					<com:Name xml:lang="fr">Grèce</com:Name>
+				</str:Code>
+				<str:Code id="GRL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GRL">
+					<com:Name xml:lang="en">Greenland</com:Name>
+					<com:Name xml:lang="fr">Groenland</com:Name>
+				</str:Code>
+				<str:Code id="GRD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GRD">
+					<com:Name xml:lang="en">Grenada</com:Name>
+					<com:Name xml:lang="fr">Grenade</com:Name>
+				</str:Code>
+				<str:Code id="GLP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GLP">
+					<com:Name xml:lang="en">Guadeloupe</com:Name>
+					<com:Name xml:lang="fr">Guadeloupe</com:Name>
+				</str:Code>
+				<str:Code id="GUM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GUM">
+					<com:Name xml:lang="en">Guam</com:Name>
+					<com:Name xml:lang="fr">Guam</com:Name>
+				</str:Code>
+				<str:Code id="GTM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GTM">
+					<com:Name xml:lang="en">Guatemala</com:Name>
+					<com:Name xml:lang="fr">Guatemala</com:Name>
+				</str:Code>
+				<str:Code id="GIN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GIN">
+					<com:Name xml:lang="en">Guinea</com:Name>
+					<com:Name xml:lang="fr">Guinée</com:Name>
+				</str:Code>
+				<str:Code id="GNB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GNB">
+					<com:Name xml:lang="en">Guinea-Bissau</com:Name>
+					<com:Name xml:lang="fr">Guinée-Bissau</com:Name>
+				</str:Code>
+				<str:Code id="GUY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GUY">
+					<com:Name xml:lang="en">Guyana</com:Name>
+					<com:Name xml:lang="fr">Guyana</com:Name>
+				</str:Code>
+				<str:Code id="HTI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HTI">
+					<com:Name xml:lang="en">Haiti</com:Name>
+					<com:Name xml:lang="fr">Haïti</com:Name>
+				</str:Code>
+				<str:Code id="HMD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HMD">
+					<com:Name xml:lang="en">Heard Island and McDonald Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Heard et McDonald</com:Name>
+				</str:Code>
+				<str:Code id="VAT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VAT">
+					<com:Name xml:lang="en">Holy See</com:Name>
+					<com:Name xml:lang="fr">Saint-Siège</com:Name>
+				</str:Code>
+				<str:Code id="HND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HND">
+					<com:Name xml:lang="en">Honduras</com:Name>
+					<com:Name xml:lang="fr">Honduras</com:Name>
+				</str:Code>
+				<str:Code id="HKG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HKG">
+					<com:Name xml:lang="en">Hong Kong (China)</com:Name>
+					<com:Name xml:lang="fr">Hong Kong (Chine)</com:Name>
+				</str:Code>
+				<str:Code id="HUN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).HUN">
+					<com:Name xml:lang="en">Hungary</com:Name>
+					<com:Name xml:lang="fr">Hongrie</com:Name>
+				</str:Code>
+				<str:Code id="ISL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ISL">
+					<com:Name xml:lang="en">Iceland</com:Name>
+					<com:Name xml:lang="fr">Islande</com:Name>
+				</str:Code>
+				<str:Code id="IND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IND">
+					<com:Name xml:lang="en">India</com:Name>
+					<com:Name xml:lang="fr">Inde</com:Name>
+				</str:Code>
+				<str:Code id="IDN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IDN">
+					<com:Name xml:lang="en">Indonesia</com:Name>
+					<com:Name xml:lang="fr">Indonésie</com:Name>
+				</str:Code>
+				<str:Code id="IRN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IRN">
+					<com:Name xml:lang="en">Iran</com:Name>
+					<com:Name xml:lang="fr">Iran</com:Name>
+				</str:Code>
+				<str:Code id="IRQ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IRQ">
+					<com:Name xml:lang="en">Iraq</com:Name>
+					<com:Name xml:lang="fr">Iraq</com:Name>
+				</str:Code>
+				<str:Code id="IRL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IRL">
+					<com:Name xml:lang="en">Ireland</com:Name>
+					<com:Name xml:lang="fr">Irlande</com:Name>
+				</str:Code>
+				<str:Code id="IMN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).IMN">
+					<com:Name xml:lang="en">Isle of Man</com:Name>
+					<com:Name xml:lang="fr">Île de Man</com:Name>
+				</str:Code>
+				<str:Code id="ISR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ISR">
+					<com:Name xml:lang="en">Israel</com:Name>
+					<com:Name xml:lang="fr">Israël</com:Name>
+				</str:Code>
+				<str:Code id="ITA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ITA">
+					<com:Name xml:lang="en">Italy</com:Name>
+					<com:Name xml:lang="fr">Italie</com:Name>
+				</str:Code>
+				<str:Code id="JAM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).JAM">
+					<com:Name xml:lang="en">Jamaica</com:Name>
+					<com:Name xml:lang="fr">Jamaïque</com:Name>
+				</str:Code>
+				<str:Code id="JPN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).JPN">
+					<com:Name xml:lang="en">Japan</com:Name>
+					<com:Name xml:lang="fr">Japon</com:Name>
+				</str:Code>
+				<str:Code id="JEY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).JEY">
+					<com:Name xml:lang="en">Jersey</com:Name>
+					<com:Name xml:lang="fr">Jersey</com:Name>
+				</str:Code>
+				<str:Code id="JOR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).JOR">
+					<com:Name xml:lang="en">Jordan</com:Name>
+					<com:Name xml:lang="fr">Jordanie</com:Name>
+				</str:Code>
+				<str:Code id="KAZ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KAZ">
+					<com:Name xml:lang="en">Kazakhstan</com:Name>
+					<com:Name xml:lang="fr">Kazakhstan</com:Name>
+				</str:Code>
+				<str:Code id="KEN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KEN">
+					<com:Name xml:lang="en">Kenya</com:Name>
+					<com:Name xml:lang="fr">Kenya</com:Name>
+				</str:Code>
+				<str:Code id="KIR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KIR">
+					<com:Name xml:lang="en">Kiribati</com:Name>
+					<com:Name xml:lang="fr">Kiribati</com:Name>
+				</str:Code>
+				<str:Code id="KOR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KOR">
+					<com:Name xml:lang="en">Korea</com:Name>
+					<com:Name xml:lang="fr">Corée</com:Name>
+				</str:Code>
+				<str:Code id="XKV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).XKV">
+					<com:Name xml:lang="en">Kosovo</com:Name>
+					<com:Name xml:lang="fr">Kosovo</com:Name>
+				</str:Code>
+				<str:Code id="KWT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KWT">
+					<com:Name xml:lang="en">Kuwait</com:Name>
+					<com:Name xml:lang="fr">Koweït</com:Name>
+				</str:Code>
+				<str:Code id="KGZ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KGZ">
+					<com:Name xml:lang="en">Kyrgyzstan</com:Name>
+					<com:Name xml:lang="fr">Kirghizistan</com:Name>
+				</str:Code>
+				<str:Code id="LAO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LAO">
+					<com:Name xml:lang="en">Lao People’s Democratic Republic</com:Name>
+					<com:Name xml:lang="fr">République démocratique populaire lao</com:Name>
+				</str:Code>
+				<str:Code id="LVA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LVA">
+					<com:Name xml:lang="en">Latvia</com:Name>
+					<com:Name xml:lang="fr">Lettonie</com:Name>
+				</str:Code>
+				<str:Code id="LBN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LBN">
+					<com:Name xml:lang="en">Lebanon</com:Name>
+					<com:Name xml:lang="fr">Liban</com:Name>
+				</str:Code>
+				<str:Code id="LSO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LSO">
+					<com:Name xml:lang="en">Lesotho</com:Name>
+					<com:Name xml:lang="fr">Lesotho</com:Name>
+				</str:Code>
+				<str:Code id="LBR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LBR">
+					<com:Name xml:lang="en">Liberia</com:Name>
+					<com:Name xml:lang="fr">Libéria</com:Name>
+				</str:Code>
+				<str:Code id="LBY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LBY">
+					<com:Name xml:lang="en">Libya</com:Name>
+					<com:Name xml:lang="fr">Libye</com:Name>
+				</str:Code>
+				<str:Code id="LIE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LIE">
+					<com:Name xml:lang="en">Liechtenstein</com:Name>
+					<com:Name xml:lang="fr">Liechtenstein</com:Name>
+				</str:Code>
+				<str:Code id="LTU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LTU">
+					<com:Name xml:lang="en">Lithuania</com:Name>
+					<com:Name xml:lang="fr">Lituanie</com:Name>
+				</str:Code>
+				<str:Code id="LUX"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LUX">
+					<com:Name xml:lang="en">Luxembourg</com:Name>
+					<com:Name xml:lang="fr">Luxembourg</com:Name>
+				</str:Code>
+				<str:Code id="MAC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MAC">
+					<com:Name xml:lang="en">Macau (China)</com:Name>
+					<com:Name xml:lang="fr">Macao (Chine)</com:Name>
+				</str:Code>
+				<str:Code id="MDG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MDG">
+					<com:Name xml:lang="en">Madagascar</com:Name>
+					<com:Name xml:lang="fr">Madagascar</com:Name>
+				</str:Code>
+				<str:Code id="MWI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MWI">
+					<com:Name xml:lang="en">Malawi</com:Name>
+					<com:Name xml:lang="fr">Malawi</com:Name>
+				</str:Code>
+				<str:Code id="MYS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MYS">
+					<com:Name xml:lang="en">Malaysia</com:Name>
+					<com:Name xml:lang="fr">Malaisie</com:Name>
+				</str:Code>
+				<str:Code id="MDV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MDV">
+					<com:Name xml:lang="en">Maldives</com:Name>
+					<com:Name xml:lang="fr">Maldives</com:Name>
+				</str:Code>
+				<str:Code id="MLI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MLI">
+					<com:Name xml:lang="en">Mali</com:Name>
+					<com:Name xml:lang="fr">Mali</com:Name>
+				</str:Code>
+				<str:Code id="MLT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MLT">
+					<com:Name xml:lang="en">Malta</com:Name>
+					<com:Name xml:lang="fr">Malte</com:Name>
+				</str:Code>
+				<str:Code id="MHL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MHL">
+					<com:Name xml:lang="en">Marshall Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Marshall</com:Name>
+				</str:Code>
+				<str:Code id="MTQ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MTQ">
+					<com:Name xml:lang="en">Martinique</com:Name>
+					<com:Name xml:lang="fr">Martinique</com:Name>
+				</str:Code>
+				<str:Code id="MRT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MRT">
+					<com:Name xml:lang="en">Mauritania</com:Name>
+					<com:Name xml:lang="fr">Mauritanie</com:Name>
+				</str:Code>
+				<str:Code id="MUS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MUS">
+					<com:Name xml:lang="en">Mauritius</com:Name>
+					<com:Name xml:lang="fr">Maurice</com:Name>
+				</str:Code>
+				<str:Code id="MYT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MYT">
+					<com:Name xml:lang="en">Mayotte</com:Name>
+					<com:Name xml:lang="fr">Mayotte</com:Name>
+				</str:Code>
+				<str:Code id="MEX"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MEX">
+					<com:Name xml:lang="en">Mexico</com:Name>
+					<com:Name xml:lang="fr">Mexique</com:Name>
+				</str:Code>
+				<str:Code id="FSM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).FSM">
+					<com:Name xml:lang="en">Micronesia</com:Name>
+					<com:Name xml:lang="fr">Micronésie</com:Name>
+				</str:Code>
+				<str:Code id="MDA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MDA">
+					<com:Name xml:lang="en">Moldova</com:Name>
+					<com:Name xml:lang="fr">Moldova</com:Name>
+				</str:Code>
+				<str:Code id="MCO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MCO">
+					<com:Name xml:lang="en">Monaco</com:Name>
+					<com:Name xml:lang="fr">Monaco</com:Name>
+				</str:Code>
+				<str:Code id="MNG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MNG">
+					<com:Name xml:lang="en">Mongolia</com:Name>
+					<com:Name xml:lang="fr">Mongolie</com:Name>
+				</str:Code>
+				<str:Code id="MNE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MNE">
+					<com:Name xml:lang="en">Montenegro</com:Name>
+					<com:Name xml:lang="fr">Monténégro</com:Name>
+				</str:Code>
+				<str:Code id="MSR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MSR">
+					<com:Name xml:lang="en">Montserrat</com:Name>
+					<com:Name xml:lang="fr">Montserrat</com:Name>
+				</str:Code>
+				<str:Code id="MAR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MAR">
+					<com:Name xml:lang="en">Morocco</com:Name>
+					<com:Name xml:lang="fr">Maroc</com:Name>
+				</str:Code>
+				<str:Code id="MOZ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MOZ">
+					<com:Name xml:lang="en">Mozambique</com:Name>
+					<com:Name xml:lang="fr">Mozambique</com:Name>
+				</str:Code>
+				<str:Code id="MMR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MMR">
+					<com:Name xml:lang="en">Myanmar</com:Name>
+					<com:Name xml:lang="fr">Myanmar</com:Name>
+				</str:Code>
+				<str:Code id="NAM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NAM">
+					<com:Name xml:lang="en">Namibia</com:Name>
+					<com:Name xml:lang="fr">Namibie</com:Name>
+				</str:Code>
+				<str:Code id="NRU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NRU">
+					<com:Name xml:lang="en">Nauru</com:Name>
+					<com:Name xml:lang="fr">Nauru</com:Name>
+				</str:Code>
+				<str:Code id="NPL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NPL">
+					<com:Name xml:lang="en">Nepal</com:Name>
+					<com:Name xml:lang="fr">Népal</com:Name>
+				</str:Code>
+				<str:Code id="NLD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NLD">
+					<com:Name xml:lang="en">Netherlands</com:Name>
+					<com:Name xml:lang="fr">Pays-Bas</com:Name>
+				</str:Code>
+				<str:Code id="NCL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NCL">
+					<com:Name xml:lang="en">New Caledonia</com:Name>
+					<com:Name xml:lang="fr">Nouvelle-Calédonie</com:Name>
+				</str:Code>
+				<str:Code id="NZL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NZL">
+					<com:Name xml:lang="en">New Zealand</com:Name>
+					<com:Name xml:lang="fr">Nouvelle-Zélande</com:Name>
+				</str:Code>
+				<str:Code id="NIC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NIC">
+					<com:Name xml:lang="en">Nicaragua</com:Name>
+					<com:Name xml:lang="fr">Nicaragua</com:Name>
+				</str:Code>
+				<str:Code id="NER"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NER">
+					<com:Name xml:lang="en">Niger</com:Name>
+					<com:Name xml:lang="fr">Niger</com:Name>
+				</str:Code>
+				<str:Code id="NGA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NGA">
+					<com:Name xml:lang="en">Nigeria</com:Name>
+					<com:Name xml:lang="fr">Nigéria</com:Name>
+				</str:Code>
+				<str:Code id="NIU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NIU">
+					<com:Name xml:lang="en">Niue</com:Name>
+					<com:Name xml:lang="fr">Niue</com:Name>
+				</str:Code>
+				<str:Code id="NFK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NFK">
+					<com:Name xml:lang="en">Norfolk Island</com:Name>
+					<com:Name xml:lang="fr">Île Norfolk</com:Name>
+				</str:Code>
+				<str:Code id="MKD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MKD">
+					<com:Name xml:lang="en">North Macedonia</com:Name>
+					<com:Name xml:lang="fr">Macédoine du Nord</com:Name>
+				</str:Code>
+				<str:Code id="MNP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MNP">
+					<com:Name xml:lang="en">Northern Mariana Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Mariannes du Nord</com:Name>
+				</str:Code>
+				<str:Code id="NOR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).NOR">
+					<com:Name xml:lang="en">Norway</com:Name>
+					<com:Name xml:lang="fr">Norvège</com:Name>
+				</str:Code>
+				<str:Code id="OMN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).OMN">
+					<com:Name xml:lang="en">Oman</com:Name>
+					<com:Name xml:lang="fr">Oman</com:Name>
+				</str:Code>
+				<str:Code id="PAK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PAK">
+					<com:Name xml:lang="en">Pakistan</com:Name>
+					<com:Name xml:lang="fr">Pakistan</com:Name>
+				</str:Code>
+				<str:Code id="PLW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PLW">
+					<com:Name xml:lang="en">Palau</com:Name>
+					<com:Name xml:lang="fr">Palaos</com:Name>
+				</str:Code>
+				<str:Code id="PSE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PSE">
+					<com:Name xml:lang="en">Palestinian Authority or West Bank and Gaza Strip</com:Name>
+					<com:Name xml:lang="fr">Autorité palestinienne ou Cisjordanie et bande de Gaza</com:Name>
+				</str:Code>
+				<str:Code id="PAN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PAN">
+					<com:Name xml:lang="en">Panama</com:Name>
+					<com:Name xml:lang="fr">Panama</com:Name>
+				</str:Code>
+				<str:Code id="PNG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PNG">
+					<com:Name xml:lang="en">Papua New Guinea</com:Name>
+					<com:Name xml:lang="fr">Papouasie-Nouvelle-Guinée</com:Name>
+				</str:Code>
+				<str:Code id="PRY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PRY">
+					<com:Name xml:lang="en">Paraguay</com:Name>
+					<com:Name xml:lang="fr">Paraguay</com:Name>
+				</str:Code>
+				<str:Code id="PER"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PER">
+					<com:Name xml:lang="en">Peru</com:Name>
+					<com:Name xml:lang="fr">Pérou</com:Name>
+				</str:Code>
+				<str:Code id="PHL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PHL">
+					<com:Name xml:lang="en">Philippines</com:Name>
+					<com:Name xml:lang="fr">Philippines</com:Name>
+				</str:Code>
+				<str:Code id="PCN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PCN">
+					<com:Name xml:lang="en">Pitcairn</com:Name>
+					<com:Name xml:lang="fr">Pitcairn</com:Name>
+				</str:Code>
+				<str:Code id="POL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).POL">
+					<com:Name xml:lang="en">Poland</com:Name>
+					<com:Name xml:lang="fr">Pologne</com:Name>
+				</str:Code>
+				<str:Code id="PRT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PRT">
+					<com:Name xml:lang="en">Portugal</com:Name>
+					<com:Name xml:lang="fr">Portugal</com:Name>
+				</str:Code>
+				<str:Code id="PRI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).PRI">
+					<com:Name xml:lang="en">Puerto Rico</com:Name>
+					<com:Name xml:lang="fr">Porto Rico</com:Name>
+				</str:Code>
+				<str:Code id="QAT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).QAT">
+					<com:Name xml:lang="en">Qatar</com:Name>
+					<com:Name xml:lang="fr">Qatar</com:Name>
+				</str:Code>
+				<str:Code id="REU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).REU">
+					<com:Name xml:lang="en">Réunion</com:Name>
+					<com:Name xml:lang="fr">La Réunion</com:Name>
+				</str:Code>
+				<str:Code id="ROU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ROU">
+					<com:Name xml:lang="en">Romania</com:Name>
+					<com:Name xml:lang="fr">Roumanie</com:Name>
+				</str:Code>
+				<str:Code id="RUS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).RUS">
+					<com:Name xml:lang="en">Russia</com:Name>
+					<com:Name xml:lang="fr">Russie</com:Name>
+				</str:Code>
+				<str:Code id="RWA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).RWA">
+					<com:Name xml:lang="en">Rwanda</com:Name>
+					<com:Name xml:lang="fr">Rwanda</com:Name>
+				</str:Code>
+				<str:Code id="BLM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).BLM">
+					<com:Name xml:lang="en">Saint Barthélemy</com:Name>
+					<com:Name xml:lang="fr">Saint-Barthélemy</com:Name>
+				</str:Code>
+				<str:Code id="SHN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SHN">
+					<com:Name xml:lang="en">Saint Helena</com:Name>
+					<com:Name xml:lang="fr">Sainte-Hélène</com:Name>
+				</str:Code>
+				<str:Code id="KNA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).KNA">
+					<com:Name xml:lang="en">Saint Kitts and Nevis</com:Name>
+					<com:Name xml:lang="fr">Saint-Kitts-et-Nevis</com:Name>
+				</str:Code>
+				<str:Code id="LCA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LCA">
+					<com:Name xml:lang="en">Saint Lucia</com:Name>
+					<com:Name xml:lang="fr">Sainte-Lucie</com:Name>
+				</str:Code>
+				<str:Code id="MAF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).MAF">
+					<com:Name xml:lang="en">Saint Martin</com:Name>
+					<com:Name xml:lang="fr">Saint-Martin</com:Name>
+				</str:Code>
+				<str:Code id="SPM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SPM">
+					<com:Name xml:lang="en">Saint Pierre and Miquelon</com:Name>
+					<com:Name xml:lang="fr">Saint-Pierre-et-Miquelon</com:Name>
+				</str:Code>
+				<str:Code id="VCT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VCT">
+					<com:Name xml:lang="en">Saint Vincent and the Grenadines</com:Name>
+					<com:Name xml:lang="fr">Saint-Vincent-et-les-Grenadines</com:Name>
+				</str:Code>
+				<str:Code id="WSM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).WSM">
+					<com:Name xml:lang="en">Samoa</com:Name>
+					<com:Name xml:lang="fr">Samoa</com:Name>
+				</str:Code>
+				<str:Code id="SMR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SMR">
+					<com:Name xml:lang="en">San Marino</com:Name>
+					<com:Name xml:lang="fr">Saint-Marin</com:Name>
+				</str:Code>
+				<str:Code id="STP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).STP">
+					<com:Name xml:lang="en">Sao Tome and Principe</com:Name>
+					<com:Name xml:lang="fr">Sao Tomé-et-Principe</com:Name>
+				</str:Code>
+				<str:Code id="SAU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SAU">
+					<com:Name xml:lang="en">Saudi Arabia</com:Name>
+					<com:Name xml:lang="fr">Arabie saoudite</com:Name>
+				</str:Code>
+				<str:Code id="SEN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SEN">
+					<com:Name xml:lang="en">Senegal</com:Name>
+					<com:Name xml:lang="fr">Sénégal</com:Name>
+				</str:Code>
+				<str:Code id="SRB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SRB">
+					<com:Name xml:lang="en">Serbia</com:Name>
+					<com:Name xml:lang="fr">Serbie</com:Name>
+				</str:Code>
+				<str:Code id="SYC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SYC">
+					<com:Name xml:lang="en">Seychelles</com:Name>
+					<com:Name xml:lang="fr">Seychelles</com:Name>
+				</str:Code>
+				<str:Code id="SLE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SLE">
+					<com:Name xml:lang="en">Sierra Leone</com:Name>
+					<com:Name xml:lang="fr">Sierra Leone</com:Name>
+				</str:Code>
+				<str:Code id="SGP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SGP">
+					<com:Name xml:lang="en">Singapore</com:Name>
+					<com:Name xml:lang="fr">Singapour</com:Name>
+				</str:Code>
+				<str:Code id="SXM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SXM">
+					<com:Name xml:lang="en">Sint Maarten</com:Name>
+					<com:Name xml:lang="fr">Sint-Maarten</com:Name>
+				</str:Code>
+				<str:Code id="SVK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SVK">
+					<com:Name xml:lang="en">Slovak Republic</com:Name>
+					<com:Name xml:lang="fr">République slovaque</com:Name>
+				</str:Code>
+				<str:Code id="SVN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SVN">
+					<com:Name xml:lang="en">Slovenia</com:Name>
+					<com:Name xml:lang="fr">Slovénie</com:Name>
+				</str:Code>
+				<str:Code id="SLB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SLB">
+					<com:Name xml:lang="en">Solomon Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Salomon</com:Name>
+				</str:Code>
+				<str:Code id="SOM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SOM">
+					<com:Name xml:lang="en">Somalia</com:Name>
+					<com:Name xml:lang="fr">Somalie</com:Name>
+				</str:Code>
+				<str:Code id="ZAF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ZAF">
+					<com:Name xml:lang="en">South Africa</com:Name>
+					<com:Name xml:lang="fr">Afrique du Sud</com:Name>
+				</str:Code>
+				<str:Code id="SGS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SGS">
+					<com:Name xml:lang="en">South Georgia and the South Sandwich Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Géorgie du Sud et Sandwich du Sud</com:Name>
+				</str:Code>
+				<str:Code id="SSD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SSD">
+					<com:Name xml:lang="en">South Sudan</com:Name>
+					<com:Name xml:lang="fr">Soudan du Sud</com:Name>
+				</str:Code>
+				<str:Code id="ESP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ESP">
+					<com:Name xml:lang="en">Spain</com:Name>
+					<com:Name xml:lang="fr">Espagne</com:Name>
+				</str:Code>
+				<str:Code id="LKA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).LKA">
+					<com:Name xml:lang="en">Sri Lanka</com:Name>
+					<com:Name xml:lang="fr">Sri Lanka</com:Name>
+				</str:Code>
+				<str:Code id="SDN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SDN">
+					<com:Name xml:lang="en">Sudan</com:Name>
+					<com:Name xml:lang="fr">Soudan</com:Name>
+				</str:Code>
+				<str:Code id="SUR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SUR">
+					<com:Name xml:lang="en">Suriname</com:Name>
+					<com:Name xml:lang="fr">Suriname</com:Name>
+				</str:Code>
+				<str:Code id="SJM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SJM">
+					<com:Name xml:lang="en">Svalbard and Jan Mayen</com:Name>
+					<com:Name xml:lang="fr">Svalbard et Jan Mayen</com:Name>
+				</str:Code>
+				<str:Code id="SWE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SWE">
+					<com:Name xml:lang="en">Sweden</com:Name>
+					<com:Name xml:lang="fr">Suède</com:Name>
+				</str:Code>
+				<str:Code id="CHE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).CHE">
+					<com:Name xml:lang="en">Switzerland</com:Name>
+					<com:Name xml:lang="fr">Suisse</com:Name>
+				</str:Code>
+				<str:Code id="SYR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).SYR">
+					<com:Name xml:lang="en">Syrian Arab Republic</com:Name>
+					<com:Name xml:lang="fr">République arabe syrienne</com:Name>
+				</str:Code>
+				<str:Code id="TJK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TJK">
+					<com:Name xml:lang="en">Tajikistan</com:Name>
+					<com:Name xml:lang="fr">Tadjikistan</com:Name>
+				</str:Code>
+				<str:Code id="TZA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TZA">
+					<com:Name xml:lang="en">Tanzania</com:Name>
+					<com:Name xml:lang="fr">Tanzanie</com:Name>
+				</str:Code>
+				<str:Code id="THA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).THA">
+					<com:Name xml:lang="en">Thailand</com:Name>
+					<com:Name xml:lang="fr">Thaïlande</com:Name>
+				</str:Code>
+				<str:Code id="TLS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TLS">
+					<com:Name xml:lang="en">Timor-Leste</com:Name>
+					<com:Name xml:lang="fr">Timor-Leste</com:Name>
+				</str:Code>
+				<str:Code id="TGO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TGO">
+					<com:Name xml:lang="en">Togo</com:Name>
+					<com:Name xml:lang="fr">Togo</com:Name>
+				</str:Code>
+				<str:Code id="TKL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TKL">
+					<com:Name xml:lang="en">Tokelau</com:Name>
+					<com:Name xml:lang="fr">Tokélaou</com:Name>
+				</str:Code>
+				<str:Code id="TON"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TON">
+					<com:Name xml:lang="en">Tonga</com:Name>
+					<com:Name xml:lang="fr">Tonga</com:Name>
+				</str:Code>
+				<str:Code id="TTO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TTO">
+					<com:Name xml:lang="en">Trinidad and Tobago</com:Name>
+					<com:Name xml:lang="fr">Trinité-et-Tobago</com:Name>
+				</str:Code>
+				<str:Code id="TUN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TUN">
+					<com:Name xml:lang="en">Tunisia</com:Name>
+					<com:Name xml:lang="fr">Tunisie</com:Name>
+				</str:Code>
+				<str:Code id="TUR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TUR">
+					<com:Name xml:lang="en">Turkey</com:Name>
+					<com:Name xml:lang="fr">Turquie</com:Name>
+				</str:Code>
+				<str:Code id="TKM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TKM">
+					<com:Name xml:lang="en">Turkmenistan</com:Name>
+					<com:Name xml:lang="fr">Turkménistan</com:Name>
+				</str:Code>
+				<str:Code id="TCA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TCA">
+					<com:Name xml:lang="en">Turks and Caicos Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Turques et Caïques</com:Name>
+				</str:Code>
+				<str:Code id="TUV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).TUV">
+					<com:Name xml:lang="en">Tuvalu</com:Name>
+					<com:Name xml:lang="fr">Tuvalu</com:Name>
+				</str:Code>
+				<str:Code id="UGA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).UGA">
+					<com:Name xml:lang="en">Uganda</com:Name>
+					<com:Name xml:lang="fr">Ouganda</com:Name>
+				</str:Code>
+				<str:Code id="UKR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).UKR">
+					<com:Name xml:lang="en">Ukraine</com:Name>
+					<com:Name xml:lang="fr">Ukraine</com:Name>
+				</str:Code>
+				<str:Code id="ARE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ARE">
+					<com:Name xml:lang="en">United Arab Emirates</com:Name>
+					<com:Name xml:lang="fr">Émirats arabes unis</com:Name>
+				</str:Code>
+				<str:Code id="GBR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).GBR">
+					<com:Name xml:lang="en">United Kingdom</com:Name>
+					<com:Name xml:lang="fr">Royaume-Uni</com:Name>
+				</str:Code>
+				<str:Code id="USA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).USA">
+					<com:Name xml:lang="en">United States</com:Name>
+					<com:Name xml:lang="fr">États-Unis</com:Name>
+				</str:Code>
+				<str:Code id="UMI"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).UMI">
+					<com:Name xml:lang="en">United States Minor Outlying Islands</com:Name>
+					<com:Name xml:lang="fr">Îles mineures éloignées des États-Unis</com:Name>
+				</str:Code>
+				<str:Code id="VIR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VIR">
+					<com:Name xml:lang="en">United States Virgin Islands</com:Name>
+					<com:Name xml:lang="fr">Îles Vierges des États-Unis</com:Name>
+				</str:Code>
+				<str:Code id="URY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).URY">
+					<com:Name xml:lang="en">Uruguay</com:Name>
+					<com:Name xml:lang="fr">Uruguay</com:Name>
+				</str:Code>
+				<str:Code id="UZB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).UZB">
+					<com:Name xml:lang="en">Uzbekistan</com:Name>
+					<com:Name xml:lang="fr">Ouzbékistan</com:Name>
+				</str:Code>
+				<str:Code id="VUT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VUT">
+					<com:Name xml:lang="en">Vanuatu</com:Name>
+					<com:Name xml:lang="fr">Vanuatu</com:Name>
+				</str:Code>
+				<str:Code id="VEN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VEN">
+					<com:Name xml:lang="en">Venezuela</com:Name>
+					<com:Name xml:lang="fr">Venezuela</com:Name>
+				</str:Code>
+				<str:Code id="VNM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).VNM">
+					<com:Name xml:lang="en">Viet Nam</com:Name>
+					<com:Name xml:lang="fr">Viet Nam</com:Name>
+				</str:Code>
+				<str:Code id="WLF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).WLF">
+					<com:Name xml:lang="en">Wallis and Futuna</com:Name>
+					<com:Name xml:lang="fr">Wallis-et-Futuna</com:Name>
+				</str:Code>
+				<str:Code id="ESH"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ESH">
+					<com:Name xml:lang="en">Western Sahara</com:Name>
+					<com:Name xml:lang="fr">Sahara occidental</com:Name>
+				</str:Code>
+				<str:Code id="YEM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).YEM">
+					<com:Name xml:lang="en">Yemen</com:Name>
+					<com:Name xml:lang="fr">Yémen</com:Name>
+				</str:Code>
+				<str:Code id="ZMB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ZMB">
+					<com:Name xml:lang="en">Zambia</com:Name>
+					<com:Name xml:lang="fr">Zambie</com:Name>
+				</str:Code>
+				<str:Code id="ZWE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AREA(1.0).ZWE">
+					<com:Name xml:lang="en">Zimbabwe</com:Name>
+					<com:Name xml:lang="fr">Zimbabwe</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_MEASURE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_MEASURE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Measure</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="GDO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_MEASURE(1.0).GDO">
+					<com:Annotations>
+						<com:Annotation
+							xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+							id="@SDMX">
+							<com:AnnotationType>ORDER</com:AnnotationType>
+							<com:AnnotationText xml:lang="en"><![CDATA[10]]></com:AnnotationText>
+						</com:Annotation>
+					</com:Annotations>
+					<com:Name xml:lang="en">Gross debt outstanding (USD)</com:Name>
+				</str:Code>
+				<str:Code id="GAF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_MEASURE(1.0).GAF">
+					<com:Annotations>
+						<com:Annotation
+							xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+							id="@SDMX">
+							<com:AnnotationType>ORDER</com:AnnotationType>
+							<com:AnnotationText xml:lang="en"><![CDATA[20]]></com:AnnotationText>
+						</com:Annotation>
+					</com:Annotations>
+					<com:Name xml:lang="en">Gross amount of new financing (USD)</com:Name>
+				</str:Code>
+				<str:Code id="TV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_MEASURE(1.0).TV">
+					<com:Annotations>
+						<com:Annotation
+							xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+							id="@SDMX">
+							<com:AnnotationType>ORDER</com:AnnotationType>
+							<com:AnnotationText xml:lang="en"><![CDATA[30]]></com:AnnotationText>
+						</com:Annotation>
+					</com:Annotations>
+					<com:Name xml:lang="en">Transaction value</com:Name>
+				</str:Code>
+				<str:Code id="STC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_MEASURE(1.0).STC">
+					<com:Annotations>
+						<com:Annotation
+							xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+							id="@SDMX">
+							<com:AnnotationType>ORDER</com:AnnotationType>
+							<com:AnnotationText xml:lang="en"><![CDATA[40]]></com:AnnotationText>
+						</com:Annotation>
+					</com:Annotations>
+					<com:Name xml:lang="en">Share of transactions in a given currency</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_CURRENCY"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_CURRENCY(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Currency</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="AED"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AED">
+					<com:Name xml:lang="en">United Arab Emirates dirham</com:Name>
+				</str:Code>
+				<str:Code id="AFN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AFN">
+					<com:Name xml:lang="en">Afghan afghani</com:Name>
+				</str:Code>
+				<str:Code id="ALL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ALL">
+					<com:Name xml:lang="en">Albanian lek</com:Name>
+				</str:Code>
+				<str:Code id="AMD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AMD">
+					<com:Name xml:lang="en">Armenian dram</com:Name>
+				</str:Code>
+				<str:Code id="ANG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ANG">
+					<com:Name xml:lang="en">Netherlands Antillean guilder</com:Name>
+				</str:Code>
+				<str:Code id="AOA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AOA">
+					<com:Name xml:lang="en">Angolan kwanza</com:Name>
+				</str:Code>
+				<str:Code id="ARS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ARS">
+					<com:Name xml:lang="en">Argentine peso</com:Name>
+				</str:Code>
+				<str:Code id="AUD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AUD">
+					<com:Name xml:lang="en">Australian dollar</com:Name>
+				</str:Code>
+				<str:Code id="AWG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AWG">
+					<com:Name xml:lang="en">Aruban florin</com:Name>
+				</str:Code>
+				<str:Code id="AZN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).AZN">
+					<com:Name xml:lang="en">Azerbaijani manat</com:Name>
+				</str:Code>
+				<str:Code id="BAM"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BAM">
+					<com:Name xml:lang="en">Bosnia and Herzegovina convertible mark</com:Name>
+				</str:Code>
+				<str:Code id="BBD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BBD">
+					<com:Name xml:lang="en">Barbados dollar</com:Name>
+				</str:Code>
+				<str:Code id="BDT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BDT">
+					<com:Name xml:lang="en">Bangladeshi taka</com:Name>
+				</str:Code>
+				<str:Code id="BGN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BGN">
+					<com:Name xml:lang="en">Bulgarian lev</com:Name>
+				</str:Code>
+				<str:Code id="BHD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BHD">
+					<com:Name xml:lang="en">Bahraini dinar</com:Name>
+				</str:Code>
+				<str:Code id="BIF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BIF">
+					<com:Name xml:lang="en">Burundian franc</com:Name>
+				</str:Code>
+				<str:Code id="BMD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BMD">
+					<com:Name xml:lang="en">Bermudian dollar</com:Name>
+				</str:Code>
+				<str:Code id="BND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BND">
+					<com:Name xml:lang="en">Brunei dollar</com:Name>
+				</str:Code>
+				<str:Code id="BOB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BOB">
+					<com:Name xml:lang="en">Boliviano</com:Name>
+				</str:Code>
+				<str:Code id="BRL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BRL">
+					<com:Name xml:lang="en">Brazilian real</com:Name>
+				</str:Code>
+				<str:Code id="BSD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BSD">
+					<com:Name xml:lang="en">Bahamian dollar</com:Name>
+				</str:Code>
+				<str:Code id="BTN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BTN">
+					<com:Name xml:lang="en">Bhutanese ngultrum</com:Name>
+				</str:Code>
+				<str:Code id="BWP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BWP">
+					<com:Name xml:lang="en">Botswana pula</com:Name>
+				</str:Code>
+				<str:Code id="BYN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BYN">
+					<com:Name xml:lang="en">Belarusian ruble</com:Name>
+				</str:Code>
+				<str:Code id="BZD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).BZD">
+					<com:Name xml:lang="en">Belize dollar</com:Name>
+				</str:Code>
+				<str:Code id="CAD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CAD">
+					<com:Name xml:lang="en">Canadian dollar</com:Name>
+				</str:Code>
+				<str:Code id="CDF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CDF">
+					<com:Name xml:lang="en">Congolese franc</com:Name>
+				</str:Code>
+				<str:Code id="CHF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CHF">
+					<com:Name xml:lang="en">Swiss franc</com:Name>
+				</str:Code>
+				<str:Code id="CLP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CLP">
+					<com:Name xml:lang="en">Chilean peso</com:Name>
+				</str:Code>
+				<str:Code id="CNY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CNY">
+					<com:Name xml:lang="en">Chinese yuan</com:Name>
+				</str:Code>
+				<str:Code id="COP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).COP">
+					<com:Name xml:lang="en">Colombian peso</com:Name>
+				</str:Code>
+				<str:Code id="CRC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CRC">
+					<com:Name xml:lang="en">Costa Rican colon</com:Name>
+				</str:Code>
+				<str:Code id="CUC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CUC">
+					<com:Name xml:lang="en">Cuban convertible peso</com:Name>
+				</str:Code>
+				<str:Code id="CUP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CUP">
+					<com:Name xml:lang="en">Cuban peso</com:Name>
+				</str:Code>
+				<str:Code id="CVE"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CVE">
+					<com:Name xml:lang="en">Cape Verdean escudo</com:Name>
+				</str:Code>
+				<str:Code id="CZK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).CZK">
+					<com:Name xml:lang="en">Czech koruna</com:Name>
+				</str:Code>
+				<str:Code id="DJF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).DJF">
+					<com:Name xml:lang="en">Djiboutian franc</com:Name>
+				</str:Code>
+				<str:Code id="DKK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).DKK">
+					<com:Name xml:lang="en">Danish krone</com:Name>
+				</str:Code>
+				<str:Code id="DOP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).DOP">
+					<com:Name xml:lang="en">Dominican peso</com:Name>
+				</str:Code>
+				<str:Code id="DZD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).DZD">
+					<com:Name xml:lang="en">Algerian dinar</com:Name>
+				</str:Code>
+				<str:Code id="EGP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).EGP">
+					<com:Name xml:lang="en">Egyptian pound</com:Name>
+				</str:Code>
+				<str:Code id="ERN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ERN">
+					<com:Name xml:lang="en">Eritrean nakfa</com:Name>
+				</str:Code>
+				<str:Code id="ETB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ETB">
+					<com:Name xml:lang="en">Ethiopian birr</com:Name>
+				</str:Code>
+				<str:Code id="EUR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).EUR">
+					<com:Name xml:lang="en">Euro</com:Name>
+				</str:Code>
+				<str:Code id="FJD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).FJD">
+					<com:Name xml:lang="en">Fiji dollar</com:Name>
+				</str:Code>
+				<str:Code id="FKP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).FKP">
+					<com:Name xml:lang="en">Falkland Islands pound</com:Name>
+				</str:Code>
+				<str:Code id="GBP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GBP">
+					<com:Name xml:lang="en">Pound sterling</com:Name>
+				</str:Code>
+				<str:Code id="GEL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GEL">
+					<com:Name xml:lang="en">Georgian lari</com:Name>
+				</str:Code>
+				<str:Code id="GHS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GHS">
+					<com:Name xml:lang="en">Ghanaian cedi</com:Name>
+				</str:Code>
+				<str:Code id="GIP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GIP">
+					<com:Name xml:lang="en">Gibraltar pound</com:Name>
+				</str:Code>
+				<str:Code id="GMD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GMD">
+					<com:Name xml:lang="en">Gambian dalasi</com:Name>
+				</str:Code>
+				<str:Code id="GNF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GNF">
+					<com:Name xml:lang="en">Guinean franc</com:Name>
+				</str:Code>
+				<str:Code id="GTQ"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GTQ">
+					<com:Name xml:lang="en">Guatemalan quetzal</com:Name>
+				</str:Code>
+				<str:Code id="GYD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).GYD">
+					<com:Name xml:lang="en">Guyanese dollar</com:Name>
+				</str:Code>
+				<str:Code id="HKD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).HKD">
+					<com:Name xml:lang="en">Hong Kong dollar</com:Name>
+				</str:Code>
+				<str:Code id="HNL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).HNL">
+					<com:Name xml:lang="en">Honduran lempira</com:Name>
+				</str:Code>
+				<str:Code id="HRK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).HRK">
+					<com:Name xml:lang="en">Croatian kuna</com:Name>
+				</str:Code>
+				<str:Code id="HTG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).HTG">
+					<com:Name xml:lang="en">Haitian gourde</com:Name>
+				</str:Code>
+				<str:Code id="HUF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).HUF">
+					<com:Name xml:lang="en">Hungarian forint</com:Name>
+				</str:Code>
+				<str:Code id="IDR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).IDR">
+					<com:Name xml:lang="en">Indonesian rupiah</com:Name>
+				</str:Code>
+				<str:Code id="ILS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ILS">
+					<com:Name xml:lang="en">Israeli new shekel</com:Name>
+				</str:Code>
+				<str:Code id="INR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).INR">
+					<com:Name xml:lang="en">Indian rupee</com:Name>
+				</str:Code>
+				<str:Code id="IQD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).IQD">
+					<com:Name xml:lang="en">Iraqi dinar</com:Name>
+				</str:Code>
+				<str:Code id="IRR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).IRR">
+					<com:Name xml:lang="en">Iranian rial</com:Name>
+				</str:Code>
+				<str:Code id="ISK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ISK">
+					<com:Name xml:lang="en">Icelandic króna</com:Name>
+				</str:Code>
+				<str:Code id="JMD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).JMD">
+					<com:Name xml:lang="en">Jamaican dollar</com:Name>
+				</str:Code>
+				<str:Code id="JOD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).JOD">
+					<com:Name xml:lang="en">Jordanian dinar</com:Name>
+				</str:Code>
+				<str:Code id="JPY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).JPY">
+					<com:Name xml:lang="en">Japanese yen</com:Name>
+				</str:Code>
+				<str:Code id="KES"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KES">
+					<com:Name xml:lang="en">Kenyan shilling</com:Name>
+				</str:Code>
+				<str:Code id="KGS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KGS">
+					<com:Name xml:lang="en">Kyrgyzstani som</com:Name>
+				</str:Code>
+				<str:Code id="KHR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KHR">
+					<com:Name xml:lang="en">Cambodian riel</com:Name>
+				</str:Code>
+				<str:Code id="KMF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KMF">
+					<com:Name xml:lang="en">Comoro franc</com:Name>
+				</str:Code>
+				<str:Code id="KPW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KPW">
+					<com:Name xml:lang="en">North Korean won</com:Name>
+				</str:Code>
+				<str:Code id="KRW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KRW">
+					<com:Name xml:lang="en">South Korean won</com:Name>
+				</str:Code>
+				<str:Code id="KWD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KWD">
+					<com:Name xml:lang="en">Kuwaiti dinar</com:Name>
+				</str:Code>
+				<str:Code id="KYD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KYD">
+					<com:Name xml:lang="en">Cayman Islands dollar</com:Name>
+				</str:Code>
+				<str:Code id="KZT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).KZT">
+					<com:Name xml:lang="en">Kazakhstani tenge</com:Name>
+				</str:Code>
+				<str:Code id="LAK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LAK">
+					<com:Name xml:lang="en">Lao kip</com:Name>
+				</str:Code>
+				<str:Code id="LBP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LBP">
+					<com:Name xml:lang="en">Lebanese pound</com:Name>
+				</str:Code>
+				<str:Code id="LKR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LKR">
+					<com:Name xml:lang="en">Sri Lankan rupee</com:Name>
+				</str:Code>
+				<str:Code id="LRD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LRD">
+					<com:Name xml:lang="en">Liberian dollar</com:Name>
+				</str:Code>
+				<str:Code id="LSL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LSL">
+					<com:Name xml:lang="en">Lesotho loti</com:Name>
+				</str:Code>
+				<str:Code id="LYD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).LYD">
+					<com:Name xml:lang="en">Libyan dinar</com:Name>
+				</str:Code>
+				<str:Code id="MAD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MAD">
+					<com:Name xml:lang="en">Moroccan dirham</com:Name>
+				</str:Code>
+				<str:Code id="MDL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MDL">
+					<com:Name xml:lang="en">Moldovan leu</com:Name>
+				</str:Code>
+				<str:Code id="MGA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MGA">
+					<com:Name xml:lang="en">Malagasy ariary</com:Name>
+				</str:Code>
+				<str:Code id="MKD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MKD">
+					<com:Name xml:lang="en">Macedonian denar</com:Name>
+				</str:Code>
+				<str:Code id="MMK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MMK">
+					<com:Name xml:lang="en">Myanmar kyat</com:Name>
+				</str:Code>
+				<str:Code id="MNT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MNT">
+					<com:Name xml:lang="en">Mongolian tögrög</com:Name>
+				</str:Code>
+				<str:Code id="MOP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MOP">
+					<com:Name xml:lang="en">Macanese pataca</com:Name>
+				</str:Code>
+				<str:Code id="MRU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MRU">
+					<com:Name xml:lang="en">Mauritanian ouguiya</com:Name>
+				</str:Code>
+				<str:Code id="MUR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MUR">
+					<com:Name xml:lang="en">Mauritian rupee</com:Name>
+				</str:Code>
+				<str:Code id="MVR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MVR">
+					<com:Name xml:lang="en">Maldivian rufiyaa</com:Name>
+				</str:Code>
+				<str:Code id="MWK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MWK">
+					<com:Name xml:lang="en">Malawian kwacha</com:Name>
+				</str:Code>
+				<str:Code id="MXN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MXN">
+					<com:Name xml:lang="en">Mexican peso</com:Name>
+				</str:Code>
+				<str:Code id="MYR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MYR">
+					<com:Name xml:lang="en">Malaysian ringgit</com:Name>
+				</str:Code>
+				<str:Code id="MZN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).MZN">
+					<com:Name xml:lang="en">Mozambican metical</com:Name>
+				</str:Code>
+				<str:Code id="NAD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NAD">
+					<com:Name xml:lang="en">Namibian dollar</com:Name>
+				</str:Code>
+				<str:Code id="NGN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NGN">
+					<com:Name xml:lang="en">Nigerian naira</com:Name>
+				</str:Code>
+				<str:Code id="NIO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NIO">
+					<com:Name xml:lang="en">Nicaraguan córdoba</com:Name>
+				</str:Code>
+				<str:Code id="NOK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NOK">
+					<com:Name xml:lang="en">Norwegian krone</com:Name>
+				</str:Code>
+				<str:Code id="NPR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NPR">
+					<com:Name xml:lang="en">Nepalese rupee</com:Name>
+				</str:Code>
+				<str:Code id="NZD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).NZD">
+					<com:Name xml:lang="en">New Zealand dollar</com:Name>
+				</str:Code>
+				<str:Code id="OMR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).OMR">
+					<com:Name xml:lang="en">Omani rial</com:Name>
+				</str:Code>
+				<str:Code id="PAB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PAB">
+					<com:Name xml:lang="en">Panamanian balboa</com:Name>
+				</str:Code>
+				<str:Code id="PEN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PEN">
+					<com:Name xml:lang="en">Peruvian sol</com:Name>
+				</str:Code>
+				<str:Code id="PGK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PGK">
+					<com:Name xml:lang="en">Papua New Guinean kina</com:Name>
+				</str:Code>
+				<str:Code id="PHP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PHP">
+					<com:Name xml:lang="en">Philippine peso</com:Name>
+				</str:Code>
+				<str:Code id="PKR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PKR">
+					<com:Name xml:lang="en">Pakistani rupee</com:Name>
+				</str:Code>
+				<str:Code id="PLN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PLN">
+					<com:Name xml:lang="en">Polish złoty</com:Name>
+				</str:Code>
+				<str:Code id="PYG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).PYG">
+					<com:Name xml:lang="en">Paraguayan guaraní</com:Name>
+				</str:Code>
+				<str:Code id="QAR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).QAR">
+					<com:Name xml:lang="en">Qatari riyal</com:Name>
+				</str:Code>
+				<str:Code id="RON"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).RON">
+					<com:Name xml:lang="en">Romanian leu</com:Name>
+				</str:Code>
+				<str:Code id="RSD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).RSD">
+					<com:Name xml:lang="en">Serbian dinar</com:Name>
+				</str:Code>
+				<str:Code id="RUB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).RUB">
+					<com:Name xml:lang="en">Russian ruble</com:Name>
+				</str:Code>
+				<str:Code id="RWF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).RWF">
+					<com:Name xml:lang="en">Rwandan franc</com:Name>
+				</str:Code>
+				<str:Code id="SAR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SAR">
+					<com:Name xml:lang="en">Saudi riyal</com:Name>
+				</str:Code>
+				<str:Code id="SBD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SBD">
+					<com:Name xml:lang="en">Solomon Islands dollar</com:Name>
+				</str:Code>
+				<str:Code id="SCR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SCR">
+					<com:Name xml:lang="en">Seychelles rupee</com:Name>
+				</str:Code>
+				<str:Code id="SDG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SDG">
+					<com:Name xml:lang="en">Sudanese pound</com:Name>
+				</str:Code>
+				<str:Code id="SEK"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SEK">
+					<com:Name xml:lang="en">Swedish krona/kronor</com:Name>
+				</str:Code>
+				<str:Code id="SGD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SGD">
+					<com:Name xml:lang="en">Singapore dollar</com:Name>
+				</str:Code>
+				<str:Code id="SHP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SHP">
+					<com:Name xml:lang="en">Saint Helena pound</com:Name>
+				</str:Code>
+				<str:Code id="SLL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SLL">
+					<com:Name xml:lang="en">Sierra Leonean leone</com:Name>
+				</str:Code>
+				<str:Code id="SOS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SOS">
+					<com:Name xml:lang="en">Somali shilling</com:Name>
+				</str:Code>
+				<str:Code id="SRD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SRD">
+					<com:Name xml:lang="en">Surinamese dollar</com:Name>
+				</str:Code>
+				<str:Code id="SSP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SSP">
+					<com:Name xml:lang="en">South Sudanese pound</com:Name>
+				</str:Code>
+				<str:Code id="STN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).STN">
+					<com:Name xml:lang="en">São Tomé and Príncipe dobra</com:Name>
+				</str:Code>
+				<str:Code id="SVC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SVC">
+					<com:Name xml:lang="en">Salvadoran colón</com:Name>
+				</str:Code>
+				<str:Code id="SYP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SYP">
+					<com:Name xml:lang="en">Syrian pound</com:Name>
+				</str:Code>
+				<str:Code id="SZL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).SZL">
+					<com:Name xml:lang="en">Swazi lilangeni</com:Name>
+				</str:Code>
+				<str:Code id="THB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).THB">
+					<com:Name xml:lang="en">Thai baht</com:Name>
+				</str:Code>
+				<str:Code id="TJS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TJS">
+					<com:Name xml:lang="en">Tajikistani somoni</com:Name>
+				</str:Code>
+				<str:Code id="TMT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TMT">
+					<com:Name xml:lang="en">Turkmenistan manat</com:Name>
+				</str:Code>
+				<str:Code id="TND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TND">
+					<com:Name xml:lang="en">Tunisian dinar</com:Name>
+				</str:Code>
+				<str:Code id="TOP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TOP">
+					<com:Name xml:lang="en">Tongan paʻanga</com:Name>
+				</str:Code>
+				<str:Code id="TRY"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TRY">
+					<com:Name xml:lang="en">Turkish lira</com:Name>
+				</str:Code>
+				<str:Code id="TTD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TTD">
+					<com:Name xml:lang="en">Trinidad and Tobago dollar</com:Name>
+				</str:Code>
+				<str:Code id="TWD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TWD">
+					<com:Name xml:lang="en">New Taiwan dollar</com:Name>
+				</str:Code>
+				<str:Code id="TZS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).TZS">
+					<com:Name xml:lang="en">Tanzanian shilling</com:Name>
+				</str:Code>
+				<str:Code id="UAH"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).UAH">
+					<com:Name xml:lang="en">Ukrainian hryvnia</com:Name>
+				</str:Code>
+				<str:Code id="UGX"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).UGX">
+					<com:Name xml:lang="en">Ugandan shilling</com:Name>
+				</str:Code>
+				<str:Code id="USD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).USD">
+					<com:Name xml:lang="en">United States dollar</com:Name>
+				</str:Code>
+				<str:Code id="UYU"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).UYU">
+					<com:Name xml:lang="en">Uruguayan peso</com:Name>
+				</str:Code>
+				<str:Code id="UZS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).UZS">
+					<com:Name xml:lang="en">Uzbekistan som</com:Name>
+				</str:Code>
+				<str:Code id="VES"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).VES">
+					<com:Name xml:lang="en">Venezuelan bolívar soberano</com:Name>
+				</str:Code>
+				<str:Code id="VND"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).VND">
+					<com:Name xml:lang="en">Vietnamese đồng</com:Name>
+				</str:Code>
+				<str:Code id="VUV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).VUV">
+					<com:Name xml:lang="en">Vanuatu vatu</com:Name>
+				</str:Code>
+				<str:Code id="WST"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).WST">
+					<com:Name xml:lang="en">Samoan tala</com:Name>
+				</str:Code>
+				<str:Code id="XAF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).XAF">
+					<com:Name xml:lang="en">CFA franc BEAC</com:Name>
+				</str:Code>
+				<str:Code id="XCD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).XCD">
+					<com:Name xml:lang="en">East Caribbean dollar</com:Name>
+				</str:Code>
+				<str:Code id="XDR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).XDR">
+					<com:Name xml:lang="en">Special drawing rights</com:Name>
+				</str:Code>
+				<str:Code id="XOF"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).XOF">
+					<com:Name xml:lang="en">CFA franc BCEAO</com:Name>
+				</str:Code>
+				<str:Code id="YER"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).YER">
+					<com:Name xml:lang="en">Yemeni rial</com:Name>
+				</str:Code>
+				<str:Code id="ZAR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ZAR">
+					<com:Name xml:lang="en">South African rand</com:Name>
+				</str:Code>
+				<str:Code id="ZMW"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ZMW">
+					<com:Name xml:lang="en">Zambian kwacha</com:Name>
+				</str:Code>
+				<str:Code id="ZWL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0).ZWL">
+					<com:Name xml:lang="en">Zimbabwean dollar</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0)._T">
+					<com:Name xml:lang="en">All currencies</com:Name>
+				</str:Code>
+				<str:Code id="_T_USD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0)._T_USD">
+					<com:Name xml:lang="en">Total (USD converted)</com:Name>
+				</str:Code>
+				<str:Code id="_X"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CURRENCY(1.0)._X">
+					<com:Name xml:lang="en">Not specified</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_FINANCING_TYPE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_FINANCING_TYPE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Financing type</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="ASS_SEC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).ASS_SEC">
+					<com:Name xml:lang="en">Asset-backed securities</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="BILLS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).BILLS">
+					<com:Name xml:lang="en">Bills</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="BONDS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).BONDS">
+					<com:Name xml:lang="en">Bonds</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="LOANS"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).LOANS">
+					<com:Name xml:lang="en">Loans</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="REPO"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).REPO">
+					<com:Name xml:lang="en">Repurchase Agreement (Repo)</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="DER"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).DER">
+					<com:Name xml:lang="en">Financial derivatives</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="ISL"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).ISL">
+					<com:Name xml:lang="en">Islamic financing transactions</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="PPP"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0).PPP">
+					<com:Name xml:lang="en">Transactions with private parties in PPP projects</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_OT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0)._OT">
+					<com:Name xml:lang="en">Other forms of asset backed lending, whether secured by commodities revenues, gold loans/swaps or otherwise</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0)._O">
+					<com:Name xml:lang="en">Other</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_TYPE(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_GRACE_PERIOD"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_GRACE_PERIOD(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Grace period</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y1"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y1">
+					<com:Name xml:lang="en">1 year</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y2"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y2">
+					<com:Name xml:lang="en">2 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y3"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y3">
+					<com:Name xml:lang="en">3 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y4"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y4">
+					<com:Name xml:lang="en">4 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y5"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y5">
+					<com:Name xml:lang="en">5 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y6"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y6">
+					<com:Name xml:lang="en">6 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y7"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y7">
+					<com:Name xml:lang="en">7 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y8"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y8">
+					<com:Name xml:lang="en">8 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y9"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y9">
+					<com:Name xml:lang="en">9 years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="Y_GE10"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0).Y_GE10">
+					<com:Name xml:lang="en">10 or more years</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_GRACE_PERIOD(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_INTEREST_RATE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_INTEREST_RATE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Interest rate</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="IRGT0T3"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0).IRGT0T3">
+					<com:Name xml:lang="en">Greater than 0% and less than or equal to 3% p.a.</com:Name>
+				</str:Code>
+				<str:Code id="IRGT3T8"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0).IRGT3T8">
+					<com:Name xml:lang="en">Greater than 3% and less than or equal to 8% p.a.</com:Name>
+				</str:Code>
+				<str:Code id="IRGT8T11"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0).IRGT8T11">
+					<com:Name xml:lang="en">Greater than 8% and less than or equal to 11% p.a.</com:Name>
+				</str:Code>
+				<str:Code id="IRGT11"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0).IRGT11">
+					<com:Name xml:lang="en">Greater than 11%</com:Name>
+				</str:Code>
+				<str:Code id="_X"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0)._X">
+					<com:Name xml:lang="en">Not allocated/unspecified</com:Name>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_INTEREST_RATE_TYPE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Interest rate type</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="FIXED"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0).FIXED">
+					<com:Name xml:lang="en">Fixed</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="FLOATING"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0).FLOATING">
+					<com:Name xml:lang="en">Floating</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="PRED"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0).PRED">
+					<com:Name xml:lang="en">Pre-determined (quasi-fixed)</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="STC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0).STC">
+					<com:Name xml:lang="en">State-contingent</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="ZC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0).ZC">
+					<com:Name xml:lang="en">Zero coupon</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_INTEREST_RATE_TYPE(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_TRANS_REPAY"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_TRANS_REPAY(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Transaction repayment</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="M"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_TRANS_REPAY(1.0).M">
+					<com:Name xml:lang="en">At maturity</com:Name>
+				</str:Code>
+				<str:Code id="A"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_TRANS_REPAY(1.0).A">
+					<com:Name xml:lang="en">Amortized</com:Name>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_TRANS_REPAY(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" id="CL_FREQ"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=SDMX:CL_FREQ(2.0)"
+				agencyID="SDMX" isFinal="true" version="2.0">
+				<com:Name xml:lang="en">Frequency</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="A" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).A">
+					<com:Name xml:lang="en">Annual</com:Name>
+				</str:Code>
+				<str:Code id="S" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).S">
+					<com:Name xml:lang="en">Half-yearly, semester</com:Name>
+				</str:Code>
+				<str:Code id="Q" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).Q">
+					<com:Name xml:lang="en">Quarterly</com:Name>
+				</str:Code>
+				<str:Code id="M" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).M">
+					<com:Name xml:lang="en">Monthly</com:Name>
+				</str:Code>
+				<str:Code id="W" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).W">
+					<com:Name xml:lang="en">Weekly</com:Name>
+				</str:Code>
+				<str:Code id="D" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).D">
+					<com:Name xml:lang="en">Daily</com:Name>
+				</str:Code>
+				<str:Code id="H" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).H">
+					<com:Name xml:lang="en">Hourly</com:Name>
+				</str:Code>
+				<str:Code id="B" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).B">
+					<com:Name xml:lang="en">Daily – businessweek</com:Name>
+				</str:Code>
+				<str:Code id="N" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=SDMX:CL_FREQ(2.0).N">
+					<com:Name xml:lang="en">Minutely</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_CLAIM_RANK"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_CLAIM_RANK(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Claim ranking</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="SEN_SEC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).SEN_SEC">
+					<com:Name xml:lang="en">Senior Secured</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="SEC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).SEC">
+					<com:Name xml:lang="en">Secured</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="SEN_UNSEC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).SEN_UNSEC">
+					<com:Name xml:lang="en">Senior Unsecured</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="UNSEC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).UNSEC">
+					<com:Name xml:lang="en">Unsecured</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="SEN_SUBORDIN"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).SEN_SUBORDIN">
+					<com:Name xml:lang="en">Senior Subordinated</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="SUB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).SUB">
+					<com:Name xml:lang="en">Subordinated</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="JUN_SUB"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0).JUN_SUB">
+					<com:Name xml:lang="en">Junior Subordinated</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0)._O">
+					<com:Name xml:lang="en">Other</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_CLAIM_RANK(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_FINANCING_PURPOSE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_FINANCING_PURPOSE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Financing purpose</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="REFINANCING"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_PURPOSE(1.0).REFINANCING">
+					<com:Name xml:lang="en">Refinancing</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="INVEST"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_PURPOSE(1.0).INVEST">
+					<com:Name xml:lang="en">Investments</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_PURPOSE(1.0)._O">
+					<com:Name xml:lang="en">Other</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_PURPOSE(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_FINANCING_PURPOSE(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" id="CL_LAW"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_LAW(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Financing document law</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="ENGLISH"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_LAW(1.0).ENGLISH">
+					<com:Name xml:lang="en">English Law</com:Name>
+				</str:Code>
+				<str:Code id="US"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_LAW(1.0).US">
+					<com:Name xml:lang="en">U.S. Law</com:Name>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_LAW(1.0)._O">
+					<com:Name xml:lang="en">Other</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_AVAILABILITY"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_AVAILABILITY(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for Data availability</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="BLBRG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AVAILABILITY(1.0).BLBRG">
+					<com:Name xml:lang="en">Yes, it is available in Bloomberg</com:Name>
+				</str:Code>
+				<str:Code id="DLGC"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AVAILABILITY(1.0).DLGC">
+					<com:Name xml:lang="en">Yes, it is available in Dealogic</com:Name>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AVAILABILITY(1.0)._O">
+					<com:Name xml:lang="en">Yes, it is available in other platforms (please specify in additional comments)</com:Name>
+				</str:Code>
+				<str:Code id="_U"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_AVAILABILITY(1.0)._U">
+					<com:Name xml:lang="en">No, it is not publicly available</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_RECIPIENT_TYPE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_RECIPIENT_TYPE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for recipient type</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="GOV"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0).GOV">
+					<com:Name xml:lang="en">Central Government</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="GOV_AG"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0).GOV_AG">
+					<com:Name xml:lang="en">Government Agency</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="STATE_ENT"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0).STATE_ENT">
+					<com:Name xml:lang="en">State-Owned Enterprise</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="SOV_F"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0).SOV_F">
+					<com:Name xml:lang="en">Sovereign Wealth Fund</com:Name>
+					<str:Parent>
+						<Ref id="_T"/>
+					</str:Parent>
+				</str:Code>
+				<str:Code id="_Z"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0)._Z">
+					<com:Name xml:lang="en">Not applicable</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_RECIPIENT_TYPE(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_REF_RATE"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD.DAF:CL_REF_RATE(1.0)"
+				agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for reference rate</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="EURIBOR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_REF_RATE(1.0).EURIBOR">
+					<com:Name xml:lang="en">Euribor</com:Name>
+				</str:Code>
+				<str:Code id="LIBOR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_REF_RATE(1.0).LIBOR">
+					<com:Name xml:lang="en">LIBOR</com:Name>
+				</str:Code>
+				<str:Code id="EONIA"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_REF_RATE(1.0).EONIA">
+					<com:Name xml:lang="en">EONIA</com:Name>
+				</str:Code>
+				<str:Code id="CIRR"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_REF_RATE(1.0).CIRR">
+					<com:Name xml:lang="en">CIRR</com:Name>
+				</str:Code>
+				<str:Code id="_O"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD.DAF:CL_REF_RATE(1.0)._O">
+					<com:Name xml:lang="en">Other</com:Name>
+				</str:Code>
+			</str:Codelist>
+			<str:Codelist xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				id="CL_DD_DIM"
+				urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=OECD:CL_DD_DIM(1.0)"
+				agencyID="OECD" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Codelist for drilldown technical dimension</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Code id="DD"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DD_DIM(1.0).DD">
+					<com:Name xml:lang="en">Drilldown</com:Name>
+					<com:Name xml:lang="fr">Forage</com:Name>
+				</str:Code>
+				<str:Code id="_T"
+					urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=OECD:CL_DD_DIM(1.0)._T">
+					<com:Name xml:lang="en">Total</com:Name>
+					<com:Name xml:lang="fr">Total</com:Name>
+				</str:Code>
+			</str:Codelist>
+		</str:Codelists>
+		<str:Concepts>
+			<str:ConceptScheme xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="CS_DEBT_TRANS"
+				urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=OECD.DAF:CS_DEBT_TRANS(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">Debt Transparency Dissemination</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:Concept id="DD_ID"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).DD_ID">
+					<com:Name xml:lang="en">DD ID</com:Name>
+					<com:Description xml:lang="en">#</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_DD_ID" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="REF_AREA"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).REF_AREA">
+					<com:Name xml:lang="en">Reference area</com:Name>
+					<com:Description xml:lang="en">Name of the Borrower/Counterparty</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_AREA" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="RECIPIENT_TYPE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).RECIPIENT_TYPE">
+					<com:Name xml:lang="en">Recipient type</com:Name>
+					<com:Description xml:lang="en">Type of initial recipient of financing</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_RECIPIENT_TYPE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="FIN_TYPE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).FIN_TYPE">
+					<com:Name xml:lang="en">Financing type</com:Name>
+					<com:Description xml:lang="en">Description of type of financing</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_FINANCING_TYPE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="CURRENCY"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).CURRENCY">
+					<com:Name xml:lang="en">Currency</com:Name>
+					<com:Description xml:lang="en">Currency as specified in the loan agreement</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_CURRENCY" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="INTEREST_RATE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).INTEREST_RATE">
+					<com:Name xml:lang="en">Interest rate</com:Name>
+					<com:Description xml:lang="en">Interest rate / Coupon rate / Margin</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_INTEREST_RATE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="INTEREST_RATE_TYPE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).INTEREST_RATE_TYPE">
+					<com:Name xml:lang="en">Interest rate type</com:Name>
+					<com:Description xml:lang="en">Interest rate type / Coupon type</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_INTEREST_RATE_TYPE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="MEASURE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).MEASURE">
+					<com:Name xml:lang="en">Measure</com:Name>
+					<com:Description xml:lang="en">Measure</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_MEASURE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="CLAIM_RANK"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).CLAIM_RANK">
+					<com:Name xml:lang="en">Claim ranking</com:Name>
+					<com:Description xml:lang="en">Ranking of claims (where applicable)</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_CLAIM_RANK" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="DD_DIM"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).DD_DIM">
+					<com:Name xml:lang="en">Drilldown technical dimension</com:Name>
+					<com:Description xml:lang="en">Drilldown technical dimension</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_DD_DIM" package="codelist" class="Codelist" agencyID="OECD"
+								version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="RECIPIENT"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).RECIPIENT">
+					<com:Name xml:lang="en">Recipient</com:Name>
+					<com:Description xml:lang="en">Initial recipient of financing (if not the same as in column B and known at signing)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="CREDIT_PROV"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).CREDIT_PROV">
+					<com:Name xml:lang="en">Credit provider</com:Name>
+					<com:Description xml:lang="en">For bilateral financings, the lender or other credit provider (at signing)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="LEAD_PROV"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).LEAD_PROV">
+					<com:Name xml:lang="en">Lead provider</com:Name>
+					<com:Description xml:lang="en">Where applicable, name of the Mandated Lead Arrangers, Facility Agent/Fiscal Agent/Trustee/Transaction Intermediary or similar at signing (for syndicated deals or those with multiple providers of financing/underwriters)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="TIME_PERIOD"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).TIME_PERIOD">
+					<com:Name xml:lang="en">Financing document datetime</com:Name>
+					<com:Description xml:lang="en">Date of the principal financing document(s) (dd/mm/yyyy), or if not available, start of the quarter of the principal financing document(s) e.g. 01/10/2012, 01/07/2018)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="ObservationalTimePeriod"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="CURRENCY_MULTI"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).CURRENCY_MULTI">
+					<com:Name xml:lang="en">Multiple currencies</com:Name>
+					<com:Description xml:lang="en">If multi-currency transaction, or transaction that has different payments in different currencies, please specify</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="REF_RATE_BENCHMARK"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).REF_RATE_BENCHMARK">
+					<com:Name xml:lang="en">Reference rate benchmark</com:Name>
+					<com:Description xml:lang="en">If floating, please specify the Reference Rate benchmark</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_REF_RATE" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="OBS_VALUE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).OBS_VALUE">
+					<com:Name xml:lang="en">Observation value</com:Name>
+					<com:Description xml:lang="en">Gross amount which can be raised or borrowed</com:Description>
+				</str:Concept>
+				<str:Concept id="USD_EQUIV"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).USD_EQUIV">
+					<com:Name xml:lang="en">US Dollar equivalent of gross amount</com:Name>
+					<com:Description xml:lang="en">US Dollar equivalent of gross amount at the date of the principal financing document</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="Double"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="GRACE_PERIOD"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).GRACE_PERIOD">
+					<com:Name xml:lang="en">Grace period</com:Name>
+					<com:Description xml:lang="en">Grace period - number of years</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="Integer"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="TRANS_REPAY"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).TRANS_REPAY">
+					<com:Name xml:lang="en">Transaction repayment</com:Name>
+					<com:Description xml:lang="en">Principal transaction repayment</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_TRANS_REPAY" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="FREQ"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).FREQ">
+					<com:Name xml:lang="en">Frequency of observation</com:Name>
+					<com:Description xml:lang="en">Repayment profile / (if bond) Coupon frequency</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_FREQ" package="codelist" class="Codelist" agencyID="SDMX"
+								version="2.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="REPAY_PROFILE_TIME"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).REPAY_PROFILE_TIME">
+					<com:Name xml:lang="en">Repayment profile</com:Name>
+					<com:Description xml:lang="en">Final repayment or maturity date (dd/mm/yyyy), or if not available, quarter of the final repayment or maturity date specified as YYYY-Qq (e.g. 2000-Q4 or 2022-Q3)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="ObservationalTimePeriod"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="REPO_COLL"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).REPO_COLL">
+					<com:Name xml:lang="en">Repo collateral</com:Name>
+					<com:Description xml:lang="en">Description of any applicable collateral/security/assets subject to repo, if any</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="FIN_PURPOSE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).FIN_PURPOSE">
+					<com:Name xml:lang="en">Financing purpose</com:Name>
+					<com:Description xml:lang="en">Purpose of financing/intended use of proceeds on drawdown</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="GUARANTOR_NAME"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).GUARANTOR_NAME">
+					<com:Name xml:lang="en">Guarantor name</com:Name>
+					<com:Description xml:lang="en">Name of Guarantor/Provider of indemnity, if any</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="GUARANTOR_BENEF"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).GUARANTOR_BENEF">
+					<com:Name xml:lang="en">Guarantee beneficiaries</com:Name>
+					<com:Description xml:lang="en">Where applicable, name of the beneficiaries of the guarantee or indemnity and maximum amount payable</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="FIN_DOC_LAW"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).FIN_DOC_LAW">
+					<com:Name xml:lang="en">Financing document law</com:Name>
+					<com:Description xml:lang="en">Governing law of the principal financing document(s)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="WAIVER_IMMUN"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).WAIVER_IMMUN">
+					<com:Name xml:lang="en">Waiver of immunity</com:Name>
+					<com:Description xml:lang="en">Description of waiver of sovereign immunity</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="2000" maxLength="2000"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="DISPUTE_RES_MECH"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).DISPUTE_RES_MECH">
+					<com:Name xml:lang="en">Dispute resolution mechanism</com:Name>
+					<com:Description xml:lang="en">Dispute resolution mechanism</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="EMBARGO_TIME"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).EMBARGO_TIME">
+					<com:Name xml:lang="en">Embargo time</com:Name>
+					<com:Description xml:lang="en">Embargo date (dd/mm/yyyy)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="ObservationalTimePeriod"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="DATA_AVAIL"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).DATA_AVAIL">
+					<com:Name xml:lang="en">Data availability</com:Name>
+					<com:Description xml:lang="en">Is the data provided publicly available from any data provider?</com:Description>
+					<str:CoreRepresentation>
+						<str:Enumeration>
+							<Ref id="CL_AVAILABILITY" package="codelist" class="Codelist"
+								agencyID="OECD.DAF" version="1.0"/>
+						</str:Enumeration>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="ISIN"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).ISIN">
+					<com:Name xml:lang="en">ISIN</com:Name>
+					<com:Description xml:lang="en">* ISIN, if available</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="YIELD_MATURITY"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).YIELD_MATURITY">
+					<com:Name xml:lang="en">Yield to Maturity at issuance</com:Name>
+					<com:Description xml:lang="en">* Yield to Maturity at issuance (for bonds or bills)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="Double"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="PRICE_ISSUANCE"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).PRICE_ISSUANCE">
+					<com:Name xml:lang="en">Price at issuance</com:Name>
+					<com:Description xml:lang="en">* Price at issuance (for bonds or bills)</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="Double"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="DEF_EVENT_COND"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).DEF_EVENT_COND">
+					<com:Name xml:lang="en">Default event conditions</com:Name>
+					<com:Description xml:lang="en">* Description of default event conditions, including cross default clause, if any</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="2000" maxLength="2000"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="TRANS_INSUR"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).TRANS_INSUR">
+					<com:Name xml:lang="en">Transaction insurance</com:Name>
+					<com:Description xml:lang="en">* Is the transaction insured? If yes, who is paying the insurance fee and what does it cover?</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+				<str:Concept id="SUSTAINABILITY"
+					urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=OECD.DAF:CS_DEBT_TRANS(1.0).SUSTAINABILITY">
+					<com:Name xml:lang="en">Sustainability</com:Name>
+					<com:Description xml:lang="en">* Do any of the transactions have features or restrictions related to sustainability, such as ESG considerations (formally, such as ESG criteria, or informally, such as provisions that seek to support employment, health, or environmental considerations)?</com:Description>
+					<str:CoreRepresentation>
+						<str:TextFormat textType="String" minLength="100" maxLength="100"/>
+					</str:CoreRepresentation>
+				</str:Concept>
+			</str:ConceptScheme>
+		</str:Concepts>
+		<str:DataStructures>
+
+			<str:DataStructure
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="DSD_DEBT_TRANS_COLL2"
+				urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=OECD.DAF:DSD_DEBT_TRANS_COLL2(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" isFinal="false" version="1.0">
+				<com:Annotations>
+					<com:Annotation
+						xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+						<com:AnnotationTitle>4000</com:AnnotationTitle>
+						<com:AnnotationType>MAXTEXTATTRIBUTELENGTH</com:AnnotationType>
+					</com:Annotation>
+				</com:Annotations>
+				<com:Name xml:lang="en">Debt Transparency Collection</com:Name>
+				<str:DataStructureComponents>
+					<str:DimensionList id="DimensionDescriptor"
+						urn="urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).DimensionDescriptor">
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="1" id="DD_ID"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).DD_ID">
+							<str:ConceptIdentity>
+								<Ref id="DD_ID" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_DD_ID" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+							<str:ConceptRole
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<Ref id="COUNT" maintainableParentID="CROSS_DOMAIN_CONCEPTS"
+									maintainableParentVersion="1.0.0" agencyID="SDMX"/>
+							</str:ConceptRole>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="2" id="REF_AREA"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).REF_AREA">
+							<str:ConceptIdentity>
+								<Ref id="REF_AREA" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_AREA" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="3" id="RECIPIENT_TYPE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).RECIPIENT_TYPE">
+							<str:ConceptIdentity>
+								<Ref id="RECIPIENT_TYPE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_RECIPIENT_TYPE" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="4" id="FIN_TYPE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).FIN_TYPE">
+							<str:ConceptIdentity>
+								<Ref id="FIN_TYPE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_FINANCING_TYPE" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="5" id="CURRENCY"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).CURRENCY">
+							<str:ConceptIdentity>
+								<Ref id="CURRENCY" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_CURRENCY" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="6" id="INTEREST_RATE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).INTEREST_RATE">
+							<str:ConceptIdentity>
+								<Ref id="INTEREST_RATE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_INTEREST_RATE" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="7" id="INTEREST_RATE_TYPE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).INTEREST_RATE_TYPE">
+							<str:ConceptIdentity>
+								<Ref id="INTEREST_RATE_TYPE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_INTEREST_RATE_TYPE" package="codelist"
+										class="Codelist" agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:Dimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							position="9" id="CLAIM_RANK"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).CLAIM_RANK">
+							<str:ConceptIdentity>
+								<Ref id="CLAIM_RANK" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_CLAIM_RANK" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+						</str:Dimension>
+						<str:TimeDimension
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="TIME_PERIOD"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.TimeDimension=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).TIME_PERIOD">
+							<str:ConceptIdentity>
+								<Ref id="TIME_PERIOD" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat textType="ObservationalTimePeriod"/>
+							</str:LocalRepresentation>
+						</str:TimeDimension>
+					</str:DimensionList>
+					<str:AttributeList id="AttributeDescriptor"
+						urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).AttributeDescriptor">
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="RECIPIENT"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).RECIPIENT"
+							assignmentStatus="Mandatory">
+							<str:ConceptIdentity>
+								<Ref id="RECIPIENT" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="CREDIT_PROV"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).CREDIT_PROV"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="CREDIT_PROV" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="LEAD_PROV"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).LEAD_PROV"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="LEAD_PROV" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="CURRENCY_MULTI"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).CURRENCY_MULTI"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="CURRENCY_MULTI" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="REF_RATE_BENCHMARK"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).REF_RATE_BENCHMARK"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="REF_RATE_BENCHMARK" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_REF_RATE" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="USD_EQUIV"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).USD_EQUIV"
+							assignmentStatus="Mandatory">
+							<str:ConceptIdentity>
+								<Ref id="USD_EQUIV" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="Double"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="GRACE_PERIOD"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).GRACE_PERIOD"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="GRACE_PERIOD" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="Integer"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="TRANS_REPAY"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).TRANS_REPAY"
+							assignmentStatus="Mandatory">
+							<str:ConceptIdentity>
+								<Ref id="TRANS_REPAY" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_TRANS_REPAY" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="FREQ"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).FREQ"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="FREQ" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_FREQ" package="codelist" class="Codelist"
+										agencyID="SDMX" version="2.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="REPAY_PROFILE_TIME"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).REPAY_PROFILE_TIME"
+							assignmentStatus="Mandatory">
+							<str:ConceptIdentity>
+								<Ref id="REPAY_PROFILE_TIME" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="ObservationalTimePeriod"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="REPO_COLL"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).REPO_COLL"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="REPO_COLL" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="FIN_PURPOSE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).FIN_PURPOSE"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="FIN_PURPOSE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="GUARANTOR_NAME"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).GUARANTOR_NAME"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="GUARANTOR_NAME" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="GUARANTOR_BENEF"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).GUARANTOR_BENEF"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="GUARANTOR_BENEF" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="FIN_DOC_LAW"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).FIN_DOC_LAW"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="FIN_DOC_LAW" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="WAIVER_IMMUN"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).WAIVER_IMMUN"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="WAIVER_IMMUN" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="2000" minLength="2000" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="DISPUTE_RES_MECH"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).DISPUTE_RES_MECH"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="DISPUTE_RES_MECH" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="EMBARGO_TIME"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).EMBARGO_TIME"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="EMBARGO_TIME" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="ObservationalTimePeriod"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="DATA_AVAIL"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).DATA_AVAIL"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="DATA_AVAIL" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:Enumeration>
+									<Ref id="CL_AVAILABILITY" package="codelist" class="Codelist"
+										agencyID="OECD.DAF" version="1.0"/>
+								</str:Enumeration>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="ISIN"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).ISIN"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="ISIN" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="YIELD_MATURITY"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).YIELD_MATURITY"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="YIELD_MATURITY" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="Double"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="PRICE_ISSUANCE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).PRICE_ISSUANCE"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="PRICE_ISSUANCE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									textType="Double"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="DEF_EVENT_COND"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).DEF_EVENT_COND"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="DEF_EVENT_COND" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="2000" minLength="2000" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="TRANS_INSUR"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).TRANS_INSUR"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="TRANS_INSUR" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+						<str:Attribute
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="SUSTAINABILITY"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).SUSTAINABILITY"
+							assignmentStatus="Conditional">
+							<str:ConceptIdentity>
+								<Ref id="SUSTAINABILITY" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat
+									xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+									maxLength="100" minLength="100" textType="String"/>
+							</str:LocalRepresentation>
+							<str:AttributeRelationship
+								xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+								<str:PrimaryMeasure>
+									<Ref id="OBS_VALUE"/>
+								</str:PrimaryMeasure>
+							</str:AttributeRelationship>
+						</str:Attribute>
+					</str:AttributeList>
+					<str:MeasureList id="MeasureDescriptor"
+						urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).MeasureDescriptor">
+						<str:PrimaryMeasure
+							xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+							id="OBS_VALUE"
+							urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=OECD.DAF:DSD_DEBT_TRANS_COLL(1.0).OBS_VALUE">
+							<str:ConceptIdentity>
+								<Ref id="OBS_VALUE" maintainableParentID="CS_DEBT_TRANS"
+									package="conceptscheme" class="Concept" agencyID="OECD.DAF"
+									maintainableParentVersion="1.0"/>
+							</str:ConceptIdentity>
+							<str:LocalRepresentation>
+								<str:TextFormat textType="Double"/>
+							</str:LocalRepresentation>
+						</str:PrimaryMeasure>
+					</str:MeasureList>
+				</str:DataStructureComponents>
+			</str:DataStructure>
+		</str:DataStructures>
+		<str:Constraints>
+			<str:ContentConstraint
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="CR_DSD_DEBT_TRANS_COLL@DF_COLL"
+				urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=OECD.DAF:CR_DSD_DEBT_TRANS_COLL@DF_COLL(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" type="Allowed" isFinal="false"
+				version="1.0">
+				<com:Name xml:lang="en">OECD.DAF:CR_DSD_DEBT_TRANS_COLL@DF_COLL(1.0)</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:ConstraintAttachment>
+					<str:Dataflow>
+						<Ref id="DSD_DEBT_TRANS_COLL@DF_COLL" package="datastructure"
+							class="Dataflow" agencyID="OECD.DAF" version="1.0"/>
+					</str:Dataflow>
+				</str:ConstraintAttachment>
+				<str:CubeRegion include="true">
+					<com:KeyValue id="CURRENCY">
+						<com:Value>AED</com:Value>
+						<com:Value>AFN</com:Value>
+						<com:Value>ALL</com:Value>
+						<com:Value>AMD</com:Value>
+						<com:Value>ANG</com:Value>
+						<com:Value>AOA</com:Value>
+						<com:Value>ARS</com:Value>
+						<com:Value>AUD</com:Value>
+						<com:Value>AWG</com:Value>
+						<com:Value>AZN</com:Value>
+						<com:Value>BAM</com:Value>
+						<com:Value>BBD</com:Value>
+						<com:Value>BDT</com:Value>
+						<com:Value>BGN</com:Value>
+						<com:Value>BHD</com:Value>
+						<com:Value>BIF</com:Value>
+						<com:Value>BMD</com:Value>
+						<com:Value>BND</com:Value>
+						<com:Value>BOB</com:Value>
+						<com:Value>BRL</com:Value>
+						<com:Value>BSD</com:Value>
+						<com:Value>BTN</com:Value>
+						<com:Value>BWP</com:Value>
+						<com:Value>BYN</com:Value>
+						<com:Value>BZD</com:Value>
+						<com:Value>CAD</com:Value>
+						<com:Value>CDF</com:Value>
+						<com:Value>CHF</com:Value>
+						<com:Value>CLP</com:Value>
+						<com:Value>CNY</com:Value>
+						<com:Value>COP</com:Value>
+						<com:Value>CRC</com:Value>
+						<com:Value>CUC</com:Value>
+						<com:Value>CUP</com:Value>
+						<com:Value>CVE</com:Value>
+						<com:Value>CZK</com:Value>
+						<com:Value>DJF</com:Value>
+						<com:Value>DKK</com:Value>
+						<com:Value>DOP</com:Value>
+						<com:Value>DZD</com:Value>
+						<com:Value>EGP</com:Value>
+						<com:Value>ERN</com:Value>
+						<com:Value>ETB</com:Value>
+						<com:Value>EUR</com:Value>
+						<com:Value>FJD</com:Value>
+						<com:Value>FKP</com:Value>
+						<com:Value>GBP</com:Value>
+						<com:Value>GEL</com:Value>
+						<com:Value>GHS</com:Value>
+						<com:Value>GIP</com:Value>
+						<com:Value>GMD</com:Value>
+						<com:Value>GNF</com:Value>
+						<com:Value>GTQ</com:Value>
+						<com:Value>GYD</com:Value>
+						<com:Value>HKD</com:Value>
+						<com:Value>HNL</com:Value>
+						<com:Value>HRK</com:Value>
+						<com:Value>HTG</com:Value>
+						<com:Value>HUF</com:Value>
+						<com:Value>IDR</com:Value>
+						<com:Value>ILS</com:Value>
+						<com:Value>INR</com:Value>
+						<com:Value>IQD</com:Value>
+						<com:Value>IRR</com:Value>
+						<com:Value>ISK</com:Value>
+						<com:Value>JMD</com:Value>
+						<com:Value>JOD</com:Value>
+						<com:Value>JPY</com:Value>
+						<com:Value>KES</com:Value>
+						<com:Value>KGS</com:Value>
+						<com:Value>KHR</com:Value>
+						<com:Value>KMF</com:Value>
+						<com:Value>KPW</com:Value>
+						<com:Value>KRW</com:Value>
+						<com:Value>KWD</com:Value>
+						<com:Value>KYD</com:Value>
+						<com:Value>KZT</com:Value>
+						<com:Value>LAK</com:Value>
+						<com:Value>LBP</com:Value>
+						<com:Value>LKR</com:Value>
+						<com:Value>LRD</com:Value>
+						<com:Value>LSL</com:Value>
+						<com:Value>LYD</com:Value>
+						<com:Value>MAD</com:Value>
+						<com:Value>MDL</com:Value>
+						<com:Value>MGA</com:Value>
+						<com:Value>MKD</com:Value>
+						<com:Value>MMK</com:Value>
+						<com:Value>MNT</com:Value>
+						<com:Value>MOP</com:Value>
+						<com:Value>MRU</com:Value>
+						<com:Value>MUR</com:Value>
+						<com:Value>MVR</com:Value>
+						<com:Value>MWK</com:Value>
+						<com:Value>MXN</com:Value>
+						<com:Value>MYR</com:Value>
+						<com:Value>MZN</com:Value>
+						<com:Value>NAD</com:Value>
+						<com:Value>NGN</com:Value>
+						<com:Value>NIO</com:Value>
+						<com:Value>NOK</com:Value>
+						<com:Value>NPR</com:Value>
+						<com:Value>NZD</com:Value>
+						<com:Value>OMR</com:Value>
+						<com:Value>PAB</com:Value>
+						<com:Value>PEN</com:Value>
+						<com:Value>PGK</com:Value>
+						<com:Value>PHP</com:Value>
+						<com:Value>PKR</com:Value>
+						<com:Value>PLN</com:Value>
+						<com:Value>PYG</com:Value>
+						<com:Value>QAR</com:Value>
+						<com:Value>RON</com:Value>
+						<com:Value>RSD</com:Value>
+						<com:Value>RUB</com:Value>
+						<com:Value>RWF</com:Value>
+						<com:Value>SAR</com:Value>
+						<com:Value>SBD</com:Value>
+						<com:Value>SCR</com:Value>
+						<com:Value>SDG</com:Value>
+						<com:Value>SEK</com:Value>
+						<com:Value>SGD</com:Value>
+						<com:Value>SHP</com:Value>
+						<com:Value>SLL</com:Value>
+						<com:Value>SOS</com:Value>
+						<com:Value>SRD</com:Value>
+						<com:Value>SSP</com:Value>
+						<com:Value>STN</com:Value>
+						<com:Value>SVC</com:Value>
+						<com:Value>SYP</com:Value>
+						<com:Value>SZL</com:Value>
+						<com:Value>THB</com:Value>
+						<com:Value>TJS</com:Value>
+						<com:Value>TMT</com:Value>
+						<com:Value>TND</com:Value>
+						<com:Value>TOP</com:Value>
+						<com:Value>TRY</com:Value>
+						<com:Value>TTD</com:Value>
+						<com:Value>TWD</com:Value>
+						<com:Value>TZS</com:Value>
+						<com:Value>UAH</com:Value>
+						<com:Value>UGX</com:Value>
+						<com:Value>USD</com:Value>
+						<com:Value>UYU</com:Value>
+						<com:Value>UZS</com:Value>
+						<com:Value>VES</com:Value>
+						<com:Value>VND</com:Value>
+						<com:Value>VUV</com:Value>
+						<com:Value>WST</com:Value>
+						<com:Value>XAF</com:Value>
+						<com:Value>XCD</com:Value>
+						<com:Value>XDR</com:Value>
+						<com:Value>XOF</com:Value>
+						<com:Value>YER</com:Value>
+						<com:Value>ZAR</com:Value>
+						<com:Value>ZMW</com:Value>
+						<com:Value>ZWL</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="FIN_TYPE">
+						<com:Value>ASS_SEC</com:Value>
+						<com:Value>BILLS</com:Value>
+						<com:Value>BONDS</com:Value>
+						<com:Value>LOANS</com:Value>
+						<com:Value>REPO</com:Value>
+						<com:Value>DER</com:Value>
+						<com:Value>ISL</com:Value>
+						<com:Value>PPP</com:Value>
+						<com:Value>_OT</com:Value>
+						<com:Value>_O</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="INTEREST_RATE">
+						<com:Value>IRGT0T3</com:Value>
+						<com:Value>IRGT3T8</com:Value>
+						<com:Value>IRGT8T11</com:Value>
+						<com:Value>IRGT11</com:Value>
+						<com:Value>_X</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="INTEREST_RATE_TYPE">
+						<com:Value>FIXED</com:Value>
+						<com:Value>FLOATING</com:Value>
+						<com:Value>PRED</com:Value>
+						<com:Value>STC</com:Value>
+						<com:Value>ZC</com:Value>
+						<com:Value>_Z</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="CLAIM_RANK">
+						<com:Value>SEN_SEC</com:Value>
+						<com:Value>SEC</com:Value>
+						<com:Value>SEN_UNSEC</com:Value>
+						<com:Value>UNSEC</com:Value>
+						<com:Value>SEN_SUBORDIN</com:Value>
+						<com:Value>SUB</com:Value>
+						<com:Value>JUN_SUB</com:Value>
+						<com:Value>_O</com:Value>
+						<com:Value>_Z</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="RECIPIENT_TYPE">
+						<com:Value>GOV</com:Value>
+						<com:Value>GOV_AG</com:Value>
+						<com:Value>STATE_ENT</com:Value>
+						<com:Value>SOV_F</com:Value>
+					</com:KeyValue>
+					<com:KeyValue id="DD_ID">
+						<com:Value>1</com:Value>
+						<com:Value>2</com:Value>
+						<com:Value>3</com:Value>
+						<com:Value>4</com:Value>
+						<com:Value>5</com:Value>
+						<com:Value>6</com:Value>
+						<com:Value>7</com:Value>
+						<com:Value>8</com:Value>
+						<com:Value>9</com:Value>
+						<com:Value>10</com:Value>
+						<com:Value>11</com:Value>
+						<com:Value>12</com:Value>
+						<com:Value>13</com:Value>
+						<com:Value>14</com:Value>
+						<com:Value>15</com:Value>
+						<com:Value>16</com:Value>
+						<com:Value>17</com:Value>
+						<com:Value>18</com:Value>
+						<com:Value>19</com:Value>
+						<com:Value>20</com:Value>
+						<com:Value>21</com:Value>
+						<com:Value>22</com:Value>
+						<com:Value>23</com:Value>
+						<com:Value>24</com:Value>
+						<com:Value>25</com:Value>
+						<com:Value>26</com:Value>
+						<com:Value>27</com:Value>
+						<com:Value>28</com:Value>
+						<com:Value>29</com:Value>
+						<com:Value>30</com:Value>
+						<com:Value>31</com:Value>
+						<com:Value>32</com:Value>
+						<com:Value>33</com:Value>
+						<com:Value>34</com:Value>
+						<com:Value>35</com:Value>
+						<com:Value>36</com:Value>
+						<com:Value>37</com:Value>
+						<com:Value>38</com:Value>
+						<com:Value>39</com:Value>
+						<com:Value>40</com:Value>
+						<com:Value>41</com:Value>
+						<com:Value>42</com:Value>
+						<com:Value>43</com:Value>
+						<com:Value>44</com:Value>
+						<com:Value>45</com:Value>
+						<com:Value>46</com:Value>
+						<com:Value>47</com:Value>
+						<com:Value>48</com:Value>
+						<com:Value>49</com:Value>
+						<com:Value>50</com:Value>
+						<com:Value>51</com:Value>
+						<com:Value>52</com:Value>
+						<com:Value>53</com:Value>
+						<com:Value>54</com:Value>
+						<com:Value>55</com:Value>
+						<com:Value>56</com:Value>
+						<com:Value>57</com:Value>
+						<com:Value>58</com:Value>
+						<com:Value>59</com:Value>
+						<com:Value>60</com:Value>
+						<com:Value>61</com:Value>
+						<com:Value>62</com:Value>
+						<com:Value>63</com:Value>
+						<com:Value>64</com:Value>
+						<com:Value>65</com:Value>
+						<com:Value>66</com:Value>
+						<com:Value>67</com:Value>
+						<com:Value>68</com:Value>
+						<com:Value>69</com:Value>
+						<com:Value>70</com:Value>
+						<com:Value>71</com:Value>
+						<com:Value>72</com:Value>
+						<com:Value>73</com:Value>
+						<com:Value>74</com:Value>
+						<com:Value>75</com:Value>
+						<com:Value>76</com:Value>
+						<com:Value>77</com:Value>
+						<com:Value>78</com:Value>
+						<com:Value>79</com:Value>
+						<com:Value>80</com:Value>
+						<com:Value>81</com:Value>
+						<com:Value>82</com:Value>
+						<com:Value>83</com:Value>
+						<com:Value>84</com:Value>
+						<com:Value>85</com:Value>
+						<com:Value>86</com:Value>
+						<com:Value>87</com:Value>
+						<com:Value>88</com:Value>
+						<com:Value>89</com:Value>
+						<com:Value>90</com:Value>
+						<com:Value>91</com:Value>
+						<com:Value>92</com:Value>
+						<com:Value>93</com:Value>
+						<com:Value>94</com:Value>
+						<com:Value>95</com:Value>
+						<com:Value>96</com:Value>
+						<com:Value>97</com:Value>
+						<com:Value>98</com:Value>
+						<com:Value>99</com:Value>
+						<com:Value>100</com:Value>
+					</com:KeyValue>
+					<com:Attribute id="TRANS_REPAY">
+						<com:Value>M</com:Value>
+						<com:Value>A</com:Value>
+					</com:Attribute>
+				</str:CubeRegion>
+			</str:ContentConstraint>
+			<str:ContentConstraint
+				xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"
+				xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common"
+				id="CR_DSD_DEBT_TRANS_DDOWN@DF_AGG"
+				urn="urn:sdmx:org.sdmx.infomodel.registry.ContentConstraint=OECD.DAF:CR_DSD_DEBT_TRANS_DDOWN@DF_AGG(1.0)"
+				isExternalReference="false" agencyID="OECD.DAF" type="Allowed" isFinal="false"
+				version="1.0">
+				<com:Name xml:lang="en">OECD.DAF:CR_DSD_DEBT_TRANS_DDOWN@DF_AGG(1.0)</com:Name>
+				<com:Description xml:lang="en"/>
+				<str:ConstraintAttachment>
+					<str:Dataflow>
+						<Ref id="DSD_DEBT_TRANS_DDOWN@DF_AGG" package="datastructure"
+							class="Dataflow" agencyID="OECD.DAF" version="1.0"/>
+					</str:Dataflow>
+				</str:ConstraintAttachment>
+				<str:CubeRegion include="true">
+					<com:KeyValue id="MEASURE">
+						<com:Value>GDO</com:Value>
+						<com:Value>GAF</com:Value>
+						<com:Value>STC</com:Value>
+					</com:KeyValue>
+				</str:CubeRegion>
+			</str:ContentConstraint>
+		</str:Constraints>
+	</mes:Structures>
+</mes:Structure>

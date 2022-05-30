@@ -200,6 +200,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/CN_DP_DS_MDS.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
+        [TestCase("tests/v21/Structure/DTI_COLL_09122021_Multiple.xml")]
         [TestCase("tests/v21/Submit-Structure-Request.xml", IgnoreReason = "Not yet supported")]
         public void TestIStructureParsingManagerV21(string file)
         {
