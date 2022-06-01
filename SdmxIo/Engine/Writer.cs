@@ -207,7 +207,10 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 "{0}_{1}_{2}", 
                 dataStructureObject.AgencyId, 
                 dataStructureObject.Id, 
-                dataStructureObject.Version.Replace('.', '_'));
+                dataStructureObject.Version)
+                .Replace('.', '_')
+                .Replace("@", "_at_")
+                .Replace("$", "_dollar_sign");
         }
 
         /// <summary>

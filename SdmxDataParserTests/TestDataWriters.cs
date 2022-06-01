@@ -668,22 +668,22 @@ namespace SdmxDataParserTests
             IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
             var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
             IHeader header = new HeaderImpl(
-                null, 
-                structures, 
-                null, 
-                DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
-                "TEST_DATAFLOW", 
-                "DATASET_ID", 
-                null, 
-                DateTime.Now, 
-                DateTime.Now, 
-                null, 
-                null, 
-                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) }, 
-                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) }, 
-                receiver, 
-                sender, 
-                true);
+                additionalAttributes: null,
+                structures: structures,
+                dataProviderReference: null,
+                datasetAction: DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
+                id: "TEST_DATAFLOW",
+                datasetId: "DATASET_ID",
+                embargoDate: null,
+                extracted: DateTime.Now,
+                prepared: DateTime.Now,
+                reportingBegin: null,
+                reportingEnd: null,
+                name: new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) },
+                source: new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) },
+                receiver: receiver,
+                sender: sender,
+                test: true);
             return header;
         }
 
