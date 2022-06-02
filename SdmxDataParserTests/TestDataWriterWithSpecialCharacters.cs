@@ -26,7 +26,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 using NUnit.Framework;
@@ -51,6 +50,9 @@ namespace SdmxDataParserTests
 {
     class TestDataWriterWithSpecialCharacters
     {
+        /// <summary>
+        /// Regular expression for xs:ID used by <c>structureID</c> and <c>structureRef</c>
+        /// </summary>
         private static readonly Regex idRegex = new Regex("^[A-Za-z_][\\w-]*$");
         /// <summary>
         /// Test unit for <see cref="CompactDataWriterEngine"/>
@@ -86,37 +88,88 @@ namespace SdmxDataParserTests
 
                     dataWriter.StartDataset(immutableInstance, dataStructureObject, null);
 
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue("FREQ", "A");
-                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
-                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
-                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
-                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0020");
-                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
-                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                    dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
-
-                    dataWriter.WriteObservation("2002", "1.234");
-                    dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+                    WriteSampleData(dataWriter);
 
                 }
 
             }
+            VerifyStructureIdRef(outfile);
 
+        }
+
+        /// <summary>
+        /// Test unit for <see cref="CompactDataWriterEngine"/>
+        /// </summary>
+        /// <param name="format">
+        /// The format.
+        /// </param>
+        [TestCase(DataEnumType.Compact21, "A@1_.GENC$Y.A", "DF@123@56$")]
+        [TestCase(DataEnumType.Generic21, "A@1_.GENC$Y.A", "DF@123@56$")]
+        [TestCase(DataEnumType.Compact21, "E-STAT", "DF@-123@56$")]
+        [TestCase(DataEnumType.Generic21, "E-STAT", "DF@-123@56$")]
+        public void DsdHasStrangeChars(DataEnumType format, string agencyId, string id)
+        {
+            var uuid = Guid.NewGuid().ToString();
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "DsdHasStrangeChars.{0}{1}.xml", format, uuid);
+            DataType fromEnum = DataType.GetFromEnum(format);
+            var objects = GetSdmxObjects("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
+            IDataStructureObject dataStructureObject = objects.DataStructures.First();
+            IDataStructureMutableObject dsd = dataStructureObject.MutableInstance;
+            dsd.AgencyId = agencyId;
+            dsd.Id = id;
+            IDataStructureObject immutableInstance = dsd.ImmutableInstance;
+            var dataWriterManager = new DataWriterManager();
+            using (Stream writer = File.Create(outfile))
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
+                {
+                    var header = GetHeader(immutableInstance);
+                    dataWriter.WriteHeader(header);
+
+                    dataWriter.StartDataset(null, dataStructureObject, null);
+
+                    WriteSampleData(dataWriter);
+
+                }
+
+            }
+            VerifyStructureIdRef(outfile);
+
+        }
+
+
+        private static void WriteSampleData(IDataWriterEngine dataWriter)
+        {
+            dataWriter.StartSeries();
+            dataWriter.WriteSeriesKeyValue("FREQ", "A");
+            dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+            dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+            dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+            dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0020");
+            dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+            dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+            dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+
+            dataWriter.WriteObservation("2002", "1.234");
+            dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+        }
+
+        private static void VerifyStructureIdRef(string outfile)
+        {
             string structureId = null;
             string structureRef = null;
             using (XmlReader xmlReader = XmlReader.Create(outfile))
             {
 
-                while(xmlReader.Read())
+                while (xmlReader.Read())
                 {
                     XmlNodeType nodeType = xmlReader.NodeType;
-                    switch(nodeType)
+                    switch (nodeType)
                     {
                         case XmlNodeType.Element:
 
                             string localname = xmlReader.LocalName;
-                            switch(localname)
+                            switch (localname)
                             {
                                 case "Structure":
                                     string v = xmlReader.GetAttribute("structureID");
@@ -126,7 +179,7 @@ namespace SdmxDataParserTests
                                     }
                                     break;
                                 case "DataSet":
-                                   
+
                                     v = SearchAttributeByLocalname(xmlReader, "structureRef");
                                     if (v != null)
                                     {
@@ -143,9 +196,8 @@ namespace SdmxDataParserTests
             Assert.IsTrue(idRegex.IsMatch(structureId));
             Assert.IsTrue(idRegex.IsMatch(structureRef));
             Assert.AreEqual(structureId, structureRef);
-
-
         }
+
         private static string SearchAttributeByLocalname(XmlReader reader, string attributeLocalName)
         {
             while (reader.MoveToNextAttribute())
