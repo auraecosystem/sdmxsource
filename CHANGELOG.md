@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.0.14 (2022-06-02)
+
+### Details v8.0.14
+
+1. Restrict the characters written to `structureID` and `structureRef` XML attribute in SDMX 2.1 datasets.
+
+### Tickets v8.0.14
+
+The following bugs have been corrected:
+
+- SDMXRI-1875: Support of character @ and - in the structures' ID and Agency's ID
+
 ## sdmxsource.net v8.0.12 (2021-12-09)
 
 No changes, version synchronized for the public release.
