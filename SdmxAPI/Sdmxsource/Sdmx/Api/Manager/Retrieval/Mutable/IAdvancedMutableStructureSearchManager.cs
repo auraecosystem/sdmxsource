@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IAdvancedMutableStructureSearchManager.cs" company="EUROSTAT">
 //   Date Created : 2013-06-11
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
+    using System;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
@@ -32,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     ///     <see cref="IMutableObjects" /> containing <see cref="IMaintainableMutableObject" /> which correspond to the query
     ///     parameters
     /// </summary>
+    [Obsolete("After migrating to MSDB 7.0 this is replaced by ICommonSdmxObjectRetrievalManager & ICommonSdmxObjectRetrievalManagerSoap20.")]
     public interface IAdvancedMutableStructureSearchManager
     {
         /// <summary>

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
@@ -33,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     /// <summary>
     ///     The Mutable Structure Search Manager interface.
     /// </summary>
+    [Obsolete("After migrating to MSDB 7.0 this is replaced by ICommonSdmxObjectRetrievalManager & ICommonSdmxObjectRetrievalManagerSoap20.")]
     public interface IMutableStructureSearchManager
     {
         /// <summary>
