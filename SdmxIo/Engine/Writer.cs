@@ -210,7 +210,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 dataStructureObject.Version)
                 .Replace('.', '_')
                 .Replace("@", "_at_")
-                .Replace("$", "_dollar_sign");
+                .Replace("$", "_dollar_sign_");
         }
 
         /// <summary>
