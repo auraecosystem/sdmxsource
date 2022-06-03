@@ -34,7 +34,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -70,6 +72,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     A value indicating whether the <see cref="StartGroup" /> has been called
         /// </summary>
         private bool _startedGroup;
+        protected bool _complexStarted;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataWriterEngineBase" /> class.
@@ -198,6 +201,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     WriterHelper.ValidateErrors(Validator.ValidateForCompact(dsd));
                     break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
+                case SdmxSchemaEnumType.VersionThree:
                     this._isCrossSectional = DimensionObject.TimeDimensionFixedId.Equals(this.DimensionAtObservation);
                     this._isFlat =
                         this.DimensionAtObservation.Equals(
@@ -282,6 +286,81 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
         }
 
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            if (keyValue.ComplexNodeValues != null && keyValue.ComplexNodeValues.Count > 0)
+            {
+                StartComp(keyValue.Concept,keyValue.Concept + "Type");
+                foreach (var node in keyValue.ComplexNodeValues)
+                {
+                    WriteCompValueNode(node);
+                }
+                WriteEndComp();
+            }
+            else
+            {
+                throw new ArgumentException("Error while writing complex attribues: keyValue.ComplexNodeValues cannot be null or empty.");
+            }
+        }
+
+        private void WriteCompValueNode(IComplexNodeValue node)
+        {
+            this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Value);
+            if (node.Code != null)
+            {
+                SdmxMLWriter.WriteString(node.Code);
+            }
+            else if (node.TextValues != null && node.TextValues.Count > 0)
+            {
+                foreach (var text in node.TextValues)
+                {
+                    this.WriteStartElement(this.DefaultPrefix,ElementNameTable.Text);
+                    if (text.Locale != null)
+                    {
+                        SdmxMLWriter.WriteAttributeString("xml","lang", this.Namespaces.Xml.NS, text.Locale);
+                    }
+                    SdmxMLWriter.WriteString(text.Value);
+                    this.WriteEndElement(); // Close <Text/>
+                }
+            }
+            this.WriteEndElement(); // Close <Value/>
+        }
+
+        protected void WriteEndComp()
+        {
+		    if(IsThree) {
+			    if(_complexStarted){
+                    this.WriteEndElement(); // close <Comp/>
+                    _complexStarted = false;
+			    }
+            }
+            else
+            {
+                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
+            }
+	    }
+
+	    protected virtual void StartComp(string id, string type)
+        {
+	    	if(IsThree) {
+                if (this._complexStarted)
+                {
+                    WriteEndComp();
+                }
+                _complexStarted = true;
+            }
+	    	else
+            {
+                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
+            }
+
+         }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            this.WriteComplexAttributeValue(keyValue);
+        }
+
         /// <summary>
         ///     Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the
         ///     key, so this method may be called consecutively with an id / value for each key item.
@@ -305,6 +384,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             if (!this._startedGroup)
             {
                 throw new InvalidOperationException("Can not WriteGroupKeyValue, not in a group");
+            }
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            if (IsThree)
+            {
+                WriteAttributeValue(id, value);
+            }
+            else
+            {
+                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
             }
         }
 
@@ -381,6 +472,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
         }
 
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            if (IsThree)
+            {
+                WriteObservation(obsConceptValue, null, annotations);
+            }
+            else
+            {
+                throw new SdmxSemmanticException("Error while closing Comp node, this function is usable only in SDMX 3.0");
+            }
+        }
+
         /// <summary>
         ///     Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they
         ///     are any present
@@ -436,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="footer">The footer.</param>
         protected void WriteFooter(IList<IFooterMessage> footer)
         {
-            if (ObjectUtil.ValidCollection(footer) && this.IsTwoPointOne)
+            if (ObjectUtil.ValidCollection(footer) && this.IsHigherThanTwoPointOne)
             {
                 this.WriteStartElement(
                     new NamespacePrefixPair(

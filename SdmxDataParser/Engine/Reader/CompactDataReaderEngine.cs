@@ -554,7 +554,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                         break;
                     case XmlNodeType.EndElement:
-                        if (ElementNameTable.Comp.Is(this.Parser.Name))
+                        if (ElementNameTable.Comp.Is(this.Parser.LocalName))
                         {
                             return new Tuple<string, List<IComplexNodeValue>>(complexAttribute, complexValues);
                         }

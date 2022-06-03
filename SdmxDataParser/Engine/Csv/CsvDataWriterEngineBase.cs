@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     using CsvHelper;
     using CsvHelper.Configuration;
     using Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using SdmxObjects.Model.Data;
     using Translator;
     using Util.Date;
@@ -341,8 +342,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.groupBuffer = new string[this.groupBuffer.Length];
         }
 
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
-        
+
         protected class Column
         {
             private bool _codelistInited;

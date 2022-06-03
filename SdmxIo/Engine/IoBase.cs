@@ -78,11 +78,23 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <summary>
         ///     Gets a value indicating whether the <see cref="TargetSchema" /> is SDMX v2.1
         /// </summary>
-        protected bool IsTwoPointOne
+        protected bool IsHigherThanTwoPointOne
         {
             get
             {
-                return this._targetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne;
+                return this._targetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne ||
+                    this._targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
+            }
+        }
+
+        /// <summary>
+        /// is schema 3.0
+        /// </summary>
+        protected bool IsThree
+        {
+            get
+            {
+                return this._targetSchema.EnumType == SdmxSchemaEnumType.VersionThree;
             }
         }
 

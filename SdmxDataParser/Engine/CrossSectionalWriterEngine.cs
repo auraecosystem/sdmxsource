@@ -575,7 +575,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);
-            if (dataflow != null && !this.IsTwoPointOne)
+            if (dataflow != null && !this.IsHigherThanTwoPointOne)
             {
                 this.WriteDataflowValues(dataflow);
             }

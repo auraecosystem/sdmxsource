@@ -629,5 +629,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._flushKeyRequired = false;
             this._currentAnnotations = null;
         }
+
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            DataWriterEngine.WriteComplexAttributeValue(keyValue);
+        }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            DataWriterEngine.WriteComplexMeasureValue(keyValue);
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            DataWriterEngine.WriteMeasureValue(id, value);
+        }
+
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            DataWriterEngine.WriteObservation(obsConceptValue, annotations);
+        }
     }
 }

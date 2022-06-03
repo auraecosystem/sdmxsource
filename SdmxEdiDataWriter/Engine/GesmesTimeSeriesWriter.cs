@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -439,6 +440,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             }
         }
 
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         ///     Write a group <paramref name="key" /> and the <paramref name="valueRen" />
         /// </summary>
@@ -465,6 +476,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         public void WriteHeader(IHeader header)
         {
             this._header = header;
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -584,6 +600,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             this.WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
+        }
+
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>

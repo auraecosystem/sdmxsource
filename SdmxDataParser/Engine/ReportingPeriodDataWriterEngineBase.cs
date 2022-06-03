@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportingPeriodDataWriterEngineBase.cs" company="EUROSTAT">
 //   Date Created : 2018-02-21
 //   Copyright (c) 2012, 2018 by the European Union. 
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Api.Model.Header;
     using Api.Model.Objects.Base;
     using Api.Model.Objects.DataStructure;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Sdmxsource.Util;
 
     using Util.Date;
@@ -134,6 +134,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.DecoratedEngine.WriteAttributeValue(id, valueRen);
         }
 
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <inheritdoc />
         public void WriteGroupKeyValue(string id, string valueRen)
         {
@@ -144,6 +154,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public void WriteHeader(IHeader header)
         {
             this.DecoratedEngine.WriteHeader(header);
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            throw new NotImplementedException();
         }
 
         /// <inheritdoc />
@@ -164,6 +179,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat), obsValue, annotations);
+        }
+
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            throw new NotImplementedException();
         }
 
         /// <inheritdoc />

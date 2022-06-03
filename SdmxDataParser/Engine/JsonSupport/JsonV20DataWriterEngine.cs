@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -240,6 +241,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._internalWriter.WriteAttributeValue(id, valueRen);
         }
 
+        public void WriteComplexAttributeValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void WriteComplexMeasureValue(IKeyValue keyValue)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Writes the group key value.
         /// </summary>
@@ -266,6 +277,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             // Don't attempt to write the header yet, since the internalWriter object has not been set up.
             // The header will be written by the JSON DataWriterEngines before the first Dataset is written.
+        }
+
+        public void WriteMeasureValue(string id, string value)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -323,6 +339,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
             this._internalWriter.WriteObservation(obsTime, obsValue, sdmxSwTimeFormat, annotations);
+        }
+
+        public void WriteObservation(string obsConceptValue, params IAnnotation[] annotations)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>

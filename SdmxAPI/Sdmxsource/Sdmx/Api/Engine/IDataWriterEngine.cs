@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -202,6 +203,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
             string obsConceptValue, 
             string obsValue, 
             params IAnnotation[] annotations);
+
+        /// <summary>
+        /// Write complex attribute value
+        /// </summary>
+        /// <param name="keyValue"></param>
+        void WriteComplexAttributeValue(IKeyValue keyValue);
+
+        /// <summary>
+        /// Write complex measure value
+        /// </summary>
+        /// <param name="keyValue"></param>
+        void WriteComplexMeasureValue(IKeyValue keyValue);
+
+        /// <summary>
+        /// Only valid for SDMX 3.0.0.
+        /// Writes a measure value for the given id.
+        /// If this method is called immediately after a WriteObservation method call then it will write the attribute at the observation level.<param name="keyValue"></param>
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="value"></param>
+        void WriteMeasureValue(string id, string value);
+
+        ///<summary>
+        /// Only valid for SDMX 3.0.0.
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderBean).
+        ///</summary>
+        /// <param name="obsConceptValue"></param>
+        /// <param name="annotations"></param>
+        void WriteObservation(string obsConceptValue, params IAnnotation[] annotations);
+
 
         /// <summary>
         ///     Writes an Observation value against the current series

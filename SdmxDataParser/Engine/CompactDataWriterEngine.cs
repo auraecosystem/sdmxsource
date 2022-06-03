@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 return
                     NameTableCache.GetElementName(
-                        this.IsTwoPointOne ? ElementNameTable.StructureSpecificData : ElementNameTable.CompactData);
+                        this.IsHigherThanTwoPointOne ? ElementNameTable.StructureSpecificData : ElementNameTable.CompactData);
             }
         }
 
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             base.StartDataset(dataflow, dsd, header, annotations);
             this._primaryMeasureConcept = this.GetComponentId(dsd.PrimaryMeasure);
             this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne ? this.Namespaces.DataSetStructureSpecific : NamespacePrefixPair.Empty;
-            this._obsConcept = this.IsTwoPointOne ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            this._obsConcept = this.IsHigherThanTwoPointOne ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
             // we must store the annotations because the element still open and attributes may be written.
             this._datasetAnnotations = annotations;
@@ -541,6 +541,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
+        protected override void StartComp(string id, string type)
+        {
+            base.StartComp(id, type);
+            if (_complexStarted)
+            {
+                this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Comp);
+                this.WriteAttributeString("id", id);
+                SdmxMLWriter.WriteAttributeString("xsi","type", this.Namespaces.Xsi.NS, _compactNs.Prefix + ":" + type);
+            }
+        }
+
         /// <summary>
         ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
@@ -558,7 +569,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.EndObservation();
                     this.EndSeries();
                     this.EndDataSet();
-                    if (this.IsTwoPointOne)
+                    if (this.IsHigherThanTwoPointOne)
                     {
                         this.WriteFooter(this.FooterMessage);
                     }
@@ -591,7 +602,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected override void EndDataSet()
         {
-            if (!this.IsTwoPointOne)
+            if (!this.IsHigherThanTwoPointOne)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
@@ -626,7 +637,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                                 : this.Namespaces.Message;
             this.WriteStartElement(dataSetNS, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header, dataflow);
-            if (dataflow != null && !this.IsTwoPointOne)
+            if (dataflow != null && !this.IsHigherThanTwoPointOne)
             {
                 this.WriteDataflowValues(dataflow);
             }
@@ -638,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void FlushDataSetAnnotations21()
         {
-            if (this.IsTwoPointOne && this._datasetAnnotations != null)
+            if (this.IsHigherThanTwoPointOne && this._datasetAnnotations != null)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
@@ -650,7 +661,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void FlushSeriesAnnotations21()
         {
-            if (this._seriesAnnotations != null && this.IsTwoPointOne && !this.IsFlat)
+            if (this._seriesAnnotations != null && this.IsHigherThanTwoPointOne && !this.IsFlat)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                 this._seriesAnnotations = null;
@@ -699,7 +710,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this._startedSeries)
             {
-                if (!this.IsTwoPointOne)
+                if (!this.IsHigherThanTwoPointOne)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                     this._seriesAnnotations = null;
