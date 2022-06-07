@@ -27,40 +27,36 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using System.IO;
-using Newtonsoft.Json.Linq;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-using Org.Sdmxsource.Util.Attributes;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.IO;
     using System.Linq;
     using System.Reflection;
     using System.Text;
 
     using log4net;
+    using Newtonsoft.Json.Linq;
 
     using Org.Sdmxsource.Json;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
@@ -76,6 +72,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
         private readonly IList<IAnnotation> _annotations;
+        private readonly IList<IFooterMessage> _errors;
+        private readonly ISet<string> _missingCodelistCodes;
         private int _structureIndex;
 
         /// <summary>
@@ -136,6 +134,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
             this._annotations = new List<IAnnotation>();
+            this._errors = new List<IFooterMessage>();
+            this._missingCodelistCodes = new HashSet<string>();
             this._groupKeys = new List<GroupAttributeKey>();
             this._groupAttributes = new Dictionary<string, int>();
 
@@ -630,7 +630,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.StructureJsonGenerator.WriteArrayFieldStart("dataSets");
             this.StructureJsonGenerator.WriteNumber(this._structureIndex);
             this.StructureJsonGenerator.WriteEndArray();
-            
+
             this.StructureJsonGenerator.WriteEndObject();
         }
 
@@ -854,7 +854,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             {
                 _log.Debug("{}");
                 this.StructureJsonGenerator.WriteStartObject();
-                var id = currentCode;
 
                 if (isTime)
                 {
@@ -862,7 +861,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     var end = $"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime)}Z";
                     this.StructureJsonGenerator.WriteStringField("start", start);
                     this.StructureJsonGenerator.WriteStringField("end", end);
-                    this.StructureJsonGenerator.WriteStringField("id", id);
+                    this.StructureJsonGenerator.WriteStringField("id", currentCode);
                     this.WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator);
                 }
                 else
@@ -890,7 +889,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     }
                     else
                     {
-                        WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator); //Add for default value the Code associated to default lang
+                        this.StructureJsonGenerator.WriteStringField("id", currentCode);
+                        WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator);
+
+                        if (codelist != null && !this._missingCodelistCodes.Contains(codelist + currentCode))
+                        {
+                            this._missingCodelistCodes.Add(codelist + currentCode);
+                            this._errors.Add(new FooterMessageCore("409", Severity.Error, new TextTypeWrapperImpl("en", $"Could not find code '{currentCode}' in codelist '{codelist}'", null)));
+                        }
                     }
                 }
 
@@ -938,8 +944,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.StructureJsonGenerator.WriteEndArray();
         }
-
-
 
         /// <summary>
         /// Writes annotation object to structure/annotations, this object is referenced by index from other artifacts
@@ -1169,6 +1173,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 // close JSON document
                 this.JsonGenerator.WriteEndObject();
+
+                this.WriteErrors();
             }
             catch (IOException e)
             {
@@ -1213,6 +1219,46 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.codesForComponentMap.Add(metaAttributeId, new List<string>());
                 this._metadataAttributes.Add(metaAttributeId, meta);
             }
+        }
+
+        /// <summary>
+        /// Writes errors array.
+        /// </summary>
+        private void WriteErrors()
+        {
+            _log.Debug("{errors}");
+
+            this.JsonGenerator.WriteArrayFieldStart("errors");
+
+            if (this._errors != null)
+            {
+                foreach (var errorMessage in this._errors)
+                {
+                    this.WriteError(errorMessage);
+                }
+            }
+
+            this.JsonGenerator.WriteEndArray();
+        }
+
+        /// <summary>
+        /// Write error.
+        /// </summary>
+        /// <param name="footerMessage">The error.</param>
+        private void WriteError(IFooterMessage footerMessage)
+        {
+            _log.Debug("{error}");
+            this.JsonGenerator.WriteStartObject();
+
+            if (footerMessage.Code != null)
+            {
+                this.JsonGenerator.WriteStringField("code", footerMessage.Code);
+            }
+
+            WriteLocalizedText("title", "titles", footerMessage.FooterText, this.JsonGenerator);
+
+            _log.Debug("{/error}");
+            this.JsonGenerator.WriteEndObject();
         }
     }
 }

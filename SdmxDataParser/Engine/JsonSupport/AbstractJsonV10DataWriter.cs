@@ -27,9 +27,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 {
     using System;
@@ -45,13 +42,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Translator;
     using Org.Sdmxsource.Util;
@@ -67,6 +68,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private static readonly ILog _log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly Dictionary<string, Dictionary<string, Tuple<ICode, int>>> _codelistItemOrderMap;
         private readonly IList<IAnnotation> _annotations;
+        private readonly IList<IFooterMessage> _errors;
+        private readonly ISet<string> _missingCodelistCodes;
 
         /// <summary>
         /// Dictionary used for storing group attribute values provided in non-series keyables
@@ -104,6 +107,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
             this._annotations = new List<IAnnotation>();
+            this._errors = new List<IFooterMessage>();
+            this._missingCodelistCodes = new HashSet<string>();
             this.JsonGenerator = jsonGenerator;
             this.Translator = translator;
             _groupAttributeValues = new Dictionary<string, Dictionary<string, Tuple<string, IList<IKeyValue>>>>();
@@ -334,7 +339,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     }
                     else
                     {
-                        WriteLocalizedText("name", "names", currentCode); //Add for default value the Code associated to default lang
+                        this.JsonGenerator.WriteStringField("id", currentCode);
+                        WriteLocalizedText("name", "names", currentCode);
+
+                        if (codelist != null && !this._missingCodelistCodes.Contains(codelist + currentCode))
+                        {
+                            this._missingCodelistCodes.Add(codelist + currentCode);
+                            this._errors.Add(new FooterMessageCore("409", Severity.Error, new TextTypeWrapperImpl("en", $"Could not find code '{currentCode}' in codelist '{codelist}'", null)));
+                        }
                     }
                 }
 
@@ -907,6 +919,46 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Writes errors array.
+        /// </summary>
+        protected void WriteErrors()
+        {
+            _log.Debug("{errors}");
+
+            this.JsonGenerator.WriteArrayFieldStart("errors");
+
+            if (this._errors != null)
+            {
+                foreach (var errorMessage in this._errors)
+                {
+                    this.WriteError(errorMessage);
+                }
+            }
+
+            this.JsonGenerator.WriteEndArray();
+        }
+
+        /// <summary>
+        /// Write error.
+        /// </summary>
+        /// <param name="footerMessage">The error.</param>
+        private void WriteError(IFooterMessage footerMessage)
+        {
+            _log.Debug("{error}");
+            this.JsonGenerator.WriteStartObject();
+
+            if (footerMessage.Code != null)
+            {
+                this.JsonGenerator.WriteStringField("code", footerMessage.Code);
+            }
+
+            WriteLocalizedText("title", "titles", footerMessage.FooterText);
+
+            _log.Debug("{/error}");
+            this.JsonGenerator.WriteEndObject();
         }
     }
 }
