@@ -397,7 +397,7 @@ namespace SdmxDataParserTests
                         for (int i = 0; i < 10; i++)
                         {
                             string period = getPeriod(i);
-                            dataWriter.WriteObservation(period, null);
+                            dataWriter.WriteObservation(period, string.Empty);
                             dataWriter.WriteAttributeValue("OBS_STATUS", "A");
                         }
                     }

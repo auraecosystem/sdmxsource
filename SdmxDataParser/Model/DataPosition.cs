@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataPosition.cs" company="EUROSTAT">
 //   Date Created : 2016-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -87,6 +87,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         /// <summary>
         /// The observation attribute
         /// </summary>
-        ObservationAttribute = 10
+        ObservationAttribute = 10,
+        /// <summary>
+        /// Complex node
+        /// </summary>
+        Comp
     }
 }

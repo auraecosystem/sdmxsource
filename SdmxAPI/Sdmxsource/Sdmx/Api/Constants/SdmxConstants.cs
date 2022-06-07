@@ -361,7 +361,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The message footer ns 300
         /// </summary>
         public const string MessageFooterNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message/footer";
-	    
+
+        /// <summary>
+        ///     The generic ns 300
+        /// </summary>
+        public const string GenericNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/data/generic";
         /// <summary>
         ///     The common ns 300
         /// </summary>

@@ -109,5 +109,6 @@ namespace Estat.Sri.SdmxParseBase.Model
         ///     Gets or sets the URL of the XSI namespace
         /// </summary>
         public NamespacePrefixPair Xsi { get; set; }
+        public NamespacePrefixPair StructureSpecific30 { get; set; }
     }
 }

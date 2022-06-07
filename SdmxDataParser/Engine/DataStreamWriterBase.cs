@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
                 var artefactForHeader = GetHeaderStructure(dataflow, dataStructure, _datasetHeader);
-                if(this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
+                if(IsHigherThanTwoPointOne && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
@@ -467,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this.IsTwoPointOne)
+            if (this.IsHigherThanTwoPointOne)
             {
                 return componentId;
             }
@@ -493,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return null;
             }
 
-            if (this.IsTwoPointOne)
+            if (this.IsHigherThanTwoPointOne)
             {
                 return component.Id;
             }
@@ -679,11 +679,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.StartedMessage = true;
 
             // xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message"
-            if (this.IsTwoPointOne)
+            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 if (this.DataFormatType == BaseDataFormatEnumType.Compact)
                 {
                     this.WriteNamespaceDecl(this.Namespaces.StructureSpecific21);
+                }
+
+                this.WriteNamespaceDecl(this.Namespaces.Footer);
+            }
+
+            if (this.IsThree)
+            {
+                if (this.DataFormatType == BaseDataFormatEnumType.Compact)
+                {
+                    this.WriteNamespaceDecl(this.Namespaces.StructureSpecific30);
                 }
 
                 this.WriteNamespaceDecl(this.Namespaces.Footer);
@@ -798,6 +808,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         CultureInfo.InvariantCulture, 
                         "{0} SDMXMessage.xsd", 
                         SdmxConstants.MessageNs21);
+                    break;
+                case SdmxSchemaEnumType.VersionThree:
+                    namespaces.Common = new NamespacePrefixPair(SdmxConstants.CommonNs300, PrefixConstants.Common);
+                    namespaces.Message = new NamespacePrefixPair(SdmxConstants.MessageNs300, PrefixConstants.Message);
+                    namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs300, PrefixConstants.Generic);
+                    namespaces.Footer = new NamespacePrefixPair(SdmxConstants.MessageFooterNs300, PrefixConstants.Footer);
+                    namespaces.StructureSpecific30 = new NamespacePrefixPair(
+                        SdmxConstants.StructureSpecificDataNs300,
+                        PrefixConstants.StructureSpecific21);
+                    namespaces.SchemaLocation = string.Format(
+                        CultureInfo.InvariantCulture,
+                        "{0} SDMXMessage.xsd",
+                        SdmxConstants.MessageNs300);
                     break;
             }
 
