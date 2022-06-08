@@ -111,6 +111,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.JsonGenerator.WriteEnd(); // Closes dataSets array
 
                 this.WriteStructure();
+
+                this.WriteErrors();
             }
             catch (IOException e)
             {

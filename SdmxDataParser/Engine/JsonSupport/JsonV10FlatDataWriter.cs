@@ -110,6 +110,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
 
                 this.WriteStructure();
+
+                this.WriteErrors();
             }
             catch (IOException e)
             {
