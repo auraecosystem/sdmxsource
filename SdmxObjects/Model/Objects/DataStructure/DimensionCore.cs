@@ -147,11 +147,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DimensionCore(DimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), parent)
         {
-            if (dimension.position.HasValue)
-            {
-                this._position = dimension.position.Value;
-            }
-            else
+            // Ignore given position completely
+            // if (dimension.position.HasValue)
+            // {
+            //        this._position = dimension.position.Value;
+            // }
+            // else
             {
                 this._position = position0;
             }
@@ -187,7 +188,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 parent)
         {
             this._measureDimension = true;
-            this._position = dimension.position.HasValue ? dimension.position.Value : position0;
+          //  this._position = dimension.position.HasValue ? dimension.position.Value : position0;
+          // Ignore given position
+            this._position = position0;
 
             if (ObjectUtil.ValidCollection(dimension.ConceptRole))
             {
@@ -216,11 +219,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension), parent)
         {
             this._timeDimension = true;
-            if (dimension.position.HasValue)
-            {
-                this._position = dimension.position.Value;
-            }
-            else
+            // Really ignore position for time dimension
+            // if (dimension.position.HasValue)
+            // {
+            //     this._position = dimension.position.Value;
+            // }
+            // else
             {
                 this._position = position0;
             }

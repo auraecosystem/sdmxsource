@@ -103,11 +103,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 foreach (Dimension dimension in dimensionList.Dimension)
                 {
                     this._dimensions.Add(new DimensionCore(dimension.Content, this, pos));
-                    if (dimension.Content.position.HasValue) 
-                    {
-                        pos = dimension.Content.position.Value;
-                    }
-                    
                     pos++;
                 }
             }
