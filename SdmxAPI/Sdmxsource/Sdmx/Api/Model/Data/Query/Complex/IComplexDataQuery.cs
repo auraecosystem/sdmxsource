@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexDataQuery.cs" company="EUROSTAT">
 //   Date Created : 2013-05-21
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -36,6 +36,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     /// <summary>
     ///     It is a representation of a SOAP DataQuery 2.1
     /// </summary>
+
+    [System.Obsolete("Deprecated! Use the CommonDataQuery instead")] //, true)]
     public interface IComplexDataQuery : IBaseDataQuery
     {
         /// <summary>
