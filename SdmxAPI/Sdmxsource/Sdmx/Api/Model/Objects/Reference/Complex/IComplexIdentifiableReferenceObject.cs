@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IComplexIdentifiableReferenceObject.cs" company="EUROSTAT">
 //   Date Created : 2013-02-20
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -21,12 +21,15 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
     /// <summary>
     ///     Used to identify identifiable structures
     /// </summary>
-    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.IComplexNameableReference" />
+    /// <seealso cref="IComplexNameableReference" />
     public interface IComplexIdentifiableReferenceObject : IComplexNameableReference
     {
         /// <summary>
@@ -38,5 +41,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         ///     Gets the Id of the item to be returned
         /// </summary>
         IComplexTextReference Id { get; }
+
+        /// <summary>
+        /// A value indicating the cascade action to take on items (if any).
+        /// Default is false.
+        /// </summary>
+        CascadeSelection CascadeSelection { get; }
     }
 }

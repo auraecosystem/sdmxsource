@@ -306,13 +306,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
-            public Builder SetChildReferences(IList<IComplexIdentifiableReferenceObject> childReferences)
+            public Builder SetChildReferences(params IComplexIdentifiableReferenceObject[] childReferences)
             {
                 this._childReferences = childReferences;
                 return this;
             }
 
-            public Builder SetVersionRequests(IList<IVersionRequest> versionRequests)
+            public Builder SetVersionRequests(params IVersionRequest[] versionRequests)
             {
                 if (versionRequests == null)
                 {
@@ -326,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
-            public Builder SetMaintainableIds(IList<string> maintainableIds)
+            public Builder SetMaintainableIds(params string[] maintainableIds)
             {
                 if (maintainableIds == null)
                 {
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
-            public Builder SetAgencyIds(IList<string> agencyIds)
+            public Builder SetAgencyIds(params string[] agencyIds)
             {
                 if (agencyIds == null)
                 {
@@ -354,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
-            public Builder SetSpecificReferences(IList<SdmxStructureType> specificReferences)
+            public Builder SetSpecificReferences(params SdmxStructureType[] specificReferences)
             {
                 if (specificReferences == null)
                 {

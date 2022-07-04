@@ -245,7 +245,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         /// <inheritdoc/>
         public int? VersionPart(VersionPosition position)
         {
-            return _versionParticles[position];
+            if (_versionParticles.ContainsKey(position))
+            {
+                return _versionParticles[position];
+            }
+            return null;
         }
 
         /// <inheritdoc/>
