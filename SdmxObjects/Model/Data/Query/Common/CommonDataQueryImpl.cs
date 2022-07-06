@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             /// <summary>
             ///    the builder
             /// </summary>
-            public ICommonDataQuery build()
+            public ICommonDataQuery Build()
             {
                 //sets dimension at observation if none provided, or validates it if it is provided
                 setOrValidateDimensionAtObservation();
@@ -389,7 +389,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
                         StringBuilder sb = new StringBuilder();
                         foreach (IDimension dim in _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension, SdmxStructureEnumType.TimeDimension))
                         {
-                            sb.AppendLine(dim.Id);
+                            sb.Append(dim.Id + "\r\n");
                         }
                         throw new ArgumentNullException("Can not create DataQuery, The dimension at observation '" + _dimensionAtObservation + "' is not included in the Dimension list of the DSD.  Allowed values are " + sb.ToString());
                     }

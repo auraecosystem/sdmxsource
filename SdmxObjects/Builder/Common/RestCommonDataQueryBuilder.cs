@@ -67,20 +67,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         public ICommonDataQuery BuildCommonDataQuery(RestDataQueryParams queryParams)
        { 
             IList<ITimeRange> lastUpdatedDateTimeRange = null;
-            if (queryParams.GetRequest.UpdatedAfter != null)
+            if (queryParams.Request.UpdatedAfter != null)
             {
                 lastUpdatedDateTimeRange = new List<ITimeRange>();
-                ITimeRange timeRange = new TimeRangeCore(false, queryParams.GetRequest.UpdatedAfter, null, true, false);
+                ITimeRange timeRange = new TimeRangeCore(false, queryParams.Request.UpdatedAfter, null, true, false);
                 lastUpdatedDateTimeRange.Add(timeRange);
             }
 
-            IDataflowObject dataflow = queryParams.GetSdmxObjectRetrievalManager.GetMaintainableObject<IDataflowObject>(queryParams.GetRequest.FlowRef.MaintainableReference);
+            IDataflowObject dataflow = queryParams.SdmxObjectRetrievalManager.GetMaintainableObject<IDataflowObject>(queryParams.Request.FlowRef.MaintainableReference);
             if (dataflow == null)
             {               
-                throw new SdmxNoResultsException("No Dataflow exists for query : " + queryParams.GetRequest.FlowRef.ToString());
+                throw new SdmxNoResultsException("No Dataflow exists for query : " + queryParams.Request.FlowRef.ToString());
             }
 
-            IDataStructureObject dataStructure = queryParams.GetSdmxObjectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef.MaintainableReference);
+            IDataStructureObject dataStructure = queryParams.SdmxObjectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef.MaintainableReference);
             
             if (dataStructure == null)
             {
@@ -88,9 +88,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             }
 
             String dimensionAtObservation = null;
-            if (Sdmxsource.Util.ObjectUtil.ValidString(queryParams.GetRequest.DimensionAtObservation))
+            if (Sdmxsource.Util.ObjectUtil.ValidString(queryParams.Request.DimensionAtObservation))
             {
-                dimensionAtObservation = queryParams.GetRequest.DimensionAtObservation;
+                dimensionAtObservation = queryParams.Request.DimensionAtObservation;
             }
             if (dimensionAtObservation == null)
             {
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                     StringBuilder sb = new StringBuilder();
                     foreach (IDimension dim in dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension, SdmxStructureEnumType.TimeDimension))
                     {
-                        sb.AppendLine(dim.Id);
+                        sb.Append(dim.Id + "\r\n");
                     }
                     throw new ArgumentNullException("Can not create DataQuery, The dimension at observation '" + dimensionAtObservation + "' is not included in the Dimension list of the DSD.  Allowed values are " + sb.ToString());
                 }
@@ -123,16 +123,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 
             List<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();            
             ISet<IComplexDataQuerySelection> selections = new HashSet<IComplexDataQuerySelection>();
-            if (queryParams.GetRequest.QueryList.Count > 0)
+            if (queryParams.Request.QueryList.Count > 0)
             {
                 int i = 0;
                 foreach (IDimension dimension in dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
                 {
-                    if (queryParams.GetRequest.QueryList.Count <= i)
+                    if (queryParams.Request.QueryList.Count <= i)
                     {                        
-                        throw new SdmxSemmanticException("Not enough key values in query, expecting " + dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count.ToString() + " got " + queryParams.GetRequest.QueryList.Count.ToString());
+                        throw new SdmxSemmanticException("Not enough key values in query, expecting " + dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count.ToString() + " got " + queryParams.Request.QueryList.Count.ToString());
                     }
-                    var queriesForDimension = queryParams.GetRequest.QueryList[i];
+                    var queriesForDimension = queryParams.Request.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
                         selections.Add(this.getComplexDataQuerySelection(new List<String>(queriesForDimension), dimension.Id));
@@ -145,9 +145,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             OrderedOperatorEnumType orderedOperatorFrom = OrderedOperatorEnumType.GreaterThanOrEqual;
             OrderedOperatorEnumType orderedOperatorTo = OrderedOperatorEnumType.LessThanOrEqual;
 
-            if (ObjectUtil.ValidCollection(selections) || queryParams.GetRequest.StartPeriod != null || queryParams.GetRequest.EndPeriod != null)
+            if (ObjectUtil.ValidCollection(selections) || queryParams.Request.StartPeriod != null || queryParams.Request.EndPeriod != null)
             {
-                complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(selections, queryParams.GetRequest.StartPeriod, orderedOperatorFrom, queryParams.GetRequest.EndPeriod, orderedOperatorTo, null));
+                complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(selections, queryParams.Request.StartPeriod, orderedOperatorFrom, queryParams.Request.EndPeriod, orderedOperatorTo, null));
             }
 
             if (queryParams.IsApplyContentConstraints)
@@ -279,30 +279,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             }
         }
 
-            CommonDataQueryImpl.CommonDataQueryBuilder commonDataQueryBuilder = new CommonDataQueryImpl.CommonDataQueryBuilder(CommonDataQueryType.REST, queryParams.GetDataType, dataStructure, dataflow)
-                .includeHistory(queryParams.GetRequest.IncludeHistory)
+            CommonDataQueryImpl.CommonDataQueryBuilder commonDataQueryBuilder = new CommonDataQueryImpl.CommonDataQueryBuilder(CommonDataQueryType.REST, queryParams.DataType, dataStructure, dataflow)
+                .includeHistory(queryParams.Request.IncludeHistory)
                 .dimensionAtObservation(dimensionAtObservation)
-                .dataQueryDetail(queryParams.GetRequest.QueryDetail)
+                .dataQueryDetail(queryParams.Request.QueryDetail)
                 .lastUpdatedDateTimeRange(lastUpdatedDateTimeRange)
-                .firstNObservations(queryParams.GetRequest.FirstNObservations)
-                .lastNObservations(queryParams.GetRequest.LastNObsertations)
+                .firstNObservations(queryParams.Request.FirstNObservations)
+                .lastNObservations(queryParams.Request.LastNObsertations)
                 .selectionGroups(complexDataQuerySelectionGroups)
-                .annotationsRequested(queryParams.GetRequest.GetAnnotations)
+                .annotationsRequested(queryParams.Request.HasAnnotations)
                 ;
 
-            return commonDataQueryBuilder.build();
+            return commonDataQueryBuilder.Build();
         }
 
         private List<IContentConstraintObject> getAllowedContentConstraints(RestDataQueryParams queryParams)
         {
             try
             {
-                ISdmxObjects sdmxObjects = queryParams.GetSdmxObjectRetrievalManager.GetMaintainables(
+                ISdmxObjects sdmxObjects = queryParams.SdmxObjectRetrievalManager.GetMaintainables(
                 new RESTStructureQueryCore(
                     StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full),
                     StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Parents),
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint),
-                    queryParams.GetRequest.FlowRef,
+                    queryParams.Request.FlowRef,
                     true));
 
                 if (sdmxObjects.ContentConstraintObjects != null && sdmxObjects.ContentConstraintObjects.Count > 0)

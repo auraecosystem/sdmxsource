@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <summary>
         ///     Get the DataType
         /// </summary>
-        public DataType GetDataType
+        public DataType DataType
         {
             get
             {
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <summary>
         ///     Get the request
         /// </summary>
-        public Stream GetRequest
+        public Stream Request
         {
             get
             {
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <summary>
         ///     Get the SdmxObjectRetrievalManager
         /// </summary>
-        public ISdmxObjectRetrievalManager GetSdmxObjectRetrievalManager
+        public ISdmxObjectRetrievalManager SdmxObjectRetrievalManager
         {
             get
             {
