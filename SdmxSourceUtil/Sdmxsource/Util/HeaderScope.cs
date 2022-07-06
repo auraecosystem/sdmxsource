@@ -29,6 +29,7 @@ using System.Net;
 using System.Net.Mime;
 using System.Text;
 using System.Threading;
+using Org.Sdmxsource.Sdmx.Api.Constants;
 
 namespace Org.Sdmxsource.Util
 {
@@ -45,8 +46,6 @@ namespace Org.Sdmxsource.Util
 
         private static AsyncLocal<bool> _isPit = new AsyncLocal<bool>();
 
-        private static AsyncLocal<bool> _isUpperOnlyLevelMetadata = new AsyncLocal<bool>();
-
         private static AsyncLocal<DateTime> _dataLastUpdate = new AsyncLocal<DateTime>();
 
         private static AsyncLocal<bool> _writeUrn = new AsyncLocal<bool>();
@@ -56,6 +55,8 @@ namespace Org.Sdmxsource.Util
         private static AsyncLocal<List<string>> _disseminationDbSqls = new AsyncLocal<List<string>>();
 
         private static AsyncLocal<CancellationToken> _requestAborted = new AsyncLocal<CancellationToken>();
+
+        private static AsyncLocal<MetadataLevel> _metadataLevel = new AsyncLocal<MetadataLevel>() { Value = MetadataLevel.GetFromEnum(MetadataLevelEnumType.All) };
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderScope" /> class.
@@ -75,7 +76,10 @@ namespace Org.Sdmxsource.Util
             _isPit.Value = !string.IsNullOrEmpty(releaseHeader) && releaseHeader.Equals("PIT", StringComparison.OrdinalIgnoreCase);
 
             var levelHeader = headerCollection["X-Level"];
-            _isUpperOnlyLevelMetadata.Value = !string.IsNullOrEmpty(levelHeader) && levelHeader.Equals("upperOnly", StringComparison.OrdinalIgnoreCase);
+            if (!string.IsNullOrEmpty(levelHeader))
+            {
+                _metadataLevel.Value = MetadataLevel.ParseString(levelHeader);
+            }
 
             _writeUrn.Value = writeUrn;
             _requestAborted.Value = requestAborted;
@@ -124,11 +128,10 @@ namespace Org.Sdmxsource.Util
         /// </value>
         public static bool IsPit => _isPit.Value;
 
-        /// <summary>Gets or sets a value indicating whether it is a query to get upper only level metadata attributes.</summary>
-        /// <value>
-        ///   <c>true</c> if [upper]; otherwise, <c>false</c>.
-        /// </value>
-        public static bool IsUpperOnlyLevelMetadata => _isUpperOnlyLevelMetadata.Value;
+        /// <summary>
+        /// Gets the metadata level.
+        /// </summary>
+        public static MetadataLevel MetadataLevel => _metadataLevel.Value;
 
         /// <summary>
         /// Gets or sets the data last update.
