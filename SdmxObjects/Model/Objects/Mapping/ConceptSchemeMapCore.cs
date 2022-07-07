@@ -94,16 +94,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public ConceptSchemeMapCore(ConceptSchemeMapType conMapType, IStructureSetObject parent)
             : base(conMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptSchemeMap), parent)
         {
-            this.SourceRef = RefUtil.CreateReference(this, conMapType.Source);
-            this.TargetRef = RefUtil.CreateReference(this, conMapType.Target);
+            var source = conMapType.GetTypedSource<ConceptSchemeReferenceType>();
+            this.SourceRef = RefUtil.CreateReference(this, source);
+            var target = conMapType.GetTypedTarget<ConceptSchemeReferenceType>();
+            this.TargetRef = RefUtil.CreateReference(this, target);
 
             if (conMapType.ItemAssociation != null)
             {
                 foreach (ConceptMap conMap in conMapType.ItemAssociation)
                 {
                     IItemMap item = new ItemMapCore(
-                        conMap.Source.GetTypedRef<LocalConceptRefType>().id, 
-                        conMap.Target.GetTypedRef<LocalConceptRefType>().id, 
+                        conMap.GetTypedSource<LocalConceptReferenceType>().GetTypedRef<LocalConceptRefType>().id, 
+                        conMap.GetTypedTarget<LocalConceptReferenceType>().GetTypedRef<LocalConceptRefType>().id, 
                         this);
                     this.AddInternalItem(item);
                 }

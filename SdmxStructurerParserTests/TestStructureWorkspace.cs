@@ -201,6 +201,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
         [TestCase("tests/v21/Structure/DTI_COLL_09122021_Multiple.xml")]
+        [TestCase("tests/v21/Structure/Structureset_ConceptSchemeMap_testPDC2+BE2+1.0.xml")]
         [TestCase("tests/v21/Submit-Structure-Request.xml", IgnoreReason = "Not yet supported")]
         public void TestIStructureParsingManagerV21(string file)
         {
@@ -258,6 +259,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         [TestCase("tests/v21/Structure/CN_DP_DS_MDS.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
+        [TestCase("tests/v21/Structure/Structureset_ConceptSchemeMap_testPDC2+BE2+1.0.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
         public void TestGetMuttableInstance(string file)
         {
@@ -301,6 +303,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1-withQueryableSource.xml")]
         [TestCase("tests/v21/Structure/CN_SimpleDataSource.xml")]
+        [TestCase("tests/v21/Structure/Structureset_ConceptSchemeMap_testPDC2+BE2+1.0.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -407,6 +410,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Constraint_Sample2.xml")]
         [TestCase("tests/v21/Structure/ESTAT+CR_STSOTHER_HOUR_Q+2.1.xml")]
         [TestCase("tests/v21/Structure/registry.sdmx.org.xml")]
+        [TestCase("tests/v21/Structure/Structureset_ConceptSchemeMap_testPDC2+BE2+1.0.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
