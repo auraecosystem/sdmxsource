@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                     var queriesForDimension = queryParams.Request.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
-                        selections.Add(this.getComplexDataQuerySelection(new List<String>(queriesForDimension), dimension.Id));
+                        selections.Add(this.GetComplexDataQuerySelection(new List<String>(queriesForDimension), dimension.Id));
                     }
 
                     i++;
@@ -152,11 +152,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 
             if (queryParams.IsApplyContentConstraints)
             {
-                List<IContentConstraintObject> allowedContentConstraintBeans = this.getAllowedContentConstraints(queryParams);
+                List<IContentConstraintObject> allowedContentConstraintBeans = this.GetAllowedContentConstraints(queryParams);
 
                 if (allowedContentConstraintBeans != null)
                 {
-                    //bool isEmpty = !list.Any();
                     if (complexDataQuerySelectionGroups.Count == 0)
                     {
                         complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(new HashSet<IComplexDataQuerySelection>(), null, orderedOperatorFrom, null, orderedOperatorTo, null));
@@ -256,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                             // No user filter, add filter from the constraint.
                             if (dataQuerySelection == null)
                             {
-                                complexSelections.Add(this.getComplexDataQuerySelection((List<string>)constraintCubeRegion.Values, constraintCubeRegion.Id));
+                                complexSelections.Add(this.GetComplexDataQuerySelection((List<string>)constraintCubeRegion.Values, constraintCubeRegion.Id));
                             }
 
                         }
@@ -269,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                                 continue;
                             }
 
-                            complexSelections.Add(this.getComplexDataQuerySelection((List<string>)constraintAttribute.Values, constraintAttribute.Id));
+                            complexSelections.Add(this.GetComplexDataQuerySelection((List<string>)constraintAttribute.Values, constraintAttribute.Id));
                         }
                     }
 
@@ -293,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             return commonDataQueryBuilder.Build();
         }
 
-        private List<IContentConstraintObject> getAllowedContentConstraints(RestDataQueryParams queryParams)
+        private List<IContentConstraintObject> GetAllowedContentConstraints(RestDataQueryParams queryParams)
         {
             try
             {
@@ -308,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                 if (sdmxObjects.ContentConstraintObjects != null && sdmxObjects.ContentConstraintObjects.Count > 0)
                 {
 
-                    ISet<IContentConstraintObject> allowedContentConstraintBeans = new HashSet<IContentConstraintObject>();
+                    var allowedContentConstraintBeans = new List<IContentConstraintObject>();
 
                     foreach (var contentConstraintBean in sdmxObjects.ContentConstraintObjects)
                     {
@@ -317,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                             allowedContentConstraintBeans.Add(contentConstraintBean);
                         }
                     }
-                    return (List<IContentConstraintObject>)allowedContentConstraintBeans;
+                    return allowedContentConstraintBeans;
                 }
 
                 return null;
@@ -329,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         }
 
 
-        private IComplexDataQuerySelection getComplexDataQuerySelection(List<String> constraintAttributeValues, String constraintAttributeId)
+        private IComplexDataQuerySelection GetComplexDataQuerySelection(List<String> constraintAttributeValues, String constraintAttributeId)
         {
             var complexComponentValues = new HashSet<IComplexComponentValue>();
 

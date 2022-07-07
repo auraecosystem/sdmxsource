@@ -41,9 +41,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
         private readonly IProvisionAgreementObject _provisionAgreement;
 
-        private readonly int _firstNObservations;
+        private readonly int? _firstNObservations;
 
-        private readonly int _lastNObservations;
+        private readonly int? _lastNObservations;
 
         private readonly List<IComplexDataQuerySelectionGroup> _selectionGroups;
 
@@ -131,9 +131,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
             internal IProvisionAgreementObject _provisionAgreement;
 
-            internal int _firstNObservations;
+            internal int? _firstNObservations;
 
-            internal int _lastNObservations;
+            internal int? _lastNObservations;
 
             internal List<IComplexDataQuerySelectionGroup> _selectionGroups = new List<IComplexDataQuerySelectionGroup>();
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             /// </summary>
             public CommonDataQueryBuilder firstNObservations(int? firstNObservations)
             {
-                this._firstNObservations = (int)firstNObservations;
+                this._firstNObservations = firstNObservations;
                 return this;
             }
 
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             /// </summary>
             public CommonDataQueryBuilder lastNObservations(int? lastNObservations)
             {
-                this._lastNObservations = (int)lastNObservations;
+                this._lastNObservations = lastNObservations;
                 return this;
             }
 
