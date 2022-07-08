@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v8.12.0 (2022-07-08)
+
+### Details v8.12.0
+
+1. XSD generated classes didn't work correctly with ConceptSchemeMap
+1. New custom HTTP header
+
+### Tickets v8.12.0
+
+The following new features added:
+
+- SDMXRI-1495: Provide clear error message "Not implemented" when creating StructureSet with ConceptSchemeMap (OECD)
+- SDMXRI-1924: Add a new HTTP X-Level option to get the referential metadata only at the current level (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.11.1 (2022-06-16)
 
 ### Details v8.11.1
