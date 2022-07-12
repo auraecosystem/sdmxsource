@@ -16,6 +16,6 @@
    </PropertyGroup>
    <ItemGroup>
       <Compile Condition="!$(ProjectName.Contains('Test'))"
-               Include="$(SolutionDir)GlobalAssemblyInfo.cs"/>
+                Include="$(SolutionDir)GlobalAssemblyInfo.cs"/>
    </ItemGroup>
 </Project>

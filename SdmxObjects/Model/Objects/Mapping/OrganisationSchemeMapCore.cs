@@ -94,8 +94,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public OrganisationSchemeMapCore(OrganisationSchemeMapType organisation, IStructureSetObject parent)
             : base(organisation, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap), parent)
         {
-            this.SourceRef = RefUtil.CreateReference(this, organisation.Source);
-            this.TargetRef = RefUtil.CreateReference(this, organisation.Target);
+            this.SourceRef = RefUtil.CreateReference(this, organisation.GetTypedSource<OrganisationSchemeReferenceType>());
+            this.TargetRef = RefUtil.CreateReference(this, organisation.GetTypedTarget<OrganisationSchemeReferenceType>());
 
             // get list of code maps
             if (organisation.ItemAssociation != null)
@@ -103,8 +103,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 foreach (OrganisationMap orgMap in organisation.ItemAssociation)
                 {
                     IItemMap item = new ItemMapCore(
-                        orgMap.Source.GetTypedRef<LocalOrganisationRefType>().id, 
-                        organisation.Target.GetTypedRef<LocalOrganisationRefType>().id, 
+                        orgMap.GetTypedSource<LocalOrganisationReferenceBaseType>().GetTypedRef<LocalOrganisationRefType>().id, 
+                        orgMap.GetTypedTarget<LocalOrganisationReferenceBaseType>().GetTypedRef<LocalOrganisationRefType>().id, 
                         this);
                     this.AddInternalItem(item);
                 }

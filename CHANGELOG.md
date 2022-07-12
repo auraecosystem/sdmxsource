@@ -1,5 +1,55 @@
 # Changelog
 
+## sdmxsource.net v8.12.0 (2022-07-08)
+
+### Details v8.12.0
+
+1. XSD generated classes didn't work correctly with ConceptSchemeMap
+1. New custom HTTP header
+
+### Tickets v8.12.0
+
+The following new features added:
+
+- SDMXRI-1495: Provide clear error message "Not implemented" when creating StructureSet with ConceptSchemeMap (OECD)
+- SDMXRI-1924: Add a new HTTP X-Level option to get the referential metadata only at the current level (OECD,PULL_REQUEST)
+
+## sdmxsource.net v8.11.1 (2022-06-16)
+
+### Details v8.11.1
+
+1. A way to include errors in json v1 & v2
+1. Maintain UTF format in valid/from
+1. More work on SDMX 3.0.0 compliance
+   1. Support for writing SDMX 3.0.0 StructureSpecificData XML
+   1. SDMX REST v2.0.0 API support SDMX 3.0.0 structure types
+   1. Improvements for SDMX 3.0.0 Structure XML (non-final/final handling)
+1. Ignore position provided in SDMX 2.1 XML files for Data Structure Dimensions 
+1. Fix issue in `MaintainableUtil<T>.FilterCollectionGetLatest:`
+1. Restrict the characters written to `structureID` and `structureRef` XML attribute in SDMX 2.1 datasets.
+1. SDMX-JSON bugfixes
+
+### Tickets v8.11.1
+
+The following new features added:
+
+- SDMXRI-1878: Add errors array in json v1 and v2 (OECD,PULL_REQUEST)
+- SDMXRI-1805: SdmxSource SDMX 3.0.0 StructureSpecificData XML writer (SDMX3.0)
+- SDMXRI-1781: SDMX REST 2.0.0 API structure URL path change (SDMX3.0)
+- SDMXRI-1867: Actual content constraints' validFrom/validTo artefact properties to be exposed in UTC format (OECD,PULL_REQUEST)
+- SDMXRI-1858: NSI should stop executing aborted/abandoned requests
+- SDMXRI-1852: NSIWS plugin with default retriever
+- SDMXRI-1854: [NuGet Gallery] Message for owners of the package 'Estat.SdmxSource.SdmxSourceUtil (3rd-level-support)
+- SDMXRI-1801: SdmxSource SDMX 3.0.0 Structure XML parser (SDMX3.0)
+- SDMXRI-1802: SdmxSource SDMX 3.0.0 Structure XML writer (SDMX3.0)
+
+The following bugs have been corrected:
+
+- SDMXRI-1803: In DSD 2.1 submissions, the dimension "position" property must be ignored
+- SDMXRI-1875: Support of character @ and - in the structures' ID and Agency's ID
+- SDMXRI-1843: "Semantic Error - 404" error log entry added when value of ObservationImpl.ObsTime is not valid
+- SDMXRI-1845: Incorrect SDMX-JSON localised names when language is unmatched
+
 ## sdmxsource.net v8.0.14 (2022-06-02)
 
 ### Details v8.0.14

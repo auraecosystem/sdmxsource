@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mes:Structure xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xsi:schemaLocation="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message https://registry.sdmx.org/schemas/v2_1/SDMXMessage.xsd">
+	<mes:Header>
+		<mes:ID>IREF961456</mes:ID>
+		<mes:Test>false</mes:Test>
+		<mes:Prepared>2020-11-04T13:22:25Z</mes:Prepared>
+		<mes:Sender id="SDMX"/>
+		<mes:Receiver id="not_supplied"/>
+	</mes:Header>
+	<mes:Structures>
+		<str:StructureSets>
+			<str:StructureSet urn="urn:sdmx:org.sdmx.infomodel.mapping.StructureSet=BE2:StructureSet_testPDC2(1.0)" isExternalReference="false" agencyID="BE2" id="StructureSet_testPDC2" isFinal="false" version="1.0">
+				<com:Name xml:lang="en">test</com:Name>
+				<str:ConceptSchemeMap urn="urn:sdmx:org.sdmx.infomodel.mapping.ConceptSchemeMap=BE2:StructureSet_testPDC(1.0).CONCEPTMAP_02" id="CONCEPTMAP_02">
+					<com:Name xml:lang="en">Test PDC ConceptScheme</com:Name>
+					<com:Description xml:lang="en">Test PDC ConceptScheme</com:Description>					
+					<str:Source>
+						<Ref package="conceptscheme" agencyID="ECB" id="CS_CSDB" version="1.0" class="ConceptScheme"/>
+					</str:Source>
+					<str:Target>
+						<Ref package="conceptscheme" agencyID="BE2" id="CS_CSDBHUB" version="1.0" class="ConceptScheme"/>
+					</str:Target>
+					<str:ConceptMap>
+						<str:Source>
+							<Ref id="ISSUER_ID"/>
+						</str:Source>
+						<str:Target>
+							<Ref id="PARTY_IDA"/>
+						</str:Target>
+					</str:ConceptMap>
+					<str:ConceptMap>
+						<str:Source>
+							<Ref id="ISSUER_SECTOR"/>
+						</str:Source>
+						<str:Target>
+							<Ref id="PARTY_ESA_2010_SECTOR"/>
+						</str:Target>
+					</str:ConceptMap>
+				</str:ConceptSchemeMap>
+			</str:StructureSet>
+		</str:StructureSets>
+	</mes:Structures>
+</mes:Structure>
