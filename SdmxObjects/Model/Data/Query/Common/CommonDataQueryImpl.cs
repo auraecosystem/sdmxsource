@@ -15,7 +15,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
     /// <summary>
     ///     Common DataQuery Implentation
     /// </summary>
-    public class CommonDataQueryImpl : ICommonDataQuery
+    public class CommonDataQueryImpl : BaseDataQuery, ICommonDataQuery
     {
         private readonly DataType _dataType;
 
@@ -27,9 +27,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
         private readonly Boolean _includeHistory;
 
+        private readonly bool _isMetadataAvailabilityNeeded;
+
         private readonly Boolean _annotationsRequested;
 
-        private readonly int _defaultLimit;
+        private readonly int? _defaultLimit;
 
         private readonly IList<ITimeRange> _lastUpdatedDateTimeRange;
 
@@ -46,6 +48,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         private readonly int? _lastNObservations;
 
         private readonly List<IComplexDataQuerySelectionGroup> _selectionGroups;
+
+        private readonly ISet<Api.Model.Objects.Base.IDataProvider> _dataProviders = new HashSet<Api.Model.Objects.Base.IDataProvider>();
 
         private CommonDataQueryImpl(CommonDataQueryBuilder builder)
         {
@@ -92,6 +96,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
         public List<IComplexDataQuerySelectionGroup> SelectionGroups => _selectionGroups;
 
+        public ISet<Api.Model.Objects.Base.IDataProvider> DataProvider => _dataProviders;
+
+
         bool ICommonDataQuery.AnnotationsRequested()
         {
             return this._annotationsRequested;
@@ -100,6 +107,45 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
         bool ICommonDataQuery.IncludeHistory()
         {
             return this._includeHistory;
+        }
+
+        bool ICommonDataQuery.IsMetadataAvailabilityNeeded()
+        {
+            return this._isMetadataAvailabilityNeeded;
+        }
+
+        private bool IsMetadataAvailabilityNeeded { get; set; }
+
+        /// <summary>
+        ///     Gets a value indicating whether this query has one or more selection groups on it, false means the query is a query
+        ///     for all.
+        /// </summary>
+        /// <returns>
+        ///     The boolean
+        /// </returns>
+        public bool HasSelections()
+        {
+            return this._selectionGroups.Count > 0;
+        }
+
+        /// <summary>
+        ///     Gets a set of strings which represent the component ids that are being queried on
+        /// </summary>
+        /// <returns>
+        ///     The set of components
+        /// </returns>
+        protected override ISet<string> GetQueryComponentIds()
+        {
+            ISet<string> returnSet = new HashSet<string>();
+            foreach (IComplexDataQuerySelectionGroup dqsg in this.SelectionGroups)
+            {
+                foreach (IComplexDataQuerySelection dqs in dqsg.Selections)
+                {
+                    returnSet.Add(dqs.ComponentId);
+                }
+            }
+
+            return returnSet;
         }
 
         /// <summary>
@@ -119,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
 
             internal Boolean _annotationsRequested;
 
-            internal int _defaultLimit;
+            internal int? _defaultLimit;
 
             internal IList<ITimeRange> _lastUpdatedDateTimeRange;
 
@@ -184,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Common
             /// <summary>
             ///    set the default Limit
             /// </summary>
-            public CommonDataQueryBuilder defaultLimit(int defaultLimit)
+            public CommonDataQueryBuilder defaultLimit(int? defaultLimit)
             {
                 this._defaultLimit = defaultLimit;
                 return this;

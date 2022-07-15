@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common
     /// <summary>
     ///     Interface for all properties needed for a data query.
     /// </summary>
-    public interface ICommonDataQuery
+    public interface ICommonDataQuery : IBaseDataQuery
     {
         /// <summary>
         ///    get the DataType
@@ -141,6 +141,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Common
         /// Returns a list of selection groups. The list is empty if no selection groups have been added.
         /// </summary>
         List<IComplexDataQuerySelectionGroup> SelectionGroups { get; }
+
+        /// <summary>
+        /// Gets or sets, whether the metadata availability information is needed.
+        /// </summary>
+        bool IsMetadataAvailabilityNeeded();
 
     }
 }
