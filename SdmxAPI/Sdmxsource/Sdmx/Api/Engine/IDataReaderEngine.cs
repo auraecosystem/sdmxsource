@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using System.Collections.Generic;
     using System.IO;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -51,6 +52,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// </summary>
         /// <value> </value>
         IDatasetHeader CurrentDatasetHeader { get; }
+
+        /// <summary>
+        ///     Gets the current action.
+        /// </summary>
+        /// <value> </value>
+        DatasetAction CurrentAction { get; }
 
         /// <summary>
         ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will

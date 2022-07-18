@@ -92,24 +92,53 @@ namespace SdmxDataParserTests
         }
 
         /// <summary>
-        /// Tests the csv v2 data reader with delete action
+        /// Tests the csv v2 data reader with multiple actions
         /// </summary>
         [Test]
-        public void TestCsvV2DataReaderDeleteAction()
+        public void TestCsvV2DataReaderMultipleActions()
         {
             var retrievalManager = new InMemoryRetrievalManager();
-            retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/CsvV2.xml"));
+            retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/DF_POP_COAST_TEST.xml"));
 
-            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_one_dim_only_metadata_with_delete_action.csv")))
+            var informationCount = 0;
+            var appendCount = 0;
+            var replaceCount = 0;
+            var deleteCount = 0;
+            var mergeCount = 0;
+
+            using var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_actions.csv"));
+            using var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager);
+            if (dataReaderEngine.MoveNextDataset())
             {
-                using (var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager))
+                Assert.AreEqual(DatasetActionEnumType.Delete, dataReaderEngine.CurrentDatasetHeader.Action.EnumType);
+                Assert.AreEqual(DatasetActionEnumType.Delete, dataReaderEngine.CurrentAction.EnumType);
+
+                while (dataReaderEngine.MoveNextKeyable())
                 {
-                    if (dataReaderEngine.MoveNextDataset())
+                    while (dataReaderEngine.MoveNextObservation())
                     {
-                        Assert.AreEqual(DatasetActionEnumType.Delete, dataReaderEngine.CurrentDatasetHeader.Action.EnumType);
+                        switch (dataReaderEngine.CurrentAction.EnumType)
+                        {
+                            case DatasetActionEnumType.Information: informationCount++;
+                                break;
+                            case DatasetActionEnumType.Append: appendCount++;
+                                break;
+                            case DatasetActionEnumType.Replace: replaceCount++;
+                                break;
+                            case DatasetActionEnumType.Delete: deleteCount++;
+                                break;
+                            case DatasetActionEnumType.Merge: mergeCount++;
+                                break;
+                        }
                     }
                 }
             }
+
+            Assert.AreEqual(2, informationCount);
+            Assert.AreEqual(3, appendCount);
+            Assert.AreEqual(6, replaceCount);
+            Assert.AreEqual(4, deleteCount);
+            Assert.AreEqual(6, mergeCount);
         }
 
         /// <summary>
