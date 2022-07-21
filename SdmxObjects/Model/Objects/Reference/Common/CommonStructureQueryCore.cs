@@ -268,18 +268,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return new Builder(requestSource, requestedFormat);
             }
 
+            /// <summary>
+            /// Sets the <see cref="IComplexTextReference"/> for the agency Id
+            /// </summary>
+            /// <param name="complexAgencyId"></param>
+            /// <returns></returns>
             public Builder SetComplexAgencyId(IComplexTextReference complexAgencyId)
             {
                 this._complexAgencyId = complexAgencyId;
                 return this;
             }
 
+            /// <summary>
+            /// Sets the <see cref="IComplexTextReference"/> for the maintainable Id
+            /// </summary>
+            /// <param name="complexMaintainableId"></param>
+            /// <returns></returns>
             public Builder SetComplexMaintainableId(IComplexTextReference complexMaintainableId)
             {
                 this._complexMaintainableId = complexMaintainableId;
                 return this;
             }
 
+            /// <summary>
+            /// Sets the requested detaill level.
+            /// </summary>
+            /// <param name="requestedDetail"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
             public Builder SetRequestedDetail(ComplexStructureQueryDetail requestedDetail)
             {
                 if (requestedDetail == null)
@@ -290,6 +306,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the requested detail level, using the enum type.
+            /// </summary>
+            /// <param name="requestedDetail"></param>
+            /// <returns></returns>
+            public Builder SetRequestedDetail(ComplexStructureQueryDetailEnumType requestedDetail)
+            {
+                this._requestedDetail = ComplexStructureQueryDetail.GetFromEnum(requestedDetail);
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the referenced detail level.
+            /// </summary>
+            /// <param name="referencedDetail"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
             public Builder SetReferencedDetail(ComplexMaintainableQueryDetail referencedDetail)
             {
                 if (referencedDetail == null)
@@ -300,18 +333,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the referenced detail level, using the enum type
+            /// </summary>
+            /// <param name="referencedDetail"></param>
+            /// <returns></returns>
+            public Builder SetReferencedDetail(ComplexMaintainableQueryDetailEnumType referencedDetail)
+            {
+                this._referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(referencedDetail);
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the annotation reference
+            /// </summary>
+            /// <param name="annotationReference"></param>
+            /// <returns></returns>
             public Builder SetAnnotationReference(IComplexAnnotationReference annotationReference)
             {
                 this._annotationReference = annotationReference;
                 return this;
             }
 
+            /// <summary>
+            /// Sets the child reference
+            /// </summary>
+            /// <param name="childReferences"></param>
+            /// <returns></returns>
             public Builder SetChildReferences(params IComplexIdentifiableReferenceObject[] childReferences)
             {
                 this._childReferences = childReferences;
                 return this;
             }
 
+            /// <summary>
+            /// 
+            /// </summary>
+            /// <param name="versionRequests"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
+            /// <exception cref="ArgumentException"></exception>
             public Builder SetVersionRequests(params IVersionRequest[] versionRequests)
             {
                 if (versionRequests == null)
@@ -326,6 +387,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the maintainable ids
+            /// </summary>
+            /// <param name="maintainableIds"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
+            /// <exception cref="ArgumentException"></exception>
             public Builder SetMaintainableIds(params string[] maintainableIds)
             {
                 if (maintainableIds == null)
@@ -340,6 +408,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the agency Ids
+            /// </summary>
+            /// <param name="agencyIds"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
+            /// <exception cref="ArgumentException"></exception>
             public Builder SetAgencyIds(params string[] agencyIds)
             {
                 if (agencyIds == null)
@@ -354,6 +429,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the specific references structure types
+            /// </summary>
+            /// <param name="specificReferences"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
+            /// <exception cref="ArgumentException"></exception>
             public Builder SetSpecificReferences(params SdmxStructureType[] specificReferences)
             {
                 if (specificReferences == null)
@@ -368,6 +450,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the reference detail level
+            /// </summary>
+            /// <param name="references"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
             public Builder SetReferences(StructureReferenceDetail references)
             {
                 if (references == null)
@@ -378,6 +466,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the reference detail level, using the enum type.
+            /// </summary>
+            /// <param name="references"></param>
+            /// <returns></returns>
+            public Builder SetReferences(StructureReferenceDetailEnumType references)
+            {
+                this._references = StructureReferenceDetail.GetFromEnum(references);
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the structure type of the target maintainable
+            /// </summary>
+            /// <param name="maintainableTarget"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
             public Builder SetMaintainableTarget(SdmxStructureType maintainableTarget)
             {
                 if (maintainableTarget == null)
@@ -388,6 +493,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                 return this;
             }
 
+            /// <summary>
+            /// Sets the structure type of the target maintainable, using the enum type
+            /// </summary>
+            /// <param name="maintainableTarget"></param>
+            /// <returns></returns>
+            public Builder SetMaintainableTarget(SdmxStructureEnumType maintainableTarget)
+            {
+                this._maintainableTarget = SdmxStructureType.GetFromEnum(maintainableTarget);
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the cascade child values/codes action
+            /// </summary>
+            /// <param name="itemCascade"></param>
+            /// <returns></returns>
             public Builder SetItemCascade(CascadeSelection itemCascade)
             {
                 this._itemCascade = itemCascade;
