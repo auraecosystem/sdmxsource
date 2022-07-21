@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Reflection;
     using System.Security;
 
@@ -57,6 +58,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The cross references.
         /// </summary>
         private ISet<ICrossReference> _crossReferences;
+
+        /// <summary>
+        ///     All the cross references
+        /// </summary>
+        private IList<ICrossReference> _allCrossReferences;
 
         /// <summary>
         ///     The structure type.
@@ -154,7 +160,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
 
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this, this.GetType().GetProperty("CrossReferences"));
+                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this,
+                    this.GetType().GetProperty("CrossReferences"),
+                    this.GetType().GetProperty("AllCrossReferences"));
                 returnSet.Remove(null);
                 if (this.StructureType.IsMaintainable)
                 {
@@ -173,6 +181,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 this._crossReferences = returnSet;
                 return returnSet;
+            }
+        }
+
+        /// <summary>
+        /// Gets all the cross references.
+        /// </summary>
+        public virtual IList<ICrossReference> AllCrossReferences
+        {
+            get
+            {
+                if (this._allCrossReferences != null)
+                {
+                    return new List<ICrossReference>(this._allCrossReferences);
+                }
+
+                var reflectCrossReference = new ReflectUtil<ICrossReference>();
+                IList<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
+                    this.GetType().GetProperty("CrossReferences"),
+                    this.GetType().GetProperty("AllCrossReferences")).ToList();
+                returnList.Remove(null);
+                if (this.StructureType.IsMaintainable)
+                {
+                    ISet<ISdmxObject> compositSet = this.Composites;
+
+                    foreach (ISdmxObject currentComposite in compositSet)
+                    {
+                        returnList.AddAll(currentComposite.AllCrossReferences);
+                    }
+                }
+
+                this._allCrossReferences = returnList;
+                return returnList;
             }
         }
 
