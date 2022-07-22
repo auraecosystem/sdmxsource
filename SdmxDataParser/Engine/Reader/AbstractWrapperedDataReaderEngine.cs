@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._dataReaderEngine.CurrentDatasetHeader.Action;
+                return this._dataReaderEngine.CurrentDatasetHeader?.Action;
             }
         }
 

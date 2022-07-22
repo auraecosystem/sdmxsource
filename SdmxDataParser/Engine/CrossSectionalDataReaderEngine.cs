@@ -337,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                return this._datasetHeader.Action;
+                return this._datasetHeader?.Action;
             }
         }
 

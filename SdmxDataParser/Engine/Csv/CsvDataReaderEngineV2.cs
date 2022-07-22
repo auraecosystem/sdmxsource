@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         ///     Gets the current action if defined on the row.
         /// </summary>
         /// <value> </value>
-        public override DatasetAction CurrentAction => _containsActionColumn ? DatasetAction.GetAction(_buffer[2]) : CurrentDatasetHeader.Action;
+        public override DatasetAction CurrentAction => _containsActionColumn ? DatasetAction.GetAction(_buffer[2]) : CurrentDatasetHeader?.Action;
 
         /// <summary>
         ///     The lazy load key.

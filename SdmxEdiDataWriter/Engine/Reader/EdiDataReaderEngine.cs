@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         {
             get
             {
-                return this._ediDataReader.DataSetHeaderObject.Action;
+                return this._ediDataReader.DataSetHeaderObject?.Action;
             }
         }
 
