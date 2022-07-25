@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         private static readonly Regex urnRegex = new Regex(@"(.+):(.+)\(((\d+\.){1,2}\d+)\)", RegexOptions.Compiled);
         private const string IdLabelSeparator = ": ";
         private bool _containsIdsAndLabels;
+        private bool _containsActionColumn;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CsvDataReaderEngine" /> class.
@@ -96,6 +97,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             return new CsvDataReaderEngineV2(DataLocation, ObjectRetrieval, DefaultDataflow, DefaultDsd, DefaultMsd);
         }
+
+        /// <summary>
+        ///     Gets the current action if defined on the row.
+        /// </summary>
+        /// <value> </value>
+        public override DatasetAction CurrentAction => _containsActionColumn ? DatasetAction.GetAction(_buffer[2]) : CurrentDatasetHeader?.Action;
 
         /// <summary>
         ///     The lazy load key.
@@ -161,9 +168,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 _containsIdsAndLabels = true;
             }
 
-            var containsActionColumn = _csvReader.CurrentRecord[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
+            _containsActionColumn = _csvReader.CurrentRecord[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
 
-            _csvHeaders = ReadHeaders(_csvReader.CurrentRecord, containsActionColumn);
+            _csvHeaders = ReadHeaders(_csvReader.CurrentRecord, _containsActionColumn);
 
             // read 1-st data row to obtain dataflow ID
             if (!Read())
@@ -171,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return false;
             }
 
-            DatasetHeader = GetHeader(_csvReader[1], containsActionColumn ? _csvReader[2] : null);
+            DatasetHeader = GetHeader(_csvReader[1], _containsActionColumn ? _csvReader[2] : null);
 
             return true;
         }

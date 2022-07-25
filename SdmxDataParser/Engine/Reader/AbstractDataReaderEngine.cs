@@ -227,6 +227,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
+        ///     Gets the current action defined in the dataset header.
+        /// </summary>
+        /// <value> </value>
+        public virtual DatasetAction CurrentAction
+        {
+            get
+            {
+                return this._datasetHeader?.Action;
+            }
+        }
+
+        /// <summary>
         ///     Gets the current Key-able entry in the dataset, if there has been no initial call to <see cref="MoveNextKeyable" />
         ///     , then
         ///     null will be returned.

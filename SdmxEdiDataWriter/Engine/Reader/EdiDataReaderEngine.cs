@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2014-07-23
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -302,6 +302,18 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 }
 
                 return this._ediDataReader.DataSetHeaderObject;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the current action defined in the dataset header.
+        /// </summary>
+        /// <value> </value>
+        public DatasetAction CurrentAction
+        {
+            get
+            {
+                return this._ediDataReader.DataSetHeaderObject?.Action;
             }
         }
 

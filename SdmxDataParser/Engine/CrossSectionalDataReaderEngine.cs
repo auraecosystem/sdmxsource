@@ -330,6 +330,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        ///     Gets the current action defined in the dataset header.
+        /// </summary>
+        /// <value> </value>
+        public DatasetAction CurrentAction
+        {
+            get
+            {
+                return this._datasetHeader?.Action;
+            }
+        }
+
+        /// <summary>
         ///     Gets the current <see cref="IKeyable" /> entry in the dataset, if there has been no initial call to
         ///     <see cref="MoveNextKeyable" />, then null will be returned.
         /// </summary>

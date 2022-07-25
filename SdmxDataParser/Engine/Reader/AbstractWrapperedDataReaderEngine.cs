@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="AbstractWrapperedDataReaderEngine.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using System.Collections.Generic;
     using System.IO;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -70,6 +71,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._dataReaderEngine.CurrentDatasetHeader;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the current action defined in the dataset header.
+        /// </summary>
+        /// <value> </value>
+        public virtual DatasetAction CurrentAction
+        {
+            get
+            {
+                return this._dataReaderEngine.CurrentDatasetHeader?.Action;
             }
         }
 

@@ -59,7 +59,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Message is of type Information
         /// </summary>
-        Information
+        Information,
+
+        /// <summary>
+        ///     Message is of type Merge
+        /// </summary>
+        Merge
     }
 
     /// <summary>
@@ -88,6 +93,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         DatasetActionEnumType.Information, 
                         new DatasetAction(DatasetActionEnumType.Information, "Information", "I")
+                    },
+                    {
+                        DatasetActionEnumType.Merge,
+                        new DatasetAction(DatasetActionEnumType.Merge, "Merge", "M")
                     }
                 };
 
@@ -148,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     From an action (Append, Update, Replace, Delete, or Information) will return the DATASET_ACTION enumeration
+        ///     From an action (Append, Update, Replace, Delete, Information or Merge) will return the DATASET_ACTION enumeration
         ///     equivalent,
         ///     The input string is case insensitive, and 'update' treats as Append
         /// </summary>
