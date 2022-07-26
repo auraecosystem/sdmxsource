@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             // This is correct as the default value is true. So only if it is false we need to set it
             // See SDMXRI-488 for more information
-            if (!textFormatType.isMultiLingual)
+            if (textFormatType.textType != null && (this._textType.EnumType == TextEnumType.String || this._textType.EnumType == TextEnumType.Xhtml) && parent.Parent.StructureType.EnumType == SdmxStructureEnumType.MetadataAttribute)
             {
                 this._multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
             }

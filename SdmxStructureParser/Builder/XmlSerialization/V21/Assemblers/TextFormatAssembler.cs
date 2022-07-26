@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 assembleInto.endTime = assembleFrom.EndTime.DateInSdmxFormat;
             }
 
-            if (assembleFrom.Multilingual.IsSet())
+            if (assembleFrom.Multilingual.IsSet() && !assembleFrom.Multilingual.IsTrue)
             {
                 assembleInto.isMultiLingual = assembleFrom.Multilingual.IsTrue;
             }
