@@ -635,7 +635,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._dimensionReferences, that.DimensionReferences))
+                if (!ObjectUtil.EquivalentCollection(this._dimensionReferences, that.DimensionReferences, true))
                 {
                     return false;
                 }
