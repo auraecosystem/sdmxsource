@@ -396,10 +396,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            for (int i = 0; i < list2.Count; i++)
+            // ignore order
+            var sortedList1 = list1.OrderBy(item => item.ToString()).ToList();
+            var sortedList2 = list2.OrderBy(item => item.ToString()).ToList();
+            for (int i = 0; i < sortedList2.Count; i++)
             {
-                ISdmxObject thisCurrentObj = list2[i];
-                ISdmxObject thatCurrentObj = list1[i];
+                ISdmxObject thisCurrentObj = sortedList2[i];
+                ISdmxObject thatCurrentObj = sortedList1[i];
 
                 if (!thisCurrentObj.DeepEquals(thatCurrentObj, includeFinalProperties))
                 {
