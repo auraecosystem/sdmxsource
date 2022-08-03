@@ -794,19 +794,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
                 foreach (var constraintCubeRegion in allowedContentConstraint.IncludedCubeRegion.KeyValues)
                 {
-                    if (constraintCubeRegion.TimeRange != null &&
-                        (constraintCubeRegion.TimeRange.StartDate != null || constraintCubeRegion.TimeRange.EndDate != null))
+                    if (constraintCubeRegion.TimeRange != null)
                     {
-                        var dateFrom = Max(dataQuerySelectionGroup.DateFrom?.Date, constraintCubeRegion.TimeRange?.StartDate?.Date);
-                        if (dateFrom.HasValue)
+                        if (constraintCubeRegion.TimeRange.StartDate != null 
+                            && (dataQuerySelectionGroup.DateFrom == null || dataQuerySelectionGroup.DateFrom.Date < constraintCubeRegion.TimeRange.StartDate.Date))
                         {
-                            dataQuerySelectionGroup.DateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.DateTime);
+                            dataQuerySelectionGroup.DateFrom = constraintCubeRegion.TimeRange.StartDate;
                         }
 
-                        var dateTo = Min(dataQuerySelectionGroup.DateTo?.Date, constraintCubeRegion.TimeRange?.EndDate?.Date);
-                        if (dateTo.HasValue)
+                        if (constraintCubeRegion.TimeRange.EndDate != null
+                            && (dataQuerySelectionGroup.DateTo == null || dataQuerySelectionGroup.DateTo.PeriodEndDate > constraintCubeRegion.TimeRange.EndDate.Date))
                         {
-                            dataQuerySelectionGroup.DateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.DateTime);
+                            dataQuerySelectionGroup.DateTo = constraintCubeRegion.TimeRange.EndDate;
                         }
 
                         continue;
