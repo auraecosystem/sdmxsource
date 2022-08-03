@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                if (this._presentational != that.Presentational)
+                if (!this._presentational.IsTrue && that.Presentational.IsTrue)
                 {
                     return false;
                 }
