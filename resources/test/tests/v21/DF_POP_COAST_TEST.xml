@@ -1033,6 +1033,17 @@
                 </structure:Group>
               </structure:AttributeRelationship>
             </structure:Attribute>
+			<structure:Attribute id="DATASET_COMMENT" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=SPC:DSD_POP_COAST_TEST(2.0).DATASET_COMMENT" assignmentStatus="Conditional">
+              <structure:ConceptIdentity>
+                <Ref id="COMMENT" maintainableParentID="CS_COMMON" maintainableParentVersion="2.0" agencyID="SPC" package="conceptscheme" class="Concept" />
+              </structure:ConceptIdentity>
+              <structure:LocalRepresentation>
+                <structure:TextFormat textType="String" />
+              </structure:LocalRepresentation>
+              <structure:AttributeRelationship>
+                <structure:None />
+              </structure:AttributeRelationship>
+            </structure:Attribute>
           </structure:AttributeList>
           <structure:MeasureList id="MeasureDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.MeasureDescriptor=SPC:DSD_POP_COAST_TEST(2.0).MeasureDescriptor">
             <structure:PrimaryMeasure id="OBS_VALUE" urn="urn:sdmx:org.sdmx.infomodel.datastructure.PrimaryMeasure=SPC:DSD_POP_COAST_TEST(2.0).OBS_VALUE">

@@ -222,6 +222,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             _buffer = _csvReader.CurrentRecord;
 
+            var datasetAttributes = new List<KeyValuePair<string, Item>>();
+
+            foreach (var attr in DataStructure.Attributes.Where(x => x.AttachmentLevel == AttributeAttachmentLevel.DataSet && _csvHeaders.ContainsKey(x.Id)))
+            {
+                datasetAttributes.Add(new KeyValuePair<string, Item>(attr.Id, new Item(_csvHeaders[attr.Id], attr.Representation?.TextFormat == null)));
+            }
+
+            _datasetAttributes = BuildKey(datasetAttributes);
+
             return _readNextObservation = !IsNewSeriesKey();
         }
 
