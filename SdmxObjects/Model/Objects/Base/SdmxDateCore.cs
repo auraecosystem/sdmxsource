@@ -59,7 +59,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The _duration.
         /// </summary>
         private TimeDuration _duration;
-        
+
+        private DateTime _periodEndDate;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
@@ -276,5 +278,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             var dateTime = this.Date;
             return sdmxDate != null && ((dateTime.Ticks / 10000) > (sdmxDate.Date.Ticks / 10000));
         }
+
+        /// <summary>
+        /// Returns date + duration - 1 second
+        /// </summary>
+        public DateTime PeriodEndDate =>
+            this.Date
+                .AddYears(Duration.Years)
+                .AddMonths(Duration.Months)
+                .AddDays(Duration.Days)
+                .AddHours(Duration.Hours)
+                .AddMinutes(Duration.Minutes)
+                .AddSeconds(Duration.Seconds - 1);
     }
 }

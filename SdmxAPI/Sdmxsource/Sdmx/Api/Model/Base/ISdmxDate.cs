@@ -74,5 +74,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         ///     The <see cref="bool" /> .
         /// </returns>
         bool IsLater(ISdmxDate date);
+
+        /// <summary>
+        /// Returns date + duration - 1 second
+        /// </summary>
+        DateTime PeriodEndDate { get; }
     }
 }
