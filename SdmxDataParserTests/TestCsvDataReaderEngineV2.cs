@@ -50,6 +50,7 @@ namespace SdmxDataParserTests
         [TestCase("tests/v21/CsvV2.xml", "tests/Data/CsvV2_only_metadata_without_subfielddelimeter.csv", 0, 1, 1, 2)]
         [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attributes_all_dims.csv", 4, 7, 21, 105)]
         [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_attribute_no_missing_dim.csv", 1, 2, 2, 2)]
+        [TestCase("tests/v21/DF_POP_COAST_TEST.xml", "tests/Data/CsvV2_group_attribute_missing_dim.csv", 4, 2, 2, 2)]
         public void TestCsvV2DataReaderCount(string dsdFile, string dataFile, int expectedDimensions, int expectedSeries, int expectedObservations, int expectedAttributes)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -80,6 +81,7 @@ namespace SdmxDataParserTests
 
                                 observationCount++;
                                 attributeCount += dataReaderEngine.CurrentObservation.Attributes.Count(x => !string.IsNullOrEmpty(x.Code));
+                                //dataReaderEngine.CurrentKey.Attributes
                             }
                         }
                     }
@@ -139,6 +141,26 @@ namespace SdmxDataParserTests
             Assert.AreEqual(6, replaceCount);
             Assert.AreEqual(4, deleteCount);
             Assert.AreEqual(6, mergeCount);
+        }
+
+        [Test]
+        public void TestCsvV2DataReaderMultipleDatasetAttributeValues()
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            retrievalManager.SaveStructures(GetSdmxObjects("tests/v21/DF_POP_COAST_TEST.xml"));
+
+            using var sourceData = this._factory.GetReadableDataLocation(new FileInfo("tests/Data/CsvV2_multiple_dataset_attributes.csv"));
+            using var dataReaderEngine = new SdmxDataReaderFactory(new DataInformationManager(), null).GetDataReaderEngine(sourceData, retrievalManager);
+
+            dataReaderEngine.MoveNextDataset();
+            Assert.AreEqual("FIRST_COMMENT", dataReaderEngine.DatasetAttributes.First().Code);
+
+            dataReaderEngine.MoveNextKeyable();
+
+            dataReaderEngine.MoveNextObservation();
+            Assert.AreEqual("FIRST_COMMENT", dataReaderEngine.DatasetAttributes.First().Code);
+            dataReaderEngine.MoveNextObservation();
+            Assert.AreEqual("SECOND_COMMENT", dataReaderEngine.DatasetAttributes.First().Code);
         }
 
         /// <summary>
