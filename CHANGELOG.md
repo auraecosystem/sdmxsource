@@ -1,5 +1,28 @@
 # Changelog
 
+## sdmxsource.net v8.12.1 (2022-08-15)
+
+### Details v8.12.1
+
+1. Improve support for `isMultiLingual` in SDMX 2.1 DSD
+1. SDMX CSV v2.0.0 enhancements
+   1. Read dataset attributes and actions per row
+   1. Changes in DataReaderEngine to support action per observations.
+1. Support for Merge Action
+1. Correct time range constraint from allowed constraint in data query
+
+### Tickets v8.12.1
+
+The following new features added:
+
+- SDMXRI-1939: Extend CsvDataReaderEngineV2 to read dataset attributes on every row (OECD,PULL_REQUEST)
+- SDMXRI-1934: Add new Merge Action, add CurrentAction to dataReaderEngine (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-1938: Allowedtimecontraint timerange wrongly applied to a data query
+- SDMXRI-1835: Wrong behaviour of 'isMultiLingual' property
+
 ## sdmxsource.net v8.12.0 (2022-07-08)
 
 ### Details v8.12.0
