@@ -9,7 +9,7 @@
    1. Read dataset attributes and actions per row
    1. Changes in DataReaderEngine to support action per observations.
 1. Support for Merge Action
-1. Correct time range constraint from allowed constraint in data query
+1. Correct time range constraint in data query
 
 ### Tickets v8.12.1
 
