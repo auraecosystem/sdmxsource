@@ -57,11 +57,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
 
         /// <summary>
-        ///     The _data query detail.
-        /// </summary>
-        private DataQueryDetail _dataQueryDetail;
-
-        /// <summary>
         ///     The _data query selection groups.
         /// </summary>
         private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
@@ -463,18 +458,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 return new HashSet<IDataProvider>(this._dataProviders);
             }
         }
-
-        /// <summary>
-        ///     Gets the data query detail.
-        /// </summary>
-        public virtual DataQueryDetail DataQueryDetail
-        {
-            get
-            {
-                return this._dataQueryDetail;
-            }
-        }
-
         /// <summary>
         ///     Gets the last updated date.
         /// </summary>
@@ -912,34 +895,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dt1">First dateTime.</param>
         /// <param name="dt2">Second dateTime.</param>
         private static DateTime? Min(DateTime? dt1, DateTime? dt2) => dt2 == null || dt1 < dt2 ? dt1 : dt2;
-
-        /// <summary>
-        /// Sets the dataQueryDetail along with the default values for Attributes and Measures
-        /// </summary>
-        private void SetDataQueryDetail(DataQueryDetail dataQueryDetail)
-        {
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-
-            if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full))
-            {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
-            }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.DataOnly))
-            {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
-            }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.SeriesKeysOnly))
-            {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
-            }
-            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.NoData))
-            {
-                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
-                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
-            }
-        }
     }
 }

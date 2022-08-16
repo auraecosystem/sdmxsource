@@ -63,6 +63,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private int? _lastNObs;
 
         /// <summary>
+        ///     The _data query detail.
+        /// </summary>
+        private DataQueryDetail _dataQueryDetail;
+
+        /// <summary>
         ///     Gets or sets the dataflow.
         /// </summary>
         /// <value>
@@ -207,6 +212,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this.ValidateQueryComponents();
             this.ValidateDimensionAtObservation();
+        }
+
+        /// <summary>
+        ///     Gets the data query detail.
+        /// </summary>
+        public virtual DataQueryDetail DataQueryDetail
+        {
+            get
+            {
+                return this._dataQueryDetail;
+            }
+        }
+
+
+        /// <summary>
+        /// Sets the dataQueryDetail along with the default values for Attributes and Measures
+        /// </summary>
+        protected void SetDataQueryDetail(DataQueryDetail dataQueryDetail)
+        {
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+
+            if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.DataOnly))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.All);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.SeriesKeysOnly))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.None);
+            }
+            else if (this._dataQueryDetail == DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.NoData))
+            {
+                this.Measures = Measures.GetFromEnum(MeasuresEnumType.None);
+                this.Attributes = Attributes.GetFromEnum(AttributesEnumType.Dsd);
+            }
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQueryImpl.cs" company="EUROSTAT">
 //   Date Created : 2013-06-04
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -97,11 +97,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         ///     The _provision agreement
         /// </summary>
         private readonly IProvisionAgreementObject _provisionAgreement;
-
-        /// <summary>
-        ///     The _query detail
-        /// </summary>
-        private readonly DataQueryDetail _queryDetail;
 
         /// <summary>
         ///     Initializes static members of the <see cref="ComplexDataQueryImpl" /> class.
@@ -214,14 +209,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             this._hasExplicitMeasures = hasExplicitMeasures;
 
-            if (queryDetail != null)
-            {
-                this._queryDetail = queryDetail;
-            }
-            else
-            {
-                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            }
+            SetDataQueryDetail(queryDetail);
 
             if (complexDataQuerySelectionGroup != null)
             {
@@ -332,15 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             this._hasExplicitMeasures = hasExplicitMeasures;
 
-            if (queryDetail != null)
-            {
-                this._queryDetail = queryDetail;
-            }
-            else
-            {
-                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            }
-
+            SetDataQueryDetail(queryDetail);
             if (complexDataQuerySelectionGroup != null)
             {
                 foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup)
@@ -457,14 +437,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
             this._hasExplicitMeasures = hasExplicitMeasures;
 
-            if (queryDetail != null)
-            {
-                this._queryDetail = queryDetail;
-            }
-            else
-            {
-                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            }
+            SetDataQueryDetail(queryDetail);
 
             if (complexDataQuerySelectionGroup != null)
             {
@@ -592,15 +565,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             }
 
             this._hasExplicitMeasures = hasExplicitMeasures;
-            if (queryDetail != null)
-            {
-                this._queryDetail = queryDetail;
-            }
-            else
-            {
-                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            }
-
+            SetDataQueryDetail(queryDetail);
             if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
             {
                 ISdmxDate sdmxDateFrom = null;
@@ -724,15 +689,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             }
 
             this._hasExplicitMeasures = hasExplicitMeasures;
-            if (queryDetail != null)
-            {
-                this._queryDetail = queryDetail;
-            }
-            else
-            {
-                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            }
-
+            SetDataQueryDetail(queryDetail);
             if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
             {
                 ISdmxDate sdmxDateFrom = null;
@@ -770,20 +727,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             get
             {
                 return new HashSet<IDataProvider>(this._dataProviders);
-            }
-        }
-
-        /// <summary>
-        ///     Gets the detail of the query.  The detail specifies whether to return just the series keys, just the data or
-        ///     everything.
-        ///     <p />
-        ///     Defaults to FULL (everything)
-        /// </summary>
-        public DataQueryDetail DataQueryDetail
-        {
-            get
-            {
-                return this._queryDetail;
             }
         }
 
