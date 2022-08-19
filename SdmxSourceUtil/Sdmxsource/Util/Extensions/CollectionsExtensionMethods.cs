@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Util.Extensions
         /// <param name="dict">The dictionary</param>
         /// <param name="key">the key</param>
         /// <param name="value">The value</param>
-        public static void Put<T,V>(this Dictionary<T,V> dict, T key, V value)
+        public static void Put<T,V>(this IDictionary<T,V> dict, T key, V value)
         {
             if (dict.ContainsKey(key))
             {

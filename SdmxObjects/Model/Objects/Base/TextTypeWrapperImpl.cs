@@ -392,6 +392,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Override to print locale and value
+        /// </summary>
+        /// <returns></returns>
+        public override string ToString()
+        {
+            return _locale + " : " + _valueren;
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////

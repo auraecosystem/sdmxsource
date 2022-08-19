@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             _log.Debug("Building IStructureSetObject from 2.1 SDMX");
             try
             {
-                if (ObjectUtil.ValidCollection(structureSet.RelatedStructure))
+                if (structureSet.RelatedStructure != null)
                 {
                     this._relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructure, this);
                 }

@@ -56,6 +56,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ISet<ICrossReference> CrossReferences { get; }
 
         /// <summary>
+        ///     Gets a set of all cross references that are made by this sdmxObject, or by any composite sdmxObject of this sdmxObject
+        /// </summary>
+        IList<ICrossReference> AllCrossReferences { get; }
+
+        /// <summary>
         ///     Gets the parent that this SdmxObject belongs to
         ///     <p />
         ///     If this is a Maintainable Object, then there will be no parent to return, so will return a value of null

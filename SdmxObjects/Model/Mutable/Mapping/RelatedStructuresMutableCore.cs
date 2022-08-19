@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this._hierCodelistRef);
+                return this._hierCodelistRef;
             }
         }
 
@@ -145,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this._metadataStructureRef);
+                return this._metadataStructureRef;
             }
         }
 
@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this._orgSchemeRef);
+                return this._orgSchemeRef;
             }
         }
 
