@@ -49,5 +49,36 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
             throw new SdmxException("could not find child structure type for structure type " + itemSchemeStructureType);
         }
+
+
+
+        /// <summary>
+        /// Utils to check the Item Scheme
+        /// </summary>
+        public static bool IsItemScheme(SdmxStructureEnumType structureType)
+        {
+            switch (structureType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                case SdmxStructureEnumType.Code:
+                case SdmxStructureEnumType.CategoryScheme:
+                case SdmxStructureEnumType.Category:
+                case SdmxStructureEnumType.ConceptScheme:
+                case SdmxStructureEnumType.Concept:
+                case SdmxStructureEnumType.DataProvider:
+                case SdmxStructureEnumType.DataProviderScheme:
+                case SdmxStructureEnumType.DataConsumer:
+                case SdmxStructureEnumType.DataConsumerScheme:
+                case SdmxStructureEnumType.Agency:
+                case SdmxStructureEnumType.AgencyScheme:
+                case SdmxStructureEnumType.OrganisationUnit:
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+
     }
 }
