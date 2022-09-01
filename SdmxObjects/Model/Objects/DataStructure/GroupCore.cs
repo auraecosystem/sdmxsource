@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IGroup)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this._dimensionRef, that.DimensionRefs))
+                if (!ObjectUtil.EquivalentCollection(this._dimensionRef, that.DimensionRefs, true))
                 {
                     return false;
                 }
