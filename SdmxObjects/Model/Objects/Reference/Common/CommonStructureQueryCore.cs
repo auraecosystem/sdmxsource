@@ -109,97 +109,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         #region constructors
 
-        // TODO: Delete these constructors. Use builders instead. Either the internal Builder class, or implementations of ICommonStructureQueryBuilder
-        /// <summary>
-        /// Build programmatically for internal requests e.g. Data Query requesting a dataflow
-        /// </summary>
-        /// <param name="structureQuery">the structure reference</param>
-        /// <param name="requestedDetail">requested detail level</param>
-        /// <param name="referencedDetail"></param>
-        /// <param name="references"></param>
-        /// <param name="itemFilter"></param>
-        public CommonStructureQueryCore(IStructureReference structureQuery, ComplexStructureQueryDetail requestedDetail,
-            ComplexMaintainableQueryDetail referencedDetail, StructureReferenceDetail references, IList<IComplexIdentifiableReferenceObject> itemFilter)
-        {
-            this._requestSource = CommonStructureQueryType.Other;
-            this._requestedDetail = requestedDetail;
-            this._referencedDetail = referencedDetail;
-            this._childReferences = itemFilter;
-            this._specificReferences = new List<SdmxStructureType>();
-            this._references = references;
-            this._requestedFormat = null;
-
-
-            if (structureQuery.HasVersion())
-            {
-                this._versionRequests = structureQuery.Version.Split(',').Select(s => new VersionRequestCore(s)).ToList<IVersionRequest>();
-            }
-            else
-            {
-                this._versionRequests = new List<IVersionRequest>
-                {
-                    new VersionRequestCore(structureQuery.Version)
-                };
-            }
-            if (structureQuery.HasMaintainableId())
-            {
-                this._maintainableIds = structureQuery.MaintainableId.Split(',');
-            }
-            else
-            {
-                this._maintainableIds = new List<string>();
-            }
-            if (structureQuery.HasAgencyId())
-            {
-                this._agencyIds = structureQuery.AgencyId.Split(',');
-            }
-            else
-            {
-                this._agencyIds = new List<string>();
-            }
-            this._maintainableTarget = structureQuery.MaintainableStructureEnumType;
-            this._hasSpecificAgencyId = structureQuery.HasAgencyId() && !structureQuery.AgencyId.Equals("*");
-            this._hasSpecificMaintainableId = structureQuery.HasMaintainableId() && !structureQuery.MaintainableId.Equals("*");
-            this._complexMaintainableId = null;
-            this._complexAgencyId = null;
-            this._itemCascade = CascadeSelection.False;
-            this._annotationReference = null;
-        }
-
-        /// <summary>
-        /// Create a new instance of the class from an <see cref="IComplexStructureQuery"/>.
-        /// </summary>
-        /// <param name="structureQuery">The <see cref="IComplexStructureQuery"/>.</param>
-        /// <param name="requestedFormat">The request format.</param>
-        public CommonStructureQueryCore(IComplexStructureQuery structureQuery, StructureOutputFormat requestedFormat)
-        {
-            this._maintainableTarget = structureQuery.StructureReference.ReferencedStructureType.MaintainableStructureType;
-            this._annotationReference = structureQuery.StructureReference.AnnotationReference;
-
-            this._requestedFormat = requestedFormat;
-            this._requestSource = CommonStructureQueryType.SOAP;
-            this._childReferences = structureQuery.StructureReference.ChildReference;
-            this._complexAgencyId = structureQuery.StructureReference.AgencyId;
-            this._complexMaintainableId = structureQuery.StructureReference.Id;
-            this._hasSpecificAgencyId = !(_complexAgencyId == null || _complexAgencyId.SearchParameter == null || _complexAgencyId.SearchParameter.Equals("*"));
-            this._hasSpecificMaintainableId = !(_complexMaintainableId == null || _complexMaintainableId.SearchParameter == null || _complexMaintainableId.SearchParameter.Equals("*"));
-            this._versionRequests = new List<IVersionRequest>
-            {
-                new VersionRequestCore(structureQuery.StructureReference.VersionReference)
-            };
-            this._maintainableIds = new List<string>();
-            this._agencyIds = new List<string>();
-
-            this._requestedDetail = structureQuery.StructureQueryMetadata.StructureQueryDetail;
-            this._itemCascade =
-                structureQuery.StructureQueryMetadata.StructureQueryDetail.EnumType == ComplexStructureQueryDetailEnumType.CascadedMatchedItems
-                ? CascadeSelection.True
-                : CascadeSelection.False;
-            this._referencedDetail = structureQuery.StructureQueryMetadata.ReferencesQueryDetail;
-            this._references = structureQuery.StructureQueryMetadata.StructureReferenceDetail;
-            this._specificReferences = structureQuery.StructureQueryMetadata.ReferenceSpecificStructures;
-        }
-
         private CommonStructureQueryCore(Builder builder)
         {
             this._hasSpecificMaintainableId = builder._hasSpecificMaintainableId;
@@ -266,6 +175,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             public static Builder NewQuery(CommonStructureQueryType requestSource, StructureOutputFormat requestedFormat)
             {
                 return new Builder(requestSource, requestedFormat);
+            }
+
+            /// <summary>
+            /// Start building a new structure query.
+            /// </summary>
+            /// <param name="requestSource">i.e. REST or SOAP</param>
+            /// <param name="requestedFormat">i.e. json or xml.</param>
+            /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
+            public static Builder NewQuery(CommonStructureQueryType requestSource, StructureOutputFormatEnumType requestedFormat)
+            {
+                return new Builder(requestSource, StructureOutputFormat.GetFromEnum(requestedFormat));
             }
 
             /// <summary>
@@ -447,6 +367,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
                     throw new ArgumentException("empty list not allowed");
                 }
                 this._specificReferences = specificReferences;
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the specific references structure types, using the enum type
+            /// </summary>
+            /// <param name="specificReferences"></param>
+            /// <returns></returns>
+            /// <exception cref="ArgumentNullException"></exception>
+            /// <exception cref="ArgumentException"></exception>
+            public Builder SetSpecificReferences(params SdmxStructureEnumType[] specificReferences)
+            {
+                if (specificReferences == null)
+                {
+                    throw new ArgumentNullException(nameof(specificReferences));
+                }
+                if (!specificReferences.Any())
+                {
+                    throw new ArgumentException("empty list not allowed");
+                }
+                this._specificReferences = specificReferences.Select(r => SdmxStructureType.GetFromEnum(r)).ToList();
                 return this;
             }
 
