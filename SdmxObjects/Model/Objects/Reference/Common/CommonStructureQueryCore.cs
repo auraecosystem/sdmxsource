@@ -33,6 +33,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// Contains all properties needed for a structure query.
@@ -109,6 +113,67 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         #region constructors
 
+
+        // TODO: Delete these constructors. Use builders instead. Either the internal Builder class, or implementations of ICommonStructureQueryBuilder
+        /// <summary>
+        /// Build from REST call
+        /// </summary>
+        /// <param name="restStructureQuery">the structure reference</param>
+        public CommonStructureQueryCore(IRestStructureQuery restStructureQuery)
+        {
+            IStructureReference structureQuery = restStructureQuery.StructureReference;
+            this._requestSource = CommonStructureQueryType.REST;
+            this._requestedDetail = restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForRequestedArtefacts();
+            this._referencedDetail = restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForReferencedArtefacts();
+            if (ObjectUtil.ValidCollection(restStructureQuery.SpecificItems)) 
+            {
+                SdmxStructureType itemType = SdmxStructureTypeUtils.GetItemStructureType(restStructureQuery.StructureType);
+                this._childReferences = restStructureQuery.SpecificItems.Select(x => ComplexIdentifiableReferenceCore.CreateForRest(x, itemType)).ToList();
+            }
+            this._specificReferences = new List<SdmxStructureType>();
+            this._references = restStructureQuery.StructureQueryMetadata.StructureReferenceDetail;
+            this._requestedFormat = null;
+            if (restStructureQuery.StructureQueryMetadata.SpecificStructureReference != null) 
+            {
+                this._specificReferences = new [] {restStructureQuery.StructureQueryMetadata.SpecificStructureReference};
+            }
+            
+
+            if (structureQuery.HasVersion())
+            {
+                this._versionRequests = structureQuery.Version.Split(',').Select(s => new VersionRequestCore(s)).ToList<IVersionRequest>();
+            }
+            else
+            {
+                this._versionRequests = new List<IVersionRequest>
+                {
+                    new VersionRequestCore(structureQuery.Version)
+                };
+            }
+            if (structureQuery.HasMaintainableId())
+            {
+                this._maintainableIds = structureQuery.MaintainableId.Split(',');
+            }
+            else
+            {
+                this._maintainableIds = new List<string>();
+            }
+            if (structureQuery.HasAgencyId())
+            {
+                this._agencyIds = structureQuery.AgencyId.Split(',');
+            }
+            else
+            {
+                this._agencyIds = new List<string>();
+            }
+            this._maintainableTarget = structureQuery.MaintainableStructureEnumType;
+            this._hasSpecificAgencyId = structureQuery.HasAgencyId() && !structureQuery.AgencyId.Equals("*");
+            this._hasSpecificMaintainableId = structureQuery.HasMaintainableId() && !structureQuery.MaintainableId.Equals("*");
+            this._complexMaintainableId = null;
+            this._complexAgencyId = null;
+            this._itemCascade = CascadeSelection.False;
+            this._annotationReference = null;
+        }
         private CommonStructureQueryCore(Builder builder)
         {
             this._hasSpecificMaintainableId = builder._hasSpecificMaintainableId;

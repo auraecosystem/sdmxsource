@@ -39,6 +39,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
     /// </summary>
     public class VersionRequestCore : IVersionRequest
     {
+        private static readonly string _latestStable = "+";
+        private static readonly string _latestUnStable = "+";
         /// <summary>
         /// No idea why this should be public.
         /// </summary>
@@ -51,6 +53,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         private readonly IVersionWildcard _wildcard;
         private readonly Dictionary<VersionPosition, int?> _versionParticles = new Dictionary<VersionPosition, int?>();
         private readonly string _versionString;
+
+        private static readonly IVersionRequest _latestInstance = new VersionRequestCore("~");
+        private static readonly IVersionRequest _latestStableInstance = new VersionRequestCore("+");
+        private static readonly IVersionRequest _allInstance = new VersionRequestCore("*");
 
         #region Constructors
 
@@ -142,6 +148,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         }
 
         #endregion
+
+        public static IList<IVersionRequest> FromOldApi(string version, bool returnLatest, bool returnStable) 
+        {
+            if (!string.IsNullOrEmpty(version)) 
+            {
+                if (returnLatest) 
+                {
+                    var latestChar = returnStable ? _latestStable : _latestUnStable;
+                    return version.Split(',').Select(v => new VersionRequestCore(v + latestChar)).ToArray();
+                }
+                
+                return version.Split(',').Select(v => new VersionRequestCore(v)).ToArray();
+            }
+            else if (returnLatest) {
+                if (returnStable)
+                {
+                    return new [] { _latestStableInstance};
+                }
+
+                return new [] { _latestInstance};
+            }
+
+            return new [] {_allInstance};
+        }
 
         #region private methods
 
@@ -260,12 +290,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         #region Other public methods & properties
 
         /// <summary>
-        /// don't know what this is for
+        /// Get start of requested validity period; if requested else <c>null</c>
         /// </summary>
         public ITimeRange ValidFrom => _validFrom;
 
         /// <summary>
-        /// don't know what this is for
+        /// Get end of requested validity period; if requested else <c>null</c>
         /// </summary>
         public ITimeRange ValidTo => _validTo;
 
