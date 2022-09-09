@@ -254,6 +254,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
 
             /// <summary>
+            /// Start building a new structure query for use in retrieving artefacts.
+            /// </summary>
+            /// <param name="reference">The structure reference</param>
+            /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
+            public static Builder NewQuery(IStructureReference reference) 
+            {
+                if (reference == null)
+                {
+                    throw new ArgumentNullException(nameof(reference));
+                }
+
+                // TODO We don't always have a Structure format, there are business cases without a structure format.
+                var builder = new Builder(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument));
+                builder.SetMaintainableTarget(reference.MaintainableStructureEnumType.EnumType);
+                if (reference.HasAgencyId()) 
+                {
+                    builder.SetAgencyIds(reference.AgencyId.Split(','));
+                }
+                if (reference.HasMaintainableId()) 
+                {
+                    builder.SetMaintainableIds(reference.MaintainableId.Split(','));
+                }
+                if (reference.HasVersion()) 
+                {
+                    builder.SetVersionRequests(reference.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
+                }
+
+                return builder;
+            }
+
+            /// <summary>
             /// Sets the <see cref="IComplexTextReference"/> for the agency Id
             /// </summary>
             /// <param name="complexAgencyId"></param>
@@ -527,16 +558,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             /// <returns>The structure query.</returns>
             public ICommonStructureQuery Build()
             {
-                if (this._requestSource == CommonStructureQueryType.REST)
+                // has specific must be calculated always regardless of the common structure query type
+                if (this._requestSource != CommonStructureQueryType.SOAP)
                 {
                     this._hasSpecificAgencyId = !(!_agencyIds.Any() || _agencyIds[0].Equals("*"));
                     this._hasSpecificMaintainableId = !(!_maintainableIds.Any() || _maintainableIds[0].Equals("*"));
                 }
-                else if (this._requestSource == CommonStructureQueryType.SOAP)
+                else
                 {
                     this._hasSpecificAgencyId = !(_complexAgencyId == null || _complexAgencyId.SearchParameter == null || _complexAgencyId.SearchParameter.Equals("*"));
                     this._hasSpecificMaintainableId = !(_complexMaintainableId == null || _complexMaintainableId.SearchParameter == null || _complexMaintainableId.SearchParameter.Equals("*"));
                 }
+
+                // apply defaults based on the standard
+                if (this._referencedDetail == null) 
+                {
+                    this._referencedDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
+                }
+
+                if (this._requestedDetail == null) 
+                {
+                    this._requestedDetail = ComplexStructureQueryDetail.GetFromEnum(ComplexStructureQueryDetailEnumType.Full);
+                }
+
+                if (this._references == null)
+                {
+                    this._references = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
+                }
+
 
                 ICommonStructureQuery commonStructureQuery = new CommonStructureQueryCore(this);
 

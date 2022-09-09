@@ -421,6 +421,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     dataFlowVersion = dataflowRefType.version;
                 }
+                else 
+                {
+                    // default version in SOAP 2.1 is 1.0, not latest
+                    dataFlowVersion = "1.0";
+                }
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(dataFlowAgency, dataFlowId, dataFlowVersion);
                 dataFlow = structureRetrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
