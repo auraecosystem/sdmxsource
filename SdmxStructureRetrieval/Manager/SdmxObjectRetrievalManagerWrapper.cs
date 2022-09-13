@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             {
                 builder.SetAgencyIds(maintainableReference.AgencyId.Split(','));
             }
-            if (maintainableReference.HasAgencyId()) 
+            if (maintainableReference.HasMaintainableId()) 
             {
                 builder.SetMaintainableIds(maintainableReference.MaintainableId.Split(','));
             }
@@ -125,7 +125,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             SdmxStructureType structureType = structureReference.MaintainableStructureEnumType;
             CommonStructureQueryCore.Builder builder = CommonBuilder(structureReference, false, structureType, false);
 
-            StructureReferenceDetail refDetail;
             switch (resolveCrossReferences)
             {
                 case ResolveCrossReferences.DoNotResolve:
