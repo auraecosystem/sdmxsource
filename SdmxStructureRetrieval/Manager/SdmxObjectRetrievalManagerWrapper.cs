@@ -32,7 +32,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Query;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Sdmx;
+using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
@@ -44,6 +48,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     {
         private readonly ICommonSdmxObjectRetrievalManager _decorated;
 
+        /// <summary>
+        /// Initializes a new instance of the class
+        /// </summary>
+        /// <param name="decorated">The actual retrieval manager for retrieving the artefacts.</param>
+        /// <exception cref="ArgumentNullException"></exception>
         public SdmxObjectRetrievalManagerWrapper(ICommonSdmxObjectRetrievalManager decorated)
         {
             if (decorated is null)
@@ -53,7 +62,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             _decorated = decorated;
         }
-        
+
+        #region interface implementation
+
         /// <inheritdoc/>
         public override ISet<T> GetMaintainableObjects<T>(
             IMaintainableRefObject maintainableReference, 
@@ -74,22 +85,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return new HashSet<T>(maintainable.GetMaintainables(type).Cast<T>());
         }
 
-        private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
-        {
-            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument));
-            builder.SetMaintainableTarget(type);
-            if (maintainableReference.HasAgencyId()) 
-            {
-                builder.SetAgencyIds(maintainableReference.AgencyId.Split(','));
-            }
-            if (maintainableReference.HasAgencyId()) 
-            {
-                builder.SetMaintainableIds(maintainableReference.MaintainableId.Split(','));
-            }
-
-            builder.SetVersionRequests(VersionRequestCore.FromOldApi(maintainableReference.Version, returnLatest, returnStable).ToArray());
-            return builder;
-        }
         /// <inheritdoc/>
         public override ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, IObjectQueryMetadata metadata) 
         {
@@ -125,7 +120,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             SdmxStructureType structureType = structureReference.MaintainableStructureEnumType;
             CommonStructureQueryCore.Builder builder = CommonBuilder(structureReference, false, structureType, false);
 
-            StructureReferenceDetail refDetail;
             switch (resolveCrossReferences)
             {
                 case ResolveCrossReferences.DoNotResolve:
@@ -155,8 +149,74 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 throw new ArgumentNullException(nameof(restquery));
             }
 
-            var query = new CommonStructureQueryCore(restquery);
+            var query = BuildCommonStructureQuery(restquery);
             return _decorated.GetMaintainables(query);
         }
+
+        #endregion
+
+        #region query builders
+
+        // The ISdmxObjectRetrievalManager interface is still used externally, so need to keep converters to ICommonStructureQuery
+
+        private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
+        {
+            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument));
+            builder.SetMaintainableTarget(type);
+            if (maintainableReference.HasAgencyId())
+            {
+                builder.SetAgencyIds(maintainableReference.AgencyId.Split(','));
+            }
+            if (maintainableReference.HasAgencyId())
+            {
+                builder.SetMaintainableIds(maintainableReference.MaintainableId.Split(','));
+            }
+
+            builder.SetVersionRequests(VersionRequestCore.FromOldApi(maintainableReference.Version, returnLatest, returnStable).ToArray());
+            return builder;
+        }
+
+        private ICommonStructureQuery BuildCommonStructureQuery(IRestStructureQuery restStructureQuery)
+        {
+            IStructureReference structureReference = restStructureQuery.StructureReference;
+
+            var builder = CommonStructureQueryCore.Builder
+                .NewQuery(CommonStructureQueryType.REST, null)
+                .SetRequestedDetail(restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForRequestedArtefacts())
+                .SetReferencedDetail(restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForReferencedArtefacts())
+                .SetReferences(restStructureQuery.StructureQueryMetadata.StructureReferenceDetail)
+                .SetMaintainableTarget(structureReference.MaintainableStructureEnumType)
+                .SetItemCascade(CascadeSelection.False);
+            
+            if (ObjectUtil.ValidCollection(restStructureQuery.SpecificItems))
+            {
+                SdmxStructureType itemType = SdmxStructureTypeUtils.GetItemStructureType(restStructureQuery.StructureType);
+                builder.SetChildReferences(restStructureQuery.SpecificItems.Select(x => ComplexIdentifiableReferenceCore.CreateForRest(x, itemType)).ToArray());
+            }
+            if (restStructureQuery.StructureQueryMetadata.SpecificStructureReference != null)
+            {
+                builder.SetSpecificReferences(restStructureQuery.StructureQueryMetadata.SpecificStructureReference);
+            }
+            if (structureReference.HasVersion())
+            {
+                builder.SetVersionRequests(structureReference.Version.Split(',').Select(s => new VersionRequestCore(s)).ToArray<IVersionRequest>());
+            }
+            else
+            {
+                builder.SetVersionRequests(new VersionRequestCore(structureReference.Version));
+            }
+            if (structureReference.HasMaintainableId())
+            {
+                builder.SetMaintainableIds(structureReference.MaintainableId.Split(','));
+            }
+            if (structureReference.HasAgencyId())
+            {
+                builder.SetAgencyIds(structureReference.AgencyId.Split(','));
+            }
+
+            return builder.Build();
+        }
+
+        #endregion
     }
 }

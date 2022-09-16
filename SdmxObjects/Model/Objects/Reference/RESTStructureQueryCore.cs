@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     ///     The rest structure query core.
     /// </summary>
     [Serializable]
+    [Obsolete("use RestV1CommonStructureQueryBuilder")]
     public class RESTStructureQueryCore : IRestStructureQuery
     {
         /// <summary>
