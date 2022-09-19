@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
     using System.Collections.ObjectModel;
     using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
@@ -113,67 +114,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         #region constructors
 
-
-        // TODO: Delete these constructors. Use builders instead. Either the internal Builder class, or implementations of ICommonStructureQueryBuilder
-        /// <summary>
-        /// Build from REST call
-        /// </summary>
-        /// <param name="restStructureQuery">the structure reference</param>
-        public CommonStructureQueryCore(IRestStructureQuery restStructureQuery)
-        {
-            IStructureReference structureQuery = restStructureQuery.StructureReference;
-            this._requestSource = CommonStructureQueryType.REST;
-            this._requestedDetail = restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForRequestedArtefacts();
-            this._referencedDetail = restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForReferencedArtefacts();
-            if (ObjectUtil.ValidCollection(restStructureQuery.SpecificItems)) 
-            {
-                SdmxStructureType itemType = SdmxStructureTypeUtils.GetItemStructureType(restStructureQuery.StructureType);
-                this._childReferences = restStructureQuery.SpecificItems.Select(x => ComplexIdentifiableReferenceCore.CreateForRest(x, itemType)).ToList();
-            }
-            this._specificReferences = new List<SdmxStructureType>();
-            this._references = restStructureQuery.StructureQueryMetadata.StructureReferenceDetail;
-            this._requestedFormat = null;
-            if (restStructureQuery.StructureQueryMetadata.SpecificStructureReference != null) 
-            {
-                this._specificReferences = new [] {restStructureQuery.StructureQueryMetadata.SpecificStructureReference};
-            }
-            
-
-            if (structureQuery.HasVersion())
-            {
-                this._versionRequests = structureQuery.Version.Split(',').Select(s => new VersionRequestCore(s)).ToList<IVersionRequest>();
-            }
-            else
-            {
-                this._versionRequests = new List<IVersionRequest>
-                {
-                    new VersionRequestCore(structureQuery.Version)
-                };
-            }
-            if (structureQuery.HasMaintainableId())
-            {
-                this._maintainableIds = structureQuery.MaintainableId.Split(',');
-            }
-            else
-            {
-                this._maintainableIds = new List<string>();
-            }
-            if (structureQuery.HasAgencyId())
-            {
-                this._agencyIds = structureQuery.AgencyId.Split(',');
-            }
-            else
-            {
-                this._agencyIds = new List<string>();
-            }
-            this._maintainableTarget = structureQuery.MaintainableStructureEnumType;
-            this._hasSpecificAgencyId = structureQuery.HasAgencyId() && !structureQuery.AgencyId.Equals("*");
-            this._hasSpecificMaintainableId = structureQuery.HasMaintainableId() && !structureQuery.MaintainableId.Equals("*");
-            this._complexMaintainableId = null;
-            this._complexAgencyId = null;
-            this._itemCascade = CascadeSelection.False;
-            this._annotationReference = null;
-        }
         private CommonStructureQueryCore(Builder builder)
         {
             this._hasSpecificMaintainableId = builder._hasSpecificMaintainableId;
@@ -222,11 +162,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
             private Builder(CommonStructureQueryType requestSource, StructureOutputFormat requestedFormat)
             {
-                if (requestedFormat == null)
-                {
-                    throw new ArgumentNullException(nameof(requestedFormat));
-                }
-
                 this._requestSource = requestSource;
                 this._requestedFormat = requestedFormat;
             }
@@ -254,34 +189,63 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             }
 
             /// <summary>
-            /// Start building a new structure query for use in retrieving artefacts.
+            /// Sets the common identification info for a structure, using a <see cref="IStructureReference"/>.
+            /// i.e.: structure type, id, agency, version
             /// </summary>
             /// <param name="reference">The structure reference</param>
             /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
-            public static Builder NewQuery(IStructureReference reference) 
+            public Builder SetStructureIdentification(IStructureReference reference)
             {
                 if (reference == null)
                 {
                     throw new ArgumentNullException(nameof(reference));
                 }
 
-                // TODO We don't always have a Structure format, there are business cases without a structure format.
-                var builder = new Builder(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument));
-                builder.SetMaintainableTarget(reference.MaintainableStructureEnumType.EnumType);
-                if (reference.HasAgencyId()) 
+                this.SetMaintainableTarget(reference.MaintainableStructureEnumType.EnumType);
+                if (reference.HasAgencyId())
                 {
-                    builder.SetAgencyIds(reference.AgencyId.Split(','));
+                    this.SetAgencyIds(reference.AgencyId.Split(','));
                 }
-                if (reference.HasMaintainableId()) 
+                if (reference.HasMaintainableId())
                 {
-                    builder.SetMaintainableIds(reference.MaintainableId.Split(','));
+                    this.SetMaintainableIds(reference.MaintainableId.Split(','));
                 }
-                if (reference.HasVersion()) 
+                if (reference.HasVersion())
                 {
-                    builder.SetVersionRequests(reference.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
+                    this.SetVersionRequests(reference.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
                 }
 
-                return builder;
+                return this;
+            }
+
+            /// <summary>
+            /// Sets the common identification info for a structure from a <see cref="IMaintainableMutableObject"/>.
+            /// i.e.: structure type, id, agency, version
+            /// </summary>
+            /// <param name="mutableObject">The structure mutableObject</param>
+            /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
+            public Builder SetStructureIdentification(IMaintainableMutableObject mutableObject)
+            {
+                if (mutableObject == null)
+                {
+                    throw new ArgumentNullException(nameof(mutableObject));
+                }
+
+                this.SetMaintainableTarget(mutableObject.StructureType);
+                if (ObjectUtil.ValidString(mutableObject.AgencyId))
+                {
+                    this.SetAgencyIds(mutableObject.AgencyId.Split(','));
+                }
+                if (ObjectUtil.ValidString(mutableObject.Id))
+                {
+                    this.SetMaintainableIds(mutableObject.Id.Split(','));
+                }
+                if (ObjectUtil.ValidString(mutableObject.Version))
+                {
+                    this.SetVersionRequests(mutableObject.Version.Split(',').Select(v => new VersionRequestCore(v)).ToArray());
+                }
+
+                return this;
             }
 
             /// <summary>
@@ -559,16 +523,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             public ICommonStructureQuery Build()
             {
                 // has specific must be calculated always regardless of the common structure query type
-                if (this._requestSource != CommonStructureQueryType.SOAP)
-                {
-                    this._hasSpecificAgencyId = !(!_agencyIds.Any() || _agencyIds[0].Equals("*"));
-                    this._hasSpecificMaintainableId = !(!_maintainableIds.Any() || _maintainableIds[0].Equals("*"));
-                }
-                else
-                {
-                    this._hasSpecificAgencyId = !(_complexAgencyId == null || _complexAgencyId.SearchParameter == null || _complexAgencyId.SearchParameter.Equals("*"));
-                    this._hasSpecificMaintainableId = !(_complexMaintainableId == null || _complexMaintainableId.SearchParameter == null || _complexMaintainableId.SearchParameter.Equals("*"));
-                }
+                // regardless also of whether it is built using complex or plain objects.
+                this._hasSpecificAgencyId = 
+                    !(!_agencyIds.Any() || _agencyIds[0].Equals("*")) ||
+                    !(_complexAgencyId == null || _complexAgencyId.SearchParameter == null || _complexAgencyId.SearchParameter.Equals("*"));
+                this._hasSpecificMaintainableId = 
+                    !(!_maintainableIds.Any() || _maintainableIds[0].Equals("*")) ||
+                    !(_complexMaintainableId == null || _complexMaintainableId.SearchParameter == null || _complexMaintainableId.SearchParameter.Equals("*"));
 
                 // apply defaults based on the standard
                 if (this._referencedDetail == null) 

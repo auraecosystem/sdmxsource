@@ -44,6 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     ///     The rest structure query core.
     /// </summary>
     [Serializable]
+    [Obsolete("use RestV2CommonStructureQueryBuilder")]
     public class RESTStructureQueryCoreV2 : RESTStructureQueryCore
     {
         private ISet<IStructureReference> _structureReferences = new HashSet<IStructureReference>();

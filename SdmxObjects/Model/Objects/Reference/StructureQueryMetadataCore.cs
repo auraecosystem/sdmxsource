@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// <summary>
     ///     StructureQueryMetadataCore class
     /// </summary>
+    [Obsolete("use RestV{n}CommonStructureQueryBuilder")]
     public class StructureQueryMetadataCore : IStructureQueryMetadata
     {
         /// <summary>

@@ -51,6 +51,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     /// Wraps a <see cref="ISdmxMutableObjectRetrievalManager"/>
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.BaseSdmxObjectRetrievalManager" />
+    [Obsolete("Since msdb 7.0; replaced with SdmxObjectRetrievalManagerWrapper")]
     public class MutableWrapperSdmxObjectRetrievalManager : BaseSdmxObjectRetrievalManager
     {
         /// <summary>
