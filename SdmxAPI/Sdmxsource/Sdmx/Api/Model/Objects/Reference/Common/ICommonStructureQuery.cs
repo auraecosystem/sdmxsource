@@ -36,13 +36,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common
     public interface ICommonStructureQuery
     {
         /// <summary>
-        /// The requested structure format
-        /// </summary>
-        // TODO common structure query: this is part of the headers. Maybe it should be with the other header parts.
-        // Currently the output format is not taken from this property, so it can be removed. 
-        StructureOutputFormat StructureOutputFormat { get; }
-
-        /// <summary>
         /// Gets the source of the query, REST, SOAP etc
         /// </summary>
         CommonStructureQueryType QueryType { get; }

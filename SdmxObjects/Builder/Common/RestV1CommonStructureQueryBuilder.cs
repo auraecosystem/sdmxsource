@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <inheritdoc/>
         public ICommonStructureQuery BuildCommonStructureQuery(RestStructureQueryParams queryParams)
         {
-            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.REST, queryParams.StructureOutputFormat);
+            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.REST);
 
             FillFromRestStructureQuery(queryParams, builder);
 
