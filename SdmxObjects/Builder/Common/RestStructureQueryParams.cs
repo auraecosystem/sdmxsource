@@ -38,6 +38,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
     public class RestStructureQueryParams : ICommonStructureQueryParams
     {
         /// <summary>
+        /// The requested format for the results
+        /// </summary>
+        // TODO - common structure query - this can be deleted; see ICommonStructureQuery
+        public StructureOutputFormat StructureOutputFormat { get; private set; }
+
+        /// <summary>
         /// The type of requested structures, e.g. Codelist
         /// </summary>
         public string StructureType { get; private set; }
@@ -70,6 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <summary>
         /// Initializes a new <see cref="RestStructureQueryParams"/>.
         /// </summary>
+        /// <param name="structureOutputFormat"></param>
         /// <param name="structureType"></param>
         /// <param name="agencyId"></param>
         /// <param name="resourceId"></param>
@@ -77,6 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
         /// <param name="specificItemIds"></param>
         /// <param name="queryParameters"></param>
         public RestStructureQueryParams(
+            StructureOutputFormat structureOutputFormat,
             string structureType, string agencyId, string resourceId, string version, string specificItemIds,
             IDictionary<string, string> queryParameters)
         {
@@ -97,6 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
                 throw new ArgumentNullException(nameof(version));
             }
 
+            StructureOutputFormat = structureOutputFormat;
             StructureType = structureType;
             AgencyId = agencyId;
             ResourceId = resourceId;

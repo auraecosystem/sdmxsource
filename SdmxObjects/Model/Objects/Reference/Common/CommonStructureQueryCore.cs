@@ -57,12 +57,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
         private readonly IList<string> _agencyIds;
         private readonly IList<SdmxStructureType> _specificReferences;
         private readonly StructureReferenceDetail _references;
+        private readonly StructureOutputFormat _requestedFormat;
         private readonly CommonStructureQueryType _requestSource;
         private readonly SdmxStructureType _maintainableTarget;
         private readonly bool _hasSpecificAgencyId;
         private readonly CascadeSelection _itemCascade;
 
         #region Interface implementation
+
+        /// <inheritdoc/>
+        public StructureOutputFormat StructureOutputFormat => this._requestedFormat;
 
         /// <inheritdoc/>
         public CommonStructureQueryType QueryType => this._requestSource;
@@ -124,6 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             this._agencyIds = builder._agencyIds;
             this._specificReferences = builder._specificReferences;
             this._references = builder._references;
+            this._requestedFormat = builder._requestedFormat;
             this._requestSource = builder._requestSource;
             this._maintainableTarget = builder._maintainableTarget;
             this._hasSpecificAgencyId = builder._hasSpecificAgencyId;
@@ -149,24 +154,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
             internal IList<string> _agencyIds = new List<string>();
             internal IList<SdmxStructureType> _specificReferences = new List<SdmxStructureType>();
             internal StructureReferenceDetail _references;
+            internal StructureOutputFormat _requestedFormat;
             internal CommonStructureQueryType _requestSource;
             internal SdmxStructureType _maintainableTarget;
             internal bool _hasSpecificAgencyId;
             internal CascadeSelection _itemCascade = CascadeSelection.False;
 
-            private Builder(CommonStructureQueryType requestSource)
+            private Builder(CommonStructureQueryType requestSource, StructureOutputFormat requestedFormat)
             {
                 this._requestSource = requestSource;
+                this._requestedFormat = requestedFormat;
             }
 
             /// <summary>
             /// Start building a new structure query.
             /// </summary>
             /// <param name="requestSource">i.e. REST or SOAP</param>
+            /// <param name="requestedFormat">i.e. json or xml.</param>
             /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
-            public static Builder NewQuery(CommonStructureQueryType requestSource)
+            public static Builder NewQuery(CommonStructureQueryType requestSource, StructureOutputFormat requestedFormat)
             {
-                return new Builder(requestSource);
+                return new Builder(requestSource, requestedFormat);
+            }
+
+            /// <summary>
+            /// Start building a new structure query.
+            /// </summary>
+            /// <param name="requestSource">i.e. REST or SOAP</param>
+            /// <param name="requestedFormat">i.e. json or xml.</param>
+            /// <returns>A new instance of the <see cref="Builder"/> class.</returns>
+            public static Builder NewQuery(CommonStructureQueryType requestSource, StructureOutputFormatEnumType requestedFormat)
+            {
+                return new Builder(requestSource, StructureOutputFormat.GetFromEnum(requestedFormat));
             }
 
             /// <summary>

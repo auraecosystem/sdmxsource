@@ -46,14 +46,17 @@ namespace SdmxQueryBuilderTests
             string version = "~";
             string detail = "full";
             string references = "none";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV3StructureDocument);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, null,
                 detail, references);
 
             // Then
             Assert.AreEqual(CommonStructureQueryType.REST, commonStructureQuery.QueryType);
+            Assert.AreEqual(StructureOutputFormatEnumType.SdmxV3StructureDocument, commonStructureQuery.StructureOutputFormat.EnumType);
             Assert.IsFalse(commonStructureQuery.HasSpecificAgencyId);
             Assert.AreEqual("*", commonStructureQuery.AgencyIds[0]);
             Assert.IsFalse(commonStructureQuery.HasSpecificMaintainableId);
@@ -74,9 +77,11 @@ namespace SdmxQueryBuilderTests
             string childRefs = "TEST";
             string detail = null;
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -106,9 +111,11 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, wildcard, childRefs,
                 detail, references);
 
@@ -129,9 +136,11 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -173,9 +182,11 @@ namespace SdmxQueryBuilderTests
             string version = "~";
             string childRefs = null;
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -202,9 +213,11 @@ namespace SdmxQueryBuilderTests
             string version = "~";
             string childRefs = null;
             string detail = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -224,9 +237,11 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "codelist";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -246,9 +261,11 @@ namespace SdmxQueryBuilderTests
             string childRefs = "CHR1,CHR2";
             string detail = null;
             string references = "none";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             ICommonStructureQuery commonStructureQuery = CreateCommonStructureQuery(
+                structureOutputFormat,
                 structure, agencyID, resourceID, version, childRefs,
                 detail, references);
 
@@ -272,6 +289,7 @@ namespace SdmxQueryBuilderTests
         }
 
         private static ICommonStructureQuery CreateCommonStructureQuery(
+            StructureOutputFormat structureOutputFormat,
             string structure, string agencyID, string resourceID, string version, string childRefs,
             string detail, string references)
         {
@@ -286,7 +304,7 @@ namespace SdmxQueryBuilderTests
             }
 
             ICommonStructureQueryBuilder<RestStructureQueryParams> commonStructureQueryBuilder = new RestV2CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParameters);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParameters);
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
             return commonStructureQuery;

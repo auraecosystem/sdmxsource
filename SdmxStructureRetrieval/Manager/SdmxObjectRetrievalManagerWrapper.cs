@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         private CommonStructureQueryCore.Builder CommonBuilder(IMaintainableRefObject maintainableReference, bool returnLatest, SdmxStructureType type, bool returnStable = false)
         {
-            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other);
+            var builder = CommonStructureQueryCore.Builder.NewQuery(CommonStructureQueryType.Other, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument));
             builder.SetMaintainableTarget(type);
             if (maintainableReference.HasAgencyId())
             {
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             IStructureReference structureReference = restStructureQuery.StructureReference;
 
             var builder = CommonStructureQueryCore.Builder
-                .NewQuery(CommonStructureQueryType.REST)
+                .NewQuery(CommonStructureQueryType.REST, null)
                 .SetRequestedDetail(restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForRequestedArtefacts())
                 .SetReferencedDetail(restStructureQuery.StructureQueryMetadata.StructureQueryDetail.GetDetailForReferencedArtefacts())
                 .SetReferences(restStructureQuery.StructureQueryMetadata.StructureReferenceDetail)

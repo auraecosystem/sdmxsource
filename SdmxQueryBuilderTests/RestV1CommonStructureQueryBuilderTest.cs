@@ -45,17 +45,19 @@ namespace SdmxQueryBuilderTests
             string version = "latest";
             string detail = "full";
             string references = "none";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV3StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, null, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat,structure, agencyID, resourceID, version, null, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
             // Then
             Assert.AreEqual(CommonStructureQueryType.REST, commonStructureQuery.QueryType);
+            Assert.AreEqual(StructureOutputFormatEnumType.SdmxV3StructureDocument, commonStructureQuery.StructureOutputFormat.EnumType);
             Assert.IsFalse(commonStructureQuery.HasSpecificAgencyId);
             Assert.AreEqual("*", commonStructureQuery.AgencyIds[0]);
             Assert.IsFalse(commonStructureQuery.HasSpecificMaintainableId);
@@ -76,12 +78,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = "TEST";
             string detail = null;
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -109,12 +112,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = "allstubs";
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -134,12 +138,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = "referencestubs";
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -159,12 +164,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = "referencepartial";
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -184,12 +190,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = "allcompletestubs";
             string references = null;
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -209,12 +216,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "parents";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -234,12 +242,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "parentsandsiblings";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -259,12 +268,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "children";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -284,12 +294,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "descendants";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -309,12 +320,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "all";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
@@ -334,12 +346,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = null;
             string detail = null;
             string references = "codelist";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             var commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
             // Then
@@ -358,12 +371,13 @@ namespace SdmxQueryBuilderTests
             string childRefs = "CHR1+CHR2";
             string detail = null;
             string references = "none";
+            StructureOutputFormat structureOutputFormat = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.Json);
 
             // When
             var queryParams = CreateQueryParameters(detail, references);
 
             ICommonStructureQueryBuilder<RestStructureQueryParams> commonStructureQueryBuilder = new RestV1CommonStructureQueryBuilder();
-            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structure, agencyID, resourceID, version, childRefs, queryParams);
+            RestStructureQueryParams restStructureQueryParams = new RestStructureQueryParams(structureOutputFormat, structure, agencyID, resourceID, version, childRefs, queryParams);
 
             ICommonStructureQuery commonStructureQuery = commonStructureQueryBuilder.BuildCommonStructureQuery(restStructureQueryParams);
 
