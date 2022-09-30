@@ -1,5 +1,23 @@
 # Changelog
 
+## sdmxsource.net v9.0.0 (2022-09-30)
+
+### Details v9.0.0
+
+1. Simplify structure query related interfaces:
+   1. MutableSearchManagers are now marked obsolete
+      1. Replaced by the new `ICommonSdmxObjectRetrievalManager` and `ICommonSdmxObjectRetrievalManagerSoap20`
+   1. Old REST Structure query related classes are now marked obsolete
+      1. Replaced by the new `ICommonStructureQuery` and its builder `RestV{n}CommonStructureQueryBuilder`
+1. Improve deep equals
+
+### Tickets v9.0.0
+
+The following new features added:
+
+- SDMXRI-1839: SDMX 3.0.0 - MADB 7/MAWS migration - Retrieve/Persist SDMX artefacts (Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1840: SDMX 3.0.0 - MADB 7/MAWS migration Retrieve/Persist Entities (Package_1_SDMX3.0,SDMX3.0)
+
 ## sdmxsource.net v8.12.1 (2022-08-15)
 
 ### Details v8.12.1
