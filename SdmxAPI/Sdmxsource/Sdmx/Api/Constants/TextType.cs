@@ -347,7 +347,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .BigInteger, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -356,7 +357,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Integer, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -365,7 +367,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Long, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -374,7 +377,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Short, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -383,7 +387,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Decimal, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -392,7 +397,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Float, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -401,7 +407,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Double, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            // NUM
@@ -708,6 +715,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private readonly bool _isValidTimeDimensionTextType;
 
         /// <summary>
+        ///     The _is numeric text type.
+        /// </summary>
+        private readonly bool _isNumericTextType;
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="TextType" /> class.
         /// </summary>
         /// <param name="enumType">
@@ -716,10 +728,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="isValidTimeDimensionTextType">
         ///     The is valid time dimension text type.
         /// </param>
-        private TextType(TextEnumType enumType, bool isValidTimeDimensionTextType)
+        /// <param name="isNumericTextType">
+        ///     The is numeric text type.
+        /// </param>
+        private TextType(TextEnumType enumType, bool isValidTimeDimensionTextType, bool isNumericTextType = false)
             : base(enumType)
         {
             this._isValidTimeDimensionTextType = isValidTimeDimensionTextType;
+            this._isNumericTextType = isNumericTextType;
         }
 
         /// <summary>
@@ -741,6 +757,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 return this._isValidTimeDimensionTextType;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether is numeric text type.
+        /// </summary>
+        public bool IsNumericTextType
+        {
+            get
+            {
+                return this._isNumericTextType;
             }
         }
 

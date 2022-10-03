@@ -1,10 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     using Api.Constants;
@@ -143,12 +143,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (!this.Read())
                 return false;
 
-            if (this._csvReader.CurrentRecord.Any(x => x.Contains(IdLabelSeparator)))
+            var record = this._csvReader.Context.Parser.Record;
+
+            if (record != null && record.Any(x => x.Contains(IdLabelSeparator)))
             {
                 _containsIdsAndLabels = true;
             }
 
-            this._csvHeaders = this.ReadHeaders(this._csvReader.CurrentRecord);
+            this._csvHeaders = this.ReadHeaders(this._csvReader.Context.Parser.Record);
 
             // read 1-st data row to obtain dataflow ID
             if (!this.Read())
@@ -169,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             do
             {
-                this._buffer = this._csvReader.CurrentRecord;
+                this._buffer = this._csvReader.Context.Parser.Record;
 
                 if (this.IsNewSeriesKey())
                 {
@@ -194,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (this._readNextObservation && !this.Read())
                 return false;
 
-            this._buffer = this._csvReader.CurrentRecord;
+            this._buffer = this._csvReader.Context.Parser.Record;
 
             return this._readNextObservation = !this.IsNewSeriesKey();
         }
@@ -213,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentDsd(currentDsd);
 
-            this._buffer = this._csvReader.CurrentRecord;
+            this._buffer = this._csvReader.Context.Parser.Record;
             this._dimensions = new List<KeyValuePair<string, Item>>();
             this._obsAttributes = new List<KeyValuePair<string, Item>>();
             var datasetAttribues = new List<KeyValuePair<string, Item>>();
@@ -276,13 +278,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 this._csvReader = new CsvReader(
                     new StreamReader(this.DataLocation.InputStream), 
-                    new CsvConfiguration()
+                    new CsvConfiguration(CultureInfo.InvariantCulture)
                     {
                         Delimiter = marker.Substring(8), 
                         HasHeaderRecord = false
                     });
             }
-            catch (CsvConfigurationException ex)
+            catch (ConfigurationException ex)
             {
                 throw new SdmxSemmanticException(ExceptionCode.SdmxCsvInvalidDelimiter, ex);
             }

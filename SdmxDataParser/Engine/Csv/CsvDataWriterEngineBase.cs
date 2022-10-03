@@ -1,8 +1,7 @@
-using System;
-using System.Collections.Generic;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
+    using System;
+    using System.Collections.Generic;
     using System.IO;
     using Api.Constants;
     using Api.Engine;
@@ -38,7 +37,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected bool datasetStarted = false;
         protected bool flushObsRequired = false;
-        protected int obsevationValueIndex = -1;
         private bool _isClosed;
 
         protected string[] datasetBuffer;
@@ -62,10 +60,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._csvOptions = options;
             this._translator = translator;
 
-            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration()
+            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration(translator.SelectedLanguage)
             {
-                Encoding = options.Encoding,
-                Delimiter = new string(new[] { options.Delimiter }),
+                Encoding = options.Encoding
             });
         }
 
@@ -315,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected string NormalizeTimeFormat(Column column, string dateStr)
         {
-            return column == null || !column.IsTime || string.IsNullOrEmpty(dateStr) || !_csvOptions.UseNormalizedTime
+            return column == null || !column.IsTimeDimension || string.IsNullOrEmpty(dateStr) || !_csvOptions.UseNormalizedTime
                 ? dateStr
                 : DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, false), TimeFormatEnumType.Date);
         }
@@ -326,8 +323,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected string GetValue(string value, Column column)
         {
+            if (column.IsNumericTextType && decimal.TryParse(value, out var decimalValue))
+            {
+                value = decimalValue.ToString(_translator.SelectedLanguage);
+            }
+
             if (!this._csvOptions.UseLabels || column.IsMeta)
+            {
                 return value;
+            }
 
             return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
         }
@@ -370,14 +374,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             private ICodelistSuperObject _codelist;
             private string _id;
             public int Index { get; }
-            public bool IsTime { get; }
+            public bool IsTimeDimension { get; }
             public bool IsMeta { get; set; }
+            public bool IsNumericTextType { get; set; }
 
-            public Column(string id, int index, bool isTime = false)
+            public Column(string id, int index, bool isTimeDimension, bool isNumericTextType)
             {
                 this._id = id;
                 this.Index = index;
-                this.IsTime = isTime;
+                this.IsTimeDimension = isTimeDimension;
+                this.IsNumericTextType = isNumericTextType;
             }
 
             public string GetCodeLabel(IDataStructureSuperObject currentDsdSuperObject, ITranslator translator, string value)

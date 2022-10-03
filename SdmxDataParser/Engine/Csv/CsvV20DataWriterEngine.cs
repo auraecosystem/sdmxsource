@@ -1,24 +1,23 @@
-using System;
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.DataParser.Model;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
+    using System;
+    using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using Api.Constants.InterfaceConstant;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using SdmxObjects.Model.Data;
     using Translator;
     using Util.Objects;
-    using Api.Constants.InterfaceConstant;
-    using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     /// This class is responsible for writing SDMX-Csv v2.0 data messages.
@@ -221,7 +220,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             //Primary Measure
             if (this._requestedComponentIds.Any(c => c.Equals(VALUE_COLUMN_ID, StringComparison.CurrentCultureIgnoreCase)))
             {
-                this.currentObsBuffer[this.obsevationValueIndex] = obsValue;
+                var measureColumn = this.columnMap[VALUE_COLUMN_ID];
+
+                if (measureColumn.IsNumericTextType && decimal.TryParse(obsValue, out var decimalValue))
+                {
+                    obsValue = decimalValue.ToString(_translator.SelectedLanguage);
+                }
+
+                this.currentObsBuffer[measureColumn.Index] = obsValue;
             }
 
             GenerateGroupBuffer(obsConceptValue);
@@ -314,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 {
                     if (this._requestedComponentIds.Any(r => r.Equals(dim.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
-                        this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension);
+                        this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                         this.csvWriter.WriteField(this.GetColumn(dim.Id, dim));
                     }
                 }
@@ -325,8 +331,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 if (this._requestedComponentIds.Any(r => r.Equals(dataStructure.PrimaryMeasure.Id, StringComparison.CurrentCultureIgnoreCase)))
                 {
+                    this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                     this.csvWriter.WriteField(VALUE_COLUMN_ID);
-                    this.obsevationValueIndex = index++;
                 }
             }
 
@@ -339,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 {
                     if (this._requestedComponentIds.Any(r => r.Equals(attr.Id, StringComparison.CurrentCultureIgnoreCase)))
                     {
-                        this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++);
+                        this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
 
                         hasAttributes = true;
@@ -358,12 +364,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     if (this._requestedComponentIds.Any(r => r.Equals(hierarchicalId, StringComparison.CurrentCultureIgnoreCase)))
                     {
                         // In case measure or attribute is written
-                        if (this.obsevationValueIndex != -1 || hasAttributes)
+                        if (this.columnMap.ContainsKey(VALUE_COLUMN_ID) || hasAttributes)
                         {
                             throw new SdmxNotImplementedException();
                         }
 
-                        this.columnMap[this.GetAttrId(hierarchicalId)] = new Column(hierarchicalId, index++)
+                        this.columnMap[this.GetAttrId(hierarchicalId)] = new Column(hierarchicalId, index++, false, metadataAttribute.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false)
                         {
                             IsMeta = true
                         };
