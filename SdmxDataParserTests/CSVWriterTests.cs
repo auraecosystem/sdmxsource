@@ -195,11 +195,11 @@ namespace SdmxDataParserTests
             {
                 if (i < 6)
                 { 
-                    Assert.True(lines[i].Contains("Testing compare contains with slash in it,PCI,0,3")); 
+                    Assert.True(lines[i].Contains("Testing compare contains with slash in it;PCI;0;3")); 
                 }
                 else
                 {
-                    Assert.True(lines[i].Contains("Testing compare contains with star in it,PC,1,2"));
+                    Assert.True(lines[i].Contains("Testing compare contains with star in it;PC;1;2"));
                 }
             }
         }

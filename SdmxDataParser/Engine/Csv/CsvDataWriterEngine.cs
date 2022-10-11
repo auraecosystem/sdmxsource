@@ -1,20 +1,19 @@
-using System;
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.DataParser.Model;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
+    using System;
+    using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
+    using Api.Constants.InterfaceConstant;
     using Api.Manager.Retrieval;
     using Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
+    using Org.Sdmxsource.Util;
     using SdmxObjects.Model.Data;
     using Translator;
     using Util.Objects;
-    using Org.Sdmxsource.Util;
-    using Api.Constants.InterfaceConstant;
-    using System.Linq;
 
     /// <summary>
     /// This class is responsible for writing SDMX-Csv data messages.
@@ -167,15 +166,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.CheckDatasetStarted();
             this.FlushRow();
 
-            Column column;
-
-            if (!this.columnMap.TryGetValue(this.GetDimId(observationConceptId), out column))
+            if (!this.columnMap.TryGetValue(this.GetDimId(observationConceptId), out var column))
+            {
                 throw new InvalidOperationException("Invalid Dimension: " + observationConceptId);
+            }
 
             this.currentPosition = DataPosition.Observation;
             this.currentObsBuffer = new string[this.currentObsBuffer.Length];
             this.currentObsBuffer[column.Index] = NormalizeTimeFormat(column, obsConceptValue);
-            this.currentObsBuffer[this.obsevationValueIndex] = obsValue;
+
+            var measureColumn = this.columnMap[VALUE_COLUMN_ID];
+            if (measureColumn.IsNumericTextType && decimal.TryParse(obsValue, out var decimalValue))
+            {
+                obsValue = decimalValue.ToString(_translator.SelectedLanguage);
+            }
+
+            this.currentObsBuffer[measureColumn.Index] = obsValue;
             GenerateGroupBuffer(obsConceptValue);
             this.flushObsRequired = true;
         }
@@ -241,18 +247,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             // Dimensions
             foreach (var dim in dataStructure.DimensionList.Dimensions)
             {
-                this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension);
+                this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                 this.csvWriter.WriteField(this.GetColumn(dim));
             }
 
             // VALUE
+            this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
             this.csvWriter.WriteField(VALUE_COLUMN_ID);
-            this.obsevationValueIndex = index++;
 
             // Attributes
             foreach (var attr in dataStructure.Attributes)
             {
-                this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++);
+                this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                 this.csvWriter.WriteField(this.GetColumn(attr));
             }
 
