@@ -2,6 +2,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
     using System.Text.RegularExpressions;
@@ -163,14 +164,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return false;
             }
 
-            if (_csvReader.CurrentRecord.Any(x => x.Contains(IdLabelSeparator)))
+            if (_csvReader.Context.Parser.Record != null)
             {
-                _containsIdsAndLabels = true;
+                if (_csvReader.Context.Parser.Record.Any(x => x.Contains(IdLabelSeparator)))
+                {
+                    _containsIdsAndLabels = true;
+
+                }
+
+                _containsActionColumn = _csvReader.Context.Parser.Record[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
+                _csvHeaders = ReadHeaders(_csvReader.Context.Parser.Record, _containsActionColumn);
             }
-
-            _containsActionColumn = _csvReader.CurrentRecord[2].Equals("ACTION", StringComparison.OrdinalIgnoreCase);
-
-            _csvHeaders = ReadHeaders(_csvReader.CurrentRecord, _containsActionColumn);
 
             // read 1-st data row to obtain dataflow ID
             if (!Read())
@@ -193,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             do
             {
-                _buffer = _csvReader.CurrentRecord;
+                _buffer = _csvReader.Context.Parser.Record;
 
                 if (IsNewSeriesKey())
                 {
@@ -220,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 return false;
             }
 
-            _buffer = _csvReader.CurrentRecord;
+            _buffer = _csvReader.Context.Parser.Record;
 
             var datasetAttributes = new List<KeyValuePair<string, Item>>();
 
@@ -248,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentDsd(currentDsd);
 
-            _buffer = _csvReader.CurrentRecord;
+            _buffer = _csvReader.Context.Parser.Record;
             _dimensions = new List<KeyValuePair<string, Item>>();
             _obsAttributes = new List<KeyValuePair<string, Item>>();
 
@@ -303,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
         {
             base.SetCurrentMsd(currentMsd);
 
-            _buffer = _csvReader.CurrentRecord;
+            _buffer = _csvReader.Context.Parser.Record;
             _metadataAttributes = new List<KeyValuePair<string, Item>>();
 
             foreach (var reportStructure in currentMsd.ReportStructures)
@@ -370,13 +374,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 _csvReader = new CsvReader(
                     new StreamReader(DataLocation.InputStream), 
-                    new CsvConfiguration()
+                    new CsvConfiguration(CultureInfo.InvariantCulture)
                     {
                         Delimiter = delimiter.ToString(), 
                         HasHeaderRecord = false
                     });
             }
-            catch (CsvConfigurationException ex)
+            catch (ConfigurationException ex)
             {
                 throw new SdmxSemmanticException(ExceptionCode.SdmxCsvInvalidDelimiter, ex);
             }
