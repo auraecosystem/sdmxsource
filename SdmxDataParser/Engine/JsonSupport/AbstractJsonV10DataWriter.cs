@@ -307,8 +307,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (isTime)
                 {
-                    var start =$"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime)}Z";
-                    var end = $"{DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime)}Z";
+                    var start = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, true), TimeFormatEnumType.DateTime);
+                    var end = DateUtil.FormatDate(DateUtil.FormatDate(currentCode, false), TimeFormatEnumType.DateTime);
                     this.JsonGenerator.WriteStringField("start", start);
                     this.JsonGenerator.WriteStringField("end", end);
                     this.JsonGenerator.WriteStringField("id", id);
