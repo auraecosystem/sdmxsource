@@ -1578,7 +1578,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         {
             _jsonGenerator.WriteObjectFieldStart(propertyName);
 
-            WriteDateProperty("period", date.Date);
+            WriteDateProperty("period", date.Date, false);
             _jsonGenerator.WriteBooleanField("isInclusive", isInclusive);
 
             _jsonGenerator.WriteEndObject();
@@ -1838,11 +1838,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 
                 if (textFormat.StartTime != null)
                 {
-                    WriteDateProperty("startTime", textFormat.StartTime.Date);
+                    WriteDateProperty("startTime", textFormat.StartTime.Date, false);
                 }
                 if (textFormat.EndTime != null)
                 {
-                    WriteDateProperty("endTime", textFormat.EndTime.Date);
+                    WriteDateProperty("endTime", textFormat.EndTime.Date, false);
                 }
 
                 if (textFormat.TimeInterval != null)
@@ -1861,12 +1861,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         /// <param name="propertyName"></param>
         /// <param name="dateTime"></param>
-        private void WriteDateProperty(string propertyName, DateTime? dateTime)
+        /// <param name="convertToUtc"></param>
+        private void WriteDateProperty(string propertyName, DateTime? dateTime, bool convertToUtc)
         {
             _jsonGenerator.WritePropertyName(propertyName);
             if (dateTime.HasValue)
             {
-                _jsonGenerator.WriteRawValue(Newtonsoft.Json.JsonConvert.ToString(dateTime.Value, Newtonsoft.Json.DateFormatHandling.IsoDateFormat, Newtonsoft.Json.DateTimeZoneHandling.Utc));
+                _jsonGenerator.WriteString(convertToUtc ? DateUtil.FormatDateUTC(dateTime.Value) : DateUtil.FormatDate(dateTime.Value, TimeFormatEnumType.DateTime));
             }
             else
             {
@@ -1907,7 +1908,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _jsonGenerator.WriteEndArray();
 
             _jsonGenerator.WriteStringField("id", headerType.ID);
-            WriteDateProperty("prepared", DateTime.Parse(headerType.Prepared.ToString()));
+            WriteDateProperty("prepared", DateTime.Parse(headerType.Prepared.ToString()), true);
             _jsonGenerator.WriteBooleanField("test", headerType.Test);
 
             WriteSender(new PartyCore(headerType.Sender));
