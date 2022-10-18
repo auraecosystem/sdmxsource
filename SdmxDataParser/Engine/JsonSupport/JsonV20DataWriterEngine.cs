@@ -447,7 +447,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._jsonGenerator.WriteObjectFieldStart("meta");
             this._jsonGenerator.WriteStringField("schema", SdmxConstants.DataJsonV20);
             this._jsonGenerator.WriteStringField("id", id);
-            this._jsonGenerator.WriteStringField("prepared", $"{DateUtil.FormatDate(prepared,TimeFormatEnumType.DateTime)}Z");
+            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
             this._jsonGenerator.WriteBooleanField("test", isTest);
             
             _jsonGenerator.WriteArrayFieldStart("contentLanguages");

@@ -20,11 +20,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public bool UseNormalizedTime { get; set; }
 
         /// <summary>
-        /// Csv column delimiter
-        /// </summary>
-        public char Delimiter { get; private set; }
-
-        /// <summary>
         /// Csv encoding
         /// </summary>
         public Encoding Encoding { get; private set; }
@@ -42,12 +37,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="delimiter"></param>
         /// <param name="encoding"></param>
         /// <param name="requestedComponentIds"></param>
-        public SdmxCsvOptions(char delimiter = ',', Encoding encoding = null, List<string> requestedComponentIds = null)
+        public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null)
         {
-            this.Delimiter = delimiter;
             this.Encoding = encoding ?? Encoding.UTF8;
             this.RequestedComponentIds = requestedComponentIds ?? new List<string>();
         }
