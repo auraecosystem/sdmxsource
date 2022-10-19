@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return "2.1";
                 case SdmxSchemaEnumType.VersionThree:
-                    return "3.0";
+                    return "3.0.0";
                 case SdmxSchemaEnumType.Edi:
                     return "SDMX-EDI";
                 case SdmxSchemaEnumType.Ecv:
