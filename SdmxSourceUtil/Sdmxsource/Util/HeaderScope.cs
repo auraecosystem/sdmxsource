@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Util
         /// <param name="requestAborted">Cancellation token</param>
         public HeaderScope(WebHeaderCollection headerCollection, bool writeUrn, CancellationToken requestAborted)
         {
-            var header = headerCollection[HttpRequestHeader.Range];
+            var header = headerCollection[HttpRequestHeader.Range] ?? headerCollection["X-Range"];
             if (header != null)
             {
                 _range.Value = ParseHeaderString(header);
