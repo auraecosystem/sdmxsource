@@ -987,7 +987,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataProviderScheme,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataProviderScheme,
-                        null,//TODO: add interface
+                        typeof(IMetadataProviderScheme),//TODO: add interface
                         "base",
                         "MetadataProviderscheme",
                         "Metadata Provider Scheme")
@@ -1037,7 +1037,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.HierarchyV30,
                         new SdmxStructureType(
                         SdmxStructureEnumType.HierarchyV30,
-                        null,//TODO: add interface
+                        typeof(IHierarchyV30),
                         "codelist",
                         "Hierarchy",
                         "Hierarchy")
@@ -1046,7 +1046,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.HierarchyAssociation,
                         new SdmxStructureType(
                         SdmxStructureEnumType.HierarchyAssociation,
-                        null,//TODO: add interface
+                        typeof(IHierarchyAssociation),//TODO: add interface
                         "codelist",
                         "HierarchyAssociation",
                         "Hierarchy Association")
@@ -1073,7 +1073,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.ValueList,
                         new SdmxStructureType(
                         SdmxStructureEnumType.ValueList,
-                        null,//TODO: add interface
+                        typeof(IValueList),//TODO: add interface
                         "codelist",
                         "ValueList",
                         "Value List")
@@ -1441,7 +1441,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataProvisionAgreement,
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataProvisionAgreement,
-                        null,//TODO: add interface
+                        typeof(IProvisionAgreementObject),//TODO: add interface
                         "registry",
                         "MetadataProvisionAgreement",
                         "Metadata Provision Agreement")
@@ -1468,7 +1468,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.DataConstraint,
                         new SdmxStructureType(
                             SdmxStructureEnumType.DataConstraint,
-                            null,//TODO: add interface
+                            typeof(IContentConstraintObject),//TODO: add interface
                             "registry",
                             "DataConstraint",
                             "Data Constraint")
@@ -1477,7 +1477,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MetadataConstraint,
                         new SdmxStructureType(
                             SdmxStructureEnumType.MetadataConstraint,
-                            null,//TODO: add interface
+                            typeof(IContentConstraintObject),//TODO: add interface
                             "registry",
                             "MetadataConstraint",
                             "Metadata Constraint")
@@ -1650,7 +1650,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.StructureMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.StructureMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "StructureMap",
                             "Structure Map")
@@ -1659,7 +1659,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.RepresentationMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.RepresentationMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "RepresentationMap",
                             "Representation Map")
@@ -1668,7 +1668,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.ConceptSchemeMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.ConceptSchemeMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "ConceptSchemeMap",
                             "ConceptScheme Map")
@@ -1677,7 +1677,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.CategorySchemeMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.CategorySchemeMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "CategorySchemeMap",
                             "CategoryScheme Map")
@@ -1686,7 +1686,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.OrganisationSchemeMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.OrganisationSchemeMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "OrganisationSchemeMap",
                             "OrganisationScheme Map")
@@ -1695,7 +1695,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.ReportingTaxonomyMapV30,
                         new SdmxStructureType(
                             SdmxStructureEnumType.ReportingTaxonomyMapV30,
-                            null,//TODO: add interface
+                            typeof(IStructureSetObject),//TODO: Temporary add interface
                             "structuremapping",
                             "ReportingTaxonomyMap",
                             "ReportingTaxonomy Map")

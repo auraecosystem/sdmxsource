@@ -111,7 +111,6 @@ namespace SdmxApiTests
         {
             return new object[]
             {
-                new object[] { SdmxStructureEnumType.HierarchyV30, false, null, null, 0 }, // V3 not implemented interface
                 new object[] { SdmxStructureEnumType.Annotation, false, null, null, 0 }, // plain type
                 new object[] { SdmxStructureEnumType.AgencyScheme, true, typeof(IAgencyScheme), 
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 0 }, // maintainable type
