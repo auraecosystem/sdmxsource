@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryV2Impl.cs" company="EUROSTAT">
 //   Date Created : 2021-09-09
 //   Copyright (c) 2012, 2021 by the European Union.
@@ -31,18 +31,22 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    
+    using Org.Sdmxsource.Util.Extensions;
+
     /// <summary>
     /// The data query implementation for SDMX REST 2.0
     /// </summary>
     public class DataQueryV2Impl : DataQueryImpl, IDataQueryV2
     {
         private readonly IRestDataQueryV2 _dataQuery;
+
         /// <summary>
         /// Initializes a new instance of the class <see cref="DataQueryV2Impl"/>.
         /// See base constructor
@@ -58,11 +62,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this._dataQuery = dataQuery;
         }
-            
+
+        /// <inheritdoc />
+        public IList<ComponentFilter> ComponentFilters => _dataQuery.ComponentFilters;
+
         /// <inheritdoc />
         public IDataQueryIterator StartIterator()
         {
             return new DataQueryIteratorCore(SetStructureReferences, this._dataQuery);
+        }
+
+        /// <summary>
+        /// Any dimension value omitted at the end of the Key is assumed as equivalent to a wildcard
+        /// </summary>
+        /// <param name="dimsFound"></param>
+        protected override void HandleQueryDimensionNotFound(int dimsFound)
+        {
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IDataQueryV2.cs" company="EUROSTAT">
 //   Date Created : 2021-09-07
 //   Copyright (c) 2012, 2021 by the European Union.
@@ -30,6 +30,7 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 {
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     
     /// <summary>
@@ -41,5 +42,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// Allows for the <see cref="IDataQuery"/> to build from multiple rest queries.
         /// </summary>
         IDataQueryIterator StartIterator();
+
+        /// <summary>
+        /// A collection of filters for the components
+        /// </summary>
+        IList<ComponentFilter> ComponentFilters { get; }
     }
 }
