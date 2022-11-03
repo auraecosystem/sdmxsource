@@ -1,5 +1,32 @@
 # Changelog
 
+## sdmxsource.net v9.0.0-alpha.2 (2022-11-03)
+
+### Details v9.0.0-alpha.2
+
+1. SDMX REST v2.0.0 (SDMX 3.0.0)
+   1. Support for query parameter `attributes`
+   1. Support for query parameters `c`
+   1. Plugin to output SDMX 3.0.0 XML in NSIWS
+1. SDMX 3.0.0 various fixes improvements, programming interfaces updates
+1. SDMX-CSV use culture info to determine the decimal separator
+1. SDMX-JSON didn't use the correct timezone
+
+### Tickets v9.0.0-alpha.2
+
+The following new features added:
+
+- SDMXRI-1788: SDMX REST 2.0.0 API  data support new query parameter attributes (SDMX3.0)
+- SDMXRI-1840: SDMX 3.0.0 - MADB 7/MAWS migration Retrieve/Persist Entities (Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1839: SDMX 3.0.0 - MADB 7/MAWS migration - Retrieve/Persist SDMX artefacts (Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1789: SDMX REST 2.0.0 API  data support new query parameter "c" (SDMX3.0)
+- SDMXRI-1784: SDMX REST 2.0.0 API  support SDMX 3.0.0 XML structure format (SDMX3.0)
+- SDMXRI-1970: Culture specific column and decimal separators in sdmx csv (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-1972: Incorrect timezone usage in SDMX-JSON
+
 ## sdmxsource.net v9.0.0 (2022-09-30)
 
 ### Details v9.0.0
