@@ -68,7 +68,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// None type.
         /// </summary>
-        None
+        None,
+
+        /// <summary>
+        /// Specific attribute ids 
+        /// </summary>
+        Specific
     }
 
     /// <summary>
@@ -89,7 +94,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {AttributesEnumType.Series, new Attributes(AttributesEnumType.Series, "series")},
                 {AttributesEnumType.Obs, new Attributes(AttributesEnumType.Obs, "obs")},
                 {AttributesEnumType.All, new Attributes(AttributesEnumType.All, "all")},
-                {AttributesEnumType.None, new Attributes(AttributesEnumType.None, "none")}
+                {AttributesEnumType.None, new Attributes(AttributesEnumType.None, "none")},
+                {AttributesEnumType.Specific, new Attributes(AttributesEnumType.Specific, "specific")}
             };
 
         /// <summary>
@@ -177,16 +183,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
             }
 
-            var sb = new StringBuilder();
-            string concat = string.Empty;
-
-            foreach (Attributes currentAttribute in Values)
-            {
-                sb.Append(concat + currentAttribute.RestParam);
-                concat = ", ";
-            }
-
-            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
+            // must assume it is specific values
+            return new Attributes(AttributesEnumType.Specific, value);
         }
     }
 }
