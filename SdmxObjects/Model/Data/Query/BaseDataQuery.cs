@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -66,6 +67,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     The _data query detail.
         /// </summary>
         private DataQueryDetail _dataQueryDetail;
+
+        /// <summary>
+        ///     The specific attributes requested (if any)
+        /// </summary>
+        private IList<string> _specificAttributes;
 
         /// <summary>
         ///     Gets or sets the dataflow.
@@ -176,6 +182,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     Defaults to DSD
         /// </summary>
         public Attributes Attributes { get; set; }
+
+        /// <summary>
+        ///  Gets the specific attribute ids requested (if any)
+        /// </summary>
+        public IList<string> SpecificAttributes
+        {
+            get
+            {
+                if (_specificAttributes == null)
+                {
+                    if (Attributes != AttributesEnumType.Specific)
+                    {
+                        _specificAttributes = new List<string>();
+                    }
+                    else
+                    {
+                        _specificAttributes = Attributes.RestParam.Split(',').ToList();
+                    }
+                }
+                return _specificAttributes;
+            }
+        }
 
         /// <summary>
         ///     Gets the measures of the query.
