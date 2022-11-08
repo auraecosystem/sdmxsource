@@ -433,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("{Header}");
             this._jsonGenerator.WriteObjectFieldStart("header");
             this._jsonGenerator.WriteStringField("id", id);
-            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDate(prepared, TimeFormatEnumType.DateTime));
+            this._jsonGenerator.WriteStringField("prepared", DateUtil.FormatDateUTC(prepared));
             this._jsonGenerator.WriteBooleanField("test", isTest);
 
             this.WriteSender();
