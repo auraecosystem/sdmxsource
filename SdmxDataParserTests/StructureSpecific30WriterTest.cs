@@ -37,6 +37,7 @@ namespace SdmxDataParserTests
         private string V30_DSD_SIMPLE = STRUCTURE_FILES_DIRECTORY + "Data Structure Definition/EXR.xml";
         private string V30_DSD_COMPLEX = STRUCTURE_FILES_DIRECTORY + "Data - Complex Data Attributes/ECB_EXR_CA_DSD.xml";
         private string V30_DSD_MULTIPLE_MEASURES = "tests/v30/datastructure-3.0.xml"; 
+        private static string V30_MULTI_MEASURE_COMPLEX = "tests/v30/test-sdmxv3.0.0-measures-array-ESTAT+STS+2.0-DF-DSD-full.xml";
         private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
 
         [Test]
@@ -447,5 +448,110 @@ namespace SdmxDataParserTests
 
             return periods;
         }
+      [Test]
+        public void MultipleMeasuresComplexTest()
+        {
+
+            // WRITE XML
+            String mode = "multMeasuresComplexr";
+            var dataFormat = new SdmxDataFormatCore(dataFormatType);
+            var structureObjects = GetSdmxObjects(V30_MULTI_MEASURE_COMPLEX);
+            var dataStructure = structureObjects.DataStructures.FirstOrDefault();
+            var dataflow = structureObjects.Dataflows.FirstOrDefault();
+            var datasetHeaderBean = new DatasetHeaderCore("SOME_DATASET_ID", DatasetAction.GetFromEnum(DatasetActionEnumType.Information), new DatasetStructureReferenceCore(dataStructure.AsReference)); var startTime = new DateTime(2005, 1, 1);
+
+
+            List<IComplexNodeValue> complexNodes1 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node1 = new ComplexNodeValue(typeof(string),"2.3", null);
+            ComplexNodeValue node11 = new ComplexNodeValue(typeof(string),"NaN", null);
+            complexNodes1.Add(node1);
+            complexNodes1.Add(node11);
+
+            List<IComplexNodeValue> complexNodes2 = new List<IComplexNodeValue>();
+
+            ComplexNodeValue node2 = new ComplexNodeValue(typeof(string),"30000", null);
+            ComplexNodeValue node22 = new ComplexNodeValue(typeof(string),"INF", null);
+            complexNodes2.Add(node2);
+            complexNodes2.Add(node22);
+
+            var obsKeyValue1 = new KeyValueImpl("MEASURE_1",complexNodes1);
+
+            var obsKeyValue2 = new KeyValueImpl("MEASURE_1",complexNodes2);
+
+            var obsConfValues = new List<IComplexNodeValue>();
+            obsConfValues.Add(new ComplexNodeValue(typeof(string),"N"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string),"C"));
+            obsConfValues.Add(new ComplexNodeValue(typeof(string),"R"));
+
+            var obsConfKeyValue = new KeyValueImpl("OBS_CONF", obsConfValues);
+
+            using (Stream writer = File.Create(mode))
+            using (IDataWriterEngine dataWriter = new DataWriterManager().GetDataWriterEngine(dataFormat, writer))
+            {
+
+                var header = GetHeader(dataStructure);
+                dataWriter.WriteHeader(header);
+                dataWriter.StartDataset(dataflow, dataStructure, datasetHeaderBean);
+
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "GR");
+                dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
+
+                dataWriter.WriteObservation("1999-M01");
+                dataWriter.WriteMeasureValue("MEASURE_2", "123.456");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue1);
+                dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
+
+                dataWriter.WriteObservation("2000-M03");
+                dataWriter.WriteMeasureValue("MEASURE_2", "13.456");
+                dataWriter.WriteComplexMeasureValue(obsKeyValue2);
+                dataWriter.WriteComplexAttributeValue(obsConfKeyValue);
+
+
+            }
+
+            // READ & VERIFY XML
+
+
+            using (var sourceData = _dataLocationFactory.GetReadableDataLocation(new FileInfo(mode)))
+            using (var reader = new DataReaderManager().GetDataReaderEngine(sourceData, structureObjects.DataStructures.FirstOrDefault(), null))
+            {
+                while (reader.MoveNextDataset())
+                {
+                    while (reader.MoveNextKeyable())
+                    {
+                        if (reader.KeyablePosition == 0)
+                        {
+                            var currentKey = reader.CurrentKey;
+                            if (currentKey.Series)
+                            {
+                                reader.MoveNextObservation();
+                                var currentObservation = reader.CurrentObservation;
+                                Assert.AreEqual(currentObservation.ObsTime, "1999-M01");
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE_2").Code, "123.456");
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE_1").ComplexNodeValues[0].Code, "2.3");
+                                Assert.AreEqual(currentObservation.GetMeasure("MEASURE_1").ComplexNodeValues[1].Code, "NaN");
+
+                                reader.MoveNextObservation();
+                                var currentObservation2 = reader.CurrentObservation;
+                                Assert.AreEqual(currentObservation2.ObsTime, "2000-M03");
+                                Assert.AreEqual(currentObservation2.GetMeasure("MEASURE_2").Code, "13.456");
+                                Assert.AreEqual(currentObservation2.GetMeasure("MEASURE_1").ComplexNodeValues[0].Code, "30000");
+                                Assert.AreEqual(currentObservation2.GetMeasure("MEASURE_1").ComplexNodeValues[1].Code, "INF");
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+
     } 
 }
