@@ -1,3 +1,5 @@
+using Org.Sdmxsource.Sdmx.Api.Constants;
+
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
@@ -26,12 +28,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     public class CsvV20DataWriterEngine : CsvDataWriterEngineBase
     {
         private IDataflowObject _currentDataflow;
+        private DatasetAction _currentAction;
+
         private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
         private IMetadataStructureDefinitionObject _currentMsdObject;
         private readonly string _structureColumnId;
         private const string STRUCTURE_ID_COLUMN_ID = "STRUCTURE_ID";
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
         private const string VALUE_COLUMN_ID = "OBS_VALUE";
+        private const string ACTION_COLUMN_ID = "ACTION";
+        
 
         private readonly List<string> _requestedComponentIds;
         private List<string> _metadataAttributes;
@@ -71,13 +77,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (dataflow == null)
                 throw new ArgumentNullException("dataflow");
 
-            _currentDataflow = dataflow;
-
             if (dataStructure == null)
                 throw new ArgumentNullException("dataStructure");
 
+            _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
+
             if (this.datasetStarted)
-                throw new InvalidOperationException("Dataset has been already started");
+            {
+                if(this._currentDataflow != dataflow)
+                    throw new InvalidOperationException("Dataset has been already started");
+
+                // The same dataflow, different action (updated-after case)
+                return;
+            }
+
+            _currentDataflow = dataflow;
 
             if (header != null && header.DataStructureReference != null)
             {
@@ -207,6 +221,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.currentObsBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.currentObsBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
+            this.currentObsBuffer[2] = _currentAction.ShortFormat;
 
             //Time Dimension
             if (this._requestedComponentIds.Any(c => c.Equals(observationConceptId, StringComparison.CurrentCultureIgnoreCase)))
@@ -311,6 +326,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             // STRUCTURE ID
             this.csvWriter.WriteField(STRUCTURE_ID_COLUMN_ID);
+            index++;
+
+            // ACTION
+            this.csvWriter.WriteField(ACTION_COLUMN_ID);
             index++;
 
             // Requested Dimensions
