@@ -74,6 +74,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private IList<string> _specificAttributes;
 
         /// <summary>
+        ///     The specific measures requested (if any)
+        /// </summary>
+        private IList<string> _specificMeasures;
+
+        /// <summary>
         ///     Gets or sets the dataflow.
         /// </summary>
         /// <value>
@@ -211,6 +216,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     Defaults to ALL
         /// </summary>
         public Measures Measures { get; set; }
+
+        /// <summary>
+        ///  Gets the specific measure ids requested (if any)
+        /// </summary>
+        public IList<string> SpecificMeasures
+        {
+            get
+            {
+                if (_specificMeasures == null)
+                {
+                    if (Measures != MeasuresEnumType.Specific)
+                    {
+                        _specificMeasures = new List<string>();
+                    }
+                    else
+                    {
+                        _specificMeasures = Measures.RestParam.Split(',').ToList();
+                    }
+                }
+                return _specificMeasures;
+            }
+        }
 
         /// <summary>
         ///     Gets a set of strings which represent the component ids that are being queried on

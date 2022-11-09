@@ -43,7 +43,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// None type.
         /// </summary>
-        None
+        None,
+
+        /// <summary>
+        /// Specific Measure ids 
+        /// </summary>
+        Specific
     }
 
     /// <summary>
@@ -59,7 +64,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             new Dictionary<MeasuresEnumType, Measures>
             {
                 {MeasuresEnumType.All, new Measures(MeasuresEnumType.All, "all")},
-                {MeasuresEnumType.None, new Measures(MeasuresEnumType.None, "none")}
+                {MeasuresEnumType.None, new Measures(MeasuresEnumType.None, "none")},
+                {MeasuresEnumType.Specific, new Measures(MeasuresEnumType.Specific, "specific")}
             };
 
         /// <summary>
@@ -145,18 +151,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     return currentMeasure;
                 }
-            }
+            }          
 
-            var sb = new StringBuilder();
-            string concat = string.Empty;
-
-            foreach (Measures currentMeasure in Values)
-            {
-                sb.Append(concat + currentMeasure.RestParam);
-                concat = ", ";
-            }
-
-            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
+            // assuming specific values
+            return new Measures(MeasuresEnumType.Specific, value);
         }
     }
 }
