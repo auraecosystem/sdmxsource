@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 else if (nodeType == XmlNodeType.EndElement)
                 {
                     nodeName = reader.LocalName;
-                    if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
+                    if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || ElementNameTable.DataSet.Is(nodeName))
                     {
                         this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
                     }

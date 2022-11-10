@@ -71,12 +71,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 RefBaseType newTargetRef = this.CreateItemRef(targetItemReference);
                 newTargetRef.id = eachMapBean.TargetId;
 
-                SdmxStructureType stype = this.MapStructureType();
-                if (stype != null)
-                {
-                    newSourceRef.@class = XmlobjectsEnumUtil.BuildV21(stype);
-                    newTargetRef.@class = XmlobjectsEnumUtil.BuildV21(stype);
-                }
+                // Comment out because it generates wrong class and is optional
+                // It generates class="ConceptScheme" but should be class="Concept"
+                //SdmxStructureType stype = this.MapStructureType();
+                //if (stype != null)
+                //{
+                //    newSourceRef.@class = XmlobjectsEnumUtil.BuildV21(stype);
+                //    newTargetRef.@class = XmlobjectsEnumUtil.BuildV21(stype);
+                //}
             }
         }
 
