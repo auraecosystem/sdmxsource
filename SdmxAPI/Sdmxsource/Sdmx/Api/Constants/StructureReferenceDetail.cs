@@ -76,7 +76,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The specific.
         /// </summary>
-        Specific
+        Specific,
+        /// <summary>
+        ///  Ancestors
+        /// </summary>
+        Ancestors
     }
 
     /// <summary>
@@ -145,6 +149,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         StructureReferenceDetailEnumType
                         .Specific, 
                         string.Empty)
+                    },
+                    {
+                        StructureReferenceDetailEnumType
+                        .Ancestors,
+                        new StructureReferenceDetail(
+                        StructureReferenceDetailEnumType
+                        .Ancestors,
+                        "ancestors")
                     }
                 };
 
