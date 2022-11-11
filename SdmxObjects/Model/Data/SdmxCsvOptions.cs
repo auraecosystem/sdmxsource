@@ -37,12 +37,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// 
         /// </summary>
+        public bool UseCultureSpecificColumnAndDecimalSeparators { get; }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="encoding"></param>
         /// <param name="requestedComponentIds"></param>
-        public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null)
+        /// <param name="useCultureSpecificColumnAndDecimalSeparators"></param>
+        public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null, bool useCultureSpecificColumnAndDecimalSeparators = false)
         {
             this.Encoding = encoding ?? Encoding.UTF8;
             this.RequestedComponentIds = requestedComponentIds ?? new List<string>();
+            this.UseCultureSpecificColumnAndDecimalSeparators = useCultureSpecificColumnAndDecimalSeparators;
         }
 
     }

@@ -1654,7 +1654,7 @@ namespace SdmxDataParserTests
                 "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
             };
 
-            var csvOptions = new SdmxCsvOptions(null, componentsInReport)
+            var csvOptions = new SdmxCsvOptions(null, componentsInReport, true)
             {
                 UseLabels = false, 
                 UseNormalizedTime = true
@@ -1726,7 +1726,7 @@ namespace SdmxDataParserTests
                 "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
             };
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents) { UseLabels = false };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = false };
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
             
             var lines = WriteCsvFile(filePath, dataEnumType, csvOptions, true, out var dsd, (dataWriter) =>
@@ -1798,7 +1798,7 @@ namespace SdmxDataParserTests
         [Test]
         public void TestCsvDataWriterEngine()
         {
-            var csvOptions = new SdmxCsvOptions() {UseLabels = false};
+            var csvOptions = new SdmxCsvOptions(null, null, true) {UseLabels = false};
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
 
             var lines = WriteCsvFile(filePath, DataEnumType.Csv, csvOptions, false, out var dsd, (dataWriter)=>
@@ -1896,7 +1896,7 @@ namespace SdmxDataParserTests
             var reportedComponents = componentsToReport.Split(",").ToList();
             var reportedValues = valuesToWrite.Split(",");
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents) { UseLabels = true };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = true };
             var filePath = "tests/v21/CsvV2.xml";
 
             var sdmxObjects = GetSdmxObjects(filePath);
