@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         private void WriteCompValueNode(IComplexNodeValue node)
         {
-            this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Value);
+            this.WriteStartElement(ElementNameTable.Value);
             if (node.Code != null)
             {
                 SdmxMLWriter.WriteString(node.Code);
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 foreach (var text in node.TextValues)
                 {
-                    this.WriteStartElement(this.DefaultPrefix,ElementNameTable.Text);
+                    this.WriteStartElement(this.Namespaces.Common.Prefix,ElementNameTable.Text);
                     if (text.Locale != null)
                     {
                         SdmxMLWriter.WriteAttributeString("xml","lang", this.Namespaces.Xml.NS, text.Locale);
@@ -539,7 +539,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="footer">The footer.</param>
         protected void WriteFooter(IList<IFooterMessage> footer)
         {
-            if (ObjectUtil.ValidCollection(footer) && this.IsHigherThanTwoPointOne)
+            if (ObjectUtil.ValidCollection(footer) && this.IsHigherThanTwoPoinZero)
             {
                 this.WriteStartElement(
                     new NamespacePrefixPair(

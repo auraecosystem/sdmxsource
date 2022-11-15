@@ -33,6 +33,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -40,7 +41,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     This class is used by all the other message writers classes to write the Sdmx Header
@@ -137,6 +140,57 @@ namespace Estat.Sri.SdmxParseBase.Engine
             IDatasetStructureReference datasetStructureReference,
             params IDataStructureObject[] dataStructureObjects)
         {
+
+            if (dataStructureObjects is null)
+            {
+                throw new ArgumentNullException(nameof(dataStructureObjects));
+            }
+
+            if (this.TargetSchema == SdmxSchemaEnumType.VersionTwo)
+            {
+                WriteHeader20(header, dataStructureObjects);
+            }
+            else
+            {
+                WriteHeader21(header, dimensionAtObservation, datasetStructureReference, dataStructureObjects);
+            }
+
+        }
+
+        public void WriteHeader(IHeader header,
+            string dimensionAtObservation,
+            IDatasetStructureReference datasetStructureReference,
+            params IDataflowObject[] dataflows)
+        {
+            if (dataflows is null)
+            {
+                throw new ArgumentNullException(nameof(dataflows));
+            }
+
+            if (this.TargetSchema == SdmxSchemaEnumType.VersionTwo)
+            {
+                WriteHeader20(header, dataflows);
+            }
+            else
+            {
+                WriteHeader21(header, dimensionAtObservation, datasetStructureReference, dataflows);
+            }
+        }
+
+        /// <summary>
+        ///     This is the main method of the class that writes the <see cref="IHeader" /> for SDMX 2.0
+        ///     The methods write the xml Header tag and add it's attributes.
+        /// </summary>
+        /// <param name="header">
+        ///     The <see cref="IHeader" /> object containing the header data to be written
+        /// </param>
+        /// <param name="datastructures">
+        ///     The data Structure Objects.
+        /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObjects"/> is <see langword="null" />.</exception>
+        private void WriteHeader20<T>(IHeader header,
+            IList<T> datastructures) where T: IMaintainableObject
+        {
             IHeader providedHeader = header;
             SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
 
@@ -147,6 +201,132 @@ namespace Estat.Sri.SdmxParseBase.Engine
                              ? this._retrievalManager.Header
                              : new HeaderImpl(
                                    string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), 
+                                   DefaultSenderId);
+            }
+
+            if (datastructures == null)
+            {
+                throw new ArgumentNullException("datastructures");
+            }
+            IStructureReference structureReference;
+            if (datastructures.Count == 1)
+            {
+                structureReference = datastructures[0].AsReference;
+            }
+            else
+            {
+                structureReference = new StructureReferenceImpl();
+            }
+
+            // start header
+            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Header);
+
+            // id
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ID, header.Id);
+
+            // test
+            this.WriteElement(this.Namespaces.Message, ElementNameTable.Test, header.Test);
+
+            // truncated (2.0)
+            string elementName = NameTableCache.GetElementName(ElementNameTable.Truncated);
+            bool isTruncated = header.HasAdditionalAttribute(elementName)
+                               && bool.TrueString.Equals(header.GetAdditionalAttribtue(elementName));
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Truncated, isTruncated);
+
+            // names (2.0)
+            this.WriteTextType(this.Namespaces.Message, header.Name, ElementNameTable.Name);
+
+            // prepared
+            DateTime prepared = header.Prepared.HasValue ? header.Prepared.Value : DateTime.Now;
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Prepared, DateUtil.FormatDate(prepared));
+
+            // sender TODO ensure/check that Sender cannot be null
+            this.WritePartyType(header.Sender, ElementNameTable.Sender);
+
+            // receiver TODO ensure/check that Receiver cannot be null
+            foreach (IParty text in header.Receiver)
+            {
+                this.WritePartyType(text, ElementNameTable.Receiver);
+            }
+
+            
+            if (structureReference.MaintainableStructureEnumType.EnumType == SdmxStructureEnumType.Dsd)
+            {
+                // keyfamily ref (2.0)
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyRef, structureReference.MaintainableId);
+
+                // keyfamily agency (2.0)
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyAgency, structureReference.AgencyId);
+            }
+            else if (structureReference.HasAgencyId())
+            {
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetAgency, structureReference.AgencyId);
+            }
+
+            if (!string.IsNullOrEmpty(header.DatasetId))
+            {
+                // datasetId (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
+            }
+            else if (structureReference.HasMaintainableId())
+            {
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, structureReference.MaintainableId);
+            }
+
+            if (header.Action != null)
+            {
+                // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                this.TryToWriteElement(
+                    this.Namespaces.Message,
+                    ElementNameTable.DataSetAction,
+                    header.Action.Action);
+            }
+
+            // extracted
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Extracted, header.Extracted);
+
+            // report begin
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingBegin, header.ReportingBegin);
+
+            // report end
+            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingEnd, header.ReportingEnd);
+
+            // source
+            this.WriteTextType(this.Namespaces.Message, header.Source, ElementNameTable.Source);
+
+            this.WriteEndElement();
+        }
+
+        /// <summary>
+        ///     This is the main method of the class that writes the <see cref="IHeader" />
+        ///     The methods write the xml Header tag and add it's attributes.
+        /// </summary>
+        /// <param name="header">
+        ///     The <see cref="IHeader" /> object containing the header data to be written
+        /// </param>
+        /// <param name="dimensionAtObservation">
+        ///     The dimension At Observation.
+        /// </param>
+        /// <param name="datasetStructureReference"></param>
+        /// <param name="dataStructureObjects">
+        ///     The data Structure Objects.
+        /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObjects"/> or <pis <see langword="null" />.</exception>
+        private void WriteHeader21<T>(IHeader header,
+            string dimensionAtObservation,
+            IDatasetStructureReference datasetStructureReference,
+            IList<T> dataStructureObjects
+            ) where T: IMaintainableObject
+        {
+            IHeader providedHeader = header;
+            SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
+
+            if (header == null)
+            {
+                header = this._retrievalManager != null
+                             ? this._retrievalManager.Header
+                             : new HeaderImpl(
+                                   string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)),
                                    DefaultSenderId);
             }
 
@@ -164,19 +344,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
             // test
             this.WriteElement(this.Namespaces.Message, ElementNameTable.Test, header.Test);
 
-            // only for (2.0)
-            if (sdmxSchema != SdmxSchemaEnumType.VersionTwoPointOne)
-            {
-                // truncated (2.0)
-                string elementName = NameTableCache.GetElementName(ElementNameTable.Truncated);
-                bool isTruncated = header.HasAdditionalAttribute(elementName)
-                                   && bool.TrueString.Equals(header.GetAdditionalAttribtue(elementName));
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Truncated, isTruncated);
-
-                // names (2.0)
-                this.WriteTextType(this.Namespaces.Message, header.Name, ElementNameTable.Name);
-            }
-
             // prepared
             DateTime prepared = header.Prepared.HasValue ? header.Prepared.Value : DateTime.Now;
             this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Prepared, DateUtil.FormatDate(prepared));
@@ -190,231 +357,30 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this.WritePartyType(text, ElementNameTable.Receiver);
             }
 
-            // only for 2.1
-            if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
+            this.WriteTextType(this.Namespaces.Common, header.Name, ElementNameTable.Name);
+            Action<NamespacePrefixPair, ElementNameTable, IStructureReference> writeRef;
+            if (sdmxSchema == SdmxSchemaEnumType.VersionThree)
             {
-                // names (2.1)
-                this.WriteTextType(this.Namespaces.Common, header.Name, ElementNameTable.Name);
+                writeRef = WriteRef30;
+            }
+            else
+            {
+                writeRef = WriteRef21;
+            }
+
+            if (dataStructureObjects.Count > 0)
+            {
+                ElementNameTable structureElement = GetStructureElement(dataStructureObjects[0].StructureType);
+
 
                 // structures (2.1)
-                foreach (IDataStructureObject datasetStructure in dataStructureObjects)
+                foreach (T datasetStructure in dataStructureObjects)
                 {
                     // start structure  (message ns)
                     this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
 
                     // write structureId attribute
                     this.WriteAttributeString(AttributeNameTable.structureID, GetRef(datasetStructure));
-
-                    // structure specific namespace attribute
-                    if (this.Namespaces.DataSetStructureSpecific != null)
-                    {
-                        this.WriteAttributeString(
-                            AttributeNameTable.@namespace, 
-                            this.Namespaces.DataSetStructureSpecific.NS);
-
-                        if (datasetStructureReference != null && datasetStructureReference.IsExplicitMeasures)
-                        {
-                            this.WriteAttributeString(AttributeNameTable.explicitMeasures, "true");
-                        }
-                    }
-
-                    // dimension at observation attribute
-                    string dimensionAtObs = dimensionAtObservation ?? DimensionObject.TimeDimensionFixedId;
-                    this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, dimensionAtObs);
-
-                    // start structure (common ns)
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Structure);
-
-                    // start Ref
-                    this.WriteStartElement(ElementNameTable.Ref);
-                    this.WriteAttributeString(AttributeNameTable.agencyID, datasetStructure.AgencyId);
-                    this.WriteAttributeString(AttributeNameTable.id, datasetStructure.Id);
-                    this.WriteAttributeString(AttributeNameTable.version, datasetStructure.Version);
-
-                    // end Ref
-                    this.WriteEndElement();
-
-                    // end structure (common ns)
-                    this.WriteEndElement();
-
-                    // end structure (message ns)
-                    this.WriteEndElement();
-                }
-            }
-            else if (dataStructureObjects.Length == 1)
-            {
-                IDataStructureObject dsd = dataStructureObjects[0];
-
-                // keyfamily ref (2.0)
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyRef, dsd.Id);
-
-                // keyfamily agency (2.0)
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyAgency, dsd.AgencyId);
-            }
-
-            if (providedHeader != null)
-            {
-                if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
-                {
-                    if (header.DataProviderReference != null)
-                    {
-                        IMaintainableRefObject refObject = header.DataProviderReference.MaintainableReference;
-                        if (string.IsNullOrWhiteSpace(refObject.AgencyId)
-                            && string.IsNullOrWhiteSpace(refObject.MaintainableId))
-                        {
-                            // start DataProvider
-                            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataProvider);
-
-                            // start Ref
-                            // TODO need constant
-                            this.WriteStartElement(ElementNameTable.Ref);
-                            this.WriteAttributeString(AttributeNameTable.agencyID, refObject.AgencyId);
-                            this.WriteAttributeString(AttributeNameTable.id, refObject.MaintainableId);
-                            string value = string.IsNullOrWhiteSpace(refObject.Version)
-                                               ? refObject.Version
-                                               : MaintainableObject.DefaultVersion;
-                            this.WriteAttributeString(AttributeNameTable.version, value);
-
-                            // end Ref
-                            this.WriteEndElement();
-
-                            // end DataProvider
-                            this.WriteEndElement();
-                        }
-                    }
-
-                    if (header.Action != null)
-                    {
-                        // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                        // TODO check also DataSetHeader 
-                        this.TryToWriteElement(
-                            this.Namespaces.Message, 
-                            ElementNameTable.DataSetAction, 
-                            header.Action.Action);
-                    }
-
-                    // datasetId (2.1) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                    // TODO check also DataSetHeader 
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
-                }
-                else
-                {
-                    // dataset agency (2.0) 
-                    string dataSetAgency = NameTableCache.GetElementName(ElementNameTable.DataSetAgency);
-                    if (providedHeader.HasAdditionalAttribute(dataSetAgency))
-                    {
-                        this.TryToWriteElement(
-                            this.Namespaces.Message, 
-                            ElementNameTable.DataSetAgency, 
-                            header.GetAdditionalAttribtue(dataSetAgency));
-                    }
-
-                    // datasetId (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
-                    if (header.Action != null)
-                    {
-                        // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                        this.TryToWriteElement(
-                            this.Namespaces.Message, 
-                            ElementNameTable.DataSetAction, 
-                            header.Action.Action);
-                    }
-                }
-
-                // extracted
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Extracted, header.Extracted);
-
-                // report begin
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingBegin, header.ReportingBegin);
-
-                // report end
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingEnd, header.ReportingEnd);
-
-                if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
-                {
-                    // embargo date (2.1)
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.EmbargoDate, header.EmbargoDate);
-                }
-
-                // source
-                this.WriteTextType(this.Namespaces.Message, header.Source, ElementNameTable.Source);
-            }
-
-            this.WriteEndElement();
-        }
-
-        public void WriteHeader(IHeader header,
-            string dimensionAtObservation,
-            IDatasetStructureReference datasetStructureReference,
-            params IDataflowObject[] dataflows)
-        {
-            IHeader providedHeader = header;
-            SdmxSchemaEnumType sdmxSchema = this.TargetSchema.EnumType;
-
-            // TODO split to v2 and v2.1 to reduce complexity and more readable
-            if (header == null)
-            {
-                header = this._retrievalManager != null
-                             ? this._retrievalManager.Header
-                             : new HeaderImpl(
-                                   string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)),
-                                   DefaultSenderId);
-            }
-
-            if (dataflows == null)
-            {
-                throw new ArgumentNullException("dataflows");
-            }
-
-            // start header
-            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Header);
-
-            // id
-            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ID, header.Id);
-
-            // test
-            this.WriteElement(this.Namespaces.Message, ElementNameTable.Test, header.Test);
-
-            //// only for (2.0)
-            //if (sdmxSchema != SdmxSchemaEnumType.VersionTwoPointOne)
-            //{
-            //    // truncated (2.0)
-            //    string elementName = NameTableCache.GetElementName(ElementNameTable.Truncated);
-            //    bool isTruncated = header.HasAdditionalAttribute(elementName)
-            //                       && bool.TrueString.Equals(header.GetAdditionalAttribtue(elementName));
-            //    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Truncated, isTruncated);
-
-            //    // names (2.0)
-            //    this.WriteTextType(this.Namespaces.Message, header.Name, ElementNameTable.Name);
-            //}
-
-            // prepared
-            DateTime prepared = header.Prepared.HasValue ? header.Prepared.Value : DateTime.Now;
-            this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Prepared, DateUtil.FormatDate(prepared));
-
-            // sender TODO ensure/check that Sender cannot be null
-            this.WritePartyType(header.Sender, ElementNameTable.Sender);
-
-            // receiver TODO ensure/check that Receiver cannot be null
-            foreach (IParty text in header.Receiver)
-            {
-                this.WritePartyType(text, ElementNameTable.Receiver);
-            }
-
-            // only for 2.1
-            if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
-            {
-                // names (2.1)
-                this.WriteTextType(this.Namespaces.Common, header.Name, ElementNameTable.Name);
-
-                // structures (2.1)
-                foreach (IDataflowObject dataflow in dataflows)
-                {
-                    // start structure  (message ns)
-                    this.WriteStartElement(this.Namespaces.Message, ElementNameTable.Structure);
-
-                    // write structureId attribute
-                    this.WriteAttributeString(AttributeNameTable.structureID, GetRef(dataflow));
 
                     // structure specific namespace attribute
                     if (this.Namespaces.DataSetStructureSpecific != null)
@@ -433,104 +399,34 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     string dimensionAtObs = dimensionAtObservation ?? DimensionObject.TimeDimensionFixedId;
                     this.WriteAttributeString(AttributeNameTable.dimensionAtObservation, dimensionAtObs);
 
-                    // start structure (common ns)
-                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.StructureUsage);
-
-                    // start Ref
-                    this.WriteStartElement(ElementNameTable.Ref);
-                    this.WriteAttributeString(AttributeNameTable.agencyID, dataflow.AgencyId);
-                    this.WriteAttributeString(AttributeNameTable.id, dataflow.Id);
-                    this.WriteAttributeString(AttributeNameTable.version, dataflow.Version);
-
-                    // end Ref
-                    this.WriteEndElement();
-
-                    // end structure (common ns)
-                    this.WriteEndElement();
+                    writeRef(this.Namespaces.Common, structureElement, datasetStructure.AsReference);
 
                     // end structure (message ns)
                     this.WriteEndElement();
                 }
             }
-            //else if (dataflows.Length == 1)
-            //{
-            //    IDataStructureObject dsd = dataflows[0];
-
-            //    // keyfamily ref (2.0)
-            //    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyRef, dsd.Id);
-
-            //    // keyfamily agency (2.0)
-            //    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyAgency, dsd.AgencyId);
-            //}
 
             if (providedHeader != null)
             {
-                if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
+                if (header.DataProviderReference != null)
                 {
-                    if (header.DataProviderReference != null)
-                    {
-                        IMaintainableRefObject refObject = header.DataProviderReference.MaintainableReference;
-                        if (string.IsNullOrWhiteSpace(refObject.AgencyId)
-                            && string.IsNullOrWhiteSpace(refObject.MaintainableId))
-                        {
-                            // start DataProvider
-                            this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataProvider);
+                    writeRef(this.Namespaces.Message, ElementNameTable.DataProvider, header.DataProviderReference);
+                }
 
-                            // start Ref
-                            // TODO need constant
-                            this.WriteStartElement(ElementNameTable.Ref);
-                            this.WriteAttributeString(AttributeNameTable.agencyID, refObject.AgencyId);
-                            this.WriteAttributeString(AttributeNameTable.id, refObject.MaintainableId);
-                            string value = string.IsNullOrWhiteSpace(refObject.Version)
-                                               ? refObject.Version
-                                               : MaintainableObject.DefaultVersion;
-                            this.WriteAttributeString(AttributeNameTable.version, value);
-
-                            // end Ref
-                            this.WriteEndElement();
-
-                            // end DataProvider
-                            this.WriteEndElement();
-                        }
-                    }
-
-                    if (header.Action != null)
-                    {
-                        // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                        // TODO check also DataSetHeader 
-                        this.TryToWriteElement(
-                            this.Namespaces.Message,
-                            ElementNameTable.DataSetAction,
-                            header.Action.Action);
-                    }
-
-                    // datasetId (2.1) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                if (header.Action != null)
+                {
+                    // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
                     // TODO check also DataSetHeader 
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
+                    this.TryToWriteElement(
+                        this.Namespaces.Message,
+                        ElementNameTable.DataSetAction,
+                        header.Action.Action);
                 }
-                else
-                {
-                    // dataset agency (2.0) 
-                    string dataSetAgency = NameTableCache.GetElementName(ElementNameTable.DataSetAgency);
-                    if (providedHeader.HasAdditionalAttribute(dataSetAgency))
-                    {
-                        this.TryToWriteElement(
-                            this.Namespaces.Message,
-                            ElementNameTable.DataSetAgency,
-                            header.GetAdditionalAttribtue(dataSetAgency));
-                    }
 
-                    // datasetId (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
-                    if (header.Action != null)
-                    {
-                        // datasetaction (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                        this.TryToWriteElement(
-                            this.Namespaces.Message,
-                            ElementNameTable.DataSetAction,
-                            header.Action.Action);
-                    }
-                }
+                // datasetId (2.1) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                // TODO check also DataSetHeader 
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
+
 
                 // extracted
                 this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.Extracted, header.Extracted);
@@ -541,17 +437,62 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 // report end
                 this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.ReportingEnd, header.ReportingEnd);
 
-                if (sdmxSchema == SdmxSchemaEnumType.VersionTwoPointOne)
-                {
-                    // embargo date (2.1)
-                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.EmbargoDate, header.EmbargoDate);
-                }
+                // embargo date (2.1)
+                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.EmbargoDate, header.EmbargoDate);
 
                 // source
                 this.WriteTextType(this.Namespaces.Message, header.Source, ElementNameTable.Source);
             }
 
             this.WriteEndElement();
+        }
+
+        private void WriteRef21(NamespacePrefixPair ns, ElementNameTable structureElement, IStructureReference structureReference)
+        {
+            // start structure (common ns)
+            this.WriteStartElement(ns, structureElement);
+
+            // start Ref
+            this.WriteStartElement(ElementNameTable.Ref);
+            this.WriteAttributeString(AttributeNameTable.agencyID, structureReference.AgencyId);
+            if (structureReference.HasChildReference())
+            {
+                this.WriteAttributeString(AttributeNameTable.maintainableParentID, structureReference.MaintainableId);
+                this.WriteAttributeString(AttributeNameTable.maintainableParentVersion, structureReference.Version);
+                this.WriteAttributeString(AttributeNameTable.version, structureReference.Version);
+            }
+            else
+            {
+                this.WriteAttributeString(AttributeNameTable.id, structureReference.MaintainableId);
+                this.WriteAttributeString(AttributeNameTable.version, structureReference.Version);
+
+            }
+
+            // end Ref
+            this.WriteEndElement();
+            // end common structure
+            this.WriteEndElement();
+        }
+        private void WriteRef30(NamespacePrefixPair ns, ElementNameTable structureElement, IStructureReference structureReference) 
+        {
+            // start structure (common ns)
+            this.TryToWriteElement(ns, structureElement, structureReference.TargetUrn);
+        }
+
+
+        private ElementNameTable GetStructureElement(SdmxStructureEnumType type)
+        {
+            switch(type)
+            {
+                case SdmxStructureEnumType.Dsd:
+                    return ElementNameTable.Structure;
+                case SdmxStructureEnumType.Dataflow: 
+                    return ElementNameTable.StructureUsage;
+                case SdmxStructureEnumType.ProvisionAgreement:
+                    return ElementNameTable.ProvisionAgreement;
+                default:
+                    throw new SdmxNotImplementedException("Unsupported structure type for Structure Specific Data reference");
+            }
         }
 
         /// <summary>
