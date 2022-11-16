@@ -693,8 +693,20 @@ namespace SdmxDataParserTests
                         {
 
                             numberOfSeries++;
-                            if (reader.KeyablePosition == 0)
+                            if (numberOfSeries == 1)
                             {
+                                Assert.That(reader.CurrentKey.Attributes, Is.Not.Null.And.Not.Empty);
+                                Assert.That(reader.CurrentKey.Attributes.Count, Is.EqualTo(2));
+                                Assert.That(reader.CurrentKey.Attributes[0].Concept, Is.EqualTo("TIME_FORMAT"));
+                                Assert.That(reader.CurrentKey.Attributes[0].Code, Is.EqualTo("P1Y"));
+
+                                Assert.That(reader.CurrentKey.Attributes[1].Concept, Is.EqualTo("AVAILABILITY"));
+                                Assert.That(reader.CurrentKey.Attributes[1].ComplexNodeValues.Count, Is.EqualTo(3));
+                                Assert.That(reader.CurrentKey.Attributes[1].ComplexNodeValues[0].Code, Is.EqualTo("A"));
+                                Assert.That(reader.CurrentKey.Attributes[1].ComplexNodeValues[1].Code, Is.EqualTo("B"));
+                                Assert.That(reader.CurrentKey.Attributes[1].ComplexNodeValues[2].Code, Is.EqualTo("C"));
+
+
                                 Assert.IsTrue(reader.MoveNextObservation());
                                 numberOfObs++;
                                 var currentObservation = reader.CurrentObservation;
@@ -724,6 +736,11 @@ namespace SdmxDataParserTests
                             }
                             else
                             {
+                                Assert.That(reader.CurrentKey.Attributes, Is.Not.Null.And.Not.Empty);
+                                Assert.That(reader.CurrentKey.Attributes.Count, Is.EqualTo(1));
+                                Assert.That(reader.CurrentKey.Attributes[0].Concept, Is.EqualTo("TIME_FORMAT"));
+                                Assert.That(reader.CurrentKey.Attributes[0].Code, Is.EqualTo("P1Y"));
+
                                 while(reader.MoveNextObservation())
                                 {
                                     numberOfObs++;
@@ -735,6 +752,7 @@ namespace SdmxDataParserTests
                         {
                             numberOfGroup++;
                             Assert.That(reader.CurrentKey.Attributes, Is.Not.Null.And.Not.Empty);
+                            Assert.That(reader.CurrentKey.Attributes.Count, Is.EqualTo(2));
                             Assert.That(reader.CurrentKey.Attributes[0].Concept, Is.EqualTo("DECIMALS"));
                             Assert.That(reader.CurrentKey.Attributes[0].Code, Is.EqualTo("3"));
 
@@ -746,10 +764,10 @@ namespace SdmxDataParserTests
 
                     }
                 }
-                Assert.AreEqual(4, numberOfObs); 
-                Assert.AreEqual(1, numberOfGroup);
                 Assert.AreEqual(1, numberOfDatasets);
+                Assert.AreEqual(1, numberOfGroup);
                 Assert.AreEqual(2, numberOfSeries);
+                Assert.AreEqual(4, numberOfObs); 
 
             }
         }
