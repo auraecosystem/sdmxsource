@@ -222,10 +222,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 var measureColumn = this.columnMap[VALUE_COLUMN_ID];
 
-                if (measureColumn.IsNumericTextType && decimal.TryParse(obsValue, out var decimalValue))
-                {
-                    obsValue = decimalValue.ToString(_translator.SelectedLanguage);
-                }
+                obsValue = GetCultureSpecificValue(obsValue, measureColumn);
 
                 this.currentObsBuffer[measureColumn.Index] = obsValue;
             }
