@@ -43,8 +43,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="structureReference">
         ///     - What Do I Reference?
         /// </param>
-        /// <param name="returnStub">
-        ///     The return Stub.
+        /// <param name="queryDetail">
+        ///     the query detail paramater
         /// </param>
         /// <param name="structures">
         ///     an optional parameter to further filter the list by structure type
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// </returns>
         IList<IMaintainableMutableObject> GetCrossReferencedStructures(
             IStructureReference structureReference, 
-            bool returnStub, 
+            StructureQueryDetail queryDetail, 
             params SdmxStructureType[] structures);
 
         /// <summary>
@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="identifiable">
         ///     the identifiable bean to retrieve the references for - What Do I Reference?
         /// </param>
-        /// <param name="returnStub">
-        ///     The return Stub.
+        /// <param name="queryDetail">
+        ///     the query detail paramater
         /// </param>
         /// <param name="structures">
         ///     an optional parameter to further filter the list by structure type
@@ -73,8 +73,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     The <see cref="IList{IMaintainableMutableObject}" />.
         /// </returns>
         IList<IMaintainableMutableObject> GetCrossReferencedStructures(
-            IIdentifiableMutableObject identifiable, 
-            bool returnStub, 
+            IIdentifiableMutableObject identifiable,
+            StructureQueryDetail queryDetail, 
             params SdmxStructureType[] structures);
 
         /// <summary>
@@ -95,8 +95,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="structureReference">
         ///     Who References Me?
         /// </param>
-        /// <param name="returnStub">
-        ///     The return Stub.
+        /// <param name="queryDetail">
+        ///     the query detail paramater
         /// </param>
         /// <param name="structures">
         ///     an optional parameter to further filter the list by structure type
@@ -105,8 +105,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     The <see cref="IList{IMaintainableMutableObject}" />.
         /// </returns>
         IList<IMaintainableMutableObject> GetCrossReferencingStructures(
-            IStructureReference structureReference, 
-            bool returnStub, 
+            IStructureReference structureReference,
+            StructureQueryDetail queryDetail, 
             params SdmxStructureType[] structures);
 
         /// <summary>
@@ -115,8 +115,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="identifiable">
         ///     the identifiable bean to retrieve the references for - Who References Me?
         /// </param>
-        /// <param name="returnStub">
-        ///     The return Stub.
+        /// <param name="queryDetail">
+        ///     the query detail paramater
         /// </param>
         /// <param name="structures">
         ///     an optional parameter to further filter the list by structure type
@@ -125,8 +125,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     The <see cref="IList{IMaintainableMutableObject}" />.
         /// </returns>
         IList<IMaintainableMutableObject> GetCrossReferencingStructures(
-            IIdentifiableMutableObject identifiable, 
-            bool returnStub, 
+            IIdentifiableMutableObject identifiable,
+            StructureQueryDetail queryDetail, 
             params SdmxStructureType[] structures);
     }
 }
