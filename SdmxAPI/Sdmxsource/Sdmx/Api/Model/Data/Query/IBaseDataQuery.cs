@@ -77,6 +77,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         Measures Measures { get; set; }
 
         /// <summary>
+        ///     Gets the specific measures ids requested (if any)
+        /// </summary>
+        IList<string> SpecificMeasures { get; }
+
+        /// <summary>
         ///     Gets the metadata structure.
         /// </summary>
         IMetadataStructureDefinitionObject MetadataStructure { get; set; }
