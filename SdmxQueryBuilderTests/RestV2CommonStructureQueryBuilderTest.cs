@@ -199,7 +199,7 @@ namespace SdmxQueryBuilderTests
         [TestCase("none", StructureReferenceDetailEnumType.None)]
         [TestCase("parents", StructureReferenceDetailEnumType.Parents)]
         [TestCase("parentsandsiblings", StructureReferenceDetailEnumType.ParentsSiblings)]
-        //[TestCase("ancestors", StructureReferenceDetailEnumType.)]// not supported yet
+        [TestCase("ancestors", StructureReferenceDetailEnumType.Ancestors)]
         [TestCase("children", StructureReferenceDetailEnumType.Children)]
         [TestCase("descendants", StructureReferenceDetailEnumType.Descendants)]
         [TestCase("all", StructureReferenceDetailEnumType.All)]
