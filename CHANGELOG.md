@@ -24,7 +24,6 @@ The following new features added:
 The following bugs have been corrected:
 
 - SDMXRI-1947: detail=allcompletestubs parameter doesn't return all related artefact's annotations
-- SDMXRI-1803: In DSD 2.1 submissions, the dimension "position" property must be ignored
 
 ## sdmxsource.net v8.12.1 (2022-08-15)
 
