@@ -157,5 +157,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._timeDimension = value;
             }
         }
+
+        /// <summary>
+        /// Adds a concept Role to the existing list of concept roles
+        /// </summary>
+        /// <param name="structureReference"></param>
+        public override void AddConceptRole(IStructureReference structureReference)
+        {
+            _conceptRole.Add(structureReference);
+        }
     }
 }
