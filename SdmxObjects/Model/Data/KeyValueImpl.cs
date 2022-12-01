@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
 
     /// <summary>
@@ -72,6 +73,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._complexNodeValues = complexNodeValues;
             this._concept = concept;
         }
+        public KeyValueImpl(string concept, string[] complexNodeValues)
+        {
+            this._complexNodeValues = new List<IComplexNodeValue>(complexNodeValues.Select(x => new ComplexNodeValue(x)));
+            this._concept = concept;
+        }
+
+
 
         /// <summary>
         ///     Gets the code.
@@ -104,6 +112,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 return _complexNodeValues;
             } 
+        }
+
+        public static IKeyValue BuildComplex(string componentId, params string[] complexValues)
+        {
+            return new KeyValueImpl(componentId, complexValues);
         }
 
         /// <summary>

@@ -261,7 +261,9 @@ namespace SdmxDataParserTests
         [TestCase("tests/v21/DF_DROPOUT_RT.xml", "tests/Data/DF_DROPOUT_RT_generic_series.xml", 135, 810, 0)]
         [TestCase("tests/v21/Structure/ecb_exr_rg_full.xml", "tests/Data/ecb_exr_rg_flat.xml", 12, 12, 0)]
         [TestCase("tests/v21/Structure/KH_NIS,DF_AGRI_NO_TIME,2.0.xml", "tests/Data/KH_NIS,DF_AGRI_NO_TIME,2.0-data-generic.xml", 183, 183, 0)]
-        public void TestGenericDataReader21(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount, int expectedNullObservationCount)
+        [TestCase("tests/v21/Structure/OECD-DF_TEST_DELETE-1.0-all_structures.xml", "tests/Data/OECD-DF_TEST_DELETE-1.0-case_1__delete_whole_content_of_the_dataflow.xml", 0, 0, 0, 1)]
+        [TestCase("tests/v21/Structure/OECD-DF_TEST_DELETE-1.0-all_structures.xml", "tests/Data/OECD-DF_TEST_DELETE-1.0-case_X_mixed_actions.xml", 3, 3, 1, 3, false)]
+        public void TestGenericDataReader21(string dsdFile, string dataFile, int expectedSeriesCount, int expectedObservationCount, int expectedNullObservationCount, int expectedDatasetCount = 1, bool checkSeriesKey = true)
         {
             var sdmxObjects = GetSdmxObjects(dsdFile);
             var dsd = sdmxObjects.DataStructures.First();
@@ -274,11 +276,14 @@ namespace SdmxDataParserTests
                 var seriesCount = 0;
                 var observationCount = 0;
                 var nullObservationCount = 0;
+                var datasetCount = 0;
 
                 using (var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd))
                 {
-                    if (dataReaderEngine.MoveNextDataset())
+                    while (dataReaderEngine.MoveNextDataset())
                     {
+                        datasetCount++;
+
                         CheckAttributes(dataSetAttributes,  dataReaderEngine.DatasetAttributes, "DataSet");
                         Assert.That(dataReaderEngine.CurrentDatasetHeader, Is.Not.Null);
                         Assert.That(dataReaderEngine.CurrentDatasetHeader.DataStructureReference, Is.Not.Null);
@@ -295,7 +300,10 @@ namespace SdmxDataParserTests
                             {
                                 seriesCount++;
 
-                                Assert.AreEqual(nonTimeDimCount, dataReaderEngine.CurrentKey.Key.Count);
+                                if (checkSeriesKey)
+                                {
+                                    Assert.AreEqual(nonTimeDimCount, dataReaderEngine.CurrentKey.Key.Count);
+                                }
 
                                 CheckAttributes(seriesAttributes, dataReaderEngine.CurrentKey.Attributes, "Series/DimensionGroup");
 
@@ -316,6 +324,7 @@ namespace SdmxDataParserTests
                     }
                 }
 
+                Assert.AreEqual(expectedDatasetCount, datasetCount, nameof(datasetCount));
                 Assert.AreEqual(expectedSeriesCount, seriesCount, nameof(seriesCount));
                 Assert.AreEqual(expectedObservationCount, observationCount, nameof(observationCount));
                 Assert.AreEqual(expectedNullObservationCount, nullObservationCount, nameof(nullObservationCount));

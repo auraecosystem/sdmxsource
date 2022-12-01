@@ -25,18 +25,33 @@ using System;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Data;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 {
     public class ComplexNodeValue: IComplexNodeValue
     {
+        public ComplexNodeValue(string code)
+        {
+            if (code is null)
+            {
+                throw new ArgumentNullException(nameof(code));
+            }
+
+            Type = code.GetType();
+            Code = code;
+            TextValues = new List<ITextTypeWrapper>();
+
+        }
+
+        // TODO switch List to IList so we can use arrays and other types
         public ComplexNodeValue(Type type,string code = null, List<ITextTypeWrapper> textTypeWrappers = null)
         {
             Type = type;
             Code = code;
             TextValues = textTypeWrappers ?? new List<ITextTypeWrapper>();
         }
+
+        // TODO why do we need this 
         public Type Type { get; set; }
 
         public string Code { get; set; }

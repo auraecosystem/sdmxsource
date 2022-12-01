@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 return
                     NameTableCache.GetElementName(
-                        this.IsHigherThanTwoPointOne ? ElementNameTable.StructureSpecificData : ElementNameTable.CompactData);
+                        this.IsHigherThanTwoPoinZero ? ElementNameTable.StructureSpecificData : ElementNameTable.CompactData);
             }
         }
 
@@ -277,8 +277,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             base.StartDataset(dataflow, dsd, header, annotations);
             this._primaryMeasureConcept = this.GetComponentId(dsd.PrimaryMeasure);
-            this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne ? this.Namespaces.DataSetStructureSpecific : NamespacePrefixPair.Empty;
-            this._obsConcept = this.IsHigherThanTwoPointOne ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            this._compactNs = !this.IsHigherThanTwoPoinZero ? this.Namespaces.DataSetStructureSpecific : NamespacePrefixPair.Empty;
+            this._obsConcept = this.IsHigherThanTwoPoinZero ? this.DimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
             // we must store the annotations because the element still open and attributes may be written.
             this._datasetAnnotations = annotations;
@@ -309,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._groupAnnotations = annotations;
 
             // TODO check java for namespace in 2.0 and 2.1
-            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (IsHigherThanTwoPoinZero)
             {
                 this.WriteStartElement(ElementNameTable.Group);
                 string format = string.Format(
@@ -455,7 +455,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             observationConceptId = this.GetComponentId(observationConceptId);
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
 
-            if (!this._startedSeries && this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
+            if (!this._startedSeries && !IsHigherThanTwoPoinZero)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSeriesNotCalled);
             }
@@ -471,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 }
             }
 
-            if (this._datasetHeader != null && this._datasetHeader.DataStructureReference.IsExplicitMeasures && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            if (this._datasetHeader != null && this._datasetHeader.DataStructureReference.IsExplicitMeasures && IsHigherThanTwoPoinZero)
             {
                 this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, string.Format(
                     CultureInfo.InvariantCulture,
@@ -546,9 +546,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             base.StartComp(id, type);
             if (_complexStarted)
             {
-                this.WriteStartElement(this.DefaultPrefix, ElementNameTable.Comp);
+                this.WriteStartElement(ElementNameTable.Comp);
                 this.WriteAttributeString("id", id);
-                SdmxMLWriter.WriteAttributeString("xsi","type", this.Namespaces.Xsi.NS, _compactNs.Prefix + ":" + type);
+                SdmxMLWriter.WriteAttributeString("xsi","type", this.Namespaces.Xsi.NS, this.DefaultPrefix + ":" + type);
             }
         }
 
@@ -569,7 +569,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.EndObservation();
                     this.EndSeries();
                     this.EndDataSet();
-                    if (this.IsHigherThanTwoPointOne)
+                    if (this.IsHigherThanTwoPoinZero)
                     {
                         this.WriteFooter(this.FooterMessage);
                     }
@@ -602,7 +602,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected override void EndDataSet()
         {
-            if (!this.IsHigherThanTwoPointOne)
+            if (!this.IsHigherThanTwoPoinZero)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
@@ -632,12 +632,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.EndDataSet();
             }
 
-            NamespacePrefixPair dataSetNS = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne
+            NamespacePrefixPair dataSetNS = !IsHigherThanTwoPoinZero
                                                 ? this.Namespaces.DataSetStructureSpecific
                                                 : this.Namespaces.Message;
             this.WriteStartElement(dataSetNS, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header, dataflow);
-            if (dataflow != null && !this.IsHigherThanTwoPointOne)
+            if (dataflow != null && !this.IsHigherThanTwoPoinZero)
             {
                 this.WriteDataflowValues(dataflow);
             }
@@ -649,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void FlushDataSetAnnotations21()
         {
-            if (this.IsHigherThanTwoPointOne && this._datasetAnnotations != null)
+            if (this.IsHigherThanTwoPoinZero && this._datasetAnnotations != null)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
@@ -661,7 +661,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void FlushSeriesAnnotations21()
         {
-            if (this._seriesAnnotations != null && this.IsHigherThanTwoPointOne && !this.IsFlat)
+            if (this._seriesAnnotations != null && this.IsHigherThanTwoPoinZero && !this.IsFlat)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                 this._seriesAnnotations = null;
@@ -710,7 +710,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this._startedSeries)
             {
-                if (!this.IsHigherThanTwoPointOne)
+                if (!this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                     this._seriesAnnotations = null;

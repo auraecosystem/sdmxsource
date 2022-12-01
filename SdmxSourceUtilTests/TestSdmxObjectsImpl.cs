@@ -40,6 +40,7 @@ namespace SdmxSourceUtilTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     Test unit for <see cref="SdmxObjectsImpl" />
@@ -723,9 +724,25 @@ namespace SdmxSourceUtilTests
             Assert.IsTrue(s2.HasStructures());
             foreach (SdmxStructureType structureType in SdmxStructureType.Values)
             {
-                if (structureType.IsMaintainable)
+                if (structureType.IsMaintainable 
+                    && !structureType.EnumType.IsOneOf(
+                        SdmxStructureEnumType.MetadataProvisionAgreement, 
+                        SdmxStructureEnumType.MetadataConstraint, 
+                        SdmxStructureEnumType.DataConstraint, 
+                        SdmxStructureEnumType.MetadataProviderScheme, 
+                        SdmxStructureEnumType.HierarchyV30, 
+                        SdmxStructureEnumType.HierarchyAssociation, 
+                        SdmxStructureEnumType.ValueList,
+                        SdmxStructureEnumType.StructureMapV30,
+                        SdmxStructureEnumType.ConceptSchemeMapV30,
+                        SdmxStructureEnumType.RepresentationMapV30,
+                        SdmxStructureEnumType.CategorySchemeMapV30,
+                        SdmxStructureEnumType.ConceptSchemeMapV30,
+                        SdmxStructureEnumType.OrganisationSchemeMapV30,
+                        SdmxStructureEnumType.ReportingTaxonomyMapV30
+                        ))
                 {
-                    CollectionAssert.IsNotEmpty(s2.GetMaintainables(structureType.EnumType));
+                    CollectionAssert.IsNotEmpty(s2.GetMaintainables(structureType.EnumType), structureType.ToString());
                     CollectionAssert.IsEmpty(s3.GetMaintainables(structureType.EnumType));
                 }
             }
