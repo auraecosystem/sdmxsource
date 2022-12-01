@@ -1,8 +1,8 @@
 # Changelog
 
-## sdmxsource.net v8.12.3 (2022-11-25)
+## sdmxsource.net v8.13.0 (2022-11-25)
 
-### Details v8.12.3
+### Details v8.13.0
 
 1. Improve complete stub support via REST
 1. Support multiple multiple actions in SDMX-CSV
@@ -10,7 +10,7 @@
 1. Extension HTTP header `X-Range` for Range requests.
 1. Updated 3rd party dependencies.
 
-### Tickets v8.12.3
+### Tickets v8.13.0
 
 The following new features added:
 
