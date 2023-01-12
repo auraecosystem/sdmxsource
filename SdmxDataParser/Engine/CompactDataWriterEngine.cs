@@ -50,6 +50,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// </example>
     public class CompactDataWriterEngine : DataWriterEngineBase
     {
+        private readonly bool _useIntentionallyMissingMeasures;
+
         /// <summary>
         ///     A flag indicating whether the writer should be closed.
         /// </summary>
@@ -184,9 +186,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="outStream">The out stream.</param>
         /// <param name="schemaVersion">The schema version.</param>
         /// <param name="encoding">The encoding.</param>
-        public CompactDataWriterEngine(Stream outStream, SdmxSchema schemaVersion, Encoding encoding)
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        public CompactDataWriterEngine(Stream outStream, SdmxSchema schemaVersion, Encoding encoding, bool useIntentionallyMissingMeasures = false)
             : this(XmlWriter.Create(outStream, new XmlWriterSettings { Encoding = encoding }), schemaVersion)
         {
+            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
             this._closeXmlWriter = true;
         }
 
@@ -483,10 +487,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 this.WriteAttributeString(observationConceptId, obsConceptValue);
             }
-           
-            
 
-            string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
+            string obsValue;
+            if (string.IsNullOrEmpty(primaryMeasureValue))
+            {
+                obsValue = this.DefaultObs;
+            }
+            else
+            {
+                if (this._useIntentionallyMissingMeasures &&
+                    (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue)))
+                {
+                    var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
+                    obsValue = isNumericTextType.HasValue && isNumericTextType.Value ? SdmxConstants.MissingDataValue : primaryMeasureValue;
+                }
+                else
+                {
+                    obsValue = primaryMeasureValue;
+                }
+            }
+
             this.TryWriteAttribute(this._primaryMeasureConcept, obsValue);
             this._startedObservation = true;
             this._totalObservationsWritten++;
