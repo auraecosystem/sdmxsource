@@ -66,6 +66,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class AbstractJsonV20DataWriter : DatasetInfoDataWriterEngine
     {
+        private readonly bool _useIntentionallyMissingMeasures;
+
         /// <summary>
         /// The _log.
         /// </summary>
@@ -125,11 +127,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
         protected AbstractJsonV20DataWriter(
             JsonGenerator jsonGenerator, 
             ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, 
             ISdmxObjectRetrievalManager objectRetrievalManager, 
-            ITranslator translator
+            ITranslator translator,
+            bool useIntentionallyMissingMeasures
         ) : base(superObjectRetrievalManager, objectRetrievalManager)
         {
             this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
@@ -143,6 +147,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.Translator = translator;
             this.StructureJson = new StringWriter();
             this.StructureJsonGenerator = new JsonGenerator(this.StructureJson);
+
+            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
 
             jsonDatasetHeaderWritten = false;
             jsonDatasetStarted = false;
@@ -480,7 +486,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <returns></returns>
         protected string GetObservationValueRawJsonString(string observationValue)
         {
-            if (observationValue == null)
+            if (observationValue == null ||
+                (_useIntentionallyMissingMeasures && !isPrimaryMeasureStringType &&  
+                    (observationValue.Equals(SdmxConstants.MissingDataValue) || observationValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))))
             {
                 return "null";
             }

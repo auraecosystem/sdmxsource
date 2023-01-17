@@ -21,9 +21,6 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
@@ -41,6 +38,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     /// </summary>
     public class SdmxJsonDataWriterFactory : IDataWriterFactory
     {
+        private readonly bool _useIntentionallyMissingMeasures;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxJsonDataWriterFactory"/> class.
+        /// </summary>
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        public SdmxJsonDataWriterFactory(bool useIntentionallyMissingMeasures = false)
+        {
+            _useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
+        }
+
         /// <summary>
         /// Gets the data writer engine.
         /// </summary>
@@ -75,9 +83,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case DataEnumType.Json:
                         return new JsonDataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator);
                     case DataEnumType.Json10:
-                        return new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator);
+                        return new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, _useIntentionallyMissingMeasures);
                     case DataEnumType.Json20:
-                        return new JsonV20DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.SdmxObjectRetrievalManager, sdmxJsonDataFormat.Translator);
+                        return new JsonV20DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.SdmxObjectRetrievalManager, sdmxJsonDataFormat.Translator, _useIntentionallyMissingMeasures);
                 }
             }
 
