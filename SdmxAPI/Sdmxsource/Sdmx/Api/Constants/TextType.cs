@@ -521,7 +521,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            new TextType(
                                                                                            TextEnumType
                                                                                            .Count, 
-                                                                                           false)
+                                                                                           false,
+                                                                                           true)
                                                                                        }, 
                                                                                        {
                                                                                            TextEnumType
