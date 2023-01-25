@@ -114,6 +114,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common
 
         #region constructors
 
+        /// <summary>
+        /// Initialize a new instance from a proxy object
+        /// </summary>
+        /// <param name="proxy"></param>
+        public CommonStructureQueryCore(ICommonStructureQuery proxy)
+        {
+            this._hasSpecificMaintainableId = proxy.HasSpecificMaintainableId;
+            this._requestedDetail = proxy.RequestedDetail;
+            this._referencedDetail = proxy.ReferencedDetail;
+            this._annotationReference = proxy.AnnotationReference;
+            this._childReferences = proxy.SpecificItems;
+            this._versionRequests = proxy.VersionRequests;
+            this._maintainableIds = proxy.MaintainableIds;
+            this._agencyIds = proxy.AgencyIds;
+            this._specificReferences = proxy.SpecificReferences;
+            this._references = proxy.References;
+            this._requestedFormat = proxy.StructureOutputFormat;
+            this._requestSource = proxy.QueryType;
+            this._maintainableTarget = proxy.MaintainableTarget;
+            this._hasSpecificAgencyId = proxy.HasSpecificAgencyId;
+            this._itemCascade = proxy.ItemCascade;
+        }
+
         private CommonStructureQueryCore(Builder builder)
         {
             this._hasSpecificMaintainableId = builder._hasSpecificMaintainableId;
