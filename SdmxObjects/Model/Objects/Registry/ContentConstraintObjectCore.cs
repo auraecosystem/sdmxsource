@@ -402,12 +402,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (CubeRegionType cubeRegionType in cubeRegionsTypes)
             {
-                bool isExcluded = false;
                 bool negate = false;
-                if (cubeRegionType.include)
-                {
-                    isExcluded = !cubeRegionType.include;
-                }
+                bool isExcluded = !cubeRegionType.include;
 
                 var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
                 if (attributeValueSetTypes != null)
