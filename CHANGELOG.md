@@ -1,5 +1,25 @@
 # Changelog
 
+## sdmxsource.net v8.15.0 (2023-01-26)
+
+### Details v8.15.0
+
+1. Support dimensions with missing values in json format
+1. Text format data type `Count` should be considered numeric data type.
+1. Ignore duplicate key/attribute values entries in Cube Regions
+
+### Tickets v8.15.0
+
+The following new features added:
+
+- SDMXRI-2023: Support dimensions with NULL values in JSON writer (OECD needs to output wildcarded observations) (OECD,PULL_REQUEST)
+- SDMXRI-2029: Update textType Count as numeric (OECD,PULL_REQUEST)
+- SDMXRI-2025: Retrieve intentionally missing values (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-2028: Expecting error when uploading content constraint with duplicated codes in a repeated concept
+
 ## sdmxsource.net v8.13.0 (2022-11-25)
 
 ### Details v8.13.0
