@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -123,9 +123,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._keyValues = new List<IKeyValues>();
             this._attributeValues = new List<IKeyValues>();
             var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
+
+            ISet<string> ensureNoDuplicate = new HashSet<string>(StringComparer.Ordinal);
             if (attributeValueSetTypes != null)
             {
-                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
+                // we ignore any duplicate key/attribute value for the same component as it is not clear yet how to handle it
+                // if a specific case is found that we need to workaround we can see then
+                // Note component IDs are unique so the same set is used for both attributes and dimensions
+                // Note ISet<>.Add returns true if the item doesn't exist in the ISet<>
+                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes.Where(x => ensureNoDuplicate.Add(x.id)))
                 {
                     if (!valueSetType.include)
                     {
@@ -144,7 +150,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             var cubeRegionKeyTypes = cubeRegionType.GetTypedKeyValue<CubeRegionKeyType>();
             if (cubeRegionKeyTypes != null)
             {
-                foreach (var valueSetType0 in cubeRegionKeyTypes)
+                // we ignore any duplicate key/attribute value for the same component as it is not clear yet how to handle it
+                // if a specific case is found that we need to workaround we can see then
+                // Note component IDs are unique so the same set is used for both attributes and dimensions
+                // Note ISet<>.Add returns true if the item doesn't exist in the ISet<>
+                foreach (var valueSetType0 in cubeRegionKeyTypes.Where(x => ensureNoDuplicate.Add(x.id)))
                 {
                     if (!valueSetType0.include)
                     {

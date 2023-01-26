@@ -81,7 +81,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._values = new List<string>();
             this._caseCadeList = new List<string>();
             this._id = mutable.Id;
-            this._values.AddRange(mutable.KeyValues);
+            ISet<string> ensureUnique = new HashSet<string>(StringComparer.Ordinal);
+            foreach(var value in mutable.KeyValues)
+            {
+                // ISet.Add returns true if the item doesn't exist already in the Set
+                if (ensureUnique.Add(value))
+                {
+                    this._values.Add(value);
+                }
+            }
 
             foreach (string value in this._values)
             {
@@ -140,12 +148,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (keyValueType.Value != null)
             {
+
+                ISet<string> ensureUnique = new HashSet<string>(StringComparer.Ordinal);
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
-                    this._values.Add(dataKeyType.TypedValue);
-                    if (dataKeyType.cascadeValues)
+                    // ISet.Add returns true if the item doesn't exist already in the Set
+                    if (ensureUnique.Add(dataKeyType.TypedValue))
                     {
-                        this._caseCadeList.Add(dataKeyType.TypedValue);
+                        this._values.Add(dataKeyType.TypedValue);
+                        if (dataKeyType.cascadeValues)
+                        {
+                            this._caseCadeList.Add(dataKeyType.TypedValue);
+                        }
                     }
                 }
             }
