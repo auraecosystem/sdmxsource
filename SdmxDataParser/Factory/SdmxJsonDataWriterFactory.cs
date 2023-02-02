@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     public class SdmxJsonDataWriterFactory : IDataWriterFactory
     {
         private readonly bool _useIntentionallyMissingMeasures;
+        public bool UseHierarchicalCodelists { get; set; }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxJsonDataWriterFactory"/> class.
@@ -85,7 +86,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case DataEnumType.Json10:
                         return new JsonV10DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.Translator, _useIntentionallyMissingMeasures);
                     case DataEnumType.Json20:
-                        return new JsonV20DataWriterEngine(outStream, sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, sdmxJsonDataFormat.SdmxObjectRetrievalManager, sdmxJsonDataFormat.Translator, _useIntentionallyMissingMeasures);
+                        return new JsonV20DataWriterEngine(
+                            outStream, 
+                            sdmxJsonDataFormat.SdmxSuperObjectRetrievalManager, 
+                            sdmxJsonDataFormat.SdmxObjectRetrievalManager, 
+                            sdmxJsonDataFormat.Translator, 
+                            _useIntentionallyMissingMeasures,
+                            UseHierarchicalCodelists
+                         );
                 }
             }
 
