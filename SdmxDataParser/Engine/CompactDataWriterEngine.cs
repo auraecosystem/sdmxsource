@@ -488,26 +488,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.WriteAttributeString(observationConceptId, obsConceptValue);
             }
 
-            string obsValue;
-            if (string.IsNullOrEmpty(primaryMeasureValue))
+            if (!this._useIntentionallyMissingMeasures)
             {
-                obsValue = this.DefaultObs;
+                this.TryWriteAttribute(this._primaryMeasureConcept, string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue);
             }
             else
             {
-                if (this._useIntentionallyMissingMeasures &&
-                    (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue)))
+                string obsValue;
+                var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
+
+                if (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))
                 {
-                    var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
                     obsValue = isNumericTextType.HasValue && isNumericTextType.Value ? SdmxConstants.MissingDataValue : primaryMeasureValue;
                 }
                 else
                 {
                     obsValue = primaryMeasureValue;
                 }
+
+                this.TryWriteAttribute(this._primaryMeasureConcept, obsValue, isNumericTextType);
             }
 
-            this.TryWriteAttribute(this._primaryMeasureConcept, obsValue);
             this._startedObservation = true;
             this._totalObservationsWritten++;
 
