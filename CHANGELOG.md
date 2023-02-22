@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.15.1 (2023-02-22)
+
+### Details v8.15.1
+
+1. Add a conditional parameter to JsonWriter 2.0 and NSI to include parent codes without data , that have children with data. Use parent-child relation from a hierarchical codelist, that might be attached to DSD/Dataflow through an annotation.
+
+### Tickets v8.15.1
+
+The following new features added:
+
+- SDMXRI-2037: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.15.0 (2023-01-26)
 
 ### Details v8.15.0
