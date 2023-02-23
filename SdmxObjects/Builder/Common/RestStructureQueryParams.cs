@@ -92,18 +92,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
             {
                 throw new ArgumentNullException(nameof(structureType));
             }
-            if (agencyId == null)
-            {
-                throw new ArgumentNullException(nameof(agencyId));
-            }
-            if (resourceId == null)
-            {
-                throw new ArgumentNullException(nameof(resourceId));
-            }
-            if (version == null)
-            {
-                throw new ArgumentNullException(nameof(version));
-            }
 
             StructureOutputFormat = structureOutputFormat;
             StructureType = structureType;
