@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 {
     using System;
     using System.Collections.Generic;
+    using System.Data;
     using System.Linq;
     using System.Text;
     using System.Xml;
@@ -50,7 +51,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             writer.WriteEndElement();
             //  <mes:Prepared>2021-03-08T17:57:45Z</mes:Prepared>
             writer.WriteStartElement("Prepared", SdmxConstants.MessageNs300);
-            writer.WriteString(DateUtil.FormatDate((DateTime)header.Prepared?.ToUniversalTime()));
+            if (header.Prepared.HasValue)
+            {
+                writer.WriteString(DateUtil.FormatDate(header.Prepared.Value));
+            }
+            else
+            {
+                // mandatory field default to now
+                writer.WriteString(DateUtil.FormatDate(DateTimeOffset.Now));
+            }
+
             writer.WriteEndElement();
             // <mes:Sender id="Unknown" />
             Write("Sender", header.Sender, writer);
