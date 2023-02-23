@@ -1,5 +1,63 @@
 # Changelog
 
+## sdmxsource.net v8.15.1 (2023-02-22)
+
+### Details v8.15.1
+
+1. Add a conditional parameter to JsonWriter 2.0 and NSI to include parent codes without data , that have children with data. Use parent-child relation from a hierarchical codelist, that might be attached to DSD/Dataflow through an annotation.
+
+### Tickets v8.15.1
+
+The following new features added:
+
+- SDMXRI-2037: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. (OECD,PULL_REQUEST)
+
+## sdmxsource.net v8.15.0 (2023-01-26)
+
+### Details v8.15.0
+
+1. Support dimensions with missing values in json format
+1. Text format data type `Count` should be considered numeric data type.
+1. Ignore duplicate key/attribute values entries in Cube Regions
+
+### Tickets v8.15.0
+
+The following new features added:
+
+- SDMXRI-2023: Support dimensions with NULL values in JSON writer (OECD needs to output wildcarded observations) (OECD,PULL_REQUEST)
+- SDMXRI-2029: Update textType Count as numeric (OECD,PULL_REQUEST)
+- SDMXRI-2025: Retrieve intentionally missing values (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-2028: Expecting error when uploading content constraint with duplicated codes in a repeated concept
+
+## sdmxsource.net v8.13.0 (2022-11-25)
+
+### Details v8.13.0
+
+1. Improve complete stub support via REST
+1. Support multiple multiple actions in SDMX-CSV
+1. SDMX-CSV can use now culture specific decimal separator
+1. Extension HTTP header `X-Range` for Range requests.
+1. Updated 3rd party dependencies.
+
+### Tickets v8.13.0
+
+The following new features added:
+
+- SDMXRI-2006: Suuport multiple startDatalow calls and inlude Action column in csv2.0 to support multiple actions (Append, Delete) (OECD)
+- SDMXRI-1970: Culture specific column and decimal separators in sdmx csv (OECD,PULL_REQUEST)
+- SDMXRI-1878: Add errors array in json v1 and v2 (OECD,PULL_REQUEST)
+- SDMXRI-1991: XML reader yields the datasets twice when there is only one empty in the data file (OECD)
+- SDMXRI-1990: Update 3rd party dependencies for the public release (.NET)
+- SDMXRI-1982: Add alternative usage of 'X-Range' header for range requests (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-1947: detail=allcompletestubs parameter doesn't return all related artefact's annotations
+
+
 ## sdmxsource.net v9.0.0-alpha.2 (2022-11-03)
 
 ### Details v9.0.0-alpha.2

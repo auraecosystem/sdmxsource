@@ -252,7 +252,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
             //VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"it\":\"This is a sample comment - 10101010\",\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"it\":\"This is a sample comment - 2018-Q1\",\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
             //    result, "data.structure.attributes.observation[0]");
@@ -262,7 +262,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Frequency\",\"names\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annual\",\"names\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":\"quarterly\",\"names\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-            VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+            VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                 result, "data.structure.attributes.observation[8]");
 
             VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -279,15 +279,15 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // -------
 
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00Z\",\"end\":\"2002-09-30T00:00:00Z\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00Z\",\"end\":\"2012-12-31T23:59:59Z\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00Z\",\"end\":\"2017-12-31T23:59:59Z\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-            VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+            VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                 result, "data.structure.attributes.series[0]");
 
             VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -304,11 +304,11 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // -------
-            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2019-01-01T00:00:00Z\",\"end\":\"2019-12-31T23:59:59Z\",\"id\":\"2019\",\"name\":\"2019\",\"names\":{\"en\":\"2019\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2019-01-01T00:00:00\",\"end\":\"2019-12-31T23:59:59\",\"id\":\"2019\",\"name\":\"2019\",\"names\":{\"en\":\"2019\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
             VerifyJObject("{\"id\":\"TEST_ATTR_GROUP_CODED\",\"name\":\"Reference metadata at dataflow level (in English)\",\"names\":{\"en\":\"Reference metadata at dataflow level (in English)\"},\"roles\":[\"METADATA_EN\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"P1D\",\"order\":5,\"name\":\"Daily\",\"names\":{\"en\":\"Daily\"}},{\"id\":\"P7D\",\"order\":4,\"name\":\"Weekly\",\"names\":{\"en\":\"Weekly\"}}]}",
@@ -341,7 +341,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // -------
@@ -533,7 +533,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"it\":\"Collection\",\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"it\":\"Beginning of period\",\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Commento\",\"names\":{\"it\":\"Commento\",\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Commento\",\"names\":{\"it\":\"Commento\",\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // Format specific checks
@@ -542,7 +542,7 @@ namespace SdmxDataParserTests
                 VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Periodicità\",\"names\":{\"it\":\"Periodicità\",\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annuale\",\"names\":{\"it\":\"annuale\",\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":\"trimestrale\",\"names\":{\"it\":\"trimestrale\",\"en\":\"quarterly\"},\"annotations\":[1]}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Titolo\",\"names\":{\"it\":\"Titolo\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Titolo\",\"names\":{\"it\":\"Titolo\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.observation[8]");
 
                 VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -554,10 +554,10 @@ namespace SdmxDataParserTests
             }
             else
             {
-                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Periodo di tempo\",\"names\":{\"it\":\"Periodo di tempo\",\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00Z\",\"end\":\"2002-09-30T00:00:00Z\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00Z\",\"end\":\"2012-12-31T23:59:59Z\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00Z\",\"end\":\"2017-12-31T23:59:59Z\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
+                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Periodo di tempo\",\"names\":{\"it\":\"Periodo di tempo\",\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Titolo\",\"names\":{\"it\":\"Titolo\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Titolo\",\"names\":{\"it\":\"Titolo\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.series[0]");
 
                 VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -687,7 +687,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Megjegyzés\",\"names\":{\"hu\":\"Megjegyzés\",\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Megjegyzés\",\"names\":{\"hu\":\"Megjegyzés\",\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // Format specific checks
@@ -696,7 +696,7 @@ namespace SdmxDataParserTests
                 VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Frequency\",\"names\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annual\",\"names\":{\"en\":\"annual\"}},{\"id\":\"Q\",\"order\":6,\"name\":\"quarterly\",\"names\":{\"en\":\"quarterly\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Cim\",\"names\":{\"hu\":\"Cim\",\"hu-HU\":\"Cim (HU)\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Cim\",\"names\":{\"hu\":\"Cim\",\"hu-HU\":\"Cim (HU)\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.observation[8]");
 
                 VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -708,10 +708,10 @@ namespace SdmxDataParserTests
             }
             else
             {
-                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00Z\",\"end\":\"2002-09-30T00:00:00Z\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00Z\",\"end\":\"2012-12-31T23:59:59Z\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00Z\",\"end\":\"2017-12-31T23:59:59Z\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
+                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Cim\",\"names\":{\"hu\":\"Cim\",\"hu-HU\":\"Cim (HU)\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Cim\",\"names\":{\"hu\":\"Cim\",\"hu-HU\":\"Cim (HU)\",\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.series[0]");
 
                 VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -841,7 +841,7 @@ namespace SdmxDataParserTests
             VerifyJObject("{\"id\":\"COLLECTION\",\"name\":\"Collection\",\"names\":{\"en\":\"Collection\"},\"roles\":[\"COLLECTION\"],\"relationship\":{\"none\":{}},\"values\":[{\"id\":\"B\",\"order\":1,\"name\":\"Beginning of period\",\"names\":{\"en\":\"Beginning of period\"}}]}",
                 result, "data.structure.attributes.dataSet[0]");
 
-            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
+            VerifyJObject("{\"id\":\"COMMENT\",\"name\":\"Comment\",\"names\":{\"en\":\"Comment\"},\"roles\":[\"COMMENT\"],\"relationship\":{\"primaryMeasure\":\"OBS_VALUE\"},\"values\":[{\"id\":\"This is a sample comment - 10101010\",\"name\":\"This is a sample comment - 10101010\",\"names\":{\"en\":\"This is a sample comment - 10101010\"}},{\"id\":\"This is a sample comment - 2018-Q1\",\"name\":\"This is a sample comment - 2018-Q1\",\"names\":{\"en\":\"This is a sample comment - 2018-Q1\"}}]}",
                 result, "data.structure.attributes.observation[0]");
 
             // Format specific checks
@@ -850,7 +850,7 @@ namespace SdmxDataParserTests
                 VerifyJObject("{\"id\":\"FREQ\",\"name\":\"Frequency\",\"names\":{\"en\":\"Frequency\"},\"keyPosition\":0,\"roles\":[\"FREQ\"],\"values\":[{\"id\":\"A\",\"order\":0,\"name\":\"annual\",\"names\":{\"en\":\"annual\"},\"annotations\":[0]},{\"id\":\"Q\",\"order\":6,\"name\":\"quarterly\",\"names\":{\"en\":\"quarterly\"},\"annotations\":[1]}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.observation[8]");
 
                 VerifyJObject("\"A\"", result, "data.structure.dimensions.observation[0].values[0].id");
@@ -861,10 +861,10 @@ namespace SdmxDataParserTests
             }
             else
             {
-                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00Z\",\"end\":\"2002-12-31T23:59:59Z\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00Z\",\"end\":\"2002-09-30T00:00:00Z\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00Z\",\"end\":\"2012-12-31T23:59:59Z\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00Z\",\"end\":\"2017-12-31T23:59:59Z\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-12-31T23:59:59Z\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00Z\",\"end\":\"2018-03-31T00:00:00Z\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
+                VerifyJObject("{\"id\":\"TIME_PERIOD\",\"name\":\"Time period\",\"names\":{\"en\":\"Time period\"},\"keyPosition\":9,\"roles\":[\"TIME_PERIOD\"],\"values\":[{\"start\":\"2002-01-01T00:00:00\",\"end\":\"2002-12-31T23:59:59\",\"id\":\"2002\",\"name\":\"2002\",\"names\":{\"en\":\"2002\"}},{\"start\":\"2002-07-01T00:00:00\",\"end\":\"2002-09-30T00:00:00\",\"id\":\"2002-Q3\",\"name\":\"2002-Q3\",\"names\":{\"en\":\"2002-Q3\"}},{\"start\":\"2012-01-01T00:00:00\",\"end\":\"2012-12-31T23:59:59\",\"id\":\"2012\",\"name\":\"2012\",\"names\":{\"en\":\"2012\"}},{\"start\":\"2017-01-01T00:00:00\",\"end\":\"2017-12-31T23:59:59\",\"id\":\"2017\",\"name\":\"2017\",\"names\":{\"en\":\"2017\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-12-31T23:59:59\",\"id\":\"2018\",\"name\":\"2018\",\"names\":{\"en\":\"2018\"}},{\"start\":\"2018-01-01T00:00:00\",\"end\":\"2018-03-31T00:00:00\",\"id\":\"2018-Q1\",\"name\":\"2018-Q1\",\"names\":{\"en\":\"2018-Q1\"}}]}",
                 result, "data.structure.dimensions.observation[0]");
 
-                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
+                VerifyJObject("{\"id\":\"TITLE\",\"name\":\"Title\",\"names\":{\"en\":\"Title\"},\"roles\":[\"TITLE\"],\"relationship\":{\"dimensions\":[\"FREQ\",\"ADJUSTMENT\"]},\"values\":[{\"id\":\"This is a sample TITLE\",\"name\":\"This is a sample TITLE\",\"names\":{\"en\":\"This is a sample TITLE\"}}]}",
                     result, "data.structure.attributes.series[0]");
 
                 VerifyJObject("\"2002\"", result, "data.structure.dimensions.observation[0].values[0].id");

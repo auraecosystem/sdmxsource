@@ -86,6 +86,20 @@ namespace SdmxObjectsTests
             Assert.DoesNotThrow(() => immutableConstraint.EndDate = new SdmxDateCore(baseDateTime, TimeFormatEnumType.DateTime));
             Assert.Throws<SdmxSemmanticException>(() => immutableConstraint.StartDate = new SdmxDateCore(baseDateTime.AddSeconds(1), TimeFormatEnumType.DateTime));
         }
+        [Test]
+        public void TestContentConstraintWithDuplicteKeyValues()
+        {
+            var immutableConstraint = GetConstraintsDuplicates().FirstOrDefault(x => string.Equals(x.Id, "CR_DSD_SNA@DF_SNA_TABLE4", StringComparison.Ordinal));
+            
+            Assert.IsNotNull(immutableConstraint);
+            ICubeRegion cubeRegion = immutableConstraint.IncludedCubeRegion;
+            var refSector = cubeRegion.KeyValues.Where(x => "REF_SECTOR".Equals(x.Id, StringComparison.Ordinal)).ToArray();
+            Assert.IsNotNull(refSector);
+            Assert.That(refSector.Length, Is.EqualTo(1),string.Join(", ", refSector.Select(x => x.Id)));
+            Assert.That(refSector[0].Values.Count, Is.EqualTo(1));
+
+        }
+
 
         private static IList<IContentConstraintObject> GetConstraints()
         {
@@ -115,6 +129,16 @@ namespace SdmxObjectsTests
             }
 
             return contentConstraintObjects;
+        }
+        private static ISet<IContentConstraintObject> GetConstraintsDuplicates()
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager();
+            DirectoryInfo testDir = new DirectoryInfo("tests/v21/structure");
+            if (!testDir.Exists)
+            {
+                Trace.WriteLine(string.Format("Test directory '{0}' not found ", testDir.FullName));
+            }
+            return new FileInfo(Path.Combine(testDir.FullName, "NAD_TEST_Multiple.xml")).GetSdmxObjects(parsingManager).ContentConstraintObjects;
         }
     }
 }

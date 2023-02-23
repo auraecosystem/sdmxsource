@@ -23,11 +23,15 @@
 // -----------------------------------------------------------------------
 
 using Newtonsoft.Json;
+using NSubstitute;
 using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Util.Date;
+using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace SdmxDataParserTests
 {
@@ -97,7 +101,10 @@ namespace SdmxDataParserTests
 
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), new ReportedDateEngine()), null);
             var factory = new ReadableDataLocationFactory();
-            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory());
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = true
+            });
 
             using (Stream writer = File.Create(fileName))
             using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
@@ -281,6 +288,140 @@ namespace SdmxDataParserTests
             }
         }
 
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml|tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", true, 5)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml|tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", false, 1)]
+        public void TestHierarchicalCodelist(string pathToStructures, string dfId, bool useHcl, int expectedCodeCount)
+        {
+            var sdmxObjects = GetSdmxObjects(pathToStructures);
+
+            var objectRetrievalManager = new InMemoryRetrievalManager(sdmxObjects);
+            var dataflow = sdmxObjects.Dataflows.First(x => x.Id == dfId);
+            var dsd = objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef);
+
+            Assert.IsNotNull(dataflow);
+            Assert.IsNotNull(dsd);
+
+            // -----------------------
+
+            var preferedLanguageTranslator = new BestMatchLanguageTranslator(
+                new List<CultureInfo>() { CultureInfo.GetCultureInfo("it-IT"), CultureInfo.GetCultureInfo("fr"), CultureInfo.GetCultureInfo("en-US") },
+                sdmxObjects,
+                CultureInfo.GetCultureInfo("en"));
+
+            var sdmxJsonFormat = new SdmxJsonDataFormat(
+                new InMemorySdmxSuperObjectRetrievalManager(new SuperObjectsBuilder(), sdmxObjects),
+                DataType.GetFromEnum(DataEnumType.Json20),
+                preferedLanguageTranslator,
+                objectRetrievalManager
+            );
+
+            var dataWriterManager = new DataWriterManager(new SdmxJsonDataWriterFactory()
+            {
+                UseHierarchicalCodelists = useHcl
+            });
+            // -----------------------
+
+            var outputFile = "tests/v21/hcl_tests.json";
+
+            using (Stream writer = File.Create(outputFile))
+            using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(sdmxJsonFormat, writer))
+            {
+                var dimensionAtObservation = DatasetStructureReference.AllDimensions;
+                var dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, dimensionAtObservation); //"TIME_PERIOD"
+                var datasetHeader = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+
+                dataWriter.StartDataset(dataflow, dsd, datasetHeader, null);
+
+                // series
+                dataWriter.StartSeries();
+                dataWriter.WriteSeriesKeyValue("REF_AREA", "USA");
+                dataWriter.WriteSeriesKeyValue("MEASURE", "M1");
+                dataWriter.WriteSeriesKeyValue("FREQ", "A");
+
+                // observations
+                dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, "2021", "1");
+                dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, "2022", "2");
+                dataWriter.WriteObservation(DimensionObject.TimeDimensionFixedId, "2023", "3");
+            }
+
+            var jObject = JObject.Parse(File.ReadAllText(outputFile), new JsonLoadSettings() { LineInfoHandling = LineInfoHandling.Ignore });
+
+            Assert.IsNotNull(jObject);
+
+            var refArea = jObject.SelectToken("data.structures[0].dimensions.observation[0]");
+
+            Assert.IsNotNull(refArea);
+
+            Assert.AreEqual("REF_AREA", refArea["id"]?.Value<string>());
+            Assert.AreEqual(expectedCodeCount, ((JArray) refArea["values"])?.Count);
+            Assert.AreEqual("USA", ((JArray)refArea["values"])[0]["id"]?.Value<string>());
+            Assert.AreEqual(useHcl, ((JArray)refArea["values"])[0]["parents"] != null);
+        }
+
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "CONT_EN", "USA", 2, "USA/A2/A/W")]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "CONT_EN", "FRA", 2, "FRA/OECD")]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "CONT_FR", "USA", 2, "USA/A2/A/W")]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "CONT_FR", "GBR", 1, "GBR/OECD")]
+        public void TestHclRetrieval(string hclStructurePath, string hierarchy, string code, int parentCount, string longestPath)
+        {
+            var sdmxObjects = GetSdmxObjects(hclStructurePath);
+            var hcl = sdmxObjects.HierarchicalCodelists.First();
+            var dict = HclSupport.RetrieveHclCodes(hcl, hierarchy);
+
+            Assert.IsNotNull(dict);
+            Assert.IsTrue(dict.TryGetValue(code, out var hclCode));
+            Assert.AreEqual(parentCount, hclCode.Parents.Count);
+
+            var (height, path) = HclSupport.MaxHeight(dict, code);
+
+            Assert.AreEqual(longestPath, path);
+        }
+
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", "en", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", "ee", 0)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "en", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "lv", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_LOCALISED_HIERARCHY", "en", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_LOCALISED_HIERARCHY", "hu", 0)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_NONLOCALISED_HIERARCHY", "en", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_NONLOCALISED_HIERARCHY", "hu", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NO_HIERARCHY", "en", 0)]
+        public void AnnotationReadTests(string hclStructurePath, string dsdStructurePath, string dfId, string language, int expectedCount)
+        {
+            var hclSdmxObjects = GetSdmxObjects(hclStructurePath);
+            var dsdSdmxObjects = GetSdmxObjects(dsdStructurePath);
+
+            dsdSdmxObjects.Merge(hclSdmxObjects);
+
+            var objectRetrievalManager = new InMemoryRetrievalManager(dsdSdmxObjects);
+
+            var dataflow = dsdSdmxObjects.Dataflows.First(x => x.Id == dfId);
+            var dsd = objectRetrievalManager.GetMaintainableObject<IDataStructureObject>(dataflow.DataStructureRef);
+
+            Assert.IsNotNull(dataflow);
+            Assert.IsNotNull(dsd);
+
+            var dict = HclSupport.RetrieveHclCodes(dataflow, dsd, objectRetrievalManager, language);
+
+            Assert.AreEqual(expectedCount, dict.Count);
+
+            if (expectedCount > 0)
+            {
+                Assert.IsTrue(dict.ContainsKey("REF_AREA"));
+                Assert.AreEqual("USA/A2/A/W", HclSupport.MaxHeight(dict["REF_AREA"], "USA").path);
+            }
+        }
+
+        [TestCase("REF_AREA:TEST:HCL_TEST(1.0).CONT_EN", true)]
+        [TestCase("REF_AREA:TEST/HCL_TEST(1.0).CONT_EN", false)]
+        public void HclReferenceParseTest(string reference, bool isValid)
+        {
+            var hclRef = HclSupport.ParseHclPath(reference);
+
+            Assert.AreEqual(isValid, hclRef != null);
+        }
+        
+
         [Test]
         public void ParseMetaJson()
         {
@@ -294,17 +435,20 @@ namespace SdmxDataParserTests
         /// Gets the SDMX objects.
         /// </summary>
         /// <returns>The <see cref="ISdmxObjects"/>.</returns>
-        private static ISdmxObjects GetSdmxObjects(string fileName)
+        private static ISdmxObjects GetSdmxObjects(string path)
         {
-            ISdmxObjects objects;
-            var file = new FileInfo(fileName);
-            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
-            using (var readable = new FileReadableDataLocation(file))
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            
+            foreach (var filename in path.Split('|'))
             {
-                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
-                objects = structureWorkspace.GetStructureObjects(false);
+                IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
+                using (var readable = new FileReadableDataLocation(new FileInfo(filename)))
+                {
+                    IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
+                    objects.Merge(structureWorkspace.GetStructureObjects(false));
+                }
             }
-
+            
             return objects;
         }
 

@@ -2,6 +2,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using Api.Constants;
     using Api.Engine;
@@ -60,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._csvOptions = options;
             this._translator = translator;
 
-            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration(translator.SelectedLanguage)
+            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration(options.UseCultureSpecificColumnAndDecimalSeparators ? translator.SelectedLanguage : translator.DefaultLanguage)
             {
                 Encoding = options.Encoding
             });
@@ -323,10 +324,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected string GetValue(string value, Column column)
         {
-            if (column.IsNumericTextType && decimal.TryParse(value, out var decimalValue))
-            {
-                value = decimalValue.ToString(_translator.SelectedLanguage);
-            }
+            value = GetCultureSpecificValue(value, column);
 
             if (!this._csvOptions.UseLabels || column.IsMeta)
             {
@@ -334,6 +332,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             }
 
             return column.GetCodeLabel(this.currentDsdSuperObject, this._translator, value);
+        }
+
+        protected string GetCultureSpecificValue(string value, Column column)
+        {
+            if (this._csvOptions.UseIntentionallyMissingMeasures && 
+                (value.Equals(SdmxConstants.MissingDataValue) || value.Equals(SdmxConstants.MissingSdmxCsvDataValue)))
+            {
+                var isNumericTextType = this.currentDsdSuperObject?.PrimaryMeasure?.TextFormat?.TextType?.IsNumericTextType;
+
+                if (isNumericTextType.HasValue && isNumericTextType.Value)
+                {
+                    return SdmxConstants.MissingSdmxCsvDataValue;
+                }
+            }
+
+            if (this._csvOptions.UseCultureSpecificColumnAndDecimalSeparators &&
+                column.IsNumericTextType &&
+                !this._translator.DefaultLanguage.Equals(this._translator.SelectedLanguage) &&
+                decimal.TryParse(value, NumberStyles.Number, this._translator.DefaultLanguage, out var decimalValue))
+            {
+                return decimalValue.ToString(_translator.SelectedLanguage);
+            }
+
+            return value;
         }
 
         protected void ResetSeriesKey()

@@ -210,6 +210,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public const string MissingDataValue = "NaN";
 
         /// <summary>
+        ///     The missing data value in sdmx csv format.
+        /// </summary>
+        public const string MissingSdmxCsvDataValue = "#N/A";
+
+        /// <summary>
         ///     The query message root node.
         /// </summary>
         public const string QueryMessageRootNode = "QueryMessage";

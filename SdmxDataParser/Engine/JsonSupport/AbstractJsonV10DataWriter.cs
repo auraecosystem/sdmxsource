@@ -62,6 +62,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class AbstractJsonV10DataWriter : DatasetInfoDataWriterEngine
     {
+        private readonly bool _useIntentionallyMissingMeasures;
+
         /// <summary>
         /// The _log.
         /// </summary>
@@ -103,7 +105,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        protected AbstractJsonV10DataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator) : base(superObjectRetrievalManager)
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        protected AbstractJsonV10DataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, bool useIntentionallyMissingMeasures) : base(superObjectRetrievalManager)
         {
             this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
             this._annotations = new List<IAnnotation>();
@@ -112,6 +115,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator = jsonGenerator;
             this.Translator = translator;
             _groupAttributeValues = new Dictionary<string, Dictionary<string, Tuple<string, IList<IKeyValue>>>>();
+
+            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
 
             jsonDatasetHeaderWritten = false;
             jsonDatasetStarted = false;
@@ -439,7 +444,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <returns></returns>
         protected string GetObservationValueRawJsonString(string observationValue)
         {
-            if (observationValue == null)
+            if (observationValue == null ||
+                (_useIntentionallyMissingMeasures && !isPrimaryMeasureStringType && 
+                    (observationValue.Equals(SdmxConstants.MissingDataValue) || observationValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))))
             {
                 return "null";
             }

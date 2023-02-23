@@ -66,6 +66,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class AbstractJsonV20DataWriter : DatasetInfoDataWriterEngine
     {
+        private readonly bool _useIntentionallyMissingMeasures;
+        private readonly bool _useHierarchicalCodelists;
+
         /// <summary>
         /// The _log.
         /// </summary>
@@ -109,6 +112,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         protected Dictionary<string, int> _groupAttributes;
         private Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>> _metadataAttributes;
+        private Dictionary<string, Dictionary<string, HclSupport.HclCode>> _hclDictionary;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractJsonDataWriter"/> class.
@@ -125,11 +129,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        /// <param name="useHierarchicalCodelists">Use Hierarchical codelists through dataflow/dsd annotation</param>
         protected AbstractJsonV20DataWriter(
             JsonGenerator jsonGenerator, 
             ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, 
             ISdmxObjectRetrievalManager objectRetrievalManager, 
-            ITranslator translator
+            ITranslator translator,
+            bool useIntentionallyMissingMeasures,
+            bool useHierarchicalCodelists
         ) : base(superObjectRetrievalManager, objectRetrievalManager)
         {
             this._codelistItemOrderMap = new Dictionary<string, Dictionary<string, Tuple<ICode, int>>>();
@@ -143,6 +151,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.Translator = translator;
             this.StructureJson = new StringWriter();
             this.StructureJsonGenerator = new JsonGenerator(this.StructureJson);
+
+            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
+            this._useHierarchicalCodelists = useHierarchicalCodelists;
 
             jsonDatasetHeaderWritten = false;
             jsonDatasetStarted = false;
@@ -204,6 +215,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
 
             base.StartDataset(dataflow, dsd, header, null);
+            this.BindHierarchicalCodelists(dataflow, dsd);
 
             // TextFormat is null when representation is enumeration (codelist)
             var measureTextType = CurrentDsdSuperObject.PrimaryMeasure.TextFormat?.TextType.EnumType;
@@ -480,7 +492,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <returns></returns>
         protected string GetObservationValueRawJsonString(string observationValue)
         {
-            if (observationValue == null)
+            if (observationValue == null ||
+                (_useIntentionallyMissingMeasures && !isPrimaryMeasureStringType &&  
+                    (observationValue.Equals(SdmxConstants.MissingDataValue) || observationValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))))
             {
                 return "null";
             }
@@ -848,7 +862,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             _log.Debug("[values]");
             this.StructureJsonGenerator.WriteArrayFieldStart("values");
-            var allCodes = this.GetReportedValues(component.Id);
+            var allCodes = new List<string>(this.GetReportedValues(component.Id));
+
+            var codelist = isTime ? null : component.GetCodelist(true);
+            var map = !isTime && _useHierarchicalCodelists && this._hclDictionary.ContainsKey(component.Id)
+                ? this._hclDictionary[component.Id]
+                : null;
+
+            if (map != null)
+            {
+                var allParents = new HashSet<string>();
+                foreach (var p in allCodes.SelectMany(currentCode => HclSupport.GetAllParents(map, currentCode)))
+                {
+                    allParents.Add(p);
+                }
+                allCodes.AddRange(allParents);
+            }
 
             foreach (var currentCode in allCodes)
             {
@@ -866,7 +895,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 }
                 else
                 {
-                    var codelist = component.GetCodelist(true);
                     var code = FindCodelistItemByValue(codelist, currentCode);
 
                     if (code != null)
@@ -878,6 +906,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         if (!string.IsNullOrEmpty(code.Item1.ParentCode))
                         {
                             this.StructureJsonGenerator.WriteStringField("parent", code.Item1.ParentCode);
+                        }
+
+                        if (_useHierarchicalCodelists && map!=null)
+                        {
+                            var parents = map.TryGetValue(currentCode, out var hcl) 
+                                ? hcl.Parents 
+                                : Enumerable.Empty<string>();
+
+                            if (parents.Any())
+                            {
+                                this.StructureJsonGenerator.WriteArrayFieldStart("parents");
+                                foreach (var p in parents)
+                                {
+                                    this.StructureJsonGenerator.WriteString(p);
+                                }
+                                this.StructureJsonGenerator.WriteEndArray();
+                            }
                         }
 
                         if (ObjectUtil.ValidCollection(code.Item1.Annotations))
@@ -1260,5 +1305,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             _log.Debug("{/error}");
             this.JsonGenerator.WriteEndObject();
         }
+
+        #region Hierarchical Codelist support through dataflow/dsd annotations
+
+        private void BindHierarchicalCodelists(IDataflowObject dataflow, IDataStructureObject dsd)
+        {
+            if (_useHierarchicalCodelists)
+            {
+                var lang = this.Translator.SelectedLanguage ?? this.Translator.DefaultLanguage;
+
+                this._hclDictionary = HclSupport.RetrieveHclCodes(
+                    dataflow, 
+                    dsd, 
+                    this.ObjectRetrievalManager, 
+                    lang?.TwoLetterISOLanguageName ?? "en"
+                );
+            }
+        }
+
+        #endregion
     }
 }

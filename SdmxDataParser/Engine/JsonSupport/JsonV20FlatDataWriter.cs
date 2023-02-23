@@ -83,11 +83,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        /// <param name="useHierarchicalCodelists">Use Hierarchical codelists through dataflow/dsd annotation</param>
         public JsonV20FlatDataWriter(
             JsonGenerator jsonGenerator, 
             ISdmxSuperObjectRetrievalManager superObjectRetrievalManager,
             ISdmxObjectRetrievalManager objectRetrievalManager,
-            ITranslator translator) : base(jsonGenerator, superObjectRetrievalManager, objectRetrievalManager, translator)
+            ITranslator translator,
+            bool useIntentionallyMissingMeasures,
+            bool useHierarchicalCodelists
+            ) 
+            : base(
+                jsonGenerator, 
+                superObjectRetrievalManager, 
+                objectRetrievalManager, 
+                translator, 
+                useIntentionallyMissingMeasures,
+                useHierarchicalCodelists
+              )
         {
         }
 

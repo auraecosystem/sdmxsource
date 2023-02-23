@@ -497,7 +497,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             if (this.DataType.Equals(DataTypeRepresentationEnumType.TimeSeries))
             {
-                obs = new ObservationImpl(this._currentKey, this._obsConceptValue, this._obsValue, this._attributeList, this._currentAnnotations);
+                obs = new ObservationImpl(this._currentKey, this._obsConceptValue, this._obsValue, this._attributeList, null, this._currentAnnotations);
             }
             else
             {
