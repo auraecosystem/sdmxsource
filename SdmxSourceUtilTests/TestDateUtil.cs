@@ -697,5 +697,63 @@ namespace SdmxSourceUtilTests
             var resultDateString = DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, false), TimeFormatEnumType.Date);
             Assert.AreEqual(expectedDateString, resultDateString);
         }
+
+        /*
+762 Gregorian Period
+763 Query Parameter: Greater than 2010
+764 Literal Interpretation: Any data where the start period occurs after 2010-12-
+765 31T23:59:59.
+766 Example Matches:
+767 • 2011 or later
+768 • 2011-01 or later
+769 • 2011-01-01 or later
+770 • 2011-01-01/P[Any Duration] or any later start date
+771 • 2011-[Any reporting period] (any reporting year start day)
+772 • 2010-S2 (reporting year start day --07-01 or later)
+773 • 2010-T3 (reporting year start day --07-01 or later)
+774 • 2010-Q3 or later (reporting year start day --07-01 or later)
+775 • 2010-M07 or later (reporting year start day --07-01 or later)
+776 • 2010-W28 or later (reporting year start day --07-01 or later)
+777 • 2010-D185 or later (reporting year start day --07-01 or later)
+778
+779 Reporting Period
+26
+780 Query Parameter: Greater than or equal to 2010-Q3
+781 Literal Interpretation: Any data with a reporting period where the start period is on
+782 or after the start period of 2010-Q3 for the same reporting year start day, or and
+783 data where the start period is on or after 2010-07-01.
+784 Example Matches:
+785 • 2011 or later
+786 • 2010-07 or later
+787 • 2010-07-01 or later
+788 • 2010-07-01/P[Any Duration] or any later start date
+789 • 2011-[Any reporting period] (any reporting year start day)
+790 • 2010-S2 (any reporting year start day)
+791 • 2010-T3 (any reporting year start day)
+792 • 2010-Q3 or later (any reporting year start day)
+793 • 2010-M07 or later (any reporting year start day)
+794 • 2010-W27 or later (reporting year start day --01-01)5 
+795 • 2010-D182 or later (reporting year start day --01-01)
+796 • 2010-W28 or later (reporting year start day --07-01)6 
+797 • 2010-D185 or later (reporting year start day --07-01)
+        */
+
+        // TODO the following tests are correct but some will fail due to 
+        [TestCase("2001-10", TimeFormatEnumType.Year, "2002")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Year, "2011")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Month, "2010-07")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingMonth, "2010-M07")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Date, "2010-07-01")]
+        [TestCase("2010-Q3", TimeFormatEnumType.HalfOfYear, "2010-S2")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ThirdOfYear, "2010-T3")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Week, "2010-W27")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingDay, "2010-D182")]
+        public void StartTimeQueryShouldTransformCorrectly(string query, TimeFormatEnumType frequencyToTest, string expectedPeriod)
+        {
+            var givenDate = new SdmxDateCore(query);
+
+            var resultDateString = DateUtil.FormatDate(givenDate.Date, frequencyToTest);
+            Assert.AreEqual(expectedPeriod, resultDateString);
+        }
     }
 }
