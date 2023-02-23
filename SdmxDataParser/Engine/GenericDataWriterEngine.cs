@@ -525,16 +525,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
 
             string obsValue;
-            if (string.IsNullOrEmpty(primaryMeasureValue))
+            var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
+
+            if (!this._useIntentionallyMissingMeasures)
             {
-                obsValue = this.DefaultObs;
+                obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             }
             else
             {
-                if (this._useIntentionallyMissingMeasures &&
-                    (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue)))
+                if (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))
                 {
-                    var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
                     obsValue = isNumericTextType.HasValue && isNumericTextType.Value ? SdmxConstants.MissingDataValue : primaryMeasureValue;
                 }
                 else
@@ -565,7 +565,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this._writeObservationMethod(observationConceptId, obsConceptValue);
 
-            if (!string.IsNullOrEmpty(obsValue))
+            if (!string.IsNullOrEmpty(obsValue) ||
+                (this._useIntentionallyMissingMeasures && isNumericTextType.HasValue && !isNumericTextType.Value && obsValue != null && obsValue.Length == 0))
             {
                 // <generic:ObsValue value="3.14"/>
                 this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsValue);
