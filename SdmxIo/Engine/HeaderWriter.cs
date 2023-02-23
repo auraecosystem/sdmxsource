@@ -249,28 +249,32 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this.WritePartyType(text, ElementNameTable.Receiver);
             }
 
-            
-            if (structureReference.MaintainableStructureEnumType.EnumType == SdmxStructureEnumType.Dsd)
+            if (structureReference != null)
             {
-                // keyfamily ref (2.0)
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyRef, structureReference.MaintainableId);
+                // HACK This header can be used also for non data file where there is no structureReference
+                // TODO refactor to have different writer for 2.0/2.1/3.0.0 and (metadata) data vs no-data messages
+                if (structureReference.MaintainableStructureEnumType?.EnumType == SdmxStructureEnumType.Dsd)
+                {
+                    // keyfamily ref (2.0)
+                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyRef, structureReference.MaintainableId);
 
-                // keyfamily agency (2.0)
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyAgency, structureReference.AgencyId);
-            }
-            else if (structureReference.HasAgencyId())
-            {
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetAgency, structureReference.AgencyId);
-            }
+                    // keyfamily agency (2.0)
+                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.KeyFamilyAgency, structureReference.AgencyId);
+                }
+                else if (structureReference.HasAgencyId())
+                {
+                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetAgency, structureReference.AgencyId);
+                }
 
-            if (!string.IsNullOrEmpty(header.DatasetId))
-            {
-                // datasetId (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
-            }
-            else if (structureReference.HasMaintainableId())
-            {
-                this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, structureReference.MaintainableId);
+                if (!string.IsNullOrEmpty(header.DatasetId))
+                {
+                    // datasetId (2.0) - NOTE in java 0.9.4 because they use buffering, if null they retrieve this info from dataset header. We can't
+                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, header.DatasetId);
+                }
+                else if (structureReference.HasMaintainableId())
+                {
+                    this.TryToWriteElement(this.Namespaces.Message, ElementNameTable.DataSetID, structureReference.MaintainableId);
+                }
             }
 
             if (header.Action != null)
