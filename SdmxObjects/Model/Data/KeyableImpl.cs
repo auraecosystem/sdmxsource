@@ -371,7 +371,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     return null;
                 }
 
-                return this._date ?? (this._date = DateUtil.FormatDate(this._obsTime));
+                return this._date ?? (this._date = DateUtil.FormatDate(this._obsTime, true /* TODO verify*/));
             }
         }
 

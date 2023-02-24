@@ -178,10 +178,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         ///     A string with the SDMX Time Period
         /// </returns>
-        public static string ConvertToString(DateTime time, int months, char prefix)
+        public static string ConvertToString(DateTimeOffset time, int months, char prefix)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
-            return string.Format(fmt, PrefixFormatString, time, prefix, ((time.Month - 1) / months) + 1);
+            int period = ((time.Month - 1) / months) + 1;
+            period += ((time.Month - 1) % months) > 0 ? 1 : 0;
+            if (period > (12/months))
+            {
+                return string.Format(fmt, PrefixFormatString, time.AddYears(1), prefix, 1);
+            }
+
+            return string.Format(fmt, PrefixFormatString, time, prefix, period);
         }
 
         /// <summary>
@@ -217,33 +224,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public static DateTimeOffset GetDefaultValue()
         {
             return DateTimeOffset.MinValue;
-        }
-
-        /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
-        /// </summary>
-        /// <param name="time">
-        ///     The <see cref="DateTime" /> object to convert
-        /// </param>
-        /// <param name="months">
-        ///     The number of months in a period
-        /// </param>
-        /// <param name="prefix">
-        ///     The periodicity prefix
-        /// </param>
-        /// <returns>
-        ///     A string with the SDMX Time Period
-        /// </returns>
-        public static string ConvertToString(DateTimeOffset time, int months, char prefix)
-        {
-            IFormatProvider fmt = CultureInfo.InvariantCulture;
-            if (time.Offset == TimeSpan.Zero)
-            {
-                // do not print 'Z' for compatibility
-                return string.Format(fmt, PrefixFormatString, time, prefix, ((time.Month - 1) / months) + 1);
-            }
-
-            return string.Format(fmt, PrefixFormatStringWithOffset, time, prefix, ((time.Month - 1) / months) + 1);
         }
 
         /// <summary>

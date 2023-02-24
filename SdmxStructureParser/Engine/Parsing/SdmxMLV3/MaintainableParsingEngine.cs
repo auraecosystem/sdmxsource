@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
                             current.StructureURL = new Uri(value);
                             break;
                         case "validFrom":
-                            current.StartDate = DateUtil.FormatDate(value);
+                            current.StartDate = DateUtil.FormatDate(value, true);
                             break;
                         case "validTo":
                             current.EndDate = DateUtil.FormatDate(value, false);

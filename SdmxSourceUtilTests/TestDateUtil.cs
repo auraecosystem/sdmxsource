@@ -227,7 +227,7 @@ namespace SdmxSourceUtilTests
         [TestCase("1920-M12", TimeFormatEnumType.ReportingMonth)]
         public void TestFormatDateRoundTrip(string dateStr, TimeFormatEnumType timeFormat)
         {
-            var dateTime = DateUtil.FormatDate(dateStr);
+            var dateTime = DateUtil.FormatDate(dateStr, true);
             var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             Assert.That(roundTrip, Is.EqualTo(dateStr));
         }
@@ -272,15 +272,22 @@ namespace SdmxSourceUtilTests
         {
             Assert.Throws(type, () =>
             {
-                var dateTime = DateUtil.FormatDate(dateStr);
+                var dateTime = DateUtil.FormatDate(dateStr, false);
                 var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             });
             
         }
 
-        [TestCase("2005-01-01", "2004-W53")]
+        /// <summary>
+        /// Using https://www.epochconverter.com/weeks/2000 (and for the other years)
+        /// </summary>
+        /// <param name="givenDate"></param>
+        /// <param name="expectedWeek"></param>
+        // [TestCase("2005-01-01", "2004-W53")]
+        [TestCase("2005-01-01", "2005-W01")] // 2005-01-01 falls in 2004-W53 so we use the next week
         [TestCase("2001-01-01", "2001-W01")]
-        [TestCase("2000-12-31", "2000-W52")]
+        // [TestCase("2000-12-31", "2000-W52")]
+        [TestCase("2000-12-31", "2001-W01")] // 2000-12-31 falls in 2000-W52 so we use the next week
         [TestCase("2007-12-31", "2008-W01")]
         [TestCase("2018-05-14", "2018-W20")]
         [TestCase("2018-05-21", "2018-W21")]
@@ -740,7 +747,13 @@ namespace SdmxSourceUtilTests
 
         // TODO the following tests are correct but some will fail due to 
         [TestCase("2001-10", TimeFormatEnumType.Year, "2002")]
+        [TestCase("2001-10", TimeFormatEnumType.ThirdOfYear, "2002-T1")]
+        [TestCase("2001-10-01", TimeFormatEnumType.Year, "2002")]
+        [TestCase("2001-10-05", TimeFormatEnumType.Month, "2001-11")]
+        [TestCase("2001-10-05", TimeFormatEnumType.ReportingMonth, "2001-M11")]
+        [TestCase("2001-10", TimeFormatEnumType.Week, "2001-W40")]
         [TestCase("2010-Q3", TimeFormatEnumType.Year, "2011")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingYear, "2011-A1")]
         [TestCase("2010-Q3", TimeFormatEnumType.Month, "2010-07")]
         [TestCase("2010-Q3", TimeFormatEnumType.ReportingMonth, "2010-M07")]
         [TestCase("2010-Q3", TimeFormatEnumType.Date, "2010-07-01")]
@@ -748,6 +761,15 @@ namespace SdmxSourceUtilTests
         [TestCase("2010-Q3", TimeFormatEnumType.ThirdOfYear, "2010-T3")]
         [TestCase("2010-Q3", TimeFormatEnumType.Week, "2010-W27")]
         [TestCase("2010-Q3", TimeFormatEnumType.ReportingDay, "2010-D182")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Year, "2010")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Month, "2010-01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ReportingMonth, "2010-M01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Date, "2010-01-01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.HalfOfYear, "2010-S1")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ThirdOfYear, "2010-T1")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Week, "2010-W01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ReportingDay, "2010-D001")]
+
         public void StartTimeQueryShouldTransformCorrectly(string query, TimeFormatEnumType frequencyToTest, string expectedPeriod)
         {
             var givenDate = new SdmxDateCore(query);

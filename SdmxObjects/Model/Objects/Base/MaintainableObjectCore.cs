@@ -339,13 +339,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._agencyId = agencyId4;
             if (startDate1 != null)
             {
-                var norm = DateUtil.FormatDate(startDate1);
+                var norm = DateUtil.FormatDate(startDate1, true);
                 this._startDate = new SdmxDateCore(norm, TimeFormatEnumType.DateTime);
             }
 
             if (endDate0 != null)
             {
-                var norm = DateUtil.FormatDate(endDate0);
+                var norm = DateUtil.FormatDate(endDate0, false);
                 this._endDate = new SdmxDateCore(norm, TimeFormatEnumType.DateTime);
             }
 
