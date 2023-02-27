@@ -181,6 +181,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public static string ConvertToString(DateTimeOffset time, int months, char prefix)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
+            if (time.Day > 1)
+            {
+                time = time.AddMonths(1);
+            }
+
             int period = ((time.Month - 1) / months) + 1;
             period += ((time.Month - 1) % months) > 0 ? 1 : 0;
             if (period > (12/months))

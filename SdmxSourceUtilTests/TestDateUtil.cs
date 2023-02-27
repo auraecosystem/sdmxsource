@@ -769,6 +769,9 @@ namespace SdmxSourceUtilTests
         [TestCase("2010-Q1", TimeFormatEnumType.ThirdOfYear, "2010-T1")]
         [TestCase("2010-Q1", TimeFormatEnumType.Week, "2010-W01")]
         [TestCase("2010-Q1", TimeFormatEnumType.ReportingDay, "2010-D001")]
+        [TestCase("2001-01-04", TimeFormatEnumType.HalfOfYear, "2001-S2")]
+        [TestCase("2001-01-04", TimeFormatEnumType.QuarterOfYear, "2001-Q2")]
+        [TestCase("2001-01-04", TimeFormatEnumType.Year, "2002")]
 
         public void StartTimeQueryShouldTransformCorrectly(string query, TimeFormatEnumType frequencyToTest, string expectedPeriod)
         {
