@@ -65,22 +65,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Edi, 
 
         /// <summary>
-        ///     The ECV.
+        ///     The ECV. Not a SDMX Standard format.
         /// </summary>
         Ecv, 
 
         /// <summary>
-        ///     The CSV.
+        ///     The SDMX-CSV v1.0
         /// </summary>
         Csv,
 
         /// <summary>
-        ///     The CSV v2.0.
+        ///     The SDMX-CSV v2.0.
         /// </summary>
         CsvV20,
 
         /// <summary>
-        ///     the JSON
+        ///     the SDMX-JSON v1.0
         /// </summary>
         Json, 
 
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         JsonV20,
 
         /// <summary>
-        ///     The XLSX
+        ///     The XLSX Not an SDMX Standard format
         /// </summary>
         Xlsx
     }
@@ -108,49 +108,49 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     {
                         SdmxSchemaEnumType.VersionOne, 
-                        new SdmxSchema(SdmxSchemaEnumType.VersionOne, true)
+                        new SdmxSchema(SdmxSchemaEnumType.VersionOne, true, SdmxStandard.VersionOne)
                     }, 
                     {
                         SdmxSchemaEnumType.VersionTwo, 
-                        new SdmxSchema(SdmxSchemaEnumType.VersionTwo, true)
+                        new SdmxSchema(SdmxSchemaEnumType.VersionTwo, true, SdmxStandard.VersionTwo)
                     }, 
                     {
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         new SdmxSchema(
                         SdmxSchemaEnumType.VersionTwoPointOne, 
-                        true)
+                        true, SdmxStandard.VersionTwoPointOne)
                     },
                     {
                         SdmxSchemaEnumType.VersionThree,
-                        new SdmxSchema(SdmxSchemaEnumType.VersionThree, true)
+                        new SdmxSchema(SdmxSchemaEnumType.VersionThree, true, SdmxStandard.VersionThree)
                     },
                     {
                         SdmxSchemaEnumType.Edi, 
-                        new SdmxSchema(SdmxSchemaEnumType.Edi, false)
+                        new SdmxSchema(SdmxSchemaEnumType.Edi, false, SdmxStandard.VersionTwo)
                     }, 
                     {
                         SdmxSchemaEnumType.Ecv, 
-                        new SdmxSchema(SdmxSchemaEnumType.Ecv, false)
+                        new SdmxSchema(SdmxSchemaEnumType.Ecv, false, SdmxStandard.Null)
                     }, 
                     {
                         SdmxSchemaEnumType.Csv, 
-                        new SdmxSchema(SdmxSchemaEnumType.Csv, false)
+                        new SdmxSchema(SdmxSchemaEnumType.Csv, false, SdmxStandard.VersionTwoPointOne)
                     },
                     {
                         SdmxSchemaEnumType.CsvV20,
-                        new SdmxSchema(SdmxSchemaEnumType.CsvV20, false)
+                        new SdmxSchema(SdmxSchemaEnumType.CsvV20, false, SdmxStandard.VersionThree)
                     },
                     {
                         SdmxSchemaEnumType.Json, 
-                        new SdmxSchema(SdmxSchemaEnumType.Json, false)
+                        new SdmxSchema(SdmxSchemaEnumType.Json, false, SdmxStandard.VersionTwoPointOne)
                     },
                     {
                         SdmxSchemaEnumType.JsonV20,
-                        new SdmxSchema(SdmxSchemaEnumType.JsonV20, false)
+                        new SdmxSchema(SdmxSchemaEnumType.JsonV20, false, SdmxStandard.VersionThree)
                     },
                     {
                         SdmxSchemaEnumType.Xlsx, 
-                        new SdmxSchema(SdmxSchemaEnumType.Xlsx, false)
+                        new SdmxSchema(SdmxSchemaEnumType.Xlsx, false, SdmxStandard.Null)
                     }
                 };
 
@@ -168,10 +168,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="xmlFormat">
         ///     The xml format.
         /// </param>
-        private SdmxSchema(SdmxSchemaEnumType format, bool xmlFormat)
+        /// <param name="sdmxStandard">The SDMX Standard</param>
+        private SdmxSchema(SdmxSchemaEnumType format, bool xmlFormat, SdmxStandard sdmxStandard)
             : base(format)
         {
             this._xmlFormat = xmlFormat;
+            SdmxStandard = sdmxStandard;
         }
 
         /// <summary>
@@ -184,6 +186,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return Instances.Values;
             }
         }
+
+        /// <summary>
+        /// The SDMX standard regardless of the schema or the version
+        /// </summary>
+        public SdmxStandard SdmxStandard { get; }
 
         /// <summary>
         ///     Gets the instance of <see cref="SdmxSchema" /> mapped to <paramref name="enumType" />

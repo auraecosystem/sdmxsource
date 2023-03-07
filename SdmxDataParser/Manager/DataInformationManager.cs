@@ -220,8 +220,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             switch (messageEnumType)
             {
-                case MessageEnumType.GenericData:
-                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Generic30));
                 case MessageEnumType.CompactData:
                     return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact30));
             }
