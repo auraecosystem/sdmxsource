@@ -240,7 +240,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private void WriteJsonObs(string currentKey, IObservation obs)
         {
             var seriesKey = obs.SeriesKey.GetKeyValue(this._obsConceptId) == null
-                ? currentKey + ":" + this.GetReportedIndex(this._obsConceptId, obs.ObsTime)
+                ? (string.IsNullOrEmpty(currentKey) ? string.Empty : currentKey + ":") + this.GetReportedIndex(this._obsConceptId, obs.ObsTime)
                 : currentKey;
 
             this.WriteJsonObs(obs, seriesKey);

@@ -276,6 +276,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.FlushObs();
             this.CurrentPosition = DataPosition.SeriesKey;
             this._currentAnnotations = annotations;
+            this._flushKeyRequired = true;
         }
 
         /// <summary>
