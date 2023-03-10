@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -187,6 +188,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxSchema schema)
             : base(writer, schema)
         {
+            if (this.IsThree)
+            {
+                throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
+            }
             if (this.IsHigherThanTwoPoinZero)
             {
                 this._conceptAttribute = AttributeNameTable.id;
@@ -214,6 +219,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
+            if (this.IsThree)
+            {
+                throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
+            }
             if (this.IsHigherThanTwoPoinZero)
             {
                 this._conceptAttribute = AttributeNameTable.id;
