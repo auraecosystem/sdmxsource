@@ -1345,10 +1345,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.PopulateComponentDic(attribtueList.Attributes);
             }
 
-            if (this._measureList?.PrimaryMeasure != null)
+            if (this._measureList != null)
             {
-                this.PopulateComponentDic(new[] { this._measureList.PrimaryMeasure });
+                this.PopulateComponentDic(this.MeasureList.Measures ?? new[] { this._measureList.PrimaryMeasure });
             }
+
         }
 
         /// <summary>
