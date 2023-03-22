@@ -197,24 +197,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return false;
         }
 
-        /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
-        /// </summary>
-        /// <param name="time">
-        ///     The <see cref="DateTime" /> object to convert
-        /// </param>
-        /// <returns>
-        ///     A string with the SDMX Time Period
-        /// </returns>
-        public string ToString(DateTime time)
-        {
-            IFormatProvider fmt = CultureInfo.InvariantCulture;
-            return time.ToString(SdmxDateTimeFormat, fmt);
-        }
-
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {
+            time = EnsureBeginingOfMonth(time, 1);
             // Try to maintain compatibility, do not add 'Z'
             if (time.Offset == TimeSpan.Zero)
             {

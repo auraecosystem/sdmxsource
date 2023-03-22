@@ -71,6 +71,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly ITranslator _translator;
 
+        private readonly bool _useIntentionallyMissingMeasures;
+        private readonly bool _useHierarchicalCodelists;
+
         /// <summary>
         /// The _disposed.
         /// </summary>
@@ -106,7 +109,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        public JsonV20DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ISdmxObjectRetrievalManager objectRetrievalManager, ITranslator translator)
+        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
+        /// <param name="useHierarchicalCodelists">Use Hierarchical codelists through dataflow/dsd annotation</param>
+        public JsonV20DataWriterEngine(
+            Stream outStream, 
+            ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, 
+            ISdmxObjectRetrievalManager objectRetrievalManager, 
+            ITranslator translator, 
+            bool useIntentionallyMissingMeasures,
+            bool useHierarchicalCodelists
+         )
         {
             if (outStream == null)
             {
@@ -129,6 +141,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._objectRetrievalManager = objectRetrievalManager;
             this._translator = translator;
+            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
+            this._useHierarchicalCodelists = useHierarchicalCodelists;
         }
 
         /// <summary>
@@ -188,11 +202,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
                 {
-                    this._internalWriter = new JsonV20FlatDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._objectRetrievalManager, this._translator);
+                    this._internalWriter = new JsonV20FlatDataWriter(
+                        this._jsonGenerator, 
+                        this._superObjectRetrievalManager, 
+                        this._objectRetrievalManager, 
+                        this._translator, 
+                        _useIntentionallyMissingMeasures,
+                        _useHierarchicalCodelists
+                    );
                 }
                 else
                 {
-                    this._internalWriter = new JsonV20SeriesDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._objectRetrievalManager, this._translator);
+                    this._internalWriter = new JsonV20SeriesDataWriter(
+                        this._jsonGenerator, 
+                        this._superObjectRetrievalManager, 
+                        this._objectRetrievalManager, 
+                        this._translator, 
+                        _useIntentionallyMissingMeasures,
+                        _useHierarchicalCodelists
+                    );
                 }
 
                 this.WriteDocumentHeader();

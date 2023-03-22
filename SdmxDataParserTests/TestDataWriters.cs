@@ -1644,8 +1644,8 @@ namespace SdmxDataParserTests
 
         [Test]
         [TestCase(DataEnumType.Csv)]
-        [TestCase(DataEnumType.CsvV20, "DATAFLOW;")]
-        public void TestCsvDataWriterNormalizeTime(DataEnumType dataEnumType, string structureColumnValue= "")
+        [TestCase(DataEnumType.CsvV20, "DATAFLOW;IT1:264D_264_SALDI(1.0);I;")]
+        public void TestCsvDataWriterNormalizeTime(DataEnumType dataEnumType, string structureColumnValue= "IT1:264D_264_SALDI(1.0);")
         {
             var componentsInReport = new List<string>()
             {
@@ -1654,7 +1654,7 @@ namespace SdmxDataParserTests
                 "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
             };
 
-            var csvOptions = new SdmxCsvOptions(null, componentsInReport)
+            var csvOptions = new SdmxCsvOptions(null, componentsInReport, true)
             {
                 UseLabels = false, 
                 UseNormalizedTime = true
@@ -1697,27 +1697,27 @@ namespace SdmxDataParserTests
 
             // ---------------------------------------
             Assert.AreEqual(16, lines.Count);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-12-31;101", lines[1]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-06-30;102", lines[2]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2016-12-31;103", lines[3]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-03-31;104", lines[4]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-06-30;105", lines[5]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-09-30;106", lines[6]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-12-31;107", lines[7]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-02-28;108", lines[8]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-10-31;109", lines[9]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2016-02-29;110", lines[10]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2016-12-31;111", lines[11]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2004-01-04;112", lines[12]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2017-01-08;113", lines[13]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2019-01-06;114", lines[14]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015-01-04;115", lines[15]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-12-31;101", lines[1]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-06-30;102", lines[2]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2016-12-31;103", lines[3]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-03-31;104", lines[4]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-06-30;105", lines[5]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-09-30;106", lines[6]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-12-31;107", lines[7]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-02-28;108", lines[8]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-10-31;109", lines[9]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2016-02-29;110", lines[10]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2016-12-31;111", lines[11]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2004-01-04;112", lines[12]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2017-01-08;113", lines[13]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2019-01-06;114", lines[14]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015-01-04;115", lines[15]);
         }
 
         [Test]
         [TestCase(DataEnumType.Csv)]
-        [TestCase(DataEnumType.CsvV20, "DATAFLOW;")]
-        public void TestCsvDataWriterEngineNoAttributes(DataEnumType dataEnumType, string structureColumnValue = "")
+        [TestCase(DataEnumType.CsvV20, "DATAFLOW;IT1:264D_264_SALDI(1.0);I;")]
+        public void TestCsvDataWriterEngineNoAttributes(DataEnumType dataEnumType, string structureColumnValue = "IT1:264D_264_SALDI(1.0);")
         {
             var reportedComponents = new List<string>()
             {
@@ -1726,7 +1726,7 @@ namespace SdmxDataParserTests
                 "ETA", "SESSO", "GRADO_ISTRUZ", "CATEG_PROF", "TIME_PERIOD"
             };
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents) { UseLabels = false };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = false };
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
             
             var lines = WriteCsvFile(filePath, dataEnumType, csvOptions, true, out var dsd, (dataWriter) =>
@@ -1776,7 +1776,7 @@ namespace SdmxDataParserTests
             var structureIdColumn = dataEnumType == DataEnumType.CsvV20 ? "STRUCTURE" : "DATAFLOW";
             Assert.AreEqual(structureIdColumn, csvHeaders[0]);
 
-            var structuralColumnsCount = dataEnumType == DataEnumType.CsvV20 ? 2 : 1;
+            var structuralColumnsCount = dataEnumType == DataEnumType.CsvV20 ? 3 : 1;
             var headerColumnCount = dataEnumType == DataEnumType.CsvV20 ? 1 + structuralColumnsCount + dimensions.Count : 1 + structuralColumnsCount + dimensions.Count;
             Assert.AreEqual(headerColumnCount, csvHeaders.Length);
 
@@ -1785,20 +1785,20 @@ namespace SdmxDataParserTests
 
             Assert.AreEqual("OBS_VALUE", csvHeaders[dimensions.Count + structuralColumnsCount]);
 
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2012;3656,221957", lines[1]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2013;4807,252229", lines[2]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2014;5669,606888", lines[3]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;ITF11;COF;C;1;Y0-14;1;1;1;2015;9472,412453", lines[4]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;066002;COF;C;1;Y0-14;1;1;1;2012;3656,221957", lines[5]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;066002;COF;C;1;Y0-14;1;1;1;2013;4807,252229", lines[6]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;066002;COF;C;1;Y0-14;1;1;1;2014;5669,606888", lines[7]);
-            Assert.AreEqual(structureColumnValue + "IT1:264D_264_SALDI(1.0);A;066002;COF;C;1;Y0-14;1;1;1;2015;9472,412453", lines[8]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2012;3656,221957", lines[1]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2013;4807,252229", lines[2]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2014;5669,606888", lines[3]);
+            Assert.AreEqual(structureColumnValue + "A;ITF11;COF;C;1;Y0-14;1;1;1;2015;9472,412453", lines[4]);
+            Assert.AreEqual(structureColumnValue + "A;066002;COF;C;1;Y0-14;1;1;1;2012;3656,221957", lines[5]);
+            Assert.AreEqual(structureColumnValue + "A;066002;COF;C;1;Y0-14;1;1;1;2013;4807,252229", lines[6]);
+            Assert.AreEqual(structureColumnValue + "A;066002;COF;C;1;Y0-14;1;1;1;2014;5669,606888", lines[7]);
+            Assert.AreEqual(structureColumnValue + "A;066002;COF;C;1;Y0-14;1;1;1;2015;9472,412453", lines[8]);
         }
 
         [Test]
         public void TestCsvDataWriterEngine()
         {
-            var csvOptions = new SdmxCsvOptions() {UseLabels = false};
+            var csvOptions = new SdmxCsvOptions(null, null, true) {UseLabels = false};
             var filePath = "tests/v21/264D_264_SALDI+2.1.xml";
 
             var lines = WriteCsvFile(filePath, DataEnumType.Csv, csvOptions, false, out var dsd, (dataWriter)=>
@@ -1896,7 +1896,7 @@ namespace SdmxDataParserTests
             var reportedComponents = componentsToReport.Split(",").ToList();
             var reportedValues = valuesToWrite.Split(",");
 
-            var csvOptions = new SdmxCsvOptions(null, reportedComponents) { UseLabels = true };
+            var csvOptions = new SdmxCsvOptions(null, reportedComponents, true) { UseLabels = true };
             var filePath = "tests/v21/CsvV2.xml";
 
             var sdmxObjects = GetSdmxObjects(filePath);
@@ -1958,12 +1958,14 @@ namespace SdmxDataParserTests
 
             Assert.AreEqual(2, lines.Count);
             Assert.AreEqual("STRUCTURE", csvHeaders[0]);
-            Assert.AreEqual(2 + reportedComponents.Count, csvHeaders.Length);
+            Assert.AreEqual("STRUCTURE_ID", csvHeaders[1]);
+            Assert.AreEqual("ACTION", csvHeaders[2]);
+            Assert.AreEqual(3 + reportedComponents.Count, csvHeaders.Length);
 
             for (var i = 0; i < reportedComponents.Count; i++)
             {
-                Assert.IsTrue(csvHeaders[i + 2].StartsWith(reportedComponents[i]));
-                Assert.IsTrue(rowValues[i + 2].StartsWith(reportedValues[i].Replace(".", ",")));
+                Assert.IsTrue(csvHeaders[i + 3].StartsWith(reportedComponents[i]));
+                Assert.IsTrue(rowValues[i + 3].StartsWith(reportedValues[i].Replace(".", ",")));
             }
         }
 

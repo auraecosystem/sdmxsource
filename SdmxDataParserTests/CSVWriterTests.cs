@@ -64,7 +64,7 @@ namespace SdmxDataParserTests
             var superObjects = new SuperObjectsBuilder().Build(objects);
             var superStructure = superObjects.DataStructures.First();
             superObjectRetrievalManage.Setup(x => x.GetDataStructureSuperObject(It.IsAny<IMaintainableRefObject>())).Returns(superStructure);
-            this._csvWriter = new CsvDataWriterEngine(_outputStream, superObjectRetrievalManage.Object, new SdmxCsvOptions(), translator);
+            this._csvWriter = new CsvDataWriterEngine(_outputStream, superObjectRetrievalManage.Object, new SdmxCsvOptions(null, null, true), translator);
         }
         [TearDown]
         public void TearDown()

@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Generic21, 
 
         /// <summary>
-        ///     The compact 21.
+        ///     The SDMX 2.1 StructureSpecificData XML format. TODO rename to SDMX StructureSpecificData21
         /// </summary>
         Compact21, 
 
@@ -207,8 +207,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The JSON V2.0
         /// </summary>
         Json20,
-        Compact30,
-        Generic30
+
+        /// <summary>
+        /// SDMX 3.0.0 StructureSpecificData XML format. TODO rename to StructureSpecificData300
+        /// </summary>
+        Compact30
     }
 
     /// <summary>
@@ -433,14 +436,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        },
                                                                                        {
                                                                                            DataEnumType
-                                                                                           .Generic30,
-                                                                                           new DataType(
-                                                                                           DataEnumType.Generic30,
-                                                                                           SdmxSchemaEnumType.VersionThree,
-                                                                                           BaseDataFormatEnumType.Generic)
-                                                                                       },
-                                                                                       {
-                                                                                           DataEnumType
                                                                                            .Compact30,
                                                                                            new DataType(
                                                                                            DataEnumType.Compact30,
@@ -488,6 +483,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return Instances.Values;
             }
         }
+
+        /// <summary>
+        /// The SDMX Standard
+        /// </summary>
+        public SdmxStandard SdmxStandard { get { return SdmxSchema.GetFromEnum(_schemaVersion).SdmxStandard; } }
 
         /// <summary>
         ///     Gets the base data format.

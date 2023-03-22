@@ -211,6 +211,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         ///     The <see cref="DateTime" />
         /// </returns>
+        [Obsolete("This method returns the end period but it is not clear. Use FormatDate(object,bool)")]
         public static DateTime FormatDate(object dateObject)
         {
             return FormatDate(dateObject, false);

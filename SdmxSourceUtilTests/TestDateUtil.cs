@@ -227,7 +227,7 @@ namespace SdmxSourceUtilTests
         [TestCase("1920-M12", TimeFormatEnumType.ReportingMonth)]
         public void TestFormatDateRoundTrip(string dateStr, TimeFormatEnumType timeFormat)
         {
-            var dateTime = DateUtil.FormatDate(dateStr);
+            var dateTime = DateUtil.FormatDate(dateStr, true);
             var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             Assert.That(roundTrip, Is.EqualTo(dateStr));
         }
@@ -272,15 +272,22 @@ namespace SdmxSourceUtilTests
         {
             Assert.Throws(type, () =>
             {
-                var dateTime = DateUtil.FormatDate(dateStr);
+                var dateTime = DateUtil.FormatDate(dateStr, false);
                 var roundTrip = DateUtil.FormatDate(dateTime, timeFormat);
             });
             
         }
 
-        [TestCase("2005-01-01", "2004-W53")]
+        /// <summary>
+        /// Using https://www.epochconverter.com/weeks/2000 (and for the other years)
+        /// </summary>
+        /// <param name="givenDate"></param>
+        /// <param name="expectedWeek"></param>
+        // [TestCase("2005-01-01", "2004-W53")]
+        [TestCase("2005-01-01", "2005-W01")] // 2005-01-01 falls in 2004-W53 so we use the next week
         [TestCase("2001-01-01", "2001-W01")]
-        [TestCase("2000-12-31", "2000-W52")]
+        // [TestCase("2000-12-31", "2000-W52")]
+        [TestCase("2000-12-31", "2001-W01")] // 2000-12-31 falls in 2000-W52 so we use the next week
         [TestCase("2007-12-31", "2008-W01")]
         [TestCase("2018-05-14", "2018-W20")]
         [TestCase("2018-05-21", "2018-W21")]
@@ -696,6 +703,82 @@ namespace SdmxSourceUtilTests
         {
             var resultDateString = DateUtil.FormatDate(DateUtil.FormatDateWithOffSet(dateStr, false), TimeFormatEnumType.Date);
             Assert.AreEqual(expectedDateString, resultDateString);
+        }
+
+        /*
+762 Gregorian Period
+763 Query Parameter: Greater than 2010
+764 Literal Interpretation: Any data where the start period occurs after 2010-12-
+765 31T23:59:59.
+766 Example Matches:
+767 • 2011 or later
+768 • 2011-01 or later
+769 • 2011-01-01 or later
+770 • 2011-01-01/P[Any Duration] or any later start date
+771 • 2011-[Any reporting period] (any reporting year start day)
+772 • 2010-S2 (reporting year start day --07-01 or later)
+773 • 2010-T3 (reporting year start day --07-01 or later)
+774 • 2010-Q3 or later (reporting year start day --07-01 or later)
+775 • 2010-M07 or later (reporting year start day --07-01 or later)
+776 • 2010-W28 or later (reporting year start day --07-01 or later)
+777 • 2010-D185 or later (reporting year start day --07-01 or later)
+778
+779 Reporting Period
+26
+780 Query Parameter: Greater than or equal to 2010-Q3
+781 Literal Interpretation: Any data with a reporting period where the start period is on
+782 or after the start period of 2010-Q3 for the same reporting year start day, or and
+783 data where the start period is on or after 2010-07-01.
+784 Example Matches:
+785 • 2011 or later
+786 • 2010-07 or later
+787 • 2010-07-01 or later
+788 • 2010-07-01/P[Any Duration] or any later start date
+789 • 2011-[Any reporting period] (any reporting year start day)
+790 • 2010-S2 (any reporting year start day)
+791 • 2010-T3 (any reporting year start day)
+792 • 2010-Q3 or later (any reporting year start day)
+793 • 2010-M07 or later (any reporting year start day)
+794 • 2010-W27 or later (reporting year start day --01-01)5 
+795 • 2010-D182 or later (reporting year start day --01-01)
+796 • 2010-W28 or later (reporting year start day --07-01)6 
+797 • 2010-D185 or later (reporting year start day --07-01)
+        */
+
+        // TODO the following tests are correct but some will fail due to 
+        [TestCase("2001-10", TimeFormatEnumType.Year, "2002")]
+        [TestCase("2001-10", TimeFormatEnumType.ThirdOfYear, "2002-T1")]
+        [TestCase("2001-10-01", TimeFormatEnumType.Year, "2002")]
+        [TestCase("2001-10-05", TimeFormatEnumType.Month, "2001-11")]
+        [TestCase("2001-10-05", TimeFormatEnumType.ReportingMonth, "2001-M11")]
+        [TestCase("2001-10", TimeFormatEnumType.Week, "2001-W40")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Year, "2011")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingYear, "2011-A1")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Month, "2010-07")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingMonth, "2010-M07")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Date, "2010-07-01")]
+        [TestCase("2010-Q3", TimeFormatEnumType.HalfOfYear, "2010-S2")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ThirdOfYear, "2010-T3")]
+        [TestCase("2010-Q3", TimeFormatEnumType.Week, "2010-W27")]
+        [TestCase("2010-Q3", TimeFormatEnumType.ReportingDay, "2010-D182")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Year, "2010")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Month, "2010-01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ReportingMonth, "2010-M01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Date, "2010-01-01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.HalfOfYear, "2010-S1")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ThirdOfYear, "2010-T1")]
+        [TestCase("2010-Q1", TimeFormatEnumType.Week, "2010-W01")]
+        [TestCase("2010-Q1", TimeFormatEnumType.ReportingDay, "2010-D001")]
+        [TestCase("2001-01-04", TimeFormatEnumType.HalfOfYear, "2001-S2")]
+        [TestCase("2001-01-04", TimeFormatEnumType.QuarterOfYear, "2001-Q2")]
+        [TestCase("2001-01-04", TimeFormatEnumType.Year, "2002")]
+
+        public void StartTimeQueryShouldTransformCorrectly(string query, TimeFormatEnumType frequencyToTest, string expectedPeriod)
+        {
+            var givenDate = new SdmxDateCore(query);
+
+            var resultDateString = DateUtil.FormatDate(givenDate.Date, frequencyToTest);
+            Assert.AreEqual(expectedPeriod, resultDateString);
         }
     }
 }
