@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 LogicalOperator = logicalOperator;
                 Parent = parent;
                 Values.AddRange(values ?? new List<string>());
-                MultipleValues.AddRange(multipleValues);
+                ArrayValues.AddRange(multipleValues);
             }
 
             /// <inheritdoc />
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             /// <param name="queryOperator">The comparison operator.</param>
             /// <param name="logicalOperator">The logical operator (null if none).</param>
             /// <param name="values">The <see cref="ComponentFilter.Values"/></param>
-            /// <param name="multipleValues">The <see cref="ComponentFilter.MultipleValues"/></param>
+            /// <param name="multipleValues">The <see cref="ComponentFilter.ArrayValues"/></param>
             /// <returns></returns>
             internal Builder AddFilterValues(
                 RESTQueryOperator queryOperator, int? logicalOperator,

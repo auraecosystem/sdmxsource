@@ -416,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 while (iterator.MoveNext())
                 {
                     var filter = iterator.Current;
-                    if (filter.HasMultipleValues)
+                    if (filter.HasArrayValues)
                     {
                         throw new NotImplementedException(
                             $"Error for component filter: '{filter.ComponentName}'; querying for components with multiple values is not implemented.");

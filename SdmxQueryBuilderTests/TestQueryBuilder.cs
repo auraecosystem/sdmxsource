@@ -376,9 +376,9 @@ namespace SdmxQueryBuilderTests
                 Assert.True(filter.Values.Count == 1);
                 Assert.AreEqual(filter.Values.Single() , "A");
                 
-                Assert.True(filter.HasMultipleValues);
-                Assert.True(filter.MultipleValues.Count == 1);
-                var multipleValue = filter.MultipleValues.Single();
+                Assert.True(filter.HasArrayValues);
+                Assert.True(filter.ArrayValues.Count == 1);
+                var multipleValue = filter.ArrayValues.Single();
                 Assert.True(multipleValue.Count == 2);
                 Assert.AreEqual(multipleValue[0], "B");
                 Assert.AreEqual(multipleValue[1], "M");
@@ -400,7 +400,7 @@ namespace SdmxQueryBuilderTests
                 
                 Assert.AreEqual(filter.ComponentName, componentName);
                 Assert.True(filter.IsTimeRange);
-                Assert.False(filter.HasMultipleValues);
+                Assert.False(filter.HasArrayValues);
 
                 if (filterCount == 1)
                 {
