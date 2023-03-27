@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -63,6 +64,20 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             _decorated = decorated;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the class
+        /// </summary>
+        /// <param name="factory">The factory for the actual retrieval manager for retrieving the artefacts.</param>
+        /// <exception cref="ArgumentNullException"></exception>
+        public SdmxObjectRetrievalManagerWrapper(ICommonSdmxObjectRetrievalFactory factory, ConnectionStringSettings connectionStringSettings)
+        {
+            if (factory is null)
+            {
+                throw new ArgumentNullException(nameof(factory));
+            }
+
+            _decorated = factory.GetManager(connectionStringSettings);
+        }
         #region interface implementation
 
         /// <inheritdoc/>
