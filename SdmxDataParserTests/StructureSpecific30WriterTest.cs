@@ -741,8 +741,11 @@ namespace SdmxDataParserTests
                                 Assert.That(reader.CurrentKey.Attributes[0].Concept, Is.EqualTo("TIME_FORMAT"));
                                 Assert.That(reader.CurrentKey.Attributes[0].Code, Is.EqualTo("P1Y"));
 
-                                while(reader.MoveNextObservation())
+                                IObservation observation;
+                                while (reader.MoveNextObservation())
                                 {
+                                    // this will read the observation and move the pointer.
+                                    observation = reader.CurrentObservation;
                                     numberOfObs++;
                                 }
                             }
