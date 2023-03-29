@@ -74,6 +74,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private readonly bool _isTwoPointOne;
 
         /// <summary>
+        ///     If the data standard is 3.0.0
+        /// </summary>
+        private readonly bool _isThreePointZero;
+
+        /// <summary>
         ///     The XML reader builder
         /// </summary>
         private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
@@ -153,8 +158,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this._sdmxSchemaVersion = SdmxSchema.GetFromEnum(SdmxMessageUtil.GetSchemaVersion(dataLocation));
-            this._isTwoPointOne = this._sdmxSchemaVersion.EnumType
-                                  == SdmxSchemaEnumType.VersionTwoPointOne;
+            this._isTwoPointOne = this._sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne;
+            this._isThreePointZero = _sdmxSchemaVersion.EnumType == SdmxSchemaEnumType.VersionThree;
         }
 
         /// <summary>
@@ -235,6 +240,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._isTwoPointOne;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether this instance is SDMXv3.0.0.
+        /// </summary>
+        /// <value>
+        ///     <c>true</c> if this instance is SDMXv3.0.0; otherwise, <c>false</c>.
+        /// </value>
+        protected bool IsThreePointZero
+        {
+            get
+            {
+                return this._isThreePointZero;
             }
         }
 
@@ -360,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this.IsTwoPointOne)
+            if (this.IsTwoPointOne || this.IsThreePointZero)
             {
                 return componentId;
             }
