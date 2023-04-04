@@ -1020,6 +1020,34 @@
                     </structure:HierarchicalCode>
                 </structure:Hierarchy>
             </structure:HierarchicalCodelist>
+            <structure:HierarchicalCodelist id="HCL_MEASURE" agencyID="TEST" version="1.0" validFrom="2022-01-01T00:00:00" validTo="2030-12-31T00:00:00" isFinal="false">
+                <common:Name xml:lang="en">Measure hierarchical Codelist</common:Name>
+                <structure:IncludedCodelist alias="MEASURE">
+                    <Ref id="CL_MEASURE" version="1.0" agencyID="TEST" package="codelist" class="Codelist"/>
+                </structure:IncludedCodelist>
+                <structure:Hierarchy id="MEASURE_FR" leveled="false">
+                    <common:Name xml:lang="fr">Name</common:Name>
+                    <common:Description xml:lang="fr">Discription</common:Description>
+                    <structure:HierarchicalCode id="M1" validFrom="2022-01-01T00:00:00" validTo="2030-12-31T00:00:00">
+                        <structure:CodelistAliasRef>MEASURE</structure:CodelistAliasRef>
+                        <structure:CodeID>
+                            <Ref id="M1"/>
+                        </structure:CodeID>
+                        <structure:HierarchicalCode id="M2">
+                            <structure:CodelistAliasRef>MEASURE</structure:CodelistAliasRef>
+                            <structure:CodeID>
+                                <Ref id="M2"/>
+                            </structure:CodeID>
+                        </structure:HierarchicalCode>
+                        <structure:HierarchicalCode id="M3">
+                            <structure:CodelistAliasRef>MEASURE</structure:CodelistAliasRef>
+                            <structure:CodeID>
+                                <Ref id="M3"/>
+                            </structure:CodeID>
+                        </structure:HierarchicalCode>
+                    </structure:HierarchicalCode>
+                </structure:Hierarchy>
+            </structure:HierarchicalCodelist>
         </structure:HierarchicalCodelists>
     </message:Structures>
 </message:Structure>

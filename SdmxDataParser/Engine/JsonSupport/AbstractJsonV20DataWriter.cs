@@ -865,18 +865,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             var allCodes = new List<string>(this.GetReportedValues(component.Id));
 
             var codelist = isTime ? null : component.GetCodelist(true);
-            var map = !isTime && _useHierarchicalCodelists && this._hclDictionary.ContainsKey(component.Id)
-                ? this._hclDictionary[component.Id]
+            var map = !isTime && _useHierarchicalCodelists
+                ? this._hclDictionary.ContainsKey(component.Id) ? this._hclDictionary[component.Id] : HclSupport.RetrieveCodes(codelist)
                 : null;
 
             if (map != null)
             {
-                var allParents = new HashSet<string>();
+                var hash = new HashSet<string>(allCodes);
+                var notReportedCodes = new List<string>();
+
                 foreach (var p in allCodes.SelectMany(currentCode => HclSupport.GetAllParents(map, currentCode)))
                 {
-                    allParents.Add(p);
+                    if (hash.Add(p))
+                    {
+                        notReportedCodes.Add(p);
+                    }
                 }
-                allCodes.AddRange(allParents);
+
+                allCodes.AddRange(notReportedCodes);
             }
 
             foreach (var currentCode in allCodes)
@@ -912,9 +918,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         {
                             var parents = map.TryGetValue(currentCode, out var hcl) 
                                 ? hcl.Parents 
-                                : Enumerable.Empty<string>();
+                                : null;
 
-                            if (parents.Any())
+                            if (parents!=null && parents.Any())
                             {
                                 this.StructureJsonGenerator.WriteArrayFieldStart("parents");
                                 foreach (var p in parents)

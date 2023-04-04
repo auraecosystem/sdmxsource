@@ -8,6 +8,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
@@ -50,6 +51,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 ),
                 HierarchyId = match.Groups[5].Value
             };
+        }
+
+        public static Dictionary<string, HclCode> RetrieveCodes(ICodelistSuperObject codelist)
+        {
+            if (codelist == null)
+            {
+                return null;
+            }
+
+            var dict = new Dictionary<string, HclCode>();
+
+            foreach (var code in codelist.BuiltFrom.Items)
+            {
+                var hcl = new HclCode() { Code = code.Id };
+                
+                if (!string.IsNullOrEmpty(code.ParentCode))
+                {
+                    hcl.Parents.Add(code.ParentCode);
+                }
+                
+                dict[hcl.Code] = hcl;
+            }
+
+            return dict;
         }
 
         public static Dictionary<string, HclCode> RetrieveHclCodes(IHierarchicalCodelistObject hcl, string hierarchyId)
@@ -152,23 +177,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             foreach (var a in annotations)
             {
-                var reference = !string.IsNullOrEmpty(a.Title)
+                var annotationValue = !string.IsNullOrEmpty(a.Title)
                     ? a.Title
                     : a.Text?.FirstOrDefault(x => x.Locale == language)?.Value;
 
-                var @ref = ParseHclPath(reference);
-
-                var hcl = @ref != null
-                    ? objectRetrieval.GetMaintainableObject<IHierarchicalCodelistObject>(@ref.HierarchicalCodelistRef)
-                    : null;
-
-                if (hcl != null)
+                if(string.IsNullOrEmpty(annotationValue))
                 {
-                    var codeDictionary = RetrieveHclCodes(hcl, @ref.HierarchyId);
+                    continue;
+                }
 
-                    if (codeDictionary != null)
+                foreach (var reference in annotationValue.Split(','))
+                {
+                    var @ref = ParseHclPath(reference);
+
+                    var hcl = @ref != null
+                        ? objectRetrieval.GetMaintainableObject<IHierarchicalCodelistObject>(@ref.HierarchicalCodelistRef)
+                        : null;
+
+                    if (hcl != null)
                     {
-                        dict[@ref.CodelistId] = codeDictionary;
+                        var codeDictionary = RetrieveHclCodes(hcl, @ref.HierarchyId);
+
+                        if (codeDictionary != null)
+                        {
+                            dict[@ref.CodelistId] = codeDictionary;
+                        }
                     }
                 }
             }

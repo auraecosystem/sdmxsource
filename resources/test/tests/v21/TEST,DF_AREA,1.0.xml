@@ -35,7 +35,7 @@
                         <common:AnnotationText xml:lang="en">true</common:AnnotationText>
                     </common:Annotation>
                     <common:Annotation>
-                        <common:AnnotationTitle>REF_AREA:TEST:HCL_TEST(1.0).CONT_EN</common:AnnotationTitle>
+                        <common:AnnotationTitle>REF_AREA:TEST:HCL_TEST(1.0).CONT_EN,MEASURE:TEST:HCL_MEASURE(1.0).MEASURE_FR</common:AnnotationTitle>
                         <common:AnnotationType>HIER_CONTEXT</common:AnnotationType>
                     </common:Annotation>
                 </common:Annotations>
