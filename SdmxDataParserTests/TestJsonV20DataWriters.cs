@@ -29,6 +29,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Util.Date;
 using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
@@ -365,7 +366,7 @@ namespace SdmxDataParserTests
         public void TestHclRetrieval(string hclStructurePath, string hierarchy, string code, int parentCount, string longestPath)
         {
             var sdmxObjects = GetSdmxObjects(hclStructurePath);
-            var hcl = sdmxObjects.HierarchicalCodelists.First();
+            var hcl = sdmxObjects.HierarchicalCodelists.First(x=>x.Id == "HCL_TEST");
             var dict = HclSupport.RetrieveHclCodes(hcl, hierarchy);
 
             Assert.IsNotNull(dict);
@@ -377,10 +378,24 @@ namespace SdmxDataParserTests
             Assert.AreEqual(longestPath, path);
         }
 
+        [TestCase("tests/v21/TEST,DF_AREA,1.0.xml", "CL_DEG_URB", "URB", 0)]
+        [TestCase("tests/v21/TEST,DF_AREA,1.0.xml", "CL_DEG_URB", "TSUB", 1)]
+        [TestCase("tests/v21/TEST,DF_AREA,1.0.xml", "CL_DEG_URB", "DTOW", 1)]
+        public void TestCodelistParentsRetrieval(string dsdStructurePath, string codelistId, string codeId, int parentAmount)
+        {
+            var dsdSdmxObjects = GetSdmxObjects(dsdStructurePath);
+            var codelist = dsdSdmxObjects.Codelists.First(x => x.Id == codelistId);
+            var dict = HclSupport.RetrieveCodes(new CodelistSuperObject(codelist));
+
+            Assert.IsNotNull(dict);
+            Assert.IsTrue(dict.TryGetValue(codeId, out var hclCode));
+            Assert.AreEqual(parentAmount, hclCode.Parents.Count);
+        }
+
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", "en", 1)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_LOCALISED_HIERARCHY", "ee", 0)]
-        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "en", 1)]
-        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "lv", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "en", 2)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NONLOCALISED_HIERARCHY", "lv", 2)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_LOCALISED_HIERARCHY", "en", 1)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_LOCALISED_HIERARCHY", "hu", 0)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_NONLOCALISED_HIERARCHY", "en", 1)]
