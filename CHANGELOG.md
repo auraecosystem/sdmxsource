@@ -1,5 +1,45 @@
 # Changelog
 
+## sdmxsource.net v9.1.0-alpha (2023-04-07)
+
+### Details v9.1.0-alpha
+
+1. Includes changes from 8.15.1 release
+1. Increased SDMX 3.0.0 and SDMX REST 2.0.0 compliance
+
+### Tickets v9.1.0-alpha
+
+The following new features added:
+
+- SDMXRI-2044: Merge changes from 8.15.1 to 9.0.0-alpha in SDMXRI (2022.0146–QTM3)
+- SDMXRI-1840: SDMX 3.0.0 - MADB 7/MAWS migration Retrieve/Persist Entities (2021.0333-QTM4,Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1839: SDMX 3.0.0 - MADB 7/MAWS migration - Retrieve/Persist SDMX artefacts (2021.0333-QTM4,Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1975: Dataflow Upgrade work with wildcard/MADB7 (2022.0146–QTM3,SDMX3.0)
+- SDMXRI-1908: SDMXRI SDMX 3.0 Support for DSD 3.0 Array mapping (SDMX3.0)
+- SDMXRI-2049: SdmxSource: Conversion between SDMX time periods not always compliant
+- SDMXRI-2045: Retrieve empty textual intentionally missing measures in xml (OECD,PULL_REQUEST)
+- SDMXRI-2037: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. (2022.0146–QTM3,OECD,PULL_REQUEST)
+- SDMXRI-2029: Update textType Count as numeric (2022.0146–QTM3,OECD,PULL_REQUEST)
+- SDMXRI-2025: Retrieve intentionally missing values (2022.0146–QTM3,OECD,PULL_REQUEST)
+- SDMXRI-2023: Support dimensions with NULL values in JSON writer (OECD needs to output wildcarded observations) (2022.0146–QTM3,OECD,PULL_REQUEST)
+- SDMXRI-1910: SDMXRI SDMX 3.0 Support for DSD 3.0 Measures (2022.0146–QTM3,SDMX3.0)
+- SDMXRI-1920: SDMXRI SDMX 3.0.0  referencepartial detail in Structure requests (Package_1_SDMX3.0,SDMX3.0)
+- SDMXRI-1990: Update 3rd party dependencies for the public release (.NET) (2022.0146–QTM1)
+- SDMXRI-1991: XML reader yields the datasets twice when there is only one empty in the data file (OECD,PULL_REQUEST)
+- SDMXRI-1982: Add alternative usage of 'X-Range' header for range requests (2022.0146–QTM1,OECD,PULL_REQUEST)
+- SDMXRI-1704: SdmxSource support for SDMX v3.0 DSD, Codelist, Concept scheme (SDMX3.0)
+- SDMXRI-1783: SDMX REST 2.0.0 API GET structure references=ancestors support  (SDMX3.0)
+- SDMXRI-1790: SDMX REST 2.0.0 API  data support new query parameter measures (2022.0146–QTM1,SDMX3.0)
+- SDMXRI-1788: SDMX REST 2.0.0 API  data support new query parameter attributes (2022.0146–QTM2,SDMX3.0)
+- SDMXRI-1789: SDMX REST 2.0.0 API  data support new query parameter "c" (2021.0333-QTM5,SDMX3.0)
+- SDMXRI-1784: SDMX REST 2.0.0 API  support SDMX 3.0.0 XML structure format (2021.0333-QTM5,SDMX3.0)
+
+The following bugs have been corrected:
+
+- SDMXRI-2030: SDMXRI minor issues found in v9.0.0-alpha.2 (2022-11-03))
+- SDMXRI-2028: Expecting error when uploading content constraint with duplicated codes in a repeated concept
+- SDMXRI-1803: In DSD 2.1 submissions, the dimension "position" property must be ignored
+
 ## sdmxsource.net v8.15.1 (2023-02-22)
 
 ### Details v8.15.1
