@@ -358,9 +358,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             return value;
         }
 
+        protected void ResetDatasetBuffer()
+        {
+            this.datasetBuffer = new string[this.datasetBuffer.Length];
+        }
+
         protected void ResetSeriesKey()
         {
             this.seriesBuffer = new string[this.seriesBuffer.Length];
+        }
+
+        protected void ResetObsBuffer()
+        {
+            this.currentObsBuffer = new string[this.currentObsBuffer.Length];
         }
 
         protected void ResetGroupBuffer()

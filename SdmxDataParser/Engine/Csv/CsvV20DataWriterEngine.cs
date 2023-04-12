@@ -87,6 +87,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 if(this._currentDataflow != dataflow)
                     throw new InvalidOperationException("Dataset has been already started");
 
+                this.FlushRow();
+                this.ResetDatasetBuffer();
+                this.ResetSeriesKey();
+                this.ResetGroupBuffer();
+                this.ResetObsBuffer();
+                this.currentPosition = DataPosition.Dataset;
+
                 // The same dataflow, different action (updated-after case)
                 return;
             }
@@ -217,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.FlushRow();
 
             this.currentPosition = DataPosition.Observation;
-            this.currentObsBuffer = new string[this.currentObsBuffer.Length];
+            this.ResetObsBuffer();
 
             this.currentObsBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.currentObsBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
