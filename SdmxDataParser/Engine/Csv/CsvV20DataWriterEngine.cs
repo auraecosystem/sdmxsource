@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             if (this.datasetStarted)
             {
-                if(this._currentDataflow != dataflow)
+                if(this._currentDataflow.Urn != dataflow.Urn)
                     throw new InvalidOperationException("Dataset has been already started");
 
                 this.FlushRow();
@@ -273,6 +273,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.groupBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.groupBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
+            this.groupBuffer[2] = _currentAction.ShortFormat;
 
             foreach (var groupKeyVal in _currentGroupKey)
             {

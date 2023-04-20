@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             try
             {
-                this.CloseDataSet();
+                this.CloseDataSet(true);
 
                 this.JsonGenerator.WriteEnd(); // Closes dataSets array
 

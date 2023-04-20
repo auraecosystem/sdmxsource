@@ -111,6 +111,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private string _obsValue;
 
         /// <summary>
+        /// Is new Dataset
+        /// </summary>
+        protected bool _isNewDataset;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DecoratedDataWriterEngine"/> class. 
         /// Initializes a new instance of <see cref="DecoratedDataWriterEngine"/> class.
         /// </summary>
@@ -191,7 +196,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <summary>
         /// Closes writing of dataset object
         /// </summary>
-        protected abstract void CloseDataSet();
+        protected virtual void CloseDataSet(bool force)
+        {}
 
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD.
@@ -217,7 +223,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.FlushObs();
             this.ClearCurrentKeys();
 
-            this.CloseDataSet();
+            this._isNewDataset = this.Dataflow == null || this.Dataflow.Urn != dataflow.Urn;
+            this.CloseDataSet(this._isNewDataset);
+            this.InitDataset(dataflow, dsd);
 
             this.Dataflow = dataflow;
             this.DataStructureDefinition = dsd;
@@ -241,6 +249,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this.DataType = DataTypeRepresentation.GetDataType(this.DimensionAtObservation);
         }
+
+        protected virtual void InitDataset(IDataflowObject dataflow, IDataStructureObject dsd)
+        {}
 
         /// <summary>
         /// Starts a group.
