@@ -167,17 +167,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (dsd == null)
             {
-                throw new ArgumentNullException("dsd");
+                throw new ArgumentNullException(nameof(dsd));
             }
 
             base.StartDataset(dataflow, dsd, header, null);
+        }
 
-            InitCodesForComponentMap();
-            this.Dataflow = dataflow;
-            this.CurrentDsdSuperObject  = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
-            this._dimensionOrder        = this.DimensionsOrdered()
-                                            .Select((dim, index) => new KeyValuePair<string, int>(dim.Id, index))
-                                            .ToDictionary(kvp=>kvp.Key, kvp=>kvp.Value);
+        /// <summary>
+        /// Inits dataset internal objects needed for writer
+        /// </summary>
+        /// <param name="dataflow"></param>
+        /// <param name="dsd"></param>
+        protected override void InitDataset(IDataflowObject dataflow, IDataStructureObject dsd)
+        {
+            this.codesForComponentMap = new Dictionary<string, IList<string>>();
+            
+            this.CurrentDsdSuperObject = this.SuperObjectRetrievalManager.GetDataStructureSuperObject(dsd.AsReference.MaintainableReference);
+            this._dimensionOrder = this.DimensionsOrdered()
+                .Select((dim, index) => new KeyValuePair<string, int>(dim.Id, index))
+                .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
             this.SetCurrentMsd(dsd);
 
@@ -319,15 +327,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.CurrentMsdObject = msd ?? throw new ArgumentNullException(nameof(msd));
         }
 
-        /// <summary>
-        /// Initializes codesForComponentMap dictionary if not yet initialized
-        /// </summary>
-        protected virtual void InitCodesForComponentMap()
-        {
-            if (this.codesForComponentMap == null)
-            {
-                this.codesForComponentMap = new Dictionary<string, IList<string>>();
-            }
-        }
     }
 }

@@ -814,7 +814,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteEndArray();
         }
 
-        protected override void CloseDataSet()
+        protected override void CloseDataSet(bool force)
         {
             if (!this.jsonDatasetStarted)
             {
