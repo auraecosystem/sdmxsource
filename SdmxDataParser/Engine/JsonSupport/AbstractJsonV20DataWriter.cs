@@ -66,6 +66,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
     /// </summary>
     public abstract class AbstractJsonV20DataWriter : DatasetInfoDataWriterEngine
     {
+        private static readonly HashSet<TextEnumType> _nonStringTypes = new HashSet<TextEnumType>(new []
+        {
+            TextEnumType.BigInteger,
+            TextEnumType.Count,
+            TextEnumType.Decimal,
+            TextEnumType.Double,
+            TextEnumType.ExclusiveValueRange,
+            TextEnumType.Float,
+            TextEnumType.InclusiveValueRange,
+            TextEnumType.Incremental,
+            TextEnumType.Integer,
+            TextEnumType.Long,
+            TextEnumType.Short
+        });
+
         private readonly bool _useIntentionallyMissingMeasures;
         private readonly bool _useHierarchicalCodelists;
 
@@ -77,7 +92,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         private readonly IList<IAnnotation> _annotations;
         private readonly IList<IFooterMessage> _errors;
         private readonly ISet<string> _missingCodelistCodes;
-        private int _structureIndex;
+        private int _structureIndex = -1;
+        private int _datasetIndex = -1;
+        private List<int> _currentStructureDatasets;
 
         /// <summary>
         /// Flag indicating whether the dataset header was already written to JSON file
@@ -212,32 +229,65 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 this.jsonDatasetHeaderWritten = true;
             }
 
-            this._metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
-
             base.StartDataset(dataflow, dsd, header, null);
-            this.BindHierarchicalCodelists(dataflow, dsd);
-
-            // TextFormat is null when representation is enumeration (codelist)
-            var measureTextType = CurrentDsdSuperObject.PrimaryMeasure.TextFormat?.TextType.EnumType;
-
-            var nonStringTypes = new[]
-            {
-                TextEnumType.BigInteger,
-                TextEnumType.Count,
-                TextEnumType.Decimal,
-                TextEnumType.Double,
-                TextEnumType.ExclusiveValueRange,
-                TextEnumType.Float,
-                TextEnumType.InclusiveValueRange,
-                TextEnumType.Incremental,
-                TextEnumType.Integer,
-                TextEnumType.Long,
-                TextEnumType.Short
-            };
-
-            isPrimaryMeasureStringType = measureTextType == null || nonStringTypes.All(t => t != measureTextType);
 
             this.WriteJsonDataSet(header, MergeStructureAnnotations(dataflow?.Annotations, dsd.Annotations));
+        }
+
+        /// <summary>
+        /// Inits dataset internal objects needed for writer
+        /// </summary>
+        /// <param name="dataflow"></param>
+        /// <param name="dsd"></param>
+        protected override void InitDataset(IDataflowObject dataflow, IDataStructureObject dsd)
+        {
+            if (this._isNewDataset)
+            {
+                base.InitDataset(dataflow, dsd);
+
+                this.BindHierarchicalCodelists(dataflow, dsd);
+
+                // TextFormat is null when representation is enumeration (codelist)
+                var measureTextType = CurrentDsdSuperObject.PrimaryMeasure.TextFormat?.TextType.EnumType;
+
+                isPrimaryMeasureStringType = measureTextType == null || _nonStringTypes.All(t => t != measureTextType);
+
+                this._currentStructureDatasets = new List<int>();
+                this._structureIndex++;
+            }
+
+            this._currentStructureDatasets.Add(++this._datasetIndex);
+        }
+
+        /// <summary>
+        /// Closes current dataset
+        /// </summary>
+        protected override void CloseDataSet(bool force)
+        {
+            if (!this.jsonDatasetStarted)
+            {
+                return;
+            }
+
+            this.CloseSeries();
+            this.CloseGroups();
+
+            // Close previous Dataset JSON object
+            this.JsonGenerator.WriteEnd();
+
+            if (force)
+            {
+                this.WriteStructure();
+            }
+
+            this.PrevKey = null;
+            this.CurrentKey = null;
+
+            this.jsonDatasetStarted = false;
+            this._groupAttributeArrayStarted = false;
+            this._isGroupKeyAnnotations = false;
+            this._groupKeys = new List<GroupAttributeKey>();
+            this._groupAttributes = new Dictionary<string, int>();
         }
 
         private void WriteJsonDataSet(IDatasetHeader datasetHeader, IList<IAnnotation> annotations)
@@ -246,7 +296,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.JsonGenerator.WriteStartObject();
 
             this.jsonDatasetStarted = true;
-
             this.JsonGenerator.WriteNumberField("structure", _structureIndex);
             this.JsonGenerator.WriteStringField("action", (datasetHeader?.Action ?? DatasetActionEnumType.Information).Action);
 
@@ -305,35 +354,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 _log.Debug("[/annotations]");
                 this.JsonGenerator.WriteEndArray();
             }
-        }
-
-        /// <summary>
-        /// Closes current dataset
-        /// </summary>
-        protected override void CloseDataSet()
-        {
-            if (!this.jsonDatasetStarted)
-            {
-                return;
-            }
-
-            this.CloseSeries();
-            this.CloseGroups();
-
-            // Close previous Dataset JSON object
-            this.JsonGenerator.WriteEnd();
-
-            this.WriteStructure();
-
-            this.PrevKey = null;
-            this.CurrentKey = null;
-
-            this.jsonDatasetStarted = false;
-            this._groupAttributeArrayStarted = false;
-            this._isGroupKeyAnnotations = false;
-            this._groupKeys = new List<GroupAttributeKey>();
-            this._groupAttributes = new Dictionary<string, int>();
-            this._structureIndex++;
         }
 
         public override void WriteGroupKeyValue(string dimensionId, string dimensionValue)
@@ -506,7 +526,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
 
             if (!isPrimaryMeasureStringType)
-
             {
                 return observationValue;
             }
@@ -642,12 +661,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.WriteStructureAnnotations();
 
             this.StructureJsonGenerator.WriteArrayFieldStart("dataSets");
-            this.StructureJsonGenerator.WriteNumber(this._structureIndex);
+            foreach (var index in this._currentStructureDatasets)
+            {
+                this.StructureJsonGenerator.WriteNumber(index);
+            }
             this.StructureJsonGenerator.WriteEndArray();
 
             this.StructureJsonGenerator.WriteEndObject();
         }
-
 
         /// <summary>
         /// Writes the structure.
@@ -1216,7 +1237,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             try
             {
-                this.CloseDataSet();
+                this.CloseDataSet(true);
 
                 this.JsonGenerator.WriteEnd(); // Closes dataSets array
 
@@ -1237,10 +1258,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             }
         }
 
-        /// <summary>
-        /// Initializes codesForComponentMap dictionary with new empty instance
-        /// </summary>
-        protected override void InitCodesForComponentMap() => this.codesForComponentMap = new Dictionary<string, IList<string>>();
 
         /// <summary>
         /// Sets Msd related to current DSD
@@ -1249,6 +1266,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         protected override void SetCurrentMsd(IMetadataStructureDefinitionObject msd)
         {
             base.SetCurrentMsd(msd);
+
+            this._metadataAttributes = new Dictionary<string, KeyValuePair<IMetadataAttributeObject, IConceptObject>>();
 
             var conceptSchemes = new Dictionary<string, IConceptSchemeObject>();
 
