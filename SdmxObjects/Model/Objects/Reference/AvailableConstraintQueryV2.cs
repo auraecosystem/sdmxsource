@@ -41,9 +41,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    /// Extends the <see cref="AvailableConstraintQuery"/> to support available queries for more than one structure.
+    /// Extends the <see cref="AvailableConstraintQuery"/> to support available queries for more than one structure
+    /// and component filters.
     /// </summary>
-    public class AvailableConstraintQueryWithIterator : AvailableConstraintQuery, IAvailableConstraintQueryWithIterator
+    public class AvailableConstraintQueryV2 : AvailableConstraintQuery, IAvailableConstraintQueryWithIterator, IAvailableConstraintQueryWithComponentFilters
     {
         /// <summary>
         /// The collection of all structures that are referenced by the availability query.
@@ -54,6 +55,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// The iterator to use for iterating through the <see cref="IStructureReference"/>s of the query.
         /// </summary>
         private readonly StructureReferenceIteratorWithAction _structureReferenceIterator;
+
+        /// <inheritdoc/>
+        public IList<ComponentFilter> ComponentFilters { get; private set; }
 
         /// <inheritdoc />
         public virtual IStructureReferenceIterator StartFlowRefIterator()
@@ -67,10 +71,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         /// <param name="query">The availability query for SDMX REST v2.0</param>
         /// <param name="retrievalManger"></param>
-        public AvailableConstraintQueryWithIterator(IRestAvailabilityQuery query, ISdmxObjectRetrievalManager retrievalManger) 
+        public AvailableConstraintQueryV2(IRestAvailabilityQuery query, ISdmxObjectRetrievalManager retrievalManger) 
             : base(query, retrievalManger)
         {
             // _structureReferences are set in the RetrieveArtefactInfo called by base constructor
+            ComponentFilters = query.ComponentFilters;
             _structureReferenceIterator = new StructureReferenceIteratorWithAction(_structureReferences, 
                 (structureRef) => IteratorAction(structureRef, query));
         }
@@ -207,7 +212,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
             Selections = ParseKeyValues(query, DataStructure);
-            Selections.AddAll(ParseComponentFilters(query));
             Components = ProcessComponents(query, DataStructure);
         }
 
@@ -244,60 +248,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     };
                     keyValue.KeyValues.AddAll(query.QueryList[i]);
                     selections.Add(new KeyValuesCore(keyValue, null));
-                }
-            }
-
-            return selections;
-        }
-
-        /// <summary>
-        /// Parses the <see cref="IRestAvailabilityQuery.ComponentFilters"/>.
-        /// </summary>
-        /// <param name="query">The query.</param>
-        /// <returns>List&lt;IKeyValues&gt;.</returns>
-        private List<IKeyValues> ParseComponentFilters(IRestAvailabilityQuery query)
-        {
-            var selections = new List<IKeyValues>();
-
-            foreach (var componentFilter in query.ComponentFilters)
-            {
-                // special case: time range
-                var timePeriodFilterValues = new List<string>();
-
-                var iterator = componentFilter.StartIterator();
-                while (iterator.MoveNext())
-                {
-                    var filter = iterator.Current;
-                    if (filter.HasArrayValues)
-                    {
-                        throw new NotImplementedException(
-                            $"Error for component filter: '{filter.ComponentName}'; querying for components with multiple values is not implemented.");
-                    }
-
-                    // special case: time range
-                    if (componentFilter.IsTimeRange)
-                    {
-                        timePeriodFilterValues.AddAll(filter.Values);
-                        continue;
-                    }
-
-                    var keyValue = new KeyValuesMutableImpl
-                    {
-                        Id = componentFilter.ComponentName
-                    };
-                    keyValue.KeyValues.AddAll(filter.Values);
-                    selections.Add(new KeyValuesCore(keyValue, null, filter.OperatorType));
-                }
-
-                // special case: time range
-                if (componentFilter.IsTimeRange)
-                {
-                    var timePeriodKeyValue = new KeyValuesMutableImpl
-                    {
-                        Id = componentFilter.ComponentName
-                    };
-                    timePeriodKeyValue.KeyValues.AddAll(timePeriodFilterValues);
-                    selections.Add(new KeyValuesCore(timePeriodKeyValue, null, RESTQueryOperator.GetFromEnum(RESTQueryOperatorEnumType.Equals)));
                 }
             }
 
