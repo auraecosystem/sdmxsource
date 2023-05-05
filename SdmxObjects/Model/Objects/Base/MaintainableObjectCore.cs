@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(agencyScheme)
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
             this._endDate = agencyScheme.EndDate;
             this._startDate = agencyScheme.StartDate;
             this._version = agencyScheme.Version;
@@ -139,11 +139,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (agencyScheme.IsFinal != null)
             {
                 this._isFinal = agencyScheme.IsFinal;
-            }
-
-            if (agencyScheme.IsExternalReference != null)
-            {
-                this._isExternalReference = agencyScheme.IsExternalReference;
             }
 
             this.ValidateMaintainableAttributes();
