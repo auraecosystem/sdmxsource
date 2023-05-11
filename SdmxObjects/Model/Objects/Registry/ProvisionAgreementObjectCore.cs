@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate(provisionAgreementMutable.Stub);
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate(false);
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             try
             {
-                this.Validate(false);
+                this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
@@ -408,6 +408,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 mutable.StructureURL = actualLocation;
             }
 
+            mutable.StructureUsage = null;
+            mutable.DataproviderRef = null;
+
             return mutable.ImmutableInstance;
         }
 
@@ -438,11 +441,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The validate.
         /// </summary>
-        /// <param name="isStub"></param>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        private void Validate(bool isStub)
+        private void Validate()
         {
-            if (!isStub)
+            if (!this.IsExternalReference.IsTrue)
             {
                 if (this._dataproviderRef == null)
                 {
