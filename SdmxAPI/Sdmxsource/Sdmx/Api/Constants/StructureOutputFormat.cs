@@ -107,7 +107,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The Json V10
         /// </summary>
-        JsonV10
+        JsonV10,
+
+        /// <summary>
+        ///     The Json V20
+        /// </summary>
+        JsonV20
     }
 
     /// <summary>
@@ -256,6 +261,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         StructureOutputFormatEnumType
                         .JsonV10,
                         SdmxSchemaEnumType.Json,
+                        false,
+                        false)
+                    },
+                    {
+                        StructureOutputFormatEnumType
+                        .JsonV20,
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .JsonV20,
+                        SdmxSchemaEnumType.JsonV20,
                         false,
                         false)
                     }

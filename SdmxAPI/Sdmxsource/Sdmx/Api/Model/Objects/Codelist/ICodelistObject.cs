@@ -90,6 +90,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// extending codelist, in case conflicting codes must be included.
         /// Introduced in SDMX 3.0.0
         /// </summary>
-        IList<ICodelistExtension> CodelistExtensions { get; }
+        IList<ICodelistInheritanceRule> CodelistExtensions { get; }
     }
 }

@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="CodelistExtensionMutableCore.cs" company="EUROSTAT">
+// <copyright file="CodelistInheritanceRuleCore.cs" company="EUROSTAT">
 //   Date Created : 2021-10-22
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
@@ -25,86 +25,76 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    /// The base implementation of the <see cref="ICodelistExtensionMutableObject"/> interface
+    /// The base implementation of the <see cref="ICodelistInheritanceRule"/> interface
     /// </summary>
-    public class CodelistExtensionMutableCore : MutableCore, ICodelistExtensionMutableObject
+    public class CodelistInheritanceRuleCore : SdmxObjectCore, ICodelistInheritanceRule
     {
-        private IStructureReference _codelist;
-        private ICodeSelectionMutableObject _codeSelection;
-        private string _prefix;
+        private readonly ICrossReference _codelist;
+        private readonly ICodeSelection _codeSelection;
+        private readonly string _prefix;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistExtensionMutableCore"/> class,
-        /// from the corresponding structure type.
+        /// Initializes a new instance of the <see cref="CodelistInheritanceRuleCore"/> class,
+        /// from a mutable object.
         /// </summary>
-        public CodelistExtensionMutableCore()
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodelistExtension))
+        /// <param name="mutableObject">The mutable object to initialize from.</param>
+        /// <param name="parent">The SDMX object the codelist belongs into.</param>
+        public CodelistInheritanceRuleCore(ICodelistInheritanceRuleMutableObject mutableObject, ISdmxObject parent) 
+            : base(mutableObject, parent)
         {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistExtensionMutableCore"/> class,
-        /// from an immutable object.
-        /// </summary>
-        /// <param name="immutableObject">The immutable object to initialize from.</param>
-        public CodelistExtensionMutableCore(ICodelistExtension immutableObject) 
-            : base(immutableObject)
-        {
-            if (immutableObject == null)
+            if (mutableObject == null)
             {
-                throw new ArgumentNullException(nameof(immutableObject));
+                throw new ArgumentNullException(nameof(mutableObject));
             }
 
             // following existing pattern but maybe it would be better to make
             // those checks with Objects?
-            if (immutableObject.Codelist != null)
+            if (mutableObject.CodelistRef != null)
             {
-                this._codelist = immutableObject.Codelist.CreateMutableInstance();
+                this._codelist = new CrossReferenceImpl(this, mutableObject.CodelistRef);
             }
             else
             {
                 // TODO ExceptionCode
                 throw new SdmxSemmanticException("Reference to extended codelist is missing");
             }
-            if (immutableObject.CodeSelection != null)
+            if (mutableObject.CodeSelection != null)
             {
-                this._codeSelection = new CodeSelectionMutableCore(immutableObject.CodeSelection);
+                this._codeSelection = new CodeSelectionCore(mutableObject.CodeSelection);
             }
             else
             {
                 this._codeSelection = null;
             }
-            this._prefix = immutableObject.Prefix;
+            this._prefix = mutableObject.Prefix;
         }
 
         /// <inheritdoc/>
-        public IStructureReference Codelist
-        {
-            get => this._codelist;
-            set => this._codelist = value;
-        }
+        public ICrossReference CodelistRef => this._codelist;
 
         /// <inheritdoc/>
-        public string Prefix
-        {
-            get => this._prefix;
-            set => this._prefix = value;
-        }
+        public string Prefix => this._prefix;
 
         /// <inheritdoc/>
-        public ICodeSelectionMutableObject CodeSelection
+        public ICodeSelection CodeSelection => this._codeSelection;
+
+        /// <summary>
+        /// Returns an empty set.
+        /// </summary>
+        /// <returns>An empty <see cref="HashSet{T}"/>.</returns>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            get => this._codeSelection;
-            set => this._codeSelection = value;
+            return new HashSet<ISdmxObject>();
         }
     }
 }

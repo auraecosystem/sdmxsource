@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="ICodelistExtensionMutableObject.cs" company="EUROSTAT">
+// <copyright file="ICodelistInheritanceRuleMutableObject.cs" company="EUROSTAT">
 //   Date Created : 2021-10-22
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
@@ -33,12 +33,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
     /// order of precedence of the extended codelists for conflict resolution of codes.However, the prefix property can be
     /// used to ensure uniqueness of inherited codes in the extending codelist, in case conflicting codes must be included.
     /// </summary>
-    public interface ICodelistExtensionMutableObject : IMutableObject
+    public interface ICodelistInheritanceRuleMutableObject : IMutableObject
     {
         /// <summary>
         /// Gets or sets the codelist being extended
         /// </summary>
-        IStructureReference Codelist { get; set; }
+        IStructureReference CodelistRef { get; set; }
 
         /// <summary>
         /// Gets the prefix.
