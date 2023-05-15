@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 
             var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
 
-            if (componentBean.HasCodedRepresentation())
+            if (componentBean.HasCodedRepresentation)
             {
                 var codelistRef = componentBean.Representation.Representation;
 

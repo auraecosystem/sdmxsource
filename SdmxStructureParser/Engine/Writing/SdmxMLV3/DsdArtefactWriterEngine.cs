@@ -178,10 +178,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             // Attribute Relationship
             WriteAttributeRelationship(attribute, writer);
             // MeasureRelationship
-            if (ObjectUtil.ValidCollection(attribute.MeasureRelationship))
+            if (ObjectUtil.ValidCollection(attribute.MeasureRelationships))
             {
                 writer.WriteStartElement("MeasureRelationship", SdmxConstants.StructureNs300);
-                foreach (string measure in attribute.MeasureRelationship)
+                foreach (string measure in attribute.MeasureRelationships)
                 {
                     writer.WriteStartElement("Measure", SdmxConstants.StructureNs300);
                     writer.WriteString(measure);

@@ -25,9 +25,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (Representation != null)
+                if (Representation?.MinOccurs != null)
                 {
-                    return Representation.MinOccurs;
+                    return Representation.MinOccurs.Value;
                 }
                 return 1;
             }

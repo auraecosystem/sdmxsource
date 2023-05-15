@@ -84,11 +84,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly List<string> _measureRelationships = new List<string>();
 
         /// <summary>
-        /// The usage type
-        /// </summary>
-        private UsageType? _usage;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
         /// </summary>
         /// <param name="attribute">
@@ -113,7 +108,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             try
             {
                 this._attachmentLevel = attribute.AttachmentLevel;
-                this._usage = attribute.Usage;
                 this._attachmentGroup = attribute.AttachmentGroup;
                 if (attribute.DimensionReferences != null)
                 {
@@ -129,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 this._primaryMeasureReference = attribute.PrimaryMeasureReference;
-                if (attribute.MeasureRelationship != null)
+                if (attribute.MeasureRelationships != null)
                 {
-                    this._measureRelationships.AddRange(attribute.MeasureRelationship);
+                    this._measureRelationships.AddRange(attribute.MeasureRelationships);
                 }
                 this.ValidateAttributeAttributes();
             }
@@ -561,35 +555,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <inheritdoc/>
-        public int MinOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return 1;
-                }
-
-                return Representation.MinOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public IOccurenceObject MaxOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return new FiniteOccurenceObjectCore(1);
-                }
-
-                return Representation.MaxOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public IList<string> MeasureRelationship => new ReadOnlyCollection<string>(this._measureRelationships);
+        public IList<string> MeasureRelationships => new ReadOnlyCollection<string>(this._measureRelationships);
 
         /// <inheritdoc/>
         public UsageType? Usage

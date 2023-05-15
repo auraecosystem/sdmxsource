@@ -37,27 +37,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0, 
+        Null = 0,
 
         /// <summary>
         ///     The alpha.
         /// </summary>
-        Alpha, 
+        Alpha,
 
         /// <summary>
         ///     The alpha numeric.
         /// </summary>
-        Alphanumeric, 
+        Alphanumeric,
 
         /// <summary>
         ///     The attachment constraint reference.
         /// </summary>
-        AttachmentConstraintReference, 
+        AttachmentConstraintReference,
 
         /// <summary>
         ///     The basic time period.
         /// </summary>
-        BasicTimePeriod, 
+        BasicTimePeriod,
 
         /// <summary>
         ///     The string.
@@ -107,182 +107,182 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The boolean.
         /// </summary>
-        Boolean, 
+        Boolean,
 
         /// <summary>
         ///     The date time.
         /// </summary>
-        DateTime, 
+        DateTime,
 
         /// <summary>
         ///     The date.
         /// </summary>
-        Date, 
+        Date,
 
         /// <summary>
         ///     The time.
         /// </summary>
-        Time, 
+        Time,
 
         /// <summary>
         ///     The year.
         /// </summary>
-        Year, 
+        Year,
 
         /// <summary>
         ///     The month.
         /// </summary>
-        Month, 
+        Month,
 
         /// <summary>
         ///     The numeric.
         /// </summary>
-        Numeric, 
+        Numeric,
 
         /// <summary>
         ///     The day.
         /// </summary>
-        Day, 
+        Day,
 
         /// <summary>
         ///     The month day.
         /// </summary>
-        MonthDay, 
+        MonthDay,
 
         /// <summary>
         ///     The year month.
         /// </summary>
-        YearMonth, 
+        YearMonth,
 
         /// <summary>
         ///     The duration.
         /// </summary>
-        Duration, 
+        Duration,
 
         /// <summary>
         ///     The uri.
         /// </summary>
-        Uri, 
+        Uri,
 
         /// <summary>
         ///     The timespan.
         /// </summary>
-        Timespan, 
+        Timespan,
 
         /// <summary>
         ///     The count.
         /// </summary>
-        Count, 
+        Count,
 
         /// <summary>
         ///     The data set reference.
         /// </summary>
-        DataSetReference, 
+        DataSetReference,
 
         /// <summary>
         ///     The inclusive value range.
         /// </summary>
-        InclusiveValueRange, 
+        InclusiveValueRange,
 
         /// <summary>
         ///     The exclusive value range.
         /// </summary>
-        ExclusiveValueRange, 
+        ExclusiveValueRange,
 
         /// <summary>
         ///     The incremental.
         /// </summary>
-        Incremental, 
+        Incremental,
 
         /// <summary>
         ///     The observational time period.
         /// </summary>
-        ObservationalTimePeriod, 
+        ObservationalTimePeriod,
 
         /// <summary>
         ///     The key values.
         /// </summary>
-        KeyValues, 
+        KeyValues,
 
         /// <summary>
         ///     The time period.
         /// </summary>
-        TimePeriod, 
+        TimePeriod,
 
         /// <summary>
         ///     The gregorian day.
         /// </summary>
-        GregorianDay, 
+        GregorianDay,
 
         /// <summary>
         ///     The gregorian time period.
         /// </summary>
-        GregorianTimePeriod, 
+        GregorianTimePeriod,
 
         /// <summary>
         ///     The gregorian year.
         /// </summary>
-        GregorianYear, 
+        GregorianYear,
 
         /// <summary>
         ///     The gregorian year month.
         /// </summary>
-        GregorianYearMonth, 
+        GregorianYearMonth,
 
         /// <summary>
         ///     The reporting day.
         /// </summary>
-        ReportingDay, 
+        ReportingDay,
 
         /// <summary>
         ///     The reporting month.
         /// </summary>
-        ReportingMonth, 
+        ReportingMonth,
 
         /// <summary>
         ///     The reporting quarter.
         /// </summary>
-        ReportingQuarter, 
+        ReportingQuarter,
 
         /// <summary>
         ///     The reporting semester.
         /// </summary>
-        ReportingSemester, 
+        ReportingSemester,
 
         /// <summary>
         ///     The reporting time period.
         /// </summary>
-        ReportingTimePeriod, 
+        ReportingTimePeriod,
 
         /// <summary>
         ///     The reporting trimester.
         /// </summary>
-        ReportingTrimester, 
+        ReportingTrimester,
 
         /// <summary>
         ///     The reporting week.
         /// </summary>
-        ReportingWeek, 
+        ReportingWeek,
 
         /// <summary>
         ///     The reporting year.
         /// </summary>
-        ReportingYear, 
+        ReportingYear,
 
         /// <summary>
         ///     The standard time period.
         /// </summary>
-        StandardTimePeriod, 
+        StandardTimePeriod,
 
         /// <summary>
         ///     The times range.
         /// </summary>
-        TimesRange, 
+        TimesRange,
 
         /// <summary>
         ///     The identifiable reference.
         /// </summary>
-        IdentifiableReference, 
+        IdentifiableReference,
 
         /// <summary>
         ///     The XHTML.
@@ -299,416 +299,160 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The _instances.
         /// </summary>
         private static readonly Dictionary<TextEnumType, TextType> Instances = new Dictionary<TextEnumType, TextType>
-                                                                                   {
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Alpha, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Alpha, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Alphanumeric, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Alphanumeric, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .AttachmentConstraintReference, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .AttachmentConstraintReference, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .BasicTimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .BasicTimePeriod, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .String, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .String, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // ALPHA
-                                                                                           TextEnumType
-                                                                                           .BigInteger, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .BigInteger, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Integer, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Integer, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Long, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Long, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Short, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Short, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Decimal, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Decimal, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Float, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Float, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Double, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Double, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           // NUM
-                                                                                           TextEnumType
-                                                                                           .Boolean, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Boolean, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .DateTime, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .DateTime, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Date, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Date, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Time, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Time, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Year, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Year, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Month, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Month, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Numeric, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Numeric, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Day, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Day, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .MonthDay, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .MonthDay, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .YearMonth, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .YearMonth, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Duration, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Duration, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Uri, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Uri, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Timespan, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Timespan, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Count, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Count, 
-                                                                                           false,
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .DataSetReference, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .DataSetReference, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .InclusiveValueRange, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .InclusiveValueRange, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ExclusiveValueRange, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ExclusiveValueRange, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Incremental, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Incremental, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ObservationalTimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ObservationalTimePeriod, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .KeyValues, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .KeyValues, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .TimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .TimePeriod, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .GregorianDay, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .GregorianDay, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .GregorianTimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .GregorianTimePeriod, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .GregorianYear, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .GregorianYear, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .GregorianYearMonth, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .GregorianYearMonth, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingDay, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingDay, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingMonth, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingMonth, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingQuarter, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingQuarter, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingSemester, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingSemester, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingTimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingTimePeriod, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingTrimester, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingTrimester, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingWeek, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingWeek, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .ReportingYear, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .ReportingYear, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .StandardTimePeriod, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .StandardTimePeriod, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .TimesRange, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .TimesRange, 
-                                                                                           true)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .IdentifiableReference, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .IdentifiableReference, 
-                                                                                           false)
-                                                                                       }, 
-                                                                                       {
-                                                                                           TextEnumType
-                                                                                           .Xhtml, 
-                                                                                           new TextType(
-                                                                                           TextEnumType
-                                                                                           .Xhtml, 
-                                                                                           false)
-                                                                                       }
-                                                                                   };
+        {
+            {
+              TextEnumType.Alpha,new TextType(TextEnumType.Alpha,false, sdmx21: "Alpha")
+            },
+            {
+              TextEnumType.Alphanumeric,new TextType(TextEnumType.Alphanumeric,false, sdmx21: "AlphaNumeric")
+            },
+            {
+              TextEnumType.AttachmentConstraintReference,new TextType(TextEnumType.AttachmentConstraintReference,false)
+            },
+            {
+              TextEnumType.BasicTimePeriod,new TextType(TextEnumType.BasicTimePeriod,true, sdmx21: "BasicTimePeriod")
+            },
+            {
+              TextEnumType.String,new TextType(TextEnumType.String,false, sdmx21: "String")
+            },
+            {
+              TextEnumType.BigInteger,new TextType(TextEnumType.BigInteger,false,true, sdmx21: "BigInteger")
+            },
+            {
+              TextEnumType.Integer,new TextType(TextEnumType.Integer,false,true, sdmx21: "Integer")
+            },
+            {
+              TextEnumType.Long,new TextType(TextEnumType.Long,false,true, sdmx21: "Long")
+            },
+            {
+              TextEnumType.Short,new TextType(TextEnumType.Short,false,true, sdmx21: "Short")
+            },
+            {
+              TextEnumType.Decimal,new TextType(TextEnumType.Decimal,false,true, sdmx21: "Decimal")
+            },
+            {
+              TextEnumType.Float,new TextType(TextEnumType.Float,false,true, sdmx21: "Float")
+            },
+            {
+              TextEnumType.Double,new TextType(TextEnumType.Double,false,true, sdmx21: "Double")
+            },
+            {
+              TextEnumType.Boolean,new TextType(TextEnumType.Boolean,false, sdmx21: "Boolean")
+            },
+            {
+              TextEnumType.DateTime,new TextType(TextEnumType.DateTime,true, sdmx21: "DateTime")
+            },
+            {
+              TextEnumType.Date,new TextType(TextEnumType.Date,false, sdmx21: "DateTime")
+            },
+            {
+              TextEnumType.Time,new TextType(TextEnumType.Time,false, sdmx21: "Time")
+            },
+            {
+              TextEnumType.Year,new TextType(TextEnumType.Year,false, sdmx21: "GregorianYear")
+            },
+            {
+              TextEnumType.Month,new TextType(TextEnumType.Month,false, sdmx21: "Month")
+            },
+            {
+              TextEnumType.Numeric,new TextType(TextEnumType.Numeric,false, sdmx21: "Numeric")
+            },
+            {
+              TextEnumType.Day,new TextType(TextEnumType.Day,false, sdmx21: "Day")
+            },
+            {
+              TextEnumType.MonthDay,new TextType(TextEnumType.MonthDay,false, sdmx21: "MonthDay")
+            },
+            {
+              TextEnumType.YearMonth,new TextType(TextEnumType.YearMonth,false, sdmx21: "GregorianYearMonth")
+            },
+            {
+              TextEnumType.Duration,new TextType(TextEnumType.Duration,false, sdmx21: "Duration")
+            },
+            {
+              TextEnumType.Uri,new TextType(TextEnumType.Uri,false, sdmx21: "URI")
+            },
+            {
+              TextEnumType.Timespan,new TextType(TextEnumType.Timespan,false, sdmx21: "GregorianTimePeriod")
+            },
+            {
+              TextEnumType.Count,new TextType(TextEnumType.Count,false,true, sdmx21: "Count")
+            },
+            {
+              TextEnumType.DataSetReference,new TextType(TextEnumType.DataSetReference,false, sdmx21: "DataSetReference")
+            },
+            {
+              TextEnumType.InclusiveValueRange,new TextType(TextEnumType.InclusiveValueRange,false, sdmx21: "InclusiveValueRange")
+            },
+            {
+              TextEnumType.ExclusiveValueRange,new TextType(TextEnumType.ExclusiveValueRange,false, sdmx21: "ExclusiveValueRange")
+            },
+            {
+              TextEnumType.Incremental,new TextType(TextEnumType.Incremental,false, sdmx21: "Incremental")
+            },
+            {
+              TextEnumType.ObservationalTimePeriod,new TextType(TextEnumType.ObservationalTimePeriod,true, sdmx21: "ObservationalTimePeriod")
+            },
+            {
+              TextEnumType.KeyValues,new TextType(TextEnumType.KeyValues,false)
+            },
+            {
+              TextEnumType.TimePeriod,new TextType(TextEnumType.TimePeriod,false, sdmx21: "TimeRange")
+            },
+            {
+                // In Java this is Geo
+              TextEnumType.GeospatialInformation,new TextType(TextEnumType.GeospatialInformation,false, sdmx21: nameof(TextEnumType.GeospatialInformation))
+            },
+
+            {
+              TextEnumType.GregorianDay,new TextType(TextEnumType.GregorianDay,true, sdmx21: "GregorianDay")
+            },
+            {
+              TextEnumType.GregorianTimePeriod,new TextType(TextEnumType.GregorianTimePeriod,true, sdmx21: "GregorianTimePeriod")
+            },
+            {
+              TextEnumType.GregorianYear,new TextType(TextEnumType.GregorianYear,true, sdmx21: "GregorianYear")
+            },
+            {
+              TextEnumType.GregorianYearMonth,new TextType(TextEnumType.GregorianYearMonth,true, sdmx21: "GregorianYearMonth")
+            },
+            {
+              TextEnumType.ReportingDay,new TextType(TextEnumType.ReportingDay,true, sdmx21: "ReportingDay")
+            },
+            {
+              TextEnumType.ReportingMonth,new TextType(TextEnumType.ReportingMonth,true, sdmx21: "ReportingMonth")
+            },
+            {
+              TextEnumType.ReportingQuarter,new TextType(TextEnumType.ReportingQuarter,true, sdmx21: "ReportingQuarter")
+            },
+            {
+              TextEnumType.ReportingSemester,new TextType(TextEnumType.ReportingSemester,true, sdmx21: "ReportingSemester")
+            },
+            {
+              TextEnumType.ReportingTimePeriod,new TextType(TextEnumType.ReportingTimePeriod,true, sdmx21: "ReportingTimePeriod")
+            },
+            {
+              TextEnumType.ReportingTrimester,new TextType(TextEnumType.ReportingTrimester,true, sdmx21: "ReportingTrimester")
+            },
+            {
+              TextEnumType.ReportingWeek,new TextType(TextEnumType.ReportingWeek,true, sdmx21: "ReportingWeek")
+            },
+            {
+              TextEnumType.ReportingYear,new TextType(TextEnumType.ReportingYear,true, sdmx21: "ReportingYear")
+            },
+            {
+              TextEnumType.StandardTimePeriod,new TextType(TextEnumType.StandardTimePeriod,true, sdmx21: "StandardTimePeriod")
+            },
+            {
+              TextEnumType.TimesRange,new TextType(TextEnumType.TimesRange,true, sdmx21: "TimeRange")
+            },
+            {
+              TextEnumType.IdentifiableReference,new TextType(TextEnumType.IdentifiableReference,false)
+            },
+            {
+              TextEnumType.Xhtml,new TextType(TextEnumType.Xhtml,false, sdmx21: "XHTML")
+            }
+        };
 
         /// <summary>
         ///     The _is valid time dimension text type.
@@ -719,6 +463,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The _is numeric text type.
         /// </summary>
         private readonly bool _isNumericTextType;
+
+        private readonly string _sdmx21;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="TextType" /> class.
@@ -732,11 +478,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="isNumericTextType">
         ///     The is numeric text type.
         /// </param>
-        private TextType(TextEnumType enumType, bool isValidTimeDimensionTextType, bool isNumericTextType = false)
+        /// <param name="sdmx21"></param>
+        private TextType(TextEnumType enumType, bool isValidTimeDimensionTextType, bool isNumericTextType = false, string sdmx21 = null)
             : base(enumType)
         {
             this._isValidTimeDimensionTextType = isValidTimeDimensionTextType;
             this._isNumericTextType = isNumericTextType;
+            this._sdmx21 = sdmx21;
         }
 
         /// <summary>
@@ -771,6 +519,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return this._isNumericTextType;
             }
         }
+
+        /// <summary>
+        /// SDMX v2.1 Standard name
+        /// </summary>
+        public string Sdmx21 { get => _sdmx21; }
+
+        /// <summary>
+        /// SDMX 3.0.0 Standard name
+        /// sdmx30 is same with sdmx 21 apart from GeospatialInformation that is only on 3.0.0 and AttachmentConstraintReference that is only on 2.1
+        /// so use sdmx21 for sdmx 3.0.0 too
+        /// </summary>
+        public string Sdmx3 { get => _sdmx21; }
+
 
         /// <summary>
         ///     Gets the instance of <see cref="TextType" /> mapped to <paramref name="enumType" />

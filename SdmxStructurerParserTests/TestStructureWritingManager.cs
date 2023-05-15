@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestStructureWritingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-07-19
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -110,7 +110,7 @@ namespace SdmxStructureParserTests
                     var workspace = _parsingManager.ParseStructures(location);
                     var dsd = workspace.GetStructureObjects(false).DataStructures.First();
                     var timeDimension = dsd.TimeDimension;
-                    Assert.IsTrue(timeDimension.HasCodedRepresentation());
+                    Assert.IsTrue(timeDimension.HasCodedRepresentation);
                     Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, structureReference.AgencyId);
                     Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, structureReference.MaintainableId);
                     Assert.AreEqual(timeDimension.Representation.Representation.Version, structureReference.Version);
@@ -329,7 +329,7 @@ namespace SdmxStructureParserTests
                     var dsd = workspace.GetStructureObjects(false).DataStructures.First();
 
                     var timeDimension = dsd.TimeDimension;
-                    Assert.IsFalse(timeDimension.HasCodedRepresentation());
+                    Assert.IsFalse(timeDimension.HasCodedRepresentation);
                     Assert.IsTrue(ObjectUtil.ValidCollection(timeDimension.GetAnnotationsByTitle("CODED_TIME_DIMENSION")));
                 }
             }

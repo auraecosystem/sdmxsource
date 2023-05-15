@@ -46,7 +46,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     [Serializable]
     public class MeasureCore : ComponentCore, IMeasure
     {
-        private readonly UsageType? _usage = UsageType.Optional; // the SDMX 3.0.0 default;
         private readonly IList<ICrossReference> _conceptRoles = new List<ICrossReference>();
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -65,15 +64,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureCore(IMeasureMutableObject itemMutableObject, IMeasureList parent)
             : base(itemMutableObject, parent)
         {
-            if (itemMutableObject.Usage == null)
-            {
-                this._usage = UsageType.Optional; // the SDMX 3.0.0 default
-            }
-            else
-            {
-                this._usage = itemMutableObject.Usage;
-            }
-
             if (itemMutableObject.ConceptRoles != null)
             {
                 foreach (var conceptRole in itemMutableObject.ConceptRoles)
@@ -172,39 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             // For backwards compatibility
             this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
-            this._usage = UsageType.Mandatory;
         }
-
-        /// <inheritdoc/>
-        public int MinOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return 1;
-                }
-
-                return Representation.MinOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public IOccurenceObject MaxOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return new FiniteOccurenceObjectCore(1);
-                }
-
-                return Representation.MaxOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public UsageType? Usage => this._usage;
 
         /// <summary>
         ///     The deep equals.
@@ -226,11 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 IMeasure that = (IMeasure)sdmxObject;
-                if (_usage != that.Usage)
-                {
-                    return false;
-                }
-
+               
                 if (!ObjectUtil.EquivalentCollection(_conceptRoles, that.ConceptRoles))
                 {
                     return false;

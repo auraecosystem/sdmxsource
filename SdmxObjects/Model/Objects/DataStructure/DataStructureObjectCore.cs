@@ -1127,7 +1127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (this.Attributes != null)
                     {
                         // array values
-                        if (this.Attributes.Any(a => !a.MaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
+                        if (this.Attributes.Any(a => !a.RepresentationMaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
                         {
                             return false;
                         }
@@ -1574,7 +1574,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
                 }
 
-                if (current.MeasureRelationship != null && current.MeasureRelationship.Any())
+                if (current.MeasureRelationships != null && current.MeasureRelationships.Any())
                 {
 
                     if (current.AttachmentLevel != AttributeAttachmentLevel.Observation)
@@ -1584,7 +1584,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
 
                     List<string> allMeasureIds = Measures.Select(m => m.Id).ToList();
-                    if (!allMeasureIds.ContainsAll(current.MeasureRelationship))
+                    if (!allMeasureIds.ContainsAll(current.MeasureRelationships))
                     {
                         throw new SdmxSemmanticException(ExceptionCode.ReferenceError, SdmxStructureEnumType.Measure, SdmxStructureEnumType.DataAttribute, current.ToString());
                     }

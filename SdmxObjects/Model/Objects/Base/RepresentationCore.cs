@@ -33,7 +33,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
@@ -65,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The minOccurs
         /// </summary>
-        private readonly int _minOccurs = 1;
+        private readonly int? _minOccurs;
         
         /// <summary>
         ///     The maxOccurs
@@ -100,8 +102,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._representation = new CrossReferenceImpl(this, representationMutableObject.Representation);
             }
 
-            this._minOccurs = representationMutableObject.MinOccurs;
+            if (representationMutableObject.MinOccurs.HasValue)
+            {
+                var minOccursValue = representationMutableObject.MinOccurs.Value;
+                if (minOccursValue < 0)
+                {
+                    this._minOccurs = null;
+                }
+                else
+                {
+                    this._minOccurs = minOccursValue;
+                }
+            }
+            else
+            {
+                this._minOccurs = null;
+            }
+
+
             this._maxOccurs = representationMutableObject.MaxOccurs;
+
+            if (!(parent is IMetadataAttributeObject) && _representation == null && (this._minOccurs != null || this._maxOccurs != null) )
+            {
+                ITextFormatMutableObject impliedTextFormat = new TextFormatMutableCore();
+                impliedTextFormat.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.String);
+                this._textFormat = new TextFormatObjectCore(impliedTextFormat, this);
+            }
+
 
             this.Validate();
         }
@@ -319,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <inheritdoc/>
-        public int MinOccurs => this._minOccurs;
+        public int? MinOccurs => this._minOccurs;
 
         /// <inheritdoc/>
         public IOccurenceObject MaxOccurs => this._maxOccurs;
@@ -353,18 +380,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     return false;
                 }
-                if (this._minOccurs != that.MinOccurs)
+                if (!Nullable<int>.Equals(this._minOccurs, that.MinOccurs))
                 {
                     return false;
                 }
 
                 if (this._maxOccurs == null)
                 {
-                    return that.MaxOccurs == null;
+                    if (that.MaxOccurs != null)
+                    {
+                        return false;
+                    }
                 }
-
-                if (!this._maxOccurs.Equals(that.MaxOccurs))
+                else if (that.MaxOccurs == null)
                 {
+                    return false;
+                }
+                else if (this._maxOccurs.IsUnbounded)
+                {
+                    if (!that.MaxOccurs.IsUnbounded)
+                    {
+                        return false;
+                    }
+                } 
+                else if (that.MaxOccurs.IsUnbounded)
+                {
+                    return false;
+                }
+                else if (that.MaxOccurs.Occurrences != this._maxOccurs.Occurrences) 
+                { 
                     return false;
                 }
 

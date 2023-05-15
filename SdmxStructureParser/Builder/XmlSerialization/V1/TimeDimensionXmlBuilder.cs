@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
             var builtObj = new TimeDimensionType();
 
-            if (buildFrom.HasCodedRepresentation())
+            if (buildFrom.HasCodedRepresentation)
             {
                 builtObj.codelist = buildFrom.Representation.Representation.MaintainableReference.MaintainableId;
             }

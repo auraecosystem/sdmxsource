@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ReportedAttributeSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             this._builtFrom = builtFrom;
             this._concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMa.ConceptRef);
-            if (correspondingMa.HasCodedRepresentation())
+            if (correspondingMa.HasCodedRepresentation)
             {
                 this._codelist =
                     retrievalManager.GetIdentifiableObject<ICodelistObject>(

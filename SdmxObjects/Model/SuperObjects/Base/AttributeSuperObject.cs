@@ -146,6 +146,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <inheritdoc/>
-        public IList<string> MeasureRelationship => this._attributeBean.MeasureRelationship;
+        public IList<string> MeasureRelationship => this._attributeBean.MeasureRelationships;
     }
 }

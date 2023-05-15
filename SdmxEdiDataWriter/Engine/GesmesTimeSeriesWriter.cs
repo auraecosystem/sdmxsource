@@ -884,7 +884,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         break;
                 }
 
-                if (attributeBean.HasCodedRepresentation())
+                if (attributeBean.HasCodedRepresentation)
                 {
                     this._codedAttributes.Add(attributeBean.Id, null);
                 }

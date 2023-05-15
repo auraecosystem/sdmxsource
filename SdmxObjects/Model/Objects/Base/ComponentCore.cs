@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///     The component core.
     /// </summary>
     [Serializable]
-    public abstract class ComponentCore : IdentifiableCore, IComponent
+    public abstract class ComponentCore : IdentifiableCore, IComponent, IUsage
     {
         /// <summary>
         ///     The _concept ref.
@@ -59,6 +59,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The local representation.
         /// </summary>
         private IRepresentation _localRepresentation;
+
+        protected UsageType? _usage = UsageType.Optional;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
@@ -89,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("itemMutableObject");
             }
-
+            this._usage = itemMutableObject.Usage;
             try
             {
                 if (itemMutableObject.Representation != null)
@@ -386,19 +388,54 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        /// <summary>
-        ///     The has coded representation.
-        /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
-        public virtual bool HasCodedRepresentation()
-        {
-            if (this.LocalRepresentation != null)
-            {
-                return this.LocalRepresentation.Representation != null;
-            }
+        /// <inheritdoc/>
+        public UsageType? Usage => this._usage;
 
-            return false;
+        /// <inheritdoc/>
+        public bool Mandatory => Usage == UsageType.Mandatory;
+
+        /// <inheritdoc/>
+        public int RepresentationMinOccurs
+        {
+            get
+            {
+                if (Representation?.MinOccurs != null)
+                {
+                    return Representation.MinOccurs.Value;
+                }
+                return 1;
+            }
         }
+
+        /// <inheritdoc/>
+        public IOccurenceObject RepresentationMaxOccurs
+        {
+            get
+            {
+                if (Representation != null && Representation.MaxOccurs != null)
+                {
+                    return Representation.MaxOccurs;
+                }
+
+                return FiniteOccurenceObjectCore.DefaultValue;
+            }
+        }
+        /// <inheritdoc/>
+        public bool IsMultilingual => TextFormat?.Multilingual?.EnumType == TertiaryBoolEnumType.True;
+        /// <inheritdoc/>
+        public ITextFormat TextFormat => Representation?.TextFormat;
+
+        /// <inheritdoc/>
+        public Api.Constants.TextType TextType => TextFormat?.TextType;
+
+
+        /// <inheritdoc/>
+        public IRepresentation CoreRepresentation => Representation;
+        /// <inheritdoc/>
+        public ICrossReference EnumeratedRepresentation => Representation?.Representation;
+
+        /// <inheritdoc/>
+        public bool HasCodedRepresentation => EnumeratedRepresentation != null;
 
         /// <summary>
         ///     The deep equals internal.
@@ -415,6 +452,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
+            if (this._usage != component.Usage)
+            {
+                return false;
+            }
+
             if (!this.Equivalent(this._conceptRef, component.ConceptRef))
             {
                 return false;
@@ -424,6 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
+
 
             return this.DeepEqualsIdentifiable(component, includeFinalProperties);
         }

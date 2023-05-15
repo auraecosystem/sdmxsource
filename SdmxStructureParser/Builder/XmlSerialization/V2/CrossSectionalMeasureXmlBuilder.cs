@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.Annotations = this.GetAnnotationsType(buildFrom);
             }
 
-            if (buildFrom.HasCodedRepresentation())
+            if (buildFrom.HasCodedRepresentation)
             {
                 IMaintainableRefObject maintRef = buildFrom.Representation.Representation.MaintainableReference;
                 string str0 = maintRef.MaintainableId;
