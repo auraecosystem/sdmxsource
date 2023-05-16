@@ -306,22 +306,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
-        public int RepresentationMinOccurs => throw new NotImplementedException();
+        /// <inheritdoc/>
+        public int RepresentationMinOccurs
+        {
+            get
+            {
+                if (Representation?.MinOccurs != null)
+                {
+                    return Representation.MinOccurs.Value;
+                }
+                return 1;
+            }
+        }
 
-        public IOccurenceObject RepresentationMaxOccurs => throw new NotImplementedException();
+        /// <inheritdoc/>
+        public IOccurenceObject RepresentationMaxOccurs
+        {
+            get
+            {
+                if (Representation != null && Representation.MaxOccurs != null)
+                {
+                    return Representation.MaxOccurs;
+                }
 
-        public bool IsMultilingual => throw new NotImplementedException();
+                return FiniteOccurenceObjectCore.DefaultValue;
+            }
+        }
+        /// <inheritdoc/>
+        public bool IsMultilingual => TextFormat?.Multilingual?.EnumType == TertiaryBoolEnumType.True;
+        /// <inheritdoc/>
+        public ITextFormat TextFormat => Representation?.TextFormat;
 
-        public ITextFormat TextFormat => throw new NotImplementedException();
+        /// <inheritdoc/>
+        public Api.Constants.TextType TextType => TextFormat?.TextType;
 
-        public Api.Constants.TextType TextType => throw new NotImplementedException();
+        /// <inheritdoc/>
+        public IRepresentation Representation => this._coreRepresentation;
 
-        public ICrossReference EnumeratedRepresentation => throw new NotImplementedException();
+        /// <inheritdoc/>
+        public ICrossReference EnumeratedRepresentation => Representation?.Representation;
 
-        public IRepresentation Representation => throw new NotImplementedException();
-
-        public bool HasCodedRepresentation => throw new NotImplementedException();
-
+        /// <inheritdoc/>
+        public bool HasCodedRepresentation => EnumeratedRepresentation != null;
         /// <summary>
         ///     The deep equals.
         /// </summary>

@@ -143,10 +143,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     switch (value)
                     {
                         case "Mandatory":
-                            this.Usage = UsageType.Mandatory;
+                            SetMandatory(true);
                             break;
                         case "Conditional":
-                            this.Usage = UsageType.Optional;
+                            SetMandatory(false);
                             break;
                         default:
                             throw new SdmxSemmanticException("Illegal assignment status " + value + "'. Valid values are 'Conditional' and 'Mandatory'.");
@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 }
                 else
                 {
-                    this.Usage = UsageType.Optional;
+                    SetMandatory(false);
                 }
             }
         }

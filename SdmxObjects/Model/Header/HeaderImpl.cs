@@ -163,7 +163,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
 
             this._id = id;
-            this._sender = new PartyCore(null, senderId, null, null);
+            if (senderId != null)
+            {
+                this._sender = new PartyCore(null, senderId, null, null);
+            }
             this._prepared = DateTime.Now;
         }
 

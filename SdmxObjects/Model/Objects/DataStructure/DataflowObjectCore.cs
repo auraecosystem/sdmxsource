@@ -320,6 +320,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     throw new SdmxSemmanticException("Dataflow must reference a Data Structure Definition");
                 }
+
+                if (this._keyFamilyRef.TargetReference.EnumType != SdmxStructureEnumType.Dsd)
+                {
+                    throw new SdmxSemmanticException($"Dataflow must reference a Data Structure Definition, provided reference was to a {_keyFamilyRef.TargetReference.EnumType}");
+                }
             }
         }
     }

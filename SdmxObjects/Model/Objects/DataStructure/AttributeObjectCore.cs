@@ -447,7 +447,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._usage == UsageType.Mandatory)
+                if (this.Usage == UsageType.Mandatory)
                 {
                     return "Mandatory";
                 }
@@ -522,17 +522,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///     Gets a value indicating whether mandatory.
-        /// </summary>
-        public bool Mandatory
-        {
-            get
-            {
-                return Usage == UsageType.Mandatory;
-            }
-        }
-
-        /// <summary>
         ///     Gets the primary measure reference.
         /// </summary>
         public string PrimaryMeasureReference
@@ -556,15 +545,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <inheritdoc/>
         public IList<string> MeasureRelationships => new ReadOnlyCollection<string>(this._measureRelationships);
-
-        /// <inheritdoc/>
-        public UsageType? Usage
-        {
-            get
-            {
-                return this._usage;
-            }
-        }
 
         /// <summary>
         ///     The deep equals.
@@ -591,11 +571,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._usage, that.Usage))
-                {
-                    return false;
-                }
-
                 if (!ObjectUtil.Equivalent(this._attachmentGroup, that.AttachmentGroup))
                 {
                     return false;
@@ -616,10 +591,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
+                if (!ObjectUtil.EquivalentCollection(this.MeasureRelationships, that.MeasureRelationships, true))
+                {
+                    // Not checking attribute attachment level as it turns out is not relevant
+                    if (this._measureRelationships.Count == 0)
+                    {
+                        var thisAllMeasures = GetAllMeasures(this);
+                        if (!ObjectUtil.EquivalentCollection(thisAllMeasures, that.MeasureRelationships, true))
+                        {
+                            return false;
+                        }
+                    }
+                    else if (that.MeasureRelationships.Count == 0)
+                    {
+                        var thatAllMeasures = GetAllMeasures(this);
+                        if (!ObjectUtil.EquivalentCollection(thatAllMeasures, this._measureRelationships, true))
+                        {
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+
                 return this.DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
+        }
+
+        private IList<string> GetAllMeasures(IAttributeObject attribute)
+        {
+
+            var parent = (IDataStructureObject)attribute.MaintainableParent;
+            return parent.Measures.Select(m => m.Id).ToArray();
         }
 
         /// <summary>
