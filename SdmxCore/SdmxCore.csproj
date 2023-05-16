@@ -5,7 +5,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Io\Sdmx\Im\Objects\Base\" />
     <Folder Include="Io\Sdmx\Utils\Json\" />
   </ItemGroup>
 

@@ -42,6 +42,8 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Org.Sdmxsource.Sdmx.Util.Sort;
     using Org.Sdmxsource.Util.Extensions;
     using Io.Sdmx.Utils.Json;
+    using Io.Sdmx.Utils.Core.Thread;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -75,7 +77,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
 
         public virtual void WriteStructures(ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks, Stream outStream)
         {
-            //ThreadLocalUtil.StoreOnThread(IAnnotableObject.IncludeInternalKey, Boolean.True);
+            ThreadLocalUtil.StoreOnThread(Annotable.IncludeInternalKey, true);
             using (JsonGenerator jsonGenerator = JsonWriterUtil.CreateJsonWriter(outStream))
             {
                 try
