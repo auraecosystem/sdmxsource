@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Io\Sdmx\Im\Objects\Base\" />
+    <Folder Include="Io\Sdmx\Utils\Json\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj" />
+  </ItemGroup>
+
+</Project>

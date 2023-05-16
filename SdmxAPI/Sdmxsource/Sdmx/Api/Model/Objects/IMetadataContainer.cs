@@ -47,14 +47,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <returns>
         /// 
         /// </returns> 
-        DatasetActionEnumType Action { get; }
+        DatasetAction Action { get; }
 
         /// <summary> 
         /// Sets the action for this container 
         /// </summary>
         /// <param name=" action"> 
         /// </param> 
-        void SetAction(DatasetActionEnumType action);
+        void SetAction(DatasetAction action);
 
         /// <summary> 
         /// Returns the header for this objects container. Returns null if there is no header associated with this container. 

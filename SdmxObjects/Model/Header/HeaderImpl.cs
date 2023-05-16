@@ -131,6 +131,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         private bool _test;
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class,
+        ///     with auto-generated id
+        /// </summary>
+        /// <param name="senderId">The sender id.</param>
+        public HeaderImpl(string senderId)
+            : this(null, senderId)//TODO SDMXRI-1901 HeaderUtil.generateIREF()
+        {
+        }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="id">
