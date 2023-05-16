@@ -46,5 +46,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         //// TODO Use ReadOnlyCollection<T> to avoid copying the list.
         IList<T> Items { get; }
+
+        /// <summary>
+        /// Returns true when the hierarchy is explicitly part of the model, i.e a category has child categories, or if it is derived from
+        /// a reference, i.e a codelist is a flat list of codes, where one code can reference another as being its parent
+        /// @return
+        /// </summary> 
+        bool IsHierarchyExplicit();
+
+        /// <summary>
+        /// Return true if this item has children items
+        /// </summary> 
+        bool HasChildren();
     }
 }

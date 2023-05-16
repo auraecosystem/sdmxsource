@@ -26,8 +26,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Reflection;
-    using System.Security;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -35,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
@@ -68,6 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The structure type.
         /// </summary>
         private SdmxStructureType _structureType;
+        private IReadOnlyList<string> _supportedLanguages;
+
+        /// <summary>
+        /// Needed for SupportedLanguages
+        /// </summary>
+        private readonly object _synchronisationLock = new object();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxObjectCore" /> class.
@@ -280,6 +285,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///    Get the composites
+        /// </summary>
+        /// <typeparam name="T">
+        ///     Generic type parameter.
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="ISet{T}" /> .
+        /// </returns>
+        public virtual ISet<T> GetComposites<T>()
+        {
+            var type = typeof(T);
+            return GetComposites<T>(type);
+        }
+
+        /// <summary>
         ///     The get composites.
         /// </summary>
         /// <param name="type">
@@ -362,7 +382,56 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+        /// <summary>
+        /// Compare collections
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="bean">To be used when diff report</param>
+        /// <param name="c1"></param>
+        /// <param name="c2"></param>
+        /// <param name="property">To be used when diff report</param>
+        /// <returns></returns>
+        // TODO does this need to be public ?
+        public static bool EquivalentCollection<T>(ISdmxObject bean, ICollection<T> c1, ICollection<T> c2, string property)
+        {
+            bool equivalent = true;
+            if (ObjectUtil.ValidCollection(c1) && !ObjectUtil.ValidCollection(c2))
+            {
+                equivalent = false;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in c1) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                }*/
+            }
+            else if (!ObjectUtil.ValidCollection(c1) && ObjectUtil.ValidCollection(c2))
+            {
+                equivalent = false;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in c2) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                }*/
+            }
+            else
+            {
+                // this assumes that T impl implements IEquivelant
+                var source = new HashSet<T>(c1);
+                var target = new HashSet<T>(c2);
+                source.ExceptWith(target);
+                target.ExceptWith(c1);
+                equivalent = source.Count == 0 && target.Count == 0;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in source) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                    foreach(Object currentTarget in target) {
+                        diffReport.AddDiff(bean, property, null, currentTarget);
+                    }
+                }*/
+            }
+            return equivalent;
+        }
         /// <summary>
         ///     The equivalent.
         /// </summary>
@@ -528,5 +597,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <returns>The composites</returns>
         protected abstract ISet<ISdmxObject> GetCompositesInternal();
+
+        /// <inheritdoc/>
+        public IReadOnlyList<string> GetSupportedLanguages()
+        {
+            if (this._supportedLanguages != null)
+            {
+                return _supportedLanguages;
+            }
+            lock(_synchronisationLock)
+            {
+                if (_supportedLanguages == null)
+                {
+                    SortedSet<string> supportedLanguages = new SortedSet<string>(StringComparer.Ordinal);
+                    supportedLanguages.UnionWith(GetComposites<ITextTypeWrapper>().Select(t => t.Locale));
+                    _supportedLanguages = supportedLanguages.ToArray();
+                }
+            }
+
+            return _supportedLanguages;
+        }
     }
 }

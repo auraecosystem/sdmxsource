@@ -62,6 +62,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private Uri _urn;
 
+        private readonly List<ILinkObject> _links = new List<ILinkObject>();
+
+        /// <summary>
+        /// Taken from sdmx-core
+        /// </summary>
+        private static readonly HashSet<string> ignoreRel = new HashSet<string>(StringComparer.Ordinal) { "metadata", "self" };
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
@@ -74,6 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._id = agencyScheme.Id;
             this._uri = agencyScheme.Uri;
             this.StructureType = agencyScheme.StructureType;
+            this._links = agencyScheme.Links.ToList();
             this.ValidateIdentifiableAttributes();
         }
 
@@ -100,6 +108,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             this._id = itemMutableObject.Id;
             this.SetUri(itemMutableObject.Uri);
+            if (ObjectUtil.ValidCollection(itemMutableObject.Links))
+            {
+                _links.AddRange(itemMutableObject.Links.Where(x => x != null && !ignoreRel.Contains(x.Rel)));
+            }
+
             this.ValidateIdentifiableAttributes();
         }
 
@@ -306,6 +319,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <inheritdoc/>
+        // Note this is mutable because it in Java was mutable
+        public IList<ILinkObject> Links => this.Links;
+
         /// <summary>
         ///     Gets or sets the original id.
         /// </summary>
@@ -475,6 +492,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     return false;
                 }
+            }
+
+            // TOOD change to use DiffReport when implemented in .NET
+            if (!EquivalentCollection(this, this._links, identifiableObject.Links, "links") )
+            {
+                return false;
             }
 
             if (!ObjectUtil.Equivalent(this.Urn, identifiableObject.Urn))
