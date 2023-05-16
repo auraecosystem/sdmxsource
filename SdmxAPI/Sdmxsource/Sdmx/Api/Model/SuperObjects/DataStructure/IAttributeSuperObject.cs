@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
 	    /// Introduced in SDMX 3.0.0
 	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        IList<string> MeasureRelationship { get; }
+        IList<string> MeasureRelationships { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the attribute is mandatory

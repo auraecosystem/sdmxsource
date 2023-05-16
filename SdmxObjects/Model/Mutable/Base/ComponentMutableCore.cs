@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public virtual void AddConceptRole(IStructureReference structureReference) { }
 
         /// <inheritdoc/>
-        public bool Mandatory => _usage == UsageType.Mandatory;
+        public virtual bool Mandatory => _usage == UsageType.Mandatory;
 
         /// <inheritdoc/>
         public void SetEnumeration(IStructureReference representationRef)
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <inheritdoc/>
-        public IComponentMutableObject SetMandatory(bool assignmentStatus)
+        public virtual IComponentMutableObject SetMandatory(bool assignmentStatus)
         {
             this._usage = assignmentStatus ? UsageType.Mandatory : UsageType.Optional;
             return this;

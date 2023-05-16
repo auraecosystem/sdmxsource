@@ -25,13 +25,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
+    using System.Runtime.CompilerServices;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
@@ -64,6 +66,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///     The parent concept.
         /// </summary>
         private readonly string _parentConcept;
+        [NonSerialized]
+        private IReadOnlyList<IConceptObject> _childCodes;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
@@ -284,6 +288,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
+        IConceptSchemeObject IConceptObject.MaintainableParent => (IConceptSchemeObject)base.MaintainableParent;
+            
+        /// <inheritdoc/>
+
+        public IList<IConceptObject> Items
+        {
+            get
+            {
+                if (_childCodes == null)
+                {
+                    _childCodes = ((IConceptSchemeObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentConcept)).ToArray();
+                }
+
+                // TODO use ReadOnly to avoid copying
+                return _childCodes.ToArray();
+            }
+        }
+
+        public int RepresentationMinOccurs => throw new NotImplementedException();
+
+        public IOccurenceObject RepresentationMaxOccurs => throw new NotImplementedException();
+
+        public bool IsMultilingual => throw new NotImplementedException();
+
+        public ITextFormat TextFormat => throw new NotImplementedException();
+
+        public Api.Constants.TextType TextType => throw new NotImplementedException();
+
+        public ICrossReference EnumeratedRepresentation => throw new NotImplementedException();
+
+        public IRepresentation Representation => throw new NotImplementedException();
+
+        public bool HasCodedRepresentation => throw new NotImplementedException();
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -319,7 +357,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     return false;
                 }
 
-                if (!this.Equivalent(this._coreRepresentation, that.CoreRepresentation, includeFinalProperties))
+                if (!this.Equivalent(this._coreRepresentation, that.Representation, includeFinalProperties))
                 {
                     return false;
                 }
@@ -353,6 +391,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(this._coreRepresentation, composites);
             return composites;
+        }
+
+        public bool IsHierarchyExplicit()
+        {
+            return false;
+        }
+
+        public bool HasChildren()
+        {
+            return Items.Any();
         }
     }
 }
