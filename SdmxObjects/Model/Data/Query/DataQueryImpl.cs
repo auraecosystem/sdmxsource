@@ -51,6 +51,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     /// </summary>
     public class DataQueryImpl : BaseDataQuery, IDataQuery
     {
+        private static HashSet<string> _wildCardedValues = new HashSet<string>(new[] { "-", "*" }); 
+
         /// <summary>
         ///     The _data providers.
         /// </summary>
@@ -83,6 +85,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly bool _applyContentConstraints;
 
         /// <summary>
+        /// The apply wildcard flag.
+        /// </summary>
+        private readonly bool _applyWildcardValues;
+
+        /// <summary>
         /// A flag to use in <see cref="SetStructureReferences"/>
         /// </summary>
         private bool _structureAlreadySet;
@@ -93,6 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="applyContentConstraints">The apply contentConstraints flag.</param>
+        /// <param name="applyWildcardValues">The apply wildcard flag.</param>
         /// <exception cref="SdmxNoResultsException">
         ///     Data Flow could not be found for query :  + dataQuery.FlowRef
         ///     or
@@ -105,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
-        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
+        public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false, bool? applyWildcardValues = null)
         {
             if (dataQuery == null)
             {
@@ -120,6 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._dataQuery = dataQuery;
             this._retrievalManager = retrievalManager;
             this._applyContentConstraints = applyContentConstraints;
+            this._applyWildcardValues = applyWildcardValues ?? applyContentConstraints;
 
             this._lastUpdated = dataQuery.UpdatedAfter;
             SetDataQueryDetail(dataQuery.QueryDetail);
@@ -506,6 +515,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (this._applyContentConstraints)
             {
                 this.ApplyContentConstraints(this._dataQuery, this._retrievalManager);
+                
+            }
+
+            if (this._applyWildcardValues)
+            {
+                this.ApplyWildCardValues();
             }
 
             this.ValidateQuery();
@@ -745,6 +760,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
         }
+
+
+        private void ApplyWildCardValues()
+        {
+            if (!_dataQuerySelectionGroups.Any())
+            {
+                return;
+            }
+
+            var dataQuerySelectionGroup = _dataQuerySelectionGroups.First();
+
+            foreach (var sel in dataQuerySelectionGroup.SelectionsSet)
+            {
+                sel.Values.AddAll(_wildCardedValues);
+            }
+        }
+
 
         /// <summary>
         /// Applies the allowed contentConstraints
