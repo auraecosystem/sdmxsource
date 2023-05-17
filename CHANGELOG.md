@@ -79,6 +79,7 @@ The following new features added:
 The following bugs have been corrected:
 
 - SDMXRI-1947: detail=allcompletestubs parameter doesn't return all related artefact's annotations
+- SDMXRI-1972: Incorrect timezone usage in SDMX-JSON
 
 ## sdmxsource.net v8.12.1 (2022-08-15)
 
