@@ -17,6 +17,7 @@ The following new features added:
 - SDMXRI-2141: Support metadata output in json/csv with updatedAfter parameter (multiple datasets) (OECD,PULL_REQUEST)
 - SDMXRI-2138: write deleted observations as single datasets when updatedAfter parameter is used (OECD,PULL_REQUEST)
 - SDMXRI-2136: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. Addon to SDMXRI-2037 (OECD,PULL_REQUEST)
+- SDMXRI-2045: Retrieve empty textual intentionally missing measures in xml
 
 The following bugs have been corrected:
 
