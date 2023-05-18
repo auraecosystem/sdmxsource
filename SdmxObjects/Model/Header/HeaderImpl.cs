@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Random;
@@ -136,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </summary>
         /// <param name="senderId">The sender id.</param>
         public HeaderImpl(string senderId)
-            : this(null, senderId)//TODO SDMXRI-1901 HeaderUtil.generateIREF()
+            : this(HeaderUtil.GenerateIREF(), senderId)
         {
         }
 
