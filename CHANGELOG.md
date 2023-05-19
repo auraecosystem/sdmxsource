@@ -1,5 +1,30 @@
 # Changelog
 
+## sdmxsource.net v9.2.0-alpha (2023-05-19)
+
+### Details v9.2.0-alpha
+
+1. Merge specific changes from 8.16.0 
+1. More work on SDMX REST 2.0.0 Availability support
+
+
+### Tickets v9.2.0-alpha
+
+The following new features added:
+
+- SDMXRI-2148: SdmxSource cannot create stubs for Content Constrains/Provision agreement
+- SDMXRI-1798: SDMX REST 2.0.0 API  availability support new query parameter "c" (SDMX3.0)
+- SDMXRI-2138: write deleted observations as single datasets when updatedAfter parameter is used (OECD,PULL_REQUEST)
+- SDMXRI-2136: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. Addon to SDMXRI-2037 (OECD,PULL_REQUEST)
+- SDMXRI-2141: Support metadata output in json/csv with updatedAfter parameter (multiple datasets) (OECD,PULL_REQUEST)
+- SDMXRI-1794: SDMX REST 2.0.0 API  support the new URL path for availability (SDMX3.0)
+- SDMXRI-2044: Merge changes from 8.15.1 to 9.0.0-alpha in SDMXRI (2022.0146–QTM3)
+- SDMXRI-2023: Support dimensions with NULL values in JSON writer (OECD needs to output wildcarded observations) (2022.0146–QTM3,OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-2051: Json writer throws an error for DSD with a single non-time dimension
+
 ## sdmxsource.net v9.1.0-alpha (2023-04-07)
 
 ### Details v9.1.0-alpha
@@ -21,7 +46,6 @@ The following new features added:
 - SDMXRI-2037: SDMX-JSON data: Return definition of parents when child items have data, use hierachical codelist through annotation definition. (2022.0146–QTM3,OECD,PULL_REQUEST)
 - SDMXRI-2029: Update textType Count as numeric (2022.0146–QTM3,OECD,PULL_REQUEST)
 - SDMXRI-2025: Retrieve intentionally missing values (2022.0146–QTM3,OECD,PULL_REQUEST)
-- SDMXRI-2023: Support dimensions with NULL values in JSON writer (OECD needs to output wildcarded observations) (2022.0146–QTM3,OECD,PULL_REQUEST)
 - SDMXRI-1910: SDMXRI SDMX 3.0 Support for DSD 3.0 Measures (2022.0146–QTM3,SDMX3.0)
 - SDMXRI-1920: SDMXRI SDMX 3.0.0  referencepartial detail in Structure requests (Package_1_SDMX3.0,SDMX3.0)
 - SDMXRI-1990: Update 3rd party dependencies for the public release (.NET) (2022.0146–QTM1)
