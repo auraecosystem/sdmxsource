@@ -63,7 +63,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration(options.UseCultureSpecificColumnAndDecimalSeparators ? translator.SelectedLanguage : translator.DefaultLanguage)
             {
-                Encoding = options.Encoding
+                Encoding = options.Encoding,
+                Delimiter = options.IsOldTestClientFormat? ";" : ",",
             });
         }
 
