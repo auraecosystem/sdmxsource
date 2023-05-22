@@ -401,6 +401,10 @@ namespace SdmxDataParserTests
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_NONLOCALISED_HIERARCHY", "en", 1)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_DSD_NONLOCALISED_HIERARCHY", "hu", 1)]
         [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_NO_HIERARCHY", "en", 0)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_HYBRID", "ee", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_HYBRID", "fr", 1)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_HYBRID", null, 2)]
+        [TestCase("tests/v21/TEST,HCL_TEST,1.0.xml", "tests/v21/TEST,DF_AREA,1.0.xml", "DF_AREA_HYBRID", "en", 2)]
         public void AnnotationReadTests(string hclStructurePath, string dsdStructurePath, string dfId, string language, int expectedCount)
         {
             var hclSdmxObjects = GetSdmxObjects(hclStructurePath);

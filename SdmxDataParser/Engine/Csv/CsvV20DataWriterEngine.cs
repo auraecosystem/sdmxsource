@@ -80,8 +80,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (dataStructure == null)
                 throw new ArgumentNullException("dataStructure");
 
-            _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
-
             if (this.datasetStarted)
             {
                 if(this._currentDataflow.Urn != dataflow.Urn)
@@ -93,11 +91,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 this.ResetGroupBuffer();
                 this.ResetObsBuffer();
                 this.currentPosition = DataPosition.Dataset;
+                _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
 
                 // The same dataflow, different action (updated-after case)
                 return;
             }
 
+            _currentAction = header?.Action ?? DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
             _currentDataflow = dataflow;
 
             if (header != null && header.DataStructureReference != null)

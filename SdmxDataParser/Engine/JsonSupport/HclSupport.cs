@@ -177,9 +177,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             foreach (var a in annotations)
             {
-                var annotationValue = !string.IsNullOrEmpty(a.Title)
-                    ? a.Title
-                    : a.Text?.FirstOrDefault(x => x.Locale == language)?.Value;
+                var annotationValue = a.Text?.FirstOrDefault(x => x.Locale == language)?.Value ?? a.Title;
 
                 if(string.IsNullOrEmpty(annotationValue))
                 {
