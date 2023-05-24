@@ -1337,13 +1337,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         {
             if (_useHierarchicalCodelists)
             {
-                var lang = this.Translator.SelectedLanguage ?? this.Translator.DefaultLanguage;
+                var lang = this.Translator.SelectedLanguage;
 
                 this._hclDictionary = HclSupport.RetrieveHclCodes(
                     dataflow, 
                     dsd, 
                     this.ObjectRetrievalManager, 
-                    lang?.TwoLetterISOLanguageName ?? "en"
+                    lang?.TwoLetterISOLanguageName
                 );
             }
         }
