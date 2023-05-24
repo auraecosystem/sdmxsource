@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="DataQueryV2Impl.cs" company="EUROSTAT">
 //   Date Created : 2021-09-09
 //   Copyright (c) 2012, 2021 by the European Union.
@@ -50,11 +50,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
         /// <param name="applyContentConstraints">The apply contentConstraints flag.</param>
+        /// <param name="applyWildcardValues">The apply wildcard flag.</param>
         /// <exception cref="SdmxNoResultsException">See base constructor.</exception>
         /// <exception cref="SdmxSemmanticException">See base constructor.</exception>
         /// <exception cref="ArgumentNullException">See base constructor.</exception>
-        public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false)
-            : base(dataQuery, retrievalManager, applyContentConstraints)
+        public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false, bool? applyWildcardValues = null)
+            : base(dataQuery, retrievalManager, applyContentConstraints, applyWildcardValues)
         {
             this._dataQuery = dataQuery;
         }
