@@ -55,29 +55,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         private SdmxJsonStructureWriterEngineV2()
             : base(false)
         {
-            // TODO SDMXRI-1901 is this casting correct?
-            //TODO SDMXCORE
-            // SDMX_STRUCTURE_TYPE.REPORTING_TEMPLATE, SDMX_STRUCTURE_TYPE.VALIDATION_SCHEME);
-            //       RegisterWriter(SdmxJsonAgencySchemeWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonCategorisationWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonCategorySchemeWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonCodelistWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonConceptSchemeWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonContentConstraintWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonDataConsumerSchemeWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonDataflowWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonDataProviderSchemeWriterEngineV2.Instance);
-            RegisterWriter((IJsonMaintainableStructureWriterEngine<IMaintainableObject>)SdmxJsonDataStructureWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonHierarchicalCodelistWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonMetadataflowWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonMetadataStructureWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonMetadataProviderSchemeWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonMetadataProvisionWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonOrganisationUnitSchemeWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonProvisionAgreementWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonPDQWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonStructureMapWriterEngineV2.Instance);
-            //        RegisterWriter(SdmxJsonRepresentationMapWriterEngineV2.Instance);
         }
 
         /// <summary> 

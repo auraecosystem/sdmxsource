@@ -44,6 +44,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Io.Sdmx.Utils.Json;
     using Io.Sdmx.Utils.Core.Thread;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+    using System.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
@@ -58,16 +63,6 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
         protected AbstractJsonStructureWriterEngine(bool include, ICollection<SdmxStructureType> types)
             : base(include, types)
         {
-        }
-
-        /// <summary> 
-        /// Register a reader capable of processing JSON to the given format with the manager 
-        /// </summary>
-        /// <param name=" writer"> 
-        /// </param> 
-        public void RegisterWriter(IJsonMaintainableStructureWriterEngine<IMaintainableObject> writer)
-        {
-            _writers.Add(writer.SupportedType, writer);
         }
 
         public virtual void WriteStructure(IMaintainableObject sdmxObject, IExternalMaintainableLinks additionalLinks, Stream outStream)
@@ -89,40 +84,72 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                     }
                     foreach (SdmxStructureType maintainableType in SdmxStructureType.MaintainableStructureTypes)
                     {
-                        var writer = _writers[maintainableType];
-                        if (writer != null)
+                        string arrayName = GetMaintainableJsonKey(maintainableType);
+                        switch (maintainableType.EnumType)
                         {
-                            string arrayName = GetMaintainableJsonKey(maintainableType);
-                            if (maintainableType == SdmxStructureEnumType.CodeList)
-                            {
-                                ISet<IMaintainableObject> standardCodelists = new SortedSet<IMaintainableObject>(MaintainableSortByIdentifiers<IMaintainableObject>.Instance);
-                                //TODO SDMXCORE GEO
-                                //ISet<IGeographicCodelistObject> geographicalCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
-                                //ISet<IGeoGridCodelistObject> geoCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
-
-                                foreach (ICodelistObject cl in objects.Codelists)
+                            case SdmxStructureEnumType.CodeList:
                                 {
-                                    /*if(cl.IsGeoCodelist()) {
-                                        if(cl is IGeographicCodelistObject) {
-                                            geographicalCodelists.Add((IGeographicCodelistObject)cl);
-                                        } else if(cl is IGeoGridCodelistObject) {
-                                            geoCodelists.Add((IGeoGridCodelistObject)cl);
-                                        }
-                                    } else {*/
-                                    standardCodelists.Add(cl);
-                                    //}
-                                }
-                                //WriteStructuresOfType(jsonGenerator, geographicalCodelists, additionalLinks, GeographicCodelistJSONKey, GeographicalCodelistWriter);
-                                //WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, GeoGridCodelistJSONKey, GeoGridCodelistWriter);
-                                WriteStructuresOfType(jsonGenerator, standardCodelists, additionalLinks, arrayName, writer);
-                            }
-                            else
-                            {
-                                ISet<IMaintainableObject> maintainables = new SortedSet<IMaintainableObject>(MaintainableSortByIdentifiers<IMaintainableObject>.Instance);
-                                maintainables.AddAll(objects.GetMaintainables(maintainableType));
-                                WriteStructuresOfType(jsonGenerator, maintainables, additionalLinks, arrayName, writer);
-                            }
+                                    ISet<ICodelistObject> standardCodelists = 
+                                        new SortedSet<ICodelistObject>(MaintainableSortByIdentifiers<ICodelistObject>.Instance);
+                                    //TODO SDMXCORE GEO
+                                    //ISet<IGeographicCodelistObject> geographicalCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
+                                    //ISet<IGeoGridCodelistObject> geoCodelists = new TreeSet<>(MaintainableSortByIdentifiers.INSTANCE);
 
+                                    foreach (ICodelistObject cl in objects.Codelists)
+                                    {
+                                        /*if(cl.IsGeoCodelist()) {
+                                            if(cl is IGeographicCodelistObject) {
+                                                geographicalCodelists.Add((IGeographicCodelistObject)cl);
+                                            } else if(cl is IGeoGridCodelistObject) {
+                                                geoCodelists.Add((IGeoGridCodelistObject)cl);
+                                            }
+                                        } else {*/
+                                        standardCodelists.Add(cl);
+                                        //}
+                                    }
+                                    //WriteStructuresOfType(jsonGenerator, geographicalCodelists, additionalLinks, GeographicCodelistJSONKey, GeographicalCodelistWriter);
+                                    //WriteStructuresOfType(jsonGenerator, geoCodelists, additionalLinks, GeoGridCodelistJSONKey, GeoGridCodelistWriter);
+                                    WriteStructuresOfType(jsonGenerator, standardCodelists, additionalLinks, arrayName, 
+                                        SdmxJsonCodelistWriterEngineV2.Instance);
+                                }
+                                break;
+                            case SdmxStructureEnumType.Categorisation:
+                                ISet<ICategorisationObject> categorisations = 
+                                    new SortedSet<ICategorisationObject>(MaintainableSortByIdentifiers<ICategorisationObject>.Instance);
+                                categorisations.AddAll(objects.GetMaintainables(maintainableType).Cast<ICategorisationObject>());
+                                WriteStructuresOfType(jsonGenerator, categorisations, additionalLinks, arrayName,
+                                    SdmxJsonCategorisationWriterEngineV2.Instance);
+                                break;
+                            case SdmxStructureEnumType.CategoryScheme:
+                                ISet<ICategorySchemeObject> categorySchemes =
+                                    new SortedSet<ICategorySchemeObject>(MaintainableSortByIdentifiers<ICategorySchemeObject>.Instance);
+                                categorySchemes.AddAll(objects.GetMaintainables(maintainableType).Cast<ICategorySchemeObject>());
+                                WriteStructuresOfType(jsonGenerator, categorySchemes, additionalLinks, arrayName,
+                                    SdmxJsonCategorySchemeWriterEngineV2.Instance);
+                                break;
+                            case SdmxStructureEnumType.ConceptScheme:
+                                ISet<IConceptSchemeObject> conceptSchemes =
+                                    new SortedSet<IConceptSchemeObject>(MaintainableSortByIdentifiers<IConceptSchemeObject>.Instance);
+                                conceptSchemes.AddAll(objects.GetMaintainables(maintainableType).Cast<IConceptSchemeObject>());
+                                WriteStructuresOfType(jsonGenerator, conceptSchemes, additionalLinks, arrayName,
+                                    SdmxJsonConceptSchemeWriterEngineV2.Instance);
+                                break;
+                            case SdmxStructureEnumType.Dataflow:
+                                ISet<IDataflowObject> dataflows =
+                                    new SortedSet<IDataflowObject>(MaintainableSortByIdentifiers<IDataflowObject>.Instance);
+                                dataflows.AddAll(objects.GetMaintainables(maintainableType).Cast<IDataflowObject>());
+                                WriteStructuresOfType(jsonGenerator, dataflows, additionalLinks, arrayName,
+                                    SdmxJsonDataflowWriterEngineV2.Instance);
+                                break;
+                            case SdmxStructureEnumType.Dsd:
+                                ISet<IDataStructureObject> dsds =
+                                    new SortedSet<IDataStructureObject>(MaintainableSortByIdentifiers<IDataStructureObject>.Instance);
+                                dsds.AddAll(objects.GetMaintainables(maintainableType).Cast<IDataStructureObject>());
+                                WriteStructuresOfType(jsonGenerator, dsds, additionalLinks, arrayName,
+                                    SdmxJsonDataStructureWriterEngineV2.Instance);
+                                break;
+                                //TODO SDMXCORE other types too
+                            default: continue;
                         }
                     }
                     jsonGenerator.WriteEndObject();
@@ -140,7 +167,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                 }
                 finally
                 {
-                    //ThreadLocalUtil.ClearFromThread(IAnnotableObject.IncludeInternalKey);
+                    ThreadLocalUtil.ClearFromThread(Annotable.IncludeInternalKey);
                 }
             }
         }
@@ -166,7 +193,8 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                         maint =  ItemValidityPeriodHelper.PotentiallyMutateIt((IStructureSetObject)maint);
                     }
                     */
-                    writer.WriteStructure(jsonGenerator, additionalLinks[maint.Urn.AbsoluteUri], maint);
+                    additionalLinks.TryGetValue(maint.Urn.AbsoluteUri, out IExternalMaintainableLinks maintLinks);
+                    writer.WriteStructure(jsonGenerator, maintLinks, maint);
                 }
                 jsonGenerator.WriteEndArray();
             }
