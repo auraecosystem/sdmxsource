@@ -44,7 +44,7 @@ namespace Io.Sdmx.Utils.Core.Object
         /// </summary> 
         public static readonly char CR = '\r';
         private static readonly IDictionary<string, WeakReference<string>> s_manualCache
-            = new ConcurrentDictionary<string, WeakReference<string>>(-1, 100000);
+            = new ConcurrentDictionary<string, WeakReference<string>>(Environment.ProcessorCount, 100000);
 
         /// <summary> 
         /// Get string from the local cache so that only one copy of the string exists 

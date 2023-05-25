@@ -140,7 +140,7 @@ namespace Io.Sdmx.Format.Json.Util
 
         public static void WriteAnnotable(JsonGenerator jsonGenerator, IAnnotableObject annotable)
         {
-            if (annotable.Annotations.Any())
+            if (!annotable.Annotations.Any())
             {
                 return;
             }
@@ -199,7 +199,7 @@ namespace Io.Sdmx.Format.Json.Util
         /// </param> 
         public static void WriteTextTypeWrapperArray(JsonGenerator jsonGenerator, IList<ITextTypeWrapper> items, string objectFieldName)
         {
-            if (items.Any())
+            if (!items.Any())
             {
                 return;
             }

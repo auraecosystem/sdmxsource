@@ -1545,12 +1545,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (current.MeasureRelationships != null && current.MeasureRelationships.Any())
                 {
-
+                    /* 200 Attributes relationship to measures In addition to attaching attributes to a specific level within the dataset, their relationship to measures can also be defined
+					 source: https://sdmx.org/wp-content/uploads/SDMX_3-0-0_Major_Changes_FINAL-1_0.pdf
                     if (current.AttachmentLevel != AttributeAttachmentLevel.Observation)
                     {
                         // TODO introduce ExceptionCode ???
                         throw new SdmxSemmanticException("Attribute with measure relationship should only have OBSERVATION attachment level");
                     }
+                    */
 
                     List<string> allMeasureIds = Measures.Select(m => m.Id).ToList();
                     if (!allMeasureIds.ContainsAll(current.MeasureRelationships))

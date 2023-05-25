@@ -41,7 +41,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         {
             get
             {
-                if (Instance == null)
+                if (_instance == null)
                 {
                     _instance = new SdmxJsonCategorySchemeWriterEngineV2();
                     IFusionObjectStore.RegisterInstance(_instance);

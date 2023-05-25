@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>
     ///     The component mutable core.
@@ -157,8 +158,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 {
                     this._representation = new RepresentationMutableCore();
                 }
-
-                this.SetRepresentationMaxOccurs(num.Value);
+                IOccurenceObject occurrenceObject = new FiniteOccurenceObjectCore(num.Value);
+                this._representation.MaxOccurs = occurrenceObject;
             }
             else if (this._representation != null)
             {
@@ -178,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                     this._representation = new RepresentationMutableCore();
                 }
 
-                this.SetRepresentationMinOccurs(num.Value);
+                this._representation.MinOccurs = num.Value;
             }
             else if (this._representation != null)
             {

@@ -48,7 +48,7 @@ namespace Io.Sdmx.Format.Json.Util
             SdmxJsonStaticHelper.WriteNonNullString(jWriter, "id", header.Id);
             jWriter.WriteBooleanField("test", header.Test);
             SdmxJsonStaticHelper.WriteNonNullString(jWriter, "schema", schema);
-            DateTime? prepared = header.Prepared != null ? header.Prepared : new DateTime();
+            DateTime prepared = header.Prepared ?? new DateTime();
             SdmxJsonStaticHelper.WriteNonNullString(jWriter, "prepared", DateUtil.FormatDate(prepared) + "Z");
 
             JsonWriterUtil.WriteStringArray(jWriter, "contentLanguages", container.AllLocales);

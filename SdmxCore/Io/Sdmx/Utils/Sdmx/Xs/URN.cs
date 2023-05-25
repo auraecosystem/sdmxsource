@@ -35,7 +35,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
 
     public class URN : URNabstract, IURN
     {
-        private static readonly IDictionary<string, WeakReference<IURN>> cache 
+        private static readonly IDictionary<string, WeakReference<IURN>> cache
             = new Dictionary<string, WeakReference<IURN>>();
 
         private readonly IStructureReference _sRef;
@@ -67,8 +67,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
         public static IURN GetInstance(Uri urn)
         {
             string stringUri = urn.AbsoluteUri;
-            WeakReference<IURN> iurn = cache[stringUri];
-            if (iurn == null)
+            if (!cache.TryGetValue(stringUri, out WeakReference<IURN> iurn))
             {
                 iurn = new WeakReference<IURN>(new URN(stringUri));
                 cache.Add(stringUri, iurn);
@@ -112,12 +111,12 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             }
         }
 
-        public int HashCode()
+        public override int GetHashCode()
         {
             return GetURN().GetHashCode();
         }
 
-        public bool Equals(object obj)
+        public override bool Equals(object obj)
         {
             if (obj == this)
             {
@@ -135,7 +134,7 @@ namespace Io.Sdmx.Utils.Sdmx.Xs
             return false;
         }
 
-        public string ToString()
+        public override string ToString()
         {
             return this.GetURN();
         }

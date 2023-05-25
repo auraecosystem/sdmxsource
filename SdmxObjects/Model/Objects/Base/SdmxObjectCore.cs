@@ -320,14 +320,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             ISet<T> returnSet = new HashSet<T>();
-            if (this._parent != null)
+            foreach (ISdmxObject currentComposite in this.Composites)
             {
-                foreach (ISdmxObject currentComposite in this.Composites)
+                if (type.IsInstanceOfType(currentComposite))
                 {
-                    if (type.IsInstanceOfType(currentComposite))
-                    {
-                        returnSet.Add((T)currentComposite);
-                    }
+                    returnSet.Add((T)currentComposite);
                 }
             }
 

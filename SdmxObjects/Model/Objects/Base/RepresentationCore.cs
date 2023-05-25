@@ -122,7 +122,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             this._maxOccurs = representationMutableObject.MaxOccurs;
 
-            if (!(parent is IMetadataAttributeObject) && _representation == null && (this._minOccurs != null || this._maxOccurs != null) )
+            if (!(parent is IMetadataAttributeObject) && _representation == null
+                && _textFormat == null
+                && (this._minOccurs != null || this._maxOccurs != null) )
             {
                 ITextFormatMutableObject impliedTextFormat = new TextFormatMutableCore();
                 impliedTextFormat.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.String);

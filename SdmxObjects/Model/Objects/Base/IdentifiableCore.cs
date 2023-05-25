@@ -321,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         /// <inheritdoc/>
         // Note this is mutable because it in Java was mutable
-        public IList<ILinkObject> Links => this.Links;
+        public IList<ILinkObject> Links => this._links;
 
         /// <summary>
         ///     Gets or sets the original id.

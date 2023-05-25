@@ -258,7 +258,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
             {
                 jsonGenerator.WriteStringField("type", "Dimension");
             }
-            if (!IdimObject.ConceptRole.Any())
+            if (IdimObject.ConceptRole.Any())
             {
                 WriteConceptRoles(jsonGenerator, IdimObject.ConceptRole);
             }
