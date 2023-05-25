@@ -61,10 +61,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this._csvOptions = options;
             this._translator = translator;
 
-            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), new CsvConfiguration(options.UseCultureSpecificColumnAndDecimalSeparators ? translator.SelectedLanguage : translator.DefaultLanguage)
+            var conf = new CsvConfiguration(options.UseCultureSpecificColumnAndDecimalSeparators ? translator.SelectedLanguage : translator.DefaultLanguage)
             {
-                Encoding = options.Encoding
-            });
+                Encoding = options.Encoding,
+            };
+            if(options.IsOldTestClientFormat)
+            {
+                conf.Delimiter = ";";
+            }
+            this.csvWriter = new CsvWriter(new StreamWriter(outStream, options.Encoding), conf); 
+            
         }
 
         /// <summary>

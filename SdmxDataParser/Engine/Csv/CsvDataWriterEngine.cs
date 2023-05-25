@@ -237,9 +237,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             this.columnMap = new Dictionary<string, Column>();
             var index = 0;
 
-            // DATAFLOW
-            this.csvWriter.WriteField(DATAFLOW_COLUMN_ID);
-            index++;
+            // DATAFLOW unless it is old test client format
+            if (!_csvOptions.IsOldTestClientFormat)
+            {
+                this.csvWriter.WriteField(DATAFLOW_COLUMN_ID);
+                index++;
+            }
 
             // Dimensions
             foreach (var dim in dataStructure.DimensionList.Dimensions)
