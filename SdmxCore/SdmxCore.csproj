@@ -2,6 +2,9 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageId>Estat.SdmxSource.SdmxCore</PackageId>
+    <AssemblyName>Estat.SdmxSource.SdmxCore</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
