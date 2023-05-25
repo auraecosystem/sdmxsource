@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "id": "IREF920302",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2022-02-18T13:47:15Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "dataflows": [
+      {
+        "id": "DF_EXR",
+        "name": "DF_EXR",
+        "names": {
+          "en": "DF_EXR"
+        },
+        "version": "1.0.1",
+        "agencyID": "BIS.SUB",
+        "isExternalReference": false,
+        "structure": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=BIS.SUB:DF_EXR(1.0.1)",
+        "links": [
+          {
+            "rel": "self",
+            "urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=BIS.SUB:DF_EXR(1.0.1)",
+            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+            "type": "dataflow"
+          }
+        ]
+      }
+    ]
+  }
+}

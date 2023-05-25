@@ -67,7 +67,7 @@ namespace SdmxCoreTests.TestUtils
 
                 var idValue = conceptId.Trim();
 
-                string[] splitOnDot = idValue.Split("\\.", 2);
+                string[] splitOnDot = idValue.Split('.', 2);
                 idValue = splitOnDot[splitOnDot.Length - 1];
                 if (splitOnDot.Length > 1)
                 {

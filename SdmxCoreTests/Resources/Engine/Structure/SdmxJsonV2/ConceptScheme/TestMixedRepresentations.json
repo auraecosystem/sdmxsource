@@ -1,0 +1,1022 @@
+{
+  "meta": {
+    "id": "IREF657401",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2022-02-19T10:15:47Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "conceptSchemes": [
+      {
+        "id": "TEST",
+        "name": "TEST",
+        "names": {
+          "en": "TEST"
+        },
+        "version": "1.0",
+        "agencyID": "TEST",
+        "isExternalReference": false,
+        "isPartial": false,
+        "concepts": [
+          {
+            "id": "A0",
+            "name": "A0-Name",
+            "names": {
+              "en": "A0-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A0",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF(1.0)"
+            }
+          },
+          {
+            "id": "A1",
+            "name": "A1-Name",
+            "names": {
+              "en": "A1-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A1",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "enumerationFormat": {
+                "maxLength": 3,
+                "minLength": 1
+              },
+              "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:CL_REF(1.0)"
+            }
+          },
+          {
+            "id": "A2",
+            "name": "A2-Name",
+            "names": {
+              "en": "A2-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A2",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A3",
+            "name": "A3-Name",
+            "names": {
+              "en": "A3-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A3",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A4",
+            "name": "A4-Name",
+            "names": {
+              "en": "A4-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A4",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "enumeration": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ACY:VL_REF(1.0)"
+            }
+          },
+          {
+            "id": "A5",
+            "name": "A5-Name",
+            "names": {
+              "en": "A5-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A5",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Alpha"
+              }
+            }
+          },
+          {
+            "id": "A6",
+            "name": "A6-Name",
+            "names": {
+              "en": "A6-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A6",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "AlphaNumeric"
+              }
+            }
+          },
+          {
+            "id": "A7",
+            "name": "A7-Name",
+            "names": {
+              "en": "A7-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A7",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "BasicTimePeriod"
+              }
+            }
+          },
+          {
+            "id": "A8",
+            "name": "A8-Name",
+            "names": {
+              "en": "A8-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A8",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "BigInteger"
+              }
+            }
+          },
+          {
+            "id": "A9",
+            "name": "A9-Name",
+            "names": {
+              "en": "A9-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A9",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Boolean"
+              }
+            }
+          },
+          {
+            "id": "A10",
+            "name": "A10-Name",
+            "names": {
+              "en": "A10-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A10",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Count"
+              }
+            }
+          },
+          {
+            "id": "A11",
+            "name": "A11-Name",
+            "names": {
+              "en": "A11-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A11",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "DateTime"
+              }
+            }
+          },
+          {
+            "id": "A12",
+            "name": "A12-Name",
+            "names": {
+              "en": "A12-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A12",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Day"
+              }
+            }
+          },
+          {
+            "id": "A13",
+            "name": "A13-Name",
+            "names": {
+              "en": "A13-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A13",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Decimal"
+              }
+            }
+          },
+          {
+            "id": "A14",
+            "name": "A14-Name",
+            "names": {
+              "en": "A14-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A14",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Double"
+              }
+            }
+          },
+          {
+            "id": "A15",
+            "name": "A15-Name",
+            "names": {
+              "en": "A15-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A15",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Duration"
+              }
+            }
+          },
+          {
+            "id": "A16",
+            "name": "A16-Name",
+            "names": {
+              "en": "A16-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A16",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ExclusiveValueRange"
+              }
+            }
+          },
+          {
+            "id": "A17",
+            "name": "A17-Name",
+            "names": {
+              "en": "A17-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A17",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Float"
+              }
+            }
+          },
+          {
+            "id": "A18",
+            "name": "A18-Name",
+            "names": {
+              "en": "A18-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A18",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "GeospatialInformation"
+              }
+            }
+          },
+          {
+            "id": "A19",
+            "name": "A19-Name",
+            "names": {
+              "en": "A19-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A19",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "GregorianDay"
+              }
+            }
+          },
+          {
+            "id": "A20",
+            "name": "A20-Name",
+            "names": {
+              "en": "A20-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A20",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "GregorianTimePeriod"
+              }
+            }
+          },
+          {
+            "id": "A21",
+            "name": "A21-Name",
+            "names": {
+              "en": "A21-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A21",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "GregorianYear"
+              }
+            }
+          },
+          {
+            "id": "A22",
+            "name": "A22-Name",
+            "names": {
+              "en": "A22-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A22",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "GregorianYearMonth"
+              }
+            }
+          },
+          {
+            "id": "A23",
+            "name": "A23-Name",
+            "names": {
+              "en": "A23-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A23",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "InclusiveValueRange"
+              }
+            }
+          },
+          {
+            "id": "A24",
+            "name": "A24-Name",
+            "names": {
+              "en": "A24-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A24",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Incremental"
+              }
+            }
+          },
+          {
+            "id": "A25",
+            "name": "A25-Name",
+            "names": {
+              "en": "A25-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A25",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Integer"
+              }
+            }
+          },
+          {
+            "id": "A26",
+            "name": "A26-Name",
+            "names": {
+              "en": "A26-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A26",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Long"
+              }
+            }
+          },
+          {
+            "id": "A27",
+            "name": "A27-Name",
+            "names": {
+              "en": "A27-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A27",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Month"
+              }
+            }
+          },
+          {
+            "id": "A28",
+            "name": "A28-Name",
+            "names": {
+              "en": "A28-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A28",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "MonthDay"
+              }
+            }
+          },
+          {
+            "id": "A29",
+            "name": "A29-Name",
+            "names": {
+              "en": "A29-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A29",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Numeric"
+              }
+            }
+          },
+          {
+            "id": "A30",
+            "name": "A30-Name",
+            "names": {
+              "en": "A30-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A30",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ObservationalTimePeriod"
+              }
+            }
+          },
+          {
+            "id": "A31",
+            "name": "A31-Name",
+            "names": {
+              "en": "A31-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A31",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingDay"
+              }
+            }
+          },
+          {
+            "id": "A32",
+            "name": "A32-Name",
+            "names": {
+              "en": "A32-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A32",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingMonth"
+              }
+            }
+          },
+          {
+            "id": "A33",
+            "name": "A33-Name",
+            "names": {
+              "en": "A33-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A33",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingQuarter"
+              }
+            }
+          },
+          {
+            "id": "A34",
+            "name": "A34-Name",
+            "names": {
+              "en": "A34-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A34",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingSemester"
+              }
+            }
+          },
+          {
+            "id": "A35",
+            "name": "A35-Name",
+            "names": {
+              "en": "A35-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A35",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingTimePeriod"
+              }
+            }
+          },
+          {
+            "id": "A36",
+            "name": "A36-Name",
+            "names": {
+              "en": "A36-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A36",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingTrimester"
+              }
+            }
+          },
+          {
+            "id": "A37",
+            "name": "A37-Name",
+            "names": {
+              "en": "A37-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A37",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingWeek"
+              }
+            }
+          },
+          {
+            "id": "A38",
+            "name": "A38-Name",
+            "names": {
+              "en": "A38-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A38",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "ReportingYear"
+              }
+            }
+          },
+          {
+            "id": "A39",
+            "name": "A39-Name",
+            "names": {
+              "en": "A39-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A39",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Short"
+              }
+            }
+          },
+          {
+            "id": "A40",
+            "name": "A40-Name",
+            "names": {
+              "en": "A40-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A40",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "StandardTimePeriod"
+              }
+            }
+          },
+          {
+            "id": "A41",
+            "name": "A41-Name",
+            "names": {
+              "en": "A41-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A41",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "String"
+              }
+            }
+          },
+          {
+            "id": "A42",
+            "name": "A42-Name",
+            "names": {
+              "en": "A42-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A42",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "Time"
+              }
+            }
+          },
+          {
+            "id": "A43",
+            "name": "A43-Name",
+            "names": {
+              "en": "A43-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A43",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "TimeRange"
+              }
+            }
+          },
+          {
+            "id": "A44",
+            "name": "A44-Name",
+            "names": {
+              "en": "A44-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A44",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "URI"
+              }
+            }
+          },
+          {
+            "id": "A45",
+            "name": "A45-Name",
+            "names": {
+              "en": "A45-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A45",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ],
+            "coreRepresentation": {
+              "format": {
+                "textType": "XHTML"
+              }
+            }
+          },
+          {
+            "id": "A46",
+            "name": "A46-Name",
+            "names": {
+              "en": "A46-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A46",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A47",
+            "name": "A47-Name",
+            "names": {
+              "en": "A47-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A47",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A48",
+            "name": "A48-Name",
+            "names": {
+              "en": "A48-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A48",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A49",
+            "name": "A49-Name",
+            "names": {
+              "en": "A49-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A49",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          },
+          {
+            "id": "A50",
+            "name": "A50-Name",
+            "names": {
+              "en": "A50-Name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:TEST(1.0).A50",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "concept"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "rel": "self",
+            "urn": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=TEST:TEST(1.0)",
+            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+            "type": "conceptscheme"
+          }
+        ]
+      }
+    ]
+  }
+}

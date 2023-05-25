@@ -126,7 +126,7 @@ namespace SdmxCoreTests.TestUtils
             ICodeMutableObject item = new CodeMutableCore();
             codeId = codeId.Trim();
 
-            string[] splitOnDot = codeId.Split("\\.", 2);
+            string[] splitOnDot = codeId.Split('.', 2);
             codeId = splitOnDot[splitOnDot.Length - 1];
             if (splitOnDot.Length > 1)
             {

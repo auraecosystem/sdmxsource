@@ -38,15 +38,15 @@ namespace SdmxCoreTests.TestInstances
         {
             return TestCategorySchemeUtil.GenerateCategoryScheme("SDMX", "STAT_SUBJECT_MATTER", "1.0.1",
                     "DEMO_SOCIAL_STAT Demographic and social statistics",
-                    "DEMO_SOCIAL_STAT.Labour Labour",
-                    "DEMO_SOCIAL_STAT.Health Health",
-                    "DEMO_SOCIAL_STAT.IncomeConsump Income and consumption",
+                    "DEMO_SOCIAL_STAT.LABOUR Labour",
+                    "DEMO_SOCIAL_STAT.HEALTH Health",
+                    "DEMO_SOCIAL_STAT.INCOME_CONSUMP Income and consumption",
                     "ECO_STAT Economic statistics",
                     "MACROECO_STAT Macroeconomic statistics",
-                    "ECO_STAT.EcoAccounts Economic accounts",
-                    "ECO_STAT.SectoralStat Sectoral statistics",
-                    "ECO_STAT.SectoralStat.AgriForestFish Agriculture, forestry, fisheries",
-                    "ECO_STAT.SectoralStat.Energy Energy");
+                    "ECO_STAT.ECO_ACCOUNTS Economic accounts",
+                    "ECO_STAT.SECTORAL_STAT Sectoral statistics",
+                    "ECO_STAT.SECTORAL_STAT.AGRI_FOREST_FISH Agriculture, forestry, fisheries",
+                    "ECO_STAT.SECTORAL_STAT.ENERGY Energy");
         }
     }
 }

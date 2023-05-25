@@ -60,7 +60,7 @@ namespace SdmxCoreTests.TestUtils
             string[] split = catId.Split(" ", 2);
 
             string hCodeId = split[0];
-            hCodeId = hCodeId.Contains(".") ? hCodeId.Substring(hCodeId.LastIndexOf(".") + 1) : hCodeId;
+            hCodeId = hCodeId.Contains('.') ? hCodeId.Substring(hCodeId.LastIndexOf('.') + 1) : hCodeId;
 
             string catName = split.Length > 1 ? split[1] : hCodeId + "-name";
 
@@ -72,11 +72,11 @@ namespace SdmxCoreTests.TestUtils
             }
             else
             {
-                string parentId = catId.Substring(0, catId.LastIndexOf("."));
+                string parentId = catId.Substring(0, catId.LastIndexOf('.'));
 
                 IList<ICategoryMutableObject> cats = mutable.Items;
                 ICategoryMutableObject? parent = null;
-                foreach (string currentParentId in parentId.Split("\\."))
+                foreach (string currentParentId in parentId.Split('.'))
                 {
                     foreach (ICategoryMutableObject possibleParent in cats)
                     {

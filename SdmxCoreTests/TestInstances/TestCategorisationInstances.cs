@@ -35,6 +35,6 @@ namespace SdmxCoreTests.TestInstances
 
         public static ICategorisationObject CodeCategorisation => TestCategorisationUtil.GenerateCategorisation("FREQUENCY", SdmxStructureEnumType.Code, "CL_FREQ.A");
 
-        public static ICategorisationObject DimensionCategorisation => TestCategorisationUtil.GenerateCategorisation("GEO", SdmxStructureEnumType.Dimension, "EXR.RefArea");
+        public static ICategorisationObject DimensionCategorisation => TestCategorisationUtil.GenerateCategorisation("GEO", SdmxStructureEnumType.Dimension, "EXR.REF_AREA");
     }
 }

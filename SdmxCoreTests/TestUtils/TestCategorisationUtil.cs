@@ -34,18 +34,18 @@ namespace SdmxCoreTests.TestUtils
         public static ICategorisationObject GenerateCategorisation(string catId, SdmxStructureEnumType toRef, string toId)
         {
             ICategorisationMutableObject mutable = new CategorisationMutableCore();
-            TestMaintainableUtil.SetMaintainableProperties(mutable, "ACY", catId.Replace("\\.", "_") + "2" + toId.Replace("\\.", "_"), "1.0.0");
+            TestMaintainableUtil.SetMaintainableProperties(mutable, "ACY", catId.Replace(".", "_") + "2" + toId.Replace(".", "_"), "1.0.0");
 
             string maintId = toId;
-            string[] identId = null;
-            if (toId.Contains("."))
+            string[] identId = new string[2];
+            if (toId.Contains('.'))
             {
-                string[] split = toId.Split("\\.");
+                string[] split = toId.Split(".");
                 maintId = split[0];
-                identId = toId.Substring(toId.IndexOf(".") + 1).Split("\\.");
+                identId = toId.Substring(toId.IndexOf(".") + 1).Split(".");
             }
             mutable.StructureReference = TestMaintainableUtil.GetRef(toRef, maintId, identId);
-            mutable.CategoryReference = TestMaintainableUtil.GetRef(SdmxStructureEnumType.Category, "CS", catId.Split("\\."));
+            mutable.CategoryReference = TestMaintainableUtil.GetRef(SdmxStructureEnumType.Category, "CS", catId.Split("."));
             return mutable.ImmutableInstance;
         }
     }

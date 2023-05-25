@@ -194,9 +194,9 @@ namespace SdmxCoreTests.TestInstances
 
         private static void AddAgencyIdToMap(string agencyId, IDictionary<string, ISet<string>> agenyMap)
         {
-            string[] agencySplit = agencyId.Split("\\.");
+            string[] agencySplit = agencyId.Split('.');
             agencyId = agencySplit[agencySplit.Length - 1];
-            string parent = agencySplit.Length > 1 ? agencyId.Substring(0, agencyId.LastIndexOf(".")) : "SDMX";
+            string parent = agencySplit.Length > 1 ? agencyId.Substring(0, agencyId.LastIndexOf('.')) : "SDMX";
             CollectionUtil.AddToMappedSet(agenyMap, parent, agencyId);
         }
     }
