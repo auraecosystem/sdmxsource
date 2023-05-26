@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 throw new ArgumentException("Date type not recognised : " + dateObject.GetType().FullName);
             }
 
-            if (dateString.Trim('-').Length == 0)
+            if (dateString.Equals(SpecialDimensionValue.GetFromEnum(SpecialDimensionValueEnumType.SwitchedOff).DimensionValue, StringComparison.OrdinalIgnoreCase))
             {
                 return DateTime.MinValue;
             }

@@ -51,8 +51,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     /// </summary>
     public class DataQueryImpl : BaseDataQuery, IDataQuery
     {
-        private static HashSet<string> _wildCardedValues = new HashSet<string>(new[] { "-", "*" }); 
-
         /// <summary>
         ///     The _data providers.
         /// </summary>
@@ -773,7 +771,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             foreach (var sel in dataQuerySelectionGroup.SelectionsSet)
             {
-                sel.Values.AddAll(_wildCardedValues);
+                sel.Values.AddAll(SpecialDimensionValue.Values.Select(x => x.DimensionValue));
             }
         }
 

@@ -42,7 +42,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     /// </summary>
     public class DataQueryV2Impl : DataQueryImpl, IDataQueryV2
     {
-        private readonly IRestDataQueryV2 _dataQuery;
         /// <summary>
         /// Initializes a new instance of the class <see cref="DataQueryV2Impl"/>.
         /// See base constructor
@@ -57,13 +56,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public DataQueryV2Impl(IRestDataQueryV2 dataQuery, ISdmxObjectRetrievalManager retrievalManager, bool applyContentConstraints = false, bool? applyWildcardValues = null)
             : base(dataQuery, retrievalManager, applyContentConstraints, applyWildcardValues)
         {
-            this._dataQuery = dataQuery;
+            this.DataQuery = dataQuery;
         }
-            
+
+        /// <summary>
+        /// The data query
+        /// </summary>
+        public IRestDataQueryV2 DataQuery { get; }
+
         /// <inheritdoc />
         public IDataQueryIterator StartIterator()
         {
-            return new DataQueryIteratorCore(SetStructureReferences, this._dataQuery);
+            return new DataQueryIteratorCore(SetStructureReferences, this.DataQuery);
         }
     }
 }
