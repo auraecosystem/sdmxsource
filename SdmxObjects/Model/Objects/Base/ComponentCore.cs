@@ -62,6 +62,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         protected UsageType? _usage = UsageType.Optional;
 
+        private readonly RepresentedObjectCore _representedObject;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
         /// </summary>
@@ -98,6 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     this.LocalRepresentation = new RepresentationCore(itemMutableObject.Representation, this);
                 }
+                _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
                 if (itemMutableObject.ConceptRef != null)
                 {
@@ -144,6 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(representation, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
@@ -185,6 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(simpleDataStructureRepresentationType, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
@@ -278,6 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 this.LocalRepresentation = new RepresentationCore(textFormat, codelistAgency, codelistId, codelistVersion, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             this._conceptRef = ConceptRefUtil.BuildConceptRef(this, conceptSchemeAgency, conceptSchemeId, conceptSchemeVersion, conceptAgency, conceptId);
             this.ValidateComponentAttributes();
@@ -326,6 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(codelistId, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             this._conceptRef = new CrossReferenceImpl(
                 this, 
@@ -380,13 +387,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the representation.
         /// </summary>
-        public virtual IRepresentation Representation
-        {
-            get
-            {
-                return this.LocalRepresentation;
-            }
-        }
+        public virtual IRepresentation Representation => _representedObject.Representation;
 
         /// <inheritdoc/>
         public UsageType? Usage => this._usage;
@@ -395,47 +396,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public bool Mandatory => Usage == UsageType.Mandatory;
 
         /// <inheritdoc/>
-        public int RepresentationMinOccurs
+        public int RepresentationMinOccurs => _representedObject.RepresentationMinOccurs;
+
+        /// <inheritdoc/>
+        public IOccurenceObject RepresentationMaxOccurs => _representedObject.RepresentationMaxOccurs;
+
+        /// <inheritdoc/>
+        public bool IsMultilingual => _representedObject.IsMultilingual;
+
+        /// <inheritdoc/>
+        public ITextFormat TextFormat => _representedObject.TextFormat;
+
+        /// <inheritdoc/>
+        public Api.Constants.TextType TextType => _representedObject.TextType;
+
+        /// <inheritdoc/>
+        public IRepresentation CoreRepresentation => _representedObject.CoreRepresentation;
+
+        /// <inheritdoc/>
+        public ICrossReference EnumeratedRepresentation => _representedObject.EnumeratedRepresentation;
+
+        /// <inheritdoc/>
+        public bool HasCodedRepresentation()
         {
-            get
-            {
-                if (Representation?.MinOccurs != null)
-                {
-                    return Representation.MinOccurs.Value;
-                }
-                return 1;
-            }
+            return _representedObject.HasCodedRepresentation();
         }
-
-        /// <inheritdoc/>
-        public IOccurenceObject RepresentationMaxOccurs
-        {
-            get
-            {
-                if (Representation != null && Representation.MaxOccurs != null)
-                {
-                    return Representation.MaxOccurs;
-                }
-
-                return FiniteOccurenceObjectCore.DefaultValue;
-            }
-        }
-        /// <inheritdoc/>
-        public bool IsMultilingual => TextFormat?.Multilingual?.EnumType == TertiaryBoolEnumType.True;
-        /// <inheritdoc/>
-        public ITextFormat TextFormat => Representation?.TextFormat;
-
-        /// <inheritdoc/>
-        public Api.Constants.TextType TextType => TextFormat?.TextType;
-
-
-        /// <inheritdoc/>
-        public IRepresentation CoreRepresentation => Representation;
-        /// <inheritdoc/>
-        public ICrossReference EnumeratedRepresentation => Representation?.Representation;
-
-        /// <inheritdoc/>
-        public bool HasCodedRepresentation => EnumeratedRepresentation != null;
 
         /// <summary>
         ///     The deep equals internal.

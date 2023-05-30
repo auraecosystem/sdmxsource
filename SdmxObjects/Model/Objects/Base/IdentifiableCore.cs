@@ -320,7 +320,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <inheritdoc/>
-        // Note this is mutable because it in Java was mutable
         public IList<ILinkObject> Links => this._links;
 
         /// <summary>

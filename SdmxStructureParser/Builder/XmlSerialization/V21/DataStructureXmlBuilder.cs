@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             var mutable = buildFrom.MutableInstance;
             var timeDimension = mutable.GetDimension(DimensionObject.TimeDimensionFixedId);
-            if (!buildFrom.TimeDimension.HasCodedRepresentation)
+            if (!buildFrom.TimeDimension.HasCodedRepresentation())
             {
                 if (buildFrom.TimeDimension.Representation == null)
                 {
@@ -222,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </remarks>
         private static IDataStructureObject NormalizeForSdmxV21(IDataStructureObject buildFrom)
         {
-            if (buildFrom.TimeDimension == null || !buildFrom.TimeDimension.HasCodedRepresentation)
+            if (buildFrom.TimeDimension == null || !buildFrom.TimeDimension.HasCodedRepresentation())
             {
                 return buildFrom;
             }

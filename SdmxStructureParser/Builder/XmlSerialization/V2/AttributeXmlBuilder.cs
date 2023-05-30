@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     throw new ArgumentException("Unknown attachment level: " + buildFrom.AssignmentStatus);
             }
 
-            if (buildFrom.HasCodedRepresentation)
+            if (buildFrom.HasCodedRepresentation())
             {
                 IMaintainableRefObject maintRef = buildFrom.Representation.Representation.MaintainableReference;
                 string str1 = maintRef.MaintainableId;

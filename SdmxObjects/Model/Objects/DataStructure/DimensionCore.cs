@@ -688,7 +688,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (this._timeDimension)
             {
                 this.OriginalId = DimensionObject.TimeDimensionFixedId;
-                if (this.HasCodedRepresentation)
+                if (this.HasCodedRepresentation())
                 {
                     // This is exception is comment out because it was requested by Eurostat to allow coded TimeDimensions. 
                     // See CITnet JIRA ticket SDMXRI-22:

@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 }
 
                 // extension: set coded representation
-                if (buildFrom.HasCodedRepresentation)
+                if (buildFrom.HasCodedRepresentation())
                 {
                     var maintainableRef = buildFrom.Representation.Representation;
                     if (maintainableRef.HasMaintainableId())

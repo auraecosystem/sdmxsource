@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.TargetObjectClass = XmlobjectsEnumUtil.GetSdmxObjectIdType(targetObjectClass);
             }
 
-            if (buildFrom.HasCodedRepresentation)
+            if (buildFrom.HasCodedRepresentation())
             {
                 var representationSchemeTarget = new RepresentationSchemeType();
                 builtObj.RepresentationScheme = representationSchemeTarget;

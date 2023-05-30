@@ -167,7 +167,7 @@ namespace SdmxStructureParserTests
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 Assert.NotNull(structureBeans);
                 var timeDimension = structureBeans.DataStructures.First().TimeDimension;
-                Assert.IsTrue(timeDimension.HasCodedRepresentation);
+                Assert.IsTrue(timeDimension.HasCodedRepresentation());
                 Assert.AreEqual(expectedAgency, timeDimension.Representation.Representation.AgencyId);
                 Assert.AreEqual(expectedId, timeDimension.Representation.Representation.MaintainableId);
                 Assert.AreEqual(expectedVersion, timeDimension.Representation.Representation.Version);

@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             this._builtFrom = builtFrom;
             this._concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMa.ConceptRef);
-            if (correspondingMa.HasCodedRepresentation)
+            if (correspondingMa.HasCodedRepresentation())
             {
                 this._codelist =
                     retrievalManager.GetIdentifiableObject<ICodelistObject>(

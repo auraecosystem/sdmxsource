@@ -523,7 +523,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// SDMX v2.1 Standard name
         /// </summary>
-        public string Sdmx21 { get => _sdmx21; }
+        //public string Sdmx21 { get => _sdmx21; }
 
         /// <summary>
         /// SDMX 3.0.0 Standard name

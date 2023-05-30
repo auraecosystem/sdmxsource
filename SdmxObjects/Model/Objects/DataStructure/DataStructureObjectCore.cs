@@ -1710,13 +1710,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <inheritdoc/>
         public IMeasure GetMeasure(string id)
         {
-            if (!ObjectUtil.ValidString(id))
+            if (ObjectUtil.ValidString(id))
             {
-                return null;
+                var component = GetComponent(id);
+                if(component == null || component.StructureType != SdmxStructureEnumType.Measure)
+                {
+                    return null;
+                }
+
+                return component as IMeasure;
             }
 
-            var component = GetComponent(id);
-            return component as IMeasure;
+            return null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

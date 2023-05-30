@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 builtObj.Annotations = this.GetAnnotationsType(buildFrom);
             }
 
-            if (buildFrom.HasCodedRepresentation)
+            if (buildFrom.HasCodedRepresentation())
             {
                 builtObj.codelist = buildFrom.Representation.Representation.MaintainableReference.MaintainableId;
             }

@@ -104,9 +104,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         IRepresentation Representation { get; }
 
 
-        /// <summary> 
-        /// return true if this identifier component has coded representation 
-        /// </summary> 
-        bool HasCodedRepresentation { get; }
+        /// <summary>
+        /// return true if this identifier component has coded representation
+        /// </summary>
+        /// <returns></returns>
+        bool HasCodedRepresentation();
     }
 }

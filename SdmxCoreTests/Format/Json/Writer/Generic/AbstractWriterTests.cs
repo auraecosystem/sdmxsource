@@ -24,7 +24,6 @@
 
 namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
 {
-    using FluentAssertions;
     using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;

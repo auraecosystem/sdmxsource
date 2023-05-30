@@ -9,10 +9,20 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     /// <summary>
-    /// The default implementation of <see cref="IRepresentedObject"/>
+    /// The default implementation of <see cref="IRepresentedObject"/>.
+    /// Can be used as an encapsulated class in other classes implementing the <see cref="IRepresentedObject"/>.
     /// </summary>
-    public abstract class RepresentedObjectCore
+    public class RepresentedObjectCore
     {
+        /// <summary>
+        /// Initializes a new instance of the class.
+        /// </summary>
+        /// <param name="representation">The representation to be used.</param>
+        public RepresentedObjectCore(IRepresentation representation)
+        {
+            Representation = representation;
+        }
+
         /// <summary> 
         /// Gets the minimum allowed occurrences for an attribute or measure value in a dataset 
         /// This is just a shortcut to <see cref="IRepresentation.MinOccurs"/>
@@ -144,12 +154,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary> 
         /// Return true if this identifier component has coded representation 
         /// </summary> 
-        public bool HasCodedRepresentation
+        /// <returns></returns>
+        public bool HasCodedRepresentation()
         {
-            get
-            {
-                return EnumeratedRepresentation != null;
-            }
+            return EnumeratedRepresentation != null;
         }
     }
 }

@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 }
             }
 
-            if (buildFrom.HasCodedRepresentation)
+            if (buildFrom.HasCodedRepresentation())
             {
                 builtObj.codelist = buildFrom.Representation.Representation.MaintainableReference.MaintainableId;
             }

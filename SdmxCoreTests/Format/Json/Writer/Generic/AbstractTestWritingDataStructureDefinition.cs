@@ -67,7 +67,7 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         }*/
 
         [Test]
-        [Ignore("fails due to wrong urn for primary measures")]
+        //[Ignore("fails due to wrong urn for primary measures")]
         public void TestBasic()
         {
             AssertWriter(TestDSDInstances.GenerateMixedBag(false, false));

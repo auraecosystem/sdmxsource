@@ -69,6 +69,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         [NonSerialized]
         private IReadOnlyList<IConceptObject> _childCodes;
 
+        private readonly RepresentedObjectCore _representedObject;
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
         /// </summary>
@@ -87,6 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this._coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
+            _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
             if (itemMutableObject.IsoConceptReference != null)
             {
@@ -117,6 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this._coreRepresentation = new RepresentationCore(concept.CoreRepresentation, this);
             }
+            _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
             if (concept.ISOConceptReference != null)
             {
@@ -200,6 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this._coreRepresentation = new RepresentationCore(concept.TextFormat, null, null, null, this);
             }
+            _representedObject = new RepresentedObjectCore(_coreRepresentation);//can accept null
 
             this._parentConcept = concept.parent;
             this._parentAgency = concept.parentAgency;
@@ -307,47 +312,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <inheritdoc/>
-        public int RepresentationMinOccurs
+        public int RepresentationMinOccurs => _representedObject.RepresentationMinOccurs;
+
+        /// <inheritdoc/>
+        public IOccurenceObject RepresentationMaxOccurs => _representedObject.RepresentationMaxOccurs;
+
+        /// <inheritdoc/>
+        public bool IsMultilingual => _representedObject.IsMultilingual;
+
+        /// <inheritdoc/>
+        public ITextFormat TextFormat => _representedObject.TextFormat;
+
+        /// <inheritdoc/>
+        public Api.Constants.TextType TextType => _representedObject.TextType;
+
+        /// <inheritdoc/>
+        public IRepresentation Representation => _representedObject.Representation;
+
+        /// <inheritdoc/>
+        public ICrossReference EnumeratedRepresentation => _representedObject.EnumeratedRepresentation;
+
+        /// <inheritdoc/>
+        public bool HasCodedRepresentation()
         {
-            get
-            {
-                if (Representation?.MinOccurs != null)
-                {
-                    return Representation.MinOccurs.Value;
-                }
-                return 1;
-            }
+            return _representedObject.HasCodedRepresentation();
         }
 
-        /// <inheritdoc/>
-        public IOccurenceObject RepresentationMaxOccurs
-        {
-            get
-            {
-                if (Representation != null && Representation.MaxOccurs != null)
-                {
-                    return Representation.MaxOccurs;
-                }
-
-                return FiniteOccurenceObjectCore.DefaultValue;
-            }
-        }
-        /// <inheritdoc/>
-        public bool IsMultilingual => TextFormat?.Multilingual?.EnumType == TertiaryBoolEnumType.True;
-        /// <inheritdoc/>
-        public ITextFormat TextFormat => Representation?.TextFormat;
-
-        /// <inheritdoc/>
-        public Api.Constants.TextType TextType => TextFormat?.TextType;
-
-        /// <inheritdoc/>
-        public IRepresentation Representation => this._coreRepresentation;
-
-        /// <inheritdoc/>
-        public ICrossReference EnumeratedRepresentation => Representation?.Representation;
-
-        /// <inheritdoc/>
-        public bool HasCodedRepresentation => EnumeratedRepresentation != null;
         /// <summary>
         ///     The deep equals.
         /// </summary>

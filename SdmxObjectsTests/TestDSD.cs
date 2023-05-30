@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
             var immutable = BuildDataStructureObject(dimension);
             var timeDimension = immutable.TimeDimension;
             Assert.NotNull(timeDimension);
-            Assert.IsTrue(timeDimension.HasCodedRepresentation);
+            Assert.IsTrue(timeDimension.HasCodedRepresentation());
             var structureReference = dimension.Representation.Representation;
             Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, structureReference.AgencyId);
             Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, structureReference.MaintainableId);
@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects
             dimension.Representation = new RepresentationMutableCore() { TextFormat = new TextFormatMutableCore() { TextType = TextType.GetFromEnum(TextEnumType.TimePeriod) } };
             var immutable = BuildDataStructureObject(dimension);
             Assert.NotNull(immutable.TimeDimension);
-            Assert.IsFalse(immutable.TimeDimension.HasCodedRepresentation);
+            Assert.IsFalse(immutable.TimeDimension.HasCodedRepresentation());
             Assert.NotNull(immutable.TimeDimension.Representation);
             Assert.NotNull(immutable.TimeDimension.Representation.TextFormat);
         }
