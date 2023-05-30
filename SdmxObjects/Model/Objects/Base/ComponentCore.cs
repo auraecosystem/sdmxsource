@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         protected UsageType? _usage = UsageType.Optional;
 
-        private readonly RepresentedObjectCore _representedObject;
+        private RepresentedObjectCore _representedObject;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
@@ -381,6 +381,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             set
             {
                 this._localRepresentation = value;
+                _representedObject = new RepresentedObjectCore(_localRepresentation);
             }
         }
 
