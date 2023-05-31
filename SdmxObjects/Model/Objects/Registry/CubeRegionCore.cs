@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using System.Collections.Generic;
     using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -44,6 +45,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The attribute values.
         /// </summary>
         private readonly IList<IKeyValues> _attributeValues;
+
+        private readonly IList<string> _warnings = new List<string>();
 
         /// <summary>
         ///     The key values.
@@ -131,18 +134,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // if a specific case is found that we need to workaround we can see then
                 // Note component IDs are unique so the same set is used for both attributes and dimensions
                 // Note ISet<>.Add returns true if the item doesn't exist in the ISet<>
-                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes.Where(x => ensureNoDuplicate.Add(x.id)))
+                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
                 {
+                    var keyValues = new KeyValuesCore(valueSetType, this);
+                    if (keyValues.Warnings.Any())
+                    {
+                        foreach (var warning in keyValues.Warnings)
+                        {
+                            this._warnings.Add(warning + $" for component id {valueSetType.id}");
+                        }
+
+                    }
                     if (!valueSetType.include)
                     {
                         if (negate)
                         {
-                            this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
+                            if (!CheckDuplicates(this._attributeValues, valueSetType))
+                            {
+                                this._attributeValues.Add(keyValues);
+                            }
                         }
                     }
                     else if (!negate)
                     {
-                        this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
+                        if (!CheckDuplicates(this._attributeValues, valueSetType))
+                        {
+                            this._attributeValues.Add(keyValues);
+                        }
                     }
                 }
             }
@@ -154,21 +172,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // if a specific case is found that we need to workaround we can see then
                 // Note component IDs are unique so the same set is used for both attributes and dimensions
                 // Note ISet<>.Add returns true if the item doesn't exist in the ISet<>
-                foreach (var valueSetType0 in cubeRegionKeyTypes.Where(x => ensureNoDuplicate.Add(x.id)))
+                foreach (var valueSetType0 in cubeRegionKeyTypes)
                 {
+                    var keyValues = new KeyValuesCore(valueSetType0, this);
+                    if(keyValues.Warnings.Any())
+                    {
+                        foreach(var warning in keyValues.Warnings)
+                        {
+                            this._warnings.Add(warning + $" for component id {valueSetType0.id}");
+                        }
+                        
+                    }
                     if (!valueSetType0.include)
                     {
                         if (negate)
                         {
-                            this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                            if (!CheckDuplicates(this._keyValues, valueSetType0))
+                            {
+                                this._keyValues.Add(keyValues);
+                            }
                         }
                     }
                     else if (!negate)
                     {
-                        this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                        if (!CheckDuplicates(this._keyValues, valueSetType0))
+                        {
+                            this._keyValues.Add(keyValues);
+                        }
                     }
                 }
             }
+        }
+
+        private bool CheckDuplicates(IList<IKeyValues> keyValues, ComponentValueSetType valueSetType)
+        {
+            if (keyValues.FirstOrDefault(x => x.Id == valueSetType.id) != null)
+            {
+                this._warnings.Add($"Duplicate entry for component {valueSetType.id}");
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -270,6 +313,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.AddToCompositeSet(this._keyValues, composites);
             this.AddToCompositeSet(this._attributeValues, composites);
             return composites;
+        }
+
+        /// <summary>
+        /// Returns the warnings
+        /// </summary>
+        public IList<string> Warnings
+        {
+            get { return this._warnings; }
         }
     }
 }
