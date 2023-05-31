@@ -63,9 +63,9 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
         {
             IConceptObject concept = item;
 
-            if (concept.CoreRepresentation != null)
+            if (concept.Representation != null)
             {
-                SdmxJsonStaticHelper.WriteRepresentation(jsonGenerator, concept.CoreRepresentation, true, "coreRepresentation");
+                SdmxJsonStaticHelper.WriteRepresentation(jsonGenerator, concept.Representation, true, "coreRepresentation");
             }
             if (concept.IsoConceptReference != null)
             {

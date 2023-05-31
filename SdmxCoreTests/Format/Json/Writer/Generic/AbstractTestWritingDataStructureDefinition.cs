@@ -47,14 +47,12 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestDSDWithComplexContent()
         {
             AssertWriter(GetDsdWithDefaultMeasuresWhenNone(TestDSDInstances.GetDSDWithComplexContent()));
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestDSDWithMSD()
         {
             AssertWriter(TestDSDInstances.GetDSDWithMSD());
@@ -67,21 +65,18 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         }*/
 
         [Test]
-        //[Ignore("fails due to wrong urn for primary measures")]
         public void TestBasic()
         {
             AssertWriter(TestDSDInstances.GenerateMixedBag(false, false));
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestSeriesAttributes()
         {
             AssertWriter(TestDSDInstances.GenerateMixedBag(true, false));
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestMultipleMeasures()
         {
             AssertWriter(GetDsdWithDefaultMeasuresWhenNone(TestDSDInstances.GenerateMixedBag(false, true)));
@@ -92,14 +87,12 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         /// Business logic-wise they should be identical because default measure relationships in that case are all measures. But we want IAttributeObject to match the json file instead of automatically add all measure relationships like sdmx core does) 
         /// </summary> 
         [Test]
-        [Ignore("fails")]
         public void TestMultipleMeasuresNoDefaultMeasureRelationship()
         {
             AssertWriter(TestDSDInstances.GenerateMixedBag(false, true));
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestMultipleMandatoryMeasures()
         {
             IDataStructureObject dsd = TestDSDInstances.GenerateMixedBag(false, true);
@@ -109,14 +102,12 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestNoMeasuresNoTime()
         {
             AssertWriter(TestDSDUtil.GenerateDSD(false, false, "FREQ", "REF_AREA", "INDICATOR"));
         }
 
         [Test]
-        [Ignore("fails")]
         public void TestNoMeasures()
         {
             AssertWriter(TestDSDUtil.GenerateDSD(true, false, "FREQ", "REF_AREA", "INDICATOR"));
@@ -136,7 +127,6 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         /// A DSD with a Attribute attached at the DataSet level may have measure relationships 
         /// </summary> 
         [Test]
-        [Ignore("fails")]
         public void TestMeasureRelationshipOnDataSetAttribute()
         {
             CreateDsdWithMultipleMeasuresAndAttributeOnSpecificLevel(AttributeAttachmentLevel.DataSet);
@@ -146,7 +136,6 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         /// A DSD with a Attribute attached at the Series level may have measure relationships 
         /// </summary> 
         [Test]
-        [Ignore("fails")]
         public void TestMeasureRelationshipOnSeriesAttribute()
         {
             CreateDsdWithMultipleMeasuresAndAttributeOnSpecificLevel(AttributeAttachmentLevel.DimensionGroup);
@@ -156,7 +145,6 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         /// A DSD with a Attribute attached at the Observation level may have measure relationships 
         /// </summary> 
         [Test]
-        [Ignore("fails")]
         public void TestMeasureRelationshipOnObservationAttribute()
         {
             CreateDsdWithMultipleMeasuresAndAttributeOnSpecificLevel(AttributeAttachmentLevel.Observation);

@@ -37,7 +37,6 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         }
 
         [Test]
-        [Ignore("pass on stand alone, fails when run in the collection")]
         public void TestInheritanceRestrictionByInclusion()
         {
             AssertWriter(TestCodelistInstances.GetCodelistWithInheritenceRAW(false));

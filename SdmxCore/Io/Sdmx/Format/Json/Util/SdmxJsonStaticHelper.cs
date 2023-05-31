@@ -56,9 +56,10 @@ namespace Io.Sdmx.Format.Json.Util
             writer.WriteArrayFieldStart("links");
             SdmxStructureType type = ident.StructureType;
             //NOTE SDMXSOURCE_SDMXCORE CHANGE: in SDMX 3.0 primary measure is replaced
-            //if(type == SDMX_STRUCTURE_TYPE.MEASURE && ident.Id.Equals("OBS_VALUE")) {
-            //    type = SDMX_STRUCTURE_TYPE.PRIMARY_MEASURE;
-            //}
+            if (type == SdmxStructureEnumType.Measure && ident.Id.Equals("OBS_VALUE"))
+            {
+                type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
+            }
             string selfLinkType = type.UrnClass.ToLower();
 
             IMaintainableObject maint = ident.StructureType.IsMaintainable ? ident.MaintainableParent : null;
@@ -425,7 +426,7 @@ namespace Io.Sdmx.Format.Json.Util
             public LinkObject(IIdentifiableObject ident, Uri hRef, SdmxJsonSchema schema, string selfLinkType)
             {
                 Urn = URN.GetInstance(ident.Urn);
-                hRef = hRef;
+                HRef = hRef;
                 Uri = schema.Uri;
                 Type = selfLinkType;
             }

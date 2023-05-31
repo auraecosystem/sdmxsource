@@ -151,15 +151,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(itemMutableObject, parent)
         {
             this.Validate();
-        }
-        /// <summary>
-        /// Backwards compatibility hack
-        /// </summary>
-        /// <param name="obj">The primary measure.</param>
-        /// <param name="parent">The parent.</param>
-        public MeasureCore(IMeasure obj, IMeasureList parent)
-            : base(new PrimaryMeasureMutableCore(obj), parent)
-        {
             // For backwards compatibility
             this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
         }

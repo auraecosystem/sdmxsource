@@ -41,7 +41,7 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.V2
         /// This test is based on AbstractTestWritingCategoryScheme.testGenerateFlatScheme and just changes contentLanguages in test json file 
         /// </summary> 
         [Test]
-        [Ignore("pass on stand alone, fails when run in the collection")]
+        //[Ignore("pass on stand alone, fails when run in the collection")]
         public void ExtensionTestSelectedLanguages()
         {
             AssertWriter(TestCategorySchemeInstances.GenerateFlatScheme());

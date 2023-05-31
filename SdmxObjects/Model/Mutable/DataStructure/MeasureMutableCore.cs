@@ -37,7 +37,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     [Serializable]
     public class MeasureMutableCore : ComponentMutableCore, IMeasureMutableObject
     {
-        private UsageType? _usage;
         private readonly IList<IStructureReference> _conceptRoles = new List<IStructureReference>();
 
         /// <summary>
@@ -64,14 +63,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     this._conceptRoles.Add(conceptRole.CreateMutableInstance());
                 }
             }
-            this._usage = objTarget.Usage;
-        }
-
-        /// <inheritdoc/>
-        public UsageType? Usage
-        {
-            get => this._usage;
-            set => this._usage = value;
         }
 
         /// <inheritdoc/>

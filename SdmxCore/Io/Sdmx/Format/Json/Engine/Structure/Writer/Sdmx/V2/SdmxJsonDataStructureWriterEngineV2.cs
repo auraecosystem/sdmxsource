@@ -114,7 +114,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
                 SdmxJsonStaticHelper.WriteNonNullString(jsonGenerator, "usage", usage);
                 WriteAttributeRelationship(attr, jsonGenerator);
 
-                if (!attr.ConceptRoles.Any())
+                if (attr.ConceptRoles.Any())
                 {
                     WriteConceptRoles(jsonGenerator, attr.ConceptRoles);
                 }
@@ -184,7 +184,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2
 
             //measure relationship
             //NOTE SDMXSOURCE_SDMXCORE CHANGE
-            if (!attr.MeasureRelationships.Any())
+            if (attr.MeasureRelationships.Any())
             {
                 jsonGenerator.WriteArrayFieldStart("measureRelationship");
                 foreach (string measure in attr.MeasureRelationships)

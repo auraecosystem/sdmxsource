@@ -36,7 +36,6 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         {
         }
 
-        [Ignore("fails due to textType values")]
         [Test]
         public void TestMixedRepresentations()
         {

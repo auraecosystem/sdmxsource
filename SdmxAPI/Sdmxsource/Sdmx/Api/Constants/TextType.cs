@@ -307,9 +307,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
               TextEnumType.Alphanumeric,new TextType(TextEnumType.Alphanumeric,false, sdmx21: "AlphaNumeric")
             },
             {
-              TextEnumType.AttachmentConstraintReference,new TextType(TextEnumType.AttachmentConstraintReference,false)
-            },
-            {
               TextEnumType.BasicTimePeriod,new TextType(TextEnumType.BasicTimePeriod,true, sdmx21: "BasicTimePeriod")
             },
             {
@@ -394,9 +391,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
               TextEnumType.ObservationalTimePeriod,new TextType(TextEnumType.ObservationalTimePeriod,true, sdmx21: "ObservationalTimePeriod")
             },
             {
-              TextEnumType.KeyValues,new TextType(TextEnumType.KeyValues,false)
-            },
-            {
               TextEnumType.TimePeriod,new TextType(TextEnumType.TimePeriod,false, sdmx21: "TimeRange")
             },
             {
@@ -447,10 +441,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
               TextEnumType.TimesRange,new TextType(TextEnumType.TimesRange,true, sdmx21: "TimeRange")
             },
             {
-              TextEnumType.IdentifiableReference,new TextType(TextEnumType.IdentifiableReference,false)
+              TextEnumType.Xhtml,new TextType(TextEnumType.Xhtml,false, sdmx21: "XHTML")
             },
             {
-              TextEnumType.Xhtml,new TextType(TextEnumType.Xhtml,false, sdmx21: "XHTML")
+              TextEnumType.AttachmentConstraintReference,new TextType(TextEnumType.AttachmentConstraintReference,false)
+            },
+            {
+              TextEnumType.KeyValues,new TextType(TextEnumType.KeyValues,false)
+            },
+            {
+              TextEnumType.IdentifiableReference,new TextType(TextEnumType.IdentifiableReference,false)
             }
         };
 
