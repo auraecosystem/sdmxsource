@@ -964,7 +964,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         this.StructureJsonGenerator.WriteStringField("id", currentCode);
                         WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator);
 
-                        if (codelist != null && !this._missingCodelistCodes.Contains(codelist + currentCode))
+                        if (codelist != null && 
+                            !this._missingCodelistCodes.Contains(codelist + currentCode) &&
+                            SpecialDimensionValue.Values.All(x => !x.DimensionValue.Equals(currentCode, StringComparison.OrdinalIgnoreCase)))
                         {
                             this._missingCodelistCodes.Add(codelist + currentCode);
                             this._errors.Add(new FooterMessageCore("409", Severity.Error, new TextTypeWrapperImpl("en", $"Could not find code '{currentCode}' in codelist '{codelist}'", null)));
