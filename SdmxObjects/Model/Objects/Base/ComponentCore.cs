@@ -378,7 +378,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this._localRepresentation;
             }
 
-            set
+            protected set // assume this will change in the constructor only ?
             {
                 this._localRepresentation = value;
                 _representedObject = new RepresentedObjectCore(_localRepresentation);
