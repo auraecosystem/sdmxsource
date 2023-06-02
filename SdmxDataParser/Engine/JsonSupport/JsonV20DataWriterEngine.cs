@@ -71,7 +71,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly ITranslator _translator;
 
-        private readonly bool _useIntentionallyMissingMeasures;
         private readonly bool _useHierarchicalCodelists;
 
         /// <summary>
@@ -109,14 +108,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
         /// <param name="useHierarchicalCodelists">Use Hierarchical codelists through dataflow/dsd annotation</param>
         public JsonV20DataWriterEngine(
             Stream outStream, 
             ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, 
             ISdmxObjectRetrievalManager objectRetrievalManager, 
-            ITranslator translator, 
-            bool useIntentionallyMissingMeasures,
+            ITranslator translator,
             bool useHierarchicalCodelists
          )
         {
@@ -141,7 +138,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._objectRetrievalManager = objectRetrievalManager;
             this._translator = translator;
-            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
             this._useHierarchicalCodelists = useHierarchicalCodelists;
         }
 
@@ -206,8 +202,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         this._jsonGenerator, 
                         this._superObjectRetrievalManager, 
                         this._objectRetrievalManager, 
-                        this._translator, 
-                        _useIntentionallyMissingMeasures,
+                        this._translator,
                         _useHierarchicalCodelists
                     );
                 }
@@ -217,8 +212,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                         this._jsonGenerator, 
                         this._superObjectRetrievalManager, 
                         this._objectRetrievalManager, 
-                        this._translator, 
-                        _useIntentionallyMissingMeasures,
+                        this._translator,
                         _useHierarchicalCodelists
                     );
                 }

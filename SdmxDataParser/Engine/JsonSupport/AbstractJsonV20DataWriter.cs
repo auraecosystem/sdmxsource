@@ -81,7 +81,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             TextEnumType.Short
         });
 
-        private readonly bool _useIntentionallyMissingMeasures;
         private readonly bool _useHierarchicalCodelists;
 
         /// <summary>
@@ -146,14 +145,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
         /// <param name="useHierarchicalCodelists">Use Hierarchical codelists through dataflow/dsd annotation</param>
         protected AbstractJsonV20DataWriter(
             JsonGenerator jsonGenerator, 
             ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, 
             ISdmxObjectRetrievalManager objectRetrievalManager, 
             ITranslator translator,
-            bool useIntentionallyMissingMeasures,
             bool useHierarchicalCodelists
         ) : base(superObjectRetrievalManager, objectRetrievalManager)
         {
@@ -168,8 +165,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
             this.Translator = translator;
             this.StructureJson = new StringWriter();
             this.StructureJsonGenerator = new JsonGenerator(this.StructureJson);
-
-            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
             this._useHierarchicalCodelists = useHierarchicalCodelists;
 
             jsonDatasetHeaderWritten = false;
@@ -512,9 +507,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <returns></returns>
         protected string GetObservationValueRawJsonString(string observationValue)
         {
-            if (observationValue == null ||
-                (_useIntentionallyMissingMeasures && !isPrimaryMeasureStringType &&  
-                    (observationValue.Equals(SdmxConstants.MissingDataValue) || observationValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))))
+            if (observationValue == null)
             {
                 return "null";
             }
@@ -525,12 +518,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 return isPrimaryMeasureStringType ? "\"\"" : "null";
             }
 
-            if (!isPrimaryMeasureStringType)
-            {
-                return observationValue;
-            }
-
-            return $"\"{observationValue}\"";  
+            return isPrimaryMeasureStringType || observationValue.Equals(SdmxConstants.MissingDataValue, StringComparison.OrdinalIgnoreCase) ? $"\"{observationValue}\"" : observationValue;
         }
 
         /// <summary>

@@ -336,17 +336,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
         protected string GetCultureSpecificValue(string value, Column column)
         {
-            if (this._csvOptions.UseIntentionallyMissingMeasures && 
-                (value.Equals(SdmxConstants.MissingDataValue) || value.Equals(SdmxConstants.MissingSdmxCsvDataValue)))
-            {
-                var isNumericTextType = this.currentDsdSuperObject?.PrimaryMeasure?.TextFormat?.TextType?.IsNumericTextType;
-
-                if (isNumericTextType.HasValue && isNumericTextType.Value)
-                {
-                    return SdmxConstants.MissingSdmxCsvDataValue;
-                }
-            }
-
             if (this._csvOptions.UseCultureSpecificColumnAndDecimalSeparators &&
                 column.IsNumericTextType &&
                 !this._translator.DefaultLanguage.Equals(this._translator.SelectedLanguage) &&

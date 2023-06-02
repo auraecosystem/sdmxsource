@@ -83,9 +83,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
-        public JsonV10SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, bool useIntentionallyMissingMeasures)
-            : base(jsonGenerator, superObjectRetrievalManager, translator, useIntentionallyMissingMeasures)
+        public JsonV10SeriesDataWriter(JsonGenerator jsonGenerator, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
+            : base(jsonGenerator, superObjectRetrievalManager, translator)
         {
         }
 

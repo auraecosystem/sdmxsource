@@ -69,8 +69,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </summary>
         private readonly ITranslator _translator;
 
-        private readonly bool _useIntentionallyMissingMeasures;
-
         /// <summary>
         /// The _disposed.
         /// </summary>
@@ -103,8 +101,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="translator">
         /// The translator.
         /// </param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
-        public JsonV10DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator, bool useIntentionallyMissingMeasures)
+        public JsonV10DataWriterEngine(Stream outStream, ISdmxSuperObjectRetrievalManager superObjectRetrievalManager, ITranslator translator)
         {
             if (outStream == null)
             {
@@ -126,7 +123,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             this._superObjectRetrievalManager = superObjectRetrievalManager;
             this._translator = translator;
-            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
         }
 
         /// <summary>
@@ -186,11 +182,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 if (dimensionAtObservation == DatasetStructureReference.AllDimensions)
                 {
-                    this._internalWriter = new JsonV10FlatDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator, this._useIntentionallyMissingMeasures);
+                    this._internalWriter = new JsonV10FlatDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator);
                 }
                 else
                 {
-                    this._internalWriter = new JsonV10SeriesDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator, this._useIntentionallyMissingMeasures);
+                    this._internalWriter = new JsonV10SeriesDataWriter(this._jsonGenerator, this._superObjectRetrievalManager, this._translator);
                 }
 
                 this.WriteDocumentHeader();
