@@ -358,8 +358,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
         public override void WriteGroupKeyValue(string dimensionId, string dimensionValue)
         {
-            base.WriteSeriesKeyValue(dimensionId, dimensionValue);
-            this.StoreComponentValue(dimensionId, dimensionValue);
+            this.WriteSeriesKeyValue(dimensionId, dimensionValue);
+        }
+
+        protected override void StoreComponentValue(string componentId, string componentValue, bool isDimension)
+        {
+            if (isDimension && SpecialDimensionValue.IsSpecialDimensionValue(componentValue))
+            {
+                return;
+            }
+
+            base.StoreComponentValue(componentId, componentValue, isDimension);
         }
 
         /// <summary>
@@ -556,6 +565,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                 throw new ArgumentNullException("key");
             }
 
+            
+
             if (!key.Series)
             {
                 this._isGroupKeyAnnotations |= key.Annotations != null && key.Annotations.Any();
@@ -564,7 +575,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
                 foreach (var kv in key.Key)
                 {
-                    groupKeyArr[this._dimensionOrder[kv.Concept]] = this.GetReportedIndex(kv.Concept, kv.Code).ToString();
+                    groupKeyArr[this._dimensionOrder[kv.Concept]] = SpecialDimensionValue.IsSpecialDimensionValue(kv.Code)
+                        ? kv.Code
+                        : this.GetReportedIndex(kv.Concept, kv.Code).ToString();
                 }
 
                 var groupKey = string.Join(":", groupKeyArr);
@@ -605,7 +618,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
 
             foreach (var kv in key.Key.OrderBy(x=>this._dimensionOrder[x.Concept]))
             {
-                var currentIndex = this.GetReportedIndex(kv.Concept, kv.Code);
+                var currentIndex = SpecialDimensionValue.IsSpecialDimensionValue(kv.Code) 
+                    ? kv.Code 
+                    : this.GetReportedIndex(kv.Concept, kv.Code).ToString();
+
                 sb.Append(delimiter + currentIndex);
                 delimiter = ":";
             }
