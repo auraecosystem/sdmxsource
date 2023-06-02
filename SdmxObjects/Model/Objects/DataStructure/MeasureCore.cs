@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             this.Validate();
             // For backwards compatibility
-            this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
+            this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
         }
 
         /// <summary>
@@ -241,6 +241,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void Validate()
         {
             this.OriginalId = PrimaryMeasure.FixedId;
+        }
+
+        /// <inheritdoc/>
+        public IMeasure ToSDMX3Measure()
+        {
+            if (this.StructureType.EnumType == SdmxStructureEnumType.Measure)
+            {
+                return this;
+            }
+
+            MeasureMutableCore mutableObject = new MeasureMutableCore(this);
+            mutableObject.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
+            return new MeasureCore(mutableObject, (IMeasureList) this.Parent);
         }
     }
 }

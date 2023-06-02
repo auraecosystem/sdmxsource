@@ -38,6 +38,7 @@ namespace Io.Sdmx.Format.Json.Util
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Io.Sdmx.Utils.Sdmx.Xs;
     using Io.Sdmx.Utils.Core.Object;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     public class SdmxJsonStaticHelper
     {
@@ -56,7 +57,15 @@ namespace Io.Sdmx.Format.Json.Util
             writer.WriteArrayFieldStart("links");
             SdmxStructureType type = ident.StructureType;
             //NOTE SDMXSOURCE_SDMXCORE CHANGE: in SDMX 3.0 primary measure is replaced
-            if (type == SdmxStructureEnumType.Measure && ident.Id.Equals("OBS_VALUE"))
+            // SDMX JSON 2.0.0 Does not support PrimaryMeasure only Measure
+            if (schema.EnumType == JsonSchemaEnumType.StructureV2 && type == SdmxStructureEnumType.PrimaryMeasure)
+            {
+                ident = ((IMeasure)ident).ToSDMX3Measure();
+                // The type must be Measure in SDMX JSON 2.0.0
+                // https://github.com/sdmx-twg/sdmx-json/blob/master/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json#L542
+                type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Measure);
+            }
+            else if (schema.EnumType == JsonSchemaEnumType.StructureV1 && type == SdmxStructureEnumType.Measure)
             {
                 type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PrimaryMeasure);
             }

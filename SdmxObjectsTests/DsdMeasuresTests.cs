@@ -69,14 +69,16 @@ namespace SdmxObjectsTests
             Assert.AreEqual(2, immutable.Measures.Count);
             Assert.True(immutable.Measures.Any(m => m.Id.Equals(measure1.Id)));
             Assert.True(immutable.Measures.Any(m => m.Id.Equals(measure2.Id)));
-            Assert.AreEqual(immutable.MeasureList.PrimaryMeasure.Id, immutable.Measures.First(m => m.Id.Equals(measure1.Id)).Id);
+            // We have primary measure only and only if there is a single measure and has id OBS_VALUE
+            Assert.That(immutable.PrimaryMeasure, Is.Null);
 
             //also test from immutable to mutable
             IDataStructureMutableObject roundTripDsd = new DataStructureMutableCore(immutable);
             Assert.AreEqual(2, roundTripDsd.Measures.Count);
             Assert.True(roundTripDsd.Measures.Any(m => m.Id.Equals(measure1.Id)));
             Assert.True(roundTripDsd.Measures.Any(m => m.Id.Equals(measure2.Id)));
-            Assert.AreEqual(roundTripDsd.MeasureList.PrimaryMeasure.Id, roundTripDsd.Measures.First(m => m.Id.Equals(measure1.Id)).Id);
+            // We have primary measure only and only if there is a single measure and has id OBS_VALUE
+            Assert.That(roundTripDsd.PrimaryMeasure, Is.Null);
         }
 
         [Test]

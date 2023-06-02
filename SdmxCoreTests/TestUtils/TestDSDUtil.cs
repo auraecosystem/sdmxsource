@@ -173,6 +173,8 @@ namespace SdmxCoreTests.TestUtils
                     dsdMutable.AddMeasure(CreateMeasure(dimId));
                 }
             }
+            // Note that normally there are no Primary measures in SDMX 3.0.0
+            // Assuming this is used to test if we can use a SDMX 2.x DSD in 3.0.0 formats ?
             if (pm)
             {
                 dsdMutable.PrimaryMeasure = new PrimaryMeasureMutableCore();

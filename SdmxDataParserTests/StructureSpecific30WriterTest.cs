@@ -362,7 +362,9 @@ namespace SdmxDataParserTests
                                 reader.MoveNextObservation();
                                 var currentObservation = reader.CurrentObservation;
                                 Assert.AreEqual(currentObservation.ObsTime, "1999");
-                                Assert.AreEqual(currentObservation.ObservationValue, "1.583993822393823");
+                                // SDMX 3.0.0 has no Observation Value ( -> PrimaryMeasure) only measures
+                                Assert.IsNull(currentObservation.ObservationValue);
+                                Assert.AreEqual(currentObservation.GetMeasure("OBS_VALUE").Code, "1.583993822393823");
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE1").Code, "123.456");
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "2.3");
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[1].Code, "NaN");
@@ -370,7 +372,7 @@ namespace SdmxDataParserTests
                                 reader.MoveNextObservation();
                                 var currentObservation2 = reader.CurrentObservation;
                                 Assert.AreEqual(currentObservation2.ObsTime, "2000");
-                                Assert.AreEqual(currentObservation2.ObservationValue, "1.37058431372549");
+                                Assert.AreEqual(currentObservation2.GetMeasure("OBS_VALUE").Code, "1.37058431372549");
                                 Assert.AreEqual(currentObservation2.GetMeasure("MEASURE1").Code, "13.456");
                                 Assert.AreEqual(currentObservation2.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");
                                 Assert.AreEqual(currentObservation2.GetMeasure("MEASURE2").ComplexNodeValues[1].Code, "INF");

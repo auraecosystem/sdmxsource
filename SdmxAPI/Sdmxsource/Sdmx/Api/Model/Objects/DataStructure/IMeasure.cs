@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #region Using directives
 
     using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -44,6 +45,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// Returns an empty list if this attribute does not reference any concept roles
         /// </summary>
         /// <returns>The immutable list of concept roles.</returns>
-        IList<ICrossReference> ConceptRoles { get; } 
+        IList<ICrossReference> ConceptRoles { get; }
+
+        /// <summary>
+        /// Get the current measure as a SDMX 3.0.0 measure
+        /// If the <see cref="ISdmxObject.StructureType"/> of the current instance is already 
+        /// <see cref="SdmxStructureEnumType.Measure"/> it returns the current instance
+        /// else if it is <see cref="SdmxStructureEnumType.PrimaryMeasure"/> it will return
+        /// a new instance with <see cref="SdmxStructureEnumType.Measure"/>
+        /// </summary>
+        /// <returns>The current instance if it already a SDMX 3.0.0 measure; else a new instance </returns>
+        IMeasure ToSDMX3Measure();
     }
 }
