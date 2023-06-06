@@ -49,8 +49,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// </example>
     public class GenericDataWriterEngine : DataWriterEngineBase
     {
-        private readonly bool _useIntentionallyMissingMeasures;
-
         /// <summary>
         ///     A flag indicating whether the writer should be closed.
         /// </summary>
@@ -167,11 +165,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="writer">The writer.</param>
         /// <param name="schema">The schema.</param>
         /// <param name="encoding">The encoding.</param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
-        public GenericDataWriterEngine(Stream writer, SdmxSchema schema, Encoding encoding, bool useIntentionallyMissingMeasures = false)
+        public GenericDataWriterEngine(Stream writer, SdmxSchema schema, Encoding encoding)
             : this(XmlWriter.Create(writer, new XmlWriterSettings { Encoding = encoding }), schema)
         {
-            this._useIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
             this._closeXmlWriter = true;
         }
 
@@ -524,24 +520,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
 
-            string obsValue;
-            var isNumericTextType = this.KeyFamily?.PrimaryMeasure?.Representation?.TextFormat?.TextType?.IsNumericTextType;
-
-            if (!this._useIntentionallyMissingMeasures)
-            {
-                obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
-            }
-            else
-            {
-                if (primaryMeasureValue.Equals(SdmxConstants.MissingDataValue) || primaryMeasureValue.Equals(SdmxConstants.MissingSdmxCsvDataValue))
-                {
-                    obsValue = isNumericTextType.HasValue && isNumericTextType.Value ? SdmxConstants.MissingDataValue : primaryMeasureValue;
-                }
-                else
-                {
-                    obsValue = primaryMeasureValue;
-                }
-            }
+            string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
 
             if (this.IsHigherThanTwoPointOne)
             {
@@ -565,8 +544,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this._writeObservationMethod(observationConceptId, obsConceptValue);
 
-            if (!string.IsNullOrEmpty(obsValue) ||
-                (this._useIntentionallyMissingMeasures && isNumericTextType.HasValue && !isNumericTextType.Value && obsValue != null && obsValue.Length == 0))
+            if (!string.IsNullOrEmpty(obsValue))
             {
                 // <generic:ObsValue value="3.14"/>
                 this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsValue);

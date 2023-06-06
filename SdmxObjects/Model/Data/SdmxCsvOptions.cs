@@ -39,23 +39,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         public bool UseCultureSpecificColumnAndDecimalSeparators { get; }
 
         /// <summary>
-        /// Use intentionally missing measures.
-        /// </summary>
-        public bool UseIntentionallyMissingMeasures { get; }
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="SdmxCsvOptions" /> class.
         /// </summary>
         /// <param name="encoding">Csv encoding.</param>
         /// <param name="requestedComponentIds">The SDMX ids of the components (attributes and measures) that should be included as columns in the csv.</param>
         /// <param name="useCultureSpecificColumnAndDecimalSeparators">Use culture specific column and decimal separators.</param>
-        /// <param name="useIntentionallyMissingMeasures">Use intentionally missing measures.</param>
-        public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null, bool useCultureSpecificColumnAndDecimalSeparators = false, bool useIntentionallyMissingMeasures = false)
+        public SdmxCsvOptions(Encoding encoding = null, List<string> requestedComponentIds = null, bool useCultureSpecificColumnAndDecimalSeparators = false)
         {
             this.Encoding = encoding ?? Encoding.UTF8;
             this.RequestedComponentIds = requestedComponentIds ?? new List<string>();
             this.UseCultureSpecificColumnAndDecimalSeparators = useCultureSpecificColumnAndDecimalSeparators;
-            this.UseIntentionallyMissingMeasures = useIntentionallyMissingMeasures;
         }
 
     }

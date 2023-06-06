@@ -371,30 +371,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        ///     Write the attribute if it's value is not empty or null
-        /// </summary>
-        /// <param name="attribute">
-        ///     The attribute name
-        /// </param>
-        /// <param name="value">
-        ///     The attribute value
-        /// </param>
-        /// <param name="isNumericTextType">
-        ///     The isNumericTextType
-        /// </param>
-        protected void TryWriteAttribute(string attribute, string value, bool? isNumericTextType)
-        {
-            if (isNumericTextType.HasValue && !isNumericTextType.Value && value != null && value.Length == 0)
-            {
-                this._writer.WriteAttributeString(attribute, value);
-            }
-            else
-            {
-                this.TryWriteAttribute(attribute, value);
-            }
-        }
-
-        /// <summary>
         ///     Write the attribute if it's value is not  null
         /// </summary>
         /// <param name="attribute">
