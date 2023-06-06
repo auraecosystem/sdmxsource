@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -157,6 +158,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._timeDimension = value;
             }
         }
+        /// <inheritdoc/>
+
+        public override bool Mandatory => false;
 
         /// <summary>
         /// Adds a concept Role to the existing list of concept roles
@@ -165,6 +169,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public override void AddConceptRole(IStructureReference structureReference)
         {
             _conceptRole.Add(structureReference);
+        }
+        /// <inheritdoc/>
+
+        public override IComponentMutableObject SetMandatory(bool assignmentStatus)
+        {
+            // AssignmentStatus is always mandatory so cannot be set
+            return this;
         }
     }
 }

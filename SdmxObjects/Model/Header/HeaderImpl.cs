@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Random;
@@ -131,6 +132,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         private bool _test;
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class,
+        ///     with auto-generated id
+        /// </summary>
+        /// <param name="senderId">The sender id.</param>
+        public HeaderImpl(string senderId)
+            : this(HeaderUtil.GenerateIREF(), senderId)
+        {
+        }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="id">
@@ -153,7 +164,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
 
             this._id = id;
-            this._sender = new PartyCore(null, senderId, null, null);
+            if (senderId != null)
+            {
+                this._sender = new PartyCore(null, senderId, null, null);
+            }
             this._prepared = DateTime.Now;
         }
 

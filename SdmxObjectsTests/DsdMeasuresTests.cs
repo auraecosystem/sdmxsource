@@ -69,14 +69,16 @@ namespace SdmxObjectsTests
             Assert.AreEqual(2, immutable.Measures.Count);
             Assert.True(immutable.Measures.Any(m => m.Id.Equals(measure1.Id)));
             Assert.True(immutable.Measures.Any(m => m.Id.Equals(measure2.Id)));
-            Assert.AreEqual(immutable.MeasureList.PrimaryMeasure.Id, immutable.Measures.First(m => m.Id.Equals(measure1.Id)).Id);
+            // We have primary measure only and only if there is a single measure and has id OBS_VALUE
+            Assert.That(immutable.PrimaryMeasure, Is.Null);
 
             //also test from immutable to mutable
             IDataStructureMutableObject roundTripDsd = new DataStructureMutableCore(immutable);
             Assert.AreEqual(2, roundTripDsd.Measures.Count);
             Assert.True(roundTripDsd.Measures.Any(m => m.Id.Equals(measure1.Id)));
             Assert.True(roundTripDsd.Measures.Any(m => m.Id.Equals(measure2.Id)));
-            Assert.AreEqual(roundTripDsd.MeasureList.PrimaryMeasure.Id, roundTripDsd.Measures.First(m => m.Id.Equals(measure1.Id)).Id);
+            // We have primary measure only and only if there is a single measure and has id OBS_VALUE
+            Assert.That(roundTripDsd.PrimaryMeasure, Is.Null);
         }
 
         [Test]
@@ -139,7 +141,7 @@ namespace SdmxObjectsTests
 
             IAttributeMutableObject attributeMutableBean = SampleObjectsBuilder.BuildAttributeMutableObject();
             attributeMutableBean.AttachmentLevel = AttributeAttachmentLevel.Observation;
-            attributeMutableBean.MeasureRelationship.Add("MEASURE_XXX");
+            attributeMutableBean.MeasureRelationships.Add("MEASURE_XXX");
             dsd.AddAttribute(attributeMutableBean);
             
             Assert.Throws<SdmxSemmanticException>(() => { var immutable = dsd.ImmutableInstance; });
@@ -160,19 +162,19 @@ namespace SdmxObjectsTests
 
             IAttributeMutableObject attributeMutableBean = SampleObjectsBuilder.BuildAttributeMutableObject();
             attributeMutableBean.AttachmentLevel = AttributeAttachmentLevel.Observation;
-            attributeMutableBean.MeasureRelationship.Add(measureId);
+            attributeMutableBean.MeasureRelationships.Add(measureId);
             dsd.AddAttribute(attributeMutableBean);
 
             IDataStructureObject immutable = dsd.ImmutableInstance;
             Assert.AreEqual(1, immutable.Measures.Count);
-            Assert.AreEqual(1, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationship.Count);
-            Assert.AreEqual(measure.Id, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationship.First());
+            Assert.AreEqual(1, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationships.Count);
+            Assert.AreEqual(measure.Id, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationships.First());
 
             //also test from immutable to mutable
             IDataStructureMutableObject roundTripDsd = new DataStructureMutableCore(immutable);
             Assert.AreEqual(1, roundTripDsd.Measures.Count);
             Assert.AreEqual(1, roundTripDsd.Attributes.Count);
-            Assert.True(roundTripDsd.Attributes[0].MeasureRelationship.Contains(measureId));
+            Assert.True(roundTripDsd.Attributes[0].MeasureRelationships.Contains(measureId));
         }
 
         [Test]
@@ -199,19 +201,19 @@ namespace SdmxObjectsTests
 
             IAttributeMutableObject attributeMutableBean = SampleObjectsBuilder.BuildAttributeMutableObject();
             attributeMutableBean.AttachmentLevel = AttributeAttachmentLevel.Observation;
-            attributeMutableBean.MeasureRelationship.Add(measureId1);
-            attributeMutableBean.MeasureRelationship.Add(measureId2);
+            attributeMutableBean.MeasureRelationships.Add(measureId1);
+            attributeMutableBean.MeasureRelationships.Add(measureId2);
 
             dsd.AddAttribute(attributeMutableBean);
 
             IDataStructureObject immutable = dsd.ImmutableInstance;
             Assert.AreEqual(2, immutable.Measures.Count);
-            CollectionAssert.AreEqual(new List<string>() { measureId1, measureId2 }, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationship);
+            CollectionAssert.AreEqual(new List<string>() { measureId1, measureId2 }, immutable.GetAttribute(attributeMutableBean.Id).MeasureRelationships);
 
             //also test from immutable to mutable
             IDataStructureMutableObject roundTripDsd = new DataStructureMutableCore(immutable);
             Assert.AreEqual(2, roundTripDsd.Measures.Count);
-            CollectionAssert.AreEqual(new List<string>() { measureId1, measureId2 }, roundTripDsd.Attributes[0].MeasureRelationship);
+            CollectionAssert.AreEqual(new List<string>() { measureId1, measureId2 }, roundTripDsd.Attributes[0].MeasureRelationships);
         }
 
         [Test]
@@ -227,7 +229,7 @@ namespace SdmxObjectsTests
             dsd.AddMeasure(measure);
 
             IAttributeMutableObject attributeMutableBean = SampleObjectsBuilder.BuildAttributeMutableObject();
-            attributeMutableBean.MeasureRelationship.Add("MEASURE1");
+            attributeMutableBean.MeasureRelationships.Add("MEASURE1");
             attributeMutableBean.AttachmentLevel = AttributeAttachmentLevel.Group;
             dsd.AddAttribute(attributeMutableBean);
 

@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>
     ///     The component mutable core.
@@ -44,6 +45,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The representation.
         /// </summary>
         private IRepresentationMutableObject _representation;
+
+        private UsageType? _usage = UsageType.Optional;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentMutableCore" /> class.
@@ -80,6 +83,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 this._conceptRef = objTarget.ConceptRef.CreateMutableInstance();
             }
+
+            this._usage = objTarget.Usage;
         }
 
         /// <summary>
@@ -114,10 +119,104 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <inheritdoc/>
+        public UsageType? Usage { get => _usage; set => _usage = value; }
+
         /// <summary>
         ///     Components using concept roles should override this method
         /// </summary>
         /// <param name="structureReference">The structure reference.</param>
         public virtual void AddConceptRole(IStructureReference structureReference) { }
+
+        /// <inheritdoc/>
+        public virtual bool Mandatory => _usage == UsageType.Mandatory;
+
+        /// <inheritdoc/>
+        public void SetEnumeration(IStructureReference representationRef)
+        {
+            if (this._representation is null)
+            {
+                this._representation = new RepresentationMutableCore();
+            }
+
+            this._representation.Representation = representationRef;
+        }
+
+        /// <inheritdoc/>
+        public virtual IComponentMutableObject SetMandatory(bool assignmentStatus)
+        {
+            this._usage = assignmentStatus ? UsageType.Mandatory : UsageType.Optional;
+            return this;
+        }
+
+        /// <inheritdoc/>
+        public IComponentMutableObject SetRepresentationMaxOccurs(int? num)
+        {
+            if (num.HasValue)
+            {
+                if (this._representation is null)
+                {
+                    this._representation = new RepresentationMutableCore();
+                }
+                IOccurenceObject occurrenceObject = new FiniteOccurenceObjectCore(num.Value);
+                this._representation.MaxOccurs = occurrenceObject;
+            }
+            else if (this._representation != null)
+            {
+                this._representation.MaxOccurs = null;
+            }
+
+            return this;
+        }
+
+        /// <inheritdoc/>
+        public IComponentMutableObject SetRepresentationMinOccurs(int? num)
+        {
+            if (num.HasValue)
+            {
+                if (this._representation is null)
+                {
+                    this._representation = new RepresentationMutableCore();
+                }
+
+                this._representation.MinOccurs = num.Value;
+            }
+            else if (this._representation != null)
+            {
+                this._representation.MinOccurs = null;
+            }
+
+            return this;
+
+        }
+
+        /// <inheritdoc/>
+        public void SetTextFormat(ITextFormatMutableObject textFormat)
+        {
+            if (this._representation is null)
+            {
+                this._representation = new RepresentationMutableCore();
+            }
+
+            this._representation.TextFormat = textFormat;
+        }
+
+        /// <inheritdoc/>
+        public ITextFormatMutableObject SetTextType(TextType tt)
+        {
+            if (this._representation is null)
+            {
+                this._representation = new RepresentationMutableCore();
+            }
+
+            if (this._representation.TextFormat is null)
+            {
+                this._representation.TextFormat = new TextFormatMutableCore();
+            }
+
+            this._representation.TextFormat.TextType = tt;
+
+            return this._representation.TextFormat;
+        }
     }
 }

@@ -46,5 +46,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         ///     Gets the dimension ref.
         /// </summary>
         IList<string> DimensionRef { get; }
+
+        /// <summary>
+        /// Adds the given <paramref name="dimensionRef"/> to the <see cref="DimensionRef"/>
+        /// </summary>
+        /// <param name="dimensionRef">The dimension id</param>
+        void AddDimensionRef(string dimensionRef);
     }
 }

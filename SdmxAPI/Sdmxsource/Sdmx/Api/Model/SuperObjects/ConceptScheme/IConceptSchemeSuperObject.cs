@@ -46,5 +46,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme
         ///     Gets the concepts.
         /// </summary>
         ISet<IConceptSuperObject> Concepts { get; }
+
+        /// <summary>
+        /// Gets the item with the specified <paramref name="id"/>
+        /// </summary>
+        /// <param name="id">The item id</param>
+        /// <returns>The item with the given <paramref name="id"/>; else <c>null</c></returns>
+        IConceptSuperObject GetItemById(string id);
     }
 }

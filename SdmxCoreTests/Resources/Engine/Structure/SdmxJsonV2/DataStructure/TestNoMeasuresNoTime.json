@@ -1,0 +1,93 @@
+{
+	"meta": {
+		"id": "IREF042008",
+		"test": false,
+		"schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+		"prepared": "2022-02-18T17:10:08Z",
+		"contentLanguages": [
+			"en"
+		],
+		"sender": {
+			"id": "FusionRegistry"
+		}
+	},
+	"data": {
+		"dataStructures": [
+			{
+				"id": "TEST",
+				"name": "TEST",
+				"names": {
+					"en": "TEST"
+				},
+				"version": "1.0",
+				"agencyID": "TEST",
+				"isExternalReference": false,
+				"dataStructureComponents": {
+					"dimensionList": {
+						"id": "DimensionDescriptor",
+						"links": [
+							{
+								"rel": "self",
+								"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DimensionDescriptor=TEST:TEST(1.0).DimensionDescriptor",
+								"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+								"type": "dimensiondescriptor"
+							}
+						],
+						"dimensions": [
+							{
+								"position": 1,
+								"type": "Dimension",
+								"id": "FREQ",
+								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).FREQ",
+								"links": [
+									{
+										"rel": "self",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).FREQ",
+										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+										"type": "dimension"
+									}
+								]
+							},
+							{
+								"position": 2,
+								"type": "Dimension",
+								"id": "REF_AREA",
+								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).REF_AREA",
+								"links": [
+									{
+										"rel": "self",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).REF_AREA",
+										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+										"type": "dimension"
+									}
+								]
+							},
+							{
+								"position": 3,
+								"type": "Dimension",
+								"id": "INDICATOR",
+								"conceptIdentity": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=TEST:CS(1.0).INDICATOR",
+								"links": [
+									{
+										"rel": "self",
+										"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:TEST(1.0).INDICATOR",
+										"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+										"type": "dimension"
+									}
+								]
+							}
+						]
+					}
+				},
+				"links": [
+					{
+						"rel": "self",
+						"urn": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TEST:TEST(1.0)",
+						"uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+						"type": "datastructure"
+					}
+				]
+			}
+		]
+	}
+}

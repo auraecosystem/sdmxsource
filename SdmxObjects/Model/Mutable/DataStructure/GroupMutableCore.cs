@@ -100,5 +100,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 return this._dimensionRef;
             }
         }
+
+        public void AddDimensionRef(string dimensionRef)
+        {
+            this._dimensionRef.Add(dimensionRef);
+        }
     }
 }

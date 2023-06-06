@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "id": "IREF781601",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2022-01-12T09:02:41Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "categorySchemes": [
+      {
+        "id": "STAT_SUBJECT_MATTER",
+        "name": "TEST",
+        "names": {
+          "en": "TEST"
+        },
+        "version": "1.0.1",
+        "agencyID": "SDMX",
+        "isExternalReference": false,
+        "isPartial": false,
+        "categories": [
+          {
+            "id": "DEMO_SOCIAL_STAT",
+            "name": "Demographic and social statistics",
+            "names": {
+              "en": "Demographic and social statistics"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).DEMO_SOCIAL_STAT",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "category"
+              }
+            ],
+            "categories": [
+              {
+                "id": "LABOUR",
+                "name": "Labour",
+                "names": {
+                  "en": "Labour"
+                },
+                "links": [
+                  {
+                    "rel": "self",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).DEMO_SOCIAL_STAT.LABOUR",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "type": "category"
+                  }
+                ]
+              },
+              {
+                "id": "HEALTH",
+                "name": "Health",
+                "names": {
+                  "en": "Health"
+                },
+                "links": [
+                  {
+                    "rel": "self",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).DEMO_SOCIAL_STAT.HEALTH",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "type": "category"
+                  }
+                ]
+              },
+              {
+                "id": "INCOME_CONSUMP",
+                "name": "Income and consumption",
+                "names": {
+                  "en": "Income and consumption"
+                },
+                "links": [
+                  {
+                    "rel": "self",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).DEMO_SOCIAL_STAT.INCOME_CONSUMP",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "type": "category"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ECO_STAT",
+            "name": "Economic statistics",
+            "names": {
+              "en": "Economic statistics"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).ECO_STAT",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "category"
+              }
+            ],
+            "categories": [
+              {
+                "id": "ECO_ACCOUNTS",
+                "name": "Economic accounts",
+                "names": {
+                  "en": "Economic accounts"
+                },
+                "links": [
+                  {
+                    "rel": "self",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).ECO_STAT.ECO_ACCOUNTS",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "type": "category"
+                  }
+                ]
+              },
+              {
+                "id": "SECTORAL_STAT",
+                "name": "Sectoral statistics",
+                "names": {
+                  "en": "Sectoral statistics"
+                },
+                "links": [
+                  {
+                    "rel": "self",
+                    "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).ECO_STAT.SECTORAL_STAT",
+                    "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                    "type": "category"
+                  }
+                ],
+                "categories": [
+                  {
+                    "id": "AGRI_FOREST_FISH",
+                    "name": "Agriculture, forestry, fisheries",
+                    "names": {
+                      "en": "Agriculture, forestry, fisheries"
+                    },
+                    "links": [
+                      {
+                        "rel": "self",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).ECO_STAT.SECTORAL_STAT.AGRI_FOREST_FISH",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "type": "category"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ENERGY",
+                    "name": "Energy",
+                    "names": {
+                      "en": "Energy"
+                    },
+                    "links": [
+                      {
+                        "rel": "self",
+                        "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).ECO_STAT.SECTORAL_STAT.ENERGY",
+                        "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                        "type": "category"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "MACROECO_STAT",
+            "name": "Macroeconomic statistics",
+            "names": {
+              "en": "Macroeconomic statistics"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:STAT_SUBJECT_MATTER(1.0.1).MACROECO_STAT",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "category"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "rel": "self",
+            "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=SDMX:STAT_SUBJECT_MATTER(1.0.1)",
+            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+            "type": "categoryscheme"
+          }
+        ]
+      }
+    ]
+  }
+}

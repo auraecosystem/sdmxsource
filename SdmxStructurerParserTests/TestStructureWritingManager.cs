@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="TestStructureWritingManager.cs" company="EUROSTAT">
 //   Date Created : 2013-07-19
 //   Copyright (c) 2012, 2016 by the European Union. 

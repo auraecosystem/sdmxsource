@@ -282,13 +282,15 @@ namespace SdmxDataParserTests
                                 Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "N");
                                 Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");
-                                Assert.AreEqual(currentObservation.ObservationValue, "1.37058431372549");
+                                Assert.IsNotNull(currentObservation.GetMeasure("OBS_VALUE"));
+                                Assert.AreEqual(currentObservation.GetMeasure("OBS_VALUE").Code, "1.37058431372549");
+                                // There is no primary measure in SDMX 3.0.0 formats
+//                                Assert.AreEqual(currentObservation.ObservationValue, "1.37058431372549");
                                 dataReaderEngine.MoveNextObservation();
                                 currentObservation = dataReaderEngine.CurrentObservation;
                                 Assert.AreEqual(currentObservation.GetAttribute("OBS_STATUS").ComplexNodeValues[0].Code, "M");
                                 Assert.IsNotNull(currentObservation.GetMeasure("MEASURE2"));
                                 Assert.AreEqual(currentObservation.GetMeasure("MEASURE2").ComplexNodeValues[0].Code, "30000");
-
                             }
                         }
 

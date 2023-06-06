@@ -116,5 +116,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     The <typeparamref name="T"/>
         /// </returns>
         T GetParent<T>(bool includeThisInSearch) where T : class;
+
+        /// <summary>
+        /// Gets the supported languages for this <see cref="ISdmxObject"/>
+        /// </summary>
+        /// <returns>A set of strings for the supported languages</returns>
+        // Note not a property to avoid serialization
+        // Note in Java it is a Set not a List but there is no support for IReadOnlySet in .NET Standard 2.0 , it was introduced in .NET 5
+        IReadOnlyList<string> GetSupportedLanguages();
     }
 }

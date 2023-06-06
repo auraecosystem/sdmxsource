@@ -33,14 +33,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
     /// <summary>
     ///     Represents an SDMX Concept
     /// </summary>
-    public interface IConceptObject : IItemObject, IConceptBaseObject
+    public interface IConceptObject : IHierarchicalItemObject<IConceptObject>, IRepresentedObject, IConceptBaseObject
     {
-        /// <summary>
-        ///     Gets the core representation for this concept
-        /// </summary>
-        /// <value> null if no core representation is defined </value>
-        IRepresentation CoreRepresentation { get; }
-
         /// <summary>
         ///     Gets the ISO concept reference for this concept
         /// </summary>
@@ -58,5 +52,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
         /// </summary>
         /// <value> null if no concept agency is defined </value>
         string ParentConcept { get; }
+
+        /// <summary>
+        /// Recurses up the parent tree to find the maintainable parent.  If this is a maintainable then
+        /// it will return a reference to itself
+        /// </summary>
+        new IConceptSchemeObject MaintainableParent { get; }
     }
 }

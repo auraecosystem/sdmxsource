@@ -42,18 +42,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
 
         private void ParseCodelistExtension(ICodelistMutableObject obj, XmlReader reader)
         {
-            ICodelistExtensionMutableObject codelistExtensionMutableObject = new CodelistExtensionMutableCore();
+            ICodelistInheritanceRuleMutableObject codelistExtensionMutableObject = new CodelistInheritanceRuleMutableCore();
             obj.CodelistExtensions.Add(codelistExtensionMutableObject);
             ParseStringAttributeValue(reader, "prefix").IfNotNull(v => codelistExtensionMutableObject.Prefix = v);
-            Dictionary<string, XmlParsingConsumer<ICodelistExtensionMutableObject>> consumerMap = 
-                new Dictionary<string, XmlParsingConsumer<ICodelistExtensionMutableObject>>();
-            consumerMap.Put("Codelist", (b, r) => b.Codelist = ParseURN(r));
+            Dictionary<string, XmlParsingConsumer<ICodelistInheritanceRuleMutableObject>> consumerMap = 
+                new Dictionary<string, XmlParsingConsumer<ICodelistInheritanceRuleMutableObject>>();
+            consumerMap.Put("Codelist", (b, r) => b.CodelistRef = ParseURN(r));
             consumerMap.Put("InclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, true));
             consumerMap.Put("ExclusiveCodeSelection", (b, r) => ParseCodeSelection(b, r, false));
             ParseNext(reader, codelistExtensionMutableObject, consumerMap);
         }
 
-        private void ParseCodeSelection(ICodelistExtensionMutableObject obj, XmlReader reader, bool isInclusive)
+        private void ParseCodeSelection(ICodelistInheritanceRuleMutableObject obj, XmlReader reader, bool isInclusive)
         {
             ICodeSelectionMutableObject selection = new CodeSelectionMutableCore();
             obj.CodeSelection = selection;

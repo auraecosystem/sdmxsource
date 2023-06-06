@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -134,6 +134,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///     The created item
         /// </returns>
         public abstract TItemMutable CreateItem(string id, string name);
+
+        /// <inheritdoc/>
+        public TItemMutable GetItemById(string id)
+        {
+            if (Items == null)
+            {
+                return default;
+            }
+
+            return Items.FirstOrDefault(i => string.Equals(i.Id, id, StringComparison.Ordinal));
+        }
 
         /// <summary>
         ///     Removes the item with the given id, if it exists.

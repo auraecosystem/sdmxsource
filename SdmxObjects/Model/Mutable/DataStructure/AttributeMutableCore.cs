@@ -71,11 +71,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         private readonly HashSet<string> _measureRelationship = new HashSet<string>();
 
         /// <summary>
-        ///     The usage type
-        /// </summary>
-        private UsageType? _usage = UsageType.Optional;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeMutableCore" /> class.
         /// </summary>
         public AttributeMutableCore()
@@ -100,7 +95,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 throw new ArgumentNullException("objTarget");
             }
 
-            this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
             this._attachmentLevel = objTarget.AttachmentLevel;
             this._attachmentGroup = objTarget.AttachmentGroup;
@@ -113,14 +107,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     this._conceptRoles.Add(currentConceptRole.CreateMutableInstance());
                 }
             }
-            if (objTarget.MeasureRelationship != null)
+            if (objTarget.MeasureRelationships != null)
             {
-                foreach (string relationship in objTarget.MeasureRelationship)
+                foreach (string relationship in objTarget.MeasureRelationships)
                 {
                     this._measureRelationship.Add(relationship);
                 }
             }
-            this._usage = objTarget.Usage;
         }
 
         /// <inheritdoc/>
@@ -129,11 +122,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                if (this._usage == null)
+                if (this.Usage == null)
                 {
                     return null;
                 }
-                else if (this._usage == UsageType.Mandatory)
+                else if (this.Usage == UsageType.Mandatory)
                 {
                     return "Mandatory";
                 }
@@ -150,10 +143,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                     switch (value)
                     {
                         case "Mandatory":
-                            this._usage = UsageType.Mandatory;
+                            SetMandatory(true);
                             break;
                         case "Conditional":
-                            this._usage = UsageType.Optional;
+                            SetMandatory(false);
                             break;
                         default:
                             throw new SdmxSemmanticException("Illegal assignment status " + value + "'. Valid values are 'Conditional' and 'Mandatory'.");
@@ -161,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 }
                 else
                 {
-                    this._usage = UsageType.Optional;
+                    SetMandatory(false);
                 }
             }
         }
@@ -241,14 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <inheritdoc/>
-        public ISet<string> MeasureRelationship => this._measureRelationship;
-
-        /// <inheritdoc/>
-        public UsageType? Usage
-        {
-            get => this._usage;
-            set => this._usage = value;
-        }
+        public ISet<string> MeasureRelationships => this._measureRelationship;
 
         /// <summary>
         ///     Adds a concept Role to the existing list of concept roles
@@ -257,6 +243,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public override void AddConceptRole(IStructureReference structureReference)
         {
             this._conceptRoles.Add(structureReference);
+        }
+
+        /// <inheritdoc/>
+        public void AddMeasureRelationship(string measure)
+        {
+            this._measureRelationship.Add(measure);
+        }
+
+        /// <inheritdoc/>
+        public IAttributeMutableObject AddDimensionReferences(string dimensionRef)
+        {
+            if (this._dimensionReferences == null)
+            {
+                this._dimensionReferences = new List<string>();
+            }
+
+            this._dimensionReferences.Add(dimensionRef);
+            return this;
         }
     }
 }

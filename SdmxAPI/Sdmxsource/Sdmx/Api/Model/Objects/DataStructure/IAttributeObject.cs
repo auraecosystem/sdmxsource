@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     ///     <p />
     ///     This is an immutable Object - this Object can not be modified
     /// </summary>
-    public interface IAttributeObject : IComponent, IAttributeRelationship, IUsage
+    public interface IAttributeObject : IComponent, IAttributeRelationship
     {
         /// <summary>
         ///     Gets the assignmentStatus attribute indicates whether a
@@ -49,32 +49,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         string AssignmentStatus { get; }
 
         /// <summary>
-        ///     Gets the minimum allowed occurrences for an attribute or measure value in a dataset.
-        ///     Introduced in SDMX v3.0.0 schema.
-        /// </summary>
-        /// <returns>
-        ///     the minimum number of a value that must be reported; default is 1
-        ///     (<see cref="IAttributeObject.AssignmentStatus"/>)
-        /// </returns>
-        int MinOccurs { get; }
-
-        /// <summary>
-        ///     The maxOccurs attribute indicates the maximum number of values that can be reported for the component.
-        ///     Introduced in SDMX v3.0.0 schema.
-        ///     When it is larger than 1, then it means that the component values are to reported as an array in the dataset
-        /// </summary>
-        /// <returns>
-        ///     the maximum number of a value that must be reported; default is 1.
-        /// </returns>
-        IOccurenceObject MaxOccurs { get; }
-
-        /// <summary>
         /// MeasureRelationship identifies the measures that the attribute applies to. If this is not used, the attribute
 	    /// is assumed to apply to all measures.
 	    /// Introduced in SDMX 3.0.0
 	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        IList<string> MeasureRelationship { get; }
+        IList<string> MeasureRelationships { get; }
 
         /// <summary>
         ///     Gets a list of cross references to concepts that are used to define the role(s) of this attribute.
@@ -84,12 +64,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// </summary>
         /// <value> </value>
         IList<ICrossReference> ConceptRoles { get; }
-
-        /// <summary>
-        ///     Gets a value indicating whether the getAssignmentStatus()==MANDATORY
-        /// </summary>
-        /// <value> </value>
-        bool Mandatory { get; }
 
         /// <summary>
         ///     Gets a value indicating whether this Id = TIME_FORMAT

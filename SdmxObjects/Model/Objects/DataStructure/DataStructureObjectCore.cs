@@ -1127,7 +1127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (this.Attributes != null)
                     {
                         // array values
-                        if (this.Attributes.Any(a => !a.MaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
+                        if (this.Attributes.Any(a => !a.RepresentationMaxOccurs.Equals(FiniteOccurenceObjectCore.DefaultValue)))
                         {
                             return false;
                         }
@@ -1203,37 +1203,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this.AddToCompositeSet(this._attributeList, composites);
             this.AddToCompositeSet(this._measureList, composites);
             return composites;
-        }
-
-        /// <summary>
-        ///     Gets the component with <paramref name="conceptId" />
-        /// </summary>
-        /// <param name="components">
-        ///     The components.
-        /// </param>
-        /// <param name="conceptId">
-        ///     The concept id.
-        /// </param>
-        /// <typeparam name="TComponent">
-        ///     The component type
-        /// </typeparam>
-        /// <returns>
-        ///     The <see cref="IComponent" /> .
-        /// </returns>
-        private static IComponent GetComponent<TComponent>(IList<TComponent> components, string conceptId)
-            where TComponent : IComponent
-        {
-            // TODO this method and it's overloads are being called a lot. Maybe use a Dictionary between concept id and components.
-            foreach (TComponent currentcomponent in components)
-            {
-                // TODO java 0.9.4 checks the concept id against the component id which might not be the same.
-                if (currentcomponent.ConceptRef.ChildReference.Id.Equals(conceptId))
-                {
-                    return currentcomponent;
-                }
-            }
-
-            return null;
         }
 
         /// <summary>
@@ -1574,17 +1543,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
                 }
 
-                if (current.MeasureRelationship != null && current.MeasureRelationship.Any())
+                if (current.MeasureRelationships != null && current.MeasureRelationships.Any())
                 {
-
+                    /* 200 Attributes relationship to measures In addition to attaching attributes to a specific level within the dataset, their relationship to measures can also be defined
+					 source: https://sdmx.org/wp-content/uploads/SDMX_3-0-0_Major_Changes_FINAL-1_0.pdf
                     if (current.AttachmentLevel != AttributeAttachmentLevel.Observation)
                     {
                         // TODO introduce ExceptionCode ???
                         throw new SdmxSemmanticException("Attribute with measure relationship should only have OBSERVATION attachment level");
                     }
+                    */
 
                     List<string> allMeasureIds = Measures.Select(m => m.Id).ToList();
-                    if (!allMeasureIds.ContainsAll(current.MeasureRelationship))
+                    if (!allMeasureIds.ContainsAll(current.MeasureRelationships))
                     {
                         throw new SdmxSemmanticException(ExceptionCode.ReferenceError, SdmxStructureEnumType.Measure, SdmxStructureEnumType.DataAttribute, current.ToString());
                     }
@@ -1734,6 +1705,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
             return returnList;
+        }
+
+        /// <inheritdoc/>
+        public IMeasure GetMeasure(string id)
+        {
+            if (ObjectUtil.ValidString(id))
+            {
+                var component = GetComponent(id);
+                if(component == null || component.StructureType != SdmxStructureEnumType.Measure)
+                {
+                    return null;
+                }
+
+                return component as IMeasure;
+            }
+
+            return null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///     The component core.
     /// </summary>
     [Serializable]
-    public abstract class ComponentCore : IdentifiableCore, IComponent
+    public abstract class ComponentCore : IdentifiableCore, IComponent, IUsage
     {
         /// <summary>
         ///     The _concept ref.
@@ -59,6 +59,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The local representation.
         /// </summary>
         private IRepresentation _localRepresentation;
+
+        protected UsageType? _usage = UsageType.Optional;
+
+        private RepresentedObjectCore _representedObject;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
@@ -89,13 +93,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new ArgumentNullException("itemMutableObject");
             }
-
+            this._usage = itemMutableObject.Usage;
             try
             {
                 if (itemMutableObject.Representation != null)
                 {
                     this.LocalRepresentation = new RepresentationCore(itemMutableObject.Representation, this);
                 }
+                _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
                 if (itemMutableObject.ConceptRef != null)
                 {
@@ -142,6 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(representation, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
@@ -183,6 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(simpleDataStructureRepresentationType, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             if (createdFrom.ConceptIdentity != null)
             {
@@ -276,6 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 this.LocalRepresentation = new RepresentationCore(textFormat, codelistAgency, codelistId, codelistVersion, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             this._conceptRef = ConceptRefUtil.BuildConceptRef(this, conceptSchemeAgency, conceptSchemeId, conceptSchemeVersion, conceptAgency, conceptId);
             this.ValidateComponentAttributes();
@@ -324,6 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.LocalRepresentation = new RepresentationCore(codelistId, this);
             }
+            _representedObject = new RepresentedObjectCore(LocalRepresentation);//can accept null
 
             this._conceptRef = new CrossReferenceImpl(
                 this, 
@@ -369,35 +378,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this._localRepresentation;
             }
 
-            set
+            protected set // assume this will change in the constructor only ?
             {
                 this._localRepresentation = value;
+                _representedObject = new RepresentedObjectCore(_localRepresentation);
             }
         }
 
         /// <summary>
         ///     Gets the representation.
         /// </summary>
-        public virtual IRepresentation Representation
-        {
-            get
-            {
-                return this.LocalRepresentation;
-            }
-        }
+        public virtual IRepresentation Representation => _representedObject.Representation;
 
-        /// <summary>
-        ///     The has coded representation.
-        /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
-        public virtual bool HasCodedRepresentation()
-        {
-            if (this.LocalRepresentation != null)
-            {
-                return this.LocalRepresentation.Representation != null;
-            }
+        /// <inheritdoc/>
+        public UsageType? Usage => this._usage;
 
-            return false;
+        /// <inheritdoc/>
+        public bool Mandatory => Usage == UsageType.Mandatory;
+
+        /// <inheritdoc/>
+        public int RepresentationMinOccurs => _representedObject.RepresentationMinOccurs;
+
+        /// <inheritdoc/>
+        public IOccurenceObject RepresentationMaxOccurs => _representedObject.RepresentationMaxOccurs;
+
+        /// <inheritdoc/>
+        public bool IsMultilingual => _representedObject.IsMultilingual;
+
+        /// <inheritdoc/>
+        public ITextFormat TextFormat => _representedObject.TextFormat;
+
+        /// <inheritdoc/>
+        public Api.Constants.TextType TextType => _representedObject.TextType;
+
+        /// <inheritdoc/>
+        public IRepresentation CoreRepresentation => _representedObject.CoreRepresentation;
+
+        /// <inheritdoc/>
+        public ICrossReference EnumeratedRepresentation => _representedObject.EnumeratedRepresentation;
+
+        /// <inheritdoc/>
+        public bool HasCodedRepresentation()
+        {
+            return _representedObject.HasCodedRepresentation();
         }
 
         /// <summary>
@@ -415,6 +438,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
+            if (this._usage != component.Usage)
+            {
+                return false;
+            }
+
             if (!this.Equivalent(this._conceptRef, component.ConceptRef))
             {
                 return false;
@@ -424,6 +452,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
+
 
             return this.DeepEqualsIdentifiable(component, includeFinalProperties);
         }

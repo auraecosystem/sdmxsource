@@ -1277,6 +1277,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 }
             }
 
+            public IList<ILinkObject> Links { get; set; } = new List<ILinkObject>();
+
             public void AddAnnotation(IAnnotationMutableObject annotation)
             {
                 throw new NotImplementedException();
@@ -1285,6 +1287,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             public IAnnotationMutableObject AddAnnotation(string title, string type, string url)
             {
                 throw new NotImplementedException();
+            }
+
+            public IIdentifiableMutableObject AddLink(ILinkObject link)
+            {
+                if (Links == null)
+                {
+                    Links = new List<ILinkObject>();
+                }
+
+                Links.Add(link);
+                return this;
             }
         }
 

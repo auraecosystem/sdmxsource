@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     the minimum number of a value that must be reported; default is 1
         ///     (<see cref="IAttributeObject.AssignmentStatus"/>)
         /// </returns>
-        int MinOccurs { get; }
+        int? MinOccurs { get; }
 
         /// <summary>
         ///     The maxOccurs attribute indicates the maximum number of values that can be reported for the component.

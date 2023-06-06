@@ -66,12 +66,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
         {
             if (codelist.CodelistExtensions != null)
             {
-                foreach (ICodelistExtension codelistExtension in codelist.CodelistExtensions)
+                foreach (ICodelistInheritanceRule codelistExtension in codelist.CodelistExtensions)
                 {
                     writer.WriteStartElement("CodelistExtension", StructureNs300);
                     CommonWriter.WriteAttributeIfNotNull("prefix", codelistExtension.Prefix, writer);
                     writer.WriteStartElement("Codelist", StructureNs300);
-                    writer.WriteString(codelistExtension.Codelist.TargetUrn.ToString());
+                    writer.WriteString(codelistExtension.CodelistRef.TargetUrn.ToString());
                     writer.WriteEndElement(); // END Codelist
                     if (codelistExtension.CodeSelection != null)
                     {

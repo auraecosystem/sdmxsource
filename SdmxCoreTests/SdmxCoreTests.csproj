@@ -1,0 +1,115 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.3.2" />
+    <PackageReference Include="NUnit" Version="3.13.3" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.2.1" />
+    <PackageReference Include="NUnit.Analyzers" Version="3.3.0" />
+    <PackageReference Include="coverlet.collector" Version="3.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxCore\SdmxCore.csproj" />
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestCodeCategorisation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestDimensionCategorisation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestMaintainableCategorisation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestMultipleCategorisation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\CategoryScheme\ExtensionTestNotFinal.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\CategoryScheme\ExtensionTestSelectedLanguages.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\CategoryScheme\TestGenerateFlatScheme.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\CategoryScheme\TestGenerateHierarchicalScheme.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestFlatWithDescriptions.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestHierarchy.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestInheritanceRestrictionByExclusion.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Codelist\TestInheritanceRestrictionByInclusion.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\ConceptScheme\TestMixedRepresentations.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\ConceptScheme\TestNonRepresentedScheme.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Dataflow\TestSimpleFlow.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\Dataflow\TestSubAgencyReference.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestAttributesOnly.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestBasic.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestDSDWithComplexContent.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestDSDWithMSD.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMeasureRelationshipOnDataSetAttribute.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMeasureRelationshipOnObservationAttribute.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMeasureRelationshipOnSeriesAttribute.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMultipleMandatoryMeasures.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMultipleMeasures.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestMultipleMeasuresNoDefaultMeasureRelationship.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestNoMeasures.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestNoMeasuresNoTime.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Engine\Structure\SdmxJsonV2\DataStructure\TestSeriesAttributes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

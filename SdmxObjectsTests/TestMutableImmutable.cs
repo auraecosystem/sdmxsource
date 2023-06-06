@@ -116,8 +116,8 @@ namespace SdmxObjectsTests
             IDataStructureObject immutable = dsd.ImmutableInstance;
             Assert.IsNotEmpty(immutable.Measures);
             Assert.AreEqual(immutable.Measures.First().Id, measure1.Id);
-            Assert.AreEqual(immutable.Measures.First().MinOccurs, 2);
-            Assert.AreEqual(immutable.Measures.First().MaxOccurs, maxOccurs2);
+            Assert.AreEqual(immutable.Measures.First().RepresentationMinOccurs, 2);
+            Assert.AreEqual(immutable.Measures.First().RepresentationMaxOccurs, maxOccurs2);
         }
 
         [Test]
@@ -167,7 +167,7 @@ namespace SdmxObjectsTests
 
             IDataStructureObject immutable = dsd.ImmutableInstance;
             Assert.NotNull(immutable.GetAttribute(unit.Id));
-            Assert.AreEqual(immutable.GetAttribute(unit.Id).MaxOccurs, UnboundedOccurenceObjectCore.Instance);
+            Assert.AreEqual(immutable.GetAttribute(unit.Id).RepresentationMaxOccurs, UnboundedOccurenceObjectCore.Instance);
         }
 
         [Test]

@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -289,6 +289,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 return new List<IReportingCategoryObject>(this._reportingCategories);
             }
         }
+
+        /// <inheritdoc/>
+        public bool IsHierarchyExplicit()
+        {
+            return true;
+        }
+
+        /// <inheritdoc/>
+        public bool HasChildren()
+        {
+            return Items.Any();
+        }
+
 
         /// <summary>
         ///     Gets the provisioning metadata.

@@ -24,7 +24,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
-
+    using System.Collections.Generic;
+    using System.Linq;
+    using Newtonsoft.Json;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -50,6 +52,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The parent code.
         /// </summary>
         private readonly string _parentCode;
+
+        [NonSerialized]
+        private IReadOnlyList<ICode> _childCodes;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodeCore" /> class.
@@ -161,6 +166,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
+        [JsonIgnore]
+        public IList<ICode> Items
+        {
+            get
+            {
+                if (_childCodes == null)
+                {
+                   _childCodes = ((ICodelistObject)MaintainableParent).Items.Where(c => this.Id.Equals(c.ParentCode)).ToArray();
+                }
+
+                // TODO use ReadOnly to avoid copying
+                return _childCodes.ToArray();
+            }
+        }
+
         /// <summary>
         ///     The deep equals.
         /// </summary>
@@ -189,6 +209,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
+            return false;
+        }
+
+        public bool HasChildren()
+        {
+            return Items.Any();
+        }
+
+        public bool IsHierarchyExplicit()
+        {
             return false;
         }
 
