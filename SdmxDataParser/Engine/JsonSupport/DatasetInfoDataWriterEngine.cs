@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void WriteAttributeValue(string attributeId, string attributeValue)
         {
             base.WriteAttributeValue(attributeId, attributeValue);
-            this.StoreComponentValue(attributeId, attributeValue);
+            this.StoreComponentValue(attributeId, attributeValue, false);
         }
 
         /// <summary>
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// </param>
         public override void WriteObservation(string observationConceptId, string obsIdValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.StoreComponentValue(observationConceptId, obsIdValue);
+            this.StoreComponentValue(observationConceptId, obsIdValue, false);
             base.WriteObservation(observationConceptId, obsIdValue, obsValue, annotations);
         }
 
@@ -268,7 +268,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         public override void WriteSeriesKeyValue(string dimensionId, string dimensionValue)
         {
             base.WriteSeriesKeyValue(dimensionId, dimensionValue);
-            this.StoreComponentValue(dimensionId, dimensionValue);
+            this.StoreComponentValue(dimensionId, dimensionValue, true);
         }
 
         /// <summary>
@@ -280,7 +280,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
         /// <param name="componentValue">
         /// The component value.
         /// </param>
-        protected void StoreComponentValue(string componentId, string componentValue)
+        /// <param name="isDimension">
+        /// Is dimension
+        /// </param>
+        protected virtual void StoreComponentValue(string componentId, string componentValue, bool isDimension)
         {
             if (this.codesForComponentMap.ContainsKey(componentId) && !this.codesForComponentMap[componentId].Contains(componentValue))
             {

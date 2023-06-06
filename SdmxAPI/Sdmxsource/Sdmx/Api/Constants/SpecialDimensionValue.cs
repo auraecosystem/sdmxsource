@@ -21,6 +21,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Linq;
+
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
     #region Using directives
@@ -151,5 +154,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
         }
+
+        private static HashSet<string> _specialDimensionValues = new HashSet<string>(Values.Select(x => x.DimensionValue));
+        
+        /// <summary>
+        /// Is special dimension value
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static bool IsSpecialDimensionValue(string value) => _specialDimensionValues.Contains(value);
     }
 }
