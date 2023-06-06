@@ -60,6 +60,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The values.
         /// </summary>
         private readonly List<string> _values;
+        /// <summary>
+        /// warnings 
+        /// </summary>
+        private readonly IList<string> _warnings = new List<string>();
+
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="KeyValuesCore" /> class.
@@ -153,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 foreach (SimpleValueType dataKeyType in keyValueType.Value)
                 {
                     // ISet.Add returns true if the item doesn't exist already in the Set
-                    if (ensureUnique.Add(dataKeyType.TypedValue))
+                    if (CheckDuplicates(ensureUnique,dataKeyType))
                     {
                         this._values.Add(dataKeyType.TypedValue);
                         if (dataKeyType.cascadeValues)
@@ -170,6 +175,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
+        }
+
+        private bool CheckDuplicates(ISet<string> ensureUnique,SimpleValueType dataKeyType)
+        {
+            if (!ensureUnique.Add(dataKeyType.TypedValue)) 
+            {
+                this._warnings.Add($"Duplicate cube value {dataKeyType.TypedValue}");
+                return false; 
+            }
+            return true;
         }
 
         /// <summary>
@@ -311,6 +326,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new SdmxSemmanticException("KeyValues requires an id");
             }
+        }
+
+        /// <summary>
+        /// Returns the warnings
+        /// </summary>
+        public IList<string> Warnings
+        {
+            get { return this._warnings; }
         }
     }
 }

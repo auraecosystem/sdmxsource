@@ -47652,7 +47652,7 @@ In some data flow defintions the integrity rules are shown in a different format
 					<com:Name xml:lang="en">Reference area</com:Name>
 					<str:CoreRepresentation>
 						<str:Enumeration>
-							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 						</str:Enumeration>
 					</str:CoreRepresentation>
 				</str:Concept>
@@ -47660,7 +47660,7 @@ In some data flow defintions the integrity rules are shown in a different format
 					<com:Name xml:lang="en">Counterpart area</com:Name>
 					<str:CoreRepresentation>
 						<str:Enumeration>
-							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 						</str:Enumeration>
 					</str:CoreRepresentation>
 				</str:Concept>
@@ -47826,7 +47826,7 @@ In some data flow defintions the integrity rules are shown in a different format
 					<com:Name xml:lang="en">Base reference area</com:Name>
 					<str:CoreRepresentation>
 						<str:Enumeration>
-							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+							<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 						</str:Enumeration>
 					</str:CoreRepresentation>
 				</str:Concept>
@@ -47927,7 +47927,7 @@ In some data flow defintions the integrity rules are shown in a different format
 					<com:Name xml:lang="en">Original and Residual Maturity</com:Name>
 					<str:CoreRepresentation>
 						<str:Enumeration>
-							<Ref id="CL_MATURITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.6"/>
+							<Ref id="CL_MATURITY" package="codelist" class="Codelist" agencyID="ESTAT" version="1.5"/>
 						</str:Enumeration>
 					</str:CoreRepresentation>
 				</str:Concept>
@@ -48061,7 +48061,7 @@ In some data flow defintions the integrity rules are shown in a different format
 							</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:Enumeration>
-									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 								</str:Enumeration>
 							</str:LocalRepresentation>
 						</str:Dimension>
@@ -48071,7 +48071,7 @@ In some data flow defintions the integrity rules are shown in a different format
 							</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:Enumeration>
-									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 								</str:Enumeration>
 							</str:LocalRepresentation>
 						</str:Dimension>
@@ -48428,7 +48428,7 @@ In some data flow defintions the integrity rules are shown in a different format
 							</str:ConceptIdentity>
 							<str:LocalRepresentation>
 								<str:Enumeration>
-									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="OECD" version="1.0"/>
+									<Ref id="CL_AREA" package="codelist" class="Codelist" agencyID="IMF" version="1.7"/>
 								</str:Enumeration>
 							</str:LocalRepresentation>
 							<str:AttributeRelationship xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
@@ -49754,6 +49754,7 @@ In some data flow defintions the integrity rules are shown in a different format
 						<com:Value>PPP_P31</com:Value>
 						<com:Value>PPP_P41</com:Value>
 						<com:Value>EXC_A</com:Value>
+						<com:Value>EXC_E</com:Value>
 						<com:Value>EXC_E</com:Value>
 					</com:KeyValue>
 					<com:KeyValue id="REF_SECTOR">
