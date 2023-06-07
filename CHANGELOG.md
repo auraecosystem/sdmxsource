@@ -9,6 +9,7 @@
    1. Changes in HCL support in data
 1. SDMX-JSON Data changes in HCL support
 1. Align with final standard approach agreed in SDMX-TWG.
+
 |Format|Numeric types: float, double|Text types|
 |------|----------------------------|----------|
 |XML|NaN|#N/A|
