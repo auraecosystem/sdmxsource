@@ -1,5 +1,35 @@
 # Changelog
 
+## sdmxsource.net v8.17.0 (2023-06-07)
+
+### Details v8.17.0
+
+1. SDMX-JSON data writer enhancements
+   1. allow use of special characters (`~`, `*`) in metadata response
+   1. Changes in HCL support in data
+1. SDMX-JSON Data changes in HCL support
+1. Align with final standard approach agreed in SDMX-TWG.
+|Format|Numeric types: float, double|Text types|
+|------|----------------------------|----------|
+|XML|NaN|#N/A|
+|JSON|NaN|#N/A|
+|CSV|NaN|#N/A|
+
+- Change the NSIWS data-writers to return these special values accordingly.
+  - For Text types there should not be any special treatement because they should be already stored and returned from the data database as {{#N/A}}
+  - For float and double, make sure that {{NaN}} can be parsed accordingly to all three formats. Specially to JSON.
+- Remove from NSIWS the config. setting [useIntentionallyMissingMeasures|https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-core-sdmxri-nsi-ws/-/blob/develop/config/Properties.json] which is not used anymore
+
+### Tickets v8.17.0
+
+The following new features added:
+
+- SDMXRI-2164: Update json 2.0 writer to use special characters (~,*) in metadata response (OECD,PULL_REQUEST)
+- SDMXRI-2163: NaN managed as intentionally missing value (OECD,PULL_REQUEST)
+- SDMXRI-1924: Add a new HTTP X-Level option to get the referential metadata only at the current level (2021.0333-QTM5,OECD,PULL_REQUEST)
+- SDMXRI-2157: HCL parents output in SDMX-json,  use first localised HCL definition from AnnotationText and then non-localised HCL from AnnotationTitle, followup of SDMXRI-2136 (OECD,PULL_REQUEST)
+- SDMXRI-2155: add parameter to add "-" and '*' as wildcard symbols to DataQueryImpl filter  (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.16.0 (2023-05-04)
 
 ### Details v8.16.0
