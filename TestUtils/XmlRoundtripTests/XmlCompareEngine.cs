@@ -22,14 +22,13 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxStructureParserTests.XmlRoundtripTests
+namespace Sdmx.TestUtils.XmlRoundtripTests
 {
     using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
     using System.Xml;
-    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.XmlUnit.Builder;
     using Org.XmlUnit.Diff;
     using Org.XmlUnit.Input;
@@ -137,20 +136,25 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
         /// <summary>
         /// Tests two xml files for equality.
         /// </summary>
-        /// <param name="controlXMLfilepath">The file to test against.</param>
-        /// <param name="testXMLfilepath">The file to test.</param>
+        /// <param name="controlXMLfilepath">The file to test against (as path).</param>
+        /// <param name="testXMLfilepath">The file to test (as path).</param>
         /// <returns>A <see cref="RoundtripComparisonResult"/></returns>
         public RoundtripComparisonResult AreEqual(string controlXMLfilepath, string testXMLfilepath)
         {
-            var xmlDiff = DiffBuilder.Compare(Input.FromFile(controlXMLfilepath)).WithTest(Input.FromFile(testXMLfilepath))
-                .WithDifferenceEvaluator(DifferenceEvaluators.Chain(_evaluators.ToArray()))
-                .WithAttributeFilter(_attributeFilter)
-                .WithComparisonController(ComparisonControllers.StopWhenDifferent)
-                .WithNodeMatcher(_nodeMatcher)
-                .CheckForSimilar()
-                .Build();
+            return AreEqual(
+                DiffBuilder.Compare(Input.FromFile(controlXMLfilepath)).WithTest(Input.FromFile(testXMLfilepath)));
+        }
 
-            return new RoundtripComparisonResult(!xmlDiff.HasDifferences(), xmlDiff.FullDescription());
+        /// <summary>
+        /// Tests two xml files for equality.
+        /// </summary>
+        /// <param name="controlXmlStream">The file to test against (as stream).</param>
+        /// <param name="testXmlStream">The file to test (as stream).</param>
+        /// <returns></returns>
+        public RoundtripComparisonResult AreEqual(Stream controlXmlStream, Stream testXmlStream)
+        {
+            return AreEqual(
+                DiffBuilder.Compare(Input.FromStream(controlXmlStream)).WithTest(Input.FromStream(testXmlStream)));
         }
 
         /// <summary>
@@ -163,6 +167,19 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
             PrepareSchemaValidator(_schemas.Values);
             ValidationResult result = _schemaValidator.ValidateInstance(new StreamSource(xmlFile));
             return result.Valid;
+        }
+
+        private RoundtripComparisonResult AreEqual(DiffBuilder builder)
+        {
+            var xmlDiff = builder
+                .WithDifferenceEvaluator(DifferenceEvaluators.Chain(_evaluators.ToArray()))
+                .WithAttributeFilter(_attributeFilter)
+                .WithComparisonController(ComparisonControllers.StopWhenDifferent)
+                .WithNodeMatcher(_nodeMatcher)
+                .CheckForSimilar()
+                .Build();
+
+            return new RoundtripComparisonResult(!xmlDiff.HasDifferences(), xmlDiff.FullDescription());
         }
 
         /// <summary>

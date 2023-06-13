@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxStructureParserTests.XmlRoundtripTests
+namespace Sdmx.TestUtils.XmlRoundtripTests
 {
     using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
