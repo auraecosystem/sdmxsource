@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<message:Structure xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/message" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/common" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v3_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <message:Header>
+        <message:ID>IREF063201</message:ID>
+        <message:Test>false</message:Test>
+        <message:Prepared>2021-07-19T14:52:07Z</message:Prepared>
+        <message:Sender id="ZZZ"/>
+        <message:Receiver id="not_supplied"/>
+    </message:Header>
+    <message:Structures>
+        <str:Categorisations>
+            <str:Categorisation agencyID="ACY" id="GEO2EXR_REF_AREA" isExternalReference="false" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ACY:GEO2EXR_REF_AREA(1.0.0)" version="1.0.0">
+                <com:Name xml:lang="en">TEST</com:Name>
+                <str:Source>urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=TEST:EXR(1.0).REF_AREA</str:Source>
+                <str:Target>urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=TEST:CS(1.0).GEO</str:Target>
+            </str:Categorisation>
+        </str:Categorisations>
+    </message:Structures>
+</message:Structure>
