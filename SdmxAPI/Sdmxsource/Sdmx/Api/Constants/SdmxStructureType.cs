@@ -1838,7 +1838,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._maintainableType = maintainableType;
             this._version2Class = version2Class;
             this._version2Package = version2Package;
-            this._version2UrnPrefix = "urn:sdmx:org.sdmx.infomodel." + version2Package + "." + version2Class + "=";
+            this._version2UrnPrefix = UrnInfomodelPrefix + version2Package + "." + version2Class + "=";
         }
 
         /// <summary>
@@ -1906,7 +1906,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._parentStructureEnumType = parentStructureType;
             this._isIdentifiable = true;
             this._fixedId = fixedId;
-            this._urnPrefix = "urn:sdmx:org.sdmx.infomodel." + urnPackage + "." + urnClass + "=";
+            this._urnPrefix = UrnInfomodelPrefix + urnPackage + "." + urnClass + "=";
         }
 
         /// <summary>
@@ -1952,6 +1952,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return new List<SdmxStructureType>(_maintainableTypes);
             }
         }
+
+        public static readonly string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
 
         /// <summary>
         ///     Gets the values.

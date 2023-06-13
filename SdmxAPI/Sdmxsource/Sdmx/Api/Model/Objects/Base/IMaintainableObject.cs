@@ -126,5 +126,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     attribute
         /// </param>
         IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);
+
+        /// <summary>
+        /// returns true if the version for this structure type is fixed to 1.0
+        /// </summary>
+        bool IsFixedVersion { get; }
     }
 }

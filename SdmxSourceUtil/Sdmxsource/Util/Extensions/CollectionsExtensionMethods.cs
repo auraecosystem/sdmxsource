@@ -242,5 +242,20 @@ namespace Org.Sdmxsource.Util.Extensions
                 dict.Add(key, value);
             }
         }
+
+        /// <summary>
+        /// Adds or updates all items in a dictionary.
+        /// </summary>
+        /// <typeparam name="T">The key type</typeparam>
+        /// <typeparam name="V">The value type</typeparam>
+        /// <param name="dict">The dictionary to update</param>
+        /// <param name="other">The dictionary to copy</param>
+        public static void PutAll<T,V>(this IDictionary<T, V> dict, IDictionary<T, V> other)
+        {
+            foreach (var key in other.Keys)
+            {
+                dict.Put(key, other[key]);
+            }
+        }
     }
 }

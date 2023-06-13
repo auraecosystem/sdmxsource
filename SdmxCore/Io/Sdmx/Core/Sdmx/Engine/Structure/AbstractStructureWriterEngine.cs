@@ -35,7 +35,7 @@ namespace Io.Sdmx.Core.Sdmx.Engine.Structure
     {
         private ISet<SdmxStructureType> _supportedTypes;
 
-        public AbstractStructureWriterEngine(bool include, params SdmxStructureType[] types)
+        protected AbstractStructureWriterEngine(bool include, params SdmxStructureType[] types)
         {
             if (types != null)
             {
@@ -48,7 +48,7 @@ namespace Io.Sdmx.Core.Sdmx.Engine.Structure
             }
         }
 
-        public AbstractStructureWriterEngine(bool include, ICollection<SdmxStructureType> types)
+        protected AbstractStructureWriterEngine(bool include, ICollection<SdmxStructureType> types)
         {
             CreateSupportedTypes(include, types);
         }
@@ -69,7 +69,7 @@ namespace Io.Sdmx.Core.Sdmx.Engine.Structure
 
         public ISet<SdmxStructureType> SupportedTypes => _supportedTypes;
 
-        public bool IsSupportedType(IMaintainableObject structureType)
+        public virtual bool IsSupportedType(IMaintainableObject structureType)
         {
             if (structureType == null)
             {
