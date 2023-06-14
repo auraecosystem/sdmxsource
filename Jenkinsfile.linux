@@ -1,0 +1,113 @@
+#!groovy
+
+pipeline {
+  agent any
+   options {
+     buildDiscarder(logRotator(artifactDaysToKeepStr: '10', artifactNumToKeepStr: '5', daysToKeepStr: '10', numToKeepStr: '5')) 
+  }
+  parameters {
+    string(description: 'date package was build (leave blank for current date)', name: 'buildDate')
+    choice(name: 'version_inc', choices: ['No', 'Major', 'Minor', 'Patch'], description: 'Select whether to increment version, note that unless there is a change it will remain stable. Selecting a value other than No it will update the RI dependencies and update the version (if needed)')
+    choice(name: 'pre_release', choices: ['No', 'alpha', 'beta', 'rc'], description: 'Select whether to to add a version suffix (pre-release) and which')
+    choice(name: 'build_config', choices: ['Release', 'Debug'], description: 'Select build configuration')
+    boolean(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
+  }
+  environment {
+    PROJ='CommonAPI.sln'
+    CONFIG="${params.build_config}"
+    BUILD_DATE=${if (params.buildDate) {params.buildDate} else {new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))} }
+  }
+  tools {
+    dotnetsdk 'dotnet6'
+    nodejs "Latest"
+  }
+  stages {
+    stage ('Clean') {
+      steps {
+        dotnetClean project: env.PROJ configuration: env.CONFIG
+      }
+    }
+    stage ('Get tools') {
+      steps {
+        dir ('tools') {
+          sh 'chmod +x tools/*.sh'
+        }
+      }
+    }
+    stage ('Build nuget.config') {
+      when {
+        expression {return env.NUGET_REPO }
+      }
+      steps {
+        sh "./tools/create-nuget-config.sh ${env.NUGET_REPO}"
+      }
+    }
+    stage ('Increment version') {
+      when {
+        not { 
+            equals(actual: params.version_inc, expected: 'No')
+        }
+      }
+      steps {
+       
+       script {
+          env.OLD_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
+          sh "./tools/update-deps.sh '${params.version_inc}' "
+          env.NEW_VERSION=sh(returnStdout: true, script: "./tools/get-version.sh '${params.version_inc}' '${params.pre_release}.${currentBuild.number}'").trim()
+          sh './tools/update-versions.sh $NEW_VERSION'
+          env.NEW_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
+          withCredentials([usernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default']) {
+            sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
+          }
+       }
+      }
+    }
+
+    stage ('Restore') {
+      steps {
+        dotnetRestore project: env.PROJ configuration: env.CONFIG
+      }
+    }
+    stage('Build') {
+      steps {
+        dotnetBuild project: env.PROJ configuration: env.CONFIG noRestore: true
+      }
+    }
+    stage('Test') {
+      steps {
+        // Todo produce JUNIT <PackageReference Include="JunitXml.TestLogger" Version="3.0.110" />
+        dotnetTest project: env.PROJ continueOnError:true nobuild:true unstableIfErrors: true
+      }
+    }
+    stage('Push nuget packages') {
+      steps {
+        dotnetNuGetPush noServiceEndpoint: true root: build source: env.NUGET_REPO
+      }
+    }
+    stage('build archive') {
+      when {
+        expression { return params.build_archive }
+      }
+      steps {
+        dir('workdir') {
+          deleteDir()
+        }
+        // TODO copy dependencies to lib
+        // needed only for cases were we create a zip file for circa
+        sh 'npm install -g markdown-styles'
+        sh './tools/create_archive.sh workdir workdir/package'
+        archiveArtifacts(artifacts: 'workdir/src.tar.gz', onlyIfSuccessful: true)
+        // Remove if package doesn't need create zip files for circa
+        dir('workdir') {
+          dir('package') {
+            script {
+              env.VERSION_CUR=sh(returnStdout:true, script: 'tools/get-version.sh current').trim();
+              zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}", archive: true)
+            }
+          }
+        }
+
+      }
+    }
+  }
+}
