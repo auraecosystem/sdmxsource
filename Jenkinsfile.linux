@@ -24,7 +24,7 @@ pipeline {
   stages {
     stage ('Clean') {
       steps {
-        dotnetClean project: env.PROJ configuration: env.CONFIG
+        dotnetClean(project: env.PROJ, configuration: env.CONFIG)
       }
     }
     stage ('Get tools') {
@@ -65,23 +65,23 @@ pipeline {
 
     stage ('Restore') {
       steps {
-        dotnetRestore project: env.PROJ configuration: env.CONFIG
+        dotnetRestore(project: env.PROJ, configuration: env.CONFIG)
       }
     }
     stage('Build') {
       steps {
-        dotnetBuild project: env.PROJ configuration: env.CONFIG noRestore: true
+        dotnetBuild(project: env.PROJ, configuration: env.CONFIG, noRestore: true)
       }
     }
     stage('Test') {
       steps {
         // Todo produce JUNIT <PackageReference Include="JunitXml.TestLogger" Version="3.0.110" />
-        dotnetTest project: env.PROJ continueOnError:true nobuild:true unstableIfErrors: true
+        dotnetTest(project: env.PROJ, continueOnError:true, nobuild:true, unstableIfErrors: true)
       }
     }
     stage('Push nuget packages') {
       steps {
-        dotnetNuGetPush noServiceEndpoint: true root: build source: env.NUGET_REPO
+        dotnetNuGetPush (noServiceEndpoint: true, root: build, source: env.NUGET_REPO)
       }
     }
     stage('build archive') {
