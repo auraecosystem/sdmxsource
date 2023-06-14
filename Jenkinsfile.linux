@@ -10,7 +10,7 @@ pipeline {
     choice(name: 'version_inc', choices: ['No', 'Major', 'Minor', 'Patch'], description: 'Select whether to increment version, note that unless there is a change it will remain stable. Selecting a value other than No it will update the RI dependencies and update the version (if needed)')
     choice(name: 'pre_release', choices: ['No', 'alpha', 'beta', 'rc'], description: 'Select whether to to add a version suffix (pre-release) and which')
     choice(name: 'build_config', choices: ['Release', 'Debug'], description: 'Select build configuration')
-    boolean(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
+    booleanParam(name: 'build_archive', defaultValue: false, description: 'Check to create the zip archive to be send to CIRCA')
   }
   environment {
     PROJ='CommonAPI.sln'
