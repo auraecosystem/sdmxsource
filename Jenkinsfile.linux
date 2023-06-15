@@ -15,7 +15,6 @@ pipeline {
   environment {
     PROJ='CommonAPI.sln'
     CONFIG="${params.build_config}"
-    BUILD_DATE="${if (params.buildDate) {params.buildDate} else {new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"))} }"
   }
   tools {
     dotnetsdk 'dotnet6'
@@ -103,6 +102,12 @@ pipeline {
           dir('package') {
             script {
               env.VERSION_CUR=sh(returnStdout:true, script: 'tools/get-version.sh current').trim();
+              if (params.buildDate) {
+                env.BUILD_DATE=params.buildDate;
+              }
+              else {
+                env.BUILD_DATE=new Date().format("yyyy-MM-dd", TimeZone.getTimeZone("UTC"));
+              }
             }
             zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", archive: true)
           }
