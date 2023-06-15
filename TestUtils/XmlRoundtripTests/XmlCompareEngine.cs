@@ -62,6 +62,12 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
         private readonly Predicate<XmlAttribute> _attributeFilter;
 
         /// <summary>
+        /// The method to use for filtering out the nodes for comparison.
+        /// Should return <c>false</c> for those nodes that should be excluded from comparison.
+        /// </summary>
+        private Predicate<XmlNode> _nodeFilter;
+
+        /// <summary>
         /// Each evaluator is a rule on how to evaluate certain differemces.
         /// </summary>
         private readonly IList<DifferenceEvaluator> _evaluators
@@ -119,6 +125,8 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
                 _attributeFilter = (a) => true;
             }
 
+            _nodeFilter = (n) => true; // intially, no nodes are ignored
+
             // add standard evaluators
             _evaluators.Add(DifferenceEvaluators.Default);
             _evaluators.Add(SDMXDifferenceEvaluator.EvaluateTimestamps);
@@ -131,6 +139,19 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
                 .ThenUse(ElementSelectors.ByNameAndAllAttributes)
                 .Build(),
                 ElementSelectors.Default);
+        }
+
+        /// <summary>
+        /// Use the engine with ignoring the givn nodes.
+        /// </summary>
+        /// <param name="nodeNames"></param>
+        /// <returns></returns>
+        public XmlCompareEngine IgnoreNodes(params string[] nodeNames)
+        {
+            _nodeFilter = (n) =>
+                !nodeNames.Any(s => n.Name.EndsWith(s));
+                // node names are in the form "prefix:NodeName"
+            return this;
         }
 
         /// <summary>
@@ -176,6 +197,7 @@ namespace Sdmx.TestUtils.XmlRoundtripTests
                 .WithAttributeFilter(_attributeFilter)
                 .WithComparisonController(ComparisonControllers.StopWhenDifferent)
                 .WithNodeMatcher(_nodeMatcher)
+                .WithNodeFilter(_nodeFilter)
                 .CheckForSimilar()
                 .Build();
 

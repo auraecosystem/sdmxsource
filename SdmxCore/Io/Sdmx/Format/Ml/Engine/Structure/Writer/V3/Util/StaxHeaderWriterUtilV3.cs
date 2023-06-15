@@ -38,11 +38,11 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
         {
             writer.WriteStartElement(messageNs, "Header");
             writer.WriteElement(messageNs, "ID", header.Id);
-            writer.WriteElement(messageNs, "Test", header.Test.ToString());
+            writer.WriteElement(messageNs, "Test", header.Test.ToString().ToLower());
 
             DateTime? prepared = header.Prepared != null ? header.Prepared : new DateTime();
             // The Prepared date must be in ISO 8601 Zulu Time
-            writer.WriteElement(messageNs, "Prepared", DateUtil.FormatDate(prepared) + "Z");
+            writer.WriteElement(messageNs, "Prepared", DateUtil.FormatDate(prepared.Value) + "Z");
             writer.WriteStartElement(messageNs, "Sender");
             writer.WriteAttribute("id", header.Sender.Id);
             writer.WriteEndElement();  //End Sender

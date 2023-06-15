@@ -149,7 +149,17 @@ namespace Io.Sdmx.Utils.Core.Xml
             {
                 try
                 {
-                    _writer.WriteAttributeString(id, value);
+                    // this is a hack to allow writing attributes with a namespace prefix
+                    // example the language attribute "xml:lang" (see StaxTextWriterUtilV3)
+                    var split = id.Split(':');
+                    if (split.Length == 2)
+                    {
+                        _writer.WriteAttributeString(split[0], split[1], null, value);
+                    }
+                    else
+                    {
+                        _writer.WriteAttributeString(id, value);
+                    }
                 }
                 catch (Exception e)
                 {
@@ -220,7 +230,7 @@ namespace Io.Sdmx.Utils.Core.Xml
             if (elementText != null)
             {
                 //TODO SDMXRI-2080 : check if this is correct
-                _writer.WriteElementString(ns.GetNamespacePrefix(), elementName, ns.GetNamespaceURL(), elementText);
+                _writer.WriteString(elementText);
             }
             if (endElement)
             {

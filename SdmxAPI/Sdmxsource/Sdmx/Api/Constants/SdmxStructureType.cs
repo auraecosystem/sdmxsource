@@ -1953,7 +1953,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        public static readonly string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
+        public const string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
 
         /// <summary>
         ///     Gets the values.
@@ -2332,6 +2332,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             {
                 if (currentType.UrnPrefix != null)
                 {
+                    // TODO use prefix.EndsWith ?
                     if (currentType.UrnPrefix.Equals(prefix, StringComparison.OrdinalIgnoreCase))
                     {
                         return currentType;
@@ -2343,6 +2344,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             {
                 if (currentType.V2UrnPrefix != null)
                 {
+                    // TODO use prefix.EndsWith ?
                     if (currentType.V2UrnPrefix.Equals(prefix, StringComparison.OrdinalIgnoreCase))
                     {
                         return currentType;

@@ -65,7 +65,7 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3.Util
             attributes.Put("agencyID", maint.AgencyId);
 
             // Always write the values of isFinal and isExternalReference
-            attributes.Put("isExternalReference", maint.IsExternalReference.IsTrue.ToString());
+            attributes.Put("isExternalReference", maint.IsExternalReference.IsTrue.ToString().ToLower());
 
             //NOTE SDMXCORE validity is sdmx-core's custom functionality, don't need it at SdmxSource
             /*

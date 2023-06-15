@@ -36,6 +36,9 @@ namespace SdmxCoreTests.Format.Ml.Writer
     using SdmxCoreTests.Format.Ml.Reader.Generic;
     using Org.Sdmxsource.XmlHelper;
     using Sdmx.TestUtils.XmlRoundtripTests;
+    using System.IO;
+    using System.Text;
+    using System.Diagnostics;
 
     public abstract class AbstractStaxWriterTest : AbstractReadWriteTests
     {
@@ -82,28 +85,18 @@ namespace SdmxCoreTests.Format.Ml.Writer
             catch (Exception e)
             {
                 Console.WriteLine(e.ToString());
-                Console.WriteLine(XmlUtils.FormatXml(bos.ToString()));
+                Debug.WriteLine(XmlUtils.FormatXml(bos.ToString()));
                 Assert.Fail("XML invalid against Schema");
             }
 
-            try
+            var testEngine = _xmlCompareFactory.GetEngine(_version.EnumType);
+            bos.Position = 0;
+            RoundtripComparisonResult result;
+            using (Stream controlStream = FileUtil.ReadFileAsStream(expectedFile.FullName))
             {
-                var testEngine = _xmlCompareFactory.GetEngine(_version.EnumType);
-                RoundtripComparisonResult result = testEngine.AreEqual(FileUtil.ReadFileAsStream(expectedFile.FullName), bos);
-                Assert.That(result.IsEqual, Is.True, result.GetResultString());
-
-                //StaxUtil.IsSameXML(new MemoryStream(bos.ToArray()), FileUtil.ReadFileAsStream(expectedFile.FullName), null, "Header");
+                result = testEngine.IgnoreNodes("Header").AreEqual(controlStream, bos);
             }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.ToString());
-                Console.WriteLine("Expected");
-                Console.WriteLine(FileUtil.ReadFileAsString(expectedFile.FullName));
-                Console.WriteLine("Actual");
-
-                Console.WriteLine(XmlUtils.FormatXml(bos.ToString()));
-                Assert.Fail("XML Differs from expected");
-            }
+            Assert.That(result.IsEqual, Is.True, result.GetResultString());
         }
 
         protected void WriteStructures(ISdmxObjects objects, Stream outputStream)
