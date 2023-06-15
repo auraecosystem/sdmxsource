@@ -39,7 +39,7 @@ pipeline {
         expression {return env.NUGET_REPO }
       }
       steps {
-        sh "./tools/create-nuget-config.sh ${env.NUGET_REPO}"
+        sh './tools/create-nuget-config.sh "$NUGET_REPO"'
       }
     }
     stage ('Increment version') {
@@ -50,17 +50,17 @@ pipeline {
       }
       steps {
        
-       script {
+        script {
           env.OLD_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
           sh "./tools/update-deps.sh '${params.version_inc}' "
           env.NEW_VERSION=sh(returnStdout: true, script: "./tools/get-version.sh '${params.version_inc}' '${params.pre_release}.${currentBuild.number}'").trim()
           sh './tools/update-versions.sh $NEW_VERSION'
           env.NEW_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
-          // withCredentials([usernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-          withCredentials([usernamePassword(credentialsId: 'citnet2', gitToolName: 'Default')]) {
-            sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
-          }
-       }
+        }
+        // withCredentials([usernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+        withCredentials([usernamePassword(credentialsId: 'citnet2', gitToolName: 'Default')]) {
+          sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
+        }
       }
     }
 
@@ -103,8 +103,8 @@ pipeline {
           dir('package') {
             script {
               env.VERSION_CUR=sh(returnStdout:true, script: 'tools/get-version.sh current').trim();
-              zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}", archive: true)
             }
+            zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", archive: true)
           }
         }
 
