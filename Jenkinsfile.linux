@@ -83,7 +83,7 @@ pipeline {
     }*/
     stage('Push nuget packages') {
       steps {
-        dotnetNuGetPush (noServiceEndpoint: true, root: build, source: env.NUGET_REPO)
+        dotnetNuGetPush (root: "*/bin/${params.build_config}/*.nupkg", noServiceEndpoint: true, source: env.NUGET_REPO)
       }
     }
     stage('build archive') {
