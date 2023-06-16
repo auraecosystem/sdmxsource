@@ -57,7 +57,7 @@ pipeline {
           env.NEW_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
         }
         // withCredentials([usernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
-        withCredentials([usernamePassword(credentialsId: 'citnet2', gitToolName: 'Default')]) {
+        withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
           sh './tools/tag_n_push.sh "$OLD_COMMIT" "$NEW_COMMIT" "$NEW_VERSION"'
         }
       }
