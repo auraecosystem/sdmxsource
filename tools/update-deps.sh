@@ -52,6 +52,7 @@ fi
 includePreRelease=$(isPreRelease "$props")
 highestVersion=$(getUpperVersionLimitParam $limitUpdate)
 
+export PATH="$PATH:$HOME/.dotnet/tools"
 if [[ ! -f /tmp/.dotnet-outdated-installed ]]; then
   if dotnet tool list -g | grep -q dotnet-outdated-tool; then 
     echo "OK outdated installed"
@@ -72,7 +73,7 @@ done
 # TODO fixme, NUGET REPO can be a url
 dotnet nuget disable source nuget
 ourpkg=" -inc estat.sri -inc estat.sdmx -inc org.sdmx -inc xobjects -inc middleware "
-dotnet outdated $includePreRelease $highestVersion $ourpkg -n -u
+dotnet-outdated $includePreRelease $highestVersion $ourpkg -n -u
 dotnet nuget enable source nuget
 
 if [[ -n $(git status -s -- Directory.Packages.props) ]]; then

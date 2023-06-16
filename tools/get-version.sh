@@ -41,6 +41,7 @@ else
   metadata=""
 fi
 
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 if [[ ! -f /tmp/.dotnet-minver-cli-installed ]]; then
   if dotnet tool list -g | grep -q minver-cli; then 
