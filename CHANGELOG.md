@@ -1,5 +1,20 @@
 # Changelog
 
+## sdmxsource.net v9.3.0-alpha (2023-06-16)
+
+### Details v9.3.0-alpha
+
+1. SDMX JSON 2.0 Structure support
+1. Test Client legacy CSV support
+
+### Tickets v9.3.0-alpha
+
+The following new features added:
+
+- SDMXRI-1785: SDMX REST 2.0.0 API  support SDMX 2.0.0 JSON structure format (SDMX3.0)
+- SDMXRI-1901: SdmxSource support SDMX 2.0.0 JSON structure format writer (.net) (SDMX3.0)
+- SDMXRI-1880: Test Client in MAWEB - Old CSV support (2022.0146–QTM3,PUBLIC_2023)
+
 ## sdmxsource.net v9.2.0-alpha (2023-05-19)
 
 ### Details v9.2.0-alpha
