@@ -48,6 +48,10 @@ pipeline {
         }
       }
       steps {
+         withCredentials([gitUsernamePassword(credentialsId: 'citnet_user_with_token', gitToolName: 'Default')]) {
+             sh 'git fetch'
+             sh 'git checkout $BRANCH_NAME'
+         }
        
         script {
           env.OLD_COMMIT=sh(returnStdout: true, script: 'git rev-parse --verify HEAD')
