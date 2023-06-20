@@ -115,7 +115,8 @@ pipeline {
         }
         dir('workdir') {
           dir('package') {
-            zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", archive: true)
+            zip(zipFile:"../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip")
+            archiveArtifacts(artifacts: "../sdmxsource.net_${env.VERSION_CUR}-${env.BUILD_DATE}.zip", onlyIfSuccessful: true)
           }
         }
       }
