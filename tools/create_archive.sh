@@ -10,6 +10,7 @@ git archive -o "$work/src.tar.gz" HEAD
 if [[ -f .gitmodules ]]; then
     git submodule foreach --quiet 'git archive --prefix=\$path/ --format=tar.gz -o \$toplevel/src.\$name.tar.gz HEAD'
     cat src.*.tar.gz >> "$work/src.tar.gz"
+    rm src.*.tar.gz
 fi
 
 # Usually we package only maws nsiws and sdmxsource.net
@@ -44,7 +45,7 @@ if [[ -z "$name" ]]; then
 fi
 mkdir -p "$package"/src/$name
 # The i is important
-tar -xivf src.tar.gz -C "$package"/src/$name/ 
+tar -xivf "$work/src.tar.gz" -C "$package"/src/$name/
 
 # requires npm
 mkdir -p $scratch/{input,output}
