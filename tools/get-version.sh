@@ -20,8 +20,8 @@ if [[ $# > 0 && "$1" != current* && "$1" != No*  ]]; then
   limitUpdate="-a $1"
 else
   limitUpdate=""
-  ver=$(sed -n -e 's#^\s*<VersionPrefix>\([0-9.]\+\)</VersionPrefix>\s*$#\1#p' Directory.Build.Props)
-  versionSuffix=$(sed -n -e 's#^\s*<VersionSuffix>\([^<]\+\)</VersionSuffix>\s*$#\1#p' Directory.Build.Props)
+  ver=$(sed -n -e 's#^\s*<VersionPrefix>\([0-9.]\+\)</VersionPrefix>\s*$#\1#p' Directory.Build.props)
+  versionSuffix=$(sed -n -e 's#^\s*<VersionSuffix>\([^<]\+\)</VersionSuffix>\s*$#\1#p' Directory.Build.props)
   if [[ -n "$versionSuffix" ]]; then
     echo -n "$ver-$versionSuffix"
   else
