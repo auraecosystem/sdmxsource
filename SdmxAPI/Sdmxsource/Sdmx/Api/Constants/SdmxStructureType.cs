@@ -689,6 +689,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private const string DefaultVersion = "1.0";
 
         /// <summary>
+        /// The Urn prefix for infomodel
+        /// </summary>
+        public static readonly string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
+
+        /// <summary>
         ///     The all instances.
         /// </summary>
         private static readonly IDictionary<SdmxStructureEnumType, SdmxStructureType> _instances =
@@ -1952,8 +1957,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return new List<SdmxStructureType>(_maintainableTypes);
             }
         }
-
-        public const string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
 
         /// <summary>
         ///     Gets the values.
