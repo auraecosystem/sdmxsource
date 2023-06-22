@@ -38,7 +38,8 @@ namespace SdmxCoreTests.Format.Ml.Writer.V3
     public class TestWritingCategorisationV3 : AbstractTestWritingCategorisation
     {
         public TestWritingCategorisationV3()
-            : base(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree), StaxStructureWriterEngineV3.GetInstance(true, null, null))
+            : base(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionThree), 
+                  StaxStructureWriterEngineV3.GetInstance(true, null, null, null, null, null, null))
         {
         }
     }

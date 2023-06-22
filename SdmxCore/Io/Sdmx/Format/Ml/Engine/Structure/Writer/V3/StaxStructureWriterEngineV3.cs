@@ -48,6 +48,10 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
     using System.IO;
     using Org.Sdmxsource.Util;
     using Io.Sdmx.Core.Sdmx.Api.Engine.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using System.Dynamic;
+    using System.Runtime.CompilerServices;
 
     public class StaxStructureWriterEngineV3 : AbstractStructureWriterEngine, IStructureWriterEngine, IFusionSingleton
     {
@@ -59,40 +63,66 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
         private ISchemaLocationManager schemaLocationManager;
         private IHeaderRetrievalManager headerRetrievalManager;
 
+        private IStaxMaintainableWriterEngine<ICodelistObject> codelistWriterEngine;
+        private IStaxMaintainableWriterEngine<IConceptSchemeObject> conceptSchemeWriterEngine;
+        private IStaxMaintainableWriterEngine<IDataflowObject> dataflowWriterEngine;
+        private IStaxMaintainableWriterEngine<IDataStructureObject> dsdWriterEngine;
+
         private readonly Namespace messageNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Message3).Namespace;
         private readonly Namespace structureNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Structure3).Namespace;
         private readonly Namespace commonNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Common3).Namespace;
         private readonly Namespace registryNs = SdmxNamespace.GetFromEnum(SdmxNamespaceEnumType.Registry3).Namespace;
 
-        protected bool PrettyPrint = false;
+        private bool prettyPrint = false;
 
         public static StaxStructureWriterEngineV3 GetInstance(bool prettyPrint, 
-            ISchemaLocationManager schemaLocationManager, IHeaderRetrievalManager headerRetrievalManager)
+            ISchemaLocationManager schemaLocationManager, IHeaderRetrievalManager headerRetrievalManager,
+            IStaxMaintainableWriterEngine<ICodelistObject> codelistWriterEngine,
+            IStaxMaintainableWriterEngine<IConceptSchemeObject> conceptSchemeWriterEngine,
+            IStaxMaintainableWriterEngine<IDataflowObject> dataflowWriterEngine,
+            IStaxMaintainableWriterEngine<IDataStructureObject> dsdWriterEngine)
         {
             if (!prettyPrint)
             {
-                return GetInstance(schemaLocationManager, headerRetrievalManager);
+                return GetInstance(schemaLocationManager, headerRetrievalManager,
+                    codelistWriterEngine, conceptSchemeWriterEngine, dataflowWriterEngine, dsdWriterEngine);
             }
             if (_prettyInstance == null)
             {
                 _prettyInstance = new StaxStructureWriterEngineV3();
-                _prettyInstance.PrettyPrint = true;
+                _prettyInstance.prettyPrint = true;
                 _prettyInstance.schemaLocationManager = schemaLocationManager;
                 _prettyInstance.headerRetrievalManager = headerRetrievalManager;
+
+                _prettyInstance.codelistWriterEngine = codelistWriterEngine;
+                _prettyInstance.conceptSchemeWriterEngine = conceptSchemeWriterEngine;
+                _prettyInstance.dataflowWriterEngine = dataflowWriterEngine;
+                _prettyInstance.dsdWriterEngine = dsdWriterEngine;
+
                 IFusionObjectStore.RegisterInstance(_prettyInstance);
             }
             return _prettyInstance;
         }
 
         public static StaxStructureWriterEngineV3 GetInstance(
-            ISchemaLocationManager schemaLocationManager, IHeaderRetrievalManager headerRetrievalManager)
+            ISchemaLocationManager schemaLocationManager, IHeaderRetrievalManager headerRetrievalManager,
+            IStaxMaintainableWriterEngine<ICodelistObject> codelistWriterEngine,
+            IStaxMaintainableWriterEngine<IConceptSchemeObject> conceptSchemeWriterEngine,
+            IStaxMaintainableWriterEngine<IDataflowObject> dataflowWriterEngine,
+            IStaxMaintainableWriterEngine<IDataStructureObject> dsdWriterEngine)
         {
             if (_instance == null)
             {
                 _instance = new StaxStructureWriterEngineV3();
-                _instance.PrettyPrint = false;
+                _instance.prettyPrint = false;
                 _instance.schemaLocationManager = schemaLocationManager;
                 _instance.headerRetrievalManager = headerRetrievalManager;
+
+                _instance.codelistWriterEngine = codelistWriterEngine;
+                _instance.conceptSchemeWriterEngine = conceptSchemeWriterEngine;
+                _instance.dataflowWriterEngine = dataflowWriterEngine;
+                _instance.dsdWriterEngine = dsdWriterEngine;
+
                 IFusionObjectStore.RegisterInstance(_instance);
             }
             return _instance;
@@ -265,15 +295,15 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
             WriteStructures(writer, "Categorisations", objects.Categorisations, StaxCategorisationWriterEngineV3.Instance, additionalLinks);
             //        //CategorySchemeMaps
             //        WriteStructures(writer, "CategorySchemes", objects, SDMX_STRUCTURE_TYPE.CATEGORY_SCHEME, additionalLinks);
-            WriteStructures(writer, "Codelists", standardCodelists, null, additionalLinks);
+            WriteStructures(writer, "Codelists", standardCodelists, codelistWriterEngine, additionalLinks);
             //        //ConceptSchemeMaps
-            WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, null, additionalLinks);
+            WriteStructures(writer, "ConceptSchemes", objects.ConceptSchemes, conceptSchemeWriterEngine, additionalLinks);
             //        WriteStructures(writer, "CustomTypeSchemes", objects, SDMX_STRUCTURE_TYPE.VTL_CUSTOM_TYPE_SCHEME, additionalLinks);
             //        WriteStructures(writer, "DataConstraints", objects, SDMX_STRUCTURE_TYPE.CONTENT_CONSTRAINT, additionalLinks);
             //        WriteStructures(writer, "DataConsumerSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_CONSUMER_SCHEME, additionalLinks);
-            WriteStructures(writer, "Dataflows", objects.Dataflows, null, additionalLinks);
+            WriteStructures(writer, "Dataflows", objects.Dataflows, dataflowWriterEngine, additionalLinks);
             //        WriteStructures(writer, "DataProviderSchemes", objects, SDMX_STRUCTURE_TYPE.DATA_PROVIDER_SCHEME, additionalLinks);
-            WriteStructures(writer, "DataStructures", objects.DataStructures, null, additionalLinks);
+            WriteStructures(writer, "DataStructures", objects.DataStructures, dsdWriterEngine, additionalLinks);
             //        WriteStructures(writer, "GeographicCodelists", geographicalCodelists, StaxGeographicCodelistWriterEngineV3.Instance, additionalLinks);
             //        WriteStructures(writer, "GeoGridCodelists", geoCodelists, StaxGeoCodelistWriterEngineV3.Instance, additionalLinks);  //TODO Other writers
             //        WriteStructures(writer, "Hierarchies", objects, SDMX_STRUCTURE_TYPE.HIERARCHY, additionalLinks);
@@ -309,12 +339,12 @@ namespace Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3
                 if (objects.HasRegistrations())
                 {
                     //TODO REGISTRATIONS
-                    writer = new StaxWriter(outputStream, GetSchemaLocation(), PrettyPrint, messageNs, registryNs, commonNs);
+                    writer = new StaxWriter(outputStream, GetSchemaLocation(), prettyPrint, messageNs, registryNs, commonNs);
                     WriteRegistrations(writer, objects, outputStream);
                 }
                 else
                 {
-                    writer = new StaxWriter(outputStream, GetSchemaLocation(), PrettyPrint, messageNs, structureNs, commonNs);
+                    writer = new StaxWriter(outputStream, GetSchemaLocation(), prettyPrint, messageNs, structureNs, commonNs);
                     WriteStructuresInternal(writer, objects, additionalLinks, outputStream);
                 }
             }
