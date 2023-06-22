@@ -166,6 +166,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Always returns true
+        /// </summary>
+        public override bool IsFixedVersion => true;
+
+        /// <summary>
         ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">

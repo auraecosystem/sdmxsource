@@ -689,6 +689,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private const string DefaultVersion = "1.0";
 
         /// <summary>
+        /// The Urn prefix for infomodel
+        /// </summary>
+        public static readonly string UrnInfomodelPrefix = "urn:sdmx:org.sdmx.infomodel.";
+
+        /// <summary>
         ///     The all instances.
         /// </summary>
         private static readonly IDictionary<SdmxStructureEnumType, SdmxStructureType> _instances =
@@ -1838,7 +1843,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._maintainableType = maintainableType;
             this._version2Class = version2Class;
             this._version2Package = version2Package;
-            this._version2UrnPrefix = "urn:sdmx:org.sdmx.infomodel." + version2Package + "." + version2Class + "=";
+            this._version2UrnPrefix = UrnInfomodelPrefix + version2Package + "." + version2Class + "=";
         }
 
         /// <summary>
@@ -1906,7 +1911,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._parentStructureEnumType = parentStructureType;
             this._isIdentifiable = true;
             this._fixedId = fixedId;
-            this._urnPrefix = "urn:sdmx:org.sdmx.infomodel." + urnPackage + "." + urnClass + "=";
+            this._urnPrefix = UrnInfomodelPrefix + urnPackage + "." + urnClass + "=";
         }
 
         /// <summary>
@@ -2330,6 +2335,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             {
                 if (currentType.UrnPrefix != null)
                 {
+                    // TODO use prefix.EndsWith ?
                     if (currentType.UrnPrefix.Equals(prefix, StringComparison.OrdinalIgnoreCase))
                     {
                         return currentType;
@@ -2341,6 +2347,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             {
                 if (currentType.V2UrnPrefix != null)
                 {
+                    // TODO use prefix.EndsWith ?
                     if (currentType.V2UrnPrefix.Equals(prefix, StringComparison.OrdinalIgnoreCase))
                     {
                         return currentType;

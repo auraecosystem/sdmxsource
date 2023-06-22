@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
     using System;
     using System.Collections.Generic;
+    using System.Text;
     using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -613,6 +614,83 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 return null;
             }
+        }
+
+        /// <inheritdoc/>
+        public string GetTargetUrn(bool includeWildcards)
+        {
+            string targetUrn = TargetUrn.AbsoluteUri;
+
+            if (targetUrn != null)
+            {
+                return targetUrn;
+            }
+            else if (includeWildcards)
+            {
+                StringBuilder sb = new StringBuilder();
+                bool isIdentifiable = false;
+
+                if (TargetReference == null || TargetReference == SdmxStructureEnumType.Any || TargetReference.UrnPrefix == null)
+                {
+                    sb.Append(SdmxStructureType.UrnInfomodelPrefix + "base.Any=");
+                }
+                else
+                {
+                    isIdentifiable = !TargetReference.IsMaintainable;
+                    sb.Append(TargetReference.UrnPrefix);
+                }
+
+                if (AgencyId == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(AgencyId);
+                }
+
+                sb.Append(":");
+
+                if (MaintainableId == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(MaintainableId);
+                }
+
+                sb.Append("(");
+
+                if (Version == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(Version);
+                }
+
+                sb.Append(")");
+
+                if (isIdentifiable)
+                {
+                    sb.Append(".");
+
+                    if (FullId == null)
+                    {
+                        sb.Append("*");
+                    }
+                    else
+                    {
+                        sb.Append(FullId);
+                    }
+                }
+
+                targetUrn = sb.ToString();
+            }
+
+            return targetUrn;
         }
 
         /// <summary>

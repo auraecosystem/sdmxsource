@@ -20,10 +20,23 @@
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
     <ProjectReference Include="..\SdmxCore\SdmxCore.csproj" />
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\TestUtils\TestUtils.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestCodeCategorisation.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Categorisation\TestCodeCategorisation.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Categorisation\TestDimensionCategorisation.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Categorisation\TestMaintainableCategorisation.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Engine\Structure\3.0.0\Categorisation\TestMultipleCategorisation.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="Resources\Engine\Structure\SdmxJsonV2\Categorisation\TestDimensionCategorisation.json">

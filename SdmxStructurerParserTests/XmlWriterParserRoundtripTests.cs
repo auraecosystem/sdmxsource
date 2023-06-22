@@ -43,6 +43,7 @@ namespace SdmxStructureParserTests.XmlRoundtripTests
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
+    using Sdmx.TestUtils.XmlRoundtripTests;
 
     [TestFixture]
     public class XmlWriterParserRoundtripTests

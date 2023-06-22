@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxMlConstants\SdmxMlConstants.csproj" />
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
     <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj" />
   </ItemGroup>

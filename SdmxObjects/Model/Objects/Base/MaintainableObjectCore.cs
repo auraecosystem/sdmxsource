@@ -620,6 +620,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Always returns false.
+        /// </summary>
+        public virtual bool IsFixedVersion => false;
+
+        /// <summary>
         ///     Gets the mutable instance.
         /// </summary>
         IMaintainableMutableObject IMaintainableObject.MutableInstance

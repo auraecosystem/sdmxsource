@@ -217,6 +217,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public abstract override TMaintMutable MutableInstance { get; }
 
         /// <summary>
+        /// Alwsays true
+        /// </summary>
+        public override bool IsFixedVersion => true;
+
+        /// <summary>
         ///     Gets the mutable instance.
         /// </summary>
         /// <value>

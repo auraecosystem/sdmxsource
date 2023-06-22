@@ -99,6 +99,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         Uri TargetUrn { get; }
 
         /// <summary>
+        /// Gets the target URN
+        /// </summary>
+        /// <param name="includeWildcards">if true, then any missing URN parts will be replaced with a *</param>
+        /// <returns></returns>
+        string GetTargetUrn(bool includeWildcards);
+
+        /// <summary>
         ///     Creates a copy of this @object
         /// </summary>
         /// <returns>
