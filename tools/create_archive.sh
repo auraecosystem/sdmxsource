@@ -9,8 +9,10 @@ mkdir "$work"
 git archive -o "$work/src.tar.gz" HEAD
 if [[ -f .gitmodules ]]; then
     git submodule foreach --quiet 'git archive --prefix=\$path/ --format=tar.gz -o \$toplevel/src.\$name.tar.gz HEAD'
-    cat src.*.tar.gz >> "$work/src.tar.gz"
-    rm src.*.tar.gz
+    if compgen -G 'src.*.tar.gz' > /dev/null; then 
+        cat src.*.tar.gz >> "$work/src.tar.gz"
+        rm src.*.tar.gz 
+    fi
 fi
 
 # Usually we package only maws nsiws and sdmxsource.net
