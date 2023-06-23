@@ -33,12 +33,12 @@ namespace SdmxCoreTests.Format.Ml.Writer
     using Io.Sdmx.Utils.Core.Xml;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Sdmx.Util.Xml;
-    using SdmxCoreTests.Format.Ml.Reader.Generic;
     using Org.Sdmxsource.XmlHelper;
     using Sdmx.TestUtils.XmlRoundtripTests;
     using System.IO;
     using System.Text;
     using System.Diagnostics;
+    using SdmxCoreTests.Format.Ml;
 
     public abstract class AbstractStaxWriterTest : AbstractReadWriteTests
     {

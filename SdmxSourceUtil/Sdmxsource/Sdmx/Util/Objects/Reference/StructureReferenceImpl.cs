@@ -1085,6 +1085,41 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             }
         }
 
+        /// <summary> 
+        /// Builds a Reference from a URN and verifies it corresponds to one of the selected types 
+        /// 
+        /// </summary>
+        /// <param name=" urn"> 
+        /// </param>
+        /// <param name=" expectedTypes"> optional, ensures it is referencing a structure which matches one of the expected type 
+        /// </param> 
+        public static IStructureReference BuildAndVerify(string urn, params SdmxStructureEnumType[] expectedTypes)
+        {
+            IStructureReference sRef = new StructureReferenceImpl(urn);
+            if (expectedTypes != null && expectedTypes.Length > 0)
+            {
+                bool isExpectedType = false;
+                StringBuilder sb = new StringBuilder();
+
+                string concat = "";
+                foreach (SdmxStructureEnumType expectedType in expectedTypes)
+                {
+                    if (sRef.TargetReference == expectedType || expectedType == SdmxStructureEnumType.Any)
+                    {
+                        isExpectedType = true;
+                        break;
+                    }
+                    sb.Append(concat + expectedType.GetType());
+                    concat = " or ";
+                }
+                if (!isExpectedType)
+                {
+                    throw new SdmxSemmanticException("URN '" + urn + "' is not referencing structure of expected type: " + sb.ToString());
+                }
+            }
+            return sRef;
+        }
+
         //// Maintainable Reference Parameters
 
         // Child Reference (If Applicable)

@@ -22,7 +22,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxCoreTests.Format.Ml.Reader.Generic
+namespace SdmxCoreTests.Format.Ml
 {
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using NUnit.Framework;
@@ -32,9 +32,9 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
     {
         private readonly string _baseLocation;
 
-        public AbstractReadWriteTests(SdmxStructureEnumType? structureType, SdmxSchema version)
+        protected AbstractReadWriteTests(SdmxStructureEnumType? structureType, SdmxSchema version)
         {
-            this._baseLocation = "Resources/Engine/Structure/" + version.ToString() + GetURNPostfix(structureType);
+            _baseLocation = "Resources/Engine/Structure/" + version.ToString() + GetURNPostfix(structureType);
         }
 
         protected static string GetURNPostfix(SdmxStructureEnumType? structureType)
@@ -66,7 +66,7 @@ namespace SdmxCoreTests.Format.Ml.Reader.Generic
         }
 
         [OneTimeSetUp]
-        public static void ClearState()
+        public void ClearState()
         {
             SingletonStore.ClearState();
             IFusionObjectStore.ClearState();
