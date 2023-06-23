@@ -29,6 +29,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using System.IO;
     using System.Text;
     using System.Xml;
+    using Io.Sdmx.Format.Ml.Api.Engine;
+    using Io.Sdmx.Format.Ml.Engine.Structure.Writer.V3;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -152,6 +154,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             {
                 throw new ArgumentNullException(nameof(sdmxObjects));
             }
+
+            var writerEngineV3 = StaxStructureWriterEngineV3.GetInstance(true, null, null,
+                new CodelistArtefactWriterEngine(_config),
+                new ConceptSchemeArtefactWriterEngine(_config),
+                new DataflowArtefactWriterEngine(_config),
+                new DsdArtefactWriterEngine(_config));
+            writerEngineV3.WriteStructures(sdmxObjects, null, _config.GetOutputStream());
+
+            /* We pass our engines to StaxStructureWriterEngineV3 so there is no need for the below
             // start the Structure document
             _writer.WriteStartDocument();
             if (ObjectUtil.ValidString(rootComment))
@@ -233,6 +244,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             _writer.WriteEndElement(); // END Structure
             _writer.WriteEndDocument();
             _writer.Flush();
+            */
         }
 
         private void Write<T>(T obj, ISdmxArtefactWriterEngine<T> writerEngine)
@@ -245,16 +257,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             writerEngine.Write(obj, _writer);
         }
 
-        private void Write<T>(string artefactTypePlural, ISet<T> maintainableObjects, ISdmxArtefactWriterEngine<T> writerEngine)
-            where T : IMaintainableObject
-        {
-            _writer.WriteStartElement(artefactTypePlural, SdmxConstants.StructureNs300);
-            foreach (T obj in maintainableObjects)
-            {
-                this.Write(obj, writerEngine);
-            }
-            _writer.WriteEndElement(); // END DataStructures
-        }
+        //private void Write<T>(string artefactTypePlural, ISet<T> maintainableObjects, ISdmxArtefactWriterEngine<T> writerEngine)
+        //    where T : IMaintainableObject
+        //{
+        //    _writer.WriteStartElement(artefactTypePlural, SdmxConstants.StructureNs300);
+        //    foreach (T obj in maintainableObjects)
+        //    {
+        //        this.Write(obj, writerEngine);
+        //    }
+        //    _writer.WriteEndElement(); // END DataStructures
+        //}
 
         public void Dispose()
         {

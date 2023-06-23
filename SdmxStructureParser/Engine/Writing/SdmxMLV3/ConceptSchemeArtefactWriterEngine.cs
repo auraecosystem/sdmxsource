@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// <summary>
     /// Writes a Concept Scheme in Sdmx xml v3.0 format.
     /// </summary>
-    public class ConceptSchemeArtefactWriterEngine : ItemSchemeWriter<IConceptObject, IConceptSchemeObject>
+    public class ConceptSchemeArtefactWriterEngine : StaxItemSchemeWriterEngineAdapter<IConceptObject, IConceptSchemeObject>
     {
         private readonly static string ROOT = "ConceptScheme";
 
