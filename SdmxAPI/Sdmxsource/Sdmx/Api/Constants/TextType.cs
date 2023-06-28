@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
 {
+    using System;
     #region Using directives
 
     using System.Collections.Generic;
@@ -551,6 +552,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Returns the TextType from a string. The match is insensitive.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        public static TextType ParseString(string value)
+        {
+            foreach (TextType ts in TextType.Values)
+            {
+                if (ts.ToString().Equals(value, StringComparison.OrdinalIgnoreCase) 
+                    || ts.Sdmx3.Equals(value, StringComparison.OrdinalIgnoreCase))
+                {
+                    return ts;
+                }
+            }
+
+            throw new ArgumentException("TextType.ParseString unknown value: " + value);
         }
     }
 }

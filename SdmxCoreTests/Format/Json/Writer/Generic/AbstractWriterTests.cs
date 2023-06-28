@@ -41,7 +41,7 @@ namespace SdmxCoreTests.Format.Json.Engine.Structure.Writer.Generic
         public AbstractWriterTests(SdmxStructureEnumType structureType, string format, IStructureWriterEngine writer)
             : base(structureType, format)
         {
-            this._writer = writer;
+            _writer = writer;
         }
 
         /// <summary> 
