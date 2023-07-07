@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21
 {
     using System;
-
+    using log4net;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Util;
@@ -34,6 +34,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public static class V21Helper
     {
+
+        private static readonly ILog log = LogManager.GetLogger(typeof(V21Helper));
         /// <summary>
         ///     The ref.
         /// </summary>
@@ -96,6 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             header.ID = "IDREF" + refNumber;
             refNumber++;
             header.Test = false;
+            log.Debug("Value for the datetime : " + DateTime.Now);
             header.Prepared = DateTime.Now;
             var sender = new SenderType();
             header.Sender = sender;
