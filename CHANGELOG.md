@@ -36,7 +36,6 @@ The following new features added:
 1. Merge specific changes from 8.16.0 
 1. More work on SDMX REST 2.0.0 Availability support
 
-
 ### Tickets v9.2.0-alpha
 
 The following new features added:
