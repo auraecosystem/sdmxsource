@@ -1,5 +1,19 @@
 # Changelog
 
+## sdmxsource.net v9.4.0-alpha (2023-07-13)
+
+### Details v9.4.0-alpha
+
+1. Support for Categorisation in SDMX-ML 3.0.0 format
+   1. It uses an approach ported from sdmx-core
+
+### Tickets v9.4.0-alpha
+
+The following new features added:
+
+- SDMXRI-2081: SdmxSource .NET Categorisation SDMX-ML 3.0.0 reader (Categorisation,SDMX-ML-Reader,SDMX3.0)
+- SDMXRI-2080: SdmxSource .NET Categorisation SDMX-ML 3.0.0 writer (Categorisation,SDMX-ML-Writer,SDMX3.0)
+
 ## sdmxsource.net v9.3.0-alpha (2023-06-16)
 
 ### Details v9.3.0-alpha
