@@ -70,6 +70,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         /// extending codelist, in case conflicting codes must be included.
         /// Introduced in SDMX 3.0.0
         /// </summary>
-        IList<ICodelistExtensionMutableObject> CodelistExtensions { get; }
+        IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions { get; }
     }
 }

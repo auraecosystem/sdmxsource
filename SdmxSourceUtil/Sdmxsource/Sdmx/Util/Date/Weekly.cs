@@ -284,27 +284,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return false;
         }
 
-        /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
-        /// </summary>
-        /// <param name="time">
-        ///     The <see cref="DateTime" /> object to convert
-        /// </param>
-        /// <returns>
-        ///     A string with the SDMX Time Period
-        /// </returns>
-        public string ToString(DateTime time)
-        {
-            var normTime = SetDateToStartOfTheWeek(time);
-            var weekOfYear = this._calendar.GetWeekOfYear(normTime, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-            int year = weekOfYear >= 52 && normTime.Month == 1 ? normTime.Year - 1 : normTime.Year;
-            IFormatProvider fmt = CultureInfo.InvariantCulture;
-            return string.Format(
-                fmt, 
-                SdmxDateTimeFormat,
-                new DateTime(year, 1, 1),
-                weekOfYear);
-        }
 
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
@@ -318,7 +297,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
-            var normTime = SetDateToStartOfTheWeek(time);
+            // TODO use ISOWeek but needs .NET Standard 2.1 or .NET 3.1 or later
+            var firstMonday = SetDateToStartOfNextWeek(time);
+            var normTime = SetDateToStartOfTheWeek(firstMonday);
             var weekOfYear = this._calendar.GetWeekOfYear(normTime.Date, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
             int year = GetWeekYear(weekOfYear, normTime);
             if (time.Offset == TimeSpan.Zero)
@@ -391,6 +372,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             return startDate;
+        }
+
+        /// <summary>
+        /// Sets the date to start of the the next week unless it is a monday.
+        /// </summary>
+        /// <param name="startDate">The start date.</param>
+        /// <returns>The first monday following this week </returns>
+        private DateTimeOffset SetDateToStartOfNextWeek(DateTimeOffset startDate)
+        {
+            DayOfWeek day = this._calendar.GetDayOfWeek(startDate.DateTime);
+            if (day == DayOfWeek.Monday)
+            {
+                return startDate;
+            }
+
+            if (day == DayOfWeek.Sunday) 
+            { 
+                return startDate.AddDays(1); 
+            }
+            
+            return startDate.AddDays(8 - (int)day);
         }
 
         /// <summary>

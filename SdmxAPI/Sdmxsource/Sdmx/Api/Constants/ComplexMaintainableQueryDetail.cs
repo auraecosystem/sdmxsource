@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexMaintainableQueryDetail.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -63,7 +63,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The complete stub
         /// </summary>
-        CompleteStub
+        CompleteStub,
+
+        /// <summary>
+        ///     The reference partial
+        /// </summary>
+        ReferencePartial
     }
 
     /// <summary>
@@ -89,6 +94,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                     ComplexMaintainableQueryDetailEnumType
                                     .CompleteStub, 
                                     new ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType.CompleteStub, "completestub")
+                                },
+                                {
+                                    ComplexMaintainableQueryDetailEnumType
+                                    .ReferencePartial,
+                                    new ComplexMaintainableQueryDetail(ComplexMaintainableQueryDetailEnumType.ReferencePartial, "referencepartial")
                                 }
                             };
 

@@ -24,6 +24,8 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
     using System;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///     The IdentifiableMutableObject interface.
@@ -44,5 +46,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         ///     Gets the urn.
         /// </summary>
         Uri Urn { get; }
+
+        /// <summary>
+        /// Gets or sets the Links
+        /// </summary>
+        IList<ILinkObject> Links { get; set;  }
+
+        /// <summary>
+        /// Add a non-null link
+        /// </summary>
+        /// <param name="link"></param>
+        /// <returns></returns>
+        IIdentifiableMutableObject AddLink(ILinkObject link);
     }
 }

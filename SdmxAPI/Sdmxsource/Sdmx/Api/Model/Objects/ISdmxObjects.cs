@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
     ///     contains the means to
     ///     retrieve a mutable instance of the same container (<c>getMutableObjects</c>)
     /// </summary>
-    public interface ISdmxObjects
+    public interface ISdmxObjects : IMetadataContainer
     {
         /// <summary>
         ///     Gets or sets the action for this container

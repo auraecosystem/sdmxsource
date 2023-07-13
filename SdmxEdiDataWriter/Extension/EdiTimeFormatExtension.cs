@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="EdiTimeFormatExtension.cs" company="EUROSTAT">
 //   Date Created : 2014-07-24
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -570,6 +570,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         {
             string yearQuater = dateString.Substring(4);
             string year = dateString.Substring(0, 4);
+            return DateUtil.FormatDate(string.Format(CultureInfo.InvariantCulture, "{0}-Q{1}", year, yearQuater), true);
+            /*
+            // Not sure why we had to do this. It was in the original version in SdmxSource
+            // The EDI parser code it seems to go back and forth between strings and DateTime
             int quarter = int.Parse(yearQuater, CultureInfo.InvariantCulture);
             switch (quarter)
             {
@@ -588,6 +592,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             }
 
             return EDIDateUtil.DateFormatDailyLongYear.Parse(year);
+            */
         }
 
         /// <summary>

@@ -901,6 +901,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <inheritdoc/>
+        public bool HasRestrictions()
+        {
+            return (Decimals != null ||
+                EndTime != null ||
+                EndValue != null ||
+                Interval != null ||
+                MaxLength != null ||
+                MaxValue != null ||
+                MinLength != null ||
+                MinValue != null ||
+                Pattern != null ||
+                StartTime != null ||
+                StartValue != null ||
+                TimeInterval != null) ||
+                Multilingual?.EnumType == TertiaryBoolEnumType.True;
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 

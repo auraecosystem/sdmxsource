@@ -92,7 +92,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         ///     A DateTime object
         /// </returns>
         public abstract DateTimeOffset ToDateTimeOffSet(string sdmxPeriod, bool start);
-        
+
+        /// <summary>
+        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        ///     The <see cref="DateTime" /> object to convert
+        /// </param>
+        /// <returns>
+        ///     A string with the SDMX Time Period
+        /// </returns>
+        public string ToString(DateTime time)
+        {
+            if (time.Kind == DateTimeKind.Local)
+            {
+                return this.ToString(new DateTimeOffset(time));
+            }
+
+            return this.ToString(new DateTimeOffset(time, TimeSpan.Zero));
+        }
+
         /// <summary>
         ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
         /// </summary>
@@ -160,6 +179,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
 
             throw new SdmxNotImplementedException("Periodicity is not a Time Range, the duration must match the time formats duration");
+        }
+
+        /// <summary>
+        /// Ensure the <paramref name="time"/> falls at the start of the (next) year
+        /// </summary>
+        /// <param name="time"></param>
+        /// <returns></returns>
+        protected DateTimeOffset EnsureIncludesWholeYear(DateTimeOffset time)
+        {
+            if (time.DayOfYear > 1)
+            {
+                time = new DateTimeOffset(time.Year + 1, 1, 1, 0, 0, 0, 0, Calendar, time.Offset);
+            }
+
+            return time;
+        }
+
+        /// <summary>
+        /// Enusre that <paramref name="time"/> begings at the (next <paramref name="month"/>) month
+        /// </summary>
+        /// <param name="time"></param>
+        /// <param name="month"></param>
+        /// <returns></returns>
+        protected static DateTimeOffset EnsureBeginingOfMonth(DateTimeOffset time, int month)
+        {
+            if (time.Day > 1)
+            {
+                time = time.AddMonths(month);
+            }
+
+            return time;
         }
     }
 }

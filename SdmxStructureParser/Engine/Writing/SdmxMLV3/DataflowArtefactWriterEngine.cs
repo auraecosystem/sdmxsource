@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// <summary>
     /// Writes a <see cref="IDataflowObject"/> in Sdmx xml v3.0 format.
     /// </summary>
-    public class DataflowArtefactWriterEngine : MaintainableWriter<IDataflowObject>
+    public class DataflowArtefactWriterEngine : StaxMaintainableWriterEngineAdapter<IDataflowObject>
     {
         private readonly static string ROOT = "Dataflow";
 

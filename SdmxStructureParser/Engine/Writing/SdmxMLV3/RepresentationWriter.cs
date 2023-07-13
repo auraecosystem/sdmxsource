@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
                     case SdmxStructureEnumType.Measure:
                     //primary measure only for backward compatibility
                     case SdmxStructureEnumType.PrimaryMeasure:
-                        if (representation.MinOccurs != 1) 
+                        if (representation.MinOccurs != null && representation.MinOccurs != 1) 
                         {
                             writer.WriteAttributeString("minOccurs", representation.MinOccurs.ToString());
                         }

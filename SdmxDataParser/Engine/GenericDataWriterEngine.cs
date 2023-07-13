@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -183,7 +184,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxSchema schema)
             : base(writer, schema)
         {
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsThree)
+            {
+                throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
+            }
+            if (this.IsHigherThanTwoPoinZero)
             {
                 this._conceptAttribute = AttributeNameTable.id;
                 this._writeObservationMethod = this.WriteObservation21;
@@ -210,7 +215,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         public GenericDataWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsThree)
+            {
+                throw new SdmxException("Generic data writer is not used for SDMX schema 3.0.0.");
+            }
+            if (this.IsHigherThanTwoPoinZero)
             {
                 this._conceptAttribute = AttributeNameTable.id;
                 this._writeObservationMethod = this.WriteObservation21;
@@ -306,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             params IAnnotation[] annotations)
         {
             base.StartDataset(dataflow, dsd, header, annotations);
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsHigherThanTwoPoinZero)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
@@ -359,7 +368,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._totalGroupsWritten++;
             this._startedGroup = true;
 
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsHigherThanTwoPoinZero)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, annotations);
             }
@@ -396,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 // <generic:Series>
                 this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Series);
                 this._totalSeriesWritten++;
-                if (this.IsHigherThanTwoPointOne)
+                if (this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, annotations);
                 }
@@ -477,7 +486,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "Can not write observation, as no observation concept id was given, and this is writing a flat dataset. Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
             }
 
-            string obsConcept = this.IsHigherThanTwoPointOne
+            string obsConcept = this.IsHigherThanTwoPoinZero
                                     ? this._dimensionAtObservation
                                     : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
@@ -522,7 +531,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
 
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsHigherThanTwoPoinZero)
             {
                 var mergedSeriesObsAnnotations = new List<IAnnotation>();
                 if (this._seriesAnnotations != null && this.IsFlat)
@@ -605,7 +614,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.EndObservation();
                     this.EndSeries();
                     this.EndDataSet();
-                    if (this.IsHigherThanTwoPointOne)
+                    if (this.IsHigherThanTwoPoinZero)
                     {
                         this.WriteFooter(this.FooterMessage);
                     }
@@ -629,7 +638,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected override void EndDataSet()
         {
-            if (!this.IsHigherThanTwoPointOne)
+            if (!this.IsHigherThanTwoPoinZero)
             {
                 this.WriteAnnotations(ElementNameTable.Annotations, this._datasetAnnotations);
                 this._datasetAnnotations = null;
@@ -709,7 +718,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this._startedGroup)
             {
-                if (!this.IsHigherThanTwoPointOne)
+                if (!this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._groupAnnotations);
                     this._groupAnnotations = null;
@@ -741,7 +750,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this._startedObservation)
             {
-                if (!this.IsHigherThanTwoPointOne)
+                if (!this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._obsAnnotations);
                     this._obsAnnotations = null;
@@ -764,7 +773,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             if (this._startedSeries)
             {
-                if (!this.IsHigherThanTwoPointOne)
+                if (!this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteAnnotations(ElementNameTable.Annotations, this._seriesAnnotations);
                     this._seriesAnnotations = null;

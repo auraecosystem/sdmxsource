@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Parsing.SdmxMLV3
         {
             Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>> consumerMap = 
                 new Dictionary<string, XmlParsingConsumer<IAttributeMutableObject>>();
-            consumerMap.Put("Measure", (b, r) => b.MeasureRelationship.Add(ParseValue(r)));
+            consumerMap.Put("Measure", (b, r) => b.MeasureRelationships.Add(ParseValue(r)));
             return consumerMap;
         }
 

@@ -47,6 +47,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     All text types.
         /// </value>
         IList<ITextTypeWrapper> AllTextTypes { get; }
+        
+        /// <summary>
+        /// Optional not null list of links to other objects
+        /// </summary>
+        IList<ILinkObject> Links { get; }
 
         /// <summary>
         ///     Gets a IStructureReference that is a representation of this IIdentifiableObject as a reference.  The

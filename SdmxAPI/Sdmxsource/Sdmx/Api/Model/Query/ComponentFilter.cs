@@ -69,14 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         public readonly List<string> Values = new List<string>();
 
         /// <summary>
-        /// There can be components that accept multiple values.
+        /// There can be components that accept array values.
         /// </summary>
-        public readonly List<List<string>> MultipleValues = new List<List<string>>();
+        public readonly List<List<string>> ArrayValues = new List<List<string>>();
 
         /// <summary>
-        /// Indicates whether the filter has multiple values.
+        /// Indicates whether the filter has array values.
         /// </summary>
-        public bool HasMultipleValues => MultipleValues.Any();
+        public bool HasArrayValues => ArrayValues.Any();
 
         private readonly Lazy<List<ComponentFilter>> _componentFilters = new Lazy<List<ComponentFilter>>();
         /// <summary>

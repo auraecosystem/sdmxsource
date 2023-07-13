@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
     /// <summary>
     /// Writes a <see cref="IDataStructureObject"/> in Sdmx xml v3.0 format.
     /// </summary>
-    public class DsdArtefactWriterEngine : MaintainableWriter<IDataStructureObject>
+    public class DsdArtefactWriterEngine : StaxMaintainableWriterEngineAdapter<IDataStructureObject>
     {
         private readonly static string ROOT = "DataStructure";
         private readonly ComponentWriter _componentWriter;
@@ -178,10 +178,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
             // Attribute Relationship
             WriteAttributeRelationship(attribute, writer);
             // MeasureRelationship
-            if (ObjectUtil.ValidCollection(attribute.MeasureRelationship))
+            if (ObjectUtil.ValidCollection(attribute.MeasureRelationships))
             {
                 writer.WriteStartElement("MeasureRelationship", SdmxConstants.StructureNs300);
-                foreach (string measure in attribute.MeasureRelationship)
+                foreach (string measure in attribute.MeasureRelationships)
                 {
                     writer.WriteStartElement("Measure", SdmxConstants.StructureNs300);
                     writer.WriteString(measure);

@@ -24,7 +24,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
-
+    using System.Collections.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -85,6 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
 
             this._urn = objTarget.Urn;
+            Links = objTarget.Links;
         }
 
         /// <summary>
@@ -133,6 +134,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 this._urn = value;
             }
+        }
+
+        /// <inheritdoc/>
+        public IList<ILinkObject> Links { get; set; }
+
+        /// <inheritdoc/>
+        public IIdentifiableMutableObject AddLink(ILinkObject link)
+        {
+            if (Links == null)
+            {
+                Links = new List<ILinkObject>();
+            }
+            Links.Add(link);
+            return this;
         }
 
         /// <summary>

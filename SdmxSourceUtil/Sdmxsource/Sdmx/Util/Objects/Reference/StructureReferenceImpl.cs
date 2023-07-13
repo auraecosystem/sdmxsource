@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
     using System;
     using System.Collections.Generic;
+    using System.Text;
     using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -615,6 +616,83 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             }
         }
 
+        /// <inheritdoc/>
+        public string GetTargetUrn(bool includeWildcards)
+        {
+            string targetUrn = TargetUrn.AbsoluteUri;
+
+            if (targetUrn != null)
+            {
+                return targetUrn;
+            }
+            else if (includeWildcards)
+            {
+                StringBuilder sb = new StringBuilder();
+                bool isIdentifiable = false;
+
+                if (TargetReference == null || TargetReference == SdmxStructureEnumType.Any || TargetReference.UrnPrefix == null)
+                {
+                    sb.Append(SdmxStructureType.UrnInfomodelPrefix + "base.Any=");
+                }
+                else
+                {
+                    isIdentifiable = !TargetReference.IsMaintainable;
+                    sb.Append(TargetReference.UrnPrefix);
+                }
+
+                if (AgencyId == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(AgencyId);
+                }
+
+                sb.Append(":");
+
+                if (MaintainableId == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(MaintainableId);
+                }
+
+                sb.Append("(");
+
+                if (Version == null)
+                {
+                    sb.Append("*");
+                }
+                else
+                {
+                    sb.Append(Version);
+                }
+
+                sb.Append(")");
+
+                if (isIdentifiable)
+                {
+                    sb.Append(".");
+
+                    if (FullId == null)
+                    {
+                        sb.Append("*");
+                    }
+                    else
+                    {
+                        sb.Append(FullId);
+                    }
+                }
+
+                targetUrn = sb.ToString();
+            }
+
+            return targetUrn;
+        }
+
         /// <summary>
         ///     Gets or sets the version.
         /// </summary>
@@ -1005,6 +1083,41 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 this._structureEnumType = targetStructureEnum;
             }
+        }
+
+        /// <summary> 
+        /// Builds a Reference from a URN and verifies it corresponds to one of the selected types 
+        /// 
+        /// </summary>
+        /// <param name=" urn"> 
+        /// </param>
+        /// <param name=" expectedTypes"> optional, ensures it is referencing a structure which matches one of the expected type 
+        /// </param> 
+        public static IStructureReference BuildAndVerify(string urn, params SdmxStructureEnumType[] expectedTypes)
+        {
+            IStructureReference sRef = new StructureReferenceImpl(urn);
+            if (expectedTypes != null && expectedTypes.Length > 0)
+            {
+                bool isExpectedType = false;
+                StringBuilder sb = new StringBuilder();
+
+                string concat = "";
+                foreach (SdmxStructureEnumType expectedType in expectedTypes)
+                {
+                    if (sRef.TargetReference == expectedType || expectedType == SdmxStructureEnumType.Any)
+                    {
+                        isExpectedType = true;
+                        break;
+                    }
+                    sb.Append(concat + expectedType.GetType());
+                    concat = " or ";
+                }
+                if (!isExpectedType)
+                {
+                    throw new SdmxSemmanticException("URN '" + urn + "' is not referencing structure of expected type: " + sb.ToString());
+                }
+            }
+            return sRef;
         }
 
         //// Maintainable Reference Parameters

@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     ///     The Component interface.
     /// </summary>
-    public interface IComponent : IIdentifiableObject
+    public interface IComponent : IIdentifiableObject, IRepresentedObject, IUsage
     {
         /// <summary>
         ///     Gets the concept reference, this method will not return null as concept reference is mandatory
@@ -41,17 +41,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ICrossReference ConceptRef { get; }
 
         /// <summary>
-        ///     Gets the representation for this component, returns null if there is no representation
+        /// Gets a value indicating if this component is mandatory
         /// </summary>
-        /// <value> </value>
-        IRepresentation Representation { get; }
-
-        /// <summary>
-        ///     Gets a value indicating whether the identifier component has coded representation
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
-        bool HasCodedRepresentation();
+        bool Mandatory { get; }
     }
 }

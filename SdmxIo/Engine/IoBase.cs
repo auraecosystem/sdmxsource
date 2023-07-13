@@ -76,9 +76,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        ///     Gets a value indicating whether the <see cref="TargetSchema" /> is SDMX v2.1
+        ///     Gets a value indicating whether the <see cref="TargetSchema" /> is SDMX v2.1 or Higher
         /// </summary>
-        protected bool IsHigherThanTwoPointOne
+        protected bool IsHigherThanTwoPoinZero
         {
             get
             {

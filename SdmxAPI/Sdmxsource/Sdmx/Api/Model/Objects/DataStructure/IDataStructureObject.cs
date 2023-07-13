@@ -145,6 +145,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<IMeasure> Measures { get; }
 
         /// <summary>
+        /// Gets a specific <see cref="IMeasure"/> with the specified <paramref name="id"/>
+        /// </summary>
+        /// <param name="id">The measure id</param>
+        /// <returns>The <see cref="IMeasure"/> with the given <paramref name="id"/>; else <c>null</c></returns>
+        IMeasure GetMeasure(string id);
+
+        /// <summary>
         /// A data structure definition may be related to a metadata structure definition in order to use its
 	    /// metadata attributes as part of the data.Note that the referenced metadata set cannot contain nested
 	    /// metadata attributes, as these are not supported in the data. By default all metadata attributes can be

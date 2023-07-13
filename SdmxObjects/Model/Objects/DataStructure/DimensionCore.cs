@@ -704,7 +704,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 else if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
                 {
                     IRepresentationMutableObject rep = new RepresentationMutableCore();
-                    rep.TextFormat = new TextFormatMutableCore();
+                    TextFormatMutableCore textFormatMutable = new TextFormatMutableCore();
+                    textFormatMutable.TextType = Api.Constants.TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+                    rep.TextFormat = textFormatMutable;
                     this.LocalRepresentation = new RepresentationCore(rep, this);
                 }
                 else if (this.LocalRepresentation.TextFormat.TextType != null)

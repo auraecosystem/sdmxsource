@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "id": "IREF781602",
+    "test": false,
+    "schema": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+    "prepared": "2022-01-12T09:02:41Z",
+    "contentLanguages": [
+      "en"
+    ],
+    "sender": {
+      "id": "FusionRegistry"
+    }
+  },
+  "data": {
+    "categorySchemes": [
+      {
+        "id": "FLAT_CS",
+        "name": "TEST",
+        "names": {
+          "en": "TEST"
+        },
+        "version": "1.0.1",
+        "agencyID": "ECB",
+        "isExternalReference": false,
+        "isPartial": false,
+        "categories": [
+          {
+            "id": "INTEREST_RATES",
+            "name": "INTEREST_RATES-name",
+            "names": {
+              "en": "INTEREST_RATES-name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ECB:FLAT_CS(1.0.1).INTEREST_RATES",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "category"
+              }
+            ]
+          },
+          {
+            "id": "EXCHANGE_RATES",
+            "name": "EXCHANGE_RATES-name",
+            "names": {
+              "en": "EXCHANGE_RATES-name"
+            },
+            "links": [
+              {
+                "rel": "self",
+                "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ECB:FLAT_CS(1.0.1).EXCHANGE_RATES",
+                "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+                "type": "category"
+              }
+            ]
+          }
+        ],
+        "links": [
+          {
+            "rel": "self",
+            "urn": "urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ECB:FLAT_CS(1.0.1)",
+            "uri": "https://raw.githubusercontent.com/sdmx-twg/sdmx-json/develop/structure-message/tools/schemas/2.0.0/sdmx-json-structure-schema.json",
+            "type": "categoryscheme"
+          }
+        ]
+      }
+    ]
+  }
+}

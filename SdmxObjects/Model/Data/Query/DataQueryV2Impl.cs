@@ -31,17 +31,21 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    
+    using Org.Sdmxsource.Util.Extensions;
+
     /// <summary>
     /// The data query implementation for SDMX REST 2.0
     /// </summary>
     public class DataQueryV2Impl : DataQueryImpl, IDataQueryV2
     {
+
         /// <summary>
         /// Initializes a new instance of the class <see cref="DataQueryV2Impl"/>.
         /// See base constructor
@@ -65,9 +69,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public IRestDataQueryV2 DataQuery { get; }
 
         /// <inheritdoc />
+        public IList<ComponentFilter> ComponentFilters => this.DataQuery.ComponentFilters;
+
+        /// <inheritdoc />
         public IDataQueryIterator StartIterator()
         {
             return new DataQueryIteratorCore(SetStructureReferences, this.DataQuery);
+        }
+
+        /// <summary>
+        /// Any dimension value omitted at the end of the Key is assumed as equivalent to a wildcard
+        /// </summary>
+        /// <param name="dimsFound"></param>
+        protected override void HandleQueryDimensionNotFound(int dimsFound)
+        {
         }
     }
 }

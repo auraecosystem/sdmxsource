@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
 {
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -32,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <summary>
     ///     The ComponentMutableObject interface.
     /// </summary>
-    public interface IComponentMutableObject : IIdentifiableMutableObject
+    public interface IComponentMutableObject : IIdentifiableMutableObject, IUsageMutableObject
     {
         /// <summary>
         ///     Gets or sets the concept ref.
@@ -49,5 +50,46 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// </summary>
         /// <param name="conceptRef">The structure reference.</param>
         void AddConceptRole(IStructureReference conceptRef);
+
+        /// <summary>
+        /// proxy on IRepresentationMutableObject
+        /// </summary>
+        IComponentMutableObject SetRepresentationMinOccurs(int? num);
+        /// <summary>
+        /// proxy on IRepresentationMutableObject
+        /// </summary>
+        IComponentMutableObject SetRepresentationMaxOccurs(int? num);
+
+        /// <summary>
+        /// bypass the IsetRepresentationMutableObject (creates it if null)
+        /// <param name="textFormat">.</param>
+        /// </summary>
+        void SetTextFormat(ITextFormatMutableObject textFormat);
+
+        /// <summary>
+        /// bypass the IsetRepresentationMutableObject (creates it if null)
+        /// <param name="representationRef">.</param>
+        /// </summary>
+        void SetEnumeration(IStructureReference representationRef);
+
+        /// <summary>
+        /// bypass the IsetRepresentationMutableObject (creates it if null)
+        /// <param name="tt">.</param>
+        /// </summary>
+        ITextFormatMutableObject SetTextType(TextType tt);
+
+        /// <summary>
+        /// The assignmentStatus attribute indicates whether a
+        /// value must be provided for the attribute when sending documentation along with the data.
+        /// @return
+        /// </summary>
+        bool Mandatory { get; }
+
+        /// <summary>
+        /// Set a value indicating the mandatory value
+        /// </summary>
+        /// <param name="assignmentStatus">True for Mandatory , False for Optional</param>
+        /// <returns></returns>
+        IComponentMutableObject SetMandatory(bool assignmentStatus);
     }
 }

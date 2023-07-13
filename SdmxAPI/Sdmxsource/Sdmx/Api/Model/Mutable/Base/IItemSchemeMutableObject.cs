@@ -68,5 +68,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <param name="id">The unique identifier.</param>
         /// <returns>true if the item was successfully removed, false otherwise</returns>
         bool RemoveItem(string id);
+
+        /// <summary>
+        /// Gets the item with the given id, returns null if there is no item with the <paramref name="id"/> provided
+        /// </summary>
+        /// <param name="id">The code id</param>
+        /// <returns>The item with the given <paramref name="id"/>; else <c>null</c> </returns>
+        T GetItemById(string id);
     }
 }

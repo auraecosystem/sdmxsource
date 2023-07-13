@@ -83,6 +83,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private ISet<string> _datasetAttributes = new HashSet<string>(StringComparer.Ordinal);
 
+        private IList<IKeyValue> _complexDatasetAttributes = new List<IKeyValue>();
+
         //// CONCEPTS
 
         /// <summary>
@@ -125,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _primary measure concept.
         /// </summary>
-        private List<string> _measures;
+        private List<string> _measures = new List<string>();
 
         /// <summary>
         ///     The _rolled up attributes.
@@ -219,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         returnList.Add(new KeyValueImpl(attributeValue, datasetAttribute.Id));
                     }
                 }
-
+                returnList.AddRange(_complexDatasetAttributes);
                 return returnList;
             }
         }
@@ -267,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                             if (ElementNameTable.Series.Is(nodeName))
                             {
-                                StaxUtil.JumpToNode(this.RunAheadParser, ElementNameTable.Series.FastToString(), null);
+                                //StaxUtil.JumpToNode(this.RunAheadParser, ElementNameTable.Series.FastToString(), null);
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Series;
                                 return true;
                             }
@@ -279,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 return true;
                             }
 
-                            if (this.IsTwoPointOne && ElementNameTable.Group.Is(nodeName))
+                            if ((this.IsTwoPointOne || this.IsThreePointZero) && ElementNameTable.Group.Is(nodeName))
                             {
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Group;
                                 this.GroupId = this.Parser.GetAttribute("type", XmlConstants.XmlSchemaNS);
@@ -296,6 +298,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         return true;
                                     }
 
+                                    continue;
+                                }
+                                else if ((ElementNameTable.Comp.Is(nodeName) || ElementNameTable.Value.Is(nodeName)) &&
+                                    (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset 
+                                    || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
+                                {
                                     continue;
                                 }
 
@@ -398,6 +406,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 this.ProcessAttributes(this._groupAttributeConcepts.GetOrDefault(this.GroupId), attributes);
+                TryReadingComplexGroupInformation(attributes);
             }
             catch (SdmxSemmanticException e)
             {
@@ -743,7 +752,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             // Clear values
             this._keyValues.Clear();
             this._attributeValues.Clear();
-            var complexAttributes = new List<Tuple<string, List<IComplexNodeValue>>>();
+            var complexAttributes = new List<IKeyValue>();
             if (this.IsTimeSeries)
             {
                 if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series)
@@ -767,7 +776,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             if (ElementNameTable.Comp.Is(localName))
                             {
                                 var complexNodeValues = ProcessComplexComponent();
-                                _complexAttributeValues.Add(new KeyValueImpl(complexNodeValues.Item1,complexNodeValues.Item2));
+                                complexAttributes.Add(new KeyValueImpl(complexNodeValues.Item1,complexNodeValues.Item2));
                                 StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.Comp.FastToString());
                             }
                         }
@@ -780,7 +789,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                     }
                 }
-                attributes.AddAll(_complexAttributeValues);
+                attributes.AddAll(complexAttributes);
                 this.CurrentKeyValue = this.CreateKeyable(key, attributes, timeFormat);
             }
             else
@@ -865,7 +874,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 return null;
             }
 
-            if (this.IsTwoPointOne)
+            if (this.IsTwoPointOne || this.IsThreePointZero)
             {
                 return component.Id;
             }
@@ -931,6 +940,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                 this._attributesOnDatasetNode.Add(this.GetComponentId(this.Parser.LocalName), this.Parser.Value);
             }
+
+            TryReadingComplexDatasetInformation();
         }
 
         /// <summary>
@@ -1042,8 +1053,53 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-                
- 
+        private void TryReadingComplexDatasetInformation()
+        {
+            while (this.RunAheadParser.Read())
+            {
+                var nodeType = this.RunAheadParser.NodeType;
+                string localName = this.RunAheadParser.LocalName;
+                if (nodeType == XmlNodeType.Element)
+                {
+                    if (ElementNameTable.Comp.Is(localName))
+                    {
+                        var complexValue = ProcessComplexComponent();
+                        _complexDatasetAttributes.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
+                    }
+
+                    else if (ElementNameTable.Group.Is(localName) ||
+                             ElementNameTable.Series.Is(localName) ||
+                             ElementNameTable.Obs.Is(localName))
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+
+        private void TryReadingComplexGroupInformation(IList<IKeyValue> attributes)
+        {
+            while (this.RunAheadParser.Read())
+            {
+                var nodeType = this.RunAheadParser.NodeType;
+                string localName = this.RunAheadParser.LocalName;
+                if (nodeType == XmlNodeType.Element)
+                {
+                    if (ElementNameTable.Comp.Is(localName))
+                    {
+                        var complexValue = ProcessComplexComponent();
+                        attributes.Add(new KeyValueImpl(complexValue.Item1, complexValue.Item2));
+                    }
+                }
+                else if (nodeType == XmlNodeType.EndElement)
+                {
+                    if (ElementNameTable.Group.Is(localName))
+                    {
+                        break;
+                    }
+                }
+            }
+        }
 
         private Tuple<string, List<IComplexNodeValue>> TryProcessComplexObsValue()
         {

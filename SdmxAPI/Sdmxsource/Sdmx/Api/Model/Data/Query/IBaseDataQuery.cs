@@ -63,6 +63,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ///     Defaults to DSD
         /// </summary>
         Attributes Attributes { get; set; }
+
+        /// <summary>
+        ///     Gets the specific attribute ids requested (if any)
+        /// </summary>
+        IList<string> SpecificAttributes { get; }
         
         /// <summary>
         ///     Gets the measures of the query.
@@ -70,6 +75,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ///     Defaults to ALL
         /// </summary>
         Measures Measures { get; set; }
+
+        /// <summary>
+        ///     Gets the specific measures ids requested (if any)
+        /// </summary>
+        IList<string> SpecificMeasures { get; }
 
         /// <summary>
         ///     Gets the metadata structure.

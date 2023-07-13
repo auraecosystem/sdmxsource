@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Util.Extensions
         /// <param name="dict">The dictionary</param>
         /// <param name="key">the key</param>
         /// <param name="value">The value</param>
-        public static void Put<T,V>(this Dictionary<T,V> dict, T key, V value)
+        public static void Put<T,V>(this IDictionary<T,V> dict, T key, V value)
         {
             if (dict.ContainsKey(key))
             {
@@ -240,6 +240,21 @@ namespace Org.Sdmxsource.Util.Extensions
             else
             {
                 dict.Add(key, value);
+            }
+        }
+
+        /// <summary>
+        /// Adds or updates all items in a dictionary.
+        /// </summary>
+        /// <typeparam name="T">The key type</typeparam>
+        /// <typeparam name="V">The value type</typeparam>
+        /// <param name="dict">The dictionary to update</param>
+        /// <param name="other">The dictionary to copy</param>
+        public static void PutAll<T,V>(this IDictionary<T, V> dict, IDictionary<T, V> other)
+        {
+            foreach (var key in other.Keys)
+            {
+                dict.Put(key, other[key]);
             }
         }
     }

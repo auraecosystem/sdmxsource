@@ -28,6 +28,7 @@
     <ProjectReference Include="..\SdmxStructureMutableParser\SdmxStructureMutableParser.csproj" />
     <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj" />
     <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj" />
+    <ProjectReference Include="..\TestUtils\TestUtils.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="StructureReferences\CodelistsForHierarchical.xml">

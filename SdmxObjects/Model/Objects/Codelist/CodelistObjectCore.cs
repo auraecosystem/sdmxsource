@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// The codelist extensions field.
         /// Introduced in SDMX 3.0.0 schema
         /// </summary>
-        private readonly List<ICodelistExtension> _codelistExtensions = new List<ICodelistExtension>();
+        private readonly List<ICodelistInheritanceRule> _codelistExtensions = new List<ICodelistInheritanceRule>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 if (codelist.CodelistExtensions != null)
                 {
                     this._codelistExtensions.AddRange(codelist.CodelistExtensions
-                        .Select(e => new CodelistExtensionCore(e, this)));
+                        .Select(e => new CodelistInheritanceRuleCore(e, this)));
                 }
             }
             catch (SdmxSemmanticException ex)
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistExtension> CodelistExtensions => new ReadOnlyCollection<ICodelistExtension>(this._codelistExtensions);
+        public IList<ICodelistInheritanceRule> CodelistExtensions => new ReadOnlyCollection<ICodelistInheritanceRule>(this._codelistExtensions);
 
         /// <summary>
         ///     The deep equals.

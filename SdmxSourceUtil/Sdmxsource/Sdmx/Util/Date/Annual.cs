@@ -70,6 +70,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
+        /// Ensure we work with InvariantCulture
+        /// </summary>
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="Annual" /> class.
         /// </summary>
         public Annual()
@@ -246,30 +250,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         ///     A string with the SDMX Time Period
         /// </returns>
-        public string ToString(DateTime time)
-        {
-            IFormatProvider fmt = CultureInfo.InvariantCulture;
-            return time.ToString(SdmxDateTimeFormat, fmt);
-        }
-
-        /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
-        /// </summary>
-        /// <param name="time">
-        ///     The <see cref="DateTime" /> object to convert
-        /// </param>
-        /// <returns>
-        ///     A string with the SDMX Time Period
-        /// </returns>
         public override string ToString(DateTimeOffset time)
         {
             IFormatProvider fmt = CultureInfo.InvariantCulture;
-            if (time.Offset == TimeSpan.Zero)
-            {
-                return time.ToString(SdmxDateTimeFormat, fmt);
-            }
-
-            return time.ToString(SdmxDateTimeFormatWithOffSet, fmt);
+            time = EnsureIncludesWholeYear(time);
+            string format = time.Offset == TimeSpan.Zero ? SdmxDateTimeFormat : SdmxDateTimeFormatWithOffSet;
+            return time.ToString(format, fmt);
         }
     }
 }

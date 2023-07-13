@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(agencyScheme)
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
             this._endDate = agencyScheme.EndDate;
             this._startDate = agencyScheme.StartDate;
             this._version = agencyScheme.Version;
@@ -139,11 +139,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (agencyScheme.IsFinal != null)
             {
                 this._isFinal = agencyScheme.IsFinal;
-            }
-
-            if (agencyScheme.IsExternalReference != null)
-            {
-                this._isExternalReference = agencyScheme.IsExternalReference;
             }
 
             this.ValidateMaintainableAttributes();
@@ -339,13 +334,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._agencyId = agencyId4;
             if (startDate1 != null)
             {
-                var norm = DateUtil.FormatDate(startDate1);
+                var norm = DateUtil.FormatDate(startDate1, true);
                 this._startDate = new SdmxDateCore(norm, TimeFormatEnumType.DateTime);
             }
 
             if (endDate0 != null)
             {
-                var norm = DateUtil.FormatDate(endDate0);
+                var norm = DateUtil.FormatDate(endDate0, false);
                 this._endDate = new SdmxDateCore(norm, TimeFormatEnumType.DateTime);
             }
 
@@ -623,6 +618,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return this._version;
             }
         }
+
+        /// <summary>
+        /// Always returns false.
+        /// </summary>
+        public virtual bool IsFixedVersion => false;
 
         /// <summary>
         ///     Gets the mutable instance.

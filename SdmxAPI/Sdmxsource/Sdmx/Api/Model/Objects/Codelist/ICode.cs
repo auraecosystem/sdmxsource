@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
     /// <summary>
     ///     Represents an SDMX Code
     /// </summary>
-    public interface ICode : IItemObject
+    public interface ICode : IHierarchicalItemObject<ICode>
     {
         /// <summary>
         ///     Gets the Id of the parent Code

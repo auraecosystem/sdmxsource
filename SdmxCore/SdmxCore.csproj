@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageId>Estat.SdmxSource.SdmxCore</PackageId>
+    <AssemblyName>Estat.SdmxSource.SdmxCore</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Io\Sdmx\Utils\Json\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj" />
+    <ProjectReference Include="..\SdmxMlConstants\SdmxMlConstants.csproj" />
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj" />
+    <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj" />
+  </ItemGroup>
+
+</Project>

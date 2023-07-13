@@ -37,6 +37,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
     public class MaintainableSortByIdentifiers<T> : IComparer<T>
         where T : IMaintainableObject
     {
+        private static readonly MaintainableSortByIdentifiers<T> _instance = new MaintainableSortByIdentifiers<T>();
+
+        /// <summary>
+        /// Gets an instance of this class
+        /// </summary>
+        public static MaintainableSortByIdentifiers<T> Instance => _instance;
+
         /// <summary>
         ///     Compares two objects and returns a value indicating whether one is less than, equal to, or greater than the other.
         /// </summary>

@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util.Attributes;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes XML files.
@@ -331,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
                 var artefactForHeader = GetHeaderStructure(dataflow, dataStructure, _datasetHeader);
-                if(IsHigherThanTwoPointOne && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
+                if(IsHigherThanTwoPoinZero && artefactForHeader.StructureType.EnumType == SdmxStructureEnumType.Dataflow)
                 {
                     headerWriter.WriteHeader(this._header, this._dimensionAtObservation, _datasetHeader?.DataStructureReference, dataflow);
                 }
@@ -380,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.Namespaces.UseEstatUrn = true;
             }
 
-            if (this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne && this.Namespaces.UseEstatUrn)
+            if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwo && this.Namespaces.UseEstatUrn)
             {
                 this._namespace = string.Format(
                     CultureInfo.InvariantCulture, 
@@ -391,7 +392,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this._keyFamilyBean.Version, 
                     GetDataFormat(this.DataFormatType));
             }
-            else if(this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            else if(IsHigherThanTwoPoinZero)
             {
                 // TODO explict measure possibly in a different implementation ?
                 this._namespace = string.Format(
@@ -399,8 +400,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "{0}:ObsLevelDim:{1}", 
                     this._keyFamilyBean.Urn, 
                     this.DimensionAtObservation);
-
-                if (this._datasetHeader!= null && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
+                if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+                    && this._datasetHeader!= null 
+                    && this._datasetHeader.DataStructureReference.IsExplicitMeasures)
                 {
                     this._namespace += ":explicit";
                 }
@@ -467,7 +469,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsHigherThanTwoPoinZero)
             {
                 return componentId;
             }
@@ -493,7 +495,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return null;
             }
 
-            if (this.IsHigherThanTwoPointOne)
+            if (this.IsHigherThanTwoPoinZero)
             {
                 return component.Id;
             }
@@ -513,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected virtual string GetDimensionAtObservation()
         {
             string dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
-            if (this._datasetHeader != null && this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne
+            if (this._datasetHeader != null && IsHigherThanTwoPoinZero
                 && (this._datasetHeader.DataStructureReference != null
                     && !string.IsNullOrWhiteSpace(this._datasetHeader.DataStructureReference.DimensionAtObservation)))
             {
@@ -619,6 +621,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         this.WriteAttributeString(AttributeNameTable.structureRef, structureRef);
                         break;
                 }
+            }
+            else if (this.TargetSchema.EnumType == SdmxSchemaEnumType.VersionThree)
+            {
+                string structureRef = GetRef(GetHeaderStructure(dataflow, this.KeyFamily, header));
+                this.WriteAttributeString(
+                    this.Namespaces.StructureSpecific30,
+                    AttributeNameTable.dataScope,
+                    "DataStructure");
+                this.WriteAttributeString(
+                    this.Namespaces.Xsi,
+                    AttributeNameTable.type,
+                    this.Namespaces.DataSetStructureSpecific.Prefix + ":DataSetType");
+                this.WriteAttributeString(
+                    this.Namespaces.StructureSpecific30,
+                    AttributeNameTable.structureRef,
+                    structureRef);
+
             }
         }
 

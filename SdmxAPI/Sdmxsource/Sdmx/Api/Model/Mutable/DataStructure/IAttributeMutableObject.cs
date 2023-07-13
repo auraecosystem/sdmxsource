@@ -56,12 +56,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 	    /// Introduced in SDMX 3.0.0
 	    /// Returns the list of measure id's ; else an empty set
         /// </summary>
-        ISet<string> MeasureRelationship { get; }
+        ISet<string> MeasureRelationships { get; }
 
         /// <summary>
-        ///     Adds a concept Role to the existing list of concept roles
+        /// Add a measure relationship to this attribute
         /// </summary>
-        /// <param name="structureReference">The structure reference.</param>
-        void AddConceptRole(IStructureReference structureReference);
+        /// <param name="measure">The measure id</param>
+        void AddMeasureRelationship(string measure);
+
+        /// <summary>
+        /// Add a Dimension reference
+        /// </summary>
+        /// <param name="dimensionRef">the dimension id</param>
+        /// <returns>This instance</returns>
+        IAttributeMutableObject AddDimensionReferences(string dimensionRef);
     }
 }

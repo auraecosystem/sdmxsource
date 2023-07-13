@@ -25,8 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
-    using System.Reflection;
-    using System.Security;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -34,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Reflect;
@@ -59,9 +59,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private ISet<ICrossReference> _crossReferences;
 
         /// <summary>
+        ///     All the cross references
+        /// </summary>
+        private IList<ICrossReference> _allCrossReferences;
+
+        /// <summary>
         ///     The structure type.
         /// </summary>
         private SdmxStructureType _structureType;
+        private IReadOnlyList<string> _supportedLanguages;
+
+        /// <summary>
+        /// Needed for SupportedLanguages
+        /// </summary>
+        private readonly object _synchronisationLock = new object();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxObjectCore" /> class.
@@ -154,7 +165,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
 
                 var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this, this.GetType().GetProperty("CrossReferences"));
+                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this,
+                    this.GetType().GetProperty("CrossReferences"),
+                    this.GetType().GetProperty("AllCrossReferences"));
                 returnSet.Remove(null);
                 if (this.StructureType.IsMaintainable)
                 {
@@ -173,6 +186,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 this._crossReferences = returnSet;
                 return returnSet;
+            }
+        }
+
+        /// <summary>
+        /// Gets all the cross references.
+        /// </summary>
+        public virtual IList<ICrossReference> AllCrossReferences
+        {
+            get
+            {
+                if (this._allCrossReferences != null)
+                {
+                    return new List<ICrossReference>(this._allCrossReferences);
+                }
+
+                var reflectCrossReference = new ReflectUtil<ICrossReference>();
+                IList<ICrossReference> returnList = reflectCrossReference.GetCompositeObjects(this, 
+                    this.GetType().GetProperty("CrossReferences"),
+                    this.GetType().GetProperty("AllCrossReferences")).ToList();
+                returnList.Remove(null);
+                if (this.StructureType.IsMaintainable)
+                {
+                    ISet<ISdmxObject> compositSet = this.Composites;
+
+                    foreach (ISdmxObject currentComposite in compositSet)
+                    {
+                        returnList.AddAll(currentComposite.AllCrossReferences);
+                    }
+                }
+
+                this._allCrossReferences = returnList;
+                return returnList;
             }
         }
 
@@ -240,6 +285,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///    Get the composites
+        /// </summary>
+        /// <typeparam name="T">
+        ///     Generic type parameter.
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="ISet{T}" /> .
+        /// </returns>
+        public virtual ISet<T> GetComposites<T>()
+        {
+            var type = typeof(T);
+            return GetComposites<T>(type);
+        }
+
+        /// <summary>
         ///     The get composites.
         /// </summary>
         /// <param name="type">
@@ -260,14 +320,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             ISet<T> returnSet = new HashSet<T>();
-            if (this._parent != null)
+            foreach (ISdmxObject currentComposite in this.Composites)
             {
-                foreach (ISdmxObject currentComposite in this.Composites)
+                if (type.IsInstanceOfType(currentComposite))
                 {
-                    if (type.IsInstanceOfType(currentComposite))
-                    {
-                        returnSet.Add((T)currentComposite);
-                    }
+                    returnSet.Add((T)currentComposite);
                 }
             }
 
@@ -322,7 +379,56 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+        /// <summary>
+        /// Compare collections
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="bean">To be used when diff report</param>
+        /// <param name="c1"></param>
+        /// <param name="c2"></param>
+        /// <param name="property">To be used when diff report</param>
+        /// <returns></returns>
+        // TODO does this need to be public ?
+        public static bool EquivalentCollection<T>(ISdmxObject bean, ICollection<T> c1, ICollection<T> c2, string property)
+        {
+            bool equivalent = true;
+            if (ObjectUtil.ValidCollection(c1) && !ObjectUtil.ValidCollection(c2))
+            {
+                equivalent = false;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in c1) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                }*/
+            }
+            else if (!ObjectUtil.ValidCollection(c1) && ObjectUtil.ValidCollection(c2))
+            {
+                equivalent = false;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in c2) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                }*/
+            }
+            else
+            {
+                // this assumes that T impl implements IEquivelant
+                var source = new HashSet<T>(c1);
+                var target = new HashSet<T>(c2);
+                source.ExceptWith(target);
+                target.ExceptWith(c1);
+                equivalent = source.Count == 0 && target.Count == 0;
+                /*if(diffReport != null) {
+                    foreach(Object currentSource in source) {
+                        diffReport.AddDiff(bean, property, currentSource, null);
+                    }
+                    foreach(Object currentTarget in target) {
+                        diffReport.AddDiff(bean, property, null, currentTarget);
+                    }
+                }*/
+            }
+            return equivalent;
+        }
         /// <summary>
         ///     The equivalent.
         /// </summary>
@@ -356,10 +462,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return true;
             }
 
-            for (int i = 0; i < list2.Count; i++)
+            // ignore order
+            var sortedList1 = list1.OrderBy(item => item.ToString()).ToList();
+            var sortedList2 = list2.OrderBy(item => item.ToString()).ToList();
+            for (int i = 0; i < sortedList2.Count; i++)
             {
-                ISdmxObject thisCurrentObj = list2[i];
-                ISdmxObject thatCurrentObj = list1[i];
+                ISdmxObject thisCurrentObj = sortedList2[i];
+                ISdmxObject thatCurrentObj = sortedList1[i];
 
                 if (!thisCurrentObj.DeepEquals(thatCurrentObj, includeFinalProperties))
                 {
@@ -485,5 +594,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <returns>The composites</returns>
         protected abstract ISet<ISdmxObject> GetCompositesInternal();
+
+        /// <inheritdoc/>
+        public IReadOnlyList<string> GetSupportedLanguages()
+        {
+            if (this._supportedLanguages != null)
+            {
+                return _supportedLanguages;
+            }
+            lock(_synchronisationLock)
+            {
+                if (_supportedLanguages == null)
+                {
+                    SortedSet<string> supportedLanguages = new SortedSet<string>(StringComparer.Ordinal);
+                    supportedLanguages.UnionWith(GetComposites<ITextTypeWrapper>().Select(t => t.Locale));
+                    _supportedLanguages = supportedLanguages.ToArray();
+                }
+            }
+
+            return _supportedLanguages;
+        }
     }
 }

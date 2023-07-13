@@ -362,7 +362,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <returns></returns>
         protected virtual SdmxStructureType ParseReference(string referenceValue)
         {
-            if (string.IsNullOrWhiteSpace(referenceValue))
+            if (string.IsNullOrWhiteSpace(referenceValue)  ||
+                referenceValue.Equals("none", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }

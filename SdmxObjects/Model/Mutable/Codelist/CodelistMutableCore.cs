@@ -43,8 +43,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     public class CodelistMutableCore : ItemSchemeMutableCore<ICodeMutableObject, ICode, ICodelistObject>, 
                                        ICodelistMutableObject
     {
-        private readonly List<ICodelistExtensionMutableObject> _codelistExtensions 
-            = new List<ICodelistExtensionMutableObject>();
+        private readonly List<ICodelistInheritanceRuleMutableObject> _codelistExtensions 
+            = new List<ICodelistInheritanceRuleMutableObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CodelistMutableCore" /> class.
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             if (codelist.CodelistExtensions != null)
             {
                 this._codelistExtensions.AddRange(codelist.CodelistExtensions
-                    .Select(e => new CodelistExtensionMutableCore(e)));
+                    .Select(e => new CodelistInheritanceRuleMutableCore(e)));
             }
         }
 
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <inheritdoc/>
-        public IList<ICodelistExtensionMutableObject> CodelistExtensions => this._codelistExtensions;
+        public IList<ICodelistInheritanceRuleMutableObject> CodelistExtensions => this._codelistExtensions;
 
         /// <summary>
         ///     Creates an item and adds it to the scheme

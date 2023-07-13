@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ComplexIdentifiableReferenceCore.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -49,6 +49,92 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         private readonly IComplexTextReference _id;
 
         /// <summary>
+        ///     The cascade selection.
+        /// </summary>
+        private readonly CascadeSelection _cascadeSelection;
+
+        ///<summary>
+        ///     Build from a REST 1.x or 2.0.0 call
+        /// </summary>
+        /// <param name="itemPath">The path of an item, separated by dot</param>
+        /// <param name="itemType">the type of the item e.g. code, value, category</param>
+        /// <returns></returns>
+        public static IComplexIdentifiableReferenceObject CreateForRest(string itemPath, SdmxStructureType itemType)
+        {
+            return new ComplexIdentifiableReferenceCore(itemPath, itemType);
+        }
+
+        ///<summary>
+        ///     Build from Content Constraint or Codelist extension
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="cascadeSelection"></param>
+        /// <param name="itemType"></param>
+        /// <returns></returns>
+        public static IComplexIdentifiableReferenceObject CreateForConstraintOrCodelistExtension(IComplexTextReference value, CascadeSelection cascadeSelection, SdmxStructureType itemType)
+        {
+            return new ComplexIdentifiableReferenceCore(value, cascadeSelection, itemType);
+        }
+
+        ///<summary>
+        ///     Build from SOAP 2.1 Item Scheme based Structure query
+        /// </summary>
+        /// <param name="id">The id criteria</param>
+        /// <param name="structureType">the item structure type</param>
+        /// <param name="annotationRef">the annotation criteria</param>
+        /// <param name="nameRef">the name criteria</param>
+        /// <param name="descriptionRef">the description criteria</param>
+        /// <param name="childReference">the child references</param>
+        /// <returns>a <see cref="IComplexIdentifiableReferenceObject"/> using the SOAP 2.1 info.</returns>
+        public static IComplexIdentifiableReferenceObject CreateForSoap21(
+                IComplexTextReference id,
+                SdmxStructureType structureType,
+                IComplexAnnotationReference annotationRef,
+                IComplexTextReference nameRef,
+                IComplexTextReference descriptionRef,
+                IComplexIdentifiableReferenceObject childReference)
+        {
+            return new ComplexIdentifiableReferenceCore(id, structureType, annotationRef, nameRef, descriptionRef, childReference);
+        }
+
+        ///<summary>
+        ///     Build from a REST 1.x or 2.0.0 call
+        /// </summary>
+        /// <param name="itemPath">The path of an item, separated by dot</param>
+        /// <param name="itemType"></param>
+        private ComplexIdentifiableReferenceCore(string itemPath, SdmxStructureType itemType)
+            : base(itemType, null, null, null)
+        {
+            if (itemPath == null)
+            {
+                throw new ArgumentNullException(nameof(itemPath));
+            }
+            string[] split = itemPath.Split(new char[] { '.' }, 2);
+            _id = new ComplexTextReferenceCore(null, TextSearch.GetFromEnum(TextSearchEnumType.Equal), split[0]);
+            if (split.Length > 1)
+            {
+                _childReference = new ComplexIdentifiableReferenceCore(split[1], itemType);
+            }
+            _cascadeSelection = CascadeSelection.False;
+        }
+
+        ///<summary>Build from Content Constraint or Codelist extension</summary>
+        ///
+        /// @param value
+        /// @param cascadeSelection
+
+        private ComplexIdentifiableReferenceCore(IComplexTextReference value, CascadeSelection cascadeSelection, SdmxStructureType itemType)
+            : base(itemType, null, null, null)
+        {
+            if (value == null)
+            {
+                throw new ArgumentNullException("value");
+            }
+            this._id = value;
+            this._cascadeSelection = cascadeSelection;
+        }
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="ComplexIdentifiableReferenceCore" /> class.
         /// </summary>
         /// <param name="id">
@@ -80,6 +166,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             this._id = id;
             this._childReference = childReference;
+            // in SDMX SOAP 2.1 this is controlled at higher level
+            this._cascadeSelection = CascadeSelection.False;
         }
 
         /// <summary>
@@ -101,6 +189,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             get
             {
                 return this._id;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the cascade selection.
+        /// </summary>
+        public virtual CascadeSelection CascadeSelection
+        {
+            get
+            {
+                return this._cascadeSelection;
             }
         }
     }

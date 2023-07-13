@@ -102,6 +102,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._isIsDefiningActualDataPresent = true;
         }
 
+
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ContentConstraintObjectCore" /> class.
+        /// </summary>
+        /// <param name="agencyScheme">
+        ///     The sdmxObject.
+        /// </param>
+        /// <param name="actualLocation">
+        ///     The actual location.
+        /// </param>
+        /// <param name="isServiceUrl">
+        ///     The is service url.
+        /// </param>
+        /// <param name="isDefiningActualData"></param>
+        private ContentConstraintObjectCore(IContentConstraintObject agencyScheme, Uri actualLocation, bool isServiceUrl, bool isDefiningActualData)
+            : base(agencyScheme, actualLocation, isServiceUrl)
+        {
+            this._isIsDefiningActualDataPresent = isDefiningActualData;
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -372,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override IContentConstraintObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new ContentConstraintObjectCore(this, actualLocation, isServiceUrl);
+            return new ContentConstraintObjectCore(this, actualLocation, isServiceUrl, this._isIsDefiningActualDataPresent);
         }
 
         /// <summary>
@@ -402,12 +423,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             foreach (CubeRegionType cubeRegionType in cubeRegionsTypes)
             {
-                bool isExcluded = false;
                 bool negate = false;
-                if (cubeRegionType.include)
-                {
-                    isExcluded = !cubeRegionType.include;
-                }
+                bool isExcluded = !cubeRegionType.include;
 
                 var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
                 if (attributeValueSetTypes != null)

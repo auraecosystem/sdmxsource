@@ -151,5 +151,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         /// <value> </value>
         string TimeInterval { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether this TextFormat enforces restrictions
+        /// </summary>
+        /// <returns><c>true</c> if this <see cref="ITextFormat"/> has restrictions; otherwise <c>false</c></returns>
+        bool HasRestrictions();
     }
 }

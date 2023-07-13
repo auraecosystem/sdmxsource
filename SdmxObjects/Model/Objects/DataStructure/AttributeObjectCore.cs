@@ -84,11 +84,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private readonly List<string> _measureRelationships = new List<string>();
 
         /// <summary>
-        /// The usage type
-        /// </summary>
-        private UsageType? _usage;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="AttributeObjectCore" /> class.
         /// </summary>
         /// <param name="attribute">
@@ -113,7 +108,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             try
             {
                 this._attachmentLevel = attribute.AttachmentLevel;
-                this._usage = attribute.Usage;
                 this._attachmentGroup = attribute.AttachmentGroup;
                 if (attribute.DimensionReferences != null)
                 {
@@ -129,9 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
 
                 this._primaryMeasureReference = attribute.PrimaryMeasureReference;
-                if (attribute.MeasureRelationship != null)
+                if (attribute.MeasureRelationships != null)
                 {
-                    this._measureRelationships.AddRange(attribute.MeasureRelationship);
+                    this._measureRelationships.AddRange(attribute.MeasureRelationships);
                 }
                 this.ValidateAttributeAttributes();
             }
@@ -453,7 +447,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                if (this._usage == UsageType.Mandatory)
+                if (this.Usage == UsageType.Mandatory)
                 {
                     return "Mandatory";
                 }
@@ -528,17 +522,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///     Gets a value indicating whether mandatory.
-        /// </summary>
-        public bool Mandatory
-        {
-            get
-            {
-                return Usage == UsageType.Mandatory;
-            }
-        }
-
-        /// <summary>
         ///     Gets the primary measure reference.
         /// </summary>
         public string PrimaryMeasureReference
@@ -561,44 +544,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <inheritdoc/>
-        public int MinOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return 1;
-                }
-
-                return Representation.MinOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public IOccurenceObject MaxOccurs
-        {
-            get
-            {
-                if (Representation == null)
-                {
-                    return new FiniteOccurenceObjectCore(1);
-                }
-
-                return Representation.MaxOccurs;
-            }
-        }
-
-        /// <inheritdoc/>
-        public IList<string> MeasureRelationship => new ReadOnlyCollection<string>(this._measureRelationships);
-
-        /// <inheritdoc/>
-        public UsageType? Usage
-        {
-            get
-            {
-                return this._usage;
-            }
-        }
+        public IList<string> MeasureRelationships => new ReadOnlyCollection<string>(this._measureRelationships);
 
         /// <summary>
         ///     The deep equals.
@@ -625,17 +571,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._usage, that.Usage))
-                {
-                    return false;
-                }
-
                 if (!ObjectUtil.Equivalent(this._attachmentGroup, that.AttachmentGroup))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this._dimensionReferences, that.DimensionReferences))
+                if (!ObjectUtil.EquivalentCollection(this._dimensionReferences, that.DimensionReferences, true))
                 {
                     return false;
                 }
@@ -650,10 +591,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
+                if (!ObjectUtil.EquivalentCollection(this.MeasureRelationships, that.MeasureRelationships, true))
+                {
+                    // Not checking attribute attachment level as it turns out is not relevant
+                    if (this._measureRelationships.Count == 0)
+                    {
+                        var thisAllMeasures = GetAllMeasures(this);
+                        if (!ObjectUtil.EquivalentCollection(thisAllMeasures, that.MeasureRelationships, true))
+                        {
+                            return false;
+                        }
+                    }
+                    else if (that.MeasureRelationships.Count == 0)
+                    {
+                        var thatAllMeasures = GetAllMeasures(this);
+                        if (!ObjectUtil.EquivalentCollection(thatAllMeasures, this._measureRelationships, true))
+                        {
+                            return false;
+                        }
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+
                 return this.DeepEqualsComponent(that, includeFinalProperties);
             }
 
             return false;
+        }
+
+        private IList<string> GetAllMeasures(IAttributeObject attribute)
+        {
+
+            var parent = (IDataStructureObject)attribute.MaintainableParent;
+            return parent.Measures.Select(m => m.Id).ToArray();
         }
 
         /// <summary>

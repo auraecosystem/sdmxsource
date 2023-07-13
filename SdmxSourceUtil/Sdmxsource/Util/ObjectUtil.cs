@@ -150,6 +150,29 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
+        /// Checks if two collections are equivalent, in size and items.
+        /// Equivalence in order is optional. 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="c1">The first collection</param>
+        /// <param name="c2">The second collection</param>
+        /// <param name="ignoreOrder">Whether to ignore the order of items during test for equivalence</param>
+        /// <returns></returns>
+        public static bool EquivalentCollection<T>(ICollection<T> c1, ICollection<T> c2, bool ignoreOrder)
+        {
+            if (!ignoreOrder)
+            {
+                return EquivalentCollection(c1, c2);
+            }
+            if (!ContainsAll(c1, c2))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
         ///     Returns true if:
         ///     <ul>
         ///         <li>Both Strings are null</li>

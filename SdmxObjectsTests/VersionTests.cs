@@ -12,8 +12,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
 using Org.Sdmxsource.Sdmx.SdmxObjects.TestUtils;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.Util.Extension;
@@ -155,6 +157,121 @@ namespace SdmxObjectsTests
 
             Assert.AreEqual(dataflowReference.GetMatch(dsd.ImmutableInstance)!=null,isMatch);
         }
+
+        [TestCaseSource(nameof(VerionsRequestTestSource))]
+        public void TestVersionRequest(string version, DummyVersionRequest expectedRequest)
+        {
+            var testRequest = new VersionRequestCore(version);
+            
+            Assert.AreEqual(expectedRequest.SpecifiesVersion, testRequest.SpecifiesVersion);
+            Assert.AreEqual(expectedRequest.VersionQueryType, testRequest.VersionQueryType);
+            Assert.AreEqual(expectedRequest.Extension, testRequest.Extension);
+            Assert.AreEqual(expectedRequest.Major, testRequest.Major);
+            Assert.AreEqual(expectedRequest.Minor, testRequest.Minor);
+            Assert.AreEqual(expectedRequest.Patch, testRequest.Patch);
+            Assert.AreEqual(expectedRequest.WildCard?.WildcardType, testRequest.WildCard?.WildcardType);
+            Assert.AreEqual(expectedRequest.WildCard?.WildcardPosition, testRequest.WildCard?.WildcardPosition);
+        }
+
+        /// <summary>
+        /// A dummy class to hold control data for tests.
+        /// </summary>
+        public class DummyVersionRequest : IVersionRequest
+        {
+            public bool SpecifiesVersion { get; set; }
+
+            public VersionQueryTypeEnum VersionQueryType { get; set; }
+
+            public string Extension { get; set; }
+
+            public int? Major { get; set; }
+
+            public int? Minor { get; set; }
+
+            public int? Patch { get; set; }
+
+            public IVersionWildcard WildCard { get; set; }
+
+            public int? VersionPart(VersionPosition position)
+            {
+                throw new NotImplementedException();
+            }
+        }
+
+        // These are test cases that test the VersionRequestCore.
+        // In the documentation it is written:
+        // 1. MAJOR, MINOR or PATCH version parts in SDMX 3.0 artefact references CAN be wildcarded using "+" as extension.
+        // 2. For references to non-dependent artefacts, MAJOR, MINOR or PATCH version parts in SDMX 3.0 artefact references
+        // CAN alternatively be wildcarded using "*" as replacement: * means all available versions.
+        // So we have different rules according to whether the the version request targets dependent or non-dependent artefacts.
+        // Maybe we should include that distinction in the VersionRequestCore.
+        private static object[] VerionsRequestTestSource()
+        {
+            return new object[]
+            {
+                new object[]{"2.4.0",
+                    new DummyVersionRequest()
+                    {
+                        Major = 2, Minor = 4, Patch = 0,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.All,
+                        Extension = null,
+                        WildCard = null
+                    }
+                },
+                new object[]{"*", // this fails
+                    new DummyVersionRequest()
+                    {
+                        Major = null, Minor = null, Patch = null,
+                        SpecifiesVersion = false,
+                        VersionQueryType = VersionQueryTypeEnum.All,
+                        Extension = null,
+                        WildCard = null
+                    }
+                },
+                new object[]{"2.4.*-draft-ext",
+                    new DummyVersionRequest()
+                    {
+                        Major = 2, Minor = 4, Patch = null,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.All,
+                        Extension = "draft-ext",
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.All, VersionPosition.Patch)
+                    }
+                },
+                new object[]{"+~", // this should not be accepted
+                    new DummyVersionRequest()
+                    {
+                        Major = null, Minor = null, Patch = null,
+                        SpecifiesVersion = false,
+                        VersionQueryType = VersionQueryTypeEnum.Latest,
+                        Extension = null,
+                        WildCard = null
+                    }
+                },
+                new object[]{"+.4.1-ext", // is that valid?
+                    new DummyVersionRequest()
+                    {
+                        Major = null, Minor = 4, Patch = 1,
+                        SpecifiesVersion = false,
+                        VersionQueryType = VersionQueryTypeEnum.LatestStable,
+                        Extension = "ext",
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.LatestStable, VersionPosition.Major)
+                    }
+                },
+                new object[]{"2.4+.1-ext",
+                    new DummyVersionRequest()
+                    {
+                        Major = 2, Minor = 4, Patch = 1,
+                        SpecifiesVersion = true,
+                        VersionQueryType = VersionQueryTypeEnum.LatestStable,
+                        Extension = "ext",
+                        WildCard = new VersionWildcardCore(VersionQueryTypeEnum.LatestStable, VersionPosition.Minor)
+                    }
+                }
+            };
+        }
+
         private static object[] VersionAndFinalFlagArguments()
         {
             // 1st argument: test version

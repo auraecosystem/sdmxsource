@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     using MeasureList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.MeasureList;
@@ -44,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     public class MeasureListCore : IdentifiableCore, IMeasureList
     {
         private readonly IList<IMeasure> _measures = new List<IMeasure>();
+        private readonly IMeasure _primaryMeasure;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MeasureListCore" /> class.
@@ -66,10 +68,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             if (measureList.PrimaryMeasure != null)
             {
+                // if Primary measure is defined then we have 2.x DSD and it is OK
+                // This constructor is *not* only for SDMX 3.0.0
+                // TODO maybe throw an exception if both are set since they are mutally exclusive ?
+                MeasureCore item = new MeasureCore(measureList.PrimaryMeasure, this);
+                this._primaryMeasure = item;
                 if (this._measures == null || !this._measures.Any())
                 {
-                    this._measures.Add(new MeasureCore(measureList.PrimaryMeasure, this));
+                    this._measures.Add(item);
                 }
+            }
+            
+            // we might not have a primary measure but have a 3.0.0 DSD that is compatible with 2.1
+            if (_primaryMeasure == null && _measures != null && _measures.Count == 1)
+            {
+                _primaryMeasure = _measures.FirstOrDefault(m => string.Equals(Api.Constants.InterfaceConstant.PrimaryMeasure.FixedId, m.Id, StringComparison.Ordinal));
             }
         }
 
@@ -91,8 +104,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (measureList.Component != null)
             {
-                this._measures.Add(new MeasureCore((Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
-                        measureList.Component[0].Content, this));
+                MeasureCore item = new MeasureCore((Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasureType)
+                                        measureList.Component[0].Content, this);
+                _primaryMeasure = item;
+                this._measures.Add(item);
             }
         }
 
@@ -112,7 +127,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public MeasureListCore(PrimaryMeasureType primaryMeasure, IMaintainableObject parent)
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
-            this._measures.Add(new MeasureCore(primaryMeasure, this));
+            MeasureCore item = new MeasureCore(primaryMeasure, this);
+            _primaryMeasure = item;
+            this._measures.Add(item);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -133,7 +150,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IMaintainableObject parent)
             : base(MeasureList.FixedId, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDescriptor), parent)
         {
-            this._measures.Add(new MeasureCore(primaryMeasure, this));
+            MeasureCore item = new MeasureCore(primaryMeasure, this);
+            _primaryMeasure = item;
+            this._measures.Add(item);
         }
 
         /// <summary>
@@ -155,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             get
             {
-                return this._measures.FirstOrDefault();
+                return _primaryMeasure;
             }
         }
 

@@ -657,9 +657,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
-                        throw new SdmxSemmanticException(
-                            "Not enough key values in query, expecting " + this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
-                            + dataQuery.QueryList.Count);
+                        HandleQueryDimensionNotFound(dataQuery.QueryList.Count);
+                        continue;
                     }
 
                     ISet<string> queriesForDimension = dataQuery.QueryList[i];
@@ -677,6 +676,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             {
                 this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
             }
+        }
+
+        /// <summary>
+        /// Throws an exception if number of data query dimensions is less to actual number of dimensions.
+        /// </summary>
+        /// <param name="dimsFound">the number of dimensions provided in the data query.</param>
+        /// <exception cref="SdmxSemmanticException">Not enough key values in query.</exception>
+        protected virtual void HandleQueryDimensionNotFound(int dimsFound)
+        {
+            throw new SdmxSemmanticException(
+                "Not enough key values in query, expecting " + this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
+                + dimsFound);
         }
 
         /// <summary>

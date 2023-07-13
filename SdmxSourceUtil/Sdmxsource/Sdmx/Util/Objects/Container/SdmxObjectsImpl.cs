@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     /// <summary>
     ///     The sdmx objects impl.
     /// </summary>
-    public class SdmxObjectsImpl : ISdmxObjects
+    public class SdmxObjectsImpl : MetadataContainer, ISdmxObjects
     {
         /// <summary>
         ///     The _agency schemes.
@@ -344,7 +344,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     Gets the all maintainables.
         /// </summary>
-        public ISet<IMaintainableObject> AllMaintainables
+        public override ISet<IMaintainableObject> AllMaintainables
         {
             get
             {
@@ -1442,7 +1442,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         ///     A copy of the set of requested objects
         /// </returns>
-        public ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude)
+        public virtual ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude)
         {
             ISet<IMaintainableObject> returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());

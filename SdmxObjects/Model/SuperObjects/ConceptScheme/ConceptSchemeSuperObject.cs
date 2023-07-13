@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-02-15
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
@@ -47,6 +47,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         ///     The concept scheme bean
         /// </summary>
         private readonly IConceptSchemeObject _conceptSchemeBean;
+
+        private Dictionary<string, IConceptSuperObject> _itemMap;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ConceptSchemeSuperObject" /> class.
@@ -134,6 +136,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
             {
                 return new HashSet<IConceptSuperObject>(this._concepts);
             }
+        }
+
+        /// <inheritdoc/>
+        public IConceptSuperObject GetItemById(string id)
+        {
+            if (this._itemMap == null)
+            {
+                Dictionary<string, IConceptSuperObject> itemMap = Concepts.ToDictionary(k => k.Id, StringComparer.Ordinal);
+                _itemMap = itemMap;
+            }
+
+            return this._itemMap.TryGetValue(id, out  var item) ? item : null;
         }
     }
 }

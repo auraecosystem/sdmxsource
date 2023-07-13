@@ -755,7 +755,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                if (IsHigherThanTwoPointOne)
+                if (IsHigherThanTwoPoinZero)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
                 }
@@ -767,7 +767,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 foreach (IAnnotation annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (this.IsHigherThanTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    if (this.IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }
@@ -803,7 +803,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                if (this.IsHigherThanTwoPointOne)
+                if (this.IsHigherThanTwoPoinZero)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
                 }
@@ -815,7 +815,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 foreach (var annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
-                    if (this.IsHigherThanTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    if (this.IsHigherThanTwoPoinZero && !string.IsNullOrEmpty(annotation.Id))
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }

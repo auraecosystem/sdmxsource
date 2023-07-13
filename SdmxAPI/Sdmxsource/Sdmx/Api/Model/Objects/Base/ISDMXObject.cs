@@ -56,6 +56,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ISet<ICrossReference> CrossReferences { get; }
 
         /// <summary>
+        ///     Gets a set of all cross references that are made by this sdmxObject, or by any composite sdmxObject of this sdmxObject
+        /// </summary>
+        IList<ICrossReference> AllCrossReferences { get; }
+
+        /// <summary>
         ///     Gets the parent that this SdmxObject belongs to
         ///     <p />
         ///     If this is a Maintainable Object, then there will be no parent to return, so will return a value of null
@@ -111,5 +116,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     The <typeparamref name="T"/>
         /// </returns>
         T GetParent<T>(bool includeThisInSearch) where T : class;
+
+        /// <summary>
+        /// Gets the supported languages for this <see cref="ISdmxObject"/>
+        /// </summary>
+        /// <returns>A set of strings for the supported languages</returns>
+        // Note not a property to avoid serialization
+        // Note in Java it is a Set not a List but there is no support for IReadOnlySet in .NET Standard 2.0 , it was introduced in .NET 5
+        IReadOnlyList<string> GetSupportedLanguages();
     }
 }

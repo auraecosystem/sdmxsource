@@ -183,20 +183,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return false;
         }
 
-        /// <summary>
-        ///     Convert the specified <paramref name="time" /> to SDMX Time Period type representation
-        /// </summary>
-        /// <param name="time">
-        ///     The <see cref="DateTime" /> object to convert
-        /// </param>
-        /// <returns>
-        ///     A string with the SDMX Time Period
-        /// </returns>
-        public string ToString(DateTime time)
-        {
-            return PeriodicityHelper.ConvertToString(time, this.MonthsPerPeriod, this.PeriodPrefix);
-        }
-
         /// <inheritdoc />
         public override string ToString(DateTimeOffset time)
         {

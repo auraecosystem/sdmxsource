@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using System.IO;
     using System.Security;
     using System.Xml;
-
+    using Io.Sdmx.Format.Ml.Engine.Structure.Reader.V3;
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects.sdmx30;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
@@ -211,10 +212,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 
             if (schemaVersion == SdmxSchemaEnumType.VersionThree)
             {
+                StaxStructureReaderEngineV3 structureReaderEngineV3 = StaxStructureReaderEngineV3.Instance;
                 StructureDocumentParser structureDocumentParser = new StructureDocumentParser(dataLocation);
                 try
                 {
-                    return structureDocumentParser.Build();
+                    // each engine supports different structures, merge the results
+                    ISdmxObjects structureObjects = structureReaderEngineV3.GetSdmxObjects(dataLocation);
+                    structureObjects.Merge(structureDocumentParser.Build());
+                    return structureObjects;
                 }
                 catch (XmlException e)
                 {
