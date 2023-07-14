@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing.SdmxMLV3
 
         public void WriteMaintainable(S maint, StaxWriter writer)
         {
-            throw new NotImplementedException();
+            Write(maint, writer.GetWriter());
         }
 
         public void WriteMaintainable(S maint, IExternalMaintainableLinks externalLinks, StaxWriter writer)
