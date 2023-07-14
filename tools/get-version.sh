@@ -45,7 +45,7 @@ export PATH="$PATH:$HOME/.dotnet/tools"
 
 if [[ ! -f /tmp/.dotnet-minver-cli-installed ]]; then
   if dotnet tool list -g | grep -q minver-cli; then 
-    echo "OK minver-cli installed"
+    echo "OK minver-cli installed" >&2
   else 
     dotnet tool install --global minver-cli >&2
   fi
