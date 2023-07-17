@@ -136,6 +136,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             if (currentPosition == DataPosition.Group)
             {
                 var attributeKeyValue = new KeyValuePair<string, string>(id, valueRen);
+
                 //Is MsdAttribute
                 if (this._metadataAttributes.Any(c => c.Equals(id, StringComparison.CurrentCultureIgnoreCase)))
                 {
@@ -145,25 +146,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 {
                     if (!this._groupValues.ContainsKey(_currentGroupKey))
                     {
-                        this._groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>(){
-                        attributeKeyValue });
+                        this._groupValues.Add(_currentGroupKey, new List<KeyValuePair<string, string>>() { attributeKeyValue });
                     }
                     else
                     {
                         this._groupValues[_currentGroupKey].Add(attributeKeyValue);
                     }
                 }
+
                 return;
             }
+
             if (currentPosition == DataPosition.SeriesKey)
             {
                 currentPosition = DataPosition.SeriesKeyAttribute;
             }
 
-            Column column;
-
-            if (!this.columnMap.TryGetValue(this.GetAttrId(id), out column))
+            if (!this.columnMap.TryGetValue(this.GetAttrId(id), out var column))
+            {
                 throw new InvalidOperationException("Invalid Attribute: " + id);
+            }
 
             var arr = this.seriesBuffer;
 
@@ -177,6 +179,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             }
 
             arr[column.Index] = this.GetValue(valueRen, column);
+
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            {
+                if (!this.columnMap.TryGetValue(this.GetAttrId(id, true), out column))
+                {
+                    throw new InvalidOperationException("Invalid Attribute: " + id);
+                }
+
+                arr[column.Index] = this.GetValue(valueRen, column, true);
+            }
         }
 
         /// <summary>
@@ -264,9 +276,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             var attributeValues = new List<KeyValuePair<string, string>>();
 
             //DSD attributes
-            var keyValueAttributres = this._groupValues.Where(x => x.Key.Similar(_currentGroupKey))
+            var keyValueAttributes = this._groupValues.Where(x => x.Key.Similar(_currentGroupKey))
                 .SelectMany(x => x.Value);
-            attributeValues.AddRange(keyValueAttributres);
+            attributeValues.AddRange(keyValueAttributes);
 
             //MSD attributes
             attributeValues.AddRange(_currentMsdAttributes);
@@ -277,21 +289,41 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             foreach (var groupKeyVal in _currentGroupKey)
             {
-                Column column;
-
-                if (!this.columnMap.TryGetValue(this.GetDimId(groupKeyVal.Key), out column))
+                if (!this.columnMap.TryGetValue(this.GetDimId(groupKeyVal.Key), out var column))
+                {
                     throw new InvalidOperationException("Invalid Dimension: " + groupKeyVal.Key);
+                }
+
                 this.groupBuffer[column.Index] = this.GetValue(groupKeyVal.Value, column);
+
+                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                {
+                    if (!this.columnMap.TryGetValue(this.GetDimId(groupKeyVal.Key, true), out column))
+                    {
+                        throw new InvalidOperationException("Invalid Attribute: " + groupKeyVal.Key);
+                    }
+
+                    this.groupBuffer[column.Index] = this.GetValue(groupKeyVal.Value, column, true);
+                }
             }
 
-            if (attributeValues != null)
+            foreach (var value in attributeValues)
             {
-                foreach (var value in attributeValues)
+                if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key), out var column))
                 {
-                    Column column;
-                    if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key), out column))
+                    throw new InvalidOperationException("Invalid Attribute: " + value.Key);
+                }
+
+                this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
+
+                if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                {
+                    if (!this.columnMap.TryGetValue(this.GetAttrId(value.Key, true), out column))
+                    {
                         throw new InvalidOperationException("Invalid Attribute: " + value.Key);
-                    this.groupBuffer[column.Index] = this.GetValue(value.Value, column);
+                    }
+
+                    this.groupBuffer[column.Index] = this.GetValue(value.Value, column, true);
                 }
             }
         }
@@ -346,6 +378,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     {
                         this.columnMap[this.GetDimId(dim.Id)] = new Column(dim.Id, index++, dim.TimeDimension, false);
                         this.csvWriter.WriteField(this.GetColumn(dim.Id, dim));
+
+                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        {
+                            this.columnMap[this.GetDimId(dim.Id, true)] = new Column(dim.Id, index++, dim.TimeDimension, false);
+                            this.csvWriter.WriteField(this.GetColumn(dim.Id, dim, true));
+                        }
                     }
                 }
             }
@@ -357,6 +395,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                 {
                     this.columnMap[VALUE_COLUMN_ID] = new Column(VALUE_COLUMN_ID, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                     this.csvWriter.WriteField(VALUE_COLUMN_ID);
+
+                    if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                    {
+                        this.columnMap[this.GetMeasureId(dataStructure.PrimaryMeasure.Id, true)] = new Column(dataStructure.PrimaryMeasure.Id, index++, false, dataStructure.PrimaryMeasure.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                        this.csvWriter.WriteField(this.GetColumn(dataStructure.PrimaryMeasure.Id, dataStructure.PrimaryMeasure, true));
+                    }
                 }
             }
 
@@ -371,6 +415,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                     {
                         this.columnMap[this.GetAttrId(attr.Id)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
                         this.csvWriter.WriteField(this.GetColumn(attr.Id, attr));
+
+                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        {
+                            this.columnMap[this.GetAttrId(attr.Id, true)] = new Column(attr.Id, index++, false, attr.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false);
+                            this.csvWriter.WriteField(this.GetColumn(attr.Id, attr, true));
+                        }
 
                         hasAttributes = true;
                     }
@@ -397,7 +447,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
                         {
                             IsMeta = true
                         };
+
                         this.csvWriter.WriteField(this.GetColumn(hierarchicalId, metadataAttribute));
+
+                        if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+                        { 
+                            this.columnMap[this.GetAttrId(hierarchicalId, true)] = new Column(hierarchicalId, index++, false, metadataAttribute.Representation?.TextFormat?.TextType?.IsNumericTextType ?? false)
+                            {
+                                IsMeta = true
+                            };
+                            this.csvWriter.WriteField(this.GetColumn(hierarchicalId, metadataAttribute, true));
+                        }
                     }
                 }
             }
@@ -430,18 +490,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             var msd = _objectRetrievalManager.GetMaintainableObject<IMetadataStructureDefinitionObject>(new StructureReferenceImpl(msdAnnotation.Title));
 
-            if (msd == null)
-            {
-                throw new SdmxNoResultsException(
-                    "Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
-            }
-
-            this._currentMsdObject = msd;
+            this._currentMsdObject = msd ?? throw new SdmxNoResultsException("Can not read dataset, the data set references the MSD '" + msdAnnotation.Title + "' which could not be resolved");
         }
 
-        private string GetColumn(string id, IComponent component)
+        private string GetColumn(string id, IComponent component, bool isName = false)
         {
-            if (!this._csvOptions.UseLabels)
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Id)) ||
+                (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)) && !isName))
             {
                 return id;
             }
@@ -450,11 +505,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             {
                 var conceptScheme = GetMetaAttributeConceptScheme(metaAttribute);
                 var concept = conceptScheme.GetItemById(metaAttribute.ConceptRef.FullId);
-                return component.Id + ": " + this._translator.GetTranslation(concept.Names);
+                return !isName 
+                    ? $"{component.Id}: {this._translator.GetTranslation(concept.Names)}" 
+                    : this._translator.GetTranslation(concept.Names);
             }
 
             var superObj = this.currentDsdSuperObject.GetComponentById(component.Id);
-            return id + ": " + this._translator.GetTranslation(superObj.Concept.Names);
+
+            return !isName
+                ? id + ": " + this._translator.GetTranslation(superObj.Concept.Names)
+                : this._translator.GetTranslation(superObj.Concept.Names);
         }
 
         private IConceptSchemeObject GetMetaAttributeConceptScheme(IMetadataAttributeObject metadataAttribute)
