@@ -12,7 +12,7 @@
       <RepositoryUrl>https://citnet.tech.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl>
       <RepositoryType>GIT</RepositoryType>
       <PackageTags>SDMX;ESTAT;SdmxSource</PackageTags>
-      <PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(SolutionDir)/CHANGELOG.md"))</PackageReleaseNotes>
+      <PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(SolutionDir)/CHANGELOG.md").Substring(0,5000))</PackageReleaseNotes>
       <NoWarn>NU1605</NoWarn>
    </PropertyGroup>
    <ItemGroup>
