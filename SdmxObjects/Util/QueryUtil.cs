@@ -21,6 +21,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+using System;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
@@ -63,6 +64,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 default:
                     return ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
             }
+        }
+
+        internal static SdmxStructureType GetStructure(string structureType)
+        {
+            SdmxStructureEnumType targetStructure;
+
+            if (structureType.Equals("structure"))
+            {
+                targetStructure = SdmxStructureEnumType.Any;
+            }
+            else if (structureType.Equals("organisationscheme"))
+            {
+                targetStructure = SdmxStructureEnumType.OrganisationScheme;
+            }
+            else 
+            { 
+                targetStructure = SdmxStructureType.ParseClass(structureType); 
+            }
+
+            return SdmxStructureType.GetFromEnum(targetStructure);
         }
     }
 }

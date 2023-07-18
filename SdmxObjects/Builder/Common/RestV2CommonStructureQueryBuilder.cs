@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Common;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util;
 
@@ -50,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Builder.Common
 
         private void FillFromRestStructureQuery(RestStructureQueryParams queryParams, CommonStructureQueryCore.Builder builder)
         {
-            var structureType = SdmxStructureType.ParseClass(queryParams.StructureType);
+            var structureType = QueryUtil.GetStructure(queryParams.StructureType);
             builder.SetMaintainableTarget(structureType);
 
             if (ObjectUtil.ValidString(queryParams.AgencyId))
