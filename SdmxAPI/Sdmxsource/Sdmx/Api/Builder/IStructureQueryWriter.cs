@@ -34,6 +34,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <returns>
         ///     The structure query
         /// </returns>
-        T BuildStructureQuery(ICommonStructureQuery query);
+        T WriteStructureQuery(ICommonStructureQuery query);
     }
 }

@@ -9,7 +9,7 @@ using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
-    public class RestV2CommonQueryFactory : IStructureQueryCommonFactory
+    public class RestStructureQueryWriterFactoryV2 : IStructureQueryWriterFactory
     {
         public IStructureQueryWriter<T> GetStructureQueryWriter<T>(IStructureQueryWithWriterFormat<T> format)
         {

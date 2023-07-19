@@ -3,7 +3,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
 {
-    public interface IStructureQueryCommonBuilderManager
+    public interface IStructureQueryWriterManager
     {
 
         /// <summary>
@@ -13,6 +13,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
         /// <param name="structureQuery"></param>
         /// <param name="structureQueryFormat"></param>
 
-        void BuildStructureQuery<T>(ICommonStructureQuery structureQuery, IStructureQueryWithWriterFormat<T> structureQueryFormat);
+        void WriteStructureQuery<T>(ICommonStructureQuery structureQuery, IStructureQueryWithWriterFormat<T> structureQueryFormat);
     }
 }

@@ -28,7 +28,7 @@ namespace SdmxQueryBuilderTests
            ICommonStructureQuery restQuery = new RestV2CommonStructureQueryBuilder().BuildCommonStructureQuery(queryParamsV2);
            StringBuilder builder = new StringBuilder();
            RestStructureQueryWriterV2 queryWriterRestV2 = new RestStructureQueryWriterV2(builder);
-           queryWriterRestV2.BuildStructureQuery(restQuery);
+           queryWriterRestV2.WriteStructureQuery(restQuery);
            Assert.AreEqual(expected, builder.ToString());
        }
     }

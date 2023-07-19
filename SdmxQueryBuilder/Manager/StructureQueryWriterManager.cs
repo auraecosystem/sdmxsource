@@ -11,11 +11,11 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Common;
 
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-    public class StructureQueryCommonBuilderManager : IStructureQueryCommonBuilderManager
+    public class StructureQueryWriterManager : IStructureQueryWriterManager
     {
-        private IStructureQueryCommonFactory[] structureQueryCommonFactories;
+        private IStructureQueryWriterFactory[] structureQueryCommonFactories;
 
-	    public StructureQueryCommonBuilderManager(IStructureQueryCommonFactory[] structureQueryCommonFactories)
+	    public StructureQueryWriterManager(IStructureQueryWriterFactory[] structureQueryCommonFactories)
         {
             if(structureQueryCommonFactories == null)
             {
@@ -30,14 +30,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
             this.structureQueryCommonFactories = structureQueryCommonFactories;
         }
  
-        public void BuildStructureQuery<T>(ICommonStructureQuery structureQuery, IStructureQueryWithWriterFormat<T> structureQueryFormat)
+        public void WriteStructureQuery<T>(ICommonStructureQuery structureQuery, IStructureQueryWithWriterFormat<T> structureQueryFormat)
         {
-            foreach (IStructureQueryCommonFactory currentFactory in structureQueryCommonFactories)
+            foreach (IStructureQueryWriterFactory currentFactory in structureQueryCommonFactories)
             {
                 var builder = currentFactory.GetStructureQueryWriter(structureQueryFormat);
                 if (builder != null)
                 {
-                    builder.BuildStructureQuery(structureQuery);
+                    builder.WriteStructureQuery(structureQuery);
                     return;
                 }
             }

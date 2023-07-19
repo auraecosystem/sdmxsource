@@ -3,7 +3,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
-    public interface IStructureQueryCommonFactory
+    public interface IStructureQueryWriterFactory
     {
 
         /**

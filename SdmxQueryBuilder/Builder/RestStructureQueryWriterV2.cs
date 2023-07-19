@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             AppendPathPart(sb, "*");
         }
 
-        public StringBuilder BuildStructureQuery(ICommonStructureQuery query)
+        public StringBuilder WriteStructureQuery(ICommonStructureQuery query)
         {
             StringBuilder stringBuilder = this.stringBuilder;
             AppendPathPart(stringBuilder, "structure");
