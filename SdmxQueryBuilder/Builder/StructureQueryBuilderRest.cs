@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="StructureQueryBuilderRest.cs" company="EUROSTAT">
 //   Date Created : 2013-05-17
 //   Copyright (c) 2012, 2016 by the European Union. 
@@ -131,4 +131,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             return returnUrl;
         }
     }
+
 }
