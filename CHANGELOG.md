@@ -1,5 +1,26 @@
 # Changelog
 
+## sdmxsource.net v8.18.0 (2023-08-01)
+
+### Details v8.18.0
+
+1. Support for SDMX-CSV 2.0.0 `labels=name`
+1. Output UTC date in some cases related to embargo date attribute
+1. Fix typo in namespace for SDMX 2.1 data files
+1. Use [central package management](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management), versions of dependencies from all projects are stored in `Directory.Packages.props`.
+
+### Tickets v8.18.0
+
+The following new features added:
+
+- SDMXRI-2161: Publish pre-release nuget packages to nuget.org (OECD)
+- SDMXRI-2182: Implement SDMX-CSV 2.0 `labels=name` option (OECD,PULL_REQUEST)
+- SDMXRI-2180: Restricted access to confidential or embargoed data (OECD,PULL_REQUEST)
+
+The following bugs have been corrected:
+
+- SDMXRI-2145: Malformed smdx.org URL when using structurespecificdata query param
+
 ## sdmxsource.net v8.17.0 (2023-06-07)
 
 ### Details v8.17.0
