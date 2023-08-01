@@ -16,4 +16,8 @@ NEW_VERSION=$3
 if [[ "x$OLD_COMMIT" != "x$NEW_COMMIT" ]]; then
     git tag -a "rel-$NEW_VERSION" -m"Jenkins automated build"
     git push --follow-tags
+    if [[ $NEW_VERSION != *-* ]]; then
+      git switch -c "$NEW_VERSION"
+      git push -u origin "$NEW_VERSION"
+    fi
 fi
