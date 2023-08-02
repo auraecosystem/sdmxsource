@@ -47,7 +47,17 @@ function updateSuffix() {
         "${props}"
     fi
 }
-
+# Remove the versionSuffix
+# Not using xml tools as Windows GIT bash doesn't have them
+function removeSuffix() {
+    local props="$1"
+    if grep -q '<VersionSuffix>[^<]*<.VersionSuffix>' "$props"; then
+      # VersionSuffix exists in props
+      sed -i.bak \
+        -e "/<VersionSuffix>/d" \
+        "${props}"
+    fi
+}
 if [ ! -f "${props}" ]; then
     echo "No "${props}" found"
     exit -1
@@ -61,6 +71,7 @@ if [[ $version == *-* ]]; then
   updateSuffix "$versionSuffix" "$props"
 else
   versionSuffix=''
+  removeSuffix "$props"
 fi
 
 if [[ -n $(git status -s -- "$props") ]]; then
