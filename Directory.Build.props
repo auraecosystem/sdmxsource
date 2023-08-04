@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project>
    <PropertyGroup>
-      <VersionPrefix>8.17.0</VersionPrefix>
+      <VersionPrefix>8.17.9</VersionPrefix>
       <Authors>European Commission (Eurostat)</Authors>
       <Description>SDMX library $(ProjectName) .A common library and programming API for working with SDMX data and structural metadata. This is a port from Java of Eurostat's fork of Metadata Technologies SdmxSource v1.1.4.</Description>
       <Copyright>European Commission (Eurostat) 2013</Copyright>
       <PackageLicenseExpression>LGPL-3.0-only</PackageLicenseExpression>
       <PublishRepositoryUrl>true</PublishRepositoryUrl>
-      <PackageProjectUrl>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse</PackageProjectUrl>
-      <RepositoryUrl>https://webgate.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl>
+      <PackageProjectUrl>https://citnet.tech.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse</PackageProjectUrl>
+      <RepositoryUrl>https://citnet.tech.ec.europa.eu/CITnet/stash/scm/sdmxri/sdmxsource.net.git</RepositoryUrl>
       <RepositoryType>GIT</RepositoryType>
       <PackageTags>SDMX;ESTAT;SdmxSource</PackageTags>
-      <PackageReleaseNotes>https://webgate.ec.europa.eu/CITnet/stash/projects/SDMXRI/repos/sdmxsource.net/browse/CHANGELOG.md</PackageReleaseNotes>
+      <PackageReleaseNotes>$([System.IO.File]::ReadAllText("$(SolutionDir)/CHANGELOG.md").Substring(0,5000))</PackageReleaseNotes>
       <NoWarn>NU1605</NoWarn>
    </PropertyGroup>
    <ItemGroup>
