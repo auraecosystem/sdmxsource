@@ -29,11 +29,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
     {
         private IDataflowObject _currentDataflow;
         private DatasetAction _currentAction;
+        private string _currentDataflowName;
 
         private readonly ISdmxObjectRetrievalManager _objectRetrievalManager;
         private IMetadataStructureDefinitionObject _currentMsdObject;
         private readonly string _structureColumnId;
         private const string STRUCTURE_ID_COLUMN_ID = "STRUCTURE_ID";
+        private const string STRUCTURE_NAME_COLUMN_ID = "STRUCTURE_NAME";
         private const string STRUCTURE_COLUMN_VALUE = "DATAFLOW";
         private const string VALUE_COLUMN_ID = "OBS_VALUE";
         private const string ACTION_COLUMN_ID = "ACTION";
@@ -240,7 +242,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
 
             this.currentObsBuffer[0] = STRUCTURE_COLUMN_VALUE;
             this.currentObsBuffer[1] = UrnUtil.GetUrnPostfix(_currentDataflow.AgencyId, _currentDataflow.Id, _currentDataflow.Version);
-            this.currentObsBuffer[2] = _currentAction.ShortFormat;
+
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            {
+                // STRUCTURE NAME
+                this.currentObsBuffer[2] = _currentDataflowName;
+                this.currentObsBuffer[3] = _currentAction.ShortFormat;
+            }
+            else
+            {
+                this.currentObsBuffer[2] = _currentAction.ShortFormat;
+            }
 
             //Time Dimension
             if (this._requestedComponentIds.Any(c => c.Equals(observationConceptId, StringComparison.CurrentCultureIgnoreCase)))
@@ -364,6 +376,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Csv
             // STRUCTURE ID
             this.csvWriter.WriteField(STRUCTURE_ID_COLUMN_ID);
             index++;
+
+            if (this._csvOptions.CsvLabels.Equals(CsvLabels.GetFromEnum(CsvLabelsEnumType.Name)))
+            {
+                // STRUCTURE NAME
+                this.csvWriter.WriteField(STRUCTURE_NAME_COLUMN_ID);
+                index++;
+
+                this._currentDataflowName = this._translator.GetTranslation(_currentDataflow.Names);
+            }
 
             // ACTION
             this.csvWriter.WriteField(ACTION_COLUMN_ID);
