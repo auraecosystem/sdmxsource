@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
@@ -8,7 +8,7 @@
     <RootNamespace>Org.Sdmxsource.Sdmx.DataParser</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CsvHelper" Version="28.0.1" />
+    <PackageReference Include="CsvHelper" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiParser.csproj" />
