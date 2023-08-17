@@ -384,12 +384,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The structure specific data ns 300
         /// </summary>
-        public const string StructureSpecificDataNs300 = "http://www.sdmx.orgyyp/resources/sdmxml/schemas/v3_0/data/structurespecific";
+        public const string StructureSpecificDataNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/data/structurespecific";
 	    
         /// <summary>
         ///     The generic metadata ns 300
         /// </summary>
-        public const string GenericMetadataNs300 = "http://www.sdmx.orgyyp/resources/sdmxml/schemas/v3_0/metadata/generic";
+        public const string GenericMetadataNs300 = "http://www.sdmx.org/resources/sdmxml/schemas/v3_0/metadata/generic";
 
 
         /// <summary>
