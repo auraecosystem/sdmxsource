@@ -965,8 +965,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.JsonSupport
                     }
                     else
                     {
-                        this.StructureJsonGenerator.WriteStringField("id", currentCode);
-                        WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator);
+                        if (codelist != null)
+                        {
+                            this.StructureJsonGenerator.WriteStringField("id", currentCode);
+                            WriteLocalizedText("name", "names", currentCode, this.StructureJsonGenerator);
+                        }
+                        else
+                        {
+                            this.StructureJsonGenerator.WriteStringField("value", currentCode);
+                        }
 
                         if (codelist != null && 
                             !this._missingCodelistCodes.Contains(codelist + currentCode) &&
