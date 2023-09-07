@@ -30,7 +30,7 @@ function isPreRelease() {
 }
 
 function getUpperVersionLimitParam() {
-  local limit="$1"
+  local limit="${1,,}" # to lower case
   case "$limit" in
     minor)
       echo -n ' --version-lock major '

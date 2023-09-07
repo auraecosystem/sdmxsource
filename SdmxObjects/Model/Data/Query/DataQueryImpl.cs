@@ -140,6 +140,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this.FirstNObservations = dataQuery.FirstNObservations;
             this.LastNObservations = dataQuery.LastNObsertations;
             this.IncludeHistory = dataQuery.IncludeHistory;
+            this.AsOfDate = dataQuery.AsOfDate;
+
             if (ObjectUtil.ValidString(dataQuery.DimensionAtObservation))
             {
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
@@ -153,6 +155,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <value>
         ///   <c>true</c> if [include history]; otherwise, <c>false</c>.</value>
         public bool IncludeHistory { get; set; }
+
+        /// <summary>
+        /// Gets asOf date (returns data as it was stored at the defined point in time), or null if undefined
+        /// </summary>
+        public ISdmxDate AsOfDate { get; set; }
 
         /// <summary>
         /// Gets or sets, whether the metadata availability information is needed.

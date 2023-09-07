@@ -239,7 +239,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         this.SetMeasures(value);
                     }
-
+                    else if (key.Equals("asOf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        this.SetAsOfDate(value);
+                    }
                     else if (_cParamRegex.IsMatch(key))
                     {
                         string component = _cParamRegex.Match(key).Value;
@@ -250,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         throw new SdmxSemmanticException(
                             "Unknown query parameter  '" + key
-                            + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail, attributes]");
+                            + "' allowed parameters [updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail, attributes, measures, includeHistory, asOf]");
                     }
                 }
             }
