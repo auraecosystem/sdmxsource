@@ -1,5 +1,17 @@
 # Changelog
 
+## sdmxsource.net v8.18.4 (2023-09-08)
+
+### Details v8.18.4
+
+### Tickets v8.18.4
+
+The following new features added:
+
+- SDMXRI-2217: Only the value property should be used for non-coded components in the structure part of SDMX-JSON 2.0 data messages (OECD,PULL_REQUEST)
+- SDMXRI-2213: Introduce asOf parameter in NSIWS that will return historical data present at the given time (OECD,PULL_REQUEST)
+- SDMXRI-2215: Fix vulnerabilities of NSI WS docker image revealed by docker scout (OECD,PULL_REQUEST)
+
 ## sdmxsource.net v8.18.0 (2023-08-01)
 
 ### Details v8.18.0
