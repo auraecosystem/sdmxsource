@@ -72,7 +72,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
 
         public virtual void WriteStructures(ISdmxObjects objects, IDictionary<string, IExternalMaintainableLinks> additionalLinks, Stream outStream)
         {
-            ThreadLocalUtil.StoreOnThread(Annotable.IncludeInternalKey, true);
+            //ThreadLocalUtil.StoreOnThread(Annotable.IncludeInternalKey, true);
             using (JsonGenerator jsonGenerator = JsonWriterUtil.CreateJsonWriter(outStream))
             {
                 try
@@ -167,7 +167,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                 }
                 finally
                 {
-                    ThreadLocalUtil.ClearFromThread(Annotable.IncludeInternalKey);
+                    //ThreadLocalUtil.ClearFromThread(Annotable.IncludeInternalKey);
                 }
             }
         }
