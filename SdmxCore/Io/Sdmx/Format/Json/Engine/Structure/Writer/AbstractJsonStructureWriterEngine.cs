@@ -49,9 +49,11 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Io.Sdmx.Format.Json.Engine.Structure.Writer.Sdmx.V2;
+    using log4net;
 
     public abstract class AbstractJsonStructureWriterEngine : AbstractStructureWriterEngine, IStructureWriterEngine
     {
+        private static readonly ILog _log = LogManager.GetLogger(typeof(AbstractJsonStructureWriterEngine));
         private readonly Dictionary<SdmxStructureType, IJsonMaintainableStructureWriterEngine<IMaintainableObject>> _writers
                 = new Dictionary<SdmxStructureType, IJsonMaintainableStructureWriterEngine<IMaintainableObject>>();
 
@@ -163,6 +165,7 @@ namespace Io.Sdmx.Format.Json.Engine.Structure.Writer
                 }
                 catch (Exception e)
                 {
+                    _log.Error("Error writing structures in Json", e);
                     throw new SdmxException("Error writing structures in Json", e);
                 }
                 finally
