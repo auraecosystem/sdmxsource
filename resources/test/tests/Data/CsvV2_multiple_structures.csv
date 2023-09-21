@@ -1,0 +1,3 @@
+STRUCTURE[;],STRUCTURE_ID,ACTION,CONTACT[].CONTACT_NAME,CONTACT[].CONTACT_EMAIL[],CONTACT[].CONTACT_ORGANISATION
+DATAFLOW,UNSD:DF_JENS_DAILY(1.0),I,Jens2;Lolita2,"""test2@oecd.org;test2@ocde.org"";""test2_2@oecd.org""",OECD2;OECD2
+DATASTRUCTURE,IAEG-SDGs:JENS_DAILY_DSD(1.0),I,Some-Override,"""another@email.here;test2@ocde.org"";""test2_2@oecd.org""",HELMES
