@@ -324,13 +324,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     Index starts at -1, (no datasets have been read)
         /// </summary>
         /// <value> </value>
-        public int DatasetPosition
-        {
-            get
-            {
-                return this._datasetIndex;
-            }
-        }
+        public int DatasetPosition => this._datasetIndex;
 
         /// <summary>
         ///     Gets the data structure definition that this reader engine is currently reading data for
